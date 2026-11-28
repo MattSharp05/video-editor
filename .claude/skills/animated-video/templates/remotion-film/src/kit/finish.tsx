@@ -19,8 +19,9 @@ const useGrain = () =>
 
 // A finish wrapped around every scene: bloom on anything bright, a soft vignette and
 // fine grain (which also keeps the dark gradients from banding after the platform recompresses).
-// `bloom` 0..1 scales the glow (0 skips it); draw captions outside this wrapper.
-export const Finish: React.FC<{fr: number; bloom?: number; children: React.ReactNode}> = ({fr, bloom = 1, children}) => {
+// `bloom` 0..1 scales the glow (0 skips it); `vignette` is the corner darkening (0.45 suits dark sets,
+// ~0.2 a bright high-key set, where a heavy vignette reads as dirt); draw captions outside this wrapper.
+export const Finish: React.FC<{fr: number; bloom?: number; vignette?: number; children: React.ReactNode}> = ({fr, bloom = 1, vignette = 0.45, children}) => {
   const grain = useGrain();
   return (
     <AbsoluteFill>
@@ -35,7 +36,7 @@ export const Finish: React.FC<{fr: number; bloom?: number; children: React.React
         </filter>
       </svg>
       <AbsoluteFill style={{filter: bloom > 0 ? 'url(#film-bloom)' : undefined}}>{children}</AbsoluteFill>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)', pointerEvents: 'none'}} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,${vignette}) 100%)`, pointerEvents: 'none'}} />
       <AbsoluteFill style={{backgroundImage: `url(${grain})`, backgroundPosition: `${Math.floor(random(`gx${fr}`) * 512)}px ${Math.floor(random(`gy${fr}`) * 512)}px`, mixBlendMode: 'overlay', opacity: 0.075, pointerEvents: 'none'}} />
     </AbsoluteFill>
   );

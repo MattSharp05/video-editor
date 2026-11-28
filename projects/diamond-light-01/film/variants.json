@@ -1,0 +1,98 @@
+[
+ {
+  "name": "ladder_0_before",
+  "beat": "hook",
+  "preset": "old",
+  "set": {},
+  "label": "Before: our current look"
+ },
+ {
+  "name": "ladder_1_colour",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {},
+  "label": "1. Bright palette + soft key"
+ },
+ {
+  "name": "ladder_2_shadows",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {
+   "shadows": true
+  },
+  "label": "2. + Soft shadows"
+ },
+ {
+  "name": "ladder_3_bounce",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {
+   "shadows": true,
+   "bounce": true
+  },
+  "label": "3. + Bounced light"
+ },
+ {
+  "name": "ladder_4_reflection",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {
+   "shadows": true,
+   "bounce": true,
+   "reflection": true
+  },
+  "label": "4. + Reflection"
+ },
+ {
+  "name": "ladder_5_refraction",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {
+   "shadows": true,
+   "bounce": true,
+   "reflection": true,
+   "refraction": true
+  },
+  "label": "5. + Refraction"
+ },
+ {
+  "name": "ladder_6_caustics",
+  "beat": "hook",
+  "preset": "simple",
+  "set": {
+   "shadows": true,
+   "bounce": true,
+   "reflection": true,
+   "refraction": true,
+   "caustics": true
+  },
+  "label": "6. + Caustics and fire"
+ },
+ {
+  "name": "ladder_7_after",
+  "beat": "hook",
+  "preset": "full",
+  "set": {},
+  "label": "7. + Rim and background light"
+ },
+ {
+  "name": "hook_before",
+  "beat": "hook",
+  "preset": "old"
+ },
+ {
+  "name": "hook_after",
+  "beat": "hook",
+  "preset": "full"
+ },
+ {
+  "name": "close_before",
+  "beat": "close",
+  "preset": "old"
+ },
+ {
+  "name": "close_after",
+  "beat": "close",
+  "preset": "full"
+ }
+]
