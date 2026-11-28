@@ -64,4 +64,4 @@ video 286ecdc4-d9f1-4742-9e08-0c8ec7abbd93, made in one unsupervised session (ST
   opening.
 
 ## Outstanding corrections
-- none
+- none (v2 delivered as the render checkpoint; cover 1.5 s)
