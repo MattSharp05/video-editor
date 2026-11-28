@@ -56,7 +56,7 @@
  },
  {
   "t": 9.48,
-  "note": "car on the wall: engine rumble",
+  "note": "car drives in and parks: engine rumble",
   "src": "syn:brown"
  },
  {
@@ -168,6 +168,11 @@
   "t": 35.0,
   "note": "\"huge\": the tower looms",
   "src": "impact-deep.flac"
+ },
+ {
+  "t": 35.6,
+  "note": "crows cross over the tower",
+  "src": "wing-flutter.flac"
  },
  {
   "t": 35.81,

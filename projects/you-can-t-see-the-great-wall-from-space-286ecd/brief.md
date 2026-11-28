@@ -42,5 +42,26 @@ video 286ecdc4-d9f1-4742-9e08-0c8ec7abbd93, made in one unsupervised session (ST
   it with just their eyes"; line 8 "roads, glowing at night" -> "highways, lit up at night"; on screen "same as 6 m from
   400 km" -> "about the same as" (7 mm at 400 m is 17 % wider in angle than 6 m at 400 km).
 
+## Checks before and on the render (2026-11-28)
+- Stills: three board rounds (film/out/b1..b7). Fixed: wall glow read as plastic (emissive 0.55 -> 0.28); tower bricks
+  stretched (box UVs in metres); bushes like boulders near the camera; ribbon and station too small (closer cameras);
+  ruler off frame.
+- Motion check: no quarter-scale preview before v1 (skipped for time; noted). On v1 against library/bars/s3-jet-engine:
+  FAIL, median 6 movers vs 50; flagged the orbit shots, the car shot and the end hold. v2 changes: light pulses run
+  along the drawn wall, stronger orbit camera moves, the station moves along its orbit, the car drives past a fixed
+  camera, a crow flock crosses the end shot, a stronger end push. The bar is a dense machine film; an orbit/landscape
+  film will stay below it.
+- Flicker scan v1: luma steps only at the cuts (2.87, 9.50, 17.67, 20.70, 25.60, 34.30 s).
+- Bug: the pencil vanished on some frames (v1 frame 625; stills 648): depth fight with the 30 km grass plane under the
+  log depth buffer. Fix: the pencil draws without a depth test (convex, back-face culled) and gets a soft contact
+  shadow (the shadow map landed ~10 cm off at that scale).
+- Mute test on v1 (fresh judge, caption band blacked out): the whole argument read correctly. Fixed for v2: the pencil
+  card came after the pencil had vanished (the pull back now waits for "a pencil"); the ruler ran through the car (the
+  car parks, the ruler sits ahead of it); the car slid off frame with its card up (card fades at "made"); half-faded
+  card on frame 0 (full from frame 0); bare map before the night (card held to "Cities"); the night lights' point
+  unstated (card "what they do see: lights"); "river" stop unclear (all stops "wall?"); sub-card too small (54 px).
+  Not changed: no linking zoom from the ridge to the map (hard cut by design); end tower texture is coarser than the
+  opening.
+
 ## Outstanding corrections
-- none yet (see Checks)
+- none

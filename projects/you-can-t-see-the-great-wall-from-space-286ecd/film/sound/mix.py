@@ -38,7 +38,7 @@ CUES = [
  (B['branches'] - 0.2, f'{L}/whoosh-fast.flac', f'{lo(2200)},{pitch(1.15)}', -31, 'branches sprout'),
  (CUT_THIN - WP, f'{L}/whoosh-deep.flac', lo(1800), -22, 'cut to the wall'),
  bed(CUT_THIN, CUT_STATION, 'syn:pink', 'highpass=f=150,lowpass=f=700', -32, 'ridge: wind bed'),
- (CUT_THIN, 'syn:brown', f'atrim=0:{B["same"] - CUT_THIN},lowpass=f=90,afade=t=in:d=0.3,afade=t=out:st={B["same"] - CUT_THIN - 0.8}:d=0.8', -30, 'car on the wall: engine rumble'),
+ (CUT_THIN, 'syn:brown', f'atrim=0:{B["wide"] + 0.4 - CUT_THIN},lowpass=f=90,afade=t=in:d=0.2,afade=t=out:st={B["wide"] - 0.3 - CUT_THIN}:d=0.7', -30, 'car drives in and parks: engine rumble'),
  (B['wide'] - 0.05, f'{L}/pop-soft.flac', lo(2600), -28, 'ruler across the wall'),
  (B['same'] - 0.05, f'{L}/pop-soft.flac', f'{lo(2600)},{pitch(1.12)}', -28, 'swatch: wall'),
  (B['same'] + 0.2, f'{L}/pop-soft.flac', f'{lo(2600)},{pitch(1.25)}', -28, 'swatch: hills'),
@@ -61,6 +61,7 @@ CUES = [
  (CUT_END - WP, f'{L}/whoosh-deep.flac', lo(1800), -22, 'cut back to the wall'),
  (CUT_END, 'syn:pink', f'atrim=0:{T - CUT_END},highpass=f=150,lowpass=f=700,afade=t=in:d=0.05,afade=t=out:st={T - CUT_END - 1.5}:d=1.5', -32, 'ridge: wind bed'),
  (B['huge'] + 0.6, f'{L}/impact-deep.flac', lo(1500), -27, '"huge": the tower looms'),
+ (B['huge'] + 1.2, f'{L}/wing-flutter.flac', f'{lo(4000)},afade=t=out:st=1.0:d=0.8', -34, 'crows cross over the tower'),
  (B['just'] + 0.05, f'{L}/glass-ting.flac', f'{lo(3200)},afade=t=out:st=0.8:d=1.2', -30, 'end card'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-i', MUSIC]
