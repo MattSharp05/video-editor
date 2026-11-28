@@ -10,7 +10,7 @@ import {Scene, issAt, type GroundData} from './Scene';
 import {WORDS, FPS} from './lib';
 import * as TL from './timeline';
 import * as G from './ground';
-import {groundSpec, orbitSpec, pencilSpec, projector, carS, llv} from './cams';
+import {groundSpec, orbitSpec, pencilSpec, projector, llv, RULER_S} from './cams';
 import {PENCIL_W} from './pencil';
 
 export {FPS};
@@ -105,7 +105,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </>;
     }
     if (shot === 'thin') {
-      const s = carS(ground.L, t), a = ground.L.at(s + 1 / ground.L.len);
+      const a = ground.L.at(RULER_S / ground.L.len);
       const y = a.p.clone().add(new THREE.Vector3(0, 1.35, 0));
       const p1 = over(y.clone().addScaledVector(a.n, -G.WALL_W / 2)), p2 = over(y.clone().addScaledVector(a.n, G.WALL_W / 2));
       const o = TL.rulerOn(t), len = Math.hypot(p2.x - p1.x, p2.y - p1.y), ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
@@ -147,7 +147,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag x={width / 2} y={1330} o={TL.pencilTag(t)} color={TL.AMBER} size={64}>pencil: 7 mm wide</Tag>
         <Ring x={p.x} y={p.y} r={64} o={lost * TL.distTag(t)} />
         <Tag x={width / 2} y={1400} o={TL.distTag(t)} color="#FFFFFF" size={96}>{Math.round(d)} m away</Tag>
-        <Tag x={width / 2} y={1500} o={TL.fade(t, B.away + 0.2, 0.3, TL.CUT_SEARCH, 0.15)} color="#FFFFFF" size={44}>about the same as <span style={{color: TL.AMBER}}>6 m</span> from <span style={{color: TL.CYAN}}>400 km</span></Tag>
+        <Tag x={width / 2} y={1500} o={TL.fade(t, B.away - 0.1, 0.3, TL.CUT_SEARCH, 0.15)} color="#FFFFFF" size={54}>about the same as <span style={{color: TL.AMBER}}>6 m</span> from <span style={{color: TL.CYAN}}>400 km</span></Tag>
       </>;
     }
     if (shot === 'search') {
@@ -156,7 +156,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       const bj = over(llv({lat: 39.9, lon: 116.4}, 1));
       overlays = <>
         <Ring x={r.x} y={r.y} r={78} o={TL.searchOn(t)} label={r.label} lo={1} />
-        <Tag x={width / 2} y={1400} o={TL.fade(t, B.eyes - 0.1, 0.3, B.what + 0.1, 0.3)} color="#FFFFFF" size={60}>the wall: <span style={{color: TL.AMBER}}>too thin to see</span></Tag>
+        <Tag x={width / 2} y={1400} o={TL.fade(t, B.eyes - 0.1, 0.3, B.cities - 0.3, 0.3)} color="#FFFFFF" size={60}>the wall: <span style={{color: TL.AMBER}}>too thin to see</span></Tag>
+        <Tag x={width / 2} y={1400} o={TL.fade(t, B.cities - 0.2, 0.3, TL.CUT_END, 0.15)} color="#FFFFFF" size={60}>what they <span style={{color: TL.LIGHTS}}>do</span> see: <span style={{color: TL.LIGHTS}}>lights</span></Tag>
         <Tag x={bj.x + 30} y={bj.y - 60} o={night * TL.fade(t, B.cities, 0.3, TL.CUT_END, 0.15)} color={TL.LIGHTS} size={48} anchor="left">Beijing</Tag>
       </>;
     }

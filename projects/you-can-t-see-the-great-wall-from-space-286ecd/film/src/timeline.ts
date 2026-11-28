@@ -94,12 +94,12 @@ export const orbitCam = (t: number): OCam => {
   const s = shotAt(t);
   if (s === 'long') {
     const k = ramp(t, CUT_LONG, CUT_THIN, (x) => x);
-    return {at: P(38.0 + 1.0 * k, 108 + 3 * k), dist: 1.05 + 0.3 * k, tilt: 12 - 6 * k, head: 0, fov: 40};
+    return {at: P(37.0 + 2.5 * k, 105.5 + 7 * k), dist: 0.95 + 0.45 * k, tilt: 22 - 16 * k, head: 0, fov: 40};
   }
-  if (s === 'station') { const k = ramp(t, CUT_STATION, CUT_PENCIL, (x) => x); return {at: P(37 + 1.5 * k, 104 + 3 * k), dist: 0.75 - 0.08 * k, tilt: 58, head: 0, fov: 40}; }
+  if (s === 'station') { const k = ramp(t, CUT_STATION, CUT_PENCIL, (x) => x); return {at: P(36.5 + 3 * k, 102 + 8 * k), dist: 0.8 - 0.14 * k, tilt: 58, head: 0, fov: 40}; }
   // search: the station's view, then night
   const k = ramp(t, CUT_SEARCH, CUT_END, (x) => x);
-  return {at: P(38.8 + 0.6 * k, 112.5 + 1.5 * k), dist: 0.62 - 0.05 * k, tilt: 16, head: 0, fov: 44};
+  return {at: P(38.4 + 1.6 * k, 110.5 + 5.5 * k), dist: 0.66 - 0.16 * k, tilt: 12 + 14 * k, head: 0, fov: 44};
 };
 // where the sun is overhead: day over China until "What do they see", then night sweeps in from the east
 export const sunLL = (t: number): LL => {
@@ -111,7 +111,7 @@ export const nightLights = (t: number) => (shotAt(t) === 'search' ? 0.2 + 1.2 * 
 
 // search ring path over the station's view (lat/lon it hunts across), with a lock on each stop
 export const SEARCH_STOPS: {ll: LL; t: number; label: string}[] = [
-  {ll: P(40.3, 110.3), t: T.so + 0.1, label: 'river'},
+  {ll: P(39.2, 109.6), t: T.so + 0.1, label: 'wall?'},
   {ll: P(40.1, 113.3), t: T.pick + 0.15, label: 'wall?'},
   {ll: P(40.9, 115.6), t: T.eyes - 0.05, label: 'wall?'},
 ];
@@ -129,18 +129,19 @@ export const wallGlow = (t: number) => {
   if (s === 'thin') return 0.6 * (1 - ramp(t, T.same - 0.1, T.hills + 0.4));
   return 0;
 };
-export const carRun = (t: number) => ramp(t, CUT_THIN, T.made + 0.8, (x) => x);
+export const carRun = (t: number) => ramp(t, CUT_THIN - 0.2, T.wide + 0.2, Easing.bezier(0.2, 0.3, 0.4, 1));   // drives in, parks
 
 // ---------- pencil: camera distance (m), log-space pull back from 25 cm to 400 m
 export const pencilDist = (t: number) => {
-  const k = ramp(t, T.from + 0.15, T.away + 0.2, Easing.bezier(0.5, 0, 0.3, 1));
-  return 0.5 * Math.pow(400 / 0.5, k);
+  // a slow drift while "seeing the wall is like spotting" (the pencil stays big until it is named), then the pull back
+  const a = ramp(t, T.from, T.pencil, (x) => x), k = ramp(t, T.pencil + 0.05, T.away + 0.15, Easing.bezier(0.55, 0, 0.35, 1));
+  return 0.45 * (1 + 0.6 * a) * Math.pow(400 / 0.72, k);
 };
 
 // ---------- overlays (0..1 opacity)
-export const hookTag = (t: number) => fade(t, T.can + 0.15, 0.3, CUT_LONG, 0.2);
+export const hookTag = (t: number) => fade(t, -1, 0.3, CUT_LONG, 0.2);   // full on frame 0 (the cover)
 export const counterOn = (t: number) => fade(t, T.more - 0.1, 0.3, CUT_THIN, 0.15);
-export const rulerOn = (t: number) => fade(t, T.wide - 0.1, 0.3, T.same - 0.1, 0.3);
+export const rulerOn = (t: number) => fade(t, T.wide - 0.1, 0.3, T.made + 0.1, 0.3);
 export const swatchOn = (t: number) => fade(t, T.same - 0.15, 0.3, CUT_STATION, 0.25);
 export const altOn = (t: number) => fade(t, T.four - 0.1, 0.35, CUT_PENCIL, 0.15);
 export const pencilTag = (t: number) => fade(t, T.pencil - 0.1, 0.3, T.fourM + 0.2, 0.3);

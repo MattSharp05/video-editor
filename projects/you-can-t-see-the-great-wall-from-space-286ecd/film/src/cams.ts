@@ -26,7 +26,8 @@ export const orbitSpec = (t: number): CamSpec => {
 // ground: s along the wall (0..1), the side the sun lights
 export const litSide = (L: WallLine, s: number) => (L.at(s).n.dot(SUN) > 0 ? 1 : -1);
 export const heroS = (L: WallLine) => 1440 / L.len;          // the fourth watchtower (towers every 420 m from 180 m)
-export const carS = (L: WallLine, t: number) => (1075 + 64 * TL.carRun(t)) / L.len;
+export const carS = (L: WallLine, t: number) => (1095 + 41 * TL.carRun(t)) / L.len;
+export const RULER_S = 1142.5;   // metres along the wall: the ruler, just ahead of the parked car
 
 export const groundSpec = (L: WallLine, h: (x: number, z: number) => number, t: number): CamSpec => {
   const shot = TL.shotAt(t);
@@ -42,9 +43,10 @@ export const groundSpec = (L: WallLine, h: (x: number, z: number) => number, t: 
     return {pos, look, up, fov: 50 + 6 * k, near: 0.3, far: 70000};
   }
   if (shot === 'thin') {
-    const sc = carS(L, t), c = L.at(sc), sg = litSide(L, sc);
+    // the camera holds beside the wall ahead of the car and pans as the car drives past
+    const sc = carS(L, t), c = L.at(sc), anc = L.at(1150 / L.len), sg = litSide(L, 1150 / L.len);
     const climb = TL.ramp(t, B.made - 0.2, TL.CUT_STATION + 0.2, Easing.bezier(0.55, 0, 0.6, 1));
-    const p0 = c.p.clone().addScaledVector(c.n, 15 * sg).addScaledVector(c.t, 12).add(new THREE.Vector3(0, 6.5, 0));
+    const p0 = anc.p.clone().addScaledVector(anc.n, 15 * sg).add(new THREE.Vector3(0, 6.5, 0));
     const p1 = c.p.clone().addScaledVector(c.n, 420 * sg).addScaledVector(c.t, 260).add(new THREE.Vector3(0, 520, 0));
     const pos = p0.lerp(p1, climb * climb);
     const look = c.p.clone().add(new THREE.Vector3(0, 1.2, 0)).addScaledVector(c.t, 2).lerp(L.at(sc - 120 / L.len).p, climb);
@@ -54,9 +56,9 @@ export const groundSpec = (L: WallLine, h: (x: number, z: number) => number, t: 
   // end: low at the foot of the hero tower, looking up; a slow push and rise
   const sH = heroS(L) + 0, a = L.at(sH), sg = litSide(L, sH);
   const k = TL.ramp(t, TL.CUT_END, TL.DUR_S, (x) => x);
-  const base = a.p.clone().addScaledVector(a.n, (19 - 5 * k) * sg).addScaledVector(a.t, -14 + 3 * k);
-  base.y = h(base.x, base.z) + 1.6 + 1.2 * k;
-  const look = a.p.clone().add(new THREE.Vector3(0, 7 - WALL_H * 0, 0)).addScaledVector(a.t, 10);
+  const base = a.p.clone().addScaledVector(a.n, (34 - 10 * k) * sg).addScaledVector(a.t, -18 + 7 * k);
+  base.y = h(base.x, base.z) + 1.6 + 2.5 * k;
+  const look = a.p.clone().add(new THREE.Vector3(0, 9, 0)).addScaledVector(a.t, 14);
   return {pos: base, look, up, fov: 58, near: 0.3, far: 70000};
 };
 
@@ -64,7 +66,7 @@ export const pencilSpec = (t: number): CamSpec => {
   const d = TL.pencilDist(t);
   const el = (34 + 8 * TL.ramp(t, TL.CUT_PENCIL, TL.CUT_SEARCH, (x) => x)) * D2R, az = (-118 + 14 * TL.ramp(t, TL.CUT_PENCIL, TL.CUT_SEARCH, (x) => x)) * D2R;
   const pos = new THREE.Vector3(Math.cos(el) * Math.cos(az) * d, Math.sin(el) * d + PENCIL_W, Math.cos(el) * Math.sin(az) * d);
-  return {pos, look: new THREE.Vector3(0, PENCIL_W / 2, 0), up: new THREE.Vector3(0, 1, 0), fov: 40, near: Math.max(0.005, d * 0.02), far: 40000};
+  return {pos, look: new THREE.Vector3(0, PENCIL_W / 2, 0), up: new THREE.Vector3(0, 1, 0), fov: 40, near: Math.max(0.02, d * 0.15), far: 40000};
 };
 
 export const applySpec = (cam: THREE.PerspectiveCamera, c: CamSpec, aspect: number) => {

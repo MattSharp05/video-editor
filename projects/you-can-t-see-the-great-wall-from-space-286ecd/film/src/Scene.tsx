@@ -8,8 +8,8 @@ import * as THREE from 'three';
 import {Earth, Stars, Route, Dot, type EarthTex} from './kit/globe';
 import * as TL from './timeline';
 import * as G from './ground';
-import {buildPencil, grassMaterial, patchGrass} from './pencil';
-import {applySpec, groundSpec, orbitSpec, pencilSpec, carS, llv} from './cams';
+import {buildPencil, pencilShadow, grassMaterial, patchGrass} from './pencil';
+import {applySpec, groundSpec, orbitSpec, pencilSpec, carS, llv, heroS, litSide} from './cams';
 
 export type GroundData = {dem: Float32Array; tex: THREE.Texture; L: G.WallLine; h: (x: number, z: number) => number};
 
@@ -23,12 +23,16 @@ const lineOf = (pts: TL.LL[], r = 1.0016) => {
   out.push(llv(pts[pts.length - 1], r)); return out;
 };
 const MAIN_PTS = lineOf(TL.MAIN), BRANCH_PTS = TL.BRANCHES.map((b) => lineOf(b));
+const MAIN_CURVE = new THREE.CatmullRomCurve3(MAIN_PTS.map((p) => p.clone().multiplyScalar(1.001)));
+// light pulses running along the drawn wall (behind the drawing head), so the ribbon itself moves
+const pulses = (t: number) => { const d = TL.wallDraw(t), out: THREE.Vector3[] = [];
+  for (let i = 0; i < 28; i++) { const u = (i / 28 + (t - TL.CUT_LONG) * 0.09) % 1; if (u < d - 0.01) out.push(MAIN_CURVE.getPointAt(u)); } return out; };
 // the station's orbit: a great circle at 400 km through two points over China (51.6 deg inclination near enough)
 const ORBIT_N = new THREE.Vector3().crossVectors(llv({lat: 33, lon: 96}), llv({lat: 45, lon: 122})).normalize();
 const ORBIT_A = llv({lat: 33, lon: 96}).normalize();
 export const issAt = (t: number) => {
   const k = TL.ramp(t, TL.CUT_STATION - 0.5, TL.CUT_PENCIL + 0.5, (x) => x);
-  const ang = 0.13 + 0.1 * k;                     // radians along the orbit from ORBIT_A
+  const ang = 0.08 + 0.2 * k;                     // radians along the orbit from ORBIT_A
   return ORBIT_A.clone().applyAxisAngle(ORBIT_N, ang).multiplyScalar(1 + TL.ISS_ALT);
 };
 const ORBIT_RING = Array.from({length: 361}, (_, i) => ORBIT_A.clone().applyAxisAngle(ORBIT_N, (i / 360) * Math.PI * 2).multiplyScalar(1 + TL.ISS_ALT));
@@ -47,19 +51,20 @@ export const Scene: React.FC<{t: number; fr: number; earth: EarthTex; ground: Gr
     const wall = G.buildWall(ground.L, ground.h, wm); gw.add(wall.grp);
     gw.add(G.buildScrub(ground.L, ground.h));
     const car = G.buildCar(); gw.add(car);
+    const birds = G.buildBirds(); gw.add(birds);
     const sky = G.skyDome(new THREE.Color('#E9CFAE'), new THREE.Color('#5E86B8')); gw.add(sky);
     const sun = new THREE.DirectionalLight(new THREE.Color('#FFE1B5'), 3.2); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4; gw.add(sun, sun.target);
     const hemi = new THREE.HemisphereLight(new THREE.Color('#A9C2E6'), new THREE.Color('#6B5440'), 1.1); gw.add(hemi);
     // pencil world
     const pw = new THREE.Group(); scene.add(pw);
-    const pencil = buildPencil(TL.AMBER); pw.add(pencil);
+    const pencil = buildPencil(TL.AMBER); pw.add(pencil, pencilShadow());
     const field = new THREE.Mesh(new THREE.PlaneGeometry(30000, 30000), patchGrass(grassMaterial())); field.rotation.x = -Math.PI / 2; field.receiveShadow = true; pw.add(field);
     const psky = G.skyDome(new THREE.Color('#DCE6EE'), new THREE.Color('#4F7FBF')); pw.add(psky);
-    const psun = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 3.0); psun.castShadow = true; psun.shadow.mapSize.set(2048, 2048);
+    const psun = new THREE.DirectionalLight(new THREE.Color('#FFF1DC'), 3.0); psun.castShadow = false;
     psun.shadow.bias = -0.0002; pw.add(psun, psun.target);
     const phemi = new THREE.HemisphereLight(new THREE.Color('#BFD4F0'), new THREE.Color('#3E5A2A'), 1.0); pw.add(phemi);
-    return {gw, wm, car, sun, pw, psun, pencil};
+    return {gw, wm, car, birds, sun, pw, psun, pencil};
   }, [gl, scene, ground]);
 
   const cam = camera as THREE.PerspectiveCamera;
@@ -78,6 +83,12 @@ export const Scene: React.FC<{t: number; fr: number; earth: EarthTex; ground: Gr
     W.sun.target.position.copy(focus); W.sun.position.copy(focus).addScaledVector(G.SUN, 2000);
     const sc = W.sun.shadow.camera as THREE.OrthographicCamera; sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.near = 100; sc.far = 4000; sc.updateProjectionMatrix();
     // car along the walkway
+    W.birds.visible = shot === 'end';
+    if (shot === 'end') {
+      const a = ground.L.at(heroS(ground.L)); const sg = litSide(ground.L, heroS(ground.L));
+      const o = a.p.clone().add(new THREE.Vector3(0, 21, 0)).addScaledVector(a.n, 8 * sg).addScaledVector(a.t, -28);
+      G.flyBirds(W.birds, o, a.t, t - TL.CUT_END);
+    }
     W.car.visible = shot === 'thin';
     if (shot === 'thin') {
       const a = ground.L.at(carS(ground.L, t)); W.car.position.copy(a.p).add(new THREE.Vector3(0, 0.03, 0));
@@ -106,7 +117,8 @@ export const Scene: React.FC<{t: number; fr: number; earth: EarthTex; ground: Gr
       <Earth tex={earth} day={1.25} night={TL.nightLights(t)} sun={TL.sunLL(t)} air={1.1} melt={0.6} />
       {shot === 'long' && <>
         <Route points={MAIN_PTS} color={lead} width={0.0042} progress={TL.wallDraw(t)} glow={0.9} head={0.05} />
-        {BRANCH_PTS.map((b, i) => <Route key={i} points={b} color={lead} width={0.0032} progress={TL.branchDraw(t)} glow={0.8} head={0.035} />)}
+        {BRANCH_PTS.map((b, i) => <Route key={i} points={b} color={lead} width={0.0032} progress={TL.branchDraw(t)} glow={0.8} />)}
+        {pulses(t).map((p, i) => <Dot key={i} at={p} size={0.022} color="#FFF1C8" />)}
       </>}
       {shot === 'station' && <>
         <Route points={ORBIT_RING} color={TL.CYAN} width={0.0016} opacity={0.75} glow={0.5} />

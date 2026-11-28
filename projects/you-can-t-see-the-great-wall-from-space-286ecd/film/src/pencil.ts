@@ -19,8 +19,21 @@ export const buildPencil = (amber: string) => {
   const eraser = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 0.98, 0.009, 24), new THREE.MeshStandardMaterial({color: '#E58A8F', roughness: 0.9}));
   eraser.rotation.z = Math.PI / 2; eraser.position.x = -0.0855; g.add(eraser);
   g.position.y = PENCIL_W / 2 + 0.004; g.rotation.y = 0.35;
-  g.traverse((o) => { (o as THREE.Mesh).castShadow = true; });
+  // The pencil sits 4 mm above a 30 km grass plane: depth fights hid it on some frames (v1 frame 625, 648).
+  // Its parts are convex and back-face culled, so it draws after the grass without a depth test.
+  g.traverse((o) => { const m = o as THREE.Mesh; m.castShadow = false; m.frustumCulled = false; m.renderOrder = 10;
+    if (m.material) (m.material as THREE.Material).depthTest = false; });
   return g;
+};
+
+// a soft contact shadow under the pencil (the shadow map landed ~10 cm off at this scale)
+export const pencilShadow = () => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d')!;
+  const gr = x.createRadialGradient(128, 32, 2, 128, 32, 128); gr.addColorStop(0, 'rgba(0,0,0,0.75)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  x.setTransform(1, 0, 0, 0.25, 0, 24); x.fillStyle = gr; x.fillRect(0, -100, 256, 400);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.03), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, depthTest: false}));
+  m.rotation.x = -Math.PI / 2; m.position.set(0.004, 0.0005, 0.004); m.renderOrder = 9; m.frustumCulled = false;
+  const g = new THREE.Group(); g.add(m); g.rotation.y = 0.35; return g;
 };
 
 // mown grass: world-space noise in several octaves (blade streaks up close, mowing stripes and pitch lines far)

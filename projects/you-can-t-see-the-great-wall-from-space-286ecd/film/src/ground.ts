@@ -213,3 +213,29 @@ export const skyDome = (horizon: THREE.Color, zenith: THREE.Color) => new THREE.
       float s = max(dot(normalize(vD), uS), 0.0); c += vec3(1.0, 0.8, 0.55) * (pow(s, 8.0) * 0.35 + pow(s, 400.0) * 2.0);
       gl_FragColor = vec4(c, 1.0); }`,
 }));
+
+// ---------- a loose flock of crows (dark, ~1 m wingspan) for the end shot: wings flap from the frame number
+export const buildBirds = (n = 14) => {
+  const grp = new THREE.Group(), mat = new THREE.MeshBasicMaterial({color: '#1b1714', side: THREE.DoubleSide});
+  const wing = new THREE.BufferGeometry(); wing.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.12, 0, 0, 0.14, 0.55, 0, 0.02], 3));
+  const body = new THREE.SphereGeometry(0.09, 6, 4); body.scale(3, 1, 1);
+  for (let i = 0; i < n; i++) {
+    const b = new THREE.Group(); b.add(new THREE.Mesh(body, mat));
+    const l = new THREE.Mesh(wing, mat), r = new THREE.Mesh(wing, mat); r.scale.x = -1;
+    const wl = new THREE.Group(), wr = new THREE.Group(); wl.add(l); wr.add(r); wl.rotation.y = Math.PI / 2; wr.rotation.y = Math.PI / 2;
+    b.add(wl, wr); b.userData = {wl, wr, ph: random(`bp${i}`) * 6.28, off: new THREE.Vector3((random(`bx${i}`) - 0.5) * 22, (random(`by${i}`) - 0.5) * 9, (random(`bz${i}`) - 0.5) * 16)};
+    grp.add(b);
+  }
+  return grp;
+};
+export const flyBirds = (grp: THREE.Group, origin: THREE.Vector3, dir: THREE.Vector3, t: number) => {
+  const yaw = Math.atan2(-dir.z, dir.x);
+  grp.children.forEach((b, i) => {
+    const u = b.userData as {wl: THREE.Group; wr: THREE.Group; ph: number; off: THREE.Vector3};
+    const p = origin.clone().add(u.off).addScaledVector(dir, 11 * t + 0.4 * Math.sin(t * 2 + i));
+    p.y += 0.6 * Math.sin(t * 1.7 + u.ph);
+    b.position.copy(p); b.rotation.set(0, yaw, 0);
+    const f = Math.sin(t * 13 + u.ph) * 0.7;
+    u.wl.rotation.x = f; u.wr.rotation.x = -f;
+  });
+};
