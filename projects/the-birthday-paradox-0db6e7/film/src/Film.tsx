@@ -56,7 +56,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const {L, pauseA, wallFull, feels, crush, ring, notAbout, buildA, buildB, sweepA, flare, seventy, nn, coin, ask, total} = T;
 
   // ---------- slider (l01 + pause) ----------
-  const sliderO = 1 - span(t, L[1] + 0.1, L[1] + 0.6);
+  const sliderO = 1 - span(t, L[1] - 0.1, L[1] + 0.2);
   const sweep = 0.08 + ez(span(t, 0, 1.6)) * 0.54;
   const wob = t > pauseA ? 0.12 * Math.sin((t - pauseA) * 5.2) * (1 - span(t, L[1] - 0.2, L[1] + 0.3)) : 0;
   const handle = Math.min(0.98, Math.max(0.02, 0.05 + sweep + wob));
@@ -78,12 +78,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const grow = eio(span(t, seventy, seventy + 1.8));
   const back = eio(span(t, coin - 1.0, coin - 0.2));
   const R = lerp(lerp(300, 340, grow), 300, back);
-  const nRing = back > 0 ? 23 : Math.round(lerp(23, 70, grow));
+  const nRing = lerp(lerp(23, 70, grow), 23, back); // continuous: beads slide round as others join or leave
   const beadR = lerp(lerp(17, 11, grow), 17, back);
 
   // spotlight on YOU (l04)
-  const youOn = ez(span(t, L[3] + 0.1, L[3] + 0.5)) * (1 - span(t, notAbout, notAbout + 0.25));
-  const spread = ez(span(t, notAbout, notAbout + 0.6)) * (1 - span(t, buildA, buildA + 0.4));
+  const youOn = ez(span(t, ring + 0.55, ring + 0.95)) * (1 - span(t, T.youOff, T.youOff + 0.25));
+  const spread = ez(span(t, T.youOff, T.youOff + 0.6)) * (1 - span(t, buildA, buildA + 0.4));
 
   // pair build (l05-l06): person p of 23 joins at time pj(p); its lines draw to everyone before it
   const pj = (p: number) => buildA + (buildB - buildA) * Math.pow(p / 22, 0.85);
@@ -108,7 +108,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const askK = ez(span(t, ask, ask + 0.4));
 
   // gauge arc around the ring (shows from the build to the rooms)
-  const gaugeO = span(t, buildA - 0.2, buildA + 0.3) * (1 - rooms);
+  const gaugeO = span(t, buildA - 0.2, buildA + 0.3) * (1 - span(t, coin - 1.0, coin - 0.5));
   const shownP = pNow;
 
   // headline numbers in the band between the captions and the ring
@@ -130,8 +130,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     }
     return ringXY(i, nRing, R, rot);
   };
+  const bob = (i: number, q: number[]) => [q[0] + 2.5 * Math.cos(t * 1.7 + i * 0.9), q[1] + 3.5 * Math.sin(t * 2.2 + i * 1.3)];
   const P23: number[][] = [], PALL: number[][] = [];
-  for (let i = 0; i < 70; i++) { const q = pos(i); PALL.push(q); if (i < 23) P23.push(q); }
+  for (let i = 0; i < 70; i++) { const q = bob(i, pos(i)); PALL.push(q); if (i < 23) P23.push(q); }
 
   if (t >= buildA - 0.1 && rooms < 1) {
     const N = t >= seventy ? 70 : 23;
@@ -140,7 +141,6 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       const at = i < 23 ? pairAt(i, j) : pj70(i) + j * 0.002;
       const k = span(t, at, at + 0.22);
       if (k <= 0) continue;
-      if (back > 0 && i >= 23) continue;
       const [x1, y1] = PALL[i], [x2, y2] = PALL[j];
       const idx = (i * (i - 1)) / 2 + j;
       let o = base * (t > pj(i) + 0.4 || i >= 23 ? 0.75 : 1);
@@ -150,6 +150,13 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         const ping = d >= 0 && d < 14 ? 1 - d / 14 : 0;
         o = 0.22 + 0.7 * ping;
         if (ping > 0) col = HOT;
+      }
+      // the held web: a beam of light turns through it (after 253 lands, and at 70 people)
+      const beamOn = span(t, buildB + 0.3, buildB + 0.8) * (1 - span(t, sweepA - 0.3, sweepA)) + span(t, nn - 0.2, nn + 0.4) * (1 - span(t, coin - 1.0, coin - 0.6));
+      if (beamOn > 0) {
+        const ang = Math.atan2((y1 + y2) / 2 - CY, (x1 + x2) / 2 - CX);
+        const beam = Math.max(0, Math.cos(ang - t * 2.4)); o *= 1 + beamOn * (1.6 * Math.pow(beam, 6) - 0.35);
+        if (beam > 0.9) col = HOT;
       }
       const isMatch = (i === MATCH_B && j === MATCH_A);
       if (isMatch && flareK > 0) { o = lerp(o, 1, flareK); col = HOT; }
@@ -165,6 +172,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   return (
     <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
       <Audio src={staticFile('mix.wav')} />
+      <AbsoluteFill style={{transform: `translate(${5 * Math.sin(t * 0.41)}px, ${8 * Math.sin(t * 0.33)}px) scale(${1.02 + 0.02 * Math.sin(t * 0.5)})`}}>
       <svg width={W} height={1920} style={{position: 'absolute'}}>
         <defs>
           <radialGradient id="bead" cx="0.38" cy="0.32" r="0.75">
@@ -176,6 +184,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2e20" /><stop offset="1" stopColor="#231b12" /></linearGradient>
         </defs>
         <rect width={W} height={1920} fill="url(#stage)" />
+        {/* warm dust drifting through the stage light: the room's own life */}
+        {Array.from({length: 60}, (_, k) => {
+          const z = 0.4 + random('dz' + k) * 0.9, x = ((random('dx' + k) * (W + 100) + t * (8 + 14 * z) * (random('ds' + k) > 0.5 ? 1 : -1)) % (W + 100) + W + 100) % (W + 100) - 50;
+          const y = ((random('dy' + k) * 2000 - t * 22 * z) % 2000 + 2000) % 2000 - 40;
+          return <circle key={'m' + k} cx={x} cy={y} r={1.2 + 2.6 * z} fill="#FFD28A" opacity={(0.08 + 0.22 * z) * (0.6 + 0.4 * Math.sin(t * 2 + k))} />;
+        })}
         {/* background world: a huge dim calendar drifting up */}
         <g opacity={0.07}>
           {Array.from({length: 13 * 22}, (_, k) => {
@@ -197,11 +211,11 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           {Array.from({length: 365}, (_, d) => {
             const k = wallIn(d); if (k <= 0) return null;
             const [x, y] = tileXY(d);
-            const hit = DAYS.slice(0, landed).includes(d);
-            const isM = d === DAYS[MATCH_A];
+            const hit = toRing < 0.5 && DAYS.slice(0, landed).includes(d);
+            const isM = toRing < 0.5 && d === DAYS[MATCH_A];
             return <rect key={d} x={x - (TS / 2) * k} y={y - (TS / 2) * k} width={TS * k} height={TS * k} rx={5}
               fill={isM && matchLit > 0 ? HOT : hit ? '#5c4320' : 'url(#tile)'} stroke={isM && matchLit > 0 ? HOT : '#4a3a26'} strokeWidth={1.2}
-              opacity={isM && matchLit > 0 ? 0.5 + 0.5 * matchLit : 1} />;
+              opacity={isM && matchLit > 0 ? 0.5 + 0.5 * matchLit : 0.72 + 0.28 * Math.max(0, Math.sin((d % COLS) * 0.35 + Math.floor(d / COLS) * 0.25 - t * 4))} />;
           })}
         </g>}
         {/* beads landing on their birthdays (l02-l03) */}
@@ -228,13 +242,16 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         {youOn > 0 && <circle cx={P23[0][0]} cy={P23[0][1]} r={150} fill="url(#spot)" opacity={youOn} />}
 
         <g transform={`translate(${lerp(0, 420 - CX * (64 / 300), rooms)} ${lerp(0, 1140 - CY * (64 / 300), rooms)}) scale(${lerp(1, 64 / 300, rooms)})`}>
+        {/* ripples of light on the landings: 253 drawn, the match, 99.9% */}
+        {[buildB, flare, nn].map((at, k) => { const q = span(t, at, at + 1.0); if (q <= 0 || q >= 1) return null;
+          return <circle key={'rp' + k} cx={CX} cy={CY} r={lerp(40, R + 160, ez(q))} fill="none" stroke={HOT} strokeWidth={lerp(14, 1, q)} strokeOpacity={0.8 * (1 - q)} />; })}
         {/* pair lines */}
         <g opacity={ringOpacity}>{lines}</g>
 
         {/* beads on the ring */}
         {toRing > 0 && rooms < 1 && <g opacity={1 - rooms * rooms}>
-          {PALL.slice(0, t >= seventy ? 70 : 23).map(([x, y], i) => {
-            if (i >= 23 && (t < pj70(i) - 0.5 || back >= 1)) return null;
+          {PALL.slice(0, 70).map(([x, y], i) => {
+            if (i >= 23 && (t < pj70(i) - 0.5 || back >= 1 || t < seventy)) return null;
             const joined = t < buildA - 0.2 ? 1 : i === 0 || t >= pj(i) ? 1 : 0.45;
             const hot = (i === MATCH_A || i === MATCH_B) ? flareK : 0;
             const just = i < 23 && t >= pj(i) && t < pj(i) + 0.35 && t > buildA ? 1 - (t - pj(i)) / 0.35 : 0;
@@ -268,9 +285,10 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* l01: the guess */}
       {sliderO > 0 && <>
         <Big y={CY + 100} size={44} color="#bfa57c" o={sliderO} ls={2} weight={700}>1{' '.repeat(30)}365</Big>
-        <Big y={CY - 120} size={64} color={HOT} o={sliderO} glow>{handleN}</Big>
+        <Big y={CY - 120} size={64} color={HOT} o={sliderO} glow>{handleN}<span style={{fontSize: 34, letterSpacing: 2, color: '#d9c39c'}}> people</span></Big>
         <Big y={headY} size={150} color={GOLD} o={sliderO} s={1 + 0.06 * Math.sin(t * 6) * (inPause ? 1 : 0)} glow>?</Big>
       </>}
+      <Big y={CY + 230} size={54} color="#fff" ls={1} o={sliderO}>How many people until<br />two share a birthday?</Big>
       {inPause && <Big y={headY + 175} size={46} color="#fff" o={ez(span(t, pauseA - 0.1, pauseA + 0.2)) * (1 - span(t, L[1] - 0.1, L[1] + 0.2))} ls={6} weight={800}>PAUSE &amp; GUESS</Big>}
       {inPause && <svg width={W} height={1920} style={{position: 'absolute'}} opacity={1 - span(t, L[1] - 0.1, L[1] + 0.2)}>
         <circle cx={CX} cy={headY - 2} r={120} fill="none" stroke={GOLD} strokeWidth={8} strokeOpacity={0.9}
@@ -279,25 +297,26 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* l02: 365 days, feels like 180 */}
       <Big y={headY - 20} size={120} color={HOT} glow o={ez(span(t, L[1] + 0.2, L[1] + 0.5)) * (1 - span(t, feels + 0.2, feels + 0.45))}>
         {Math.round(365 * ez(span(t, L[1] + 0.1, wallFull)))}<span style={{fontSize: 54, letterSpacing: 4}}> DAYS</span></Big>
-      <Big y={headY - 20} size={110} color={MYTH} o={ez(span(t, feels + 0.7, feels + 1.0)) * (1 - span(t, crush - 0.05, crush + 0.1))}
+      <Big y={headY - 20} size={110} color={MYTH} o={ez(span(t, feels + 0.45, feels + 0.75)) * (1 - span(t, crush - 0.05, crush + 0.1))}
         s={1 - 0.5 * ez(span(t, crush - 0.15, crush))}>~180 people?</Big>
       {/* l03: just 23 */}
-      <Big y={headY - 40} size={190} color={GOLD} glow o={ez(span(t, crush, crush + 0.15)) * (1 - span(t, L[3] - 0.2, L[3] + 0.2))}
+      <Big y={headY - 40} size={190} color={GOLD} glow o={ez(span(t, crush, crush + 0.15)) * (1 - span(t, ring + 0.7, ring + 1.0))}
         s={lerp(1.5, 1, ez(span(t, crush, crush + 0.3)))}>23</Big>
-      <Big y={headY + 100} size={46} color="#fff" ls={1} weight={700} o={ez(span(t, crush + 0.3, crush + 0.6)) * (1 - span(t, L[3] - 0.2, L[3] + 0.2))}>
+      <Big y={headY + 105} size={50} color="#fff" ls={1} weight={800} o={ez(span(t, crush + 0.1, crush + 0.35)) * (1 - span(t, ring + 0.7, ring + 1.0))}>
         people = <span style={{color: GOLD}}>50.7%</span> chance of a match</Big>
       {matchLit > 0 && toRing < 1 && (() => { const [x, y] = tileXY(DAYS[MATCH_A]); return <div style={{position: 'absolute', left: Math.min(x - 130, W - 330), top: y + 40, width: 260, textAlign: 'center',
         fontFamily: SANS, fontWeight: 800, fontSize: 36, opacity: matchLit * (1 - toRing)}}><span style={{background: HOT, color: INK, borderRadius: 12, padding: '4px 14px'}}>SAME DAY!</span></div>; })()}
       {/* l04: YOU tag */}
       {youOn > 0 && <div style={{position: 'absolute', left: P23[0][0] - 100, width: 200, top: P23[0][1] + 30, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: 4, color: HOT, opacity: youOn, textShadow: '0 0 30px rgba(255,181,71,0.6)'}}>YOU</div>}
-      {/* l05-l06: pairs counter */}
-      <Big y={headY - 30} size={170} color={HOT} glow o={span(t, buildA, buildA + 0.3) * (1 - span(t, seventy - 0.1, seventy + 0.2))}
-        s={1 + 0.08 * (t > buildB && t < buildB + 0.4 ? 1 - (t - buildB) / 0.4 : 0)}>{pairs}</Big>
-      <Big y={headY + 95} size={46} color="#fff" ls={6} weight={800} o={span(t, buildA, buildA + 0.3) * (1 - span(t, seventy - 0.1, seventy + 0.2))}>
-        PAIRS <span style={{color: '#bfa57c', fontWeight: 700}}>· {people} PEOPLE</span></Big>
+      {/* l05-l08: pairs counter, one header for 23 and 70 people */}
+      <Big y={headY - 70} size={150} color={HOT} glow o={span(t, buildA, buildA + 0.3) * (1 - span(t, coin - 1.0, coin - 0.6))}
+        s={1 + 0.08 * (t > buildB && t < buildB + 0.4 ? 1 - (t - buildB) / 0.4 : 0)}>{pairs.toLocaleString('en-US')}</Big>
+      <Big y={headY + 35} size={44} color="#fff" ls={6} weight={800} o={span(t, buildA, buildA + 0.3) * (1 - span(t, coin - 1.0, coin - 0.6))}>
+        PAIRS <span style={{color: '#d9c39c', fontWeight: 700}}>· {people} PEOPLE</span></Big>
       {/* gauge label */}
-      <Big y={CY + 3} size={64} color={GOLD} glow o={gaugeO * span(t, buildA + 0.3, buildA + 0.8) * (1 - span(t, seventy + 0.1, seventy + 0.4)) * (1 - flareK * 0.85)}>
+      <Big y={CY + 3} size={64} color={GOLD} glow o={gaugeO * span(t, buildA + 0.3, buildA + 0.8) * (1 - span(t, seventy + 0.1, seventy + 0.4)) * (1 - flareK * 0.85) * (1 - span(t, sweepA, sweepA + 0.2) * (1 - span(t, flare - 0.2, flare)))}>
         {(shownP * 100).toFixed(1)}%</Big>
+      <Big y={CY + 3} size={40} color={HOT} ls={2} o={span(t, sweepA + 0.1, sweepA + 0.3) * (1 - span(t, flare - 0.25, flare - 0.05))}>each pair:<br />same birthday?</Big>
       {/* l07: matching date tags */}
       {flareK > 0 && [MATCH_A, MATCH_B].map((i) => {
         const [x, y] = P23[i]; const out = x > CX ? 1 : -1;
@@ -307,18 +326,16 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       })}
       {flareK > 0 && <Big y={CY} size={58} color={HOT} glow o={flareK} ls={4}>MATCH!</Big>}
       {/* l08: 70 people */}
-      <Big y={headY - 70} size={150} color={HOT} glow o={span(t, seventy, seventy + 0.3) * (1 - span(t, coin - 1.0, coin - 0.6))}>{pairs.toLocaleString('en-US')}</Big>
-      <Big y={headY + 35} size={44} color="#fff" ls={6} weight={800} o={span(t, seventy, seventy + 0.3) * (1 - span(t, coin - 1.0, coin - 0.6))}>
-        PAIRS <span style={{color: '#bfa57c', fontWeight: 700}}>· {people} PEOPLE</span></Big>
       <Big y={CY + 3} size={lerp(64, 96, ez(span(t, nn, nn + 0.4)))} color={HOT} glow o={span(t, seventy + 0.3, seventy + 0.6) * (1 - span(t, coin - 1.0, coin - 0.6))}>
         {(shownP * 100).toFixed(1)}%</Big>
       {/* l09: rooms */}
-      <Big y={headY - 50} size={58} color="#fff" ls={3} weight={800} o={rooms * (1 - span(t, coin + 0.4, coin + 0.6))}>
+      <Big y={headY - 50} size={58} color="#fff" ls={3} weight={800} o={span(t, coin - 0.4, coin - 0.1) * (1 - span(t, coin + 0.4, coin + 0.6))}>
         20 ROOMS OF 23 PEOPLE</Big>
       <Big y={headY - 50} size={58} color={HOT} glow ls={3} o={ez(span(t, coin + 0.6, coin + 0.9)) * (1 - span(t, ask - 0.15, ask + 0.1))}>ABOUT HALF HAVE A MATCH</Big>
       <Big y={headY - 105} size={110} color={GOLD} glow ls={2} o={askK} s={lerp(0.8, 1, askK)}>ASK AROUND</Big>
-      <Big y={headY - 15} size={38} color="#d9c39c" ls={2} weight={700} o={ez(span(t, ask + 0.3, ask + 0.7))}>1 in 2 rooms of 23 has a shared birthday</Big>
+      <Big y={headY - 10} size={44} color="#fff" ls={1} weight={800} o={ez(span(t, ask + 0.3, ask + 0.7))}>1 in 2 rooms of 23 has a shared birthday</Big>
 
+      </AbsoluteFill>
       {captions && <Captions t={t} words={words} lines={T.captions} accent={GOLD} font={SANS} scrim="12,8,4" />}
     </AbsoluteFill>
   );

@@ -15,6 +15,7 @@ export const T = {
   crush: cue('23.'),                               // "~180?" crushes into 23
   ring: L[3] - 0.45,                               // beads leave their days for the ring
   notAbout: cue('not'),
+  youOff: WS.find((x) => x.w === 'birthday.')!.e - 0.1, // spotlight on YOU snaps off as "your birthday" ends
   buildA: L[4],                                    // "It's about every pair": the pairs build
   buildB: cue('253') + 0.3,                        // all 253 drawn
   sweepA: L[6],                                    // "Every pair is one more chance": each line checked
