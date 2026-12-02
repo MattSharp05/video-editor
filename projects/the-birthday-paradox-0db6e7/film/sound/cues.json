@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0.05,
+  "note": "slider bead appears",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 2.65,
+  "note": "pause-and-guess timer drains",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 4.27,
+  "note": "slider opens into the wall of 365 days",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 4.62,
+  "note": "tiles fill in",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 6.77,
+  "note": "first bead lands on its day",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.7,
+  "note": "more beads land",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 10.19,
+  "note": "two beads on one day: match lights",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 10.44,
+  "note": "~180 crushes into 23",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 11.17,
+  "note": "beads fly into the ring",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 12.72,
+  "note": "spotlight on YOU snaps off",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 14.1,
+  "note": "pair lines draw, one bead at a time",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 17.69,
+  "note": "counter lands on 253",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 19.57,
+  "note": "sweep checks every pair",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 21.3,
+  "note": "one pair flares: MATCH",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 22.28,
+  "note": "47 more beads pour in",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 22.58,
+  "note": "2,415 pair lines",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 23.76,
+  "note": "gauge slams to 99.9%",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 26.49,
+  "note": "pull back to 20 rooms",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 27.59,
+  "note": "rooms light (first)",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.89,
+  "note": "rooms light (middle)",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 28.19,
+  "note": "rooms light (last)",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.92,
+  "note": "ASK AROUND",
+  "src": "glass-ting.flac"
+ }
+]
