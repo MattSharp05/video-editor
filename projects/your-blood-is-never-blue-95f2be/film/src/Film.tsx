@@ -67,26 +67,34 @@ const Oxygen: React.FC<{t: number}> = ({t}) => {
     </div>
   );
 };
-// light coming back out of the skin, measured as the scan bar crosses
+// light coming back out of the skin: over plain skin vs over the vein, side by side
 const Meters: React.FC<{t: number}> = ({t}) => {
   const s = stateAt(t);
   if (s.scan <= 0.01) return null;
-  const ov = Math.min(1, Math.max(0, (0.2 - Math.abs(s.scanZ)) / 0.12));
-  const red = 0.92 - 0.38 * ov, blue = 0.5 - 0.04 * ov;
-  const row = (label: string, v: number, col: string) => (
-    <div style={{display: 'flex', alignItems: 'center', gap: 20, height: 84}}>
-      <div style={{width: 230, font: `800 42px ${SANS}`, color: col, textAlign: 'right', letterSpacing: 1}}>{label}</div>
-      <div style={{width: 520, height: 40, borderRadius: 20, background: 'rgba(255,255,255,0.08)', border: '2px solid rgba(255,255,255,0.18)', overflow: 'hidden'}}>
-        <div style={{width: `${v * 100}%`, height: '100%', background: col, borderRadius: 20, boxShadow: `0 0 20px ${col}`}} />
-      </div>
+  const drop = ramp(t, T.less - 0.1, T.less + 0.5);
+  const bar = (v: number, col: string) => (
+    <div style={{width: 300, height: 34, borderRadius: 17, background: 'rgba(255,255,255,0.1)', border: '2px solid rgba(255,255,255,0.2)', overflow: 'hidden'}}>
+      <div style={{width: `${v * 100}%`, height: '100%', background: col, borderRadius: 17, boxShadow: `0 0 16px ${col}`}} />
     </div>
   );
+  const col = (title: string, red: number, blue: number, swatch: string) => (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12}}>
+      <div style={{font: `800 40px ${SANS}`, color: '#F2E6D8', letterSpacing: 2}}>{title}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 12}}><div style={{width: 90, font: `800 32px ${SANS}`, color: REDLIGHT, textAlign: 'right'}}>RED</div>{bar(red, REDLIGHT)}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 12}}><div style={{width: 90, font: `800 32px ${SANS}`, color: BLUE, textAlign: 'right'}}>BLUE</div>{bar(blue, BLUE)}</div>
+      <div style={{width: 150, height: 54, borderRadius: 14, background: swatch, border: '2px solid rgba(255,255,255,0.35)', marginTop: 4}} />
+    </div>
+  );
+  const vein = `rgb(${Math.round(200 - 70 * drop)},${Math.round(150 - 20 * drop)},${Math.round(130 + 15 * drop)})`;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1250, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: s.scan,
-      padding: '22px 0', background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.6), rgba(0,0,0,0) 72%)'}}>
-      <div style={{font: `700 38px ${SANS}`, color: '#E9E2DA', letterSpacing: 3, marginBottom: 6}}>LIGHT COMING BACK {ov > 0.5 ? '· OVER THE VEIN' : '· OVER SKIN'}</div>
-      {row('RED', red, REDLIGHT)}
-      {row('BLUE', blue, BLUE)}
+    <div style={{position: 'absolute', left: 40, right: 40, top: 1150, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: s.scan,
+      padding: '26px 10px', borderRadius: 36, background: 'rgba(10,6,5,0.82)', border: '2px solid rgba(255,179,71,0.35)'}}>
+      <div style={{font: `800 38px ${SANS}`, color: AMBER, letterSpacing: 3}}>LIGHT COMING BACK OUT</div>
+      <div style={{display: 'flex', gap: 30}}>
+        {col('OVER SKIN', 0.9, 0.5, 'rgb(200,150,130)')}
+        {col('OVER A VEIN', 0.9 - 0.36 * drop, 0.5 - 0.04 * drop, vein)}
+      </div>
+      <div style={{font: `800 46px ${SANS}`, color: '#fff', letterSpacing: 2, opacity: ramp(t, T.eye - 0.2, T.eye + 0.2)}}>LESS RED → LOOKS <span style={{color: BLUE}}>BLUE</span></div>
     </div>
   );
 };
@@ -105,16 +113,16 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           </ThreeCanvas>
         </AbsoluteFill>
       </Finish>
-      <Tag t={t} p={veinTop} o={ramp(t, 0.1, 0.5) * (1 - ramp(t, T.never + 0.2, T.never + 0.5))} text="LOOKS BLUE" color={BLUE} dx={-80} dy={-330} />
+      <Tag t={t} p={veinTop} o={ramp(t, 0.1, 0.5) * (1 - ramp(t, T.never + 0.2, T.never + 0.5))} text="LOOKS BLUE" color={BLUE} dx={-120} dy={300} />
       <Tag t={t} p={veinEnd} o={ramp(t, T.never + 0.7, T.never + 1.0) * (1 - ramp(t, T.myth, T.myth + 0.3))} text="IS RED" color={RED} dx={-80} dy={330} />
-      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.myth + 0.8, T.myth + 1.1) * (1 - ramp(t, T.air - 0.05, T.air + 0.1))} text="BLUE INSIDE?" color={BLUE} dx={170} dy={-150} />
-      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.air + 0.1, T.air + 0.4) * (1 - ramp(t, T.nope - 0.1, T.nope + 0.2))} text="RED IN AIR?" color={RED} dx={170} dy={-150} />
+      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.myth + 0.8, T.myth + 1.1) * (1 - ramp(t, T.air - 0.05, T.air + 0.1))} text="BLUE INSIDE?" color={BLUE} dx={-150} dy={240} />
+      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.air + 0.1, T.air + 0.4) * (1 - ramp(t, T.nope - 0.1, T.nope + 0.2))} text="RED IN AIR?" color={RED} dx={-150} dy={240} />
       <Card o={ramp(t, T.myth, T.myth + 0.3) * (1 - ramp(t, T.nope + 0.5, T.nope + 0.8))} text="THE MYTH" color={GREY} strike={ramp(t, T.nope, T.nope + 0.3)} />
       <Card o={ramp(t, T.whole + 0.2, T.whole + 0.5) * (1 - ramp(t, T.full - 0.3, T.full))} text="INSIDE A VEIN" color={RED} />
       <Oxygen t={t} />
-      <Tag t={t} p={V(ARM.x1, 0.2, -0.55)} o={ramp(t, T.red, T.red + 0.3) * (1 - ramp(t, T.blue - 0.2, T.blue + 0.1))} text="RED LIGHT" color={REDLIGHT} dx={0} dy={330} />
+      <Card o={ramp(t, T.red - 0.1, T.red + 0.2) * (1 - ramp(t, T.blue - 0.3, T.blue))} text="RED LIGHT: GOES DEEP" color={REDLIGHT} y={1500} />
+      <Card o={ramp(t, T.blue - 0.1, T.blue + 0.2) * (1 - ramp(t, T.above - 0.4, T.above - 0.1))} text="BLUE LIGHT: STAYS SHALLOW" color={BLUE} y={1500} />
       <Tag t={t} p={veinEnd} o={ramp(t, T.soaks, T.soaks + 0.3) * (1 - ramp(t, T.blue - 0.2, T.blue + 0.1))} text="SOAKED UP" color={RED} dx={170} dy={-250} />
-      <Tag t={t} p={V(ARM.x1, ARM.ry * 0.93, 0.4)} o={ramp(t, T.blue, T.blue + 0.3) * (1 - ramp(t, T.above - 0.2, T.above + 0.1))} text="BLUE LIGHT" color={BLUE} dx={-60} dy={-360} />
       <Meters t={t} />
       <Tag t={t} p={V(1.4, VEIN.y + VEIN.r, 0)} o={ramp(t, T.every + 0.6, T.every + 0.9)} text="STILL RED" color={RED} dx={-40} dy={300} />
       <div style={{position: 'absolute', left: 540, top: 1500, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * ramp(t, T.busted - 0.1, T.busted + 0.3)})`,

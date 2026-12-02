@@ -5,18 +5,8 @@
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 2.09,
-  "note": "IS RED: the vein shows red",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 3.2,
-  "note": "blue drop swells out of the skin",
-  "src": "bubbles-burst.flac"
- },
- {
   "t": 4.88,
-  "note": "drop flips red in air (puff ring)",
+  "note": "drop flips red in air",
   "src": "pop-soft.flac"
  },
  {
@@ -36,17 +26,7 @@
  },
  {
   "t": 9.03,
-  "note": "O2 docks",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 9.33,
-  "note": "O2 docks",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 9.63,
-  "note": "O2 docks: 100%",
+  "note": "O2 docks on every cell",
   "src": "pop-soft.flac"
  },
  {
@@ -70,24 +50,9 @@
   "src": "electrical-hum.flac"
  },
  {
-  "t": 22.37,
-  "note": "the vein soaks up red light",
-  "src": "impact-deep.flac"
- },
- {
   "t": 25.66,
   "note": "blue bounces back out",
   "src": "glass-ting.flac"
- },
- {
-  "t": 28.2,
-  "note": "scan bar starts across the skin",
-  "src": "servo-arm.flac"
- },
- {
-  "t": 30.58,
-  "note": "line tints blue-grey",
-  "src": "relay-click.flac"
  },
  {
   "t": 33.18,
@@ -96,7 +61,7 @@
  },
  {
   "t": 34.9,
-  "note": "MYTH BUSTED",
+  "note": "MYTH BUSTED appears",
   "src": "rubber-stamp.flac"
  }
 ]

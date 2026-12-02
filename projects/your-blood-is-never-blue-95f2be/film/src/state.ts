@@ -18,7 +18,7 @@ export const stateAt = (t: number) => {
   const blueL = on(T.blue - 0.1, 0.4) * off(T.eye + 0.6, 0.6);
   const soak = on(T.soaks - 0.2, 0.3);
   // the comparison: a scan bar crosses the top of the arm (z from +0.9 to -0.9)
-  const scan = on(T.above - 0.1, 0.3) * off(T.every - 0.2, 0.4);
+  const scan = on(T.above - 0.3, 0.3) * off(T.every - 0.3, 0.3);
   const scanZ = 0.9 - 0.9 * ramp(t, T.above + 0.1, T.less + 0.3);   // stops over the vein
   const tint = 1 + 0.35 * on(T.eye - 0.1, 0.5) * off(T.every + 0.3, 0.6);
   // the payoff: the skin over the vein clears to show red

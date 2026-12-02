@@ -189,7 +189,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   // uniforms
   skin.u.uTint.value = s.tint; skin.u.uReveal.value = s.reveal; skin.u.uScan.value = s.scan; skin.u.uScanZ.value = s.scanZ;
   const blood = new THREE.Color('#9a1019').lerp(new THREE.Color('#d61c27'), s.bright).lerp(new THREE.Color('#5c0810'), s.dark);
-  face.u.uBlood.value.copy(blood); face.u.uSoak.value = s.soak * s.redL; face.u.uT.value = t;
+  face.u.uBlood.value.copy(blood); face.u.uSoak.value = 0; face.u.uT.value = t;
   cellMat.color.copy(blood);
   // cells flow toward the cut end (toward the heart in this story), tumbling
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
@@ -234,6 +234,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <cylinderGeometry args={[VEIN.r, VEIN.r, ARM.x1 - ARM.x0 - 0.01, 48, 1, true]} />
         <meshPhysicalMaterial color={blood} roughness={0.35} clearcoat={0.6} side={THREE.DoubleSide} envMap={env} envMapIntensity={0.3} emissive={new THREE.Color('#3a0306')} emissiveIntensity={0.6} />
       </mesh>
+      <mesh position={[CELL_X0 - 0.05, VEIN.y, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <circleGeometry args={[VEIN.r, 48]} />
+        <meshBasicMaterial color={new THREE.Color('#ff5a3c').lerp(new THREE.Color('#8a1a14'), s.dark).multiplyScalar(1.1)} toneMapped={false} />
+      </mesh>
       <primitive object={cellMesh} />
       <primitive object={o2Mesh} />
       {/* the myth's drop */}
@@ -243,7 +247,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
           <meshPhysicalMaterial color={dropC} roughness={0.06} clearcoat={1} clearcoatRoughness={0.03} envMap={env} envMapIntensity={1.0} />
         </mesh>
       )}
-      {s.puff > 0.01 && s.puff < 0.99 && s.drop > 0.3 && (
+      {false && (
         <mesh position={[2.0, dropY, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.2 + 0.5 * s.puff, 0.01, 8, 64]} />
           <meshBasicMaterial color="#e8eef5" transparent opacity={0.7 * (1 - s.puff)} depthWrite={false} />
