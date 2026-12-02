@@ -36,3 +36,15 @@ post_at 2026-12-02 23:00 UTC, approval auto, STEP=all, one session). Account @st
   coral ring = injury. Words WALK/TALK/READ amber leaders; MOVE/SEE/TALK coral, struck.
 - Sound: `film/sound/mix.py` (CC0 cstack library + VO + Envision ducked), 23 cues.
 - Caption: `caption.md`.
+
+## Checks (2026-12-02)
+- Fact-check: fresh agent, 6 rewordings applied before the VO (see Steps). No wrong claims.
+- Mute test, stills pass (fresh judge): scan ring, sleep and injury (read as a heart) unclear -> added cards
+  BRAIN SCAN / ASLEEP / SMALL INJURY and a crisp crack-in-a-ring lesion marker.
+- Motion check: quarter-scale preview skipped (slot at 23:00 UTC); run on the first full cut instead with
+  mc_readout: median 16.5 movers/s (bar medians 11-24.5); <6 movers at 0-5 s and 21-22 s -> wider camera arc in the
+  hook, slower grey-over at 20-21 s.
+- Flicker scan: steps only at 2.7 s (brain floods on "not even close") and 3.4-3.5 s (back to the myth), both events.
+- Mute test on the first full cut (fresh judge): main idea gets across muted; fixes applied: brain framed below the
+  caption band, smooth orange->grey at 20 s, ending card "BUSTED / the 10% myth", frame 0 shows the lit 10% and card.
+- Final render v2 (full re-render with those fixes).

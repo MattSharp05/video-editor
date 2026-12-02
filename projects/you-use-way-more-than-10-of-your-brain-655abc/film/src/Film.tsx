@@ -99,7 +99,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const fr = useCurrentFrame(), t = fr / FPS;
   const geo = useBrain();
   const s = stateAt(t);
-  const tenO = ramp(t, 0.15, 0.45) * (1 - ramp(t, T.myth - 0.3, T.myth));
+  const tenO = 1 * (1 - ramp(t, T.myth - 0.3, T.myth));
   const tenStrike = ramp(t, T.tenEnd, T.tenEnd + 0.35);
   const ninetyO = ramp(t, T.ninety - 0.1, T.ninety + 0.3) * (1 - ramp(t, T.scan - 0.2, T.scan + 0.1));
   const fade = ramp(t, DUR_S - 0.5, DUR_S);
@@ -131,13 +131,14 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           dx={[170, -140, 140][i]} dy={[-60, 220, 220][i]} strike={ramp(t, d.at + 0.25, d.at + 0.55)} />
       ))}
       {/* the hypothetical hit on the "idle" 90%: nothing happens */}
-      <Tag t={t} p={DMG[0].c} o={s.mythSpot} text="…nothing?" color={GREY} dx={170} dy={-60} />
+      <Tag t={t} p={DMG[0].c} o={s.mythSpot} text="…no change?" color={GREY} dx={170} dy={60} />
       {DMG.map((d, i) => <Lesion key={'l' + d.label} t={t} p={d.c} o={s.dmg[i]} />)}
       <Lesion t={t} p={DMG[0].c} o={s.mythSpot} />
       <Card o={ramp(t, T.scan, T.scan + 0.3) * (1 - ramp(t, T.walk - 0.3, T.walk))} text="BRAIN SCAN" color="#FFE2B0" />
       <Card o={ramp(t, T.sleep, T.sleep + 0.4) * (1 - ramp(t, T.ifNot - 0.3, T.ifNot))} text="☾  ASLEEP" color="#AFC0FF" />
       <Card o={ramp(t, T.injury2 - 0.2, T.injury2 + 0.2) * (1 - ramp(t, T.weight - 0.3, T.weight))} text="SMALL INJURY" color={CORAL} />
       <Bars t={t} />
+      <Big x={540} y={1400} o={ramp(t, T.idle - 0.3, T.idle + 0.2)} color={AMBER} size={92} sub="the 10% myth">BUSTED</Big>
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="10,7,4" />}
       <AbsoluteFill style={{background: '#000', opacity: fade}} />
       <Audio src={staticFile('mix.wav')} />

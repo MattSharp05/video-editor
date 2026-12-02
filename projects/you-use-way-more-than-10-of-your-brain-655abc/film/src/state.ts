@@ -17,17 +17,17 @@ export const stateAt = (t: number) => {
   const on = (a: number, d = 0.35) => ramp(t, a, a + d);
   const off = (a: number, d = 0.4) => 1 - ramp(t, a, a + d);
   // hook: only the front 10% glows, then the whole brain floods on "not even close"
-  const sliver = Math.max(on(0, 0.4) * off(T.scan, 0.6), on(T.ifNot + 0.3, 0.5) * off(T.lots, 0.4));
+  const sliver = Math.max(off(T.scan, 0.6), on(T.ifNot + 0.3, 0.5) * off(T.lots, 0.4));
   const flood = on(T.tenEnd, 0.6) * off(T.myth - 0.15, 0.35);
   // myth: the other 90% greys out
-  const grey = on(T.myth + 0.2, 0.6) * off(T.scan + 0.3, 0.8) + on(T.ifNot + 0.3, 0.5) * off(T.lots, 0.4);
+  const grey = on(T.myth + 0.2, 0.6) * off(T.scan + 0.3, 0.8) + on(T.ifNot + 0.1, 1.0) * off(T.lots, 0.4);
   const scanY = 1.1 - 2.2 * ramp(t, T.scan + 0.1, T.walk - 0.1);
   const scanL = on(T.scan, 0.2) * off(T.walk + 0.3, 0.6);
   const ring = on(T.scan, 0.2) * off(T.walk - 0.15, 0.25);
   const reg = [on(T.walk - 0.05, 0.3), on(T.talk - 0.05, 0.3), on(T.read - 0.05, 0.3)].map((x) => x * off(T.sleep, 0.8) * 1);
   // more and more jobs: noise fill grows to almost everything
   const fill = 0.15 + 0.9 * ramp(t, T.jobs + 0.4, T.lights + 0.5);
-  const fillL = on(T.jobs + 0.3, 0.4) * off(T.ifNot + 0.2, 0.5) * (1 - 0.45 * on(T.sleep, 0.8)) + on(T.lots, 0.5);
+  const fillL = on(T.jobs + 0.3, 0.4) * off(T.ifNot - 0.1, 1.1) * (1 - 0.45 * on(T.sleep, 0.8)) + on(T.lots, 0.5);
   const night = on(T.sleep - 0.1, 0.8) * off(T.ifNot, 0.8);
   const wave = (((t - T.sleep) / 1.3) % 1) * 2.6 - 1.3; // a slow wave front to back, repeating
   const waveL = night;
