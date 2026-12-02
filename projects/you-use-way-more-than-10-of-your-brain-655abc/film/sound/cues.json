@@ -1,0 +1,117 @@
+[
+ {
+  "t": 0.12,
+  "note": "the 10% sliver lights",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 2.2,
+  "note": "the whole brain floods with light",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 2.45,
+  "note": "flood lands; 10% struck",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 3.66,
+  "note": "the 90% switches off (grey)",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 7.05,
+  "note": "scanner ring appears",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 7.2,
+  "note": "ring sweeps down, speckles left behind",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.34,
+  "note": "WALK: motor strip lights",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 10.02,
+  "note": "TALK: speech spot lights",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 10.68,
+  "note": "READ: vision area lights",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.42,
+  "note": "patches fill the brain",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 16.02,
+  "note": "almost every part lit",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 16.88,
+  "note": "night falls, waves roll through",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 20.26,
+  "note": "back to the myth: 90% grey",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 21.16,
+  "note": "hit on the grey part: nothing",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 23.66,
+  "note": "the real brain comes back on",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 26.5,
+  "note": "injury: MOVE out",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 27.04,
+  "note": "injury: SEE out",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 9.92,
+  "note": "injury: TALK out",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 28.02,
+  "note": "camera pulls back",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 29.06,
+  "note": "WEIGHT 2% bar",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.22,
+  "note": "ENERGY bar fills",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 31.32,
+  "note": "energy streams into the brain",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 33.92,
+  "note": "the brain blazes",
+  "src": "glass-ting.flac"
+ }
+]
