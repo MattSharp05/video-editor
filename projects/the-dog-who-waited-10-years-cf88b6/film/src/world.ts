@@ -24,7 +24,7 @@ export const light = (t: number) => {
 };
 
 // The dog: position, facing, pose (0 sit .. 1 stand), walk phase, tail wag phase, bronze front height
-const WALK_FROM = V(2.0, 0, 1.25);
+const WALK_FROM = V(-1.0, 0, 1.1);
 export const walkPath = (u: number) => V(WALK_FROM.x + (SPOT.x - WALK_FROM.x) * u, 0, WALK_FROM.z + (SPOT.z - WALK_FROM.z) * u + 0.25 * Math.sin(Math.PI * u));
 export const WALK_END = () => T.ten + 0.2;
 export const HOME = V(2.7, 0, 0.1);
@@ -63,12 +63,12 @@ export const bronzeAt = (t: number) => ramp(t, T.built + 0.1, T.where + 0.7) * 0
 // Ueno: a faceless figurine with a bowler hat
 export const uenoAt = (t: number) => {
   const side = SPOT.clone().add(V(-0.55, 0, -0.2));
-  if (t < T.morning) return {pos: side, rot: FACE_GATE - 0.5, o: ramp(t, T.name - 0.2, T.name + 0.4), walk: 0};
+  if (t < T.morning) { const k = ramp(t, T.name - 0.9, T.name + 0.3); return {pos: side.clone().add(V(-1.8 * (1 - k), 0, 0.6 * (1 - k))), rot: k < 0.95 ? Math.atan2(1.8, -0.6) : FACE_GATE - 0.5, o: t > T.name - 0.9 ? 1 : 0, walk: k > 0 && k < 1 ? 1 : 0}; }
   if (t < T.evening) { // walks into the gate
     const u = ramp(t, T.morning + 0.2, T.train + 0.3);
     const p = side.clone().lerp(GATE.clone().add(V(0, 0, -0.25)), u);
     const d = GATE.clone().sub(side);
-    return {pos: p, rot: Math.atan2(d.x, d.z), o: 1 - ramp(t, T.train + 0.1, T.train + 0.35), walk: u > 0 && u < 1 ? 1 : 0};
+    return {pos: p, rot: Math.atan2(d.x, d.z), o: t < T.train + 0.3 ? 1 : 0, walk: u > 0 && u < 1 ? 1 : 0};
   }
   if (t < T.then) { // comes out on "walk him home", then walks home beside the dog
     const out = ramp(t, T.walkHome - 1.0, T.walkHome - 0.1);
@@ -76,7 +76,7 @@ export const uenoAt = (t: number) => {
     const u = ramp(t, T.walkHome + 0.2, T.then + 0.6);
     p.lerp(HOME.clone().add(V(-0.4, 0, 0.1)), u);
     const d = u > 0.001 ? HOME.clone().sub(SPOT) : SPOT.clone().sub(GATE);
-    return {pos: p, rot: Math.atan2(d.x, d.z), o: ramp(t, T.walkHome - 1.0, T.walkHome - 0.7), walk: 1};
+    return {pos: p, rot: Math.atan2(d.x, d.z), o: t > T.walkHome - 1.0 ? 1 : 0, walk: 1};
   }
   return {pos: side, rot: 0, o: 0, walk: 0};
 };
@@ -98,29 +98,34 @@ const stream = (q: (typeof PEOPLE)[number], t: number, t0: number, span: number)
   // they pass around the dog's spot, never through it
   const p = start.clone().lerp(q.out, u);
   const away = p.clone().sub(SPOT); away.y = 0; const dd = away.length();
-  if (dd < 0.55) p.add(away.normalize().multiplyScalar(0.55 - dd));
+  if (dd < 0.72) p.add(away.normalize().multiplyScalar(0.72 - dd));
   const d = q.out.clone().sub(start);
-  return {pos: p, rot: Math.atan2(d.x, d.z), o: ramp(u, 0, 0.08) * (1 - ramp(u, 0.85, 1)), walk: 1};
+  return {pos: p, rot: Math.atan2(d.x, d.z), o: 1, walk: 1};
 };
 export const personAt = (i: number, t: number) => {
   const q = PEOPLE[i];
   if (t > T.evening && t < T.walkHome + 0.4) { const s = stream(q, t, T.evening - 0.2, T.walkHome - T.evening - 0.6); if (s) return s; }
   if (t > T.then && t < T.but) { const s = stream(q, t, T.then - 0.1, T.never - T.then + 0.4); if (s) return s; }
   if (t > T.people - 0.3 && t < T.today) { // they stop around him and turn to look
-    const a = Math.PI + (q.ring - Math.PI) * 0.55, r = q.rr + 1.25;
+    const ap = ramp(t, T.people - 0.4 + q.d0 * 0.6, T.people + 0.4 + q.d0 * 0.6);
+    // they gather behind him, then walk back into the station as the plinth rises (no fades: they exit through the arches)
+    const a = Math.PI + (q.ring - Math.PI) * 0.4, r = q.rr + 0.4 + 1.2 * (1 - ap);
     const p = SPOT.clone().add(V(Math.sin(a) * r, 0, Math.cos(a) * r));
-    if (p.z < GATE.z + 0.3) p.z = GATE.z + 0.3 + 0.2 * q.tone;
-    const d = SPOT.clone().sub(p);
-    const o = ramp(t, T.people - 0.3 + q.d0 * 0.5, T.people + 0.1 + q.d0 * 0.5) * (1 - ramp(t, T.built + 0.3, T.built + 0.9));
-    return {pos: p, rot: Math.atan2(d.x, d.z), o, walk: 0};
+    if (p.z < GATE.z + 0.3) p.z = GATE.z + 0.3 + 0.25 * q.tone;
+    const lv = ramp(t, T.built - 0.2 + q.d1 * 0.4, T.built + 1.0 + q.d1 * 0.4);
+    const exit = GATE.clone().add(V((q.lane - 0.0) * 1.6, 0, -0.5));
+    p.lerp(exit, lv);
+    const d = lv > 0.01 ? exit.clone().sub(p) : SPOT.clone().sub(p);
+    const o = (ap > 0.001 ? 1 : 0) * (p.z > GATE.z - 0.15 ? 1 : 0);
+    return {pos: p, rot: Math.atan2(d.x, d.z), o, walk: (ap > 0 && ap < 1) || (lv > 0 && lv < 1) ? 1 : 0};
   }
-  if (t >= T.today && t < T.still + 0.6) { // today: they arrive from all over and meet at the statue
+  if (t >= T.today && t < T.famous + 1.25) { // today: they arrive from all over and meet at the statue
     const a = q.ring, far = 3.4 + q.d1 * 1.5, near = 0.95 + 0.45 * q.tone;
     const u = ramp(t, T.today + q.d0 * 0.9, T.today + q.d0 * 0.9 + 1.6);
     const r = far + (near - far) * u;
     const p = SPOT.clone().add(V(Math.sin(a) * r, 0, Math.cos(a) * r));
     const d = SPOT.clone().sub(p);
-    return {pos: p, rot: Math.atan2(d.x, d.z) + (u >= 1 ? (q.tone - 0.5) * 2 : 0), o: ramp(u, 0, 0.15) * (1 - ramp(t, T.still - 0.1, T.still + 0.5)), walk: u > 0 && u < 1 ? 1 : 0};
+    return {pos: p, rot: Math.atan2(d.x, d.z) + (u >= 1 ? (q.tone - 0.5) * 2 : 0), o: (u > 0.001 ? 1 : 0) * (t < T.famous + 1.0 ? 1 : 0), walk: u > 0 && u < 1 ? 1 : 0};
   }
   return null;
 };

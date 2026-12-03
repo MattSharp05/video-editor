@@ -31,11 +31,11 @@ const CREAM = new THREE.Color('#efe0c6'), BRONZE = new THREE.Color('#8a5a2e'), D
 
 // a faceless figurine: coat, head, optional bowler hat, legs that swing when walking
 const Figure: React.FC<{pos: THREE.Vector3; rot: number; o: number; walk: number; t: number; coat: string; hat?: boolean; env: THREE.Texture; gold?: number; scale?: number}> = ({pos, rot, o, walk, t, coat, hat, env, gold = 0, scale = 1}) => {
-  if (o <= 0.01) return null;
+  if (o <= 0.5) return null;
   const sw = Math.sin(t * 9 + pos.x * 3) * 0.32 * walk;
   const bob = Math.abs(Math.cos(t * 9 + pos.x * 3)) * 0.018 * walk;
   const mat = (c: string, r = 0.3) => <meshPhysicalMaterial color={c} roughness={r} clearcoat={1} clearcoatRoughness={0.15} envMap={env} envMapIntensity={0.9}
-    emissive={HEAT} emissiveIntensity={0.18 * gold} transparent={o < 0.99} opacity={o} />;
+    emissive={HEAT} emissiveIntensity={0.18 * gold} />;
   return (
     <group position={[pos.x, pos.y + bob, pos.z]} rotation={[0, rot, 0]} scale={scale}>
       {[-1, 1].map((s) => (

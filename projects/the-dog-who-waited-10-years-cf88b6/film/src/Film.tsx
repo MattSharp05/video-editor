@@ -26,8 +26,8 @@ const Tag: React.FC<{t: number; p: THREE.Vector3; o: number; text: string; color
     <>
       <div style={{position: 'absolute', left: a.x, top: a.y, width: len * o, height: 3, background: color, opacity: 0.85 * o, transformOrigin: '0 50%', transform: `rotate(${ang}rad)`, boxShadow: `0 0 8px ${color}`}} />
       <div style={{position: 'absolute', left: a.x - 7, top: a.y - 7, width: 14, height: 14, borderRadius: 7, background: color, opacity: o, boxShadow: `0 0 14px ${color}`}} />
-      <div style={{position: 'absolute', left: bx, top: by, transform: `translate(${dx < 0 ? '-100%' : '0'},-50%)`, padding: '0 14px', opacity: o,
-        font: `800 54px ${SANS}`, color, textShadow: shadow, whiteSpace: 'nowrap'}}>{text}</div>
+      <div style={{position: 'absolute', left: bx, top: by, transform: `translate(${dx < 0 ? '-100%' : '0'},-50%)`, padding: '6px 22px', borderRadius: 30, background: 'rgba(12,8,6,0.78)', border: `2px solid ${color}88`, opacity: o,
+        font: `800 50px ${SANS}`, color, whiteSpace: 'nowrap'}}>{text}</div>
     </>
   );
 };
