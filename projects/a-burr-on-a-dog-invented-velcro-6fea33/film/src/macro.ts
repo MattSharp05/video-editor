@@ -30,10 +30,12 @@ export const stripAt = (t: number) => {
   const shut2 = ramp(t, T.years - 0.3, T.years - 0.1);
   const open2 = ramp(t, T.years + 0.5, T.years + 0.7);
   const shut3 = ramp(t, T.nylon + 0.3, T.nylon + 0.5);
-  let g = 1 - shut1; g += open1; g -= shut2; g += open2; g -= shut3;
+  const open4 = ramp(t, T.y1955 + 0.25, T.y1955 + 0.55);   // 1955: the nylon tape peels open ... and claps shut again: it holds
+  const shut4 = ramp(t, T.named - 0.25, T.named - 0.05);
+  let g = 1 - shut1; g += open1; g -= shut2; g += open2; g -= shut3; g += open4; g -= shut4;
   g = Math.min(1, Math.max(0, g));
   const wear = t < T.cotton + 0.45 ? 0 : t < T.years + 0.55 ? 1 : t < T.nylon + 0.1 ? 2 : 0;
-  const flash = [T.other + 0.65, T.nylon + 0.5].reduce((a, c) => Math.max(a, t > c ? Math.max(0, 1 - (t - c) * 3) : 0), 0);
+  const flash = [T.other + 0.65, T.nylon + 0.5, T.named - 0.05].reduce((a, c) => Math.max(a, t > c ? Math.max(0, 1 - (t - c) * 3) : 0), 0);
   return {hookY: loopY + CLOSED + (OPEN - CLOSED) * g, loopY, fly, hookBase, loopsIn, cotton, wear, flash, burrOn: t < T.cotton};
 };
 

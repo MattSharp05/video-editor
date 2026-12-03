@@ -40,6 +40,8 @@ CUES = [
  (B['nylon'] + 0.45, f'{L}/padlock-close.flac', f'{lo(6000)}', -27, 'nylon: the tapes clap shut and hold'),
  (B['nylon'] + 0.5, f'{L}/glass-ting.flac', f'{lo(6000)}', -32, 'the nylon hooks flash gold'),
  (B['y1955'] + 0.05, f'{L}/rubber-stamp.flac', f'{lo(5000)}', -29, 'U.S. PATENT 1955 lands'),
+ (B['y1955'] + 0.25, RIP, 'anull', -26, 'the nylon tape peels open (synth)'),
+ (cue('named it Velcro') - 0.1, f'{L}/padlock-close.flac', f'{lo(6000)}', -28, 'and claps shut again: it holds'),
  (B['french'] + 0.95, f'{L}/pop-soft.flac', f'{lo(5000)},{pitch(1.2)}', -31, 'VELours + CROchet close up into VELCRO'),
  (B['now'] - 0.1 - WP, f'{L}/whoosh-deep.flac', f'{lo(1300)},{pitch(0.9)}', -30, 'hard cut to today'),
  (B['now'] + 0.6, RIP, f'{pitch(1.1)},areverse', -26, 'the sneaker strap swings shut (synth)'),
