@@ -40,3 +40,19 @@ Broadcast video d2d452d4-bccb-4063-abb3-13b6635784fd, routine "Routine Test Dec2
   gap before l05), aligned with faster-whisper; `film/fix_words.py` merges whisper's split prices ("$1" ".10").
 - Sound: `film/sound/mix.py` (CC0 cstack library + VO + Half Mystery ducked, ~16 dB under the voice at 1-4 kHz),
   27 cues, 8.0/10 s.
+
+## Checks (2026-12-03)
+- Fact-check (fresh agent): arithmetic right; l01 dropped "in one second"; sources in script.md.
+- Stills: 5 contact-sheet rounds (two cues matched the wrong word; overlaps of TOO MUCH / TOTAL label / pause text).
+- Mute test v1 (fresh judge, caption band blacked): whole puzzle recovered (total, $1 more, guess, 10¢ -> $1.20 too
+  much, 5¢ + $1.05, $1 difference, check it). Fixed in v2: pour landed on the bat column (now centre), coins dropping
+  through the slab, $1.15 tick read as a typo (now ? then $1.20), abrupt camera pushes (longer ramps), wrong coins
+  vanishing in one step (lift and fade), static ending (hand whips coral again, then sweeps on in gold), 10¢ rain clutter.
+- Mute test v2 (fresh judge): whole argument recovered again. Fixed in v3: "1 coin = 5¢" label during the pour, the
+  bat's 10¢ slides over from the ball instead of off-screen left, faster fade of the wrong coins. Left open: stopwatch's
+  meaning at the hook reads only with the voice/caption; camera pushes at 19 s and 25 s read as jumps in 2 fps stills
+  (smooth 1 s eases in motion); the 10¢ rain ("most people") stays decorative without sound.
+- Motion readout (mc_readout, no bar on disk): v1 median 2.75 movers/s -> v3 4.75, p25 3 (2D film; sibling 2D
+  birthday-paradox v3: 4). Holds at 9-13 s are the pause-and-guess beat, on purpose.
+- Flicker: no luma steps. v3: 1080x1920, 30 fps, 33.9 s, 1015 frames, 9 MB, -14.3 LUFS, -2.1 dBTP. Render ~1 min (2D).
+- Cover t=0.6 s (hook: BAT + BALL = $1.10, stopwatch). Caption in caption.md.

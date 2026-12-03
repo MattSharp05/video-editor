@@ -40,19 +40,21 @@ const Coin: React.FC<{x: number; yb: number; fill: string; o?: number; glow?: nu
     {[...Array(15)].map((_, i) => <line key={i} x1={x - CW / 2 + 12 + i * 12} x2={x - CW / 2 + 12 + i * 12} y1={yb - U + 10} y2={yb - 4} stroke="rgba(60,30,0,0.22)" strokeWidth={2} />)}
   </g>
 );
-const Slab: React.FC<{x: number; yb: number; o: number; glow: number}> = ({x, yb, o, glow}) => (
+const Slab: React.FC<{x: number; yb: number; o: number; glow: number; shine: number}> = ({x, yb, o, glow, shine}) => (
   <g opacity={o}>
     {glow > 0 && <rect x={x - CW / 2 - 24} y={yb - SLAB - 24} width={CW + 48} height={SLAB + 48} rx={34} fill={HOT} opacity={0.35 * glow} filter="url(#blur)" />}
     <rect x={x - CW / 2} y={yb - SLAB + 2} width={CW} height={SLAB - 4} rx={18} fill="url(#sg)" />
     <rect x={x - CW / 2 + 10} y={yb - SLAB + 10} width={22} height={SLAB - 20} rx={11} fill="rgba(255,255,255,0.35)" />
     <rect x={x - CW / 2} y={yb - SLAB + 2} width={CW} height={SLAB - 4} rx={18} fill="none" stroke="rgba(255,240,200,0.7)" strokeWidth={3} />
+    {(() => { const y0 = yb - SLAB - 60 + (shine % 1) * (SLAB + 60), a = Math.max(y0, yb - SLAB + 8), b = Math.min(y0 + 60, yb - 8);
+      return b > a ? <rect x={x - CW / 2 + 4} y={a} width={CW - 8} height={b - a} fill="rgba(255,255,255,0.2)" /> : null; })()}
     <text x={x} y={yb - SLAB / 2 + 50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={150} fill="rgba(70,35,0,0.85)">$1</text>
   </g>
 );
 const Unknown: React.FC<{x: number; yb: number; o: number; s: number}> = ({x, yb, o, s}) => (
   <g opacity={o}>
     <rect x={x - CW / 2} y={yb - 46} width={CW} height={44} rx={10} fill="rgba(255,220,160,0.14)" stroke="rgba(255,225,170,0.75)" strokeWidth={3} strokeDasharray="10 7" />
-    <text x={x} y={yb - 10} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={40 * s} fill={HOT}>?</text>
+    <text x={x} y={yb - 10} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={46 * s} fill={HOT}>?</text>
   </g>
 );
 const Bat: React.FC<{x: number; y: number; s: number; rot?: number}> = ({x, y, s, rot = 0}) => (
@@ -100,25 +102,25 @@ const Tag: React.FC<{x: number; y: number; o: number; color: string; children: R
 );
 
 // background: drifting coin bokeh (the money world), dim
-const BOKEH = [...Array(26)].map((_, i) => ({x: random('bx' + i) * W, y: 300 + random('by' + i) * 1500, r: 10 + random('br' + i) * 34, sp: 6 + random('bs' + i) * 14, ph: random('bp' + i) * 6}));
-const RAIN = [...Array(30)].map((_, i) => ({x: 60 + random('rx' + i) * 960, d: random('rd' + i) * 0.9, sp: 900 + random('rs' + i) * 500, s: 0.55 + random('rz' + i) * 0.5}));
+const BOKEH = [...Array(44)].map((_, i) => ({x: random('bx' + i) * W, y: 300 + random('by' + i) * 1500, r: 10 + random('br' + i) * 38, sp: 14 + random('bs' + i) * 30, ph: random('bp' + i) * 6}));
+const RAIN = [...Array(16)].map((_, i) => ({x: 500 + random('rx' + i) * 500, d: random('rd' + i) * 0.9, sp: 900 + random('rs' + i) * 500, s: 0.55 + random('rz' + i) * 0.5}));
 
 export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const fr = useCurrentFrame(), t = fr / FPS;
   const {L, wrong, pourA, together, split, more, ask, pauseA, ten, most, bat110, add, over, reset, five, oneFive, tog, fit, still, fast, check, total} = T;
 
   // ---------- camera: slow breathe plus pushes on the key beats ----------
-  const camS = 1 + 0.012 * Math.sin(t * 0.7) + kf(t, [[add - 0.2, 0], [over, 0.1], [reset, 0.1], [reset + 0.6, 0], [tog - 0.1, 0], [fit, 0.08], [still, 0.08], [still + 0.6, 0]]);
-  const camY = kf(t, [[add - 0.2, 0], [over, 120], [reset, 120], [reset + 0.6, 0], [tog - 0.1, 0], [fit, 90], [still, 90], [still + 0.6, 0]]);
-  const camX = 6 * Math.sin(t * 0.43);
+  const camS = 1 + 0.025 * Math.sin(t * 0.55) + kf(t, [[add - 0.6, 0], [over, 0.1], [reset - 0.2, 0.1], [reset + 1.0, 0], [tog - 0.6, 0], [fit, 0.08], [still - 0.2, 0.08], [still + 1.0, 0]]);
+  const camY = kf(t, [[add - 0.6, 0], [over, 120], [reset - 0.2, 120], [reset + 1.0, 0], [tog - 0.6, 0], [fit, 90], [still - 0.2, 90], [still + 1.0, 0]]);
+  const camX = 10 * Math.sin(t * 0.43);
 
   // ---------- hook: stopwatch + big props ----------
-  const hand = t < wrong ? 25 + 305 * ez(span(t, 0, wrong) ** 0.8) : 330;
+  const hand = t < wrong ? 25 + 305 * ez(span(t, 0, wrong) ** 0.8) : 330 + 14 * Math.exp(-(t - wrong) * 4) * Math.sin((t - wrong) * 22);
   const slam = pulse(t, wrong, 0.5);
   const hookOut = eio(span(t, L[1] - 0.25, L[1] + 0.55));
   const dialBack = fast - 0.3;
   const dialO = t < dialBack ? lerp(1, 0.12, hookOut) : lerp(0.12, 0.95, eio(span(t, dialBack, fast + 0.4)));
-  const endHand = 330 + 30 * ez(span(t, fast, check)) + 300 * eio(span(t, check, check + 1.2));
+  const endHand = 330 * ez(span(t, fast - 0.1, fast + 0.5)) + 30 * ez(span(t, fast + 0.5, check)) + 330 * eio(span(t, check, check + 1.4)) + Math.max(0, t - check - 1.4) * 40;
   const dialHand = t < dialBack ? hand : endHand;
   const endHot = span(t, check, check + 0.4);
   const dialR = t < dialBack ? lerp(340, 620, hookOut) : lerp(620, 360, eio(span(t, dialBack, fast + 0.5)));
@@ -139,11 +141,11 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const unkOut = (at: number) => 1 - span(t, at - 0.15, at + 0.05);
   const qO_ball = unkIn * unkOut(ten), qO_bat = unkIn * unkOut(bat110);
   // coins on each column: list of {n, fill, from}
-  const drop = (at: number) => ez(span(t, at, at + 0.3));
-  const ballWrong = t >= ten && t < reset + 0.4, batWrong = t >= bat110 && t < reset + 0.4;
+  const drop = (at: number) => ez(span(t, at, at + 0.45));
+  const ballWrong = t >= ten && t < reset + 0.5, batWrong = t >= bat110 && t < reset + 0.5;
   const ballRight = t >= five, batRight = t >= oneFive;
   // height of the bat's bottom part (the slab sits on it)
-  const hbat = t < bat110 ? 46 : t < reset + 0.4 ? 2 * U * drop(bat110) + 46 * (1 - drop(bat110)) : t < oneFive ? lerp(2 * U, 0, ez(span(t, reset, reset + 0.4))) : U * drop(oneFive);
+  const hbat = t < bat110 ? 46 : t < reset + 0.5 ? 2 * U * drop(bat110) + 46 * (1 - drop(bat110)) : t < oneFive ? lerp(2 * U, 0, ez(span(t, reset + 0.5, reset + 0.9))) : U * drop(oneFive);
   const batTop = BASE - hbat - SLAB;
   // the ball's coins hop onto the bat's stack (add) and back (reset); again for the right answer (tog) and back (still)
   const hop1 = eio(span(t, add + 0.05, add + 0.65)) * (1 - eio(span(t, reset - 0.1, reset + 0.3)));
@@ -158,8 +160,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const lineHot = Math.max(pulse(t, together - 0.05, 0.9), fitK);
   const slabGlow = Math.max(pulse(t, more - 0.05, 0.9), span(t, still, still + 0.3) * (1 - span(t, fast - 0.2, fast + 0.2)));
   const equalK = span(t, more, more + 0.3) * (1 - span(t, ask + 0.2, ask + 0.5)) + span(t, still + 0.3, still + 0.6) * (1 - span(t, fast - 0.2, fast + 0.2));
-  const endDim = 1 - 0.85 * eio(span(t, fast - 0.3, fast + 0.4));
-  const lineO = span(t, together - 0.15, together + 0.15);
+  const endDim = 1 - 0.93 * eio(span(t, fast - 0.3, fast + 0.4));
+  const lineO = 0.45 * span(t, pourA, pourA + 0.4) + 0.55 * span(t, together - 0.15, together + 0.15);
   const qPulse = 1 + 0.25 * Math.max(0, Math.sin((t - ask) * 7)) * (t > ask && t < L[4] ? 1 : 0);
 
   const coinFill = (wrongK: boolean) => (wrongK ? 'url(#cr)' : 'url(#cg)');
@@ -171,7 +173,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const pauseO = span(t, pauseA - 0.1, pauseA + 0.2) * (1 - span(t, L[4] - 0.1, L[4] + 0.15));
 
   const headY = 600;
-  const sum = kf(t, [[add + 0.1, 110], [over, 120]]);
+  const sum = kf(t, [[add + 0.65, 110], [over, 120]]);
 
   return (
     <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
@@ -191,11 +193,11 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         </defs>
         <rect width={W} height={H} fill="url(#spot)" />
         {BOKEH.map((b, i) => <circle key={i} cx={(b.x + t * b.sp * 0.6) % (W + 80) - 40} cy={b.y - ((t * b.sp) % 1700) + (b.y - ((t * b.sp) % 1700) < 200 ? 1700 : 0)} r={b.r}
-          fill="url(#bok)" opacity={0.25 + 0.15 * Math.sin(t + b.ph)} />)}
+          fill="url(#bok)" opacity={0.3 + 0.2 * Math.sin(t * 1.7 + b.ph)} />)}
         <rect x={0} y={BASE} width={W} height={H - BASE} fill="url(#floor)" />
         <line x1={0} x2={W} y1={BASE} y2={BASE} stroke="rgba(255,200,120,0.25)" strokeWidth={2} />
 
-        <Dial cx={540} cy={dialCY} r={dialR} o={dialO} hand={dialHand} hot={t < dialBack ? 0 : endHot} coral={t < dialBack ? Math.max(slam, span(t, wrong, wrong + 0.1) * (1 - hookOut)) : 0} />
+        <Dial cx={540} cy={dialCY} r={dialR} o={dialO} hand={dialHand} hot={t < dialBack ? 0 : endHot} coral={t < dialBack ? Math.max(slam, span(t, wrong, wrong + 0.1) * (1 - hookOut)) : t < check ? span(t, fast + 0.3, fast + 0.5) : 0} />
         {slam > 0 && <circle cx={540} cy={1100} r={340 + 260 * span(t, wrong, wrong + 0.5)} fill="none" stroke={CORAL} strokeWidth={8} opacity={slam * 0.7} />}
 
         <g opacity={endDim} transform={`translate(${shake} 0)`}>
@@ -212,25 +214,26 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           {pourO > 0 && [...Array(22)].map((_, k) => {
             const ft = ez(span(t, pourT(k), pourT(k) + 0.32));
             if (ft <= 0) return null;
+            const fo = span(t, pourT(k), pourT(k) + 0.08);
             const yb0 = BASE - U * k;
-            const yb = lerp(-60, yb0, ft ** 1.6);
-            if (k >= 20) return <Coin key={k} x={k === 20 ? lerp(XB, XL, fuse) : XB} yb={lerp(yb, BASE, fuse)} fill="url(#cg)" o={1 - span(t, split + 0.3, split + 0.6)} />;
-            return <Coin key={k} x={XB} yb={lerp(yb, BASE - 46 - U * k, fuse)} fill="url(#cg)" o={1 - span(t, split + 0.5, split + 0.75)} />;
+            const yb = lerp(330, yb0, ft ** 1.6);
+            const tx = k === 21 ? XL : XB, ty = k === 21 ? BASE : k === 20 ? BASE : BASE - 46 - U * k;
+            return <Coin key={k} x={lerp(540, tx, fuse)} yb={lerp(yb, ty, fuse)} fill="url(#cg)" o={fo * (1 - span(t, split + (k >= 20 ? 0.3 : 0.5), split + (k >= 20 ? 0.6 : 0.75)))} />;
           })}
           {/* slab on the bat's column */}
-          <Slab x={XB} yb={BASE - hbat} o={fuse} glow={slabGlow} />
+          <Slab x={XB} yb={BASE - hbat} o={fuse} glow={slabGlow} shine={t * 0.45} />
           {/* bottom parts */}
           <Unknown x={XB} yb={BASE} o={qO_bat} s={1} />
           <Unknown x={XL} yb={BASE} o={qO_ball} s={qPulse} />
           {t >= bat110 && [...Array(batWrong ? 2 : batRight ? 1 : 0)].map((_, k) => (
-            <Coin key={'b' + k} x={XB} yb={lerp(BASE - U * k - 300, BASE - U * k, drop(batWrong ? bat110 + k * 0.08 : oneFive))} fill={coinFill(batWrong)}
-              o={batWrong ? 1 - span(t, reset, reset + 0.35) : 1} glow={batWrong ? 0 : rightGlow(oneFive + 0.25)} />))}
+            <Coin key={'b' + k} x={lerp(batWrong ? XL : -120, XB, drop(batWrong ? bat110 + k * 0.08 : oneFive))} yb={BASE - U * k} fill={coinFill(batWrong)}
+              o={batWrong ? 1 - span(t, reset, reset + 0.3) : 1} glow={batWrong ? 0 : rightGlow(oneFive + 0.25)} />))}
           {ballN > 0 && [...Array(ballN)].map((_, k) => {
             const yb = ballBY - U * k;
             const at = ballWrong ? ten + k * 0.08 : five;
             const dk = drop(at);
             const isOver = ballWrong && hop1 > 0.95;
-            return <Coin key={'l' + k} x={ballBX} yb={lerp(yb - 300, yb, dk)} fill={coinFill(ballWrong)} o={ballWrong ? 1 - span(t, reset, reset + 0.35) : 1}
+            return <Coin key={'l' + k} x={ballBX} yb={lerp(yb - 300, yb, dk) - (ballWrong ? 160 * ez(span(t, reset, reset + 0.5)) : 0)} fill={coinFill(ballWrong)} o={ballWrong ? 1 - span(t, reset, reset + 0.3) : 1}
               glow={isOver ? overK : ballWrong ? 0 : Math.max(rightGlow(five + 0.25), fitK)} />;
           })}
 
@@ -255,8 +258,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* hook */}
       <Big y={900} size={130} color={HOT} o={(1 - hookOut) * (1 - slam * 0.3)} glow="rgba(255,181,71,0.6)" s={1 + 0.08 * slam}>?</Big>
       <Big y={headY} size={62} color="#fff" o={1 - hookOut} ls={1}>BAT + BALL = <span style={{color: GOLD}}>$1.10</span></Big>
+      <Tag x={790} y={BASE - 200} o={span(t, pourT(0) + 0.3, pourT(0) + 0.5) * (1 - span(t, split, split + 0.2))} color={HOT}>1 coin = 5¢</Tag>
       {/* total line label */}
-      <Big y={CEIL + 42} size={40} color={lineHot > 0.2 ? HOT : '#e9d3a8'} o={lineO * endDim} ls={3} dx={270} weight={800}>TOTAL $1.10</Big>
+      <Big y={CEIL + 46} size={48} color={lineHot > 0.2 ? HOT : '#e9d3a8'} o={lineO * endDim} ls={3} dx={270} weight={800}>TOTAL $1.10</Big>
       {/* price tags */}
       <Tag x={XL} y={BASE - 120} o={unkIn * unkOut(ten) * (1 - span(t, ask - 0.1, ask + 0.1)) * endDim} color={HOT}>BALL ?</Tag>
       <Tag x={XB} y={batTop - 50} o={span(t, more - 0.1, more + 0.2) * (1 - span(t, pauseA - 0.2, pauseA)) * endDim} color={HOT}>BAT = BALL + $1</Tag>
@@ -271,13 +275,13 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* most people do */}
       {t > most - 0.2 && t < bat110 + 0.6 && RAIN.map((r, i) => {
         const tt = t - most - r.d * 0.6; if (tt < 0) return null;
-        const o = Math.min(1, tt * 4) * (1 - span(t, bat110, bat110 + 0.5)) * 0.55;
-        return <div key={i} style={{position: 'absolute', left: r.x - 60, top: 380 + tt * r.sp * 0.55, width: 120, textAlign: 'center', fontFamily: SANS, fontWeight: 800,
+        const yy = 520 + tt * r.sp * 0.4; const o = Math.min(1, tt * 4) * (1 - span(t, bat110, bat110 + 0.5)) * (1 - span(yy, 1050, 1250)) * 0.45;
+        return <div key={i} style={{position: 'absolute', left: r.x - 60, top: yy, width: 120, textAlign: 'center', fontFamily: SANS, fontWeight: 800,
           fontSize: 44 * r.s, color: CORAL, opacity: o}}>10¢</div>;
       })}
       {/* the check that breaks it */}
       <Big y={headY} size={84} color={CORAL} o={span(t, add + 0.1, add + 0.3) * (1 - span(t, reset - 0.2, reset + 0.1))} glow="rgba(255,107,74,0.5)">
-        $1.10 + 10¢ = ${(sum / 100).toFixed(2)}</Big>
+        $1.10 + 10¢ = {t < over - 0.05 ? '?' : '$1.20'}</Big>
       <Tag x={XL} y={CEIL - 2 * U + 10} o={span(t, over + 0.4, over + 0.6) * (1 - span(t, reset - 0.2, reset + 0.1))} color={CORAL} s={1 + 0.1 * pulse(t, over + 0.4, 0.3)}>+10¢ TOO MUCH</Tag>
       {/* the fit */}
       <Big y={headY} size={84} color={HOT} o={span(t, tog + 0.1, tog + 0.3) * (1 - span(t, still - 0.3, still))} glow="rgba(255,200,110,0.6)">$1.05 + 5¢ = $1.10 ✓</Big>
