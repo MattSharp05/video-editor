@@ -16,8 +16,10 @@ export type Plan = {world: World; n: number; S: number; O: number; az: number; t
 export const planAt = (t: number): Plan => {
   // hook: near the Moon, the thread climbs past it (41 -> 42 folds)
   if (t < T.sheet) {
-    const n = 40.6 + 1.4 * ramp(t, 0.1, T.moon1 + 0.25);
-    return {world: 'space', n, S: 2.3e7, O: MOON_D + 1.5e6 + t * 1.2e5, az: 0.35 - t * 0.03, tilt: 0.12, cutAt: 0};
+    // the camera rides up with the tip until the Moon comes into frame, then holds while the tip passes it
+    const n = 41.2 + 0.8 * ramp(t, 0, T.moon1 + 0.5);
+    const S = 2.3e7, O = Math.min(heightOf(n) - 0.12 * S, MOON_D + 1.5e6 + t * 1.2e5);
+    return {world: 'space', n, S, O, az: 0.35 - t * 0.03, tilt: 0.12, cutAt: 0};
   }
   if (t < T.pause) {
     // desk: one sheet, three folds, then a run to 10 folds beside the mug
@@ -26,31 +28,32 @@ export const planAt = (t: number): Plan => {
     n += 7 * ramp(t, T.ten - 0.15, T.ten + 0.85);
     const S = lg(0.3, 0.42, ramp(t, T.thin + 0.6, T.fold + 0.4)) * lg(1, 0.95, ramp(t, T.ten + 0.2, T.mug + 0.4));
     const O = S * 0.18;
-    return {world: 'desk', n, S, O, az: -0.55 + 0.4 * (t - T.sheet) / (T.pause - T.sheet), tilt: 0.12 + 0.3 * ramp(t, T.thin + 0.6, T.fold + 0.4) - 0.12 * ramp(t, T.ten, T.mug), cutAt: T.sheet, X: 0.02 + 0.065 * ramp(t, T.ten - 0.2, T.mug)};
+    return {world: 'desk', n, S, O, az: -0.7 + 0.75 * (t - T.sheet) / (T.pause - T.sheet), tilt: 0.12 + 0.3 * ramp(t, T.thin + 0.6, T.fold + 0.4) - 0.12 * ramp(t, T.ten, T.mug), cutAt: T.sheet, X: 0.02 + 0.065 * ramp(t, T.ten - 0.2, T.mug)};
   }
   if (t < T.space) {
     // city at dusk: the tallest building, the stack still a dot at 10 folds; guess; then 23 folds shoots past
     const n = 10 + 13 * ease(ramp(t, T.just - 0.05, T.just + 0.9));
-    const S = lg(1500, 1700, ramp(t, T.pause, T.space));
-    return {world: 'city', n, S, O: S * 0.36, az: 0.4 - 0.25 * (t - T.pause) / (T.space - T.pause), tilt: 0.1, cutAt: T.pause};
+    const S = lg(1900, 2100, ramp(t, T.pause, T.space));
+    return {world: 'city', n, S, O: S * 0.22, az: 0.55 - 0.5 * (t - T.pause) / (T.space - T.pause), tilt: 0.1, cutAt: T.pause};
   }
   if (t < T.record) {
     // one pull-back: city -> curve of the Earth -> Earth and Moon -> the tip passes the Moon
-    const u1 = ramp(t, T.space - 0.1, T.reaches + 0.9);
+    const u1 = ramp(t, T.space, T.reaches + 0.9);
     const n1 = 23 + 7 * u1;
     const u2 = ramp(t, T.at42 - 0.1, T.past - 0.1);
     const n = n1 + 12 * ease(u2);
-    const S1 = lg(1700, 3.2e5, u1);
+    const S1 = lg(2100, 3.2e5, u1);
     const S2 = lg(3.2e5, 7.5e8, u2);
     const S3 = lg(7.5e8, 2.6e7, ramp(t, T.past - 0.3, T.past + 1.1));
     const S = t < T.at42 - 0.1 ? S1 : t < T.past - 0.3 ? S2 : S3;
-    let O = S * 0.36;
+    let O = S * (0.22 + 0.14 * u1);
     if (t >= T.past - 0.3) O = lg(7.5e8 * 0.36, MOON_D + 1.5e6, ramp(t, T.past - 0.3, T.past + 1.1));
-    return {world: S > 4e4 ? 'space' : 'city', n, S, O, az: 0.15 + 0.4 * ramp(t, T.space, T.record), tilt: 0.1 - 0.06 * u2, cutAt: T.space};
+    return {world: S > 4e4 ? 'space' : 'city', n, S, O, az: 0.05 + 0.9 * ramp(t, T.space, T.record), tilt: 0.1 - 0.06 * u2, cutAt: T.space};
   }
   // the record: 12 folds on the desk, beside the mug; then a slow rise up the ghost line
   const S = lg(0.8, 0.9, ramp(t, T.record, T.voEnd + 1.5));
-  return {world: 'desk', n: 12, S, O: S * 0.3 + 0.15 * ramp(t, T.doubling, T.voEnd + 1.5), az: 0.3 - 0.2 * ramp(t, T.record, T.voEnd + 1.5), tilt: 0.3, cutAt: T.record, X: 0.07};
+  const n = 12 * ease(ramp(t, T.record + 0.15, T.twelve + 0.1));
+  return {world: 'desk', n, S, O: S * 0.3 + 0.15 * ramp(t, T.doubling, T.voEnd + 1.5), az: 0.55 - 0.7 * ramp(t, T.record, T.voEnd + 1.5), tilt: 0.3 - 0.1 * ramp(t, T.record, T.voEnd + 1.5), cutAt: T.record, X: 0.07};
 };
 export const FOV = 35;
 export const D = 0.5 / Math.tan((FOV / 2) * Math.PI / 180);

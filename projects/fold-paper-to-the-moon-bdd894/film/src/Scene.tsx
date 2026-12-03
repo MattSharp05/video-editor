@@ -70,7 +70,7 @@ const useStreet = () => useMemo(() => {
 const paperMat = new THREE.MeshPhysicalMaterial({color: '#efe4cf', roughness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.3, emissive: new THREE.Color('#ff9a2e'), emissiveIntensity: 0.06});
 const beamMat = new THREE.MeshBasicMaterial({color: new THREE.Color('#ffb347').multiplyScalar(2.2), toneMapped: false});
 const earthMat = (day: THREE.Texture, night: THREE.Texture) => {
-  const m = new THREE.MeshStandardMaterial({map: day, roughness: 0.9, emissiveMap: night, emissive: new THREE.Color('#ffc070'), emissiveIntensity: 0.9});
+  const m = new THREE.MeshStandardMaterial({map: day, color: new THREE.Color('#a8a8a8'), roughness: 0.9, emissiveMap: night, emissive: new THREE.Color('#ffc070'), emissiveIntensity: 0.9});
   return m;
 };
 
@@ -127,19 +127,28 @@ export const Stack: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+// motes near the lens: drift in view space, so they give parallax at any scale (desk dust, city haze)
+const useMotes = () => useMemo(() => Array.from({length: 70}, (_, i) => ({
+  x: (random(`mx${i}`) - 0.5) * 1.6, y: (random(`my${i}`) - 0.5) * 2.2, z: 0.2 + random(`mz${i}`) * 1.3,
+  vx: (random(`mvx${i}`) - 0.5) * 0.05, vy: 0.015 + random(`mvy${i}`) * 0.04, s: 0.006 + random(`ms${i}`) * 0.018, ph: random(`mp${i}`) * 6.28,
+})), []);
+
 export const Scene: React.FC<{t: number; tex: {day: THREE.Texture; night: THREE.Texture}}> = ({t, tex}) => {
   const {camera, scene, gl} = useThree();
   const p = planAt(t);
-  const stars = useStars(), city = useCity(), street = useStreet();
+  const stars = useStars(), city = useCity(), street = useStreet(), motes = useMotes();
   const eMat = useMemo(() => earthMat(tex.day, tex.night), [tex]);
   const c = camOf(p);
   camera.position.copy(c.pos); camera.lookAt(c.target);
   const pc = camera as THREE.PerspectiveCamera; pc.fov = FOV; pc.near = 0.002; pc.far = 2e4; pc.updateProjectionMatrix();
   gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0;
   const S = p.S, h = heightOf(p.n);
-  const bg = p.world === 'desk' ? new THREE.Color('#0d0906') : p.world === 'city' ? new THREE.Color('#0a0b12') : new THREE.Color('#020309');
+  // how far out we are (0 = city, 1 = space), on a log scale, so sky, fog and light change smoothly with the pull-back
+  const lk = (Math.log10(S) - Math.log10(4e3)) / (Math.log10(4e5) - Math.log10(4e3));
+  const k = p.world === 'desk' ? 0 : p.world === 'space' && t < T.sheet ? 1 : Math.min(1, Math.max(0, lk));
+  const bg = p.world === 'desk' ? new THREE.Color('#0d0906') : new THREE.Color('#0a0b12').lerp(new THREE.Color('#020309'), k);
   scene.background = bg;
-  scene.fog = p.world === 'desk' ? new THREE.Fog(bg, 2.5, 9) : p.world === 'city' ? new THREE.Fog(bg, 3, 14 - 6 * ramp(S, 5e3, 3e4)) : null;
+  scene.fog = p.world === 'desk' ? new THREE.Fog(bg, 2.5, 9) : k < 0.999 ? new THREE.Fog(bg, 3 + 400 * k * k, 14 - 6 * ramp(S, 5e3, 3e4) + 4000 * k * k) : null;
   const glow = p.world === 'desk' ? 1 : 0;
   const cityO = p.world === 'city' ? 1 - ramp(S, 1.2e4, 3.5e4) : 0;
   const earthOn = p.world === 'space' || (p.world === 'city' && S > 8e3);
@@ -149,12 +158,22 @@ export const Scene: React.FC<{t: number; tex: {day: THREE.Texture; night: THREE.
   const eQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(-Math.cos(phi) * Math.cos(lat), Math.sin(lat), Math.sin(phi) * Math.cos(lat)), new THREE.Vector3(0, 1, 0));
   return (
     <>
-      <hemisphereLight args={[p.world === 'desk' ? '#8a7058' : '#40486a', '#080604', p.world === 'space' ? 0.08 : p.world === 'desk' ? 0.9 : 0.4]} />
-      <directionalLight position={[-4, 3, 2]} intensity={p.world === 'space' ? 3.2 : 1.1} color={p.world === 'space' ? '#fff4e6' : '#ffd8b0'} />
+      <hemisphereLight args={[p.world === 'desk' ? '#8a7058' : '#40486a', '#080604', p.world === 'desk' ? 0.9 : 0.4 - 0.32 * k]} />
+      <directionalLight position={[-4, 3, 2]} intensity={p.world === 'desk' ? 1.1 : 1.1 + 1.6 * k} color={p.world === 'desk' ? '#ffd8b0' : new THREE.Color('#ffd8b0').lerp(new THREE.Color('#fff4e6'), k)} />
       <directionalLight position={[3, 2, -4]} intensity={p.world === 'desk' ? 0.35 : 0.9} color="#a8b8ff" />
       {glow > 0 && <pointLight position={toView(p, 0.05, Math.max(h, 0.002) + 0.02, 0.08)} intensity={0.35} distance={8} decay={1.2} color="#ffa040" />}
-      {p.world === 'desk' && <spotLight position={toView(p, -0.6, 1.2, 0.9)} target-position={toView(p, 0.05, 0, 0)} angle={0.5} penumbra={0.8} intensity={2.6} decay={0} color="#ffd9b0" />}
+      {p.world === 'desk' && <spotLight position={toView(p, -0.6, 1.2, 0.9)} target-position={toView(p, 0.05, 0, 0)} angle={0.5} penumbra={0.8} intensity={1.3} decay={0} color="#ffd9b0" />}
       <Stack t={t} />
+      {motes.map((m, i) => {
+        if (p.world === 'space' && i % 3) return null;
+        const tt = t - p.cutAt;
+        const y = ((m.y + m.vy * tt + 1.1) % 2.2 + 2.2) % 2.2 - 1.1;
+        return (
+          <sprite key={'m' + i} position={[m.x + m.vx * tt + 0.03 * Math.sin(tt * 0.7 + m.ph), y, m.z - 0.6]} scale={[m.s, m.s, 1]}>
+            <spriteMaterial map={dot} color={p.world === 'desk' ? '#ffcf96' : p.world === 'space' ? '#9fb0e8' : '#b8c6ff'} transparent opacity={0.35 + 0.25 * Math.sin(tt * 1.3 + m.ph)} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
+          </sprite>
+        );
+      })}
       {/* desk world */}
       {p.world === 'desk' && (
         <>

@@ -114,13 +114,15 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           )}
         </AbsoluteFill>
       </Finish>
-      <Tag at={moonAt} o={moonTag} text="THE MOON" sub="384,400 km away" color="#D9DEE8" dx={-120} dy={-150} />
+      <Tag at={moonAt} o={moonTag} text="THE MOON" sub="384,400 km away" color="#D9DEE8" dx={-120} dy={moonAt.y < 700 ? 260 : -150} />
       <Tag at={earthAt} o={farO} text="EARTH" color="#8FB0FF" dx={-150} dy={-60} />
       <Tag at={moonFar} o={farO} text="MOON" color="#D9DEE8" dx={-170} dy={40} />
       <Card o={between(T.thin - 0.1, T.fold, 0.3, 0.2)} y={1500} color={GOLD} size={60}>ONE SHEET: 0.1 mm</Card>
       <Tag at={mugTop} o={between(T.mug - 0.15, T.pause, 0.3, 0.12)} text="10 cm" sub="A MUG" color="#D9D2CA" dx={-40} dy={-200} />
-      <Tag at={towerTop} o={p.world === 'city' && p.S < 5000 ? between(T.how, T.space + 0.6, 0.3, 0.3) : 0} text="828 m" sub="TALLEST BUILDING" color="#C9D4F0" dx={-60} dy={-170} />
-      <Tag at={spaceLine} o={p.world !== 'desk' && t > T.space ? between(T.reaches - 0.1, T.at42 + 0.2, 0.3, 0.3) : 0} text="SPACE" sub="100 km up" color="#8FB0FF" dx={130} dy={-60} />
+      <Tag at={towerTop} o={p.world === 'city' && p.S < 5000 ? between(T.how, T.space + 0.6, 0.3, 0.3) : 0} text="828 m" sub="TALLEST BUILDING" color="#C9D4F0" dx={-90} dy={110} />
+      <Tag at={spaceLine} o={p.world !== 'desk' && t > T.space ? between(T.reaches - 0.1, T.at42 + 0.9, 0.3, 0.3) * ramp(spaceLine.y, 620, 760) : 0} text="SPACE" sub="100 km up" color="#8FB0FF" dx={130} dy={-60} />
+      {p.world === 'city' && t < T.just + 0.3 && (() => { const b = project(p, 0, 0, 0); const o = between(T.pause + 0.2, T.just + 0.3, 0.3, 0.3);
+        return o > 0.01 && <div style={{position: 'absolute', left: b.x - 34, top: b.y - 34, width: 68, height: 68, borderRadius: 34, border: `4px solid ${AMBER}`, opacity: o * (0.6 + 0.4 * Math.sin(t * 6)), boxShadow: `0 0 18px ${AMBER}`}} />; })()}
       {/* the guess */}
       {guessO > 0.01 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 1060, textAlign: 'center', opacity: guessO}}>
@@ -137,8 +139,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <>
           <div style={{position: 'absolute', left: tipAt.x - 2, top: 0, height: Math.max(0, tipAt.y), width: 4, opacity: between(T.record + 0.5, DUR_S, 0.5, 0.4) * 0.8,
             backgroundImage: `repeating-linear-gradient(to top, ${GREY} 0 18px, transparent 18px 34px)`}} />
-          <Card o={between(T.record + 0.3, T.doubling + 0.1, 0.35, 0.25)} y={1330} color={CORAL}>WORLD RECORD: 12 FOLDS</Card>
-          <Card o={between(T.doubling + 0.05, DUR_S, 0.3, 0.4)} y={1330} color={GOLD} size={64}>×2 ×2 ×2 … = THE MOON</Card>
+          <Card o={between(T.record + 0.3, T.doubling + 0.1, 0.35, 0.25)} y={720} color={CORAL}>WORLD RECORD: 12 FOLDS</Card>
+          <Card o={between(T.doubling + 0.05, DUR_S, 0.3, 0.4)} y={720} color={GOLD} size={64}>×2 ×2 ×2 … = THE MOON</Card>
         </>
       )}
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="8,6,4" />}
