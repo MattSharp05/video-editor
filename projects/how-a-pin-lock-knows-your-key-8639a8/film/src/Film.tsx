@@ -57,7 +57,9 @@ const Ruler: React.FC<{t: number}> = ({t}) => {
       {[a, b].map((p, j) => <div key={j} style={{position: 'absolute', left: p.x - 12, top: p.y - 2, width: 24, height: 4, background: AMBER, opacity: k}} />)}
       <div style={{position: 'absolute', left: n.x, top: n.y, transform: 'translate(-50%,0)', font: `800 54px ${SANS}`, color: AMBER, textShadow: shadow, opacity: k}}>{DEPTH[i]}</div>
     </React.Fragment>);
-  })}</>);
+  })}
+  {(() => { const p = project(t, V(0, -0.62, 0.06)); return <div style={{position: 'absolute', left: 540, top: p.y + 72, transform: 'translate(-50%,0)', font: `800 34px ${SANS}`, letterSpacing: 4, color: '#F2E6D8', textShadow: shadow, opacity: o * ramp(t, 0.9, 1.3)}}>CUT DEPTHS</div>; })()}
+  </>);
 };
 const Count: React.FC<{t: number}> = ({t}) => {
   const o = ramp(t, T.ten - 0.1, T.ten + 0.2);
@@ -91,13 +93,14 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </Finish>
       <Ruler t={t} />
       <Card o={ramp(t, 0, 0.01) * (1 - ramp(t, T.inside - 0.1, T.inside + 0.2))} text="5 PINS. 1 KEY." color={AMBER} y={1490} />
-      <Tag t={t} p={V(0.1, (CH + p2.drvTop) / 2, 0)} o={lab * ramp(t, T.spring - 0.1, T.spring + 0.2)} text="SPRING" color="#C9D2DC" dx={190} dy={-60} />
+      <Tag t={t} p={V(0.1, (CH + p2.drvTop) / 2, 0)} o={lab * ramp(t, T.spring - 0.1, T.spring + 0.2)} text="SPRING" color="#C9D2DC" dx={130} dy={40} />
       <Tag t={t} p={V(0.1, (p2.drvBot + p2.drvTop) / 2, 0)} o={lab} text="TOP PIN" color="#C9D2DC" dx={200} dy={40} />
       <Tag t={t} p={V(-0.1, (p2.keyBot + p2.keyTop) / 2, 0)} o={lab} text="BOTTOM PIN" color={AMBER} dx={170} dy={170} />
       <Tag t={t} p={V(PX0 + 0.55, R, 0.47)} o={ramp(t, T.shear + 0.1, T.shear + 0.4) * (1 - ramp(t, T.turns - 0.2, T.turns + 0.1))} text="SHEAR LINE" color={AMBER} dx={40} dy={360} />
+      <Card o={ramp(t, T.turn + 0.1, T.turn + 0.4) * (1 - ramp(t, T.stack - 0.3, T.stack))} text="JAMMED" color={GREY} y={1470} />
       <Card o={ramp(t, T.wrong - 0.05, T.wrong + 0.25) * (1 - ramp(t, T.five - 0.3, T.five))} text="WRONG KEY" color={RED} y={1470} />
-      <Tag t={t} p={V(XS[1], p1.keyTop, 0)} o={ramp(t, T.high, T.high + 0.25) * (1 - ramp(t, T.five - 0.3, T.five))} text="TOO HIGH" color={RED} dx={30} dy={-330} />
-      <Tag t={t} p={V(XS[3], p3.keyTop, 0)} o={ramp(t, T.low, T.low + 0.25) * (1 - ramp(t, T.five - 0.3, T.five))} text="TOO LOW" color={RED} dx={60} dy={-420} />
+      <Tag t={t} p={V(XS[1], p1.keyTop, 0)} o={ramp(t, T.high, T.high + 0.25) * (1 - ramp(t, T.five - 0.3, T.five))} text="TOO HIGH" color={RED} dx={40} dy={-210} />
+      <Tag t={t} p={V(XS[3], p3.keyTop, 0)} o={ramp(t, T.low, T.low + 0.25) * (1 - ramp(t, T.five - 0.3, T.five))} text="TOO LOW" color={RED} dx={60} dy={-300} />
       <Count t={t} />
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="11,8,6" />}
       <AbsoluteFill style={{background: '#000', opacity: fade}} />

@@ -1,6 +1,6 @@
-# Your blood is never blue: voice (AI, r3-m02, Broadcast library) up front, "Half Mystery" (Kevin MacLeod, CC BY 4.0)
+# How a pin lock knows your key: voice (AI, r3-m02, Broadcast library) up front, "Half Mystery" (Kevin MacLeod, CC BY 4.0)
 # ducked under speech, and soft sounds with a visible cause, timed from the same words as the picture
-# (src/words.json; mirrors src/timeline.ts and src/state.ts). CC0 library (library/sfx/cstack-cc0) only.
+# (src/words.json; mirrors src/timeline.ts and src/lock.ts). CC0 library (library/sfx/cstack-cc0) only.
 # usage: python3 mix.py [music_dB] [stem]
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.makedirs(f'{HERE}/work', exist_ok=True)
@@ -9,32 +9,34 @@ norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 def cue(p, nth=0):
     ps = [norm(x) for x in p.split()]; hits = [W[i]['s'] for i in range(len(W) - len(ps) + 1) if all(norm(W[i + j]['w']) == ps[j] for j in range(len(ps)))]
     return hits[nth]
-VO_END = W[-1]['e']; T = VO_END + 1.3   # = DUR_S in timeline.ts
+VO_END = W[-1]['e']; T = VO_END + 1.4   # = DUR_S in timeline.ts
 L = '/home/user/video-editor/library/sfx/cstack-cc0'
 VO = f'{HERE}/../../vo/vo.wav'
 MUSIC = f'{HERE}/work/HalfMystery.mp3'   # incompetech.com source_url from the brief (git-ignored)
 MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 7.5
 STEM = len(sys.argv) > 2
-B = dict(never=cue('Your blood never'), myth=cue('Lots of people'), air=cue('hits air'), nope=cue('Nope'), whole=cue('the whole time'),
-         full=cue('Blood full of oxygen'), back=cue('heading back'), darker=cue('darker red'), why=cue('So why do veins'), light=cue('Light', 0),
-         red=cue('Red light'), soaks=cue('soaks it up'), blue=cue('Blue light', 1), bounces=cue('Some bounces back'), above=cue('So above a vein'),
-         eye=cue('next to your skin'), every=cue('Every drop'), busted=cue('Myth busted'))
+B = dict(inside=cue('Inside'), turn=cue('has to turn'), stack=cue('Each stack'), spring=cue('a spring pushes'), bottom=cue('The bottom pins'),
+         slide=cue('Slide in'), notch=cue('each notch'), shear=cue('the shear line'), turns=cue('so the cylinder turns'), wrong=cue('A wrong key'),
+         high=cue('too high'), nothingT=cue('and nothing turns'), five=cue('Five pins'), ten=cue('up to ten'), hundred=cue('a hundred thousand'))
 lo = lambda f: f'lowpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
+short = lambda d: f'atrim=0:{d},afade=t=out:st={d * 0.6:.2f}:d={d * 0.4:.2f}'
 CUES = [
- (B['never'] - 0.05, f'{L}/whoosh-deep.flac', f'{lo(1600)},{pitch(0.85)}', -29, 'camera swings to the cut end'),
- (B['air'] + 0.02, f'{L}/pop-soft.flac', lo(2600), -27, 'drop flips red in air'),
- (B['nope'] - 0.02, f'{L}/rubber-stamp.flac', lo(2500), -29, 'THE MYTH struck'),
- (B['nope'] + 0.3, f'{L}/whoosh-fast.flac', f'{lo(2000)},{pitch(0.85)}', -28, 'camera dives into the vein'),
- (B['whole'] + 0.2, f'{L}/underwater-deep.flac', f'{lo(900)},atrim=0:{B["why"] - B["whole"]:.2f},afade=t=in:d=0.4,afade=t=out:st={B["why"] - B["whole"] - 0.7:.2f}:d=0.7', -33, 'inside the vein: flow bed'),
- (B['full'] + 0.15, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.1)}', -29, 'O2 docks on every cell'),
- (B['back'] + 0.4, f'{L}/pop-soft.flac', f'{lo(1800)},{pitch(0.75)}', -30, 'one O2 leaves each cell'),
- (B['why'] + 0.1, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.8)}', -28, 'pull back out of the vein'),
- (B['light'] - 0.05, f'{L}/electric-zap.flac', f'{lo(3500)},atrim=0:0.5,afade=t=out:st=0.25:d=0.25', -33, 'white beam snaps on'),
- (B['red'] + 0.1, f'{L}/electrical-hum.flac', f'{lo(700)},atrim=0:{B["above"] - B["red"]:.2f},afade=t=in:d=0.5,afade=t=out:st={B["above"] - B["red"] - 0.8:.2f}:d=0.8', -36, 'photons streaming'),
- (B['bounces'] + 0.1, f'{L}/glass-ting.flac', f'{lo(4000)},{pitch(1.2)},afade=t=out:st=0.5:d=0.6', -33, 'blue bounces back out'),
- (B['every'] + 0.2, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.9)}', -29, 'camera rises; skin clears over the vein'),
- (B['busted'] - 0.02, f'{L}/rubber-stamp.flac', f'{lo(2200)},{pitch(0.9)}', -27, 'MYTH BUSTED appears'),
+ (B['inside'] - 0.1, f'{L}/blade-slice.flac', f'{lo(2500)},{pitch(0.8)}', -31, 'key slides out of the lock'),
+ (B['inside'] + 0.85, f'{L}/relay-click.flac', lo(3000), -29, 'pins drop across the shear line'),
+ (B['turn'] + 0.15, f'{L}/vault-clank.flac', f'{lo(2200)},{short(0.45)}', -30, 'plug jolts and jams'),
+ (B['stack'] - 0.45, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.9)}', -31, 'camera pushes in on one stack'),
+ (B['spring'] + 0.2, f'{L}/relay-click.flac', f'{lo(2500)},{pitch(0.8)}', -31, 'spring presses the pins down'),
+] + [(B['bottom'] + 0.35 + i * 0.22, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(0.9 + 0.08 * i)}', -31, f'bottom pin {i + 1} glows') for i in range(5)] + [
+ (B['slide'] + 0.15, f'{L}/blade-slice.flac', f'{lo(2500)},{pitch(0.75)}', -30, 'right key slides in'),
+ (B['slide'] + 0.5, f'{L}/tile-clicks.flac', f'{lo(3000)},atrim=0:{B["notch"] + 1.0 - B["slide"] - 0.5:.2f},afade=t=out:st={B["notch"] + 0.6 - B["slide"] - 0.5:.2f}:d=0.4', -33, 'pins ride the notches'),
+ (B['shear'] - 0.1, f'{L}/glass-ting.flac', f'{lo(4500)},afade=t=out:st=0.6:d=0.6', -30, 'shear line traces across'),
+ (B['turns'] - 0.15, f'{L}/padlock-open.flac', lo(3500), -26, 'cylinder turns'),
+ (B['wrong'] + 0.5, f'{L}/blade-slice.flac', f'{lo(2200)},{pitch(0.7)}', -31, 'wrong key in'),
+ (B['high'], f'{L}/pop-soft.flac', f'{lo(2000)},{pitch(0.7)}', -30, 'TOO HIGH pin lights red'),
+ (B['nothingT'] + 0.1, f'{L}/vault-clank.flac', f'{lo(2000)},{short(0.45)}', -29, 'plug jams'),
+ (B['five'] - 0.4, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.85)}', -30, 'pull back'),
+ (B['hundred'] - 0.05, f'{L}/impact-deep.flac', lo(1500), -27, '100,000 lands; keys fill the stage'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', '0', '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',

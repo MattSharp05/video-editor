@@ -1,67 +1,97 @@
 [
  {
-  "t": 1.29,
-  "note": "camera swings to the cut end",
+  "t": 3.9,
+  "note": "key slides out of the lock",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 4.85,
+  "note": "pins drop across the shear line",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 4.63,
+  "note": "plug jolts and jams",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 6.79,
+  "note": "camera pushes in on one stack",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 4.88,
-  "note": "drop flips red in air",
+  "t": 9.48,
+  "note": "spring presses the pins down",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 11.75,
+  "note": "bottom pin 1 glows",
   "src": "pop-soft.flac"
  },
  {
-  "t": 5.92,
-  "note": "THE MYTH struck",
-  "src": "rubber-stamp.flac"
- },
- {
-  "t": 6.24,
-  "note": "camera dives into the vein",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 7.18,
-  "note": "inside the vein: flow bed",
-  "src": "underwater-deep.flac"
- },
- {
-  "t": 9.03,
-  "note": "O2 docks on every cell",
+  "t": 11.97,
+  "note": "bottom pin 2 glows",
   "src": "pop-soft.flac"
  },
  {
-  "t": 12.42,
-  "note": "one O2 leaves each cell",
+  "t": 12.19,
+  "note": "bottom pin 3 glows",
   "src": "pop-soft.flac"
  },
  {
-  "t": 17.26,
-  "note": "pull back out of the vein",
-  "src": "whoosh-deep.flac"
+  "t": 12.41,
+  "note": "bottom pin 4 glows",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 19.01,
-  "note": "white beam snaps on",
-  "src": "electric-zap.flac"
+  "t": 12.63,
+  "note": "bottom pin 5 glows",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 19.86,
-  "note": "photons streaming",
-  "src": "electrical-hum.flac"
+  "t": 14.19,
+  "note": "right key slides in",
+  "src": "blade-slice.flac"
  },
  {
-  "t": 25.66,
-  "note": "blue bounces back out",
+  "t": 14.54,
+  "note": "pins ride the notches",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 21.26,
+  "note": "shear line traces across",
   "src": "glass-ting.flac"
  },
  {
-  "t": 33.18,
-  "note": "camera rises; skin clears over the vein",
+  "t": 24.07,
+  "note": "cylinder turns",
+  "src": "padlock-open.flac"
+ },
+ {
+  "t": 26.46,
+  "note": "wrong key in",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 27.52,
+  "note": "TOO HIGH pin lights red",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 29.12,
+  "note": "plug jams",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 30.16,
+  "note": "pull back",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 34.9,
-  "note": "MYTH BUSTED appears",
-  "src": "rubber-stamp.flac"
+  "t": 33.07,
+  "note": "100,000 lands; keys fill the stage",
+  "src": "impact-deep.flac"
  }
 ]

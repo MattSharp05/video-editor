@@ -82,7 +82,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   const field = useMemo(() => {
     const m = new THREE.InstancedMesh(g.key, M.field, NK);
     const P = Array.from({length: NK}, (_, i) => ({
-      x: (random(`kx${i}`) - 0.5) * 22, y: -0.6 + random(`ky${i}`) * 6.5, z: -5 - random(`kz${i}`) * 16,
+      x: (random(`kx${i}`) - 0.5) * 22, y: -0.6 + random(`ky${i}`) * 4.2, z: -5 - random(`kz${i}`) * 16,
       rx: (random(`ka${i}`) - 0.5) * 1.2, ry: (random(`kb${i}`) - 0.5) * 2.4, rz: (random(`kc${i}`) - 0.5) * 3, d: random(`kd${i}`)}));
     return {m, P};
   }, [g, M]);
@@ -108,7 +108,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     const bad = (i === 1 ? ramp(t, T.high - 0.05, T.high + 0.2) : i === 3 ? ramp(t, T.low - 0.05, T.low + 0.2) : 0) * (1 - ramp(t, T.five - 0.3, T.five));
     const fl = flick(t, i) !== 0 ? 0.6 : 0;
     kpinM[i].emissive.set(i === 1 && bad > 0 ? '#ff2a1a' : '#ff9a20'); kpinM[i].emissiveIntensity = i === 1 && bad > 0 ? 1.1 * bad : 0.9 * glow + fl;
-    dpinM[i].emissive.set(i === 3 && bad > 0 ? '#ff2a1a' : '#ffd9a0'); dpinM[i].emissiveIntensity = i === 3 && bad > 0 ? 1.1 * bad : 0.35 * block;
+    dpinM[i].emissive.set(i === 3 && bad > 0 ? '#ff2a1a' : '#ffd9a0'); dpinM[i].emissiveIntensity = i === 3 && bad > 0 ? 1.1 * bad : 0;
   });
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
   const grow = ramp(t, T.hundred - 0.6, T.hundred + 1.2);
