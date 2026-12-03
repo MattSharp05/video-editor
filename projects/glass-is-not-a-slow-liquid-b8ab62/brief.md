@@ -54,3 +54,13 @@ post_at 2026-12-03 11:00 UTC, approval auto, STEP=all, one session). Account @st
   frame -> path in front, pushed in at the end. Fixes checked on stills, not re-judged.
 - Probe: ~1.8 s/frame at concurrency 4 (disc shot). Quarter-scale motion preview skipped (slot 11:00 UTC); motion
   readout run on the full cut instead.
+- Full render v1 at CONC=4 in 5 chunks (~14 min each, 08:41-09:38), mux -> out/v1.mp4; frames 1018-1068 re-rendered by
+  partial.sh (THICK EDGE DOWN / SOME: THICK EDGE UP cards crossfaded on top of each other) -> out/v2.mp4.
+- Full cut: 40.47 s, 1214/1214 frames, 39.5 MB, -14.1 LUFS, -2.3 dBTP (proxy 8.2 MB).
+- Flicker scan: steps only at 3.8 s (hook pane returning), 10.9-11.2 s (night falls), 17.9-18.1 s (day returns),
+  21.00 s (CUT1) and 31.73 s (CUT2), and the end fade.
+- motion_check.py on the full cut (no bar): PASS, no holds flagged.
+- Mute test on the full cut (fresh judge): the whole argument recovered. Open notes: hook pane slide hard to read at
+  0-1 s; drip reads as coming off the sill; disc fills the frame at 26-28 s; one cut-out pane flashes white at 30.5 s
+  (environment reflection); panes flying in at 31.5-33 s are hard to read; the thick-edge-up pane is not highlighted
+  enough at 35.5-36.5 s. Left as is (slot deadline); reported in the review notes.

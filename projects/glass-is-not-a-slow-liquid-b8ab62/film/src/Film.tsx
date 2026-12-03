@@ -105,9 +105,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </>}
       {/* shot 2: back into the frame */}
       {sh2 && <>
-        <Card o={ramp(t, CUT2 + 0.3, CUT2 + 0.6) * (1 - ramp(t, T.top - 0.6, T.top - 0.3))} text="THICK EDGE DOWN" color={AMBER} y={1560} />
+        <Card o={ramp(t, CUT2 + 0.3, CUT2 + 0.6) * (1 - ramp(t, T.top - 1.0, T.top - 0.75))} text="THICK EDGE DOWN" color={AMBER} y={1560} />
         <Tag t={t} p={edge(1, 2, true)} o={s.topTag * (1 - ramp(t, T.never - 0.2, T.never + 0.1))} text="THICK" color={AMBER} dx={-60} dy={260} size={50} />
-        <Card o={ramp(t, T.top - 0.6, T.top - 0.3) * (1 - ramp(t, T.never - 0.2, T.never + 0.1))} text="SOME: THICK EDGE UP" color={AMBER} y={1560} />
+        <Card o={ramp(t, T.top - 0.7, T.top - 0.45) * (1 - ramp(t, T.never - 0.2, T.never + 0.1))} text="SOME: THICK EDGE UP" color={AMBER} y={1560} />
         <div style={{position: 'absolute', left: 540, top: 1500, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * ramp(t, T.busted - 0.1, T.busted + 0.3)})`,
           opacity: ramp(t, T.busted - 0.1, T.busted + 0.2), textAlign: 'center', font: `800 108px ${SANS}`, color: AMBER, letterSpacing: -1,
           textShadow: `${shadow}, 0 0 40px ${AMBER}66`, whiteSpace: 'nowrap', lineHeight: 1}}>
