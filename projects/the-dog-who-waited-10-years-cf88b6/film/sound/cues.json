@@ -1,0 +1,87 @@
+[
+ {
+  "t": 0.88,
+  "note": "he sits; the amber pool lights",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 7.72,
+  "note": "the train slides in on the viaduct",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.02,
+  "note": "the train streaks off with Ueno",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 10.8,
+  "note": "evening crowd streams out of the gate",
+  "src": "city-night.flac"
+ },
+ {
+  "t": 12.38,
+  "note": "he stands up for Ueno",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 13.85,
+  "note": "hard cut to 1925 (peaks on the cut)",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 17.78,
+  "note": "the light dims: he never came back",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 19.2,
+  "note": "the clock races, years 1925-1935 tick by",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 22.6,
+  "note": "rain falls",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 23.73,
+  "note": "summer heat: warm light floods in",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 28.24,
+  "note": "the plinth rises under him",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 29.24,
+  "note": "the plinth lands",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 30.44,
+  "note": "the bronze reaches his ears",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 30.8,
+  "note": "crane up over the plaza",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 31.3,
+  "note": "people arrive from all over",
+  "src": "city-night.flac"
+ },
+ {
+  "t": 34.32,
+  "note": "a train passes, its light washes over the statue",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 36.86,
+  "note": "last light on the statue",
+  "src": "glass-ting.flac"
+ }
+]
