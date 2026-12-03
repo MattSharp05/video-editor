@@ -42,3 +42,24 @@ Broadcast video 6fea3302-db75-444d-9df4-0fc2283c0f3c, routine "Routine Test Dec2
   come from vo/align_lines.py (per-line slices); "moor" -> "wore" fixed by hand (the line alone transcribed "wore").
 - Sound: film/sound/mix.py, CC0 cstack library + a synthesized velcro rip (sound/rip.py, no CC0 rip on disk) + VO +
   Inspired at -7 dB (music stem -25.8 LUFS vs voice -12.9), 22 cues.
+
+## Checks (2026-12-03)
+- Fact-check: fresh agent before the VO (table in script.md); three lines reworded.
+- Stills: 5 rounds (cameras far too close and whites blown out -> pulled back, exposure 0.78, darker materials; George's
+  head under the caption band; the shoe shot panning away; sneaker/jacket readability).
+- Mute test, stills pass (fresh judge, 1 still/s, captions off): recovered walk, burrs, microscope (only with the card),
+  hooks, hooks -> tape. Fixed: VELCRO card on the cold open, wider today shots, sneaker collar/toe/straps, microscope
+  eyepiece/objective, cotton hooks dulled, gold year counter, end burr bigger, dark backing on the word build.
+- Motion check: quarter-scale preview skipped (3D canvas renders at full size regardless; the sibling film measured
+  this); mc_readout on the v1 cut: median 22.5 movers/s, under 6 only at 27-28 s (the 1955 hold) -> the nylon tape now
+  peels open and claps shut again on "patented", camera swings wider (partial re-render).
+- v1 full render: 4 chunks at CONC=4, 17:28-17:58 UTC (1149/1149 frames). Mute test on v1 (fresh judge, caption band
+  blacked): recovered every beat (product, 1941 walk, burrs, microscope, hooks grab loops, copied as a fastener, cotton
+  worn out, nylon, patent 1955, VELours + CROchet, shoes/jackets/space suits, back to the dog). Fixed by partial
+  re-render (frames 393-447, 639-961, 1069-1148; seams checked): giant burr and loops left over the HOOKS/LOOPS diagram,
+  MICROSCOPE tag clipped and drifting (now a fixed card), end shot too close.
+- Open (not fixed, slot deadline 20:00 UTC): the burrs drop off the dog with no hand pulling them; the white mirror disc
+  under the microscope stage reads as a ball; the jacket is a stylised capsule torso (reads only with its card); the
+  astronaut's helmet passes under the caption band for a moment at ~34 s; small HOOKS/LOOPS tags are low contrast.
+- Final: renders/final.mp4 38.300000 s, 30 fps, -14.2 LUFS, -2.2 dBTP, 39.7 MB; proxy 7.1 MB. Cover t=9.8 s
+  (the dog covered in burrs). Caption in caption.md, 6 hashtags. Synthetic: the velcro rip sound (sound/rip.py).
