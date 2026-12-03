@@ -120,7 +120,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag t={t} p={bulbB(2).add(V(0.05, 0.05, 0))} o={Math.max(ramp(t, T.bon + 0.3, T.bon + 0.6) * (1 - ramp(t, T.boff - 0.5, T.boff - 0.2)), ramp(t, T.eyes + 0.4, T.eyes + 0.7))} text="ON = SWITCH 2" color={AMBER} dx={-90} dy={150} size={48} />
         <Tag t={t} p={bulbB(1).add(V(0.05, 0.05, 0))} o={Math.max(ramp(t, T.warm + 0.1, T.warm + 0.4) * (1 - ramp(t, T.cold - 0.5, T.cold - 0.2)), ramp(t, T.eyes + 0.4, T.eyes + 0.7))} text="WARM = SWITCH 1" color={HOT} dx={-90} dy={150} size={48} />
         <Tag t={t} p={bulbB(0).add(V(0.05, 0.05, 0))} o={ramp(t, T.cold + 0.3, T.cold + 0.6)} text="COLD = SWITCH 3" color={COLD} dx={-90} dy={150} size={48} />
-        <Card o={ramp(t, CUT1 + 0.15, CUT1 + 0.4) * (1 - ramp(t, T.warm + 0.4, T.warm + 0.7))} text="3 ROOMS YOU MIGHT FIND" color={GREY} y={1790} size={44} />
+        <Card o={ramp(t, CUT1 + 0.15, CUT1 + 0.4) * (1 - ramp(t, T.warm + 0.4, T.warm + 0.7))} text="3 POSSIBLE RESULTS" color={GREY} y={1790} size={44} />
         <Card o={ramp(t, T.eyes, T.eyes + 0.3) * (1 - ramp(t, T.hand - 0.2, T.hand + 0.1))} text="EYES: LIGHT" color={AMBER} y={1790} />
         <Card o={ramp(t, T.hand, T.hand + 0.3)} text="HAND: HEAT" color={HOT} y={1790} />
       </>}
