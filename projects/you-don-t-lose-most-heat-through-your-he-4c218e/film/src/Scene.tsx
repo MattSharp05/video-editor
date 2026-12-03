@@ -38,7 +38,7 @@ const Shell: React.FC<{p: Part; k: number; grow: number; color: string; env: THR
   const s = (p.r + grow * k) / (p.r + grow);
   const col = new THREE.Color(color).lerp(new THREE.Color('#0d1424'), thermal * 0.85);
   return <mesh geometry={c.g} position={c.pos} quaternion={c.q} scale={[s, 1, s]}>
-    <meshPhysicalMaterial color={col} roughness={rough} clearcoat={0.5} clearcoatRoughness={0.4} envMap={env} envMapIntensity={0.55 * (1 - 0.7 * thermal)} transparent={k < 0.99} opacity={Math.min(1, k * 2.5)} />
+    <meshPhysicalMaterial color={col} roughness={rough} clearcoat={0.5} clearcoatRoughness={0.4} envMap={env} envMapIntensity={0.55 * (1 - 0.7 * thermal)} />
   </mesh>;
 };
 
@@ -97,8 +97,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     TILES.forEach((x, i) => {
       const k = ramp(s.tiles * 1.35 - x.delay, 0, 1);
       v.copy(x.from).lerp(x.to, k); v.z += Math.sin(Math.PI * k) * 0.35;
+      // settled grid breathes; the head's tiles lift toward the camera on "skin"
+      v.z += k * (0.03 * Math.sin(t * 2.2 + x.to.x * 9 + x.to.y * 5) + (x.head ? 0.1 * ramp(t, T.skin - 0.3, T.skin + 0.3) : 0));
       qt.setFromUnitVectors(new THREE.Vector3(0, 0, 1), x.n.clone().lerp(new THREE.Vector3(0, 0, 1), k).normalize());
-      sc.setScalar(0.6 + 0.4 * k); m4.compose(v, qt, sc); tiles.setMatrixAt(i, m4);
+      sc.setScalar((0.6 + 0.4 * k) * Math.min(1, s.tiles * 4) * (t > T.where ? Math.min(1, k * 6) : 1)); m4.compose(v, qt, sc); tiles.setMatrixAt(i, m4);
     });
     tiles.instanceMatrix.needsUpdate = true;
   }

@@ -1,4 +1,4 @@
-# Your blood is never blue: voice (AI, r3-m02, Broadcast library) up front, "Half Mystery" (Kevin MacLeod, CC BY 4.0)
+# You don't lose most heat through your head: voice (AI, r3-m02, Broadcast library) up front, "Half Mystery" (Kevin MacLeod, CC BY 4.0)
 # ducked under speech, and soft sounds with a visible cause, timed from the same words as the picture
 # (src/words.json; mirrors src/timeline.ts and src/state.ts). CC0 library (library/sfx/cstack-cc0) only.
 # usage: python3 mix.py [music_dB] [stem]
@@ -9,32 +9,33 @@ norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 def cue(p, nth=0):
     ps = [norm(x) for x in p.split()]; hits = [W[i]['s'] for i in range(len(W) - len(ps) + 1) if all(norm(W[i + j]['w']) == ps[j] for j in range(len(ps)))]
     return hits[nth]
-VO_END = W[-1]['e']; T = VO_END + 1.3   # = DUR_S in timeline.ts
+VO_END = W[-1]['e']; T = VO_END + 1.6   # = DUR_S in timeline.ts
 L = '/home/user/video-editor/library/sfx/cstack-cc0'
 VO = f'{HERE}/../../vo/vo.wav'
 MUSIC = f'{HERE}/work/HalfMystery.mp3'   # incompetech.com source_url from the brief (git-ignored)
 MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 7.5
 STEM = len(sys.argv) > 2
-B = dict(never=cue('Your blood never'), myth=cue('Lots of people'), air=cue('hits air'), nope=cue('Nope'), whole=cue('the whole time'),
-         full=cue('Blood full of oxygen'), back=cue('heading back'), darker=cue('darker red'), why=cue('So why do veins'), light=cue('Light', 0),
-         red=cue('Red light'), soaks=cue('soaks it up'), blue=cue('Blue light', 1), bounces=cue('Some bounces back'), above=cue('So above a vein'),
-         eye=cue('next to your skin'), every=cue('Every drop'), busted=cue('Myth busted'))
+B = dict(hat=cue('Your hat') + 0.3, myth=cue('An old army'), but=cue('But your head'), loses=cue('And it loses'), where=cue('So where'),
+         fifties=cue('In the'), suits=cue('They wore'), nohats=cue('but no hats'), bare=cue('The head was'), shorts=cue('Go out in'),
+         wear=cue('So wear'), zip=cue('But zip'))
 lo = lambda f: f'lowpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
 CUES = [
- (B['never'] - 0.05, f'{L}/whoosh-deep.flac', f'{lo(1600)},{pitch(0.85)}', -29, 'camera swings to the cut end'),
- (B['air'] + 0.02, f'{L}/pop-soft.flac', lo(2600), -27, 'drop flips red in air'),
- (B['nope'] - 0.02, f'{L}/rubber-stamp.flac', lo(2500), -29, 'THE MYTH struck'),
- (B['nope'] + 0.3, f'{L}/whoosh-fast.flac', f'{lo(2000)},{pitch(0.85)}', -28, 'camera dives into the vein'),
- (B['whole'] + 0.2, f'{L}/underwater-deep.flac', f'{lo(900)},atrim=0:{B["why"] - B["whole"]:.2f},afade=t=in:d=0.4,afade=t=out:st={B["why"] - B["whole"] - 0.7:.2f}:d=0.7', -33, 'inside the vein: flow bed'),
- (B['full'] + 0.15, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.1)}', -29, 'O2 docks on every cell'),
- (B['back'] + 0.4, f'{L}/pop-soft.flac', f'{lo(1800)},{pitch(0.75)}', -30, 'one O2 leaves each cell'),
- (B['why'] + 0.1, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.8)}', -28, 'pull back out of the vein'),
- (B['light'] - 0.05, f'{L}/electric-zap.flac', f'{lo(3500)},atrim=0:0.5,afade=t=out:st=0.25:d=0.25', -33, 'white beam snaps on'),
- (B['red'] + 0.1, f'{L}/electrical-hum.flac', f'{lo(700)},atrim=0:{B["above"] - B["red"]:.2f},afade=t=in:d=0.5,afade=t=out:st={B["above"] - B["red"] - 0.8:.2f}:d=0.8', -36, 'photons streaming'),
- (B['bounces'] + 0.1, f'{L}/glass-ting.flac', f'{lo(4000)},{pitch(1.2)},afade=t=out:st=0.5:d=0.6', -33, 'blue bounces back out'),
- (B['every'] + 0.2, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.9)}', -29, 'camera rises; skin clears over the vein'),
- (B['busted'] - 0.02, f'{L}/rubber-stamp.flac', f'{lo(2200)},{pitch(0.9)}', -27, 'MYTH BUSTED appears'),
+ (B['hat'] + 0.05, f'{L}/pop-soft.flac', f'{lo(2200)},{pitch(0.8)}', -28, 'the beanie lands on the head'),
+ (B['myth'] + 0.1, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.85)}', -29, 'hat flies off; head plume swells, camera pushes in'),
+ (B['but'] - 0.02, f'{L}/rubber-stamp.flac', lo(2500), -29, 'the 40-45% claim is struck'),
+ (B['but'] + 0.25, f'{L}/tile-clicks.flac', f'{lo(5000)},atrim=0:1.2,afade=t=out:st=0.8:d=0.4', -30, 'body bursts into 100 tiles that click into the grid'),
+ (B['where'] + 0.15, f'{L}/whoosh-fast.flac', f'{lo(2200)},{pitch(0.9)}', -29, 'tiles fly back into the body'),
+ (B['fifties'] - 0.25, f'{L}/whoosh-deep.flac', f'{lo(1100)},{pitch(0.7)}', -28, 'the cold arrives: frost and snow'),
+ (B['suits'] + 0.1, f'{L}/pop-soft.flac', f'{lo(1500)},{pitch(0.7)}', -30, 'suit inflates: hips, chest'),
+ (B['suits'] + 0.45, f'{L}/pop-soft.flac', f'{lo(1500)},{pitch(0.8)}', -31, 'suit inflates: legs, arms'),
+ (B['suits'] + 0.85, f'{L}/pop-soft.flac', f'{lo(1500)},{pitch(0.9)}', -31, 'suit inflates: shins, hands'),
+ (B['nohats'] + 0.05, f'{L}/relay-click.flac', lo(3000), -30, 'NO HAT card'),
+ (B['bare'] - 0.05, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.8)}', -29, 'thermal: camera pushes to the blazing head'),
+ (B['shorts'] - 0.25, f'{L}/whoosh-fast.flac', f'{lo(2400)}', -29, 'suit off; coat and shorts on'),
+ (B['wear'] + 0.4, f'{L}/pop-soft.flac', f'{lo(2200)},{pitch(0.8)}', -28, 'the hat lands again'),
+ (B['zip'] + 0.05, f'{L}/blade-slice.flac', f'{lo(4500)},{pitch(1.3)},atrim=0:0.6,afade=t=out:st=0.4:d=0.2', -31, 'gold zip line runs up the coat'),
+ (B['zip'] + 1.1, f'{L}/rubber-stamp.flac', f'{lo(2200)},{pitch(0.9)}', -27, 'MYTH BUSTED appears'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', '0', '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',

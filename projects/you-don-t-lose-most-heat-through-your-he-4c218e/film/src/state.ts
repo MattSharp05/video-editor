@@ -9,7 +9,7 @@ export const hatAt = (t: number) => on(t, T.hat - 0.35, 0.45) * off(t, T.myth - 
 export const hatLift = (t: number) => 1 - on(t, T.hat - 0.35, 0.45) + (t > T.myth - 0.1 && t < T.wear ? ramp(t, T.myth - 0.1, T.myth + 0.4) : 0) * (1 - on(t, T.wear + 0.1, 0.45));
 export const suitAt = (t: number, id: string) => {
   const k = SUIT_ORDER.indexOf(id); if (k < 0) return 0;
-  return on(t, T.suits + 0.05 + k * 0.09, 0.35) * off(t, T.shorts - 0.25, 0.35);
+  return on(t, T.suits + 0.05 + k * 0.09, 0.35) * off(t, T.shorts + 0.15, 0.3);
 };
 const COAT = ['chest', 'hips', 'uarm-1', 'uarm1', 'farm-1', 'farm1'];
 const SHORTS = ['hips', 'thigh-1', 'thigh1'];

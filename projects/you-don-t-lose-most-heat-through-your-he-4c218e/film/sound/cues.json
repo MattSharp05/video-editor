@@ -1,66 +1,76 @@
 [
  {
-  "t": 1.29,
-  "note": "camera swings to the cut end",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 4.88,
-  "note": "drop flips red in air",
+  "t": 0.35,
+  "note": "the beanie lands on the head",
   "src": "pop-soft.flac"
  },
  {
-  "t": 5.92,
-  "note": "THE MYTH struck",
+  "t": 2.3,
+  "note": "hat flies off; head plume swells, camera pushes in",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 6.04,
+  "note": "the 40-45% claim is struck",
   "src": "rubber-stamp.flac"
  },
  {
-  "t": 6.24,
-  "note": "camera dives into the vein",
+  "t": 6.31,
+  "note": "body bursts into 100 tiles that click into the grid",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 11.49,
+  "note": "tiles fly back into the body",
   "src": "whoosh-fast.flac"
  },
  {
-  "t": 7.18,
-  "note": "inside the vein: flow bed",
-  "src": "underwater-deep.flac"
- },
- {
-  "t": 9.03,
-  "note": "O2 docks on every cell",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 12.42,
-  "note": "one O2 leaves each cell",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 17.26,
-  "note": "pull back out of the vein",
+  "t": 12.69,
+  "note": "the cold arrives: frost and snow",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 19.01,
-  "note": "white beam snaps on",
-  "src": "electric-zap.flac"
+  "t": 17.04,
+  "note": "suit inflates: hips, chest",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 19.86,
-  "note": "photons streaming",
-  "src": "electrical-hum.flac"
+  "t": 17.39,
+  "note": "suit inflates: legs, arms",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 25.66,
-  "note": "blue bounces back out",
-  "src": "glass-ting.flac"
+  "t": 17.79,
+  "note": "suit inflates: shins, hands",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 33.18,
-  "note": "camera rises; skin clears over the vein",
+  "t": 18.77,
+  "note": "NO HAT card",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 19.97,
+  "note": "thermal: camera pushes to the blazing head",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 34.9,
+  "t": 24.73,
+  "note": "suit off; coat and shorts on",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 28.36,
+  "note": "the hat lands again",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 29.65,
+  "note": "gold zip line runs up the coat",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 30.7,
   "note": "MYTH BUSTED appears",
   "src": "rubber-stamp.flac"
  }

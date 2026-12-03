@@ -64,7 +64,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Card o={win(t, T.myth + 0.1, T.but + 0.7)} color={GREY} dim strike={ramp(t, T.but, T.but + 0.35)}>ARMY GUIDE: <span style={{color: '#fff'}}>40–45%</span> FROM THE HEAD</Card>
       {/* l03-l04: the tiles */}
       <Tag t={t} p={headTiles} o={win(t, T.skin - 0.3, T.where + 0.2)} text="HEAD" color={GOLD} dx={-60} dy={-120} />
-      <Card o={win(t, T.skin - 0.1, T.loses + 0.1)} color={GOLD}>HEAD: UNDER 10% OF YOUR SKIN</Card>
+      <Card o={win(t, T.but + 0.7, T.skin - 0.1)} color={GREY} dim>100 TILES = ALL YOUR SKIN</Card>
+      <Card o={win(t, T.skin - 0.1, T.heat4 - 0.25)} color={GOLD}>HEAD: UNDER 10% OF YOUR SKIN</Card>
       <Card o={win(t, T.heat4 - 0.3, T.where + 0.1)} color={AMBER}>HEAD: UNDER 10% OF YOUR HEAT</Card>
       {/* l05: so where did 40-45% come from? */}
       <Card o={win(t, T.where + 0.1, T.fifties + 0.1)} color={GREY} dim>40–45%<span style={{color: GOLD}}> ?</span></Card>
@@ -72,11 +73,14 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Card o={win(t, T.fifties + 0.1, T.nohats - 0.1)} color={ICE} dim>1950s ARMY COLD TEST</Card>
       <Card o={win(t, T.nohats - 0.05, T.bare + 0.1)} color={HOT}>THICK SUIT · NO HAT</Card>
       {/* l08: the only way out */}
+      <Card o={win(t, T.bare - 0.1, T.mostHeat - 0.3)} color={HOT} y={1700}>HEAT CAMERA VIEW</Card>
       <Tag t={t} p={head} o={win(t, T.bare + 0.3, T.shorts - 0.3)} text="ONLY BARE SKIN" color={AMBER} dx={-90} dy={-200} />
       <Card o={win(t, T.mostHeat - 0.3, T.shorts - 0.2)} color={AMBER}>SO MOST HEAT LEFT HERE</Card>
       {/* l09: shorts */}
-      <Card o={win(t, T.legs - 0.2, T.wear + 0.2)} color={AMBER} y={1640}>BARE LEGS: ~1/3 OF YOUR SKIN</Card>
-      <Tag t={t} p={head} o={win(t, T.legs + 0.6, T.wear + 0.2)} text="HEAD" color={GREY} dx={150} dy={40} />
+      <Card o={win(t, T.shorts + 0.1, T.legs - 0.1)} color={GREY} dim y={1700}>NOW: COAT, NO HAT, SHORTS</Card>
+      <Card o={win(t, T.legs - 0.1, T.wear + 0.1)} color={AMBER} y={1700}>BARE LEGS: ~1/3 OF YOUR SKIN</Card>
+      <Card o={win(t, T.wear + 0.1, T.zip + 1.0)} color={AMBER} y={1700}>{t < T.zip ? 'HAT ON' : 'HAT ON + COVER UP'}</Card>
+      <Tag t={t} p={head} o={win(t, T.legs + 0.6, T.wear + 0.2)} text="HEAD" color={GREY} dx={170} dy={90} />
       {/* payoff */}
       <div style={{position: 'absolute', left: 540, top: 1580, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * s.busted})`,
         opacity: s.busted, textAlign: 'center', font: `800 108px ${SANS}`, color: AMBER, letterSpacing: -1,
