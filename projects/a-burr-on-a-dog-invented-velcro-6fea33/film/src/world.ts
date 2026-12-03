@@ -52,7 +52,7 @@ export const burrAt = (i: number, t: number): THREE.Vector3 => {
   const b = BURRS[i];
   const leapT = T.home - 0.5 + b.leap * 1.6, FLY = 0.38;
   const onDog = (tt: number) => b.spot.clone().applyMatrix4(dogMatrix(tt));
-  if (t >= CUTS().c4) return i === HERO ? V(0.2, 0, 0.45).add(V(0.0, 0.52, 0.0).applyAxisAngle(V(0, 1, 0), Math.PI * 0.32)).add(V(0.09, 0, 0.05)) : V(0, -50, 0);
+  if (t >= CUTS().c4) return i === HERO ? V(0.2, 0, 0.45).add(V(0.1, 0.5, 0.06).applyAxisAngle(V(0, 1, 0), Math.PI * 0.32)) : V(0, -50, 0);
   if (t < leapT) return b.head.clone();
   if (t < leapT + FLY) { const u = (t - leapT) / FLY; const a = b.head, c = onDog(t);
     return a.clone().lerp(c, u).add(V(0, Math.sin(u * Math.PI) * 0.35, 0)); }

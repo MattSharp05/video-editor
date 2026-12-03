@@ -94,7 +94,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     pose.forEach((s, i) => poseSeg(dogParts[i].mesh, s.a, s.b, s.r));
     for (let i = 0; i < N_BURR; i++) {
       const p = burrAt(i, t); q.setFromEuler(new THREE.Euler(t * 0.3 + i, i * 1.7, 0));
-      m4.compose(p, q, i === HERO ? new THREE.Vector3(1.25, 1.25, 1.25) : one); burrMesh.setMatrixAt(i, m4);
+      const hs = i === HERO ? (t >= C.c4 ? 1.8 : 1.25) : 1; m4.compose(p, q, new THREE.Vector3(hs, hs, hs)); burrMesh.setMatrixAt(i, m4);
       burrMesh.setColorAt(i, i === HERO && t > T.george - 0.2 ? new THREE.Color(2.2, 1.6, 0.8) : new THREE.Color(1, 1, 1));
     }
     burrMesh.instanceMatrix.needsUpdate = true; if (burrMesh.instanceColor) burrMesh.instanceColor.needsUpdate = true;
@@ -111,7 +111,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     hookLv.forEach((m, lv) => {
       const mat = m.material as THREE.MeshPhysicalMaterial;
       mat.color.copy(GOLD).lerp(COTTON, st.cotton); mat.roughness = 0.22 + 0.6 * st.cotton; mat.metalness = 0.55 * (1 - st.cotton); mat.clearcoat = 1 - st.cotton;
-      mat.emissiveIntensity = 0.08 + st.flash * 0.9; m.visible = lv === st.wear;
+      mat.emissiveIntensity = (0.08 + st.flash * 0.9) * (1 - st.cotton); m.visible = lv === st.wear;
     });
     const m = hookLv[st.wear];
     for (let i = 0; i < NH; i++) {
@@ -183,6 +183,9 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
           <mesh position={[0, 0.58, 0.0]}><cylinderGeometry args={[0.03, 0.035, 0.08, 20]} /><meshPhysicalMaterial color="#d9a35a" metalness={1} roughness={0.15} envMap={env} /></mesh>
           <mesh position={[0, 0.94, -0.16]} rotation={[0.35, 0, 0]}><cylinderGeometry args={[0.035, 0.04, 0.1, 20]} /><meshPhysicalMaterial color="#1e140d" metalness={0.4} roughness={0.25} envMap={env} /></mesh>
           <mesh position={[0, 0.55, -0.13]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.12, 0.018, 10, 32, Math.PI]} /><meshPhysicalMaterial color="#c08a4a" metalness={0.95} roughness={0.22} envMap={env} /></mesh>
+          <mesh position={[0, 1.0, -0.19]} rotation={[0.35, 0, 0]}><cylinderGeometry args={[0.045, 0.045, 0.02, 24]} /><meshPhysicalMaterial color="#9fd0ff" metalness={0.2} roughness={0.05} transmission={0.5} envMap={env} /></mesh>
+          <mesh position={[0, 0.63, 0.02]}><cylinderGeometry args={[0.022, 0.03, 0.09, 20]} /><meshPhysicalMaterial color="#e0b060" metalness={1} roughness={0.12} envMap={env} /></mesh>
+          <mesh position={[0, 0.2, 0.02]} rotation={[-0.6, 0, 0]}><circleGeometry args={[0.07, 32]} /><meshPhysicalMaterial color="#ffffff" metalness={1} roughness={0.05} envMap={env} /></mesh>
           <pointLight position={[0, 0.5, 0.0]} intensity={1.2 * heroGlow} distance={0.8} color="#ffd08a" />
         </group>}
         {/* the dog and George */}
@@ -218,10 +221,13 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
           <mesh geometry={sole}><Gloss env={env} c="#2a1f18" r={0.3} /></mesh>
           <mesh position={[0, 0.12, -0.01]} scale={[0.06, 0.07, 0.15]}><sphereGeometry args={[1, 32, 20]} /><Gloss env={env} c="#b9ab94" r={0.3} /></mesh>
           <mesh position={[0, 0.16, -0.09]} scale={[0.055, 0.065, 0.06]}><sphereGeometry args={[1, 32, 20]} /><Gloss env={env} c="#b9ab94" r={0.3} /></mesh>
-          <mesh position={[0.0, 0.17, 0.02]}><boxGeometry args={[0.1, 0.006, 0.03]} /><primitive object={goldMat} attach="material" /></mesh>
-          <group position={[-0.062, 0.12, 0.02]} rotation={[0, 0, -(1 - strap) * 1.9]}>
-            <mesh position={[0.06, 0.06, 0]} rotation={[0, 0, -0.35]}><boxGeometry args={[0.15, 0.012, 0.05]} /><Gloss env={env} c="#e8a93a" r={0.25} m={0.4} e={0.15 + 0.8 * (strap > 0.98 ? Math.max(0, 1 - (t - T.now - 0.75) * 3) : 0)} /></mesh>
-          </group>
+          <mesh position={[0, 0.2, -0.1]} rotation={[Math.PI / 2 - 0.25, 0, 0]}><torusGeometry args={[0.042, 0.012, 10, 28]} /><Gloss env={env} c="#2a1f18" r={0.3} /></mesh>
+          <mesh position={[0, 0.2, -0.1]} rotation={[-Math.PI / 2 - 0.25, 0, 0]}><circleGeometry args={[0.04, 24]} /><meshStandardMaterial color="#0b0705" /></mesh>
+          <mesh position={[0, 0.085, 0.12]} scale={[0.058, 0.045, 0.055]}><sphereGeometry args={[1, 24, 16]} /><Gloss env={env} c="#2a1f18" r={0.3} /></mesh>
+          <mesh position={[0.0, 0.17, 0.01]}><boxGeometry args={[0.1, 0.008, 0.12]} /><primitive object={goldMat} attach="material" /></mesh>
+          {[-0.03, 0.05].map((z) => <group key={z} position={[-0.062, 0.12, z]} rotation={[0, 0, -(1 - strap) * 1.9]}>
+            <mesh position={[0.06, 0.06, 0]} rotation={[0, 0, -0.35]}><boxGeometry args={[0.16, 0.016, 0.055]} /><Gloss env={env} c="#e8a93a" r={0.25} m={0.4} e={0.15 + 0.8 * (strap > 0.98 ? Math.max(0, 1 - (t - T.now - 0.75) * 3) : 0)} /></mesh>
+          </group>)}
         </group>
         {/* jacket on a stand: torso, sleeves, a cuff tab that closes */}
         <group position={[XC + 0.25, 0, -0.55]}>
