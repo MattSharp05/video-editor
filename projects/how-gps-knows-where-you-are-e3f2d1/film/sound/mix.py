@@ -51,8 +51,8 @@ CUES = [
  (cue('a little slow') - 0.2, f'{L_}/servo-arm.flac', f'{lo(3000)},atrim=0:1.2,afade=t=out:st=0.9:d=0.3', -32, 'the dial turns back'),
  (CUT[13] - WD, f'{L_}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.9)}', -30, 'cut: back to the city'),
  (CUT[13], f'{L_}/city-night.flac', f'atrim=0:{T - CUT[13]},afade=t=in:d=0.04,afade=t=out:st={T - CUT[13] - 1.2}:d=1.2', -36, 'city bed (home shot)'),
- (L[13] + 1.0, f'{L_}/pop-soft.flac', f'{lo(2600)},{pitch(1.2)}', -27, 'the pin snaps home'),
- (L[13] + 1.15, f'{L_}/glass-ting.flac', f'{lo(3400)},afade=t=out:st=1.0:d=1.4', -30, 'YOU ARE HERE'),
+ (L[13] + 0.75, f'{L_}/pop-soft.flac', f'{lo(2600)},{pitch(1.2)}', -27, 'the pin snaps home'),
+ (L[13] + 0.85, f'{L_}/glass-ting.flac', f'{lo(3400)},afade=t=out:st=1.0:d=1.4', -30, 'YOU ARE HERE'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',

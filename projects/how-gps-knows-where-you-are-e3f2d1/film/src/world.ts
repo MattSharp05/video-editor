@@ -74,4 +74,4 @@ export const project = (t: number, p: THREE.Vector3) => {
 export const dayOf = (t: number) => ramp(t, T.l[8] + 0.2, T.dayEnd);
 // uncorrected drift on the ground, km (city world): 0 -> 11.4 over the "Left alone" line
 export const DRIFT_DIR = new THREE.Vector3(0.62, 0, -0.78).normalize();
-export const driftKm = (t: number) => (t < T.cut[13] ? 11.4 * ramp(t, T.l[11] + 0.25, T.cut[12] - 0.3) : 11.4 * (1 - ramp(t, T.l[13] + 0.2, T.l[13] + 1.2)));
+export const driftKm = (t: number) => (t < T.cut[13] ? 11.4 * ramp(t, T.l[11] + 0.25, T.cut[12] - 0.3) : 11.4 * (1 - ramp(t, T.l[13] + 0.05, T.l[13] + 0.8)));

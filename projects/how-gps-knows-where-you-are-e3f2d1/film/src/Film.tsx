@@ -106,10 +106,10 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <>
           <Card o={between(s.a + 0.2, T.checks + 0.1, 0.3, 0.2)} y={1580} color={AMBER}><Big c={GOLD}>300,000 KM / SECOND</Big><Small>SLOWED {SLOWMO}×</Small></Card>
           {SATS.map((p, i) => {
-            const at = project(t, p); const o = ramp(t, arriveAt(i), arriveAt(i) + 0.25);
-            const left = at.x < 540;
+            const raw = project(t, p); const at = {...raw, x: Math.min(1000, Math.max(80, raw.x))}; const o = ramp(t, arriveAt(i), arriveAt(i) + 0.25);
+            const left = at.x > 540;
             return <Tag key={i} at={at} o={o} text={`${DELAY_S[i].toFixed(3)} s`} sub={t > T.later ? `${(Math.round(DIST_KM[i] / 100) * 100).toLocaleString('en-US')} km` : undefined}
-              color={AMBER} dx={left ? -50 : 50} dy={i === 0 ? -110 : i === 3 ? 120 : -70} size={50} />;
+              color={AMBER} dx={left ? -50 : 50} dy={i === 0 ? 70 : i === 3 ? 120 : -70} size={50} />;
           })}
           <Tag at={you} o={between(T.checks - 0.2, s.b, 0.3, 0.1)} text="YOUR PHONE" color={ICE} dx={-40} dy={150} size={44} />
         </>
@@ -153,7 +153,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {s.name === 'setslow' && (
         <Card o={between(s.a + 0.15, s.b, 0.3, 0.1)} y={1470} color={AMBER} w={760}>
           <Small c={AMBER}>BEFORE LAUNCH</Small>
-          <Big c={GOLD} size={70}>−38 µs / DAY</Big>
+          <Big c={GOLD} size={70}>−{Math.round(38 * ramp(t, T.slow - 0.2, T.launch + 0.3))} µs / DAY</Big>
           <Small>CLOCK SET A LITTLE SLOW</Small>
         </Card>
       )}
@@ -161,8 +161,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         const pin = project(t, DRIFT_DIR.clone().multiplyScalar(km).setY(0.8));
         return (
           <>
-            <Tag at={pin} o={km > 0.8 ? between(s.a, T.l[13] + 1.0, 0.2, 0.3) : 0} text={`${km.toFixed(1)} km`} color={CORAL} dx={40} dy={150} size={52} />
-            <Card o={between(T.l[13] + 1.1, DUR_S, 0.35, 0.3)} y={1560} color={AMBER}><Big c={GOLD} size={72}>YOU ARE HERE</Big><Small>4 CLOCKS IN SPACE</Small></Card>
+            <Tag at={pin} o={km > 0.8 ? between(s.a, T.l[13] + 0.8, 0.2, 0.25) : 0} text={`${km.toFixed(1)} km`} color={CORAL} dx={40} dy={150} size={52} />
+            <Card o={between(s.a + 0.05, T.l[13] + 0.85, 0.2, 0.2)} y={1560} color={AMBER}><Big c={GOLD} size={60}>CLOCKS FIXED</Big><Small>THE PIN COMES HOME</Small></Card>
+            <Card o={between(T.l[13] + 0.85, DUR_S + 1, 0.3, 0.3)} y={1560} color={AMBER}><Big c={GOLD} size={72}>YOU ARE HERE</Big><Small>4 CLOCKS IN SPACE</Small></Card>
           </>
         );
       })()}

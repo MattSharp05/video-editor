@@ -73,7 +73,9 @@ const shellMat = (col: THREE.Color) => new THREE.ShaderMaterial({uniforms: {uCol
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide});
 const Shell: React.FC<{at: THREE.Vector3; r: number; o: number; rim?: number; col?: THREE.Color}> = ({at, r, o, rim = 1, col}) => {
   const m = useMemo(() => shellMat(col ?? hot('#FFB347', 0.6)), [col]);
-  m.uniforms.uO.value = o; m.uniforms.uRim.value = rim;
+  // a shell whose surface passes the camera fills the frame for a frame: fade it near the lens
+  const camD = Math.abs(useThree((st) => st.camera).position.distanceTo(at) - r);
+  m.uniforms.uO.value = o * ramp(camD, 0.05, 0.45); m.uniforms.uRim.value = rim;
   if (o <= 0.005 || r <= 0) return null;
   return <mesh position={at} scale={r} material={m}><sphereGeometry args={[1, 96, 64]} /></mesh>;
 };
@@ -189,7 +191,7 @@ export const Scene: React.FC<{t: number; fr: number; tex: EarthTex}> = ({t, fr, 
             const dial = s.name === 'clocks' ? day * Math.PI * 2 * 3 : s.name === 'setslow' ? -ramp(t, T.slow - 0.2, T.launch + 0.4) * Math.PI * 1.5 : t * 0.8;
             return (
               <group key={i}>
-                <Sat m={m} at={p} size={close ? 0.34 : 0.12} spin={0.4 + i} clock={1} dial={dial} />
+                <Sat m={m} at={p} size={close ? 0.34 : 0.12} spin={0.4 + i + (s.name === 'setslow' || s.name === 'clocks' ? (t - s.a) * 0.12 : 0)} clock={1} dial={dial} />
                 {!close && <sprite position={p} scale={[0.22, 0.22, 1]}><spriteMaterial map={dot} color={hot('#FFB347', 2)} transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>}
               </group>
             );
@@ -197,6 +199,8 @@ export const Scene: React.FC<{t: number; fr: number; tex: EarthTex}> = ({t, fr, 
           {/* signals */}
           {s.name === 'hook' && [0, 1, 2].map((k) => { const tt = t - (0.15 + k * 0.9); const r = tt * 0.55;
             return <Shell key={k} at={sats[0]} r={r} o={tt > 0 ? Math.max(0, 1 - r / 1.6) : 0} />; })}
+          {s.name === 'setslow' && [0, 1, 2].map((k) => { const tt = t - (s.a + 0.1 + k * 1.0); const r = tt * 0.5;
+            return <Shell key={k} at={sats[0]} r={r} o={tt > 0 ? Math.max(0, 1 - r / 1.4) * 0.8 : 0} />; })}
           {s.name === 'say' && [0, 1].map((k) => { const tt = t - (s.a + 0.2 + k * 1.2); const r = tt * 0.5;
             return <Shell key={k} at={sats[0]} r={r} o={tt > 0 ? Math.max(0, 1 - r / 1.4) : 0} />; })}
           {s.name === 'race' && sats.map((p, i) => { const r = Math.min(DIST[i], (t - SIG_T0) * SIG_V); const done = t > arriveAt(i);
@@ -228,7 +232,7 @@ const City: React.FC<{t: number}> = ({t}) => {
   }), []);
   const bMat = useMemo(() => new THREE.MeshStandardMaterial({color: '#151821', roughness: 0.5, metalness: 0.3, emissiveMap: winTex, emissive: '#ffffff', emissiveIntensity: 0.8}), []);
   const km = driftKm(t), pin = DRIFT_DIR.clone().multiplyScalar(km);
-  const home = t > T.l[13] + 1.1;
+  const home = t > T.l[13] + 0.8;
   const pulse = (k: number) => ((t * 0.9 + k / 3) % 1);
   return (
     <>
