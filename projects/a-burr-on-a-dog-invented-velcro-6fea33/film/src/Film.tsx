@@ -61,7 +61,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Card o={win(t, 0.75, T.walk - 0.1, 0.25, 0.01)} color={GOLD} size={64}>VELCRO</Card>
       <Card o={win(t, T.walk - 0.05, T.home - 0.1, 0.01, 0.3)} color={AMBER} dim size={64}>1941</Card>
       <Card o={win(t, T.home + 0.2, T.most - 0.05)} color={GOLD}>BURRS</Card>
-      <Tag t={t} p={MICRO.clone().add(V(0, 0.95, -0.15))} o={win(t, T.george + 0.1, T.hooks - 0.15, 0.3, 0.15)} text="MICROSCOPE" color={GOLD} dx={-120} dy={260} />
+      <Card o={win(t, T.george + 0.1, T.hooks - 0.15, 0.3, 0.15)} color={GOLD}>MICROSCOPE</Card>
       <Card o={win(t, T.hooks + 0.25, T.copied - 0.1)} color={GOLD}>TINY HOOKS</Card>
       <Tag t={t} p={V(XB + 0.36, st.hookY + 0.04, 0.3)} o={win(t, T.strips + 0.05, T.cotton - 0.1)} text="HOOKS" color={GOLD} dx={-40} dy={-170} />
       <Tag t={t} p={V(XB - 0.36, st.loopY - 0.02, 0.3)} o={win(t, T.other + 0.05, T.cotton - 0.1)} text="LOOPS" color={CREAM} dx={40} dy={190} />

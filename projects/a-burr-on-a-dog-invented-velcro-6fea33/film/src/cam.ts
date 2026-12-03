@@ -33,7 +33,7 @@ const shots = (): {from: number; K: K[]}[] => { const C = CUTS(); return [
     [T.space + 0.4, XC + 0.95, 1.45, 4.1, XC + 1.15, 1.2, 0.1],
     [C.c4, XC + 1.1, 1.4, 3.7, XC + 1.15, 1.2, 0.15]]},
   {from: C.c4, K: [
-    [C.c4, 0.55, 0.75, 1.6, 0.25, 0.5, 0.45],
+    [C.c4, 0.6, 0.85, 2.15, 0.2, 0.5, 0.4],
     [T.voEnd + 1.4, 0.5, 1.5, 4.6, 0.0, 0.9, 0.0]]},
 ]; };
 const cr = (p0: number, p1: number, p2: number, p3: number, u: number) =>

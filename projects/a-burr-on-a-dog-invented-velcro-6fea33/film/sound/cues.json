@@ -75,6 +75,16 @@
   "src": "rubber-stamp.flac"
  },
  {
+  "t": 27.05,
+  "note": "the nylon tape peels open (synth)",
+  "src": "rip.wav"
+ },
+ {
+  "t": 29.02,
+  "note": "and claps shut again: it holds",
+  "src": "padlock-close.flac"
+ },
+ {
   "t": 31.11,
   "note": "VELours + CROchet close up into VELCRO",
   "src": "pop-soft.flac"

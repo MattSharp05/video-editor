@@ -36,7 +36,7 @@ export const stripAt = (t: number) => {
   g = Math.min(1, Math.max(0, g));
   const wear = t < T.cotton + 0.45 ? 0 : t < T.years + 0.55 ? 1 : t < T.nylon + 0.1 ? 2 : 0;
   const flash = [T.other + 0.65, T.nylon + 0.5, T.named - 0.05].reduce((a, c) => Math.max(a, t > c ? Math.max(0, 1 - (t - c) * 3) : 0), 0);
-  return {hookY: loopY + CLOSED + (OPEN - CLOSED) * g, loopY, fly, hookBase, loopsIn, cotton, wear, flash, burrOn: t < T.cotton};
+  return {hookY: loopY + CLOSED + (OPEN - CLOSED) * g, loopY, fly, hookBase, loopsIn, cotton, wear, flash, burrOn: t < T.other - 0.1};
 };
 
 // loops of fur and thread that drift in and snag on the burr's hooks
@@ -49,7 +49,7 @@ export const furLoopAt = (i: number, t: number, tips: THREE.Vector3[], burrQ: TH
   const start = BIG.clone().add(dir.clone().multiplyScalar(2.2)).add(V((random(`fl${i}`) - 0.5) * 1.5, (random(`fm${i}`) - 0.5) * 1.2, 0.5));
   const a = T.loop - 0.35 + (i / N_LOOPS_FUR) * 1.4, u = ramp(t, a, a + 0.7);
   const q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), V(dir.y, -dir.x, 0.3).normalize());
-  const s = t < a || t >= T.cotton ? 0 : 1;
+  const s = t < a || t >= T.other - 0.1 ? 0 : 1;
   return {pos: start.lerp(at, u), q, s};
 };
 
