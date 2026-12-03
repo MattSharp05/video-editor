@@ -40,3 +40,15 @@ post_at 2026-12-03 08:00 UTC, approval auto, STEP=all, one session). Account @st
 - Visual language: amber = signal / time / YOU (the lead); coral = error (the drifting fix, +38 us); ice blue = ground
   clock and relativity. Signals = fresnel shells expanding from the satellites, slowed 160x, with real delays printed.
 - Sound: `film/sound/mix.py` (CC0 cstack library + VO + Inspired), 26 cues, whooshes peak on cuts.
+
+## Checks (2026-12-03)
+- Mute test, full cut (fresh judge, caption band blacked): recovered every claim (clocks broadcast time + position,
+  ~31 satellites, light speed, delay -> distance, 4 signals = 1 spot, orbit clock +38 us/day, relativity, 11 km drift,
+  set slow before launch). Fixed: race labels cropped at the edges (anchors clamped), set-slow shot static (pulses,
+  slow turn, counter), pin return unexplained ("CLOCKS FIXED" card), end card too short (earlier snap).
+- Flicker: one-frame flash at 18.47 s (camera crossing a signal shell's surface) -> shells fade near the lens. Remaining
+  steps only at cuts and at the signal arrivals (13.3-14.4 s, shells dim on arrival by design).
+- Motion readout (mc_readout, v1): median 8.5 movers/s (accepted films 11-24); low seconds 13-15 (race after arrivals),
+  19-20, 25-26 (clocks). Reported as an open note; not redesigned for time.
+- Fixed by partial re-render (0-180, 300-600, 955-1154), seams checked; 1155 frames.
+- Delivered v1: 38.6 s, 1080x1920 30 fps, 27 MB, -14.1 LUFS, -2.3 dBTP (measured on the MP4). Cover t=2.2 s.
