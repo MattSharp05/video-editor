@@ -45,3 +45,16 @@ Broadcast video ce340a6d-931c-4e2a-b526-c31f2633cf80, routine "Routine Test Dec2
 - Mute test, stills pass (fresh judge, captions off): recovered the whole story. Fixed: ENDURANCE tag colliding with the
   ANTARCTICA card, 28/28 never shown (faster stagger), "STILL LOST 1915" -> "LOST FOR n YEARS", boat poking through
   the wave (tilt clamped), DEPTH counter crossed by spars (dark pill), sub out of frame at 29-30 s, stern cropped at 31 s.
+- Motion check: quarter-scale preview through motion_check.py (no bar on disk): PASS, no holds flagged.
+- Probe: the script's probe read 0.1 s/frame (setup-dominated, not trustworthy); measured ~1.6 s/frame wall at CONC=3
+  (300 frames per ~8 min). Full render v1 in 4 chunks, 02:40-03:04 UTC.
+- Flicker scan: steps at the cuts (4.47, 13.60, 16.5, 20.40, 22.8), the end fade, 30.6-30.8 (camera turns from the lit
+  hull to the stern), 8.6 and 23.9 (sun glint / ice underside). 27.93 was the wreck and seabed popping in: fixed by a
+  fog ramp (frames 820-870 re-rendered, partial.sh); the reveal now brightens over 28.2-28.3.
+- Mute test on the full cut (fresh judge, caption band blacked): recovered the whole story (wreck 1915/2022, sailing,
+  trapped, crushed, 28 men, 7 m boat for help, 28/28 home, lost 106 years, sub dive to 3,008 m, the name). Fixed by
+  partial re-render (frames 134-250, 355-408, 496-611): the ship never visibly went under (now sinks by 13.2 s), black
+  hull slab right after the 4.5 s cut (camera pulled back to the whole silhouette), boat cropped at 19.5-20 s.
+  Left as is: rescue read as "lanterns" by the judge (counter says ALL CAME HOME), small kicker lines on cards, tents
+  read as dark spikes, sub clipped at the top edge 28.5-30 s.
+- Delivered v1: 33.4 s, 1002/1002 frames, 1080x1920, 32.0 MB, -14.2 LUFS, -2.2 dBTP (proxy 6.7 MB). Cover t=3.3 s.

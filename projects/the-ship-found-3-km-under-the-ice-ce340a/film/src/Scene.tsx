@@ -131,10 +131,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     w.sea.mesh.material instanceof THREE.MeshStandardMaterial && w.sea.mesh.material.color.set(storm ? '#2a3a40' : '#0b1820');
   } else {
     scene.background = new THREE.Color('#010407');
-    scene.fog = new THREE.FogExp2('#03090d', t < T.sail ? 0.03 : t > T.three ? 0.024 : 0.032);
+    scene.fog = new THREE.FogExp2('#03090d', t < T.sail ? 0.03 : t < T.three ? 0.032 : 0.07 - 0.046 * ramp(t, T.three, T.down + 0.2));
     w.under.u.uT.value = t; w.under.u.uCov.value = 0.45 + 0.35 * Math.sin((t - T.lost) * 2.6);
     w.under.mesh.visible = t > T.sail && t < T.three;
-    w.wreck.group.visible = w.seabed.visible = t < T.sail || t > T.three + 0.5;
+    w.wreck.group.visible = w.seabed.visible = t < T.sail || t > T.three;
     w.snow.update(p.pos, (t - T.lost) * 2.2 + (t > T.robot ? (t - T.robot) * 5 : 0));
     // sub and its light (opening: the light comes from off screen behind the camera)
     const subP = t < T.sail ? V(WRECK.x - 31, WRECK.y + 6.5, WRECK.z + 8) : SUB_PATH(t);

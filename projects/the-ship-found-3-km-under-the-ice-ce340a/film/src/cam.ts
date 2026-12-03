@@ -17,7 +17,7 @@ const sternCam = (t: number): CamPose => {
 };
 const rel = (t: number, p: THREE.Vector3) => p.clone().add(V(shipX(t), 0, 0));
 const sail = shots([{at: f(T.sail), keys: [
-  {at: f(T.sail), pos: V(-36, 3.2, 3.5), look: V(-22, 2.0, 0), mm: 38},
+  {at: f(T.sail), pos: V(-46, 4.5, 7), look: V(-20, 6.0, 0), mm: 32},
   {at: f(T.antarctica), pos: V(-42, 12, 34), look: V(-2, 8, 0), mm: 30},
   {at: f(T.thick + 0.3), pos: V(-34, 30, 52), look: V(2, 3, 0), mm: 28},
   {at: f(T.trapped + 0.4), pos: V(-14, 120, 70), look: V(4, 0, 2), mm: 26},
@@ -34,7 +34,7 @@ const later = shots([
   ]},
   {at: f(T.boat), keys: [
     {at: f(T.boat), pos: V(Bp.x + 17, 1.6, Bp.z + 13), look: V(Bp.x - 2, 5.5, Bp.z), mm: 26},
-    {at: f(T.help + 0.7), pos: V(Bp.x + 14, 3.5, Bp.z + 14), look: V(Bp.x - 4, 8, Bp.z), mm: 24},
+    {at: f(T.help + 0.7), pos: V(Bp.x + 17, 5, Bp.z + 17), look: V(Bp.x - 2, 9, Bp.z), mm: 22},
   ]},
   {at: f(T.home), keys: [
     {at: f(T.home), pos: V(F.x - 10, 8, F.z + 18), look: V(F.x + 1, 0.5, F.z), mm: 28},

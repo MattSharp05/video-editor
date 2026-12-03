@@ -38,11 +38,11 @@ export const shipX = (t: number) => {
   return s < 0 ? V * (t - T.trapped) - (V * DEC) / 2 : s < 1 ? -(V * DEC) / 2 * (1 - s) ** 2 : 0;
 };
 export const shipPose = (t: number) => {
-  const sq = ramp(t, T.squeezed - 0.1, T.cracked + 0.2), sink = Math.max(0, t - T.sank + 0.35);
+  const sq = ramp(t, T.squeezed - 0.1, T.cracked + 0.2), sink = Math.max(0, t - T.sank + 0.45);
   const free = 1 - ramp(t, T.thick, T.trapped + 1);
   return {
     x: shipX(t) + sink * sink * 1.5,
-    y: 0.18 * Math.sin(t * 1.4) * free + 0.9 * sq - 9 * sink * sink,
+    y: 0.18 * Math.sin(t * 1.4) * free + 0.9 * sq - 16 * sink * sink,
     heel: 0.035 * Math.sin(t * 1.1) * free + 0.16 * sq,
     pitch: -0.42 * Math.min(1, sink / 0.9) ** 1.4 + 0.012 * Math.sin(t * 0.9) * free,
     mast: ramp(t, T.cracked + 0.05, T.cracked + 0.75) ** 1.6,   // main mast falls 0..1
