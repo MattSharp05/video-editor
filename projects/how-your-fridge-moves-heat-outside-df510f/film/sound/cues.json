@@ -1,0 +1,82 @@
+[
+ {
+  "t": 0.0,
+  "note": "fridge hum under the hook",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 3.08,
+  "note": "beads trace the loop; camera orbits",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 6.32,
+  "note": "push in through the door",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 7.87,
+  "note": "refrigerant fizzes into gas",
+  "src": "bubbles-burst.flac"
+ },
+ {
+  "t": 9.56,
+  "note": "heat motes sink into the coils",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 11.5,
+  "note": "camera swings to the compressor",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 12.87,
+  "note": "compressor squeezes",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 14.94,
+  "note": "gas turns hot orange",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 16.0,
+  "note": "crane up the outside coils",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 19.14,
+  "note": "heat pours into the kitchen",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 23.46,
+  "note": "beads squeeze through the tiny tube",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 24.46,
+  "note": "beads flash cold blue",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 25.44,
+  "note": "pull back wide",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 29.34,
+  "note": "4 degC tag on the milk",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.57,
+  "note": "door swings open",
+  "src": "padlock-open.flac"
+ },
+ {
+  "t": 34.14,
+  "note": "thermometer climbs: WARMER",
+  "src": "impact-deep.flac"
+ }
+]
