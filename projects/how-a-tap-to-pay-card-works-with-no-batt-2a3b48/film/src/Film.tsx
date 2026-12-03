@@ -108,7 +108,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       )}
       {s.name === 'coil' && (
         <>
-          <Tag at={project(t, cardPos(t).add(new THREE.Vector3(0.6, 0, 2.37)))} o={between(L[3] + 1.0, s.b, 0.3, 0.1)} text="LOOP OF WIRE" sub="THE ANTENNA" color={AMBER} dx={-40} dy={420} size={54} />
+          <Tag at={project(t, cardPos(t).add(new THREE.Vector3(0.6, 0, 2.37)))} o={between(L[3] + 1.0, L[4] + 0.9, 0.3, 0.2)} text="LOOP OF WIRE" sub="THE ANTENNA" color={AMBER} dx={-60} dy={560} size={54} />
           <Card o={between(L[4] + 1.0, s.b, 0.3, 0.1)} y={1750} color={AMBER}><Big c={GOLD} size={58}>FIELD → CURRENT</Big></Card>
         </>
       )}

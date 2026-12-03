@@ -162,14 +162,14 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
     <>
       <hemisphereLight args={['#4a4458', '#120d0a', 0.5]} />
       <directionalLight position={[-20, 40, 18]} intensity={1.4} color="#ffe2c0" />
-      <directionalLight position={[25, 12, -30]} intensity={0.9} color="#9fb6ff" />
+      <directionalLight position={[25, 12, -30]} intensity={0.45} color="#9fb6ff" />
       <pointLight position={[P0.x, P0.y + 0.8, P0.z]} intensity={(rg * 0.6 + fo * 0.5) * 40} distance={30} decay={2} color="#ffa940" />
       <pointLight position={chipPos(t).add(new THREE.Vector3(0, 0.6, 0))} intensity={ch * 14} distance={12} decay={2} color="#ffd27a" />
 
       {/* the counter, continuing to the edges */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -40]}>
         <planeGeometry args={[600, 600]} />
-        <meshStandardMaterial map={R.ctex} roughness={0.62} metalness={0.05} color="#8a7866" />
+        <meshStandardMaterial map={R.ctex} roughness={0.85} metalness={0} color="#8a7866" />
       </mesh>
       {/* café lights far behind, out of focus */}
       {R.bokeh.map((b, i) => (
@@ -180,7 +180,7 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
 
       {/* the terminal */}
       <mesh geometry={R.bodyGeo} position={[0, 1.05, 0]}>
-        <meshPhysicalMaterial color="#141317" roughness={0.42} metalness={0.2} clearcoat={0.6} clearcoatRoughness={0.25} envMap={R.env} envMapIntensity={0.5} />
+        <meshPhysicalMaterial color="#141317" roughness={0.42} metalness={0.2} clearcoat={0.35} clearcoatRoughness={0.3} envMap={R.env} envMapIntensity={0.2} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 2.13, -1.5]}>
         <planeGeometry args={[6.4, 8.9]} />
@@ -221,7 +221,7 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
       <group position={cp} rotation={[0, spin, 0]}>
         <group rotation={[tilt * 1.2, 0, 0]}>
           <mesh geometry={R.cardGeo} renderOrder={3}>
-            <meshPhysicalMaterial color="#1a2030" roughness={0.3} metalness={0.3} clearcoat={1} clearcoatRoughness={0.12} envMap={R.env} envMapIntensity={0.9}
+            <meshPhysicalMaterial color="#1a2030" roughness={0.3} metalness={0.3} clearcoat={1} clearcoatRoughness={0.12} envMap={R.env} envMapIntensity={0.45}
               transparent opacity={1 - 0.8 * xr} depthWrite={xr < 0.02} />
           </mesh>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.042, 0]} renderOrder={4}>

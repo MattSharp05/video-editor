@@ -40,3 +40,17 @@ post_at 2026-12-03 23:00 UTC, approval auto, STEP=all, one session). Account @st
   = off / rejected.
 - Sound: `film/sound/mix.py` (CC0 cstack library + VO + Envision at 0 dB: bed ~8.5 dB under the voice), 24 cues,
   whooshes peak on cuts, an electrical hum bed while the field is on.
+
+## Checks (2026-12-03)
+- First full render restarted once: a white glare on the counter in the field shot (cool rim light grazing a glossy
+  counter); counter roughness 0.85, rim light halved, card/terminal reflections lowered; field shot reframed closer.
+- Mute test, full cut (fresh judge, caption band blacked): recovered every claim (no battery, the reader powers it, a
+  field flipping 13.56 million times a second, loop of wire round the edge, field -> current, chip wakes, ~4 cm range
+  with chip on/off, tap close, one-time code approved, copied code rejected, new code for the next payment, recap).
+  Fixed by partial re-render (96-148, 345-450, 451-551, 552-610; seams checked, 1247 frames): card cut off at the top
+  and a blank white slab at 3.0-3.5 s (tilt now switches on the cut, card starts lower), LOOP OF WIRE label over the
+  terminal's TAP HERE, a too-tight blurred push-in on the chip. Left: code characters small (readable on the cards
+  below them); "FIELD -> CURRENT" shown as coil glow + racing dots, judge read the glow only.
+- Flicker: luma steps only at the 7 cuts.
+- Motion readout (mc_readout): median 58 movers/s (accepted films 11-24); seconds 1-2 (hook, card turning) below 6.
+- Delivered v1: 41.566667 s, 1080x1920 30 fps, 37 MB, -14.2 LUFS, -2.4 dBTP (measured on the MP4). Cover t=1.6 s.

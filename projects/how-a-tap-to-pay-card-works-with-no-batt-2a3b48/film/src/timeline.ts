@@ -19,9 +19,9 @@ export type Shot = {name: string; a: number; b: number; from: [number[], number[
 const SH: {name: string; first: number; from: [number[], number[]]; to: [number[], number[]]}[] = [
   {name: 'hook', first: 0, from: [[-6, 15, 31], [0, 9.6, -1.5]], to: [[5, 14, 29], [0, 9.4, -1.5]]},
   {name: 'reader', first: 1, from: [[10, 34, 36], [0, 4.5, 0]], to: [[5, 28, 31], [0, 4, -0.5]]},
-  {name: 'field', first: 2, from: [[-30, 8, 20], [0, 6.5, -1.5]], to: [[-22, 10, 27], [0, 6.5, -1.5]]},
+  {name: 'field', first: 2, from: [[-19, 5.5, 13], [0, 4.8, -1.5]], to: [[-14, 6.5, 18], [0, 5.0, -1.5]]},
   {name: 'coil', first: 3, from: [[3, 26, 13], [0, 3.6, -1.2]], to: [[-6, 19, 12], [0, 3.6, -1.5]]},
-  {name: 'chip', first: 5, from: [[-9, 14, 10], [-2.2, 3.6, -1.3]], to: [[-3, 13, 11.5], [-2.2, 3.6, -1.3]]},
+  {name: 'chip', first: 5, from: [[-6.5, 14.5, 12], [-1.6, 3.6, -1.3]], to: [[-4.5, 14, 12.5], [-1.6, 3.6, -1.3]]},
   {name: 'range', first: 6, from: [[-28, 9, 16], [0, 6.2, -1.5]], to: [[-26, 9, 20], [0, 6.0, -1.5]]},
   {name: 'code', first: 8, from: [[13, 9, 16], [-0.8, 3.4, -1.5]], to: [[7, 10, 19], [-0.6, 3.4, -1.5]]},
   {name: 'end', first: 10, from: [[9, 17, 22], [0, 3.5, -1.5]], to: [[15, 24, 34], [0, 4.5, -1.5]]},
@@ -60,14 +60,14 @@ export const CHIP_LOCAL = new THREE.Vector3(-2.45, 0, 0.35); // chip on the card
 // card height above the glass (cm) and its tilt (0 = flat over the reader, 1 = facing the camera)
 export const cardH = (t: number) => {
   if (t < L[1] - 0.1) return 10.3;
-  if (t < L[2] - 0.1) return lerp(12, 1.6, ramp(t, L[1] - 0.1, L[2] - 0.3));
+  if (t < L[2] - 0.1) return lerp(7.5, 1.6, ramp(t, L[1] - 0.1, L[2] - 0.3));
   if (t < L[6]) return 1.6;
   if (t < L[7] - 0.1) return lerp(1.6, 7.2, ramp(t, L[6] + 0.2, L[6] + (L[7] - L[6]) * 0.75));
   if (t < L[8]) return lerp(7.2, 1.3, ramp(t, L[7] - 0.1, L[7] + 0.9));
   return 1.3;
 };
-export const cardTilt = (t: number) => (t < L[1] - 0.1 ? 1 : 1 - ramp(t, L[1] - 0.1, L[1] + 1.1));
-export const cardSpin = (t: number) => (t < L[1] - 0.1 ? -0.45 + t * 0.22 : 0.15 * (1 - ramp(t, L[1] - 0.1, L[1] + 1.1)));
+export const cardTilt = (t: number) => (t < L[1] - 0.1 ? 1 : 0);   // switches on the cut: a tilt mid-shot caught the key light as a blank white slab
+export const cardSpin = (t: number) => (t < L[1] - 0.1 ? -0.45 + t * 0.22 : 0);
 export const cardPos = (t: number) => P0.clone().add(new THREE.Vector3(0, cardH(t), 0));
 export const chipPos = (t: number) => cardPos(t).add(CHIP_LOCAL.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), cardSpin(t)));
 
