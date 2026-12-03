@@ -51,3 +51,13 @@ export const co2Level = (t: number) => {
   if (t < T.drain) return 0.25 + 0.55 * ramp(t, T.breath - 0.3, T.socket) ;
   return 0.8 * (1 - ramp(t, T.drain + 0.2, T.home - 0.05)) + 0.06;
 };
+
+// the square canister over the round port (l05): descend, clank on the rim, lift and turn 45 degrees, clank again
+export const socketPose = (t: number) => {
+  const restY = 0.5 + 0.13 + 1.0;
+  const d1 = ramp(t, T.socket + 0.05, T.square - 0.05);
+  const lift = ramp(t, T.square + 0.25, T.square + 0.75) * (1 - ramp(t, T.roundW - 0.45, T.roundW - 0.05));
+  const turn = ramp(t, T.square + 0.4, T.roundW - 0.2);
+  const bounce = (at: number) => { const a = t - at; return a > 0 && a < 0.4 ? Math.abs(Math.sin(a * 22)) * 0.18 * (1 - a / 0.4) : 0; };
+  return {y: restY + 6 * (1 - d1) + 0.8 * lift + bounce(T.square - 0.05) + bounce(T.roundW - 0.05), ry: Math.PI / 4 * turn + 0.2 * (1 - d1), rx: 0.04 * (1 - d1)};
+};

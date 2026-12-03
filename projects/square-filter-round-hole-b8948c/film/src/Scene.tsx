@@ -2,7 +2,7 @@
 import React, {useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {T, shotOf, ramp, lin, STEPS, co2Level, DUR_S} from './timeline';
+import {T, shotOf, ramp, lin, STEPS, co2Level, DUR_S, socketPose} from './timeline';
 import {camAt, setCam, SPACE, CABIN, HOME} from './cam';
 import {makeTape, makePuffBag, makeCanister, makeSocket, makeCard, makeHose, makeBubbles, makeFigure, makeChutes, SOCKET_R} from './props';
 import {makeSky, makeSea, makeStars, makeEarth, makeMoon, makePlume, makeDust} from './world';
@@ -223,7 +223,11 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
 
   w.dusts.forEach((d) => d.update(t)); w.float.update(t, 0.05);
   if (shot === 'stage') {
-    w.tape.rotation.y = 0.5 + 0.22 * t; w.puff.rotation.y = -0.4 - 0.15 * t;
+    // the tape rolls in on its edge and stops; the bag inflates from flat
+    const roll = ramp(t, -0.2, T.tape + 0.5), dist = 3.2 * (1 - roll);
+    w.tape.position.set(-0.95 - dist, 1.0, 0); w.tape.rotation.set(0, 0.5 + 0.12 * t, Math.PI / 2); w.tape.rotateY(dist / 1.0);
+    const inf = ramp(t, T.bag - 0.25, T.bag + 0.55);
+    w.puff.scale.set(1 + 0.04 * Math.sin(t * 3), 0.25 + 0.75 * inf + 0.03 * Math.sin(t * 2.4), 1); w.puff.position.y = 0.62 * (0.25 + 0.75 * inf); w.puff.rotation.y = -0.4 - 0.15 * t;
     const tg = ramp(t, T.tape - 0.1, T.tape + 0.3) * (1 - 0.6 * ramp(t, T.bag, T.bag + 0.3));
     (w.tapeGlow.material as THREE.SpriteMaterial).opacity = 0.35 * tg;
     (w.bagGlow.material as THREE.SpriteMaterial).opacity = 0.35 * ramp(t, T.bag - 0.1, T.bag + 0.3);
@@ -278,14 +282,7 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
     w.bub.mesh.instanceMatrix.needsUpdate = true;
   }
   if (shot === 'socket') {
-    // descend, clank on the rim, lift and turn 45 degrees, clank again
-    const restY = 0.5 + 0.13 + 1.0;
-    const d1 = ramp(t, T.socket + 0.05, T.square - 0.05);
-    const lift = ramp(t, T.square + 0.25, T.square + 0.75) * (1 - ramp(t, T.roundW - 0.45, T.roundW - 0.05));
-    const turn = ramp(t, T.square + 0.4, T.roundW - 0.2);
-    const bounce = (at: number) => { const a = t - at; return a > 0 && a < 0.4 ? Math.abs(Math.sin(a * 22)) * 0.18 * (1 - a / 0.4) : 0; };
-    w.can.position.set(0, restY + 6 * (1 - d1) + 1.6 * lift + bounce(T.square - 0.05) + bounce(T.roundW - 0.05), 0);
-    w.can.rotation.set(0.04 * (1 - d1), Math.PI / 4 * turn + 0.2 * (1 - d1), 0);
+    const sp = socketPose(t); w.can.position.set(0, sp.y, 0); w.can.rotation.set(sp.rx, sp.ry, 0);
     const ck = (at: number) => { const a = t - at; return a > 0 ? Math.exp(-a * 6) : 0; };
     w.clankGlow.position.set(0.85, 0.75, 1.0); (w.clankGlow.material as THREE.SpriteMaterial).opacity = 0.7 * (ck(T.square - 0.05) + ck(T.roundW - 0.05));
   }

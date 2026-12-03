@@ -34,8 +34,8 @@ const rig = shots([
     {at: f(T.table), pos: V(3.0, 5.2, 7.0), look: V(0, 1.2, 0), mm: 36},
   ]},
   {at: f(T.table), keys: [
-    {at: f(T.table), pos: V(0.5, 13.5, 9.5), look: V(0, 0, -0.2), mm: 34},
-    {at: f(T.build), pos: V(-1.2, 11.5, 8.8), look: V(0, 0, -0.2), mm: 36},
+    {at: f(T.table), pos: V(5.5, 11.5, 8.5), look: V(0, 0, -0.2), mm: 32},
+    {at: f(T.build), pos: V(-5.5, 10.5, 8.0), look: V(0, 0, -0.2), mm: 34},
   ]},
   {at: f(T.build), keys: [
     {at: f(T.build), pos: V(4.2, 4.6, 8.8), look: V(0, 1.7, 0), mm: 38},

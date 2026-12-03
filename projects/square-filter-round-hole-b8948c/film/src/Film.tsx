@@ -7,7 +7,7 @@ import {Captions} from './kit/captions';
 import {SANS} from './kit/fonts';
 import {Scene} from './Scene';
 import {WORDS, FPS} from './lib';
-import {T, DUR_S, AMBER, GOLD, CO2, RED, ICE, STEEL, ramp, STEPS, co2Level, shotOf} from './timeline';
+import {T, DUR_S, AMBER, GOLD, CO2, RED, ICE, STEEL, ramp, STEPS, co2Level, shotOf, socketPose} from './timeline';
 import {project} from './cam';
 import {LINES} from './lines';
 import {useAssets} from './assets';
@@ -96,8 +96,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tile o={fade(t, T.cabin + 0.05, T.breath + 0.1, 0.2)} x={730} kick="DAYS" from="2" to="~4" k={ramp(t, T.four - 0.05, T.four + 0.35)} />
       <Gauge o={(shot === 'cabin' || shot === 'drain') ? fade(t, shot === 'cabin' ? T.breath - 0.2 : T.drain, shot === 'cabin' ? T.socket + 0.02 : T.home + 0.02, 0.2) : 0} lvl={co2Level(t)} />
       {/* socket */}
-      <Tag t={t} p={V(0.95, 2.4, 0.95)} o={shot === 'socket' ? fade(t, T.square - 0.05, T.table + 0.02, 0.2) : 0} text="SQUARE" color={STEEL} dx={-170} dy={-60} />
+      <Tag t={t} p={V(-0.95 * Math.cos(socketPose(t).ry) - 0.95 * Math.sin(socketPose(t).ry), socketPose(t).y + 0.85, 0.95 * Math.cos(socketPose(t).ry) - 0.95 * Math.sin(socketPose(t).ry))} o={shot === 'socket' ? fade(t, T.square - 0.05, T.roundW + 0.15, 0.2) : 0} text="SQUARE" color={STEEL} dx={-30} dy={230} />
       <Tag t={t} p={V(-0.5, 0.65, 1.15)} o={shot === 'socket' ? fade(t, T.roundW - 0.05, T.table + 0.02, 0.2) : 0} text="ROUND" color={STEEL} dx={-40} dy={300} />
+      <Card o={shot === 'socket' ? fade(t, T.socket + 0.1, T.square - 0.1, 0.2) : 0} kick="SPARE FROM THE COMMAND MODULE" text={<><Hi c={CO2}>CO₂</Hi> FILTER</>} y={1500} />
       {/* table */}
       <Card o={shot === 'table' ? fade(t, T.board - 0.1, T.build + 0.02, 0.2) : 0} kick="HOUSTON'S RULE" text={<>ONLY WHAT'S <Hi>ON BOARD</Hi></>} y={1500} />
       {/* build */}
