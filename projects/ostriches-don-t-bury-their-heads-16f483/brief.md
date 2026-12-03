@@ -45,3 +45,19 @@ Broadcast video 16f483a7-842a-434f-afb7-663703c75d53, routine "Routine Test Dec2
 - Checks before the render: no fresh-agent board or mute stills pass and no quarter-scale motion check (the 3D canvas
   renders at full size regardless, as the sibling films measured); the mute test and motion readout run on the full cut.
 
+
+## Checks after the render (2026-12-03)
+- v1 full render: 3 chunks at CONC=4, 20:18-20:41 UTC (820/820 frames). mc_readout median 22.5 movers/s; seconds 16-19
+  (far shot) under 6. Mute test on v1 (fresh judge, caption band blacked): recovered myth, no air, nest, eggs, turning
+  the eggs, looks buried from far away, the 70 km/h run. Flagged: head in the caption band at 4.5-9.5 s, many-legged
+  run, no visible threat before the run, the bird leaving frame at 25 s.
+- v2 (full re-render 20:45-21:08 UTC): cameras higher at 4.5-9.5 s, far shot pushes in with blowing sand and the head
+  working the eggs, shorter stride and one toe per foot, bigger predator shadow. mc_readout median 19.3, only second 25
+  (end, deliberate) under 6. Flicker steps only at the see-through (3.1 s), mound sink (5.1 s), the cuts (16.8, 21.4 s)
+  and the end.
+- Open (not fixed): the predator is only a shadow (reads weakly in the low far shot); feet ghost through the see-through
+  sand at 3-4.5 s; bird is a stylised figurine (cream neck and legs rather than pink-grey); "70 KM/H" stays over the
+  receding bird; the bird leaves frame for a moment as the camera turns at ~25 s.
+- Final: renders/final.mp4 27.333333 s, 30 fps, -14.1 LUFS, -2.0 dBTP. Cover t=1.2 s (myth pose, MYTH card).
+  Caption in caption.md, 6 hashtags.
+- Render checkpoint posted 2026-12-03 ~21:15 UTC: review passed with 4 notes, cover t=1.2 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
