@@ -40,7 +40,8 @@ export const birdAt = (t: number): OPose => {
   const inMound = 1 - ramp(t, T.breatheEnd - 0.15, T.breatheEnd + 0.35);
   const inBowl = ramp(t, T.dips - 0.1, T.dips + 0.6) * (1 - ramp(t, T.but + 0.35, T.but + 0.6));
   const egg = eggPos(TURN_EGG);
-  const headAt = inMound > 0 ? V(0, 0.2, 0.05) : egg.clone().add(V(0, 0.1, -0.12));
+  const work = ramp(t, T.dips + 0.5, T.dips + 1.0);  // the head works the eggs: nudges side to side, up and down
+  const headAt = inMound > 0 ? V(0, 0.2, 0.05) : egg.clone().add(V(-0.12 * work * Math.sin((t - T.dips) * 2.6), 0.1 + 0.05 * work * Math.sin((t - T.dips) * 4.1), -0.12));
   const down = Math.max(inMound, inBowl);
   const dig = ramp(t, T.dig, T.dig + 0.3) * (1 - ramp(t, T.eggs - 0.3, T.eggs));
   // the run: turns to +x, then sprints along x
@@ -48,7 +49,7 @@ export const birdAt = (t: number): OPose => {
   const run = Math.min(1, speedAt(t) / 6);
   const pos = HOME.clone().add(V(distAt(t), 0, 0));
   return {pos, rot: (Math.PI / 2) * turn, down, headAt, run, ph: t < T.runs ? 0 : (distAt(t) / 2.4) * Math.PI * 2 + t * 4 * run, dig,
-    look, pitch: 0.28 * down + 0.08 * dig};
+    look, pitch: 0.28 * down + 0.08 * dig + 0.05 * inBowl * work * Math.sin((t - T.dips) * 4.1)};
 };
 
 // the shadow of a predator sweeping over on "scared"

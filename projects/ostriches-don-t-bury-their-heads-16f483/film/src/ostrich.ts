@@ -65,9 +65,9 @@ export const makeOstrich = (env: THREE.Texture) => {
     // legs: feet from the gait, ankle joint bent backward (2-bone IK)
     legs.forEach((L) => {
       const hip = new THREE.Vector3(0.17 * L.s, HIP_H + bob, 0.02);
-      const ph = p.ph + (L.s > 0 ? 0 : Math.PI), stride = 0.95 * p.run;
+      const ph = p.ph + (L.s > 0 ? 0 : Math.PI), stride = 0.75 * p.run;
       let foot = new THREE.Vector3(0.17 * L.s, 0, 0.05 + stride * Math.cos(ph));
-      foot.y = Math.max(0, Math.sin(ph)) * 0.45 * p.run;
+      foot.y = Math.max(0, Math.sin(ph)) * 0.38 * p.run;
       if (L.s > 0 && p.dig > 0) { const k = (t * 3.2) % 1; foot.z = 0.25 - 0.75 * k; foot.y = (k > 0.7 ? Math.sin((k - 0.7) / 0.3 * Math.PI) * 0.22 : 0.0) * p.dig; foot.z = 0.05 + (foot.z - 0.05) * p.dig; }
       const d = Math.min(foot.distanceTo(hip), UP + LO - 0.02), dir = foot.clone().sub(hip).normalize();
       foot = hip.clone().addScaledVector(dir, d);
@@ -78,7 +78,7 @@ export const makeOstrich = (env: THREE.Texture) => {
       seg(L.up, hip, knee, 0.05); seg(L.lo, knee, foot.clone().add(new THREE.Vector3(0, 0.04, 0)), 0.04);
       L.joint.position.copy(knee); L.joint.scale.setScalar(0.06);
       seg(L.toe, foot.clone().add(new THREE.Vector3(0, 0.03, 0)), foot.clone().add(new THREE.Vector3(0.01 * L.s, 0.02, 0.2)), 0.035);
-      seg(L.toe2, foot.clone().add(new THREE.Vector3(0, 0.03, 0)), foot.clone().add(new THREE.Vector3(0.07 * L.s, 0.02, 0.13)), 0.025);
+      L.toe2.visible = false;
     });
     // neck: from the collar to the head, S-curve up, arch over when down
     const n0 = new THREE.Vector3(0, HIP_H + 0.42 + bob, 0.42).applyAxisAngle(new THREE.Vector3(1, 0, 0), 0).applyEuler(torso.rotation);

@@ -53,7 +53,8 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       m4.compose(new THREE.Vector3(x, 0.004, z), q, new THREE.Vector3(0.6 + random(`dl${i}`) * 1.6, 1, 1)); m.setMatrixAt(i, m4); }
     return m; }, []);
   // particles: sand spray (dig) and dust (run)
-  const N_SPRAY = 500, N_DUST = 700;
+  const N_SPRAY = 500, N_DUST = 700, N_DRIFT = 500;
+  const drift = useMemo(() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N_DRIFT * 3), 3)); return g; }, []);
   const spray = useMemo(() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N_SPRAY * 3), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(N_SPRAY * 3), 3)); return g; }, []);
   const dust = useMemo(() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N_DUST * 3), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(N_DUST * 3), 3)); return g; }, []);
 
@@ -98,6 +99,12 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   }
   DP.needsUpdate = true; DC.needsUpdate = true;
 
+  // blowing sand across the ground in the far shot
+  const DRP = drift.attributes.position as THREE.BufferAttribute;
+  for (let j = 0; j < N_DRIFT; j++) { const x = -5 + ((random(`fx${j}`) * 10 + t * (1.2 + 1.4 * random(`fv${j}`))) % 10);
+    DRP.setXYZ(j, x, 0.02 + 0.25 * random(`fy${j}`) ** 2 + 0.04 * Math.sin(t * 3 + j), -3 + 8 * random(`fz${j}`)); }
+  DRP.needsUpdate = true;
+  const driftO = t >= T.far && t < T.runs ? 1 : 0;
   const sh = shadowAt(t);
   const nestGlow = ramp(t, T.nest - 0.1, T.nest + 0.4) * (1 - ramp(t, T.dig, T.dig + 1.0)) * (1 - ramp(t, T.far - 0.1, T.far));
   const eggGlow = ramp(t, T.eggs, T.eggs + 1.2) * (1 - ramp(t, T.runs, T.runs + 1.5));
@@ -135,9 +142,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       {/* contact shadow under the bird */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[b.pos.x, 0.012 + (t < T.dig ? 0 : 0), b.pos.z]}><planeGeometry args={[1.5, 1.5]} /><meshBasicMaterial map={shadowTex} transparent depthWrite={false} /></mesh>
       {/* a predator's shadow sweeping over */}
-      {sh.o > 0 && <mesh rotation={[-Math.PI / 2, 0, 0.5]} position={[-6 + 12 * sh.u, 0.03, -0.4 + 2.5 * sh.u]}><planeGeometry args={[4.2, 2.4]} /><meshBasicMaterial map={shadowTex} transparent opacity={0.9 * Math.sin(sh.u * Math.PI)} depthWrite={false} /></mesh>}
+      {sh.o > 0 && <mesh rotation={[-Math.PI / 2, 0, 0.5]} position={[-6 + 12 * sh.u, 0.03, -0.4 + 2.5 * sh.u]}><planeGeometry args={[7, 3.6]} /><meshBasicMaterial map={shadowTex} transparent opacity={Math.sin(sh.u * Math.PI)} depthWrite={false} /></mesh>}
 
       <points geometry={spray}><pointsMaterial map={dotTex} size={0.07} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></points>
+      {driftO > 0 && <points geometry={drift}><pointsMaterial map={dotTex} size={0.05} color={new THREE.Color('#ffb860').multiplyScalar(0.55)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></points>}
       <points geometry={dust}><pointsMaterial map={dotTex} size={0.35} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></points>
     </>
   );
