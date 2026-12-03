@@ -63,3 +63,4 @@ Broadcast video 6fea3302-db75-444d-9df4-0fc2283c0f3c, routine "Routine Test Dec2
   astronaut's helmet passes under the caption band for a moment at ~34 s; small HOOKS/LOOPS tags are low contrast.
 - Final: renders/final.mp4 38.300000 s, 30 fps, -14.2 LUFS, -2.2 dBTP, 39.7 MB; proxy 7.1 MB. Cover t=9.8 s
   (the dog covered in burrs). Caption in caption.md, 6 hashtags. Synthetic: the velcro rip sound (sound/rip.py).
+- Render checkpoint posted 2026-12-03 ~18:20 UTC: review passed with 4 notes, cover t=9.8 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
