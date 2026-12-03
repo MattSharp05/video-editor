@@ -102,7 +102,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const fade = ramp(t, DUR_S - 0.5, DUR_S);
   const guessO = between(T.tallest + 0.2, T.just + 0.05, 0.3, 0.12);
   const dots = [0, 1, 2].map((i) => ramp(t, T.guessEnd + 0.15 + i * 0.4, T.guessEnd + 0.3 + i * 0.4));
-  const counterO = t < T.sheet ? between(0.3, T.sheet, 0.3, 0.1) : between(T.fold - 0.1, T.voEnd + 1.2, 0.3, 0.4);
+  const counterO = t < T.sheet ? 1 - ramp(t, T.sheet - 0.1, T.sheet) : between(T.fold - 0.1, T.voEnd + 1.2, 0.3, 0.4);
   return (
     <AbsoluteFill style={{background: '#050403'}}>
       <Finish fr={fr} bloom={0.9}>
@@ -115,8 +115,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         </AbsoluteFill>
       </Finish>
       <Tag at={moonAt} o={moonTag} text="THE MOON" sub="384,400 km away" color="#D9DEE8" dx={-120} dy={moonAt.y < 700 ? 260 : -150} />
-      <Tag at={earthAt} o={farO} text="EARTH" color="#8FB0FF" dx={-150} dy={-60} />
-      <Tag at={moonFar} o={farO} text="MOON" color="#D9DEE8" dx={-170} dy={40} />
+      <Tag at={earthAt} o={farO} text="EARTH" color="#8FB0FF" dx={170} dy={-250} />
+      <Tag at={moonFar} o={farO} text="MOON" color="#D9DEE8" dx={-170} dy={moonFar.y < 720 ? 230 : 40} />
       <Card o={between(T.thin - 0.1, T.fold, 0.3, 0.2)} y={1500} color={GOLD} size={60}>ONE SHEET: 0.1 mm</Card>
       <Tag at={mugTop} o={between(T.mug - 0.15, T.pause, 0.3, 0.12)} text="10 cm" sub="A MUG" color="#D9D2CA" dx={-40} dy={-200} />
       <Tag at={towerTop} o={p.world === 'city' && p.S < 5000 ? between(T.how, T.space + 0.6, 0.3, 0.3) : 0} text="828 m" sub="TALLEST BUILDING" color="#C9D4F0" dx={-90} dy={110} />
@@ -130,7 +130,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           <div style={{display: 'flex', justifyContent: 'center', gap: 26, marginTop: 10}}>
             {dots.map((d, i) => <div key={i} style={{width: 26, height: 26, borderRadius: 13, background: d > 0.5 ? AMBER : 'rgba(255,255,255,0.18)', boxShadow: d > 0.5 ? `0 0 16px ${AMBER}` : 'none', transform: `scale(${1 + 0.3 * d * (1 - d) * 4})`}} />)}
           </div>
-          <div style={{font: `700 40px ${SANS}`, color: '#EDE6DC', letterSpacing: 3, marginTop: 18, textShadow: shadow}}>PAUSE AND GUESS</div>
+          <div style={{font: `700 40px ${SANS}`, color: '#EDE6DC', letterSpacing: 3, marginTop: 18, textShadow: shadow, lineHeight: 1.25}}>HOW MANY FOLDS<br />TO PASS IT?</div>
         </div>
       )}
       <Counter t={t} o={counterO * (1 - guessO)} />
@@ -139,8 +139,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <>
           <div style={{position: 'absolute', left: tipAt.x - 2, top: 0, height: Math.max(0, tipAt.y), width: 4, opacity: between(T.record + 0.5, DUR_S, 0.5, 0.4) * 0.8,
             backgroundImage: `repeating-linear-gradient(to top, ${GREY} 0 18px, transparent 18px 34px)`}} />
-          <Card o={between(T.record + 0.3, T.doubling + 0.1, 0.35, 0.25)} y={720} color={CORAL}>WORLD RECORD: 12 FOLDS</Card>
-          <Card o={between(T.doubling + 0.05, DUR_S, 0.3, 0.4)} y={720} color={GOLD} size={64}>×2 ×2 ×2 … = THE MOON</Card>
+          <Card o={between(T.record + 0.3, T.doubling + 0.08, 0.35, 0.12)} y={720} color={CORAL}>WORLD RECORD: 12 FOLDS</Card>
+          <Card o={between(T.doubling - 0.02, DUR_S, 0.12, 0.4)} y={720} color={GOLD} size={64}>×2 ×2 ×2 … = THE MOON</Card>
         </>
       )}
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="8,6,4" />}

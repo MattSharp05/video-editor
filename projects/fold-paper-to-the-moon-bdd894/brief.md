@@ -41,3 +41,21 @@ post_at 2026-12-03 05:00 UTC, approval auto, STEP=all, one session). Account @st
 - Earth textures: templates/parts/public/earth_day.jpg, earth_night.jpg (NASA Blue Marble / Black Marble, public domain).
   Moon: procedural texture. Real-size Earth and Moon get a glow sprite when they'd be under ~10 px.
 - Sound: `film/sound/mix.py` (CC0 cstack library + VO + Inspired at -5 dB, measured 11 dB under the voice), 21 cues.
+- 2026-12-03 step 6: review.md (motion, temporal checks, mute test) read; mute tests run by fresh judges.
+
+## Checks (2026-12-03)
+- Fact-check: fresh agent; hook reworded, record 12 (see above). All on-screen numbers = 0.1 mm x 2^n.
+- Mute test, stills pass (fresh judge): hook had no stack in frame, city stack hidden under the counter, record card
+  over the mug, SPACE unlabelled -> camera rides up with the tip in the hook, city framed higher with a base marker,
+  cards moved to y 720, SPACE label held longer.
+- Motion check (quarter-scale preview, mc_readout, no bar film on disk): median 4 movers/s -> lens motes in every
+  world, a live re-fold 0->12 on the record beat, wider camera orbits. Full cut still reads median ~5 (flagged seconds:
+  hook 0-2 s, desk 5-10 s, far space 20-22 s, record 24-28 s); the thin-line film undercounts in this tool, but it is
+  below the 11-24 of accepted films: reported as an open note.
+- Flicker: v1 had a lighting/sky jump at 17.3-17.5 s (city -> space hand-over) and the SPACE label sliding through the
+  caption -> light, sky and fog now follow log(scale) continuously; label gated on-screen. v3 steps only at the 23.5 s
+  cut and the re-fold.
+- Mute test, full cut (fresh judge, caption band blacked): main idea lands muted; FAIL on EARTH label over the counter,
+  MOON label clipped at the top, no on-screen guess question, empty gap between the end cards, no counter at frame 0
+  -> all five fixed in v3 and checked on frames.
+- Delivered v3: 30.17 s, 1080x1920 30 fps, 17.0 MB, -14.2 LUFS, -2.4 dBTP (measured on the MP4). Cover t=3.2 s.
