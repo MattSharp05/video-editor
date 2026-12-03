@@ -1,0 +1,107 @@
+[
+ {
+  "t": 0.1,
+  "note": "the thread climbs toward the Moon",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 2.93,
+  "note": "the thread passes the Moon",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 3.33,
+  "note": "cut: space -> one sheet on the desk",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 5.98,
+  "note": "fold 1",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 6.4,
+  "note": "fold 2",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 6.82,
+  "note": "fold 3",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 7.78,
+  "note": "folds 4-10 stack up",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 9.14,
+  "note": "10 cm: as tall as the mug",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.4,
+  "note": "cut: desk -> city at night",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 13.45,
+  "note": "guess dot 1",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 13.85,
+  "note": "guess dot 2",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 14.25,
+  "note": "guess dot 3",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 14.9,
+  "note": "the stack shoots up past the tower",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 15.8,
+  "note": "839 m: past the top",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 16.3,
+  "note": "pull back to the curve of the Earth",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 17.42,
+  "note": "the tip crosses 100 km",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 18.44,
+  "note": "pull back to Earth and Moon",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 22.16,
+  "note": "the tip passes the Moon",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 23.44,
+  "note": "cut: back to the desk, 12 folds",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 25.32,
+  "note": "WORLD RECORD card",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 26.66,
+  "note": "x2 x2 x2 = the Moon",
+  "src": "glass-ting.flac"
+ }
+]
