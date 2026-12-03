@@ -60,3 +60,12 @@ post_at 2026-12-03 02:00 UTC, approval auto, STEP=all, one session). Account @st
   panel with swatches and "LESS RED -> LOOKS BLUE".
 - Motion check: quarter-scale preview skipped (slot at 02:00 UTC; probe 4.8 s/frame); run on the full cut instead.
 - Probe: 4.8 s/frame on the cell river (1100 instanced cells + 4400 O2), concurrency 3.
+- Full render v1 at CONC=3 in 4 chunks (~25 min each; the container restarted after chunk 3, resumed from disk),
+  then frames 148-186 re-rendered by partial.sh (RED IN AIR? tag had run off the left edge) -> out/v2.mp4.
+- Full cut: 36.8 s, 1104/1104 frames, 38.3 MB, -14.1 LUFS, -2.3 dBTP (proxy 6.3 MB).
+- Flicker scan: steps only at 6.8-7.3 s (push into the vein) and 17.3-18.6 s (pull back out to the lit arm), both camera events.
+- Motion readout (mc_readout, no bar on disk): median 38.5 movers/s; under 6 at 17 s (pull-out) and 32-34 s (closing
+  rise + MYTH BUSTED + fade). Left as is (slot deadline); reported in the review notes.
+- Mute test on the full cut: not re-run (the stills pass fixes were checked on the render's contact sheets).
+- Render checkpoint posted 2026-12-03 01:29 UTC: review passed with 3 notes, cover t=2.7 s (cut end, red vein,
+  IS RED), caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
