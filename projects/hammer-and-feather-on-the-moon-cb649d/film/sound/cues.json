@@ -1,0 +1,52 @@
+[
+ {
+  "t": 6.64,
+  "note": "start line releases both",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 7.42,
+  "note": "freeze: guess timer ring",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 9.61,
+  "note": "CUT to Earth",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 11.08,
+  "note": "hammer hits the grass",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 12.3,
+  "note": "feather flutters in the air",
+  "src": "wing-flutter.flac"
+ },
+ {
+  "t": 14.17,
+  "note": "CUT back to the Moon",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 23.19,
+  "note": "both touch down on one frame",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 24.05,
+  "note": "TIE chip lights gold",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 25.44,
+  "note": "crane back to the lunar module",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 29.34,
+  "note": "GALILEO WAS RIGHT appears",
+  "src": "pop-soft.flac"
+ }
+]
