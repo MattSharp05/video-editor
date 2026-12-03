@@ -54,3 +54,4 @@ post_at 2026-12-03 23:00 UTC, approval auto, STEP=all, one session). Account @st
 - Flicker: luma steps only at the 7 cuts.
 - Motion readout (mc_readout): median 58 movers/s (accepted films 11-24); seconds 1-2 (hook, card turning) below 6.
 - Delivered v1: 41.566667 s, 1080x1920 30 fps, 37 MB, -14.2 LUFS, -2.4 dBTP (measured on the MP4). Cover t=1.6 s.
+- Render checkpoint posted 21:22 UTC with review passed, cover, caption, 6 hashtags -> approved (next_step null). Nothing queued or posted from here.
