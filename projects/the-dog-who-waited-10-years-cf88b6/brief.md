@@ -47,3 +47,22 @@ Broadcast video cf88b689-0784-4525-8804-1c3c54a77572, routine "Routine Test Dec2
 - VO: r3-m02 cloned per line (vo/l01..l10.wav, vo/assemble.py -> vo/vo.wav, 38.4 s incl. tail), aligned to
   film/src/words.json (transcript matched the script word for word; numbers as digits).
 - Sound: film/sound/mix.py, CC0 cstack library + VO + Dreamer at -2 dB (music stem -26.3 LUFS vs voice -12.7), 17 cues.
+
+## Checks (2026-12-03)
+- Fact-check: fresh agent, before the VO was final (table in script.md); six lines reworded.
+- Stills: 7 rounds (squashed capsules -> true-length capsules; Ueno/commuters walling the camera; camera inside a
+  person at 28-30 s and 35 s; crowd hiding the statue; frame 0 = the dog's back -> he walks in in profile).
+- Mute test, stills pass (fresh judge, 1 still/s, captions off): recovered setup, Ueno, morning, evening, years, statue,
+  meeting spot; missed the 1925 beat (too tight) -> wider 1925 shot with the crowd streaming past. Fixed: translucent
+  "ghost" figures (no opacity fades: people emerge from the arches and leave through them), tags on dark pills,
+  statue cropped at the end (camera higher).
+- Motion check: quarter-scale preview skipped (the 3D canvas renders at 1080 regardless of --scale; it ran 20+ min);
+  checked on the full cut instead: mc_readout median 23 movers/s, no second under 6.
+- v1 full render: 4 chunks at CONC=4, ~13 min each (probe said 0.3 s/frame; real ~2.5 s/frame); 1153/1153 frames,
+  38.4 s, 40 MB, -14.2 LUFS, -2.2 dBTP (proxy 8.2 MB). Flicker steps only at the 1925 cut (14.40 s), the summer-heat
+  light (23.1-23.8 s), the crowd leaving the high shot (33.9 s) and the end fade.
+- Mute test on v1 (fresh judge, caption band blacked): recovered every beat incl. "never came back", the years, the
+  bronze statue 1934 and the meeting spot. Open (not fixed, slot deadline 17:00 UTC): commuters pass close to the lens
+  at 11-12 s and in the 1925 crowd; figure heads/hats cropped near the caption band at 3-5 s and 14 s; tags HACHIKO /
+  PROF. UENO sit low on the figures; the dog reads as a toy figurine rather than an Akita.
+- Cover t=30.2 s (bronze statue, BRONZE STATUE · 1934). Caption in caption.md, 6 hashtags.
