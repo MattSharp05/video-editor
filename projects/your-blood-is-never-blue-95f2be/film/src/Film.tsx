@@ -116,7 +116,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tag t={t} p={veinTop} o={ramp(t, 0.1, 0.5) * (1 - ramp(t, T.never + 0.2, T.never + 0.5))} text="LOOKS BLUE" color={BLUE} dx={-120} dy={300} />
       <Tag t={t} p={veinEnd} o={ramp(t, T.never + 0.7, T.never + 1.0) * (1 - ramp(t, T.myth, T.myth + 0.3))} text="IS RED" color={RED} dx={-80} dy={330} />
       <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.myth + 0.8, T.myth + 1.1) * (1 - ramp(t, T.air - 0.05, T.air + 0.1))} text="BLUE INSIDE?" color={BLUE} dx={-150} dy={240} />
-      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.air + 0.1, T.air + 0.4) * (1 - ramp(t, T.nope - 0.1, T.nope + 0.2))} text="RED IN AIR?" color={RED} dx={-150} dy={240} />
+      <Tag t={t} p={V(2.0, 0.74 + 0.62 * s.drop + 0.1, 0)} o={ramp(t, T.air + 0.1, T.air + 0.4) * (1 - ramp(t, T.nope - 0.1, T.nope + 0.2))} text="RED IN AIR?" color={RED} dx={140} dy={220} />
       <Card o={ramp(t, T.myth, T.myth + 0.3) * (1 - ramp(t, T.nope + 0.5, T.nope + 0.8))} text="THE MYTH" color={GREY} strike={ramp(t, T.nope, T.nope + 0.3)} />
       <Card o={ramp(t, T.whole + 0.2, T.whole + 0.5) * (1 - ramp(t, T.full - 0.3, T.full))} text="INSIDE A VEIN" color={RED} />
       <Oxygen t={t} />
