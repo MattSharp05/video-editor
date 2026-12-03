@@ -17,7 +17,7 @@ Broadcast video df510f47-f91b-4ba6-b842-7fb8ec8a927d, routine "Routine Test Dec2
   motion-principles "emphasis without boxes": glow/lift on the key word instead, as the sibling routine films did).
 
 ## Guidance read
-- 2026-12-03: broadcast-factory SKILL.md (main), animated-video SKILL.md, references/direct.md,
+- 2026-12-03 steps 1-5: broadcast-factory SKILL.md (main), animated-video SKILL.md, references/direct.md,
   references/motion-principles.md, styles/realistic-3d/README.md, references/look-pass.md. Not read (slot deadline,
   infrastructure reused from factory/how-a-pin-lock-knows-your-key-8639a8, same routine/style/voice): ai-voiceover.md,
   remotion-pipeline.md, three.md, studio-sound.md, sourcing.md (fridge is procedural), review.md beyond the fact-check
@@ -36,3 +36,21 @@ Broadcast video df510f47-f91b-4ba6-b842-7fb8ec8a927d, routine "Routine Test Dec2
 - Sound: film/sound/mix.py, 16 CC0 cues (4.4 per 10 s), Inspired at -3 dB: music stem -23.3 LUFS vs voice -12.1.
 - Stills: 2 rounds (interior blown out white, heat motes too faint, labels in the caption band / off the left edge,
   compressor read as a red ball, door handle across the middle).
+- 2026-12-03 step 6: references/review.md (full), after v1 had started (so the stills mute pass and the quarter-scale
+  motion preview were skipped before v1; both checks were run on the v1 render instead).
+
+## Checks (2026-12-03)
+- v1 full render (render_chunks.sh, concurrency 4, ~37 min for 1085 frames, ~2 s/frame), muxed: -14.0 LUFS, -2.2 dBTP,
+  37.7 MB.
+- Flicker scan v1: steps only in the closing fade (35.9-36.1 s).
+- Motion readout v1 (mc_readout, no bar on disk): median 26 movers/s, p25 21, no second under 6 (lowest 0-2 s at 8-10).
+- Mute test v1 (fresh judge, caption band blacked out): recovered heat leaving food into the inside coils, compressor,
+  outside coils shedding heat into the room, tiny tube making the fluid cold, ABOUT 4 °C, open door -> kitchen warmer.
+  Missed / broken, fixed for v2: amber motes unexplained (HEAT tag on the hook stream); fast disorienting swing at 11 s
+  (now a hard cut on "Then a pump", whoosh peaking on the cut); compressor's heat read as lighting (orange glow behind it
+  instead of a red body); WARM label over the shelves at 30 s (now only while the back is in view); TINY TUBE cut at
+  the right edge (moved); labels hard to read over the bottle (dark pill behind every label); stray gold handle
+  (removed); door swung out of frame (opens less); thermometer tight to the right edge (moved in); fridge top under the
+  caption band in the hook (framed lower).
+- Left: the refrigerant's direction round the loop is shown only by the moving beads; outside coils pass partly off the
+  frame edges in the close back shots (deliberate close-ups).

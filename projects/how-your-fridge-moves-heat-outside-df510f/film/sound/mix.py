@@ -27,7 +27,7 @@ CUES = [
  (B['coils'] - 0.3, f'{L}/whoosh-fast.flac', f'{lo(2500)},{pitch(0.8)}', -32, 'push in through the door'),
  (B['boils'] + 0.05, f'{L}/bubbles-burst.flac', f'{lo(3500)},{short(1.4)}', -31, 'refrigerant fizzes into gas'),
  (B['soaks'], f'{L}/glass-ting.flac', f'{lo(4000)},{pitch(0.8)},afade=t=out:st=0.5:d=0.6', -33, 'heat motes sink into the coils'),
- (B['pump'] - 0.2, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.85)}', -30, 'camera swings to the compressor'),
+ (B['pump'] - 0.05 - 0.55, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.85)}', -30, 'hard cut to the compressor (whoosh peaks on the cut)'),
  (B['squeezes'] - 0.05, f'{L}/servo-arm.flac', f'{lo(2200)},{short(1.6)}', -29, 'compressor squeezes'),
  (B['hot'], f'{L}/electric-spark-crackle.flac', f'{lo(3000)},{short(0.8)}', -34, 'gas turns hot orange'),
  (B['back'] - 0.2, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.95)}', -31, 'crane up the outside coils'),

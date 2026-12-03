@@ -26,7 +26,7 @@ const Tag: React.FC<{t: number; p: THREE.Vector3; o: number; text: string; color
     <>
       <div style={{position: 'absolute', left: a.x, top: a.y, width: len * o, height: 3, background: color, opacity: 0.85 * o, transformOrigin: '0 50%', transform: `rotate(${ang}rad)`, boxShadow: `0 0 8px ${color}`}} />
       <div style={{position: 'absolute', left: a.x - 8, top: a.y - 8, width: 16, height: 16, borderRadius: 8, background: color, opacity: o, boxShadow: `0 0 14px ${color}`}} />
-      <div style={{position: 'absolute', left: bx, top: by, transform: `translate(${dx < 0 ? '-100%' : '0'},-50%)`, padding: '0 14px', opacity: o,
+      <div style={{position: 'absolute', left: bx, top: by, transform: `translate(${dx < 0 ? '-100%' : '0'},-50%)`, padding: '6px 18px', borderRadius: 14, background: 'rgba(10,7,5,0.62)', opacity: o,
         font: `800 56px ${SANS}`, color, textShadow: shadow, whiteSpace: 'nowrap'}}>{text}</div>
     </>
   );
@@ -39,7 +39,7 @@ const Thermo: React.FC<{t: number}> = ({t}) => {
   const k = ramp(t, T.warmer - 0.8, T.warmer + 0.8);
   const H = 420, fill = 0.42 + 0.16 * k;
   return (
-    <div style={{position: 'absolute', left: 820, top: 1230, width: 160, height: H + 120, opacity: o}}>
+    <div style={{position: 'absolute', left: 760, top: 1230, width: 160, height: H + 120, opacity: o}}>
       <div style={{position: 'absolute', left: 50, top: 0, width: 44, height: H, borderRadius: 22, background: 'rgba(20,14,10,0.7)', border: '3px solid #F2E6D8aa'}} />
       <div style={{position: 'absolute', left: 62, top: 12 + (H - 24) * (1 - fill), width: 20, height: (H - 24) * fill + 20, borderRadius: 10, background: HEAT, boxShadow: `0 0 18px ${HEAT}`}} />
       <div style={{position: 'absolute', left: 34, top: H - 20, width: 76, height: 76, borderRadius: 38, background: HEAT, border: '3px solid #F2E6D8aa', boxShadow: `0 0 24px ${HEAT}`}} />
@@ -66,9 +66,10 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tag t={t} p={V(0.3, 1.38, EZ + 0.02)} o={win(T.coils + 0.3, T.pump)} text="COILS INSIDE" color={COLDC} dx={-40} dy={420} />
       <Tag t={t} p={V(COMP.x, COMP.y + 0.18, COMP.z)} o={win(T.pump + 0.5, T.back)} text="COMPRESSOR" color={HEAT} dx={40} dy={330} />
       <Tag t={t} p={V(0.2, 1.3, CZ - 0.02)} o={win(T.back + 0.3, T.cools)} text="OUTSIDE COILS" color={HEAT} dx={40} dy={640} />
-      <Tag t={t} p={V(-0.25, 0.95, -0.39)} o={win(T.tiny, T.why)} text="TINY TUBE" color={COLDC} dx={60} dy={160} />
+      <Tag t={t} p={V(-0.25, 0.8, -0.39)} o={win(T.tiny, T.why)} text="TINY TUBE" color={COLDC} dx={-60} dy={240} />
       <Tag t={t} p={V(MILK.x, SHELF + 0.2, MILK.z)} o={win(T.four - 0.1, T.door)} text="ABOUT 4 °C" color={COLDC} dx={90} dy={330} />
-      <Tag t={t} p={V(-0.1, 1.2, CZ - 0.02)} o={win(T.why + 0.4, T.door)} text="WARM" color={HEAT} dx={60} dy={520} />
+      <Tag t={t} p={V(-0.1, 1.2, CZ - 0.02)} o={win(T.why + 0.4, T.milk + 0.3)} text="WARM" color={HEAT} dx={60} dy={520} />
+      <Tag t={t} p={V(0.05, 1.3, -0.12)} o={win(0.3, T.loop - 0.1)} text="HEAT" color={HEAT} dx={200} dy={260} />
       <Thermo t={t} />
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="11,8,6" />}
       <AbsoluteFill style={{background: '#000', opacity: fade}} />

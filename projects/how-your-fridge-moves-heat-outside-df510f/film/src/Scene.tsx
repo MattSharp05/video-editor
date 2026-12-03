@@ -108,7 +108,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   const boil = ramp(t, T.boils - 0.1, T.boils + 0.4);
   M.condM.emissiveIntensity = 0.06 + 0.55 * ramp(t, T.back - 0.3, T.back + 0.6) * (1 - 0.5 * ramp(t, T.cools, T.cools + 1)) + 0.35 * ramp(t, T.why, T.why + 0.6);
   M.evapM.emissiveIntensity = 0.05 + 0.25 * ramp(t, T.coils, T.coils + 0.8);
-  M.comp.emissiveIntensity = 0.05 * compHeat;
+  M.comp.emissiveIntensity = 0;
 
   // refrigerant beads
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color();
@@ -193,10 +193,9 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh material={M.bowl} position={[-0.1, 0.55, 0.02]}><sphereGeometry args={[0.1, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /></mesh>
         <mesh material={M.apple} position={[0.2, 0.545, -0.05]} geometry={G.apple} scale={0.85} />
         {/* the door: clear, hinged on the right, gold handle */}
-        <group position={[FW, 0, FZ1]} rotation={[0, door * 1.75, 0]}>
+        <group position={[FW, 0, FZ1]} rotation={[0, door * 1.3, 0]}>
           <mesh material={M.glass} position={[-FW, FH / 2 + 0.02, -0.015]} renderOrder={6}><boxGeometry args={[FW * 2, FH - 0.12, 0.03]} /></mesh>
           <lineSegments geometry={doorTrim} material={M.trim} position={[-FW, FH / 2 + 0.02, -0.015]} />
-          <mesh material={M.gold} position={[-FW * 2 + 0.07, FH - 0.2, 0.04]}><boxGeometry args={[0.025, 0.16, 0.03]} /></mesh>
         </group>
       </group>
       {/* the loop */}
@@ -210,6 +209,9 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh material={M.comp}><capsuleGeometry args={[0.12, 0.08, 10, 32]} /></mesh>
         <mesh material={M.gold} position={[0, -0.16, 0]}><boxGeometry args={[0.34, 0.02, 0.26]} /></mesh>
       </group>
+      {compHeat > 0.01 && <sprite position={[COMP.x, COMP.y + 0.02, COMP.z]} scale={[0.75, 0.75, 1]} renderOrder={4}>
+        <spriteMaterial map={dot} color={new THREE.Color('#ff7a1a').multiplyScalar(1.4 * compHeat)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </sprite>}
       <primitive object={beads} />
       <primitive object={motes.pts} />
       {/* stage */}
