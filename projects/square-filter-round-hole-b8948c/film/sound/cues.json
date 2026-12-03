@@ -1,0 +1,92 @@
+[
+ {
+  "t": 0.0,
+  "note": "deep: the wreck bed (cuts on the cut)",
+  "src": "underwater-deep.flac"
+ },
+ {
+  "t": 2.45,
+  "note": "the name flares gold",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 3.91,
+  "note": "cut up to 1914 (peaks on the cut)",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 4.46,
+  "note": "open sea bed",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 8.54,
+  "note": "ice closes, hull creaks",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 10.48,
+  "note": "ridges squeeze the hull",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 11.61,
+  "note": "main mast snaps",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 12.67,
+  "note": "the ship goes under",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 15.16,
+  "note": "pull back over the ice",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 16.54,
+  "note": "storm sea bed",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 20.7,
+  "note": "first man lights gold",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 21.95,
+  "note": "28/28",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 22.25,
+  "note": "cut under the ice (peaks on the cut)",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 22.8,
+  "note": "deep bed to the end",
+  "src": "underwater-deep.flac"
+ },
+ {
+  "t": 26.02,
+  "note": "sub lights on, ping",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 27.5,
+  "note": "ping",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 28.62,
+  "note": "ping: wreck in the beam",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 31.25,
+  "note": "ENDURANCE glows gold",
+  "src": "glass-ting.flac"
+ }
+]
