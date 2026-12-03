@@ -1,0 +1,137 @@
+[
+ {
+  "t": 0.0,
+  "note": "stopwatch hand races",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 0.94,
+  "note": "hand slams: the fast answer",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 2.25,
+  "note": "props travel down to the floor",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 3.12,
+  "note": "coins pour into the stack",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 4.83,
+  "note": "total line lights: $1.10",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 6.63,
+  "note": "20 coins fuse into the $1 slab",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 7.03,
+  "note": "slab lands",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 7.22,
+  "note": "BAT = BALL + $1",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.58,
+  "note": "ball ? pulses",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 11.11,
+  "note": "pause ring drains",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 14.15,
+  "note": "coral coins drop on the ball",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.23,
+  "note": "second coral coin",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.72,
+  "note": "10\u00a2 guesses rain",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 17.37,
+  "note": "coral coins under the bat",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 18.71,
+  "note": "ball coins hop onto the bat stack",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 19.74,
+  "note": "overflow past the line",
+  "src": "electric-zap.flac"
+ },
+ {
+  "t": 20.14,
+  "note": "TOO MUCH",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 21.29,
+  "note": "wrong coins leave",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 22.35,
+  "note": "gold coin on the ball: 5\u00a2",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 23.85,
+  "note": "gold coin under the bat: $1.05",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 25.09,
+  "note": "ball coin hops on top",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 25.78,
+  "note": "exactly the line: fit",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 27.27,
+  "note": "coin hops back",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 27.62,
+  "note": "slab glows: $1 more",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 29.06,
+  "note": "stopwatch returns, keeps ticking",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 31.58,
+  "note": "gold check draws",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 31.63,
+  "note": "CHECK IT",
+  "src": "glass-ting.flac"
+ }
+]
