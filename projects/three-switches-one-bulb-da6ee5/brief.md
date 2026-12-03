@@ -50,3 +50,4 @@ post_at 2026-12-03 14:00 UTC, approval auto, STEP=all, one session). Account @st
   switch side of the wall; the lower floor's bulb peeks in at the bottom edge of the room close-ups (25.5-33 s);
   timer sub-labels are small.
 - Delivered v2: 40.87 s, 1226/1226 frames, 34.1 MB, -14.1 LUFS, -2.3 dBTP. Cover t=2.2 s (hook: 3 SWITCHES, 1 BULB).
+- Render checkpoint posted 2026-12-03 ~12:20 UTC: review passed with 4 notes, cover t=2.2 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
