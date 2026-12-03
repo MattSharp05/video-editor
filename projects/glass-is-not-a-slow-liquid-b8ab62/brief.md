@@ -64,3 +64,6 @@ post_at 2026-12-03 11:00 UTC, approval auto, STEP=all, one session). Account @st
   0-1 s; drip reads as coming off the sill; disc fills the frame at 26-28 s; one cut-out pane flashes white at 30.5 s
   (environment reflection); panes flying in at 31.5-33 s are hard to read; the thick-edge-up pane is not highlighted
   enough at 35.5-36.5 s. Left as is (slot deadline); reported in the review notes.
+- Render checkpoint posted 2026-12-03 ~10:05 UTC (after Vercel firewall challenges on uploads and the POST, cleared by
+  retrying every 30 s): review passed with 5 notes, cover t=2.4 s (hook: pane side-on, THICK), caption in caption.md,
+  6 hashtags. Broadcast answered approved, next_step null.
