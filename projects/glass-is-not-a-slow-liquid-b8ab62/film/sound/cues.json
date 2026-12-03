@@ -1,0 +1,112 @@
+[
+ {
+  "t": 1.24,
+  "note": "thick bottom edges light up",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 4.2,
+  "note": "the pane slumps (the myth)",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 6.3,
+  "note": "the drip swells",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.24,
+  "note": "MYTH struck",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 8.36,
+  "note": "the drip snaps back",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 9.82,
+  "note": "GLASS IS A SOLID",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 10.48,
+  "note": "pull back; the stars start racing",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 10.88,
+  "note": "years counting",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 16.52,
+  "note": "counter lands on 14 BILLION",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 18.2,
+  "note": "push in to the thick edge",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 20.44,
+  "note": "CUT to the spinning disc",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 20.99,
+  "note": "furnace glow of the hot disc",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 28.34,
+  "note": "gold scribe lines",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 30.36,
+  "note": "panes lift out",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 31.17,
+  "note": "CUT back to the frame",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 32.67,
+  "note": "pane 1 lands",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 32.99,
+  "note": "pane 2 lands",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 33.31,
+  "note": "pane 3 lands",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 33.63,
+  "note": "pane 4 lands",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 33.95,
+  "note": "pane 5 lands",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 35.56,
+  "note": "last pane lands thick edge UP",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 38.5,
+  "note": "MYTH BUSTED appears",
+  "src": "rubber-stamp.flac"
+ }
+]
