@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0.35,
+  "note": "opener: the tapes rip apart, hooks spring up (synth)",
+  "src": "rip.wav"
+ },
+ {
+  "t": 1.84,
+  "note": "hard cut to the mountain walk",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 7.83,
+  "note": "first burrs leap onto the dog",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.53,
+  "note": "more burrs leap",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.13,
+  "note": "more burrs leap",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 10.71,
+  "note": "burrs pulled off, dropping to the floor",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 13.09,
+  "note": "the one burr lights and floats to the microscope",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 14.39,
+  "note": "hard cut into the microscope: the giant burr",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 19.8,
+  "note": "hooks fly off the burr onto the tape",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 23.03,
+  "note": "the tapes clap shut",
+  "src": "padlock-close.flac"
+ },
+ {
+  "t": 23.87,
+  "note": "cotton tape pulls open, dull (synth)",
+  "src": "rip_dull.wav"
+ },
+ {
+  "t": 25.12,
+  "note": "worn cotton pops open, hooks limp (synth)",
+  "src": "rip_dull.wav"
+ },
+ {
+  "t": 26.27,
+  "note": "nylon: the tapes clap shut and hold",
+  "src": "padlock-close.flac"
+ },
+ {
+  "t": 26.32,
+  "note": "the nylon hooks flash gold",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 26.86,
+  "note": "U.S. PATENT 1955 lands",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 31.11,
+  "note": "VELours + CROchet close up into VELCRO",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.53,
+  "note": "hard cut to today",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 32.78,
+  "note": "the sneaker strap swings shut (synth)",
+  "src": "rip.wav"
+ },
+ {
+  "t": 33.91,
+  "note": "the jacket cuff tab closes (synth)",
+  "src": "rip.wav"
+ },
+ {
+  "t": 35.41,
+  "note": "the floating pen sticks to the patch",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 35.09,
+  "note": "hard cut back to the dog in the mountains",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 36.14,
+  "note": "the one gold burr glints on his shoulder",
+  "src": "glass-ting.flac"
+ }
+]
