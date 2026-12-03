@@ -117,14 +117,14 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* shot A: who is racing */}
       <Tag t={t} p={V(HX - 0.12, preY + 0.04, 0)} o={tags} text={heavy > 0.5 ? 'HEAVY' : 'HAMMER'} color={heavy > 0.5 ? GOLD : '#F2E6D8'} dx={20} dy={250} />
       <Tag t={t} p={V(FX + 0.06, preY + 0.02, 0)} o={tags} text={heavy > 0.5 ? 'LIGHT' : 'FEATHER'} color={heavy > 0.5 ? GOLD : '#F2E6D8'} dx={-20} dy={250} />
-      <Card o={ramp(t, T.heavier - 0.1, T.heavier + 0.2) * (1 - ramp(t, T.drop - 0.3, T.drop))} text="1,000s OF TIMES HEAVIER" color={GOLD} />
+      <Card o={ramp(t, T.hammer + 0.2, T.hammer + 0.5) * (1 - ramp(t, T.drop - 0.3, T.drop))} text="1,000s OF TIMES HEAVIER" color={GOLD} />
       <Card o={ramp(t, T.drop - 0.1, T.drop + 0.2) * (1 - ramp(t, T.pause - 0.2, T.pause))} text="SAME HEIGHT · SAME MOMENT" color={GOLD} />
       <Choices t={t} />
       {/* shot B: Earth */}
       {W === 'earth' && <>
-        <Card o={ramp(t, T.earth, T.earth + 0.25)} text="ON EARTH" color="#ffffff" y={1560} />
+        <Card o={ramp(t, T.earth, T.earth + 0.25) * (1 - ramp(t, T.air - 0.3, T.air))} text="ON EARTH" color="#ffffff" y={1560} />
         <Tag t={t} p={V(FX + ef.sway, ef.fy + 0.05, 0)} o={ramp(t, T.air - 0.1, T.air + 0.3)} text="AIR PUSHES UP" color={AIR} dx={-70} dy={260} />
-        <Tag t={t} p={V(HX - 0.12, 0.05, 0)} o={ef.hy === 0 ? ramp(t, T.earth + 0.95, T.earth + 1.2) * (1 - ramp(t, T.air - 0.2, T.air)) : 0} text="HAMMER WINS" color="#ffffff" dx={-40} dy={-300} />
+        <Tag t={t} p={V(HX - 0.12, 0.05, 0)} o={ef.hy === 0 ? ramp(t, T.earth + 0.95, T.earth + 1.2) * (1 - ramp(t, T.air - 0.2, T.air)) : 0} text="HAMMER WINS" color="#ffffff" dx={40} dy={-300} />
       </>}
       {/* shot C: the Moon again */}
       {W === 'moon' && t >= T.moon && <>
@@ -134,7 +134,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag t={t} p={V(0, 0.02, 0.03)} o={ramp(t, T.land - 0.05, T.land + 0.2) * (1 - ramp(t, T.tie - 0.2, T.tie))} text="SAME FRAME" color={GOLD} dx={30} dy={-430} />
         <Card o={ramp(t, T.y1971 + 0.1, T.y1971 + 0.4) * (1 - ramp(t, T.galileo - 0.3, T.galileo))} text="APOLLO 15 · 1971" color={GOLD} y={1330} />
         <Card o={ramp(t, T.scott - 0.05, T.scott + 0.3) * (1 - ramp(t, T.galileo - 0.3, T.galileo))} text="ASTRONAUT DAVID SCOTT" color="#ffffff" y={1440} />
-        <div style={{position: 'absolute', left: 540, top: 1420, transform: `translate(-50%,-50%) scale(${0.88 + 0.12 * ramp(t, T.galileo - 0.1, T.galileo + 0.35)})`,
+        <div style={{position: 'absolute', left: 540, top: 1250, transform: `translate(-50%,-50%) scale(${0.88 + 0.12 * ramp(t, T.galileo - 0.1, T.galileo + 0.35)})`,
           opacity: ramp(t, T.galileo - 0.1, T.galileo + 0.25), textAlign: 'center', font: `800 96px ${SANS}`, color: AMBER, letterSpacing: -1,
           textShadow: `${shadow}, 0 0 40px ${AMBER}66`, lineHeight: 1.05}}>GALILEO<br />WAS RIGHT</div>
       </>}

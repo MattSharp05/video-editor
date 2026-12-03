@@ -11,7 +11,7 @@ export const T = {
   air: cue('Air pushes'),
   moon: cue('But the Moon') - 0.12,         // CUT back to the Moon (still frozen)
   noAir: cue('almost no air'),
-  nothing: cue('Nothing holds'),            // resume in slow motion, gold ghosts every 0.16 s of fall
+  nothing: cue('almost no air') + 0.2,      // resume in slow motion, gold ghosts every 0.16 s of fall
   gravity: cue('gravity speeds'),
   land: cue('ground together') + 0.25,      // both touch down on the same frame
   tie: cue("It's a tie"),

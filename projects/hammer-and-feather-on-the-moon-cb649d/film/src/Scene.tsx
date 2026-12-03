@@ -153,7 +153,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   const heavy = ramp(t, T.heavier - 0.1, T.heavier + 0.3) * (1 - ramp(t, T.drop - 0.3, T.drop)); // hammer sags, feather lifts
   const hy = (t < T.rel ? Y0 + hoverBob - 0.035 * heavy : my);
   const fy = (t < T.rel ? Y0 - hoverBob * 0.7 + 0.03 * heavy : my);
-  const lineO = (1 - ramp(t, T.rel, T.rel + 0.35)) * ramp(t, 0.05, 0.6);
+  const lineO = (1 - 0.45 * ramp(t, T.rel, T.rel + 0.35)) * ramp(t, 0.05, 0.6) * (1 - ramp(t, T.nothing + 0.8, T.nothing + 1.4)); // stays as the height reference through the freeze
   const flash = landed ? Math.max(0, 1 - (t - T.land) / 1.2) : 0;
   const finishO = ramp(t, T.nothing, T.nothing + 0.6) * (1 - ramp(t, T.y1971 + 1.5, T.y1971 + 2.5)) * 0.55 + flash;
   const ghostO = ramp(t, T.nothing, T.nothing + 0.3) * (1 - ramp(t, T.tie + 0.4, T.y1971 + 0.6));
@@ -180,7 +180,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
           <mesh geometry={R.moonG} material={R.regolith} receiveShadow />
           <primitive object={R.rocks} />
           {/* lunar module, seen when the camera cranes back (gold foil descent stage, grey ascent stage) */}
-          <group position={[-2.6, moonH(-2.6, -21), -21]} rotation={[0, 0.5, 0]} visible={t > T.y1971 - 0.3}>
+          <group position={[-9, moonH(-9, -20), -20]} rotation={[0, 0.9, 0]} visible={t >= T.moon}>
             <mesh castShadow position={[0, 1.2, 0]}><cylinderGeometry args={[1.5, 1.5, 1.3, 8]} /><meshPhysicalMaterial color="#d9a441" metalness={0.9} roughness={0.38} envMap={R.env} envMapIntensity={1.4} flatShading /></mesh>
             <mesh castShadow position={[0, 2.45, 0]}><boxGeometry args={[2.1, 1.3, 2.0]} /><meshStandardMaterial color="#a7a7a2" roughness={0.55} metalness={0.4} envMap={R.env} /></mesh>
             <mesh position={[0.2, 2.7, 1.01]}><planeGeometry args={[0.5, 0.45]} /><meshStandardMaterial color="#1a1a1c" roughness={0.2} /></mesh>

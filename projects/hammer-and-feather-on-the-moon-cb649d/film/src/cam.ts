@@ -19,9 +19,9 @@ export const camAt = (t: number) => {
   // shot C: the Moon again; slow drift through the fall, crane back to the lunar module from "In 1971"
   const c = ramp(t, T.y1971 - 0.2, T.y1971 + 3.4);
   const ty = 0.3 + 0.95 * (moonY(tauAt(t)) / 1.6) ** 0.8;   // tilt down with the fall
-  const a = orbit(0.25 - 0.03 * (t - T.moon), 2.9, ty + 0.12, [0, ty, 0]);
+  const a = orbit(-0.015 * (t - T.moon), 2.9, ty + 0.12, [0, ty, 0]);  // lander stays out of frame (23 deg left) until the crane
   // crane back: the two objects at the bottom of frame, the lunar module behind them, Earth above
-  const P = new THREE.Vector3(1.0 + 0.08 * (t - T.y1971), 1.15, 3.3 + 0.05 * (t - T.y1971)), G = new THREE.Vector3(-0.7, 1.1, -8);
+  const P = new THREE.Vector3(1.0 + 0.08 * (t - T.y1971), 0.9, 3.3 + 0.05 * (t - T.y1971)), G = new THREE.Vector3(-3.2, 0.75, -8);
   return {pos: a.pos.lerp(P, c), target: a.target.lerp(G, c)};
 };
 const cam = new THREE.PerspectiveCamera(FOV, 1080 / 1920, 0.01, 200);
