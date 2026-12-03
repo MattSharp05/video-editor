@@ -15,7 +15,7 @@ export const bulbB = (i: number) => new THREE.Vector3(HOUSE.x, floorY(i) + 1.0, 
 type Key = [number, number, number, number, number, number, number];
 const S0: Key[] = [
   [0, 0.7, 5.3, 4.6, 0.0, 1.15, -0.5],
-  [T.solve + 0.5, 0.3, 4.7, 4.0, -0.1, 1.15, -0.4],
+  [T.solve + 0.5, 0.3, 4.9, 4.2, -0.1, 1.35, -0.5],
   [T.out + 0.4, -0.85, 1.5, 2.35, -0.66, 1.15, 0],
   [T.hangs + 0.5, 0.3, 5.4, 3.0, 0.25, 1.2, -0.9],
   [T.closed + 0.6, 0.6, 3.2, 4.4, 0.6, 1.1, -0.2],

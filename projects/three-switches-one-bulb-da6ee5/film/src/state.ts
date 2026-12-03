@@ -10,7 +10,7 @@ export const stateAt = (t: number) => {
   // levers (1 = on/up). Switch 1 on then off; switch 2 on; switch 3 never touched
   const sw = [
     ramp(t, T.one + 0.25, T.one + 0.45) * (1 - ramp(t, T.off + 0.2, T.off + 0.4)),
-    ramp(t, T.two + 0.25, T.two + 0.45),
+    ramp(t, T.two + 0.05, T.two + 0.25),
     0,
   ];
   const timer = ramp(t, T.wait + 0.1, T.off - 0.25);

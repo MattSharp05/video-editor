@@ -63,7 +63,7 @@ const Bulb: React.FC<{p: THREE.Vector3; m: BulbMode; cordTop: number; mats: Retu
         </sprite>
       )}
       {light && m.lit > 0.01 && <pointLight intensity={2.2 * m.lit} distance={4} decay={1.4} color="#ffcf8a" />}
-      {m.cold > 0.01 && <pointLight intensity={0.45 * m.cold} distance={2.2} decay={1.4} color="#6aa8ff" />}
+      {m.cold > 0.01 && <pointLight intensity={0.2 * m.cold} distance={2.2} decay={1.4} color="#6aa8ff" />}
       {m.warm > 0.01 && <pointLight intensity={0.6 * m.warm} distance={1.6} decay={1.5} color="#ff5a1a" />}
       {/* heat rising off the warm bulb: embers of shimmer drifting up */}
       {m.warm > 0.01 && [0, 1, 2, 3, 4, 5].map((k) => { const ph = ((t * 0.45 + k / 6 + seed * 0.13) % 1); const x = 0.05 * Math.sin(ph * 9 + k * 2.1);
@@ -71,8 +71,8 @@ const Bulb: React.FC<{p: THREE.Vector3; m: BulbMode; cordTop: number; mats: Retu
           <spriteMaterial map={dot} color={new THREE.Color('#ff7a2a').multiplyScalar(0.55 * m.warm * Math.sin(Math.PI * ph))} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </sprite>; })}
       {/* cold: a faint blue rim */}
-      {m.cold > 0.01 && <sprite scale={[0.36, 0.36, 1]} position={[0, -0.01 * S, -0.02]}>
-        <spriteMaterial map={dot} color={new THREE.Color('#6aa8ff').multiplyScalar(0.35 * m.cold)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      {m.cold > 0.01 && <sprite scale={[0.22, 0.22, 1]} position={[0, -0.01 * S, -0.02]}>
+        <spriteMaterial map={dot} color={new THREE.Color('#6aa8ff').multiplyScalar(0.18 * m.cold)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>}
     </group>
   );
@@ -128,11 +128,11 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   camera.position.copy(pos); camera.lookAt(target);
   const pc = camera as THREE.PerspectiveCamera; pc.fov = FOV; pc.near = 0.02; pc.far = 80; pc.updateProjectionMatrix();
   scene.background = new THREE.Color('#0a0605'); scene.fog = new THREE.Fog('#0a0605', 9, 26);
-  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0;
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.25;
   const W = WALL, zb = W.z - W.th;
   return (
     <>
-      <hemisphereLight args={['#6a5a52', '#0a0605', 0.6]} />
+      <hemisphereLight args={['#7a6a60', '#140c08', 0.85]} />
       <directionalLight position={[-3, 4.5, 5]} intensity={1.6} color="#ffd2a0" />
       <directionalLight position={[3, 3, 4]} intensity={0.6} color="#c8d6ff" />
       <directionalLight position={[-2, 5, -4]} intensity={1.4} color="#ffb860" />

@@ -81,7 +81,7 @@ const Timer: React.FC<{t: number}> = ({t}) => {
       </svg>
       <div style={{display: 'flex', flexDirection: 'column'}}>
         <div style={{font: `800 96px ${SANS}`, color: '#fff', fontVariantNumeric: 'tabular-nums', lineHeight: 1}}>{mm}:{String(ss).padStart(2, '0')}</div>
-        <div style={{font: `800 36px ${SANS}`, color: HOT, letterSpacing: 3}}>{s.timer > 0.98 ? 'BULB GETS HOT' : 'SWITCH 1 ON'}</div>
+        <div style={{font: `800 36px ${SANS}`, color: HOT, letterSpacing: 3}}>{s.timer > 0.98 ? 'BULB GETS HOT' : 'WAITING 5 MIN'}</div>
       </div>
     </div>
   );
@@ -112,14 +112,15 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         {[0, 1, 2].map((k) => <Mark key={k} t={t} p={swPos(k)} o={ramp(t, T.which + k * 0.12, T.which + 0.3 + k * 0.12) * (1 - ramp(t, T.pause + 0.2, T.pause + 0.5))} text="?" color={AMBER} size={qO > 0 ? 96 : 96} dy={-150} />)}
         <Pause t={t} />
         <Mark t={t} p={swPos(0)} o={ramp(t, T.one + 0.25, T.one + 0.5) * (1 - ramp(t, T.off + 0.2, T.off + 0.4))} text="ON" color={AMBER} size={64} dy={-150} />
-        <Mark t={t} p={swPos(0)} o={ramp(t, T.off + 0.25, T.off + 0.5) * (1 - ramp(t, T.open - 0.2, T.open + 0.1))} text="OFF" color={GREY} size={56} dy={-150} />
-        <Mark t={t} p={swPos(1)} o={ramp(t, T.two + 0.25, T.two + 0.5) * (1 - ramp(t, T.open - 0.2, T.open + 0.1))} text="ON" color={AMBER} size={64} dy={-150} />
+        <Mark t={t} p={swPos(0)} o={ramp(t, T.off + 0.25, T.off + 0.5) * (1 - ramp(t, T.open - 0.2, T.open + 0.1))} text="OFF" color="#F2E9DC" size={56} dy={-150} />
+        <Mark t={t} p={swPos(1)} o={ramp(t, T.two + 0.05, T.two + 0.3) * (1 - ramp(t, T.open - 0.2, T.open + 0.1))} text="ON" color={AMBER} size={64} dy={-150} />
         <Timer t={t} />
       </>}
       {sh1 && <>
-        <Tag t={t} p={bulbB(2).add(V(0.05, 0.05, 0))} o={ramp(t, T.bon + 0.3, T.bon + 0.6)} text="ON = SWITCH 2" color={AMBER} dx={-90} dy={150} size={48} />
-        <Tag t={t} p={bulbB(1).add(V(0.05, 0.05, 0))} o={ramp(t, T.warm + 0.1, T.warm + 0.4)} text="WARM = SWITCH 1" color={HOT} dx={-90} dy={150} size={48} />
+        <Tag t={t} p={bulbB(2).add(V(0.05, 0.05, 0))} o={Math.max(ramp(t, T.bon + 0.3, T.bon + 0.6) * (1 - ramp(t, T.boff - 0.5, T.boff - 0.2)), ramp(t, T.eyes + 0.4, T.eyes + 0.7))} text="ON = SWITCH 2" color={AMBER} dx={-90} dy={150} size={48} />
+        <Tag t={t} p={bulbB(1).add(V(0.05, 0.05, 0))} o={Math.max(ramp(t, T.warm + 0.1, T.warm + 0.4) * (1 - ramp(t, T.cold - 0.5, T.cold - 0.2)), ramp(t, T.eyes + 0.4, T.eyes + 0.7))} text="WARM = SWITCH 1" color={HOT} dx={-90} dy={150} size={48} />
         <Tag t={t} p={bulbB(0).add(V(0.05, 0.05, 0))} o={ramp(t, T.cold + 0.3, T.cold + 0.6)} text="COLD = SWITCH 3" color={COLD} dx={-90} dy={150} size={48} />
+        <Card o={ramp(t, CUT1 + 0.15, CUT1 + 0.4) * (1 - ramp(t, T.warm + 0.4, T.warm + 0.7))} text="3 ROOMS YOU MIGHT FIND" color={GREY} y={1790} size={44} />
         <Card o={ramp(t, T.eyes, T.eyes + 0.3) * (1 - ramp(t, T.hand - 0.2, T.hand + 0.1))} text="EYES: LIGHT" color={AMBER} y={1790} />
         <Card o={ramp(t, T.hand, T.hand + 0.3)} text="HAND: HEAT" color={HOT} y={1790} />
       </>}

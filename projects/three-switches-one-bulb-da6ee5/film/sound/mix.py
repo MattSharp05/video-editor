@@ -34,7 +34,7 @@ CUES = [
  (B['one'] + 0.25, f'{L}/relay-click.flac', lo(6000), -26, 'lever 1 up'),
  (B['wait'] + 0.1, f'{L}/clock-tick.flac', bed(B['wait'] + 0.1, B['off'] - 0.2, 3500) + f',{pitch(1.3)}', -33, 'timer to 5:00'),
  (B['off'] + 0.2, f'{L}/relay-click.flac', f'{lo(5000)},{pitch(0.85)}', -26, 'lever 1 down'),
- (B['two'] + 0.25, f'{L}/relay-click.flac', f'{lo(6000)},{pitch(1.1)}', -26, 'lever 2 up'),
+ (B['two'] + 0.05, f'{L}/relay-click.flac', f'{lo(6000)},{pitch(1.1)}', -26, 'lever 2 up'),
  (B['open'] + 0.1, f'{L}/ship-creak.flac', f'{lo(2000)},{pitch(1.4)},atrim=0:0.9,afade=t=out:st=0.6:d=0.3', -31, 'door creaks open'),
  (CUT1 - 0.55, f'{L}/whoosh-deep.flac', f'{lo(1600)},{pitch(0.95)}', -29, 'CUT to the answer house'),
  (CUT1, f'{L}/electrical-hum.flac', bed(CUT1, B['boff'] - 0.1, 400), -36, 'top bulb hums, lit'),
