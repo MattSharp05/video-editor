@@ -35,7 +35,7 @@ const sm = (t: number, a: number, b: number) => ramp(t, a, b);
 // right key's offset along +x (0 = fully in), wrong key's offset
 export const keyX = (t: number) => {
   const out = 3.6;
-  let x = out * sm(t, T.inside + 0.1, T.inside + 1.1);                 // pulled out to show the bare lock
+  let x = 0.9 * (1 - sm(t, 0, 1.6)) + out * sm(t, T.inside + 0.1, T.inside + 1.1); // hook: the key slides home under the pins                 // pulled out to show the bare lock
   x = x * (1 - sm(t, T.slide + 0.15, T.notch + 1.1));                   // slid back in, riding the pins
   x += out * sm(t, T.wrong - 0.15, T.wrong + 0.55);                    // out again for the wrong key
   return x;

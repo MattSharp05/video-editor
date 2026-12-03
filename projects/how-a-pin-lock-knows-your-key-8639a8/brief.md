@@ -53,3 +53,12 @@ post_at 2026-12-03 11:00 UTC, approval auto, STEP=all, one session). Account @st
   numbers, unexplained driver flash at 7 s replaced by a JAMMED card, TOO HIGH clipped by the caption band, SPRING at
   the edge, lock sat high under the captions (targets raised), flying keys in the top band.
 - Motion check (quarter-scale preview): skipped (slot at 11:00 UTC); probe 1.4 s/frame at concurrency 4.
+- Full render v1 at concurrency 4 (~28 min); render.sh's raw file came out 127 MB (the max-rate cap didn't hold), so
+  the delivery is a libx264 8 Mbit/s re-encode. Then frames 0-59 re-rendered by partial.sh (hook held still for 3 s
+  in the motion readout: the key now slides home under the pins from frame 0; the hook card is up on frame 0) -> v2,
+  audio muxed back from v1.
+- Delivered: 35.97 s, 1079/1079 frames, 36.4 MB, -14.3 LUFS, -2.0 dBTP (proxy 7.4 MB). Cover t=1.8 s.
+- Flicker scan: steps only in the closing fade (35.7-35.9 s). Seam at frame 59/60 checked on a strip: clean.
+- Motion readout (mc_readout, no bar on disk): median 10.5 movers/s (accepted films 11-24.5); under 6 at 0-2 s (fixed
+  by the hook re-render), 4-5, 8, 15, 19-20 (gaps glowing while the camera pushes), 25, 33. Rest left (slot deadline).
+- Mute test on the full cut: not re-run (the stills-pass fixes were checked on the render's contact sheet).

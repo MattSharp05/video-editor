@@ -92,7 +92,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         </AbsoluteFill>
       </Finish>
       <Ruler t={t} />
-      <Card o={ramp(t, 0, 0.01) * (1 - ramp(t, T.inside - 0.1, T.inside + 0.2))} text="5 PINS. 1 KEY." color={AMBER} y={1490} />
+      <Card o={1 - ramp(t, T.inside - 0.1, T.inside + 0.2)} text="5 PINS. 1 KEY." color={AMBER} y={1490} />
       <Tag t={t} p={V(0.1, (CH + p2.drvTop) / 2, 0)} o={lab * ramp(t, T.spring - 0.1, T.spring + 0.2)} text="SPRING" color="#C9D2DC" dx={130} dy={40} />
       <Tag t={t} p={V(0.1, (p2.drvBot + p2.drvTop) / 2, 0)} o={lab} text="TOP PIN" color="#C9D2DC" dx={200} dy={40} />
       <Tag t={t} p={V(-0.1, (p2.keyBot + p2.keyTop) / 2, 0)} o={lab} text="BOTTOM PIN" color={AMBER} dx={170} dy={170} />
