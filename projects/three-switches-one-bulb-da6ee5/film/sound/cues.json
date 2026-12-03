@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0.15,
+  "note": "hook bulb flickers on",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 3.86,
+  "note": "push in to the switches",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 7.84,
+  "note": "crane up over the wall",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.25,
+  "note": "door shuts",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 10.6,
+  "note": "OPEN THE DOOR ONCE",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 11.48,
+  "note": "? over switch 1",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 11.6,
+  "note": "? over switch 2",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 11.72,
+  "note": "? over switch 3",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 13.2,
+  "note": "countdown ticking",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 19.17,
+  "note": "lever 1 up",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 19.84,
+  "note": "timer to 5:00",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 21.38,
+  "note": "lever 1 down",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 22.99,
+  "note": "lever 2 up",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 23.94,
+  "note": "door creaks open",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 24.93,
+  "note": "CUT to the answer house",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.48,
+  "note": "top bulb hums, lit",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 27.32,
+  "note": "crane down to the middle floor",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 28.36,
+  "note": "ember glow, heat rising",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 32.36,
+  "note": "crane down to the bottom floor",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 32.96,
+  "note": "cold blue bulb",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 36.12,
+  "note": "pull back to the whole house",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 38.43,
+  "note": "HAND: HEAT card",
+  "src": "rubber-stamp.flac"
+ }
+]

@@ -1,0 +1,46 @@
+[
+{
+"id": "l01",
+"text": "Three switches, one bulb, one look. Can you solve it?"
+},
+{
+"id": "l02",
+"text": "The switches are out here. An old-style bulb, not an LED, hangs behind this closed door."
+},
+{
+"id": "l03",
+"text": "You can open the door only once. Which switch lights the bulb?"
+},
+{
+"id": "l04",
+"text": "Pause now and take a guess."
+},
+{
+"id": "l05",
+"text": "Got it? Turn switch one on, and wait five minutes."
+},
+{
+"id": "l06",
+"text": "Then turn it off, and turn switch two on."
+},
+{
+"id": "l07",
+"text": "Now open the door."
+},
+{
+"id": "l08",
+"text": "Bulb on? It's switch two."
+},
+{
+"id": "l09",
+"text": "Bulb off, but warm? Switch one. It was on for five minutes."
+},
+{
+"id": "l10",
+"text": "Off and cold? Switch three. It was never on."
+},
+{
+"id": "l11",
+"text": "Your eyes check the light. Your hand checks the heat."
+}
+]
