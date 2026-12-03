@@ -53,3 +53,10 @@ post_at 2026-12-03 14:00 UTC, approval auto, STEP=all, one session). Account @st
   head under the caption band in full shots (camera aims higher), "100 TILES = ALL YOUR SKIN" card, no card gap
   between skin and heat, "HEAT CAMERA VIEW" for the thermal switch, "NOW: COAT, NO HAT, SHORTS" for the shorts beat,
   "HAT ON" / "HAT ON + COVER UP" for the takeaway, tile residue on the re-formed body.
+- v2 full render 18 min at CONC=3; 32.4 s, 973/973 frames, 29 MB, -14.1 LUFS, -2.2 dBTP (proxy 5.8 MB).
+  Flicker: one step at 25.4 s (suit deflating). Motion readout v2: median 15 movers/s; under 6 at 7, 9, 15, 28, 29 s
+  (reported in the review notes, not redesigned: slot deadline 14:00 UTC).
+- Render checkpoint posted 2026-12-03 ~12:10 UTC: review passed with 3 notes, cover t=1.5 s (hat on, HAT ON · STILL
+  LEAKING), caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
+- Open: Broadcast's script output still holds the pre-fact-check v1 wording of l03/l04/l08/l09 (the film uses the
+  corrected lines).
