@@ -52,3 +52,4 @@ post_at 2026-12-03 08:00 UTC, approval auto, STEP=all, one session). Account @st
   19-20, 25-26 (clocks). Reported as an open note; not redesigned for time.
 - Fixed by partial re-render (0-180, 300-600, 955-1154), seams checked; 1155 frames.
 - Delivered v1: 38.6 s, 1080x1920 30 fps, 27 MB, -14.1 LUFS, -2.3 dBTP (measured on the MP4). Cover t=2.2 s.
+- Render checkpoint posted 2026-12-03 06:2x UTC with review passed, cover, caption, 7 hashtags -> approved (next_step null). Nothing queued or posted from here.
