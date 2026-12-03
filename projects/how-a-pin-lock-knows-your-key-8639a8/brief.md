@@ -62,3 +62,4 @@ post_at 2026-12-03 11:00 UTC, approval auto, STEP=all, one session). Account @st
 - Motion readout (mc_readout, no bar on disk): median 10.5 movers/s (accepted films 11-24.5); under 6 at 0-2 s (fixed
   by the hook re-render), 4-5, 8, 15, 19-20 (gaps glowing while the camera pushes), 25, 33. Rest left (slot deadline).
 - Mute test on the full cut: not re-run (the stills-pass fixes were checked on the render's contact sheet).
+- Render checkpoint posted 2026-12-03 09:22 UTC (after ~20 min of Vercel security-checkpoint 403s on the Broadcast API): review passed with 4 notes, cover t=1.8 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
