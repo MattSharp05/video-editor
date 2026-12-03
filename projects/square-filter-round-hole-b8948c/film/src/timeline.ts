@@ -43,8 +43,8 @@ export const ramp = (t: number, a: number, b: number) => {
 export const lin = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 // the build steps (l07): each lands on a radio pulse
 export const STEPS = () => {
-  const a = T.build + 0.35, b = T.builtIt + 0.25;
-  return [0, 1, 2, 3].map((i) => a + ((b - a) * i) / 3.3);
+  const a = T.build + 0.3, b = T.builtIt - 0.1;
+  return [0, 1, 2, 3].map((i) => a + ((b - a) * i) / 3);
 };
 // the CO2 level 0..1 (1 = the danger line): rises through l04, falls in l08
 export const co2Level = (t: number) => {

@@ -22,7 +22,7 @@ const Card: React.FC<{o: number; kick?: string; text: React.ReactNode; y?: numbe
   <div style={{position: 'absolute', left: 540, top: y, transform: `translate(-50%,-50%) translateY(${(1 - o) * 16}px) scale(${0.96 + 0.04 * o})`, opacity: o,
     padding: '16px 40px 18px', borderRadius: 44, background: 'rgba(8,7,6,0.62)', border: '2px solid rgba(255,179,71,0.35)', textAlign: 'center', whiteSpace: 'nowrap',
     boxShadow: '0 10px 40px rgba(0,0,0,0.5)'}}>
-    {kick && <div style={{font: `700 34px ${SANS}`, color: '#B9C3CB', letterSpacing: 5, marginBottom: 4}}>{kick}</div>}
+    {kick && <div style={{font: `700 38px ${SANS}`, color: '#B9C3CB', letterSpacing: 5, marginBottom: 4}}>{kick}</div>}
     <div style={{font: `800 ${size}px ${SANS}`, color: '#fff', letterSpacing: 1}}>{text}</div>
   </div>
 );
@@ -85,6 +85,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           )}
         </AbsoluteFill>
       </Finish>
+      {/* cold open: name the two objects */}
+      <Card o={fade(t, 0.0, T.space + 0.02, 0.2)} kick="WHAT SAVED APOLLO 13" text={<><Hi>GRAY TAPE</Hi> + A <Hi>PLASTIC BAG</Hi></>} y={1460} size={60} />
       {/* space */}
       <Card o={fade(t, T.apollo - 0.1, T.blew - 0.05, 0.2)} kick="APRIL 1970" text={<>APOLLO <Hi c={STEEL}>13</Hi></>} y={1460} />
       <Card o={fade(t, T.blew + 0.05, T.crew + 0.1, 0.2)} kick="OXYGEN TANK" text={<Hi c={RED}>EXPLODED</Hi>} y={1460} />
@@ -94,13 +96,13 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tile o={fade(t, T.cabin + 0.05, T.breath + 0.1, 0.2)} x={730} kick="DAYS" from="2" to="~4" k={ramp(t, T.four - 0.05, T.four + 0.35)} />
       <Gauge o={(shot === 'cabin' || shot === 'drain') ? fade(t, shot === 'cabin' ? T.breath - 0.2 : T.drain, shot === 'cabin' ? T.socket + 0.02 : T.home + 0.02, 0.2) : 0} lvl={co2Level(t)} />
       {/* socket */}
-      <Tag t={t} p={V(0.95, 2.4, 0.95)} o={shot === 'socket' ? fade(t, T.square - 0.05, T.table + 0.02, 0.2) : 0} text="SQUARE" color={STEEL} dx={150} dy={-90} />
+      <Tag t={t} p={V(0.95, 2.4, 0.95)} o={shot === 'socket' ? fade(t, T.square - 0.05, T.table + 0.02, 0.2) : 0} text="SQUARE" color={STEEL} dx={-170} dy={-60} />
       <Tag t={t} p={V(-0.5, 0.65, 1.15)} o={shot === 'socket' ? fade(t, T.roundW - 0.05, T.table + 0.02, 0.2) : 0} text="ROUND" color={STEEL} dx={-40} dy={300} />
       {/* table */}
       <Card o={shot === 'table' ? fade(t, T.board - 0.1, T.build + 0.02, 0.2) : 0} kick="HOUSTON'S RULE" text={<>ONLY WHAT'S <Hi>ON BOARD</Hi></>} y={1500} />
       {/* build */}
-      <Card o={shot === 'build' ? fade(t, T.build + 0.1, T.drain + 0.02, 0.2) * (1 - ramp(t, T.builtIt, T.builtIt + 0.2)) : 0} kick={`STEP ${Math.max(1, curStep + 1)} OF 4 · READ UP BY RADIO`} text={<Hi>{stepNames[Math.max(0, curStep)]}</Hi>} y={1500} />
-      <Card o={shot === 'build' ? fade(t, T.builtIt + 0.1, T.drain + 0.02, 0.2) : 0} kick="NASA CALLED IT" text={<>THE <Hi>MAILBOX</Hi></>} y={1500} />
+      <Card o={shot === 'build' ? fade(t, T.build + 0.1, T.drain + 0.02, 0.2) * (1 - ramp(t, T.builtIt + 0.3, T.builtIt + 0.5)) : 0} kick={`STEP ${Math.max(1, curStep + 1)} OF 4 · READ UP BY RADIO`} text={<Hi>{stepNames[Math.max(0, curStep)]}</Hi>} y={1500} />
+      <Card o={shot === 'build' ? fade(t, T.builtIt + 0.45, T.drain + 0.02, 0.2) : 0} kick="NASA CALLED IT" text={<>THE <Hi>MAILBOX</Hi></>} y={1500} />
       {/* home */}
       <Card o={fade(t, T.came - 0.1, DUR_S + 1, 0.3)} kick="APRIL 17, 1970" text={<>ALL <Hi>3</Hi> HOME</>} y={1460} size={80} />
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="6,5,4" scrimAlpha={0.8} />}

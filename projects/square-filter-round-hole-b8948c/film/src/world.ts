@@ -129,3 +129,26 @@ export const makePlume = (n = 2500) => {
   };
   return {pts, mat: m, update};
 };
+
+// drifting motes in a light beam (stage shots) or weightless floaters (cabin): positions are a pure function of t
+export const makeDust = (n: number, size: number, color: string, box: THREE.Box3, seed = 303, opacity = 0.8) => {
+  const r = rng(seed), base = new Float32Array(n * 6);
+  for (let i = 0; i < n; i++) { base[i * 6] = r(); base[i * 6 + 1] = r(); base[i * 6 + 2] = r(); base[i * 6 + 3] = r() * 6.28; base[i * 6 + 4] = 0.4 + r(); base[i * 6 + 5] = r(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+  const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d')!;
+  const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+  const m = new THREE.PointsMaterial({size, map: new THREE.CanvasTexture(c), color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, fog: false});
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false;
+  const s = box.getSize(new THREE.Vector3());
+  const update = (t: number, rise = 0.12) => {
+    const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < n; i++) {
+      const ph = base[i * 6 + 3], sp = base[i * 6 + 4];
+      const fx = (base[i * 6] + 0.03 * Math.sin(t * 0.5 * sp + ph)) % 1, fz = base[i * 6 + 2];
+      const fy = (((base[i * 6 + 1] + t * rise * sp * 0.2) % 1) + 1) % 1;
+      p.setXYZ(i, box.min.x + s.x * fx + 0.15 * Math.sin(t * 0.9 * sp + ph), box.min.y + s.y * fy, box.min.z + s.z * fz + 0.15 * Math.cos(t * 0.7 * sp + ph));
+    }
+    p.needsUpdate = true;
+  };
+  return {pts, mat: m, update};
+};

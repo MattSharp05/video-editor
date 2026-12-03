@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {T, shotOf, ramp, lin, STEPS, co2Level, DUR_S} from './timeline';
 import {camAt, setCam, SPACE, CABIN, HOME} from './cam';
 import {makeTape, makePuffBag, makeCanister, makeSocket, makeCard, makeHose, makeBubbles, makeFigure, makeChutes, SOCKET_R} from './props';
-import {makeSky, makeSea, makeStars, makeEarth, makeMoon, makePlume} from './world';
+import {makeSky, makeSea, makeStars, makeEarth, makeMoon, makePlume, makeDust} from './world';
 import {rng} from './kit/realism/noise';
 import type {Assets} from './assets';
 
@@ -151,14 +151,14 @@ const build = (A: Assets) => {
   stack.rotation.set(0.2, -0.45, 1.05);
   const blast = glow('#fff6e8', 26); space.add(blast);
   const plume = makePlume(); space.add(plume.pts);
-  const cmGlow = glow('#9fc4ff', 2.4), lmGlows = [0, 1].map(() => glow('#ffb347', 3.2)); space.add(cmGlow, ...lmGlows);
+  const cmGlow = glow('#9fc4ff', 2.4), lmGlows = [0, 1].map(() => glow('#ffb347', 1.8)); space.add(cmGlow, ...lmGlows);
   const crewDots = [0, 1, 2].map(() => glow('#ffd27a', 1.4)); crewDots.forEach((d) => space.add(d));
   // ---------------- cabin (l04, l08a) ----------------
   const cabin = new THREE.Group(); cabin.position.copy(CABIN); root.add(cabin);
   const cab = makeCabin(); cabin.add(cab.g);
   const figs = [0, 1, 2].map((i) => { const f = makeFigure(i === 2 ? '#191b1f' : '#15171a'); f.g.position.set(-1.9 + i * 1.9, 0, -0.6 + (i === 1 ? -0.3 : 0)); f.g.scale.setScalar(1.25); cabin.add(f.g); return f; });
   const bub = makeBubbles(BUB); cabin.add(bub.mesh);
-  const box2 = makeMailbox(); box2.g.scale.setScalar(0.55); box2.g.position.set(-3.55, 1.3, 0.6); box2.g.rotation.y = Math.PI / 2 + 0.35; cabin.add(box2.g); box2.set([1, 1, 1, 1], 0.6);
+  const box2 = makeMailbox(); box2.g.scale.setScalar(0.7); box2.g.position.set(-3.55, 1.3, 0.6); box2.g.rotation.y = Math.PI / 2 + 0.35; cabin.add(box2.g); box2.set([1, 1, 1, 1], 0.6);
   const boxGlow = glow('#ffb347', 2.4); boxGlow.position.set(-3.4, 2.3, 0.6); cabin.add(boxGlow);
   // ---------------- socket (l05) ----------------
   const sock = new THREE.Group(); root.add(sock);
@@ -175,12 +175,14 @@ const build = (A: Assets) => {
   const items: {o: THREE.Object3D; at: number; rest: THREE.Vector3; rot: THREE.Euler; glow: THREE.Sprite}[] = [];
   const addItem = (o: THREE.Object3D, at: number, rest: THREE.Vector3, rot: THREE.Euler, gs = 3) => { shadowed(o); table.add(o); const gl = glow('#ffb347', gs); table.add(gl); items.push({o, at, rest, rot, glow: gl}); };
   const fbG = new THREE.Group(); const pb = makePuffBag(12); pb.position.y = 0.55; fbG.add(pb);
-  addItem(fbG, T.bags, V(-3.2, 0.06, -1.4), new THREE.Euler(0, 0.3, 0));
-  addItem(makeCard(), T.cardboard, V(0.4, 0.04, -1.9), new THREE.Euler(0, -0.2, 0));
+  const tcan = makeCanister(); const tcG = new THREE.Group(); tcan.position.y = 1; tcG.add(tcan);
+  addItem(tcG, T.table + 0.45, V(0, 0, 0.1), new THREE.Euler(0, 0.35, 0), 3.5);
+  addItem(fbG, T.bags, V(-3.1, 0.06, -1.9), new THREE.Euler(0, 0.3, 0));
+  addItem(makeCard(), T.cardboard, V(2.7, 0.04, -2.3), new THREE.Euler(0, -0.25, 0));
   const coil = makeHose(Array.from({length: 40}, (_, i) => { const a = i * 0.42; const rr = 1.5 - i * 0.012; return V(Math.cos(a) * rr, 0.2 + i * 0.004, Math.sin(a) * rr * 0.8); }), 0.2);
-  const coilG = new THREE.Group(); coilG.add(coil.mesh); addItem(coilG, T.hose, V(3.3, 0.02, -0.6), new THREE.Euler(0, 0.4, 0));
+  const coilG = new THREE.Group(); coilG.add(coil.mesh); addItem(coilG, T.hose, V(3.0, 0.02, 1.6), new THREE.Euler(0, 0.4, 0));
   const tape2 = makeTape(); const t2G = new THREE.Group(); t2G.add(tape2); tape2.position.y = 0.39;
-  addItem(t2G, T.tapeW, V(-0.2, 0, 1.6), new THREE.Euler(0, 0, 0));
+  addItem(t2G, T.tapeW, V(-2.9, 0, 1.7), new THREE.Euler(0, 0, 0));
   // ---------------- build (l07) ----------------
   const bld = new THREE.Group(); root.add(bld);
   const st4 = makeStage(4); bld.add(st4.g);
@@ -193,7 +195,10 @@ const build = (A: Assets) => {
   const ch = makeChutes(); home.add(ch.g);
   const hsun = new THREE.DirectionalLight('#ffd6a8', 4.5); hsun.position.set(50, 70, 110); hsun.target.position.set(0, 10, 0); home.add(hsun, hsun.target);
   const hfill = new THREE.HemisphereLight('#6a7ea0', '#1b1612', 1.0); home.add(hfill);
-  return {root, stage, tape, puff, tapeGlow, bagGlow, motes, space, stack, csm, lm, blast, plume, earth, cmGlow, lmGlows, crewDots, cabin, cab, figs, bub, box2, boxGlow,
+  const B3 = (a: number[], b: number[]) => new THREE.Box3(V(a[0], a[1], a[2]), V(b[0], b[1], b[2]));
+  const dusts = [stage, sock, table, bld].map((grp, i) => { const d = makeDust(420, 0.055, '#ffcf8a', B3([-5, 0, -4], [5, 7, 4]), 300 + i, 0.75); grp.add(d.pts); return d; });
+  const float = makeDust(260, 0.05, '#e8eef2', B3([-3.8, 0.4, -2.8], [3.8, 4.8, 2.8]), 404, 0.6); cabin.add(float.pts);
+  return {dusts, float, root, stage, tape, puff, tapeGlow, bagGlow, motes, space, stack, csm, lm, blast, plume, earth, cmGlow, lmGlows, crewDots, cabin, cab, figs, bub, box2, boxGlow,
     sock, port, can, clankGlow, table, items, bld, box, rings, home, sky, sea, ch};
 };
 // rounded box for the table top
@@ -216,6 +221,7 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
   scene.background = new THREE.Color(shot === 'home' ? '#000' : '#020203');
   scene.fog = shot === 'stage' || shot === 'socket' || shot === 'table' || shot === 'build' ? new THREE.Fog('#020203', 12, 30) : shot === 'home' ? new THREE.Fog('#3a3434', 120, 900) : null;
 
+  w.dusts.forEach((d) => d.update(t)); w.float.update(t, 0.05);
   if (shot === 'stage') {
     w.tape.rotation.y = 0.5 + 0.22 * t; w.puff.rotation.y = -0.4 - 0.15 * t;
     const tg = ramp(t, T.tape - 0.1, T.tape + 0.3) * (1 - 0.6 * ramp(t, T.bag, T.bag + 0.3));
@@ -254,7 +260,7 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
     const box = V(-3.3, 2.55, 0.6);
     for (let i = 0; i < BUB; i++) {
       const head = V(-1.9 + (i % 3) * 1.9, 2.6, -0.6);
-      const born = T.breath - 0.2 + (i / BUB) * (T.socket - T.breath + 0.05);
+      const born = T.cabin + 0.25 + ((i / BUB) ** 1.6) * (T.socket - T.cabin - 0.2);
       const tgt = bubbleTarget(i), r = 0.15 + 0.05 * Math.sin(i * 12.9);
       let pos: THREE.Vector3, s: number;
       if (shot === 'cabin') {
@@ -289,7 +295,7 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
       const fall = Math.min(1, Math.max(0, a / 0.35));
       const bounceY = a > 0.35 && a < 0.7 ? Math.abs(Math.sin((a - 0.35) * 18)) * 0.25 * (1 - (a - 0.35) / 0.35) : 0;
       it.o.visible = a > 0; it.o.traverse((c) => { if ((c as THREE.Mesh).isMesh && ((c as THREE.Mesh).material as THREE.Material).transparent) c.castShadow = false; });
-      it.o.position.copy(it.rest).add(V(0, 7 * (1 - fall) ** 2 + bounceY, 0));
+      it.o.position.copy(it.rest).add(V(0, 3.2 * (1 - fall) ** 2 + bounceY, 0));
       it.o.rotation.set(it.rot.x + (1 - fall) * 0.6, it.rot.y + (1 - fall) * 1.2, it.rot.z);
       const gk = a > 0.35 ? Math.exp(-(a - 0.35) * 2.2) : 0;
       it.glow.position.copy(it.rest).add(V(0, 0.4, 0)); (it.glow.material as THREE.SpriteMaterial).opacity = 0.45 * gk;
@@ -310,7 +316,7 @@ export const Scene: React.FC<{t: number; A: Assets}> = ({t, A}) => {
     const k = t - T.home;
     w.sky.position.copy(camAt(t).pos).sub(HOME);
     w.sea.mesh.position.set(0, 0, 0); w.sea.u.uT.value = t; w.sea.u.uAmp.value = 0.35; w.sea.u.uCrest.value = 0;
-    w.ch.g.position.set(0, 26 - 2.2 * k, 0); w.ch.g.rotation.y = 0.15 * k;
+    w.ch.g.position.set(0, 20 - 2.2 * k, 0); w.ch.g.rotation.y = 0.15 * k;
     w.ch.chutes.forEach((c, i) => { c.scale.set(1 + 0.03 * Math.sin(t * 2.2 + i * 2), 1 - 0.03 * Math.sin(t * 2.2 + i * 2), 1 + 0.03 * Math.sin(t * 2.2 + i * 2)); });
     void DUR_S;
   }

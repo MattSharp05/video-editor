@@ -30,8 +30,8 @@ const rig = shots([
   ]},
   {at: f(T.socket), keys: [
     {at: f(T.socket), pos: V(5.2, 6.8, 8.4), look: V(0, 1.2, 0), mm: 38},
-    {at: f(T.round), pos: V(3.6, 5.6, 7.2), look: V(0, 0.9, 0), mm: 40},
-    {at: f(T.table), pos: V(2.8, 5.0, 6.6), look: V(0, 0.8, 0), mm: 42},
+    {at: f(T.round), pos: V(3.8, 5.8, 7.6), look: V(0, 1.4, 0), mm: 34},
+    {at: f(T.table), pos: V(3.0, 5.2, 7.0), look: V(0, 1.2, 0), mm: 36},
   ]},
   {at: f(T.table), keys: [
     {at: f(T.table), pos: V(0.5, 13.5, 9.5), look: V(0, 0, -0.2), mm: 34},
@@ -42,12 +42,12 @@ const rig = shots([
     {at: f(T.drain), pos: V(-2.6, 4.0, 8.2), look: V(0, 1.6, 0), mm: 40},
   ]},
   {at: f(T.drain), keys: [
-    {at: f(T.drain), pos: C.clone().add(V(0.8, 3.1, 4.4)), look: C.clone().add(V(-3.0, 2.3, 0.4)), mm: 22},
-    {at: f(T.home), pos: C.clone().add(V(0.2, 2.9, 3.8)), look: C.clone().add(V(-3.1, 2.2, 0.4)), mm: 23},
+    {at: f(T.drain), pos: C.clone().add(V(0.6, 3.1, 4.4)), look: C.clone().add(V(-3.8, 2.3, 0.3)), mm: 22},
+    {at: f(T.home), pos: C.clone().add(V(0.1, 3.0, 4.0)), look: C.clone().add(V(-3.8, 2.2, 0.3)), mm: 23},
   ]},
   {at: f(T.home), keys: [
-    {at: f(T.home), pos: H.clone().add(V(0, 16, 50)), look: H.clone().add(V(0, 28, 0)), mm: 30},
-    {at: f(DUR_S), pos: H.clone().add(V(-5, 12, 44)), look: H.clone().add(V(0, 22, 0)), mm: 31},
+    {at: f(T.home), pos: H.clone().add(V(0, 15, 60)), look: H.clone().add(V(0, 25, 0)), mm: 30},
+    {at: f(DUR_S), pos: H.clone().add(V(-5, 12, 54)), look: H.clone().add(V(0, 21, 0)), mm: 31},
   ]},
 ]);
 export const camAt = (t: number): CamPose => rig(f(t));
