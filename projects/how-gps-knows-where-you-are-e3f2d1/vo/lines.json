@@ -1,0 +1,58 @@
+[
+{
+"id": "l01",
+"text": "Your phone finds you by listening to clocks in space."
+},
+{
+"id": "l02",
+"text": "Dozens of GPS satellites circle high above the Earth."
+},
+{
+"id": "l03",
+"text": "Each one sends out mainly two things: the time, and where it is."
+},
+{
+"id": "l04",
+"text": "The signal flies at the speed of light."
+},
+{
+"id": "l05",
+"text": "Your phone checks how late each one arrives."
+},
+{
+"id": "l06",
+"text": "Later means farther away."
+},
+{
+"id": "l07",
+"text": "Hear four satellites, and only one spot fits."
+},
+{
+"id": "l08",
+"text": "But here's the weird part."
+},
+{
+"id": "l09",
+"text": "Up there, their clocks run faster than ours."
+},
+{
+"id": "l10",
+"text": "About thirty-eight millionths of a second a day."
+},
+{
+"id": "l11",
+"text": "That's Einstein's relativity."
+},
+{
+"id": "l12",
+"text": "Left alone, GPS would be off by about eleven kilometers in a day."
+},
+{
+"id": "l13",
+"text": "So engineers set the clocks a little slow before launch."
+},
+{
+"id": "l14",
+"text": "And that's how your phone finds you."
+}
+]

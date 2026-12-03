@@ -1,0 +1,132 @@
+[
+ {
+  "t": 0.15,
+  "note": "pulse leaves the satellite",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 1.05,
+  "note": "second pulse",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 2.21,
+  "note": "cut: pull back to the constellation",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 5.68,
+  "note": "cut: back to the satellite",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 6.33,
+  "note": "THE TIME appears",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 8.43,
+  "note": "WHERE IT IS appears",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.74,
+  "note": "cut: four satellites over Earth",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 2.46,
+  "note": "four signals leave together",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 13.25,
+  "note": "signal 1 arrives",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.14,
+  "note": "signal 4 arrives",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.2,
+  "note": "signal 2 arrives",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.39,
+  "note": "signal 3 arrives",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 16.25,
+  "note": "cut: the four spheres",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 18.12,
+  "note": "YOU: the one spot",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 19.66,
+  "note": "cut: the weird part",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 21.35,
+  "note": "a day races by (clocks run)",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 27.32,
+  "note": "RELATIVITY card",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 27.75,
+  "note": "cut: the city from above",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 28.3,
+  "note": "city bed (drift shot)",
+  "src": "city-night.flac"
+ },
+ {
+  "t": 28.71,
+  "note": "the fix drifts off",
+  "src": "radio-static.flac"
+ },
+ {
+  "t": 31.75,
+  "note": "cut: the satellite clock",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 33.3,
+  "note": "the dial turns back",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 34.86,
+  "note": "cut: back to the city",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 35.41,
+  "note": "city bed (home shot)",
+  "src": "city-night.flac"
+ },
+ {
+  "t": 36.51,
+  "note": "the pin snaps home",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 36.66,
+  "note": "YOU ARE HERE",
+  "src": "glass-ting.flac"
+ }
+]
