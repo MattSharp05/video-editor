@@ -54,3 +54,7 @@ Broadcast video df510f47-f91b-4ba6-b842-7fb8ec8a927d, routine "Routine Test Dec2
   caption band in the hook (framed lower).
 - Left: the refrigerant's direction round the loop is shown only by the moving beads; outside coils pass partly off the
   frame edges in the close back shots (deliberate close-ups).
+- v2 full render (~31 min) with the mute-test fixes: 36.17 s, 1085/1085 frames, 37.8 MB, -14.0 LUFS, -2.2 dBTP (proxy
+  7.1 MB). Flicker: the hard cut at 11.67 s (seam strip clean) and the closing fade only. Cover t=1.2 s (hook with the
+  HEAT tag). Mute test not re-run on v2 (fixes checked on stills and the v2 contact sheet).
+- Render checkpoint posted 18:39 UTC: review passed with 3 notes, cover t=1.2 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
