@@ -75,3 +75,10 @@ approval). One session for the whole video (STEP=all). Video id bee02f5a-fc49-48
   y 1300; hook closer with a fingertip glow; exposure 1.25 and lighter body; web strands kept >3 m from the camera
   path; ear ring lower and smaller; wider top views; bigger corner badge; skin sensors ping in turn before the
   flame (no idle hold); longer strike on the 5.
+
+## Delivered (2026-12-05 00:00 UTC)
+- v1 to Broadcast: 34.5 s, 1080x1920, 30 fps, -14.5 LUFS, -2.2 dBTP, 16.4 MB; film git_sha 9394b98. Fuel needle
+  direction and tag clipping fixed by a partial re-render (frames 745-880) spliced into the v2 picture; seams checked.
+- Cover: 3.0 s (counter 6, SENSE 6: BODY POSITION). Caption with music and voice credits; 6 hashtags.
+- Self-review passed with notes: lower motion density than a dense bar, the hook gesture reads as "hand at face",
+  sound measured not heard.
