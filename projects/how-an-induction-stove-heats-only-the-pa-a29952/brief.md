@@ -27,3 +27,19 @@ Broadcast video a29952d5-33d6-4956-9b23-075a3922623a, routine "Routine Test Dec2
 ## Visual language
 cyan = electricity and magnetism (coil current, field loops, swirling currents); amber = heat (warm base, rising heat);
 pale blue = cold (ice, aluminum). Gold = trim only.
+
+## Steps and checks (2026-12-04, one session)
+- idea, script v1 (fact-checked), style, visuals posted: all auto-approved.
+- VO: r3-m02 cloned per line (say.py); l01/l07/l08 re-voiced after the fact-check; 35.5 s; whisper "20" ",000" merged.
+- Stills: 3 rounds (coil washed white by emissive + bloom; labels off the frame edge -> Tag now clamps inside the frame;
+  STICKS = WORKS in the caption band; aluminum pot blown out).
+- Sound: film/sound/mix.py, 15 CC0 cues (4.2 per 10 s), Envision at -1.5 dB: music stem -22.9 LUFS vs voice -12.0.
+- v1 full render (render_chunks.sh, concurrency 4, 08:15-08:53 UTC, 1059 frames), -14.2 LUFS, -2.1 dBTP.
+- Flicker: the pot lift at 3.47 s, the hard cut at 26.27 s, the closing fade only.
+- Mute test v1 (fresh judge, caption band blacked out): recovered the whole chain (coil, 20,000+ flips, field, iron
+  pan, swirling currents, pan heats itself, ice barely melts, aluminum barely warms, magnet test). Fixed for v2 by
+  partial re-render of frames 788-1058: aluminum pot read hot (field dimmed after the swap), second magnet landed away
+  from the pot (now slides down its wall), ALUMINUM label held ~1 s (now from the set-down). Left: on-screen "flips"
+  shown only as rocking beads; SWIRLING CURRENTS share the cyan of the field (one colour for electricity/magnetism by
+  design); the iron pot sits on the stage behind the hob after the swap.
+- v2: 35.3 s, 1059/1059 frames, 36.8 MB, -14.2 LUFS, -2.1 dBTP (proxy 6.9 MB). Cover t=1.0 s (hook, BOILING).
