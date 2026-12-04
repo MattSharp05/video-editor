@@ -66,3 +66,4 @@ Broadcast video d154f264-64ce-40a5-92ed-dfc85f34b0c6, routine "Routine Test Dec2
   dim on the dark cliff in the first frames; the music is the 45 s preview of the track.
 - Final: renders/final.mp4 27.233 s, 30 fps, 1080x1920, -14.2 LUFS, -2.3 dBTP. Cover t=2.9 s (film camera aimed at the
   lemmings, FAKED card, hook caption). Caption in caption.md, 6 hashtags.
+- Render checkpoint posted 2026-12-04 ~15:10 UTC: review passed with 5 notes, cover t=2.9 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
