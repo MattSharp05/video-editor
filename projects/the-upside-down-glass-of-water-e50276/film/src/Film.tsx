@@ -110,7 +110,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Card o={ramp(t, T.why + 0.4, T.why + 0.8) * (1 - ramp(t, T.here - 0.4, T.here - 0.1))} text="AIR (DRAWN AS GOLD SPECKS)" color={GOLD} y={1560} size={42} />
         <Card o={ramp(t, T.always, T.always + 0.3) * (1 - ramp(t, T.here - 0.4, T.here - 0.1))} text="PUSHING ON EVERYTHING" color={GOLD} y={1680} size={48} />
         <Arrow x={cardP.x - 30} y={cardP.y + 25 + (160 + 300 * air100) * arrO} len={160 + 300 * air100} up={true} o={arrO} color={GOLD} w={26 + 18 * air100} label="AIR PUSH" sub={air100 > 0.5 ? '~100×' : ''} side={-1} />
-        <Arrow x={waterP.x - 70} y={waterP.y} len={60} up={false} o={ramp(t, T.down - 0.2, T.down + 0.15) * arrO} color={BLUE} w={16} label="WATER'S WEIGHT" sub="1×" side={1} />
+        <Arrow x={waterP.x} y={waterP.y - 150} len={80} up={false} o={ramp(t, T.down - 0.2, T.down + 0.15) * arrO} color={BLUE} w={20} label="WATER'S WEIGHT" sub="1×" side={-1} />
       </>}
       {s === 'edge' && <>
         <Tag t={t} p={V(-R_TOP + 0.0005, AXY - RIM - 0.0005, 0)} o={ramp(t, T.skin - 0.1, T.skin + 0.25)} text="WATER SKIN" color={BLUE} dx={40} dy={330} size={50} />

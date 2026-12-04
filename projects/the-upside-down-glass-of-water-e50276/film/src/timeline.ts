@@ -53,7 +53,7 @@ export const fillAt = (t: number) => {
 };
 // the card: slides in on "lay a card" (set shot), dips at one edge on "bubble", falls on "splash"
 export const cardSlide = (t: number) => (shot(t) === 'set' ? 1 - ramp(t, T.card - 0.05, T.card + 0.45) : 0);
-export const cardDip = (t: number) => (shot(t) === 'end' ? 0.16 * ramp(t, T.bubble + 0.25, T.bubble + 0.6) : 0);
+export const cardDip = (t: number) => (shot(t) === 'end' ? 0.07 * ramp(t, T.bubble + 0.2, T.bubble + 0.9) : 0);
 export const FALL0 = () => T.splash - 0.05;
 // Caption sense units, checked word for word against words.json at load. Gold = air and its push; blue = water.
 export const LINES = [

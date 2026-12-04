@@ -65,3 +65,16 @@ in streams onto the table (puddle, spray, drips). TRY IT OVER A SINK.
   29. Fixed before the full render (not re-previewed: the quarter preview took 16 min): entrained bubbles rising in
   the water during the pour, drifting bokeh in every shot, a bigger shake, drips from the rim after the pour. The pause
   (8-9 s) is still on purpose (the guess). Re-checked on the full cut.
+- v1 full render (chunks, conc 4: ~6-7 min per 300 frames, 922 frames, ~19 min). v2 = v1 + partial re-render 0-99
+  ("FULL OF WATER" was cut at the left edge in the hook).
+- Mute test on the v2 cut (fresh judge, caption band masked): recovered every claim (the setup steps, the guess,
+  STAYS IN + shake, air as specks pushing on everything, AIR PUSH ~100x vs WATER'S WEIGHT 1x, the water skin sealing
+  the rim, edge lifted -> air in -> pours out, try it over a sink). Fixed by partial re-render (590-640, 766-830) -> v3:
+  WATER'S WEIGHT label sat on the clamp (moved above it); the card's edge dip read as a pop (smaller, slower dip).
+  Left (review notes): the hook shows the water staying in before the question; the stand base cropped bottom right in
+  wide shots; the rig's arm looks different between shots (camera angle); "over a sink" shown over a table.
+- Motion check on v2 (full cut vs bar s3-taipei-damper): movers median 8 vs 21; flagged 1, 3-8, 11 (hook turn, setup,
+  pause, shake: one object performing per line). Left as is (deadline); in the review notes.
+- Flicker: steps only at the cuts (21.10, 25.53) and the splash (27.50).
+- v3: 30.7 s, 922 frames, 1080x1920 30 fps, 22.2 MB, -14.1 LUFS, -2.1 dBTP. Cover t=2.6 s (hook: upside-down glass
+  over the card, DOES IT POUR OUT?). Sound measured only (not listened to): 18 CC0 cues, music ducked ~13 dB under.
