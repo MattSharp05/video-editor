@@ -1,4 +1,4 @@
-# How your fridge moves heat outside: voice (AI, r3-m02, Broadcast library) up front, "Inspired" (Kevin MacLeod, CC BY 4.0)
+# How an induction stove heats only the pan: voice (AI, r3-m02, Broadcast library) up front, "Envision" (Kevin MacLeod, CC BY 4.0)
 # ducked under speech, and soft sounds with a visible cause, timed from the same words as the picture
 # (src/words.json; mirrors src/timeline.ts). CC0 library (library/sfx/cstack-cc0) only.
 # usage: python3 mix.py [music_dB] [stem]
@@ -12,32 +12,31 @@ def cue(p, nth=0):
 VO_END = W[-1]['e']; T = VO_END + 1.4   # = DUR_S in timeline.ts
 L = '/home/user/video-editor/library/sfx/cstack-cc0'
 VO = f'{HERE}/../../vo/vo.wav'
-MUSIC = f'{HERE}/work/Inspired.mp3'   # incompetech.com source_url from the brief (git-ignored)
-MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 7.5
+MUSIC = f'{HERE}/work/Envision.mp3'   # incompetech.com source_url from the brief (git-ignored)
+MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else -1.5
 STEM = len(sys.argv) > 2
-B = dict(loop=cue('A special liquid'), coils=cue('In the coils inside'), boils=cue('it boils'), soaks=cue('soaks up heat'), pump=cue('Then a pump'),
-         squeezes=cue('squeezes that gas'), hot=cue('makes it hot'), back=cue('The hot gas'), spills=cue('the heat spills'), cools=cue('It cools back'),
-         tiny=cue('a tiny tube'), cold=cue('gets cold again'), why=cue("That's why"), four=cue('about four'), door=cue('So leaving'), warmer=cue('makes it warmer'))
+B = dict(under=cue('Under the glass'), coil=cue('coil of copper'), elec=cue('Electricity flips'), twenty=cue('over 20,000'), field=cue('That makes a magnetic'),
+         put=cue('Put an iron pan'), swirl=cue('swirling electric currents'), heat=cue('Those currents heat'), boils=cue('until the water boils'),
+         ice=cue('But an ice cube'), melts=cue('barely melts'), swap=cue('Swap in an aluminum'), test=cue('Quick test'), sticks=cue('a magnet sticks'), works=cue('it works on induction'))
 lo = lambda f: f'lowpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
 short = lambda d: f'atrim=0:{d},afade=t=out:st={d * 0.6:.2f}:d={d * 0.4:.2f}'
 CUES = [
- (0.0, f'{L}/electrical-hum.flac', f'{lo(900)},atrim=0:3.0,afade=t=in:d=0.3,afade=t=out:st=2.2:d=0.8', -34, 'fridge hum under the hook'),
- (B['loop'] - 0.1, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.9)}', -31, 'beads trace the loop; camera orbits'),
- (B['coils'] - 0.3, f'{L}/whoosh-fast.flac', f'{lo(2500)},{pitch(0.8)}', -32, 'push in through the door'),
- (B['boils'] + 0.05, f'{L}/bubbles-burst.flac', f'{lo(3500)},{short(1.4)}', -31, 'refrigerant fizzes into gas'),
- (B['soaks'], f'{L}/glass-ting.flac', f'{lo(4000)},{pitch(0.8)},afade=t=out:st=0.5:d=0.6', -33, 'heat motes sink into the coils'),
- (B['pump'] - 0.05 - 0.55, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.85)}', -30, 'hard cut to the compressor (whoosh peaks on the cut)'),
- (B['squeezes'] - 0.05, f'{L}/servo-arm.flac', f'{lo(2200)},{short(1.6)}', -29, 'compressor squeezes'),
- (B['hot'], f'{L}/electric-spark-crackle.flac', f'{lo(3000)},{short(0.8)}', -34, 'gas turns hot orange'),
- (B['back'] - 0.2, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.95)}', -31, 'crane up the outside coils'),
- (B['spills'], f'{L}/whoosh-fast.flac', f'{lo(1800)},{pitch(0.7)}', -32, 'heat pours into the kitchen'),
- (B['tiny'] + 0.1, f'{L}/tile-clicks.flac', f'{lo(3000)},{short(0.9)}', -34, 'beads squeeze through the tiny tube'),
- (B['cold'] + 0.1, f'{L}/glass-ting.flac', f'{lo(5000)},{pitch(1.1)},afade=t=out:st=0.6:d=0.6', -31, 'beads flash cold blue'),
- (B['why'] - 0.2, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.9)}', -31, 'pull back wide'),
- (B['four'], f'{L}/pop-soft.flac', f'{lo(3000)}', -31, '4 degC tag on the milk'),
- (B['door'] - 0.05, f'{L}/padlock-open.flac', f'{lo(3000)},{pitch(0.8)}', -30, 'door swings open'),
- (B['warmer'] - 0.1, f'{L}/impact-deep.flac', lo(1500), -29, 'thermometer climbs: WARMER'),
+ (0.0, f'{L}/bubbles-burst.flac', f'{lo(3000)},atrim=0:3.2,afade=t=in:d=0.2,afade=t=out:st=2.4:d=0.8', -33, 'pot boiling in the hook'),
+ (B['under'] - 0.15, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.9)}', -31, 'pot lifts away, push down to the coil'),
+ (B['elec'], f'{L}/electrical-hum.flac', f'{lo(1200)},atrim=0:4.5,afade=t=in:d=0.2,afade=t=out:st=3.5:d=1.0', -32, 'current runs in the coil'),
+ (B['twenty'], f'{L}/pop-soft.flac', lo(3000), -31, '20,000+ card'),
+ (B['field'], f'{L}/electric-zap.flac', f'{lo(3500)},{short(0.7)}', -35, 'field loops rise'),
+ (B['put'] + 0.45, f'{L}/vault-clank.flac', f'{lo(2500)},{pitch(1.2)},{short(0.6)}', -31, 'iron pot set down on the glass'),
+ (B['swirl'], f'{L}/electric-spark-crackle.flac', f'{lo(3000)},{short(1.2)}', -35, 'currents swirl in the base'),
+ (B['heat'] + 0.3, f'{L}/bubbles-burst.flac', f'{lo(3000)},atrim=0:4,afade=t=in:d=1.5,afade=t=out:st=3:d=1', -32, 'water starts to boil'),
+ (B['ice'] - 0.1, f'{L}/glass-ting.flac', f'{lo(5000)},{pitch(1.1)},afade=t=out:st=0.6:d=0.6', -32, 'ice cube close-up'),
+ (B['swap'] - 0.05 - 0.55, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.85)}', -30, 'hard cut to the wide swap (whoosh peaks on the cut)'),
+ (B['swap'] + 1.25, f'{L}/vault-clank.flac', f'{lo(3500)},{pitch(1.4)},{short(0.5)}', -33, 'aluminium pot set down'),
+ (B['test'], f'{L}/whoosh-fast.flac', f'{lo(2500)},{pitch(1.1)}', -34, 'magnets slide in'),
+ (B['sticks'] + 0.15, f'{L}/padlock-close.flac', f'{lo(4000)}', -29, 'magnet snaps onto the iron pot'),
+ (B['sticks'] + 0.45, f'{L}/tile-clicks.flac', f'{lo(3000)},{short(0.5)}', -32, 'other magnet falls off the aluminium pot'),
+ (B['works'], f'{L}/impact-deep.flac', lo(1500), -31, 'STICKS = WORKS'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', '0', '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',

@@ -1,0 +1,77 @@
+[
+ {
+  "t": 0.0,
+  "note": "pot boiling in the hook",
+  "src": "bubbles-burst.flac"
+ },
+ {
+  "t": 3.31,
+  "note": "pot lifts away, push down to the coil",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 6.5,
+  "note": "current runs in the coil",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 8.98,
+  "note": "20,000+ card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 10.94,
+  "note": "field loops rise",
+  "src": "electric-zap.flac"
+ },
+ {
+  "t": 14.23,
+  "note": "iron pot set down on the glass",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 16.68,
+  "note": "currents swirl in the base",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 18.84,
+  "note": "water starts to boil",
+  "src": "bubbles-burst.flac"
+ },
+ {
+  "t": 23.04,
+  "note": "ice cube close-up",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 25.7,
+  "note": "hard cut to the wide swap (whoosh peaks on the cut)",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 27.55,
+  "note": "aluminium pot set down",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 30.36,
+  "note": "magnets slide in",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 31.79,
+  "note": "magnet snaps onto the iron pot",
+  "src": "padlock-close.flac"
+ },
+ {
+  "t": 32.09,
+  "note": "other magnet falls off the aluminium pot",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 32.88,
+  "note": "STICKS = WORKS",
+  "src": "impact-deep.flac"
+ }
+]
