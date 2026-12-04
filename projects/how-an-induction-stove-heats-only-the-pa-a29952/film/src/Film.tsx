@@ -67,7 +67,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tag t={t} p={ironAt(t).add(V(0.0, 0.012, 0.06))} o={win(T.swirl + 0.1, T.heat)} text="SWIRLING CURRENTS" color={FIELD} dx={-20} dy={420} />
       <Tag t={t} p={ironAt(t).add(V(0.07, 0.03, 0.05))} o={win(T.heat + 0.1, T.ice)} text="THE PAN HEATS ITSELF" color={HEAT} dx={-60} dy={430} />
       <Tag t={t} p={ICE.clone().add(V(0, 0.02, 0))} o={win(T.ice + 0.4, T.swap)} text="BARELY MELTS" color={COLD} dx={-40} dy={380} />
-      <Tag t={t} p={aluAt(t).add(V(0.06, 0.06, 0.06))} o={win(T.barely - 0.2, T.test)} text="ALUMINUM: BARELY WARMS" color={COLD} dx={-60} dy={420} />
+      <Tag t={t} p={aluAt(t).add(V(0.06, 0.06, 0.06))} o={win(T.swap + 1.3, T.test)} text="ALUMINUM: BARELY WARMS" color={COLD} dx={-60} dy={420} />
       <Tag t={t} p={mag1At(t).add(V(0.05, 0.02, 0))} o={win(T.sticks + 0.25, DUR_S)} text="STICKS = WORKS" color={AMBER} dx={-20} dy={-200} />
       <Tag t={t} p={mag2At(t).p.add(V(0.05, 0, 0))} o={mag2Landed(t) ? win(T.works - 0.3, DUR_S) : 0} text="SLIDES OFF" color={COLD} dx={-80} dy={330} />
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="11,8,6" />}

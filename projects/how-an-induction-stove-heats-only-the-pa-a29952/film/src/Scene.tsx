@@ -142,7 +142,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   const clear = ramp(t, T.under - 0.1, T.under + 0.8);               // glass turns see-through
   M.glass.opacity = 0.92 - 0.62 * clear;
   const elec = t < T.under + 0.3 ? 1 : ramp(t, T.elec - 0.2, T.elec + 0.4);   // current on (on in the hook: it is cooking)
-  const fieldOn = t < T.under + 0.3 ? 0.35 : ramp(t, T.field - 0.1, T.field + 0.9) * (1 - 0.45 * ramp(t, T.put + 0.6, T.put + 1.4));
+  const fieldOn = t < T.under + 0.3 ? 0.35 : ramp(t, T.field - 0.1, T.field + 0.9) * (1 - 0.45 * ramp(t, T.put + 0.6, T.put + 1.4)) * (t < T.swap - 0.05 ? 1 : 0.45);
   // the iron pot's heat: boiling in the hook, cold when it comes back, heating from "Those currents heat", boiling by "boils"
   const heat = t < T.under + 0.5 ? 1 : t < T.put ? 0 : t < T.swap ? ramp(t, T.heat - 0.2, T.boils + 0.3) : 1 - 0.3 * ramp(t, T.swap, T.swap + 3);
   const boil = t < T.under + 0.5 ? 1 : t < T.put ? 0 : ramp(t, T.boils - 0.6, T.boils + 0.4);

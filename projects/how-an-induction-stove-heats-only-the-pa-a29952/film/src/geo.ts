@@ -24,7 +24,7 @@ export const mag2At = (t: number) => {
   const k = Math.pow(Math.min(1, Math.max(0, (t - T.test - 0.2) / (T.sticks + 0.15 - T.test - 0.2))), 2.2);
   const p = new THREE.Vector3(PR + 0.002 + 0.35 * (1 - k), GT + 0.05, 0);
   const f = Math.max(0, t - (T.sticks + 0.35));   // falls once it touches
-  p.y = Math.max(GT + 0.012, p.y - 4.9 * f * f); p.x += 0.06 * Math.min(1, f * 3);
-  return {p, rot: -Math.min(1, f * 3) * Math.PI / 2};
+  p.y = Math.max(GT + 0.012, p.y - 4.9 * f * f); p.x += 0.012 * Math.min(1, f * 3);
+  return {p, rot: -Math.min(1, f * 3) * Math.PI / 3};
 };
 export const mag2Landed = (t: number) => t > T.sticks + 0.35 + Math.sqrt(0.038 / 4.9);
