@@ -41,3 +41,6 @@ Broadcast video 1972564e-91ff-4232-a2ce-ca859420630a, routine "Routine Test Dec2
   Fixed after it: SYDNEY/SEATTLE tags sat in the caption band; moved under the toilets, pair arrows enlarged (partial 726-832).
   Open: mini toilets on the globe are small; the 1/20,000 hairline is tiny on purpose; storms' opposite turn only reads moving.
 - Final: renders/final.mp4 31.4 s, 30 fps, -14.1 LUFS, -2.3 dBTP, 15.4 MB. Cover t=26.9 s (SYDNEY/SEATTLE, SAME SWIRL).
+- Render checkpoint posted 2026-12-04 09:16 UTC: review passed with 3 notes, cover t=26.9 s; Broadcast answered approved,
+  next_step null. Broadcast's API answered 403 (Vercel Security Checkpoint challenge page) intermittently from ~08:53 to
+  ~09:16 UTC; uploads and the checkpoint went through with retries every 45-60 s.
