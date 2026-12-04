@@ -69,3 +69,4 @@ with both resting, PERFECT TIE (WITHOUT AIR). Bullets drawn 2x real size (60 mm)
 - v3 = v2 + partial re-render (270-410, 460-870), seams checked (frames either side), flicker steps only at the cuts.
   36.2 s, 1086 frames, 1080x1920 30 fps, 19.8 MB, -14.2 LUFS, -2.2 dBTP. Cover t=1.5 s (hook: barrel and hanging bullet,
   BULLET 1: FIRED / BULLET 2: DROPPED). Sound measured only (not listened to): 19 CC0 cues, music ducked under the VO.
+- Render checkpoint posted 2026-12-04 12:29 UTC: review passed with 3 notes, cover t=1.5 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
