@@ -48,3 +48,4 @@ Gold = trim only.
 - v2 full render (~17 min), 939/939 frames, 31.300000 s, 23 MB, -14.2 LUFS, -2.3 dBTP; motion_check PASS. Cover t=2.7 s
   (hook: MOTOR glowing on the drive wheel). Left: the wide shaft from 20 s is narrow at phone size; a figure is
   briefly outside the car as it steps in (18 s); mute test not re-run on v2 (contact sheet read instead).
+- Render checkpoint posted 20:54 UTC: review passed with 3 notes, cover t=2.7 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
