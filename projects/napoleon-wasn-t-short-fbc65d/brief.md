@@ -55,3 +55,4 @@ Broadcast video fbc65dbd-8893-4a8d-b6da-e0f8f65d762b, routine "Routine Test Dec2
   at the frame edges.
 - v2 = final: renders/final.mp4 27.366667 s, 30 fps, 1080x1920, 23.1 MB, -14.2 LUFS, -2.3 dBTP; proxy 5.5 MB.
   Cover t=26.0 s (MYTH BUSTED, 1.69 m). Caption in caption.md.
+- Render checkpoint posted 2026-12-04 ~20:42 UTC: review passed with 3 notes, cover t=26.0 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
