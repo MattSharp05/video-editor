@@ -52,3 +52,8 @@ post_at 2026-12-04 08:00 UTC, approval auto, STEP=all, one session). Account @st
   clipped at the right edge, the guessed pixel shrinking (read as damaged), the leaf cropped in the photo shot, small
   sub-labels (+12%). Added motion to the holds: the colour drains row by row, a light ripple runs down the photo on
   "36 million", a gold sweep on "guesses", slow lateral camera moves.
+- v2 (full re-render): flicker steps only at the cuts plus 11.33 s (filter tiles landing). Motion readout median
+  7.25 movers/s; still low at 0-3 s (hook: the colour drain is a colour change the counter doesn't see) and 28-35 s
+  (the photo: ripple and gold sweep over a slow camera move). Open note, not fixed.
+- Delivered v2: 37.066667 s, 1080x1920 30 fps, 37 MB, -14.2 LUFS, -2.2 dBTP. Cover t=0.6 s (hook, apple
+  photo, "Your camera is colorblind."). Caption in caption.md. Nothing queued or posted from here.
