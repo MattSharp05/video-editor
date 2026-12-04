@@ -1,67 +1,117 @@
 [
  {
-  "t": 1.29,
-  "note": "camera swings to the cut end",
+  "t": 2.25,
+  "note": "lb tag peels off",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 2.85,
+  "note": "cut: pull back to the Earth-Mars trip",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 4.88,
-  "note": "drop flips red in air",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 5.92,
-  "note": "THE MYTH struck",
-  "src": "rubber-stamp.flac"
- },
- {
-  "t": 6.24,
-  "note": "camera dives into the vein",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 7.18,
-  "note": "inside the vein: flow bed",
-  "src": "underwater-deep.flac"
- },
- {
-  "t": 9.03,
-  "note": "O2 docks on every cell",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 12.42,
-  "note": "one O2 leaves each cell",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 17.26,
-  "note": "pull back out of the vein",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 19.01,
-  "note": "white beam snaps on",
-  "src": "electric-zap.flac"
- },
- {
-  "t": 19.86,
-  "note": "photons streaming",
-  "src": "electrical-hum.flac"
- },
- {
-  "t": 25.66,
-  "note": "blue bounces back out",
+  "t": 7.64,
+  "note": "probe arrives at Mars",
   "src": "glass-ting.flac"
  },
  {
-  "t": 33.18,
-  "note": "camera rises; skin clears over the vein",
+  "t": 9.23,
+  "note": "thruster puff 1",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 10.23,
+  "note": "thruster puff 2",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 11.23,
+  "note": "thruster puff 3",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 13.12,
+  "note": "first card lands in TEAM 1",
+  "src": "screen-tap.flac"
+ },
+ {
+  "t": 17.78,
+  "note": "N stamp 1",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 17.96,
+  "note": "N stamp 2",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 18.14,
+  "note": "N stamp 3",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 17.93,
+  "note": "cut: the pound cube",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 34.9,
-  "note": "MYTH BUSTED appears",
-  "src": "rubber-stamp.flac"
+  "t": 20.24,
+  "note": "newton cube 1",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 20.4,
+  "note": "newton cube 2",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 20.56,
+  "note": "newton cube 3",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 20.72,
+  "note": "newton cube 4",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 20.88,
+  "note": "newton cube 5",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 23.73,
+  "note": "the real puff, 4.5x",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.33,
+  "note": "cut + pull out: paths split",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 31.14,
+  "note": "the real path dives to 57 km",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 33.07,
+  "note": "sparks off the burning probe",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 34.51,
+  "note": "the solar wing breaks off",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 37.79,
+  "note": "$125,000,000 shatters",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 38.49,
+  "note": "lb x 4.45 -> N chip",
+  "src": "relay-click.flac"
  }
 ]

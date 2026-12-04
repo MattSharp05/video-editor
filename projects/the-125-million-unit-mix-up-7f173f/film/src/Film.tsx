@@ -140,7 +140,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </>}
       {sh.name === 'twins' && <>
         <Tag t={t} p={V(W.GHOST_X, tw.ghost + 0.5, 0)} o={ramp(t, T.l07 + 0.2, T.l07 + 0.5)} text="WHAT NAVIGATION THOUGHT" color={CYAN} dx={30} dy={-300} size={38} />
-        <Tag t={t} p={V(W.REAL_X, tw.real + 0.5, 0)} o={ramp(t, T.l07 + 0.4, T.l07 + 0.7)} text="REAL" color={AMBER} dx={-20} dy={-120} size={44} />
+        <Tag t={t} p={V(W.REAL_X, tw.real + 0.5, 0)} o={ramp(t, T.l07 + 0.4, T.l07 + 0.7)} text="REAL" color={AMBER} dx={-150} dy={60} size={44} />
         <Tag t={t} p={V(W.REAL_X, -1.3, 0.1)} o={ramp(t, W.TWIN_PUFF + 0.3, W.TWIN_PUFF + 0.6)} text="REAL PUFF: ×4.5" color={AMBER} dx={-30} dy={170} size={48} />
       </>}
       {sh.name === 'drift' && <>

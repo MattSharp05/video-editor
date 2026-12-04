@@ -26,9 +26,9 @@ CUES = [
  (l(2) - 0.1 - WD, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.85)}', -28, 'cut: pull back to the Earth-Mars trip'),
  (months + 0.6, f'{L}/glass-ting.flac', f'{lo(3500)},afade=t=out:st=0.4:d=0.6', -32, 'probe arrives at Mars'),
 ] + [
- (p, f'{L}/whoosh-fast.flac', f'{lo(1800)},{pitch(0.7 + 0.06 * i)}', -31, f'thruster puff {i + 1}') for i, p in enumerate(PUFFS)
+ (p, f'{L}/whoosh-fast.flac', f'{lo(1800)},{pitch(0.7 + 0.06 * i)}', -31, f'thruster puff {i + 1}') for i, p in enumerate(PUFFS[:3])
 ] + [
- (b + 0.35, f'{L}/screen-tap.flac', f'{lo(3000)},{pitch(1 + 0.08 * i)}', -30, f'card {i + 1} lands in TEAM 1') for i, b in enumerate([l(4) + 0.5, pounds - 0.2, pounds + 0.7])
+ (l(4) + 0.85, f'{L}/screen-tap.flac', f'{lo(3000)}', -30, 'first card lands in TEAM 1')
 ] + [
  (newtons + 0.2 + 0.18 * i, f'{L}/rubber-stamp.flac', f'{lo(2200)},{pitch(1 + 0.06 * i)}', -31, f'N stamp {i + 1}') for i in range(3)
 ] + [

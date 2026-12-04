@@ -96,8 +96,8 @@ const Probe: React.FC<{m: Mats; ghost?: boolean; heat?: number; panelOff?: numbe
 };
 
 // a puff of thruster gas: a short additive burst moving away from the nozzle
-const Puff: React.FC<{t: number; at: number; pos: THREE.Vector3; dir: THREE.Vector3; size: number; color: string}> = ({t, at, pos, dir, size, color}) => {
-  const k = t - at; if (k < 0 || k > 1.1) return null;
+const Puff: React.FC<{t: number; at: number; pos: THREE.Vector3; dir: THREE.Vector3; size: number; color: string; life?: number}> = ({t, at, pos, dir, size, color, life = 1.1}) => {
+  const k = (t - at) * 1.1 / life; if (k < 0 || k > 1.1) return null;
   const grow = ramp(k, 0, 0.18), fade = 1 - ramp(k, 0.2, 1.1);
   const p = pos.clone().add(dir.clone().multiplyScalar(size * (0.35 + 0.9 * ramp(k, 0, 0.9))));
   return (
@@ -146,15 +146,36 @@ const Stars: React.FC<{center: THREE.Vector3}> = ({center}) => {
   }, []);
   return <points geometry={geo} position={center}><pointsMaterial size={2.2} sizeAttenuation={false} vertexColors transparent opacity={0.9} depthWrite={false} /></points>;
 };
-// dust drifting near the lens: depth
-const Dust: React.FC<{center: THREE.Vector3; t: number}> = ({center, t}) => {
-  const geo = useMemo(() => {
-    const n = 90, p = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) p.set([(random(`dx${i}`) - 0.5) * 8, (random(`dy${i}`) - 0.5) * 12, (random(`dz${i}`) - 0.5) * 8], i * 3);
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return g;
-  }, []);
-  return <points geometry={geo} position={[center.x, center.y + 0.05 * t, center.z]}><pointsMaterial map={glowTex} size={0.06} color="#ffcf8a" transparent opacity={0.35} depthWrite={false} blending={THREE.AdditiveBlending} /></points>;
+// soft particles whose positions are a pure function of (i, t)
+const Particles: React.FC<{n: number; at: (i: number) => [number, number, number] | null; size: number; color: string; o?: number}> = ({n, at, size, color, o = 0.8}) => {
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const p = at(i); pos.set(p ?? [0, -999, 0], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return <points geometry={g} frustumCulled={false}><pointsMaterial map={glowTex} size={size} color={color} transparent opacity={o} depthWrite={false} blending={THREE.AdditiveBlending} /></points>;
 };
+// out-of-focus motes close to the lens: big soft discs (pixel-sized) drifting on their own paths, with parallax
+const Bokeh: React.FC<{c: W.Cam; t: number; color: string; n: number; px: number; seed: string; o: number}> = ({c, t, color, n, px, seed, o}) => {
+  const f = c.target.clone().sub(c.pos).normalize(), r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, f);
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const d = 1.6 + random(`${seed}d${i}`) * 2.2, h = d * 0.36;
+    const x = wrap((random(`${seed}x${i}`) - 0.5) * 2 * h * 0.62 + (random(`${seed}vx${i}`) - 0.5) * 0.5 * t, 2 * h * 0.62 * 1.3);
+    const y = wrap((random(`${seed}y${i}`) - 0.5) * 2 * h + (0.08 + random(`${seed}vy${i}`) * 0.25) * t, 2 * h * 1.3);
+    const p = c.pos.clone().add(f.clone().multiplyScalar(d)).add(r.clone().multiplyScalar(x)).add(u.clone().multiplyScalar(y));
+    pos.set([p.x, p.y, p.z], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return <points geometry={g} frustumCulled={false}><pointsMaterial map={glowTex} size={px} sizeAttenuation={false} color={color} transparent opacity={o} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} /></points>;
+};
+const wrap = (v: number, s: number) => ((v % s) + s * 1.5) % s - s / 2;
+// dust drifting near the lens, each mote on its own slow path: depth and life in every shot
+const Dust: React.FC<{center: THREE.Vector3; t: number; scale?: number; color?: string}> = ({center, t, scale = 1, color = '#ffcf8a'}) => (
+  <Particles n={170} size={0.13 * scale} color={color} o={0.75} at={(i) => {
+    const vx = (random(`vx${i}`) - 0.5) * 0.5, vy = (random(`vy${i}`) - 0.3) * 0.4, vz = (random(`vz${i}`) - 0.5) * 0.5;
+    return [center.x + wrap((random(`dx${i}`) - 0.5) * 9 + vx * t, 9) * scale, center.y + wrap((random(`dy${i}`) - 0.5) * 14 + vy * t, 14) * scale,
+      center.z + wrap((random(`dz${i}`) - 0.5) * 9 + vz * t, 9) * scale];
+  }} />
+);
 
 const Planet: React.FC<{p: THREE.Vector3; r: number; kind: 'mars' | 'earth'; atmo?: number; rot?: number}> = ({p, r, kind, atmo = 1, rot = 0}) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({map: kind === 'mars' ? MARS_TEX : EARTH_TEX, roughness: 0.95, metalness: 0}), [kind]);
@@ -225,6 +246,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <Planet p={W.MARS_TRIP} r={0.62} kind="mars" rot={t * 0.2} />
         <Dashed pts={all} r={0.012} color="#6a5a40" o={0.6} />
         <Tube pts={pts} r={0.028} color="#FFB347" />
+        <Particles n={60} size={0.09} color="#FFD27A" at={(i) => { const age = (i / 60) * 1.8, uu = W.tripU(t - age); if (uu < 0.05) return null;
+          const q = W.tripAt(uu); return [q.x + (random(`tx${i}`) - 0.5) * age * 0.5, q.y + (random(`ty${i}`) - 0.5) * age * 0.5, (random(`tz${i}`) - 0.5) * age * 0.3]; }} />
+        <Particles n={140} size={0.12} color="#c8a080" o={0.75} at={(i) => { const a = random(`ba${i}`) * 6.28 + t * (0.05 + 0.04 * random(`bs${i}`)), r = 3.6 + random(`br${i}`) * 1.0;
+          return [Math.cos(a) * r * 0.7 + 0.2, Math.sin(a) * r + 0.2, -1 - random(`bz${i}`)]; }} />
         <Glow p={head} s={0.9} color="#FFD27A" />
         <Glow p={head} s={0.25} color="#ffffff" />
         <Glow p={V(0, 0, -30)} s={60} color="#3a1a10" o={0.5} />
@@ -239,8 +264,8 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <Tube pts={past} r={0.018} color="#FFB347" />
         <Dashed pts={Array.from({length: 150}, (_, i) => V(0, -0.02, p.z + 4 - i * 0.2))} r={0.03} color="#5FD3FF" o={0.85} dash={0.5} />
         <group position={p} rotation={[0, 0.6, 0.12]} scale={0.6}><Probe m={mats} /></group>
+        <Particles n={120} size={0.09} color="#ffe2b0" o={0.8} at={(i) => [(random(`sx${i}`) - 0.5) * 6, (random(`sy${i}`) - 0.5) * 6, p.z - wrap(random(`sz${i}`) * 20 + 2.5 * (t - T.l03), 20) - 4]} />
         {W.PUFFS.map((a, i) => <Puff key={i} t={t} at={a} pos={p.clone().add(V(i % 2 ? 0.25 : -0.25, -0.25, 0.1))} dir={V(i % 2 ? 1 : -1, -0.4, 0.2).normalize()} size={0.35} color="#FFB347" />)}
-        <Dust center={p} t={t} />
       </>);
       break;
     }
@@ -251,6 +276,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <Glow p={V(3, -6, -30)} s={40} color="#5a2210" o={0.6} />
         <mesh material={cubeMat.lb} position={[0, 0.9, 0]} rotation={[0.45, 0.6 + 0.25 * t, 0]}><boxGeometry args={[1.15, 1.15, 1.15]} /></mesh>
         <Glow p={V(0, 0.9, 0)} s={3.2} color="#FFB347" o={0.35} />
+        <Particles n={50} size={0.06} color="#FFD27A" at={(i) => { const a = random(`ca${i}`) * 6.28 + t * (0.6 + random(`cs${i}`)), r = 1.0 + random(`cr${i}`) * 0.5;
+          return [Math.cos(a) * r, 0.9 + (random(`cy${i}`) - 0.5) * 1.2, Math.sin(a) * r]; }} />
+        <Particles n={50} size={0.05} color="#7fe0ff" at={(i) => { if (split <= 0.01) return null; const a = random(`na${i}`) * 6.28 - t * (0.6 + random(`ns${i}`)), r = 1.6 + random(`nr${i}`) * 0.6;
+          return [Math.cos(a) * r, -1.05 + (random(`ny${i}`) - 0.5) * 0.8, Math.sin(a) * r * 0.5]; }} />
         {row.map((i) => {
           const at = T.half + 0.05 + i * 0.16, k = ramp(t, at, at + 0.35), half = i === 4;
           if (k <= 0) return null;
@@ -266,9 +295,12 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       body = (<>
         <group position={[W.GHOST_X, r.ghost, 0]} rotation={[0.25, 0.5, 0]} scale={0.75}><Probe m={mats} ghost /></group>
         <group position={[W.REAL_X, r.real, 0]} rotation={[0.25, -0.5, 0]} scale={0.75}><Probe m={mats} /></group>
-        <Puff t={t} at={W.TWIN_PUFF} pos={V(W.GHOST_X, -0.45, 0.1)} dir={V(0, -1, 0.15)} size={0.32} color="#5FD3FF" />
-        <Puff t={t} at={W.TWIN_PUFF} pos={V(W.REAL_X, -0.45, 0.1)} dir={V(0, -1, 0.15)} size={0.32 * 4.45} color="#FFB347" />
-        <Dust center={V(0, 0, 0)} t={t} />
+        <Puff t={t} at={W.TWIN_PUFF} pos={V(W.GHOST_X, -0.45, 0.1)} dir={V(0, -1, 0.15)} size={0.32} color="#5FD3FF" life={2.2} />
+        <Particles n={80} size={0.06} color="#ffc070" at={(i) => { const k = t - W.TWIN_PUFF - random(`pb${i}`) * 0.4; if (k < 0 || k > 1.6) return null;
+          const sp = 0.8 + random(`pv${i}`) * 1.6; return [W.REAL_X + (random(`px${i}`) - 0.5) * k * 0.8, -0.5 - sp * k, (random(`pz${i}`) - 0.5) * k * 0.6]; }} />
+        <Particles n={20} size={0.04} color="#7fe0ff" at={(i) => { const k = t - W.TWIN_PUFF - random(`gb${i}`) * 0.3; if (k < 0 || k > 1.2) return null;
+          return [W.GHOST_X + (random(`gx${i}`) - 0.5) * k * 0.3, -0.5 - (0.2 + random(`gv${i}`) * 0.35) * k, 0]; }} />
+        <Puff t={t} at={W.TWIN_PUFF} pos={V(W.REAL_X, -0.45, 0.1)} dir={V(0, -1, 0.15)} size={0.32 * 4.45} color="#FFB347" life={2.2} />
       </>);
       break;
     }
@@ -286,6 +318,8 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <Tube pts={plan} r={0.03} color="#5FD3FF" />
         <Tube pts={real} r={0.035} color="#FFB347" />
         <mesh geometry={gap}><meshBasicMaterial color="#FFB347" transparent opacity={0.22} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+        <Particles n={70} size={0.1} color="#FFD27A" at={(i) => { const q = s - (i / 70) * 0.35; if (q < 0.02) return null; const age = s - q;
+          return [W.realX(q) + (random(`rx${i}`) - 0.5) * age * 2, W.driftY(q) + (random(`ry${i}`) - 0.5) * age, 0.1]; }} />
         <Glow p={real[N]} s={0.8} color="#FFD27A" /><Glow p={plan[N]} s={0.5} color="#5FD3FF" o={0.8} />
         {[0.18, 0.34, 0.5, 0.66, 0.82].map((d, i) => { const k = (s - d) / 0.08; return k > 0 && k < 1 ? <Glow key={i} p={V(W.realX(d), W.driftY(d), 0)} s={0.9 * (1 - k)} color="#FFB347" /> : null; })}
       </>);
@@ -302,6 +336,10 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh position={[0, -W.LIMB_R, 0]}><sphereGeometry args={[W.LIMB_R + 1.1, 160, 80]} /><primitive object={atmoMat('#ff6a2a', 3, 2.2)} attach="material" /></mesh>
         <Glow p={V(0, 0.2, -2)} s={14} color="#ff5a2a" o={0.18} />
         {plan.length > 1 && pf > -3.7 && <Dashed pts={plan} r={0.025} color="#5FD3FF" dash={0.16} />}
+        <Particles n={160} size={0.09} color="#ff9a5a" o={0.55} at={(i) => { const alt = random(`ha${i}`) * 1.2, x = wrap(random(`hx${i}`) * 12 - (0.6 + random(`hv${i}`)) * t, 12);
+          return [x, W.limbY(x, alt), (random(`hz${i}`) - 0.5) * 6]; }} />
+        <Particles n={50} size={0.08} color="#FFD27A" at={(i) => { const age = (i / 50) * 1.2, x = W.realFront(t - age); if (x < -3.7 || rf < -3.7) return null;
+          return [x + (random(`lx${i}`) - 0.5) * age * 0.4, W.limbY(x, W.realAlt(x)) + (random(`ly${i}`) - 0.5) * age * 0.4, 0]; }} />
         {rf > -3.7 && <Tube pts={real} r={0.035} color="#FFB347" />}
         {rf > -3.7 && <><Glow p={head} s={0.8} color="#FFD27A" /><Glow p={head} s={0.22} color="#fff" /></>}
       </>);
@@ -315,6 +353,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <group rotation={[0.2 + 0.4 * off, -0.9 + 0.15 * (t - T.l10), 0.2 + 0.6 * off]} position={[0.2 * off, -0.1 * off, 0]} scale={0.7}><Probe m={mats} heat={heat} panelOff={off} /></group>
         <Glow p={V(-0.45, 0, 0.2)} s={2.2} color="#ff7a2a" o={0.55 * heat} />
         <Sparks t={t} at={T.l10 + 0.2} n={260} />
+        <Particles n={120} size={0.07} color="#ff8a4a" o={0.7 * heat} at={(i) => [wrap(random(`fx${i}`) * 10 + (4 + 3 * random(`fv${i}`)) * t, 10), (random(`fy${i}`) - 0.5) * 4, (random(`fz${i}`) - 0.5) * 4 - 1]} />
       </>);
       break;
     }
@@ -323,9 +362,15 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh position={[0, -W.LIMB_R - 2, -4]}><sphereGeometry args={[W.LIMB_R, 120, 60]} /><meshStandardMaterial map={MARS_TEX} roughness={0.95} /></mesh>
         <mesh position={[0, -W.LIMB_R - 2, -4]}><sphereGeometry args={[W.LIMB_R + 1.1, 120, 60]} /><primitive object={atmoMat('#ff6a2a', 3, 1.6)} attach="material" /></mesh>
         <Glow p={V(1.6, -0.2, -3)} s={0.6} color="#ffb070" o={1 - ramp(t, T.l11, T.l11 + 2)} />
+        <Particles n={120} size={0.1} color="#ffb070" o={0.7} at={(i) => { const k = (t - T.l11 + random(`eb${i}`) * 4) % 4;
+          return [(random(`ex${i}`) - 0.5) * 9 + Math.sin(k * 2 + i) * 0.2, -1.5 + k * (0.6 + random(`ev${i}`) * 0.6), -2 + (random(`ez${i}`) - 0.5) * 4]; }} />
       </>);
       break;
     }
   }
-  return (<>{lights}<Stars center={c.pos} />{body}</>);
+  const warm = sh.name === 'limb' || sh.name === 'burn' || sh.name === 'cost';
+  const ds = sh.name === 'trip' || sh.name === 'drift' || sh.name === 'cost' || sh.name === 'limb' ? 2.4 : 1;
+  return (<>{lights}<Stars center={c.pos} />{body}<Bokeh c={c} t={t} n={14} px={150} seed="bk" o={0.22} color={warm ? '#ff9a5a' : '#ffcf8a'} />
+    <Bokeh c={c} t={t} n={26} px={60} seed="bm" o={0.35} color={warm ? '#ffb070' : '#ffe0b0'} />
+    <Dust center={c.target} t={t} scale={ds} color={sh.name === 'limb' || sh.name === 'burn' || sh.name === 'cost' ? '#ffa070' : '#ffd9a0'} /></>);
 };
