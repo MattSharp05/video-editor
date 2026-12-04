@@ -126,10 +126,10 @@ const Book: React.FC<{x: number; y: number; open: number; s?: number; children?:
 };
 
 // a paper bookmark strip (cream, or yellow once it has the glue)
-const Slip: React.FC<{x: number; y: number; rot?: number; s?: number; yellow?: number; peel?: number; dab?: number; glow?: number}> = ({x, y, rot = 0, s = 1, yellow = 0, peel = 0, dab = 0, glow = 0}) => {
+const Slip: React.FC<{x: number; y: number; rot?: number; s?: number; yellow?: number; peel?: number; dab?: number; glow?: number; o?: number}> = ({x, y, rot = 0, s = 1, yellow = 0, peel = 0, dab = 0, glow = 0, o = 1}) => {
   const w = 110, h = 300;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
       {glow > 0 && <rect x={-w / 2 - 26} y={-h / 2 - 26} width={w + 52} height={h + 52} rx={30} fill={GOLD} opacity={0.5 * glow} filter="url(#blur)" />}
       <rect x={-w / 2 + 8} y={-h / 2 + 14 + peel * 30} width={w} height={h} rx={5} fill="rgba(0,0,0,0.35)" filter="url(#soft)" />
       <g transform={`translate(0 ${-h / 2}) scale(1 ${1 - 0.5 * peel}) translate(0 ${h / 2})`}>
@@ -148,7 +148,7 @@ const Big: React.FC<{y: number; size: number; color: string; o: number; s?: numb
     fontSize: size, lineHeight: 1.2, letterSpacing: ls, color, opacity: o, transform: `scale(${s})`,
     textShadow: glow ? `0 0 40px ${glow}, 0 4px 24px rgba(0,0,0,0.6)` : '0 4px 24px rgba(0,0,0,0.6)'}}>{children}</div>
 );
-const Tag: React.FC<{x: number; y: number; o: number; color: string; children: React.ReactNode; s?: number; size?: number}> = ({x, y, o, color, children, s = 1, size = 44}) => o <= 0 ? null : (
+const Tag: React.FC<{x: number; y: number; o: number; color: string; children: React.ReactNode; s?: number; size?: number}> = ({x, y, o, color, children, s = 1, size = 54}) => o <= 0 ? null : (
   <div style={{position: 'absolute', left: x - 300, width: 600, top: y - 34, textAlign: 'center', opacity: o, transform: `scale(${s})`}}>
     <span style={{fontFamily: SANS, fontWeight: 800, fontSize: size, color, padding: '4px 20px', borderRadius: 14, background: 'rgba(12,10,8,0.78)',
       border: `3px solid ${color}`, boxShadow: `0 0 26px ${color}55`, whiteSpace: 'nowrap'}}>{children}</span>
@@ -167,8 +167,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const {L} = T;
   const scene = L.filter((s) => t >= s - 0.001).length - 1;   // 0..9, cut on each line start
   const sIn = pop(t, L[Math.max(0, scene)] , 0.5);                  // each scene settles in
-  const camS = 1.04 - 0.04 * sIn + 0.02 * Math.sin(t * 0.5);
-  const camX = 10 * Math.sin(t * 0.43), camY = 8 * Math.cos(t * 0.37);
+  const camS = 1.05 - 0.05 * sIn + 0.03 * Math.sin(t * 0.7);
+  const camX = 18 * Math.sin(t * 0.6), camY = 14 * Math.cos(t * 0.5);
   const shake = (at: number, a = 14) => (t > at && t < at + 0.35 ? a * Math.sin((t - at) * 70) * (1 - (t - at) / 0.35) : 0);
 
   let svg: React.ReactNode = null, html: React.ReactNode = null;
@@ -187,19 +187,22 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   } else if (scene === 1) {
     // ---------- l02 1968: the glue is meant to hold a steel weight ----------
     const lift = ez(span(t, T.strong - 0.3, T.strong + 0.5));
+    const slide = ez(span(t, L[1] + 0.15, L[1] + 1.3));
+    const wob = 1 + 0.12 * Math.sin(t * 7) * (1 - lift * 0.6);
+    const yr = Math.round(lerp(1940, 1968, ez(span(t, L[1], L[1] + 0.9))));
     svg = <>
       <rect x={180} y={720} width={720} height={36} rx={10} fill="url(#shelf)" />
-      <ellipse cx={540} cy={770} rx={60} ry={30} fill="url(#gold)" />
+      <ellipse cx={540} cy={770 + 6 * (wob - 1) * 4} rx={60 * wob} ry={30 / wob + 6} fill="url(#gold)" />
       <path d={`M 520 770 L 520 ${lerp(1300, 880, lift)} L 560 ${lerp(1300, 880, lift)} L 560 770 Z`} fill="url(#gold)" opacity={lift} />
       <ellipse cx={540} cy={1430} rx={300} ry={40} fill="rgba(0,0,0,0.5)" />
-      <g transform={`translate(540 ${lerp(1320, 1080, lift)})`}>
+      <g transform={`translate(${lerp(1450, 540, slide) + shake(L[1] + 1.3, 8)} ${lerp(1320, 1080, lift)}) rotate(${-6 * (1 - slide) * Math.sin(t * 12)})`}>
         <path d="M -60 -200 Q 0 -260 60 -200" stroke="url(#steel)" strokeWidth={22} fill="none" />
         <path d="M -200 -190 L 200 -190 L 250 110 L -250 110 Z" fill="url(#steel)" />
         <text x={0} y={-20} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={86} fill="#1f252c">1 TON</text>
       </g>
     </>;
     html = <>
-      <Big y={600} size={150} color={GOLD} o={pop(t, L[1], 0.4)} glow="rgba(255,181,71,0.5)">1968</Big>
+      <Big y={600} size={150} color={GOLD} o={pop(t, L[1], 0.4)} glow="rgba(255,181,71,0.5)">{yr}</Big>
       <Tag x={540} y={1560} o={span(t, T.silver - 0.1, T.silver + 0.2)} color={HOT}>SPENCER SILVER · 3M</Tag>
       <Tag x={540} y={1650} o={span(t, T.strong - 0.2, T.strong + 0.1)} color="#C9D2DC">GOAL: SUPER STRONG</Tag>
     </>;
@@ -209,7 +212,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     const stretch = span(t, L[2], L[2] + 0.4);
     const stick = ez(span(t, T.stuck - 0.35, T.stuck));
     const peel = ez(span(t, T.peeled - 0.1, T.peeled + 0.5));
-    const away = ein(span(t, T.peeled + 0.3, T.mess - 0.1));
+    const away = eio(span(t, T.peeled + 0.25, T.mess + 0.2));
     const clean = span(t, T.mess - 0.2, T.mess + 0.3);   // T.mess: just after 'off' (the surface left behind)
     const pane = span(t, T.weak + 0.2, T.stuck - 0.4);
     svg = <>
@@ -228,11 +231,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <rect x={210} y={780} width={40} height={580} rx={20} fill="rgba(255,255,255,0.05)" />
         {clean > 0 && [0, 1, 2].map((k) => { const a = pulse(t, T.mess - 0.1 + k * 0.15, 0.6); const cx = 470 + k * 80, cy = 1040 + (k % 2) * 60;
           return <path key={k} d={`M ${cx} ${cy - 40 * a} L ${cx + 8} ${cy - 8} L ${cx + 40 * a} ${cy} L ${cx + 8} ${cy + 8} L ${cx} ${cy + 40 * a} L ${cx - 8} ${cy + 8} L ${cx - 40 * a} ${cy} L ${cx - 8} ${cy - 8} Z`} fill={HOT} />; })}
-        <Slip x={540} y={lerp(lerp(500, 1070, stick), -300, away)} rot={lerp(-10, 0, stick) + 25 * away} s={1.5} yellow={0} peel={peel} dab={1} />
+        <Slip x={540 + 120 * away} y={lerp(lerp(640, 1070, stick), 820, away)} rot={lerp(-10, 0, stick) + 14 * away} s={1.5} yellow={0} peel={peel * (1 - away)} dab={1} o={span(t, T.weak + 0.3, T.stuck - 0.35)} />
       </g>
     </>;
     html = <>
       <Tag x={540} y={1560} o={span(t, T.weak - 0.1, T.weak + 0.15)} color={GOLD}>WEAK GLUE</Tag>
+      <Tag x={540} y={1660} o={span(t, T.peeled - 0.1, T.peeled + 0.2)} color={HOT}>PEELS RIGHT OFF</Tag>
     </>;
   } else if (scene === 3) {
     // ---------- l04 years on a shelf: dust gathers, the calendar flips, NO USE ----------
@@ -242,13 +246,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     svg = <>
       <rect x={120} y={1290} width={840} height={40} rx={10} fill="url(#shelf)" />
       <Bottle x={420} y={1290} s={0.95} dust={k} />
-      <Stamp x={420} y={1090} s={0.62} rot={-12} o={1} text="FAILED" color={CORAL} />
+      <Stamp x={420} y={1245} s={0.5} rot={-8} o={1} text="FAILED" color={CORAL} />
       {DUST.map((d, i) => { const y = 600 + ((t * d.sp + d.d * 900) % 700); return <circle key={i} cx={d.x} cy={y} r={2.5} fill="rgba(220,210,190,0.45)" />; })}
       <g transform="translate(760 1010)">
         <rect x={-120} y={-150} width={240} height={280} rx={16} fill="url(#cream)" />
         <rect x={-120} y={-150} width={240} height={70} rx={16} fill={CORAL} />
-        <text x={0} y={60} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={86} fill="#3a2410">{year}</text>
-        {flip < 0.35 && k < 1 && <g transform={`translate(0 -80) scale(1 ${1 - flip / 0.35})`}><rect x={-120} y={0} width={240} height={200} rx={10} fill="#e9dcc0" /></g>}
+        <text x={0} y={60} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={86 * (1 + 0.12 * Math.max(0, 1 - flip / 0.25) * (k < 1 && k > 0 ? 1 : 0))} fill="#3a2410">{year}</text>
       </g>
     </>;
     html = <>
@@ -260,7 +263,10 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     const q = pop(t, T.problem - 0.1, 0.4);
     svg = <>
       <ellipse cx={540} cy={1330} rx={420} ry={60} fill="url(#floor)" />
-      <g transform={`translate(${lerp(700, 0, inn)} 0)`}><Book x={540} y={1080} open={0} s={1.15} /></g>
+      <g transform={`translate(${lerp(700, 0, inn)} 0) rotate(${3 * Math.sin(t * 2.2)} 760 1300)`}>
+        {[0, 1, 2].map((i) => <Slip key={i} x={640 + i * 95} y={850 - 40 * Math.abs(Math.sin(t * 3.1 + i * 1.7)) * span(t, L[4] + 0.6, L[4] + 1)} rot={10 * Math.sin(t * 4 + i * 2)} s={0.8} />)}
+        <Book x={540} y={1080} open={0} s={1.15} />
+      </g>
       {q > 0 && <text x={790} y={840} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={200 * q} fill={HOT} transform={`rotate(${8 * Math.sin(t * 5)} 790 780)`}>?</text>}
     </>;
     html = <>
@@ -306,13 +312,13 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     </>;
   } else if (scene === 7) {
     // ---------- l08 the weak glue was the point: FAILED flips to FEATURE, the note sticks and peels on it ----------
-    const flip = span(t, T.weak2 - 0.1, T.point - 0.05);
+    const flip = span(t, T.point - 0.3, T.point - 0.05);
     const f = Math.cos(Math.PI * flip);
     const cyc = (t - L[7]) * 1.6;
     const peel = Math.max(0, Math.sin(cyc * Math.PI)) * 0.45;
     svg = <>
       <ellipse cx={540} cy={1330} rx={420} ry={60} fill="url(#floor)" />
-      <Stamp x={540} y={1260} s={1.1} rot={-6 + 6 * flip} o={1} text={f > 0 ? 'FAILED' : 'FEATURE'} color={f > 0 ? CORAL : GOLD} flip={Math.max(0.02, Math.abs(f))} />
+      <Stamp x={540} y={1260} s={1.1} rot={-6 + 6 * flip} o={1} text={f > 0 ? 'FAILED' : 'FEATURE'} color={f > 0 ? CORAL : GOLD} flip={Math.max(0.4, Math.abs(f))} />
       <Note x={540} y={900} s={1.6} rot={-3 + 4 * Math.sin(t * 1.3)} peel={peel} glow={0.6 + 0.4 * pulse(t, T.point, 0.6)} />
     </>;
     html = <>
@@ -332,23 +338,24 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
     </>;
   } else {
     // ---------- l10 twelve years: 1968 drop -> 1980 note, the line draws, 12 YEARS ----------
-    const draw = eio(span(t, L[9] + 0.1, T.twelve + 0.9));
-    const yrs = Math.round(12 * draw);
+    const draw = eio(span(t, L[9] - 0.1, T.twelve + 0.6));
+    const yrs = Math.max(2, Math.round(12 * draw));
     const end = ez(span(t, T.failed2, T.failed2 + 0.6));
     svg = <>
       <line x1={200} x2={880} y1={1100} y2={1100} stroke="rgba(255,220,170,0.2)" strokeWidth={10} strokeLinecap="round" />
       <line x1={200} x2={lerp(200, 880, draw)} y1={1100} y2={1100} stroke={GOLD} strokeWidth={10} strokeLinecap="round" />
       {[...Array(13)].map((_, i) => <line key={i} x1={200 + i * 680 / 12} x2={200 + i * 680 / 12} y1={1080} y2={1120} stroke={i / 12 <= draw ? GOLD : 'rgba(255,220,170,0.25)'} strokeWidth={5} />)}
       <ellipse cx={200} cy={990} rx={48} ry={58} fill="url(#gold)" />
-      <Stamp x={200} y={1220} s={0.42} rot={-10} o={1} text="FAILED" color={CORAL} />
-      <Note x={880} y={970} s={lerp(0.55, 0.6, pulse(t, T.twelve + 0.9, 0.5))} rot={6} o={span(draw, 0.85, 1)} glow={span(draw, 0.9, 1)} />
-      <Note x={lerp(880, 200, end)} y={lerp(970, 1220, end)} s={lerp(0.55, 0.62, end)} rot={lerp(6, -10, end)} o={end > 0 ? 1 : 0} glow={end} />
+      {(() => { const fl = span(t, T.failed2 + 0.2, T.failed2 + 0.5); const f = Math.cos(Math.PI * fl);
+        return <Stamp x={250} y={1180} s={0.5 + 0.06 * pulse(t, T.failed2 + 0.5, 0.5)} rot={-10} o={1} text={f > 0 ? 'FAILED' : 'FEATURE'} color={f > 0 ? CORAL : GOLD} flip={Math.max(0.4, Math.abs(f))} />; })()}
+      <Note x={880} y={970 - 10 * Math.sin(t * 3) * end} s={0.55 + 0.08 * pulse(t, T.twelve + 0.6, 0.5) + 0.08 * end} rot={6} o={span(draw, 0.85, 1)} glow={span(draw, 0.9, 1)} />
+      {[...Array(6)].map((_, i) => { const y = 1500 - ((t - L[9]) * (60 + i * 14) + i * 90) % 900; return <Note key={'u' + i} x={140 + i * 160} y={y} s={0.16} rot={20 * Math.sin(t + i)} o={0.35} />; })}
     </>;
     html = <>
       <Big y={1300} size={46} color="rgba(255,225,180,0.85)" o={1}>
         <span style={{display: 'inline-block', width: 360, textAlign: 'left', marginLeft: 20}}>1968</span><span style={{display: 'inline-block', width: 360, textAlign: 'right'}}>1980</span>
       </Big>
-      <Big y={800} size={150} color={GOLD} o={span(draw, 0.02, 0.1)} glow="rgba(255,181,71,0.5)" s={1 + 0.08 * pulse(t, T.twelve + 0.9, 0.5)}>{yrs} YEARS</Big>
+      <Big y={800} size={150} color={GOLD} o={span(draw, 0.02, 0.1)} glow="rgba(255,181,71,0.5)" s={1 + 0.08 * pulse(t, T.twelve + 0.6, 0.5)}>{yrs} YEARS</Big>
     </>;
   }
 
