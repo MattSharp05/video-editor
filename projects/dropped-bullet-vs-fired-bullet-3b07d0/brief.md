@@ -59,3 +59,13 @@ with both resting, PERFECT TIE (WITHOUT AIR). Bullets drawn 2x real size (60 mm)
   blink later, lag scaled to the replay's slow motion) then a rewind and a replay WITHOUT air landing both on "tie".
   Bullets stay small at panel scale (2x real, gold glow), which keeps the mover count below the bar; left as is.
 - v1 full render stopped after 2 chunks (superseded by the motion fixes); v2 rendering.
+- v2 full render (chunks, conc 4: ~4.5 min per 300 frames, 1086 frames). Flicker: steps only at the three cuts
+  (13.63, 23.83, 29.00 s). Motion check on v2: no holds (was 30-32 s); movers median 6 vs bar 21, small bullets.
+- Mute test on the v2 cut (fresh judge, caption band masked): recovered setup (same height, same moment), ~900 m/s, the
+  freeze and guess, the tie on one frame, gravity vs sideways, matching heights, 0.55 s, with-air lag, perfect tie
+  without air. Fixed by partial re-render (frames 270-410, 460-870) -> v3: GRAVITY label over SIDEWAYS, replays not
+  marked (REPLAY · SLOW MOTION), "0.55 s" real vs slow (timer "s AFTER THE SHOT"), freeze unclear ("FROZEN MID-FALL").
+  Left: stars/motes in the masked caption band (part of the sky), tags near the panel top at the start of each fall.
+- v3 = v2 + partial re-render (270-410, 460-870), seams checked (frames either side), flicker steps only at the cuts.
+  36.2 s, 1086 frames, 1080x1920 30 fps, 19.8 MB, -14.2 LUFS, -2.2 dBTP. Cover t=1.5 s (hook: barrel and hanging bullet,
+  BULLET 1: FIRED / BULLET 2: DROPPED). Sound measured only (not listened to): 19 CC0 cues, music ducked under the VO.

@@ -132,6 +132,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Card o={heightO * (1 - ramp(t, T.fire - 0.25, T.fire))} text="SAME HEIGHT · SAME MOMENT" color={GOLD} y={1560} />
         <Card o={ramp(t, T.fire, T.fire + 0.2) * (1 - ramp(t, T.pause - 0.3, T.pause))} text="FIRED: ~900 m/s →" color={GOLD} y={1560} />
         <Card o={ramp(t, T.falls, T.falls + 0.25) * (1 - ramp(t, T.pause - 0.3, T.pause))} text="DROPPED: JUST FALLS ↓" color={WHITE} y={1680} />
+        <Tag t={t} p={V(DROP_X, yd - 0.01, DROP_Z)} o={ramp(t, T.pause + 0.4, T.pause + 0.8) * (1 - ramp(t, T.split - 0.3, T.split))} text="FROZEN MID-FALL" color={WHITE} dx={-40} dy={200} size={42} />
         <Card o={ramp(t, T.pause, T.pause + 0.2) * (1 - ramp(t, T.split - 0.2, T.split))} text={`MEANWHILE THE FIRED ONE IS ${Math.round(xFired(tau))} m AWAY`} color={WHITE} y={1700} size={38} />
       </>}
 
@@ -139,10 +140,11 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag t={t} p={V(xf, y, 0)} view="top" o={(1 - ramp(t, T.tie - 0.2, T.tie)) * (1 - gravO)} text="FIRED" color={WHITE} dx={110} dy={-30} size={44} />
         <Tag t={t} p={V(DROP_X, yd, DROP_Z)} view="bot" o={1} text="DROPPED" color={WHITE} dx={110} dy={-30} size={44} />
         <Card o={sameO} text="SAME FRAME" color={GOLD} y={1180} x={420} />
+        <Card o={ramp(t, T.gravity - 0.2, T.gravity + 0.1) * (1 - ramp(t, T.half - 0.2, T.half))} text="REPLAY · SLOW MOTION" color={WHITE} y={1880} x={770} size={32} />
         {/* gravity: the same gold arrow on both; the fired one also has its sideways speed */}
         <Arrow x={pt.x} y={pt.y} dx={0} dy={Math.max(20, Math.min(150, 880 - pt.y))} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={40} />
         <Arrow x={pb.x} y={pb.y + 960} dx={0} dy={Math.max(20, Math.min(150, 880 - pb.y))} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={40} />
-        <Arrow x={pt.x + 40} y={pt.y} dx={260} dy={0} o={ramp(t, T.sideways, T.sideways + 0.3) * gravO} color={WHITE} label="SIDEWAYS: ~900 m/s" lx={40} ly={50} />
+        <Arrow x={pt.x + 40} y={pt.y} dx={260} dy={0} o={ramp(t, T.sideways, T.sideways + 0.3) * gravO} color={WHITE} label="SIDEWAYS: ~900 m/s" lx={40} ly={-50} />
         {/* the level line: same row in both panels, with the same height readout */}
         {levelO > 0.01 && [pt.y, pb.y + 960].map((yy, i) => (
           <React.Fragment key={i}>
@@ -165,7 +167,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag t={t} p={V(500, 2.0, -2.3)} o={ramp(t, T.km - 0.1, T.km + 0.25)} text="~500 m (NO AIR)" color={GOLD} dx={-40} dy={-200} />
         <Tag t={t} p={V(DROP_X, y, DROP_Z)} o={ramp(t, T.half + 0.2, T.half + 0.5)} text="DROPPED" color={WHITE} dx={60} dy={-160} />
         <Tag t={t} p={V(xf, y, 0)} o={ramp(t, T.half + 0.7, T.half + 0.9) * (1 - ramp(t, T.km - 0.3, T.km))} text="FIRED" color={GOLD} dx={60} dy={-120} />
-        <Card o={ramp(t, T.half + 0.2, T.half + 0.5)} text={`${tau.toFixed(2)} s`} color={GOLD} y={1650} size={64} />
+        <Card o={ramp(t, T.half + 0.2, T.half + 0.5)} text={`${tau.toFixed(2)} s AFTER THE SHOT`} color={GOLD} y={1650} size={64} />
         <Card o={ramp(t, T.still + 0.1, T.still + 0.3)} text="BOTH LAND AT 0.55 s" color={GOLD} y={1780} size={44} />
       </>}
 
