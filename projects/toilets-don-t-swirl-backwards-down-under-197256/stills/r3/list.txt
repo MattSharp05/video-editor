@@ -1,0 +1,7 @@
+../stills/r3/t0.8.png
+../stills/r3/t20.5.png
+../stills/r3/t23.3.png
+../stills/r3/t26.8.png
+../stills/r3/t3.5.png
+../stills/r3/t5.0.png
+../stills/r3/t6.2.png

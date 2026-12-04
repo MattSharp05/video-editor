@@ -1,0 +1,14 @@
+../stills/r2/t0.8.png
+../stills/r2/t10.5.png
+../stills/r2/t13.0.png
+../stills/r2/t15.8.png
+../stills/r2/t17.5.png
+../stills/r2/t20.5.png
+../stills/r2/t23.3.png
+../stills/r2/t25.0.png
+../stills/r2/t26.8.png
+../stills/r2/t3.5.png
+../stills/r2/t30.5.png
+../stills/r2/t5.0.png
+../stills/r2/t6.2.png
+../stills/r2/t8.0.png

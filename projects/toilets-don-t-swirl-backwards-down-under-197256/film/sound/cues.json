@@ -1,0 +1,117 @@
+[
+ {
+  "t": 0.0,
+  "note": "the hero water swirling",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 2.42,
+  "note": "cut: the globe",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 4.31,
+  "note": "north arrow appears",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 4.51,
+  "note": "south arrow appears (red)",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 5.67,
+  "note": "spin arrow sweeps round",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 8.94,
+  "note": "storm 1 blooms",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.06,
+  "note": "storm 2 blooms",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.18,
+  "note": "storm 3 blooms",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 9.3,
+  "note": "storm 4 blooms",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 11.8,
+  "note": "4 seconds tick",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 15.32,
+  "note": "the day ring draws round",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 16.65,
+  "note": "magnifier: the flush hairline",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 17.91,
+  "note": "TOO SLOW TO STEER",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 19.16,
+  "note": "cut: close on the bowl",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 19.28,
+  "note": "bowl water",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 21.02,
+  "note": "rim holes tag",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 22.5,
+  "note": "the jets squirt",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 24.14,
+  "note": "cut: the pair",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.45,
+  "note": "SYDNEY tag",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 26.01,
+  "note": "SEATTLE tag",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 26.5,
+  "note": "SAME SWIRL",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 27.6,
+  "note": "cut back to the hero",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 29.76,
+  "note": "MYTH BUSTED",
+  "src": "rubber-stamp.flac"
+ }
+]
