@@ -39,3 +39,4 @@ post_at 2026-12-04 05:00 UTC, approval auto, STEP=all, one session). Account @st
 - Motion readout (mc_readout): median 5 movers/s (accepted films 11-24). Holds: 7-8 s (the pause-and-guess freeze,
   on purpose), 23-25 s (42 MIN card into the twist), 34-35 s (the frozen steep-vs-gentle comparison).
 - Delivered v1: 41.2 s, 1080x1920 30 fps, 28.6 MB, -14.3 LUFS, -2.3 dBTP. Cover t=9.3 s (PAUSE & GUESS).
+- Style, visuals and render checkpoints posted 2026-12-04 with review passed (notes), cover, caption, 5 hashtags -> approved (next_step null). Nothing queued or posted from here.
