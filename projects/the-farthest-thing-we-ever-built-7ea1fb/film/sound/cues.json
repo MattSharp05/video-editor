@@ -1,0 +1,127 @@
+[
+ {
+  "t": 0.0,
+  "note": "open on Voyager, drifting",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 0.5,
+  "note": "a signal ring leaves the dish",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 2.3,
+  "note": "a signal ring leaves the dish",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 5.15,
+  "note": "cut: probe -> the solar system",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 6.62,
+  "note": "passes Jupiter",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 7.42,
+  "note": "passes Saturn",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 8.12,
+  "note": "climbs away, the camera pulls back",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 10.52,
+  "note": "pierces the edge of the bubble",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 12.26,
+  "note": "cut: behind the dish",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 12.66,
+  "note": "the faint radio, feed glowing",
+  "src": "radio-static.flac"
+ },
+ {
+  "t": 15.14,
+  "note": "cut: wide, Voyager to Earth",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 16.58,
+  "note": "the pulse leaves Voyager",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 17.03,
+  "note": "the clock counts hours",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 17.48,
+  "note": "the clock counts hours",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 17.93,
+  "note": "the clock counts hours",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 18.37,
+  "note": "the clock counts hours",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 18.82,
+  "note": "the clock counts hours",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 19.22,
+  "note": "the pulse reaches Earth: 24 h",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 20.06,
+  "note": "cut: the golden record",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 20.96,
+  "note": "light sweeps the record",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 23.29,
+  "note": "RAIN chip (syn: rain hiss)",
+  "src": "syn:pink"
+ },
+ {
+  "t": 23.82,
+  "note": "HEARTBEAT chip, beat 1",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 24.14,
+  "note": "HEARTBEAT chip, beat 2",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 24.98,
+  "note": "HELLO x 55 chip",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.16,
+  "note": "pull back: Voyager drifts off into the stars",
+  "src": "whoosh-deep.flac"
+ }
+]
