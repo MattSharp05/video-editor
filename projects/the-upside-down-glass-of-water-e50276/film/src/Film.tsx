@@ -97,7 +97,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </Finish>
 
       {s === 'hook' && <>
-        <Tag t={t} p={V(0, AXY, 0.03)} o={ramp(t, 0.3, 0.7)} text="FULL OF WATER" color={BLUE} dx={-200} dy={-380} />
+        <Tag t={t} p={V(0, AXY, 0.03)} o={ramp(t, 0.3, 0.7)} text="FULL OF WATER" color={BLUE} dx={40} dy={-400} size={40} />
         <Card o={ramp(t, 1.4, 1.8)} text="DOES IT POUR OUT?" color={GOLD} y={1560} size={60} />
       </>}
       {s === 'set' && <>
