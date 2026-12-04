@@ -1,0 +1,42 @@
+[
+ {
+  "id": "l1",
+  "text": "A snail climbs three, slips two. When does it escape?"
+ },
+ {
+  "id": "l2",
+  "text": "It sits at the bottom of a ten meter well."
+ },
+ {
+  "id": "l3",
+  "text": "Each day it climbs three meters. Each night it slides back two."
+ },
+ {
+  "id": "l4",
+  "text": "How many days until it gets out? Pause and guess."
+ },
+ {
+  "id": "l5",
+  "text": "Most people say ten, because three up and two down is one meter a day."
+ },
+ {
+  "id": "l6",
+  "text": "Let's count. After seven days and seven nights, it's at seven meters."
+ },
+ {
+  "id": "l7",
+  "text": "On day eight, it climbs three meters, from seven to ten."
+ },
+ {
+  "id": "l8",
+  "text": "It's out before night comes, so it never slips back."
+ },
+ {
+  "id": "l9",
+  "text": "Eight days, not ten."
+ },
+ {
+  "id": "l10",
+  "text": "What was your guess?"
+ }
+]

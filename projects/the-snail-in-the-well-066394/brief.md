@@ -42,3 +42,20 @@ Hook: "A snail climbs 3, slips 2. When does it escape?"
 - script step: `video-script/SKILL.md` (Script + checklist), `references/explainers.md`, `references/hooks.json`,
   `check_script.py` (hooks: 0 flags; script: 0 flags after retiming), `moon-tides-01/readability.py` (grade 1.1).
   Claims are counting arithmetic, checked in the session; no fresh-agent source check (no external source involved).
+- style step: `animated-video/SKILL.md`, `references/direct.md`, `references/motion-principles.md`, `styles/README.md`,
+  `styles/motion-graphics/README.md`, `references/ai-voiceover.md`, `references/remotion-pipeline.md`,
+  `templates/parts/README.md` (captions part). Brainstorm ran in a fresh agent (ideas folded in: sun/moon rhythm,
+  sawtooth chart for the net +1, the night slide that finds an empty well). Picker agent skipped: one-session
+  routine run; picks made in this session from the brainstorm's own shortlist. Reference Reels not watched:
+  Instagram answered 429; used the planner's notes on them.
+
+## Look (style step, 2026-12-04)
+- Motion graphics in SVG (`film/src/Film.tsx`), one stage: a stone well in cross-section (10 m = 72 px), ruler 0-10
+  on its left wall, a height chart (days across, metres up, sharing the ruler) on the left, sky above the grass line.
+- Colour: amber-gold = the snail and every climb (day); violet = every slide (night); grey = the wrong answer (10).
+- Type Hanken Grotesk 800/900. Captions at the top, key word on a filled amber tag (the routine references box the key
+  word; Matthew's general rule says "no boxes": the tag is a fill, not an outline; flag if he wants the old look).
+- Camera: close on the snail for the hook, pulls back to the whole well on "ten meter well", pushes toward the rim
+  for day 8, eases down for the payoff.
+- VO: r3-m02, 10 lines cloned (`vo/raw/`), assembled with a 2.1 s guess hold (`vo/assemble.py`); transcript matched
+  the script (whisper's "10" written back as "ten").
