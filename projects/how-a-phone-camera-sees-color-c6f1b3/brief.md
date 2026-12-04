@@ -57,3 +57,4 @@ post_at 2026-12-04 08:00 UTC, approval auto, STEP=all, one session). Account @st
   (the photo: ripple and gold sweep over a slow camera move). Open note, not fixed.
 - Delivered v2: 37.066667 s, 1080x1920 30 fps, 37 MB, -14.2 LUFS, -2.2 dBTP. Cover t=0.6 s (hook, apple
   photo, "Your camera is colorblind."). Caption in caption.md. Nothing queued or posted from here.
+- Style, visuals and render checkpoints posted 2026-12-04 (render with review passed + 3 notes, cover, caption, 6 hashtags) -> approved (next_step null).
