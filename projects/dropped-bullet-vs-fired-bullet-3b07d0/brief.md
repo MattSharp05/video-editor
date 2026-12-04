@@ -41,3 +41,21 @@ with both resting, PERFECT TIE (WITHOUT AIR). Bullets drawn 2x real size (60 mm)
   kilometer", l08 air makes the fired one land ~40 ms later), style, visuals posted (all auto-approved).
 - VO: r3-m02 cloned per line (vo/l01..l08.wav, vo/assemble.py -> vo/vo.wav, 36.5 s), aligned; "900" split to
   "nine hundred" in words.json.
+- Step 6: references/review.md (before every full render, motion, temporal checks, mute test, partial re-render).
+
+## Checks
+- Stills boards (3 rounds, self-read): fixed the close-up framing, bullet lathe profile, lamp posts on the set, panel
+  framing (bullet in the left third), labels in the caption band, a camera drift that pushed the bullets off panel.
+- Mute test, stills pass (fresh judge, 0.5 s stills, captions off): recovered the tie on one frame, gravity the same
+  for both with a separate sideways speed, the matching height read-outs, 0.55 s / ~500 m, air making it ~0.04 s
+  later. Missed / broken -> fixed: the medium and freeze shots had the bullets under the caption band (cameras
+  reframed); the fired bullet was drawn back at the muzzle after firing (two "lamps" in the freeze: position bug);
+  the dropped bullet's glow read as a lamp (glow off in shot a, tags "BULLET 1: FIRED" / "BULLET 2: DROPPED");
+  "180 m downrange" unexplained ("MEANWHILE THE FIRED ONE IS 180 m AWAY"); "DROPPED" highlight unclear ("MOST COMMON
+  PICK"); range shot streak unlabelled (FIRED tag); gravity arrow and 500 board leaving the panel.
+- Motion check (quarter-scale preview vs bar s3-taipei-damper): movers median 6 vs 21; holds 30-32 s (end split, both
+  resting). Fixed before the full render: dust motes in the lamp light (world-fixed, so the chase panel streams through
+  them), muzzle smoke aging in the slow motion, and the ending made an event: a replay WITH air (the fired one lands a
+  blink later, lag scaled to the replay's slow motion) then a rewind and a replay WITHOUT air landing both on "tie".
+  Bullets stay small at panel scale (2x real, gold glow), which keeps the mover count below the bar; left as is.
+- v1 full render stopped after 2 chunks (superseded by the motion fixes); v2 rendering.

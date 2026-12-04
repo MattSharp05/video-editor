@@ -7,7 +7,7 @@ import {Captions} from './kit/captions';
 import {SANS} from './kit/fonts';
 import {Scene} from './Scene';
 import {WORDS, FPS} from './lib';
-import {T, DUR_S, AMBER, GOLD, WHITE, H, TL, ramp, tauAt, yAt, xFired, DROP_X, DROP_Z, shot} from './timeline';
+import {T, DUR_S, AMBER, GOLD, WHITE, H, TL, ramp, tauF, tauD, yAt, xFired, AIR_B, AIR_LAG, DROP_X, DROP_Z, shot} from './timeline';
 import {project, View} from './cam';
 
 export {FPS};
@@ -50,7 +50,7 @@ const Choices: React.FC<{t: number}> = ({t}) => {
       background: win && ans > 0 ? `rgba(255,200,97,${0.92 * ans})` : crowd && lots > 0 ? `rgba(242,230,216,${0.2 * lots})` : 'rgba(8,7,6,0.72)',
       color: win && ans > 0.5 ? '#1a1206' : (ans > 0 && !win ? '#77736d' : WHITE),
       border: `2px solid ${win && ans > 0 ? GOLD : crowd && lots > 0.5 ? WHITE : 'rgba(255,210,122,0.45)'}`, boxShadow: win && ans > 0 ? `0 0 ${40 * ans}px ${GOLD}aa` : 'none',
-      textDecoration: ans > 0.5 && !win ? 'line-through' : 'none'}}>{label}</div>
+      textDecoration: ans > 0.5 && !win ? 'line-through' : 'none'}}>{label}{crowd && lots > 0.01 && <div style={{font: `700 24px ${SANS}`, letterSpacing: 2, opacity: lots, color: WHITE}}>MOST COMMON PICK</div>}</div>
   );
   return (
     <div style={{position: 'absolute', ...(split ? {right: 50, top: 960, transform: 'translateY(-50%)'} : {left: 0, right: 0, top: 1380}),
@@ -96,7 +96,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const fr = useCurrentFrame(), t = fr / FPS;
   const s = shot(t), splitLike = s === 'split' || s === 'end';
   const fade = ramp(t, DUR_S - 0.6, DUR_S);
-  const tau = tauAt(t), y = yAt(tau), xf = xFired(tau);
+  const tau = tauF(t), y = yAt(tau), yd = yAt(tauD(t)), xf = xFired(tau);
   const fired = t >= T.fire;
   // shot a overlays
   const tagsA = ramp(t, 0.2, 0.6) * (1 - ramp(t, T.fire + 0.6, T.fire + 1.0));
@@ -104,7 +104,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const mz = project(t, V(0.0, H, 0), 'main'), db = project(t, V(DROP_X, H, DROP_Z), 'main');
   const floorD = project(t, V(DROP_X + 0.07, 0, DROP_Z), 'main'), topD = project(t, V(DROP_X + 0.07, H, DROP_Z), 'main');
   // split overlays: the bullets' screen rows (identical in both panels by construction)
-  const pt = project(t, V(xf, y, 0), 'top'), pb = project(t, V(DROP_X, y, DROP_Z), 'bot');
+  const pt = project(t, V(xf, y, 0), 'top'), pb = project(t, V(DROP_X, yd, DROP_Z), 'bot');
   const gravO = ramp(t, T.gravity + 0.3, T.gravity + 0.6) * (1 - ramp(t, T.look - 0.4, T.look - 0.2));
   const levelO = ramp(t, T.look + 0.2, T.look + 0.5) * (1 - ramp(t, T.half - 0.2, T.half));
   const sameO = ramp(t, T.land - 0.03, T.land + 0.2) * (1 - ramp(t, T.gravity - 0.4, T.gravity - 0.1));
@@ -120,8 +120,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </Finish>
 
       {s === 'a' && <>
-        <Tag t={t} p={V(0.0, H, 0)} o={tagsA} text="FIRED" color={WHITE} dx={-20} dy={170} />
-        <Tag t={t} p={V(DROP_X, H - 0.01, DROP_Z)} o={tagsA * (fired ? 1 - ramp(t, T.fire, T.fire + 0.3) : 1)} text="DROPPED" color={WHITE} dx={-40} dy={300} />
+        <Tag t={t} p={V(0.0, H, 0)} o={tagsA} text="BULLET 1: FIRED" color={WHITE} dx={40} dy={170} />
+        <Tag t={t} p={V(DROP_X, H - 0.01, DROP_Z)} o={tagsA * (fired ? 1 - ramp(t, T.fire, T.fire + 0.3) : 1)} text="BULLET 2: DROPPED" color={WHITE} dx={-40} dy={300} />
         {heightO > 0.01 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: heightO}}>
           <line x1={mz.x} y1={mz.y} x2={db.x} y2={db.y} stroke={GOLD} strokeWidth={5} strokeDasharray="14 10" style={{filter: `drop-shadow(0 0 6px ${GOLD})`}} />
           <line x1={floorD.x + 40} y1={floorD.y} x2={topD.x + 40} y2={topD.y} stroke={GOLD} strokeWidth={6} />
@@ -132,16 +132,16 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Card o={heightO * (1 - ramp(t, T.fire - 0.25, T.fire))} text="SAME HEIGHT · SAME MOMENT" color={GOLD} y={1560} />
         <Card o={ramp(t, T.fire, T.fire + 0.2) * (1 - ramp(t, T.pause - 0.3, T.pause))} text="FIRED: ~900 m/s →" color={GOLD} y={1560} />
         <Card o={ramp(t, T.falls, T.falls + 0.25) * (1 - ramp(t, T.pause - 0.3, T.pause))} text="DROPPED: JUST FALLS ↓" color={WHITE} y={1680} />
-        <Card o={ramp(t, T.pause, T.pause + 0.2) * (1 - ramp(t, T.split - 0.2, T.split))} text={`FIRED ONE: ${Math.round(xFired(tau))} m DOWNRANGE`} color={WHITE} y={1700} size={38} />
+        <Card o={ramp(t, T.pause, T.pause + 0.2) * (1 - ramp(t, T.split - 0.2, T.split))} text={`MEANWHILE THE FIRED ONE IS ${Math.round(xFired(tau))} m AWAY`} color={WHITE} y={1700} size={38} />
       </>}
 
       {splitLike && <>
-        <Tag t={t} p={V(xf, y, 0)} view="top" o={(1 - ramp(t, T.tie - 0.2, T.tie)) * (1 - gravO)} text={s === 'end' ? 'FIRED · ~500 m away' : 'FIRED'} color={WHITE} dx={110} dy={-30} size={44} />
-        <Tag t={t} p={V(DROP_X, y, DROP_Z)} view="bot" o={1} text="DROPPED" color={WHITE} dx={110} dy={-30} size={44} />
+        <Tag t={t} p={V(xf, y, 0)} view="top" o={(1 - ramp(t, T.tie - 0.2, T.tie)) * (1 - gravO)} text="FIRED" color={WHITE} dx={110} dy={-30} size={44} />
+        <Tag t={t} p={V(DROP_X, yd, DROP_Z)} view="bot" o={1} text="DROPPED" color={WHITE} dx={110} dy={-30} size={44} />
         <Card o={sameO} text="SAME FRAME" color={GOLD} y={1180} x={420} />
         {/* gravity: the same gold arrow on both; the fired one also has its sideways speed */}
-        <Arrow x={pt.x} y={pt.y} dx={0} dy={150} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={130} />
-        <Arrow x={pb.x} y={pb.y + 960} dx={0} dy={150} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={130} />
+        <Arrow x={pt.x} y={pt.y} dx={0} dy={Math.max(20, Math.min(150, 880 - pt.y))} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={40} />
+        <Arrow x={pb.x} y={pb.y + 960} dx={0} dy={Math.max(20, Math.min(150, 880 - pb.y))} o={gravO} color={GOLD} label="GRAVITY" lx={30} ly={40} />
         <Arrow x={pt.x + 40} y={pt.y} dx={260} dy={0} o={ramp(t, T.sideways, T.sideways + 0.3) * gravO} color={WHITE} label="SIDEWAYS: ~900 m/s" lx={40} ly={50} />
         {/* the level line: same row in both panels, with the same height readout */}
         {levelO > 0.01 && [pt.y, pb.y + 960].map((yy, i) => (
@@ -151,8 +151,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           </React.Fragment>))}
         <Card o={levelO * ramp(t, T.look + 0.8, T.look + 1.1)} text="SAME HEIGHT, EVERY MOMENT" color={GOLD} y={960} />
         {s === 'end' && <>
-          <Card o={ramp(t, T.blink - 0.1, T.blink + 0.2) * (1 - ramp(t, T.tie - 0.3, T.tie))} text="WITH AIR: FIRED ONE ~0.04 s LATER" color={WHITE} y={960} size={38} />
-          <div style={{position: 'absolute', left: 540, top: 960, transform: `translate(-50%,-50%) scale(${0.88 + 0.12 * ramp(t, T.tie - 0.1, T.tie + 0.35)})`,
+          <Card o={ramp(t, T.air + 0.2, T.air + 0.5) * (1 - ramp(t, T.without - 0.3, T.without - 0.1))} text={t < AIR_B + AIR_LAG ? 'REPLAY WITH AIR' : 'WITH AIR: FIRED ONE ~0.04 s LATER'} color={WHITE} y={1250} size={38} />
+          <Card o={ramp(t, T.without - 0.1, T.without + 0.2) * (1 - ramp(t, T.tie - 0.3, T.tie - 0.1))} text="REPLAY WITHOUT AIR" color={GOLD} y={1250} size={38} />
+          <div style={{position: 'absolute', left: 540, top: 1250, transform: `translate(-50%,-50%) scale(${0.88 + 0.12 * ramp(t, T.tie - 0.1, T.tie + 0.35)})`,
             opacity: ramp(t, T.tie - 0.1, T.tie + 0.25), textAlign: 'center', padding: '24px 50px', borderRadius: 30, background: 'rgba(8,7,6,0.75)', border: `3px solid ${GOLD}aa`}}>
             <div style={{font: `800 104px ${SANS}`, color: AMBER, letterSpacing: -1, textShadow: `0 0 40px ${AMBER}66`, lineHeight: 1.0}}>PERFECT TIE</div>
             <div style={{font: `800 40px ${SANS}`, color: WHITE, letterSpacing: 4, marginTop: 10}}>WITHOUT AIR</div>
@@ -163,6 +164,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {s === 'range' && <>
         <Tag t={t} p={V(500, 2.0, -2.3)} o={ramp(t, T.km - 0.1, T.km + 0.25)} text="~500 m (NO AIR)" color={GOLD} dx={-40} dy={-200} />
         <Tag t={t} p={V(DROP_X, y, DROP_Z)} o={ramp(t, T.half + 0.2, T.half + 0.5)} text="DROPPED" color={WHITE} dx={60} dy={-160} />
+        <Tag t={t} p={V(xf, y, 0)} o={ramp(t, T.half + 0.7, T.half + 0.9) * (1 - ramp(t, T.km - 0.3, T.km))} text="FIRED" color={GOLD} dx={60} dy={-120} />
         <Card o={ramp(t, T.half + 0.2, T.half + 0.5)} text={`${tau.toFixed(2)} s`} color={GOLD} y={1650} size={64} />
         <Card o={ramp(t, T.still + 0.1, T.still + 0.3)} text="BOTH LAND AT 0.55 s" color={GOLD} y={1780} size={44} />
       </>}

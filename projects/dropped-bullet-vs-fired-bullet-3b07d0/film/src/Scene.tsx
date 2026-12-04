@@ -8,11 +8,10 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {random} from 'remotion';
 import {camAt, View} from './cam';
-import {T, H, TL, ramp, tauAt, yAt, xFired, DROP_X, DROP_Z, shot} from './timeline';
+import {T, H, TL, ramp, tauF, tauD, yAt, xFired, DROP_X, DROP_Z, shot, LANDS_D, LANDS_F} from './timeline';
 
 const rnd = (k: string) => random(k);
 const BL = 0.06, BR = 0.0078;                              // bullet length and radius (2x real)
-export const LANDS = () => [T.land, T.look - 0.6, T.half - 0.35, T.still + 0.1];
 const grainTex = (base: number, spread: number, size = 512, seed = 'g') => {
   const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d')!; const d = g.createImageData(size, size);
   for (let i = 0; i < size * size; i++) { const v = base + (rnd(`${seed}${i}`) - 0.5) * spread; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
@@ -73,7 +72,12 @@ export const Scene: React.FC<{t: number; view: View}> = ({t, view}) => {
     const key = new THREE.DirectionalLight('#fff3e2', 2.4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, {left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20}); key.shadow.bias = -0.0004;
     const rim = new THREE.DirectionalLight('#FFB347', 2.6);
-    return {key, rim, env, copper, steel, dark, goldM, floorM, berm, bermM, lampM, glowM, lampGlowM, ghostM, trailM, ringM, shadowM, boards, stars, sparks, bGeo: bulletGeo()};
+    const NM = 500, mo = Array.from({length: NM}, (_, i) => ({x: rnd(`mx${i}`) * 14, y: 0.1 + rnd(`my${i}`) * 3, z: -3.5 + rnd(`mz${i}`) * 7, ph: rnd(`mp${i}`) * 6.28}));
+    const motes = new THREE.BufferGeometry(); motes.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NM * 3), 3));
+    const smokeM = new THREE.SpriteMaterial({map: glow, color: '#9a8f84', transparent: true, depthWrite: false});
+    const smoke = Array.from({length: 10}, (_, i) => ({vx: 0.15 + rnd(`sx${i}`) * 0.5, vy: 0.04 + rnd(`sy${i}`) * 0.12, vz: (rnd(`sz${i}`) - 0.5) * 0.2, s: 0.06 + rnd(`ss${i}`) * 0.08}));
+    const glowF = glowM.clone(), glowD = glowM.clone(), glowL = [glowM.clone(), glowM.clone()], ringL = [ringM.clone(), ringM.clone()], sparkL = [trailM.clone(), trailM.clone()];
+    return {glowF, glowD, glowL, ringL, sparkL, mo, motes, smokeM, smoke, key, rim, env, copper, steel, dark, goldM, floorM, berm, bermM, lampM, glowM, lampGlowM, ghostM, trailM, ringM, shadowM, boards, stars, sparks, bGeo: bulletGeo()};
   }, [gl]);
 
   const s = shot(t);
@@ -84,25 +88,30 @@ export const Scene: React.FC<{t: number; view: View}> = ({t, view}) => {
   scene.background = new THREE.Color('#05070c');
   scene.fog = new THREE.Fog('#070a12', s === 'range' ? 60 : 25, s === 'range' ? 1100 : 260);
 
-  const tau = tauAt(t), y = yAt(tau), xf = xFired(tau);
+  const tau = tauF(t), td = tauD(t), y = yAt(tau), yd = yAt(td), xf = xFired(tau);
   const focusX = view === 'top' ? xf : 0;
   const fireFlash = s === 'a' ? Math.max(0, 1 - (t - T.fire) / 0.35) * (t >= T.fire ? 1 : 0) : 0;
-  const firedOnStage = s === 'a' ? t < T.fire : true;   // before firing the bullet sits in the muzzle
-  // landing burst: the latest landing at or before t, while both rest on the ground
-  const L = LANDS().filter((x) => x <= t + 1e-6).pop();
-  const since = L !== undefined && tau >= TL - 1e-4 ? t - L : -1;
+    // landing burst: the latest landing at or before t, while both rest on the ground
+  const sinceOf = (lands: number[], tb: number) => { const L = lands.filter((x) => x <= t + 1e-6).pop(); return L !== undefined && tb >= TL - 1e-4 ? t - L : -1; };
+  const sinces = [sinceOf(LANDS_F(), tau), sinceOf(LANDS_D(), td)];
+  // muzzle smoke: ages in the film's slow motion, frozen with the freeze
+  const smokeAge = s === 'a' && t >= T.fire ? Math.min(t, T.pause) - T.fire : -1;
   const ghostO = view !== 'main' ? ramp(t, T.look + 0.2, T.look + 0.5) * (1 - ramp(t, T.half - 0.2, T.half)) : 0;
-  const ghosts = [0.1, 0.2, 0.3, 0.4, 0.5].filter((g) => g <= tau);
+  const ghosts = [0.1, 0.2, 0.3, 0.4, 0.5].filter((g) => g <= td);
   // the fired bullet's trail: a short tracer streak, or (crane view) the whole path drawn so far
   const trailFrom = s === 'range' ? 0 : Math.max(0, tau - 0.012);
   const trailPts = Array.from({length: 24}, (_, i) => { const u = trailFrom + (tau - trailFrom) * i / 23; return new THREE.Vector3(xFired(u), yAt(u), 0); });
   const showTrail = tau > 0.002 && tau < TL + 1 && (s === 'range' || (tau < TL - 1e-4 && s !== 'end'));
   const trailR = s === 'range' ? 0.05 : 0.0035;
   const glowScale = (p: THREE.Vector3, k: number) => Math.max(0.05, p.distanceTo(pos) * k);
-  const fp = new THREE.Vector3(firedOnStage ? xf : 0, y, 0), dp = new THREE.Vector3(DROP_X, y, DROP_Z);
+  const fp = new THREE.Vector3(xf, y, 0), dp = new THREE.Vector3(DROP_X, yd, DROP_Z);
   const glowK = view === 'main' ? (s === 'range' ? 0.03 : 0.012) : 0.035;
   R.key.position.set(focusX - 3, 6, 5); R.key.target.position.set(focusX, 0, 0); R.key.target.updateMatrixWorld();
   R.rim.position.set(focusX + 4, 2.5, -4); R.rim.target.position.set(focusX, 1, 0); R.rim.target.updateMatrixWorld();
+  { const a = R.motes.attributes.position as THREE.BufferAttribute, c0 = (s === 'range' ? -2 : focusX) - 7;
+    R.mo.forEach((m, i) => { const x = c0 + ((((m.x + 0.08 * t - c0) % 14) + 14) % 14);
+      a.setXYZ(i, x, m.y + 0.05 * Math.sin(t * 0.7 + m.ph), m.z + 0.05 * Math.cos(t * 0.5 + m.ph)); });
+    a.needsUpdate = true; }
   const lampXs = Array.from({length: 48}, (_, i) => -37.5 + i * 25).filter((x) => Math.abs(x - focusX) < 280 || s === 'range');
 
   return (
@@ -127,8 +136,8 @@ export const Scene: React.FC<{t: number; view: View}> = ({t, view}) => {
       {/* distance boards */}
       {R.boards.map(({d, m}) => (
         <group key={d} position={[d, 0, -2.3]}>
-          <mesh material={m} position={[0, 1.4, 0]}><planeGeometry args={[1.6, 1.0]} /></mesh>
-          {[-0.6, 0.6].map((dx) => <mesh key={dx} material={R.dark} position={[dx, 0.45, -0.02]}><boxGeometry args={[0.06, 0.9, 0.06]} /></mesh>)}
+          <mesh material={m} position={[0, 0.95, 0]}><planeGeometry args={[1.6, 1.0]} /></mesh>
+          {[-0.6, 0.6].map((dx) => <mesh key={dx} material={R.dark} position={[dx, 0.25, -0.02]}><boxGeometry args={[0.06, 0.5, 0.06]} /></mesh>)}
           {s === 'range' && <sprite material={R.lampGlowM} position={[0, 1.4, 0.4]} scale={[14, 10, 1]} />}
         </group>))}
       {/* the test barrel on its stand */}
@@ -150,11 +159,11 @@ export const Scene: React.FC<{t: number; view: View}> = ({t, view}) => {
         <mesh material={R.steel} position={[DROP_X, H + BR + 0.06, DROP_Z]}><cylinderGeometry args={[0.003, 0.003, 0.08, 6]} /></mesh>
       </group>
       {/* the two bullets */}
-      <mesh geometry={R.bGeo} material={R.copper} castShadow position={[fp.x + (firedOnStage && s === 'a' && t < T.fire ? -0.035 : 0), fp.y, 0]} />
+      <mesh geometry={R.bGeo} material={R.copper} castShadow position={[fp.x + (s === 'a' && t < T.fire ? -0.04 : 0), fp.y, 0]} />
       <mesh geometry={R.bGeo} material={R.copper} castShadow position={dp.toArray()} />
       {/* glows mark each bullet at any distance; contact shadows read the height */}
-      <sprite material={R.glowM} position={fp.toArray()} scale={Array(3).fill(glowScale(fp, glowK)) as [number, number, number]} material-opacity={s === 'a' && t < T.fire ? 0.25 : 0.95} />
-      <sprite material={R.glowM} position={dp.toArray()} scale={Array(3).fill(glowScale(dp, glowK)) as [number, number, number]} material-opacity={s === 'a' && t < T.fire ? 0.25 : 0.95} />
+      <sprite material={R.glowF} position={fp.toArray()} scale={Array(3).fill(glowScale(fp, glowK)) as [number, number, number]} material-opacity={s === 'a' ? (t < T.fire ? 0 : 0.45) : 0.95} />
+      <sprite material={R.glowD} position={dp.toArray()} scale={Array(3).fill(glowScale(dp, glowK)) as [number, number, number]} material-opacity={s === 'a' ? 0 : 0.95} />
       {[fp, dp].map((p, i) => <mesh key={i} material={R.shadowM} material-opacity={0.55 * (1 - 0.6 * p.y / H)} position={[p.x, 0.006, p.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[1 + p.y * 1.5, 0.45 + p.y * 0.5, 1]}><circleGeometry args={[0.045, 24]} /></mesh>)}
       {showTrail && <mesh material={R.trailM}><tubeGeometry args={[new THREE.CatmullRomCurve3(trailPts), 48, trailR, 6, false]} /></mesh>}
       {/* ghosts every 0.1 s of fall (both panels, the "same height" replay) */}
@@ -163,20 +172,24 @@ export const Scene: React.FC<{t: number; view: View}> = ({t, view}) => {
           <mesh geometry={R.bGeo} material={R.ghostM} material-opacity={0.45 * ghostO} position={[xFired(g), yAt(g), 0]} />
           <mesh geometry={R.bGeo} material={R.ghostM} material-opacity={0.45 * ghostO} position={[DROP_X, yAt(g), DROP_Z]} />
         </group>))}
+      <points geometry={R.motes}><pointsMaterial color="#FFD9A0" size={view === 'main' ? 3 : 2.4} sizeAttenuation={false} transparent opacity={0.45} depthWrite={false} blending={THREE.AdditiveBlending} /></points>
+      {smokeAge > 0 && R.smoke.map((p, i) => { const a = smokeAge * 0.9;
+        return <sprite key={i} material={R.smokeM} material-opacity={0.22 * Math.max(0, 1 - a / 6)} position={[0.05 + p.vx * a, H + p.vy * a, p.vz * a]} scale={[p.s + 0.12 * a, p.s + 0.12 * a, 1]} />; })}
       {/* muzzle flash */}
       {fireFlash > 0.01 && <group position={[0.03, H, 0]}>
         <sprite material={R.glowM} scale={[0.5 * fireFlash + 0.1, 0.32 * fireFlash + 0.08, 1]} position={[0.08, 0, 0]} />
         <mesh rotation={[0, 0, -Math.PI / 2]} position={[0.09, 0, 0]} material={R.trailM} material-opacity={fireFlash}><coneGeometry args={[0.05 * fireFlash, 0.18, 16, 1, true]} /></mesh>
       </group>}
       {/* landing: a gold ring and sparks at each bullet, same frame */}
-      {since >= 0 && since < 0.9 && [new THREE.Vector3(xf, 0, 0), new THREE.Vector3(DROP_X, 0, DROP_Z)].map((p, i) => {
+      {[new THREE.Vector3(xf, 0, 0), new THREE.Vector3(DROP_X, 0, DROP_Z)].map((p, i) => {
+        const since = sinces[i]; if (since < 0 || since >= 0.9) return null;
         const k = since / 0.9, big = view === 'main' && s === 'range' ? (i === 0 ? 30 : 1) : 1;
         return (
           <group key={i} position={[p.x, 0.01, p.z]}>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} material={R.ringM} material-opacity={1 - k} scale={[big * (0.05 + 0.4 * k), big * (0.05 + 0.4 * k), 1]}><ringGeometry args={[0.8, 1, 48]} /></mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} material={R.ringL[i]} material-opacity={1 - k} scale={[big * (0.05 + 0.4 * k), big * (0.05 + 0.4 * k), 1]}><ringGeometry args={[0.8, 1, 48]} /></mesh>
             {R.sparks.map((sp, j) => { const d = since * 0.6, yy = sp.up * d - 2.5 * d * d; if (yy < 0) return null;
-              return <mesh key={j} material={R.trailM} material-opacity={1 - k} position={[Math.cos(sp.a) * sp.s * d * big, yy * big, Math.sin(sp.a) * sp.s * d * big]} scale={[big, big, big]}><sphereGeometry args={[0.0035, 6, 4]} /></mesh>; })}
-            <sprite material={R.glowM} material-opacity={1 - k} scale={[big * 0.25 * (1 - k * 0.5), big * 0.25 * (1 - k * 0.5), 1]} position={[0, 0.02, 0]} />
+              return <mesh key={j} material={R.sparkL[i]} material-opacity={1 - k} position={[Math.cos(sp.a) * sp.s * d * big, yy * big, Math.sin(sp.a) * sp.s * d * big]} scale={[big, big, big]}><sphereGeometry args={[0.0035, 6, 4]} /></mesh>; })}
+            <sprite material={R.glowL[i]} material-opacity={1 - k} scale={[big * 0.25 * (1 - k * 0.5), big * 0.25 * (1 - k * 0.5), 1]} position={[0, 0.02, 0]} />
           </group>);
       })}
     </>

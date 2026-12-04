@@ -16,7 +16,8 @@ MUSIC = f'{HERE}/work/StayTheCourse.mp3'   # incompetech.com source_url from the
 MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 6.0
 STEM = len(sys.argv) > 2
 B = dict(fire=cue('flies out') + 0.05, pause=cue('Pause'), split=cue('But they hit') - 0.1, land=cue('ground together') + 0.3,
-         gravity=cue('Gravity pulls'), look=cue('Look'), half=cue('In about half') - 0.1, still=cue('still lands'), air=cue('Real air') - 0.1, tie=cue('perfect tie'))
+         gravity=cue('Gravity pulls'), look=cue('Look'), half=cue('In about half') - 0.1, still=cue('still lands'), air=cue('Real air') - 0.1, blink=cue('a blink later'), without=cue('Without air'), tie=cue('perfect tie'))
+TL = (2 * 1.5 / 9.81) ** 0.5; AIR_A = B['air'] + 0.5; AIR_B = B['blink'] + 0.1; AIR_LAG = 0.04 * (AIR_B - AIR_A) / TL
 lo = lambda f: f'lowpass=f={f}'
 hi = lambda f: f'highpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
@@ -36,6 +37,10 @@ CUES = [
  (B['half'] - WP, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.8)}', -30, 'CUT to the crane view'),
  (B['still'] + 0.08, f'{L}/impact-deep.flac', f'{lo(1000)},{pitch(0.85)}', -25, 'both land, 500 m apart'),
  (B['air'] - WP, f'{L}/whoosh-deep.flac', f'{lo(1300)},{pitch(0.75)}', -31, 'CUT to the end split'),
+ (AIR_B - 0.02, f'{L}/pop-soft.flac', lo(2000), -28, 'with air: dropped one lands'),
+ (AIR_B + AIR_LAG - 0.02, f'{L}/pop-soft.flac', f'{lo(2200)},{pitch(1.15)}', -28, 'with air: fired one lands a blink later'),
+ (B['without'] - 0.1, f'{L}/whoosh-fast.flac', f'areverse,{lo(3000)},{pitch(0.9)}', -31, 'rewind'),
+ (B['tie'] + 0.08, f'{L}/impact-deep.flac', lo(1100), -25, 'without air: both land together'),
  (B['tie'] - 0.02, f'{L}/glass-ting.flac', f'{lo(5000)},afade=t=out:st=0.8:d=0.8', -28, 'PERFECT TIE'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', '0', '-i', MUSIC]

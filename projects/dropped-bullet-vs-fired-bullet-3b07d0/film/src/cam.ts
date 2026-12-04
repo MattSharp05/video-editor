@@ -2,9 +2,9 @@
 // 'top' (rides beside the fired bullet) and 'bot' (beside the dropped one). The panels use the same height, distance
 // and lens, so a height in metres lands on the same screen row in both: the gold level line across both is honest.
 import * as THREE from 'three';
-import {T, ramp, tauAt, xFired, DROP_X, DROP_Z, shot} from './timeline';
+import {T, ramp, tauF, xFired, DROP_X, DROP_Z, shot} from './timeline';
 export type View = 'main' | 'top' | 'bot';
-export const PANEL_FOV = 34, CAM_Y = 1.465, CAM_D = 5.48;
+export const PANEL_FOV = 34, CAM_Y = 1.346, CAM_D = 6.04;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const aim = (pos: THREE.Vector3, target: THREE.Vector3) => target.clone().sub(pos).normalize();
 // blend two (pos, dir) poses
@@ -15,7 +15,7 @@ const pose = (pos: THREE.Vector3, target: THREE.Vector3) => ({pos, dir: aim(pos,
 export const camAt = (t: number, view: View): {pos: THREE.Vector3; target: THREE.Vector3; fov: number} => {
   const s = shot(t);
   if (view !== 'main') {
-    const tau = tauAt(t), drift = -0.03 * (t - (s === 'end' ? T.air : T.split));   // slow truck: the bullet drifts right
+    const tau = tauF(t), drift = -0.03 * (t - (s === 'end' ? T.air : T.split));   // slow truck: the bullet drifts right
     const x = view === 'top' ? xFired(tau) : DROP_X, z = view === 'top' ? 0 : DROP_Z;
     const pos = v(x + 0.9 + drift, CAM_Y, z + CAM_D);   // bullet sits in the left third; labels and chips on the right
     return {pos, target: v(x + 0.9 + drift, CAM_Y, z), fov: PANEL_FOV};
@@ -27,10 +27,10 @@ export const camAt = (t: number, view: View): {pos: THREE.Vector3; target: THREE
   }
   // shot a: close on the muzzle and the hanging bullet, back to show the 1.5 m height, then orbit behind on the freeze
   const close = pose(v(0.17 - 0.03 * ramp(t, 0, T.same), 1.58, 1.38 - 0.12 * ramp(t, 0, T.same)), v(0.15, 1.46, 0.1));
-  const medium = pose(v(0.75 + 0.04 * (t - T.same), 1.15, 3.6), v(0.25, 0.85, 0.1));
-  const behind = pose(v(-1.4, 1.5, 0.62), v(40, 1.0, -0.3));
+  const medium = pose(v(0.7 + 0.04 * (t - T.same), 1.12, 5.0), v(0.2, 1.0, 0.1));   // 1.5 m at ~38 % of the frame, floor at ~85 %
+  const behind = pose(v(1.15, 1.38, 1.55), v(0.22, 1.18, 0.2));   // freeze: a slow orbit in to the dropped bullet, mid-fall
   let p = mix(close, medium, ramp(t, T.same - 0.1, T.same + 1.1));
-  p = mix(p, behind, ramp(t, T.pause - 0.1, T.split - 0.3));
+  p = mix(p, behind, ramp(t, T.pause - 0.1, T.split - 0.2));
   return {pos: p.pos, target: p.pos.clone().add(p.dir), fov: 36};
 };
 const cam = new THREE.PerspectiveCamera(36, 1, 0.01, 2000);

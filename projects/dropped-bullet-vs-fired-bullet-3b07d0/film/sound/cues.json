@@ -70,6 +70,26 @@
   "src": "whoosh-deep.flac"
  },
  {
+  "t": 32.46,
+  "note": "with air: dropped one lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 32.68,
+  "note": "with air: fired one lands a blink later",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 33.52,
+  "note": "rewind",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 34.42,
+  "note": "without air: both land together",
+  "src": "impact-deep.flac"
+ },
+ {
   "t": 34.32,
   "note": "PERFECT TIE",
   "src": "glass-ting.flac"
