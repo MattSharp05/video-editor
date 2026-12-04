@@ -13,6 +13,7 @@ const dot = canvasTex(64, 64, (x) => {
   const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   x.fillStyle = g; x.fillRect(0, 0, 64, 64);
 });
+const ring = canvasTex(128, 128, (x) => { x.strokeStyle = 'rgba(255,255,255,1)'; x.lineWidth = 4; x.beginPath(); x.arc(64, 64, 58, 0, 7); x.stroke(); });
 // Milky Way band behind everything
 const milky = canvasTex(1024, 512, (g) => {
   g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512);
@@ -272,7 +273,7 @@ export const Scene: React.FC<{t: number; tex: {day: THREE.Texture}}> = ({t, tex}
             <mesh scale={HELIOPAUSE}>
               <sphereGeometry args={[1, 96, 48]} />
               <shaderMaterial transparent depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.FrontSide}
-                uniforms={{uO: {value: (t >= T.cut3 ? 0.22 : 0.45) * ramp(camD, 60, 160)}}}
+                uniforms={{uO: {value: (t >= T.cut3 ? 0.22 : 0.75) * ramp(camD, 50, 130)}}}
                 vertexShader={`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`}
                 fragmentShader={`uniform float uO; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(vec3(0.35,0.5,1.0) * f * uO, 1.0); }`} />
             </mesh>
@@ -282,9 +283,22 @@ export const Scene: React.FC<{t: number; tex: {day: THREE.Texture}}> = ({t, tex}
           <sprite position={head} scale={[gS(t >= T.cut3 ? 70 : 90), gS(t >= T.cut3 ? 70 : 90), 1]}>
             <spriteMaterial map={dot} color={AMBER.clone().multiplyScalar(1.6)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
           </sprite>
+          {t >= T.cut3 && t < T.reach && [0, 1, 2].map((i) => { const ph = ((t - T.cut3) * 0.8 + i / 3) % 1; return (
+            <sprite key={'rg' + i} position={headAt(1)} scale={[gS(40 + 260 * ph), gS(40 + 260 * ph), 1]}>
+              <spriteMaterial map={ring} color={AMBER.clone().multiplyScalar(1.4)} transparent opacity={0.7 * (1 - ph)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </sprite>); })}
           {/* the signal: a bright pulse running home, its trail behind it */}
           {sig > 0 && sig < 1 && (
             <>
+              {Array.from({length: 26}, (_, k) => {
+                const q = Math.max(0, sig - (k + 1) * 0.008);
+                const jit = new THREE.Vector3(random(`jx${k}`) - 0.5, random(`jy${k}`) - 0.5, random(`jz${k}`) - 0.5).multiplyScalar(gS(30) * (k / 26));
+                return (
+                  <sprite key={'st' + k} position={headAt(1).lerp(earth, q).add(jit)} scale={[gS(60 * (1 - k / 30)), gS(60 * (1 - k / 30)), 1]}>
+                    <spriteMaterial map={dot} color={AMBER.clone().multiplyScalar(1.6)} transparent opacity={0.8 * (1 - k / 26)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+                  </sprite>
+                );
+              })}
               <sprite position={sigPos} scale={[gS(150), gS(150), 1]}>
                 <spriteMaterial map={dot} color={AMBER.clone().multiplyScalar(2.4)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
               </sprite>

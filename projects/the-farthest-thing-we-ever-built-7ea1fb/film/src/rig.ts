@@ -71,6 +71,7 @@ export const rigAt = (t: number): Rig => {
     const far = headAt(1);
     const mid = far.clone().multiplyScalar(0.5);
     const side = new THREE.Vector3().crossVectors(far.clone().normalize(), V(0, 1, 0)).normalize();
+    side.applyAxisAngle(V(0, 1, 0), -0.18 + 0.4 * u);
     const pos = mid.clone().add(side.multiplyScalar(-540 + 50 * u)).add(V(0, 70 - 20 * u, 0)).add(far.clone().normalize().multiplyScalar(-30 * u));
     return {shot: 'system', pos, target: mid.clone().add(V(0, -4, 0)), fov: 42, near: 1, far: 5000, cutAt: T.cut3};
   }

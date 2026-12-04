@@ -105,7 +105,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Card o={t < T.cut1 ? between(T.y1977 - 0.1, T.cut1 + 0.05, 0.3, 0.12) : 0} y={1480} color={AMBER} size={58}>LAUNCHED 1977</Card>
       <Tag at={probeAt} o={t < T.cut1 ? between(T.voyager - 0.1, T.cut1 + 0.05, 0.3, 0.12) : 0} text="VOYAGER 1" sub="NASA · 49 YEARS IN SPACE" color={AMBER} dx={-60} dy={420} />
       {/* journey */}
-      <Tag at={P(JUP)} o={jupO} text="JUPITER" sub="1979" color="#E6C9A0" dx={-90} dy={160} />
+      <Tag at={P(EARTH0)} o={sys ? between(T.cut1, T.jupiter + 0.1, 0.15, 0.25) : 0} text="EARTH" sub="START, 1977" color={BLUE} dx={80} dy={160} />
+      <Tag at={P(JUP)} o={jupO} text="JUPITER" sub="1979" color="#E6C9A0" dx={90} dy={170} />
       <Tag at={P(SAT)} o={satO} text="SATURN" sub="1980" color="#E6D3A8" dx={90} dy={170} />
       <Card o={bubbleO} y={1290} color={BLUE} size={44}>PAST THE SUN'S BUBBLE · 2012</Card>
       {counterO > 0.01 && (
