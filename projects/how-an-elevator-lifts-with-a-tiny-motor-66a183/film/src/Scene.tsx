@@ -208,7 +208,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
           <mesh material={M.plank}><boxGeometry args={[PL, 0.1, 0.6]} /></mesh>
           <mesh material={M.trim} position={[0, 0.055, 0.3]}><boxGeometry args={[PL, 0.02, 0.02]} /></mesh>
           <group position={[-PL / 2 + 0.5, 0.05, 0]} scale={0.48}><Car y={0} M={M} glow={0} t={0} people={false} /></group>
-          <group position={[PL / 2 - 0.42, 0.05 + drop, 0]} scale={0.48}><Weight M={M} plates={() => M.plateA} /></group>
+          <group position={[PL / 2 - 0.5, 0.05 + drop, 0]} scale={[1.2, 0.62, 1.4]}><Weight M={M} plates={() => M.plateA} /></group>
         </group>
         <mesh position={[0, 0.003, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[5.5, 2.2]} /><meshBasicMaterial map={shadowTex} transparent depthWrite={false} /></mesh>
         <points geometry={bokeh2} position={[-SEE.x, 0, 0]}><pointsMaterial map={dot} size={0.7} color="#7a4a14" transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} /></points>

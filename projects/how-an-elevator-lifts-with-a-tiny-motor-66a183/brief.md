@@ -30,3 +30,18 @@ Broadcast video 66a18349-0f8b-4db4-85cf-86d8cde015db, routine "Routine Test Dec2
 ## Visual language
 amber = the car and its load (the lead); steel blue = the counterweight; green = the motor's work (the difference).
 Gold = trim only.
+
+## Steps and checks (2026-12-04, one session)
+- idea, script v1 (fact-checked: l01 and l07 reworded before voicing), style, visuals posted: all auto-approved.
+- VO: r3-m02 cloned per line (say.py); 31.9 s; whisper "1" ",450" merged (fix_words.py).
+- Stills: 3 rounds (hook hid the motor under the caption band -> close on the motor from the side; seesaw tilted the
+  wrong way and cut off at the frame edge; plates washed white -> colour + emissive; people too close and white).
+- Skipped before v1 (deadline): the captionless stills mute pass and the quarter-scale motion preview. motion_check on
+  the full v1 cut: PASS (no bar: holds only).
+- Sound: film/sound/mix.py, 21 CC0 cues (6.7 per 10 s), Inspired at -1.5 dB: music stem -21.8 LUFS vs voice -11.9.
+- v1 full render (render_chunks.sh, concurrency 4, ~17 min, 939 frames), -14.2 LUFS, -2.3 dBTP, 28 MB.
+- Mute test v1 (fresh judge, caption band blacked out): followed the whole chain. Fixed for v2: seesaw balanced with an
+  empty car against a small counterweight (now larger and settles slightly toward the counterweight); 1,450 vs 1,500
+  never framed together and the car never seen rising (now one wide shot from "Now it's" to the end: both weights
+  tagged, the car rises while the motor works); MOTOR tags pointed into the caption band (wide frames the motor below
+  it); CAR label held ~1 s (now to "wheel").

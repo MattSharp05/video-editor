@@ -65,18 +65,19 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </Finish>
       {shaft && <>
         <Tag t={t} p={motor} o={win(T.motor0, T.car)} text="MOTOR" color={GREEN} dx={60} dy={-120} />
-        <Tag t={t} p={car} o={win(T.car, T.cables + 0.2)} text="CAR" color={AMBER} dx={-80} dy={260} />
+        <Tag t={t} p={car} o={win(T.car, T.wheel)} text="CAR" color={AMBER} dx={-80} dy={260} />
         <Tag t={t} p={V(SH.x - SH.r, carTop(t) + 2.2, 0.1)} o={win(T.cables + 0.1, T.wheel)} text="STEEL CABLES" color={AMBER} dx={-60} dy={200} />
         <Tag t={t} p={V(SH.x - 0.3, SH.y + 0.4, 0.2)} o={win(T.wheel + 0.2, T.other + 0.2)} text="WHEEL" color={AMBER} dx={-60} dy={-180} />
         <Tag t={t} p={cw} o={win(T.cw + 0.1, T.weighs)} text="COUNTERWEIGHT" color={CWC} dx={-40} dy={320} />
         <Tag t={t} p={car} o={win(T.weighs + 0.2, CUT1())} text="CAR 1,000 kg" color={AMBER} dx={-40} dy={260} />
         <Tag t={t} p={V(CW.x + 0.25, cwY(t) + 1.0, 0.2)} o={win(T.weighs + 0.6, CUT1())} text="= CAR" color={AMBER} dx={70} dy={140} />
         <Tag t={t} p={V(CW.x + 0.25, cwY(t) + 1.85, 0.2)} o={win(T.half + 0.3, CUT1())} text="+ HALF A LOAD" color={LOAD} dx={60} dy={-150} />
-        <Tag t={t} p={car} o={win(T.now + 0.3, T.motor)} text="1,450 kg" color={LOAD} dx={60} dy={-120} />
-        <Tag t={t} p={cw} o={win(T.against - 0.1, T.motor)} text="1,500 kg" color={CWC} dx={-60} dy={200} />
-        <Big o={win(T.diff, T.without)} top="~50 kg" sub="THE MOTOR HANDLES" color={GREEN} y={1520} />
+        <Tag t={t} p={car} o={win(T.now + 0.3, T.diff + 0.6)} text="1,450 kg" color={LOAD} dx={60} dy={-120} />
+        <Tag t={t} p={cw} o={win(T.against - 0.3, T.diff + 0.15)} text="1,500 kg" color={CWC} dx={-60} dy={220} />
+        <Big o={win(T.diff, T.without)} top="~50 kg" sub="THE MOTOR HANDLES" color={GREEN} y={900} />
+        <Tag t={t} p={motor} o={win(T.motor, T.without + 0.5)} text="MOTOR" color={GREEN} dx={90} dy={60} />
         <Big o={win(T.all - 0.2, DUR_S)} top="1,450 kg" sub="WITHOUT A COUNTERWEIGHT" color={RED} y={900} />
-        <Tag t={t} p={motor} o={win(T.without + 0.6, DUR_S)} text="MOTOR" color={RED} dx={90} dy={440} />
+        <Tag t={t} p={motor} o={win(T.without + 0.5, DUR_S)} text="MOTOR" color={RED} dx={90} dy={60} />
       </>}
       {!shaft && <>
         <Tag t={t} p={see(-1.6, 0.6)} o={win(CUT1() + 0.3, CUT2())} text="CAR" color={AMBER} dx={-40} dy={-330} />

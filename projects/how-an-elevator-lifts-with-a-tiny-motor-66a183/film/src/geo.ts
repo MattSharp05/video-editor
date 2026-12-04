@@ -31,7 +31,7 @@ export const seeAngle = (t: number) => {
   const A = 0.35;
   if (t < DROP() + 0.25) return A;
   const s = t - DROP() - 0.25;
-  return -0.02 + (A + 0.02) * Math.exp(-1.6 * s) * Math.cos(4.2 * s);
+  return -0.07 + (A + 0.07) * Math.exp(-1.6 * s) * Math.cos(4.2 * s);
 };
 export const cwDrop = (t: number) => { const s = t - DROP(); return s < 0 ? 4 : Math.max(0, 4 - 30 * s * s); };
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
