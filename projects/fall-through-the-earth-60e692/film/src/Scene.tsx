@@ -1,14 +1,13 @@
-// The world: a payment terminal on a dark café counter at night, a contactless card above it. Amber = energy (the
-// reader's field, the current in the card's coil, the awake chip); ice blue = the one-time code; coral = rejected / out
-// of range. Units: centimetres. All timing from timeline.ts.
+// The world: a cut-away Earth floating in space, the cut face showing crust, mantle, outer and inner core. Tunnels
+// are dark channels carved into the cut face with lit rims. Amber = you (the capsule and its speed trail); ice blue =
+// gravity; gold = the clock and the answer. Units: Earth radius 10. All timing from timeline.ts.
 import React, {useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
-  camAt, P0, RANGE, CHIP_LOCAL, cardPos, cardTilt, cardSpin, fieldOn, readerGlow, xray, current, chipOn, rangeShow,
-  screenState, L, ramp, FOV, chipPos,
+  camAt, FOV, R, L, DEEP, CHORD, FAN, Tunnel, along, tau, deepPos, drill, air, chordDraw, chordShow, fanTau, fanDraw,
+  speedFrac, ramp,
 } from './timeline';
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
@@ -16,271 +15,326 @@ const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
   draw(c.getContext('2d')!);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 };
-const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+const mkRnd = (seed: number) => { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
 
 const glowTex = () => canvasTex(128, 128, (g) => {
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.22, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = r; g.fillRect(0, 0, 128, 128);
 });
 
-const contactless = (g: CanvasRenderingContext2D, x: number, y: number, s: number, col: string, lw: number) => {
-  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round';
-  for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(x - s * 0.6, y, s * (0.35 + k * 0.28), -0.75, 0.75); g.stroke(); }
-};
-
-const screenTex = (state: string) => canvasTex(620, 860, (g) => {
-  const bg = g.createLinearGradient(0, 0, 0, 860); bg.addColorStop(0, '#0d0c10'); bg.addColorStop(1, '#060508');
-  g.fillStyle = bg; g.fillRect(0, 0, 620, 860);
-  g.textAlign = 'center'; g.font = '700 54px sans-serif';
-  if (state === 'idle') {
-    g.fillStyle = '#e9e2d6'; g.font = '800 92px sans-serif'; g.fillText('$4.50', 310, 170);
-    contactless(g, 330, 470, 150, '#FFB347', 16);
-    g.fillStyle = '#b9ad9c'; g.font = '700 48px sans-serif'; g.fillText('TAP HERE', 310, 760);
-  } else if (state === 'no') {
-    g.strokeStyle = '#FF6A4A'; g.lineWidth = 26; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(200, 300); g.lineTo(420, 520); g.moveTo(420, 300); g.lineTo(200, 520); g.stroke();
-    g.fillStyle = '#FF6A4A'; g.font = '800 70px sans-serif'; g.fillText('REJECTED', 310, 700);
-  } else {
-    g.strokeStyle = '#FFC45E'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(180, 420); g.lineTo(280, 520); g.lineTo(450, 300); g.stroke();
-    g.fillStyle = '#FFD27A'; g.font = '800 70px sans-serif'; g.fillText('APPROVED', 310, 700);
-    g.fillStyle = '#b9ad9c'; g.font = '700 46px sans-serif'; g.fillText(state === 'ok2' ? 'NEXT PAYMENT' : '$4.50', 310, 170);
+// the cut face: concentric layers with grain and convection swirls; values stay low so only the capsule blooms
+const LAYERS = [
+  {r: 1.0, c: '#5b5048'},   // crust (thin)
+  {r: 0.985, c: '#3a1d12'}, // upper mantle
+  {r: 0.86, c: '#2c140c'},  // lower mantle
+  {r: 0.55, c: '#6a2a0c'},  // outer core (liquid)
+  {r: 0.19, c: '#b8661c'},  // inner core
+];
+const faceTex = () => canvasTex(2048, 2048, (g) => {
+  const C = 1024, rnd = mkRnd(11);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 2048);
+  LAYERS.forEach((l, i) => {
+    const rr = l.r * C;
+    const grd = g.createRadialGradient(C, C, (LAYERS[i + 1]?.r ?? 0) * C, C, C, rr);
+    const base = new THREE.Color(l.c);
+    const lo = base.clone().multiplyScalar(i === 4 ? 1.25 : 1.1), hi = base.clone().multiplyScalar(0.78);
+    grd.addColorStop(0, `#${lo.getHexString()}`); grd.addColorStop(1, `#${hi.getHexString()}`);
+    g.fillStyle = grd; g.beginPath(); g.arc(C, C, rr, 0, Math.PI * 2); g.fill();
+  });
+  // convection swirls in the mantle and the liquid core
+  for (let i = 0; i < 1400; i++) {
+    const rr = (0.2 + rnd() * 0.77) * C, a0 = rnd() * Math.PI * 2, len = 0.05 + rnd() * 0.25;
+    const inCore = rr < 0.55 * C;
+    g.strokeStyle = inCore ? `rgba(255,150,60,${0.03 + rnd() * 0.05})` : `rgba(140,70,40,${0.03 + rnd() * 0.05})`;
+    g.lineWidth = 2 + rnd() * 6; g.beginPath(); g.arc(C, C, rr, a0, a0 + len); g.stroke();
   }
-});
-
-// card face: deep navy with a soft sheen, contactless mark, embossed-look number (fake), no bank name
-const cardTex = () => canvasTex(1712, 1080, (g) => {
-  const bg = g.createLinearGradient(0, 0, 1712, 1080); bg.addColorStop(0, '#1b2233'); bg.addColorStop(0.55, '#10141f'); bg.addColorStop(1, '#0b0d14');
-  g.fillStyle = bg; g.fillRect(0, 0, 1712, 1080);
-  for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(255,200,120,${0.025 + 0.01 * i})`; g.lineWidth = 3; g.beginPath(); g.arc(1500, -200, 700 + i * 60, 0, Math.PI * 2); g.stroke(); }
-  contactless(g, 760, 470, 90, 'rgba(235,225,210,0.75)', 12);
-  g.fillStyle = 'rgba(225,215,200,0.8)'; g.font = '600 92px monospace'; g.textAlign = 'left';
-  g.fillText('4000 1234 5678 9010', 150, 820);
-  g.font = '600 52px sans-serif'; g.fillStyle = 'rgba(225,215,200,0.55)'; g.fillText('12/29', 150, 930);
-});
-
-const chipTex = () => canvasTex(240, 180, (g) => {
-  const gr = g.createLinearGradient(0, 0, 240, 180); gr.addColorStop(0, '#f4d08a'); gr.addColorStop(0.5, '#c9973f'); gr.addColorStop(1, '#f0c674');
-  g.fillStyle = gr; g.fillRect(0, 0, 240, 180);
-  g.strokeStyle = 'rgba(70,45,10,0.75)'; g.lineWidth = 5;
-  g.beginPath(); g.moveTo(0, 60); g.lineTo(85, 60); g.moveTo(0, 120); g.lineTo(85, 120); g.moveTo(155, 60); g.lineTo(240, 60); g.moveTo(155, 120); g.lineTo(240, 120);
-  g.moveTo(120, 0); g.lineTo(120, 35); g.moveTo(120, 145); g.lineTo(120, 180); g.stroke();
-  g.strokeRect(85, 35, 70, 110);
-});
-
-const counterTex = () => canvasTex(1024, 1024, (g) => {
-  g.fillStyle = '#17120e'; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 9000; i++) { const v = 20 + rnd() * 40; g.fillStyle = `rgba(${v + 18},${v + 8},${v},${0.12 + rnd() * 0.2})`; g.fillRect(rnd() * 1024, rnd() * 1024, 1 + rnd() * 3, 1 + rnd() * 3); }
-  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(90,70,50,${0.05 + rnd() * 0.07})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); const y = rnd() * 1024; g.moveTo(0, y); g.bezierCurveTo(300, y + rnd() * 60 - 30, 700, y + rnd() * 60 - 30, 1024, y + rnd() * 40 - 20); g.stroke(); }
-});
-
-// the card's antenna: a rectangular spiral of 4 turns just inside the edge (card frame: x long, z short, y up)
-const COIL = (() => {
-  const pts: THREE.Vector3[] = []; const turns = 4, d0 = 0.32, step = 0.13, per = 4;
-  for (let k = 0; k < turns * per; k++) {
-    const d = d0 + step * (k / per), hx = 4.28 - d, hz = 2.7 - d, c = k % per;
-    const corner = [[hx, hz], [-hx, hz], [-hx, -hz], [hx, -hz]][c];
-    pts.push(new THREE.Vector3(corner[0], 0, corner[1]));
+  for (let i = 0; i < 40000; i++) {
+    const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * C * 0.995, v = rnd();
+    g.fillStyle = v > 0.5 ? `rgba(255,220,180,${0.03 * rnd()})` : `rgba(0,0,0,${0.12 * rnd()})`;
+    g.fillRect(C + Math.cos(a) * rr, C + Math.sin(a) * rr, 2, 2);
   }
-  // dense straight runs with small rounded corners
-  const dense: THREE.Vector3[] = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1];
-    for (let s = 0; s < 12; s++) dense.push(a.clone().lerp(b, 0.04 + 0.92 * (s / 11)));
-  }
-  return new THREE.CatmullRomCurve3(dense, false, 'centripetal');
-})();
-
-// dipole field lines from just under the glass: r = Lk sin^2(theta), cut where they meet the counter
-const DIP = P0.clone().add(new THREE.Vector3(0, -0.7, 0));
-const FIELD = (() => {
-  const lines: {curve: THREE.CatmullRomCurve3; L: number}[] = [];
-  for (const Lk of [3.4, 5.6, 8.5, 12.5]) for (let j = 0; j < 8; j++) {
-    const phi = (j / 8) * Math.PI * 2 + (Lk * 0.37);
-    const pts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 80; i++) {
-      const th = 0.06 * Math.PI + (i / 80) * 0.88 * Math.PI, r = Lk * Math.sin(th) ** 2;
-      const p = DIP.clone().add(new THREE.Vector3(r * Math.sin(th) * Math.cos(phi), r * Math.cos(th), r * Math.sin(th) * Math.sin(phi)));
-      if (p.y < 0.08) break;
-      pts.push(p);
+  // thin boundary lines between layers
+  [0.985, 0.86, 0.55, 0.19].forEach((r) => { g.strokeStyle = 'rgba(255,190,130,0.16)'; g.lineWidth = 3; g.beginPath(); g.arc(C, C, r * C, 0, Math.PI * 2); g.stroke(); });
+});
+// emissive map of the face: only the cores glow, softly
+const faceGlow = () => canvasTex(1024, 1024, (g) => {
+  const C = 512;
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024);
+  const grd = g.createRadialGradient(C, C, 0, C, C, 0.58 * C);
+  grd.addColorStop(0, 'rgba(255,170,80,1)'); grd.addColorStop(0.3, 'rgba(230,110,40,0.75)'); grd.addColorStop(0.92, 'rgba(150,50,15,0.35)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd; g.beginPath(); g.arc(C, C, 0.58 * C, 0, Math.PI * 2); g.fill();
+});
+// the planet's surface: dark oceans, muted land, city lights on the night side
+const surfTex = () => canvasTex(2048, 1024, (g) => {
+  const rnd = mkRnd(5);
+  const oc = g.createLinearGradient(0, 0, 0, 1024); oc.addColorStop(0, '#0d1c2e'); oc.addColorStop(0.5, '#0a2238'); oc.addColorStop(1, '#0d1c2e');
+  g.fillStyle = oc; g.fillRect(0, 0, 2048, 1024);
+  for (let k = 0; k < 9; k++) {
+    const cx = rnd() * 2048, cy = 250 + rnd() * 520, n = 260;
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 0.6) * (80 + rnd() * 160);
+      const v = 0.75 + rnd() * 0.5;
+      g.fillStyle = `rgba(${Math.round(58 * v)},${Math.round(64 * v)},${Math.round(40 * v)},0.5)`;
+      g.beginPath(); g.ellipse(cx + Math.cos(a) * d * 1.6, cy + Math.sin(a) * d, 20 + rnd() * 40, 14 + rnd() * 30, rnd() * 3, 0, Math.PI * 2); g.fill();
     }
-    if (pts.length > 4) lines.push({curve: new THREE.CatmullRomCurve3(pts), L: Lk});
   }
-  return lines;
-})();
-const fieldFade = (y: number) => 1 / (1 + Math.pow(Math.max(0, y - P0.y) / 4.2, 3));
+  g.fillStyle = 'rgba(230,235,240,0.55)'; g.fillRect(0, 0, 2048, 50); g.fillRect(0, 980, 2048, 44);
+});
+const cityTex = () => canvasTex(2048, 1024, (g) => {
+  const rnd = mkRnd(23);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 1024);
+  for (let i = 0; i < 1800; i++) {
+    const x = rnd() * 2048, y = 200 + rnd() * 620;
+    g.fillStyle = `rgba(255,${190 + Math.round(rnd() * 40)},120,${0.25 + rnd() * 0.5})`; g.fillRect(x, y, 2, 2);
+  }
+});
 
-const tubeWithFade = (curve: THREE.Curve<THREE.Vector3>, r: number, seg: number) => {
-  const geo = new THREE.TubeGeometry(curve, seg, r, 6, false);
-  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) { const f = fieldFade(pos.getY(i)); col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = f; }
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return geo;
+type Res = ReturnType<typeof build>;
+const build = () => {
+  const stars: {p: [number, number, number]; s: number; a: number; c: string}[] = [];
+  const rnd = mkRnd(97);
+  for (let i = 0; i < 420; i++) {
+    const th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), d = 260 + rnd() * 200;
+    const p: [number, number, number] = [d * Math.sin(ph) * Math.cos(th), d * Math.cos(ph), -Math.abs(d * Math.sin(ph) * Math.sin(th)) - 40];
+    stars.push({p, s: 0.6 + rnd() * 1.8, a: 0.25 + rnd() * 0.7, c: rnd() > 0.8 ? '#ffd7a8' : rnd() > 0.5 ? '#cfe2ff' : '#ffffff'});
+  }
+  const dust: {p: [number, number, number]; s: number; a: number}[] = [];
+  for (let i = 0; i < 40; i++) dust.push({p: [(rnd() - 0.5) * 60, (rnd() - 0.5) * 70, -30 - rnd() * 60], s: 4 + rnd() * 10, a: 0.03 + rnd() * 0.05});
+  return {face: faceTex(), faceGlow: faceGlow(), surf: surfTex(), city: cityTex(), glow: glowTex(), stars, dust};
 };
 
-const N_COIL_DOTS = 70, N_FIELD_DOTS = 6;
+// a tunnel channel carved into the cut face: a dark strip with two lit rims, drawn from a to a + (b - a) * k
+const Channel: React.FC<{tn: Tunnel; k: number; o?: number; w?: number}> = ({tn, k, o = 1, w = 0.42}) => {
+  if (k <= 0.001 || o <= 0.01) return null;
+  const d = tn.b.clone().sub(tn.a), len = d.length() * k;
+  const ang = Math.atan2(d.y, d.x);
+  const mid = tn.a.clone().add(d.clone().normalize().multiplyScalar(len / 2));
+  return (
+    <group position={[mid.x, mid.y, 0.02]} rotation={[0, 0, ang]}>
+      <mesh renderOrder={2}>
+        <planeGeometry args={[len, w]} />
+        <meshBasicMaterial color="#030203" transparent opacity={0.94 * o} depthWrite={false} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[0, (s * w) / 2, 0.005]} renderOrder={3}>
+          <planeGeometry args={[len, 0.05]} />
+          <meshBasicMaterial color="#ffe4c2" transparent opacity={0.55 * o} depthWrite={false} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+// the capsule: a small glossy pod with an amber band and a glow; its trail stretches with speed
+const Capsule: React.FC<{R: Res; env: THREE.Texture; p: THREE.Vector3; dir: THREE.Vector3; spd: number; trailBack: THREE.Vector3; scale?: number; o?: number; light?: boolean}> = ({R: res, env, p, dir, spd, trailBack, scale = 1, o = 1, light = true}) => {
+  const ang = Math.atan2(dir.y, dir.x) - Math.PI / 2;
+  const N = 18;
+  return (
+    <>
+      <group position={p} rotation={[0, 0, ang]} scale={scale}>
+        <mesh>
+          <capsuleGeometry args={[0.26, 0.5, 8, 24]} />
+          <meshPhysicalMaterial color="#d9d2c8" metalness={0.85} roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} envMap={env} envMapIntensity={1.1} transparent={o < 1} opacity={o} />
+        </mesh>
+        <mesh>
+          <torusGeometry args={[0.27, 0.05, 8, 32]} />
+          <meshBasicMaterial color="#ffc070" toneMapped={false} transparent opacity={o} />
+        </mesh>
+        <sprite scale={[2.4, 2.4, 1]} renderOrder={6}>
+          <spriteMaterial map={res.glow} color="#ffb347" transparent opacity={0.85 * o} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        </sprite>
+      </group>
+      {light && <pointLight position={[p.x, p.y, p.z + 0.6]} intensity={30 * o} distance={9} decay={2} color="#ffa940" />}
+      {spd > 0.02 && Array.from({length: N}, (_, i) => {
+        const k = (i + 1) / N;
+        const q = p.clone().add(trailBack.clone().multiplyScalar(k * spd * 4.2 * scale));
+        return (
+          <sprite key={i} position={q} scale={[0.75 * (1 - k * 0.6) * scale, 0.75 * (1 - k * 0.6) * scale, 1]} renderOrder={5}>
+            <spriteMaterial map={res.glow} color="#ffb347" transparent opacity={0.55 * (1 - k) * Math.min(1, spd * 2) * o} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          </sprite>
+        );
+      })}
+    </>
+  );
+};
+
+// a capsule riding a tunnel at trip fraction tt
+const Rider: React.FC<{R: Res; env: THREE.Texture; tn: Tunnel; tt: number; scale?: number; light?: boolean}> = ({R: res, env, tn, tt, scale = 1, light}) => {
+  const p = along(tn, tt).setZ(0.35);
+  const dir = tn.b.clone().sub(tn.a).normalize();
+  const fwd = Math.sin(Math.PI * tt) >= 0 ? dir : dir.clone().negate();
+  const top = tn.b.clone().sub(tn.a).length() / (2 * R);           // chord top speed relative to the deep tunnel
+  return <Capsule R={res} env={env} p={p} dir={fwd} spd={speedFrac(tt) * top} trailBack={fwd.clone().negate()} scale={scale} light={light} />;
+};
+
+// an arrow (shaft + head) from p along v, for gravity
+const Arrow: React.FC<{p: THREE.Vector3; v: THREE.Vector3; color: string; o: number; w?: number}> = ({p, v, color, o, w = 0.09}) => {
+  const len = v.length(); if (len < 0.05 || o <= 0.01) return null;
+  const ang = Math.atan2(v.y, v.x) - Math.PI / 2, head = Math.min(0.7, len * 0.45);
+  return (
+    <group position={[p.x, p.y, 0.5]} rotation={[0, 0, ang]}>
+      <mesh position={[0, (len - head) / 2, 0]} renderOrder={8}>
+        <cylinderGeometry args={[w, w, len - head, 10]} />
+        <meshBasicMaterial color={color} transparent opacity={o} toneMapped={false} depthTest={false} />
+      </mesh>
+      <mesh position={[0, len - head / 2, 0]} renderOrder={8}>
+        <coneGeometry args={[w * 3, head, 16]} />
+        <meshBasicMaterial color={color} transparent opacity={o} toneMapped={false} depthTest={false} />
+      </mesh>
+    </group>
+  );
+};
 
 export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
-  const {scene, camera, gl} = useThree();
-  const R = useMemo(() => {
+  const {camera, gl, scene} = useThree();
+  const res = useMemo(build, []);
+  const env = useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
-    const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    const glow = glowTex();
-    const screens = Object.fromEntries(['idle', 'ok', 'no', 'ok2'].map((s) => [s, screenTex(s)]));
-    const ctex = counterTex(); ctex.wrapS = ctex.wrapT = THREE.RepeatWrapping; ctex.repeat.set(6, 6);
-    const bokeh = Array.from({length: 46}, () => ({
-      p: new THREE.Vector3((rnd() - 0.5) * 260, 6 + rnd() * 90, -90 - rnd() * 120),
-      s: 6 + rnd() * 16, c: new THREE.Color().setHSL(0.06 + rnd() * 0.08, 0.7, 0.55), a: 0.08 + rnd() * 0.16,
-    }));
-    return {
-      env, glow, screens, ctex, bokeh,
-      card: cardTex(), chip: chipTex(),
-      bodyGeo: new RoundedBoxGeometry(7.8, 2.1, 16.4, 4, 0.7),
-      cardGeo: new RoundedBoxGeometry(8.56, 0.08, 5.4, 2, 0.04),
-      coilGeo: new THREE.TubeGeometry(COIL, 900, 0.035, 6, false),
-      fieldGeo: FIELD.map((f) => tubeWithFade(f.curve, 0.028 + 0.004 * f.L, 120)),
-      keys: Array.from({length: 12}, (_, i) => [(i % 3 - 1) * 1.9, 2.25, 4.0 + Math.floor(i / 3) * 1.05]),
-    };
+    const e = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); return e;
   }, [gl]);
-
-  // scene-wide state, every frame (three.md)
-  scene.background = new THREE.Color('#050407');
-  scene.fog = new THREE.Fog('#050407', 60, 260);
+  scene.background = new THREE.Color('#040306');
   gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05;
   const c = camAt(t);
   const cam = camera as THREE.PerspectiveCamera;
-  cam.fov = FOV; cam.near = 0.1; cam.far = 2000; cam.position.copy(c.pos); cam.lookAt(c.look); cam.updateProjectionMatrix();
+  cam.fov = FOV; cam.near = 0.1; cam.far = 3000; cam.position.copy(c.pos); cam.lookAt(c.look); cam.updateProjectionMatrix();
 
-  const fo = fieldOn(t), rg = readerGlow(t), xr = xray(t), cur = current(t), ch = chipOn(t), rs = rangeShow(t);
-  const cp = cardPos(t), tilt = cardTilt(t), spin = cardSpin(t);
-  const flip = Math.sin(t * Math.PI * 2 * 0.9);                 // the field flips back and forth (slowed way down)
-  const st = screenState(t);
-  const outOfRange = ramp(t, L[6] + 0.2, L[6] + 0.6) * (1 - ch) * (t < L[8] ? 1 : 0);
+  const name = c.shot.name;
+  const tt = tau(t);
+  const dp = deepPos(t);
+  const spd = t < L[3] ? 0 : speedFrac(tt);
+  const downward = t < L[8] ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(0, -1, 0);
+  const cd = chordDraw(t), cs = chordShow(t), ft = fanTau(t), fd = fanDraw(t);
+  const fanOn = t >= L[10] - 0.1;
+  // gravity arrows: pointing at the centre, strength proportional to distance from it
+  const gArrow = (p: THREE.Vector3, s = 0.55) => p.clone().setZ(0).multiplyScalar(-s);
+  const gOn4 = ramp(t, L[3] + 0.6, L[3] + 1.0) * (1 - ramp(t, L[4] - 0.3, L[4] - 0.1));
+  const gOn6 = ramp(t, L[5] + 0.3, L[5] + 0.7) * (1 - ramp(t, L[6] - 0.5, L[6] - 0.2));
+  const cmp = t >= L[9] - 0.1 && t < L[10] - 0.1 ? ramp(t, L[9] + 0.2, L[9] + 0.7) : 0;
+  const airO = air(t) * (t < L[2] - 0.1 ? 1 : 0);
 
   return (
     <>
-      <hemisphereLight args={['#4a4458', '#120d0a', 0.5]} />
-      <directionalLight position={[-20, 40, 18]} intensity={1.4} color="#ffe2c0" />
-      <directionalLight position={[25, 12, -30]} intensity={0.45} color="#9fb6ff" />
-      <pointLight position={[P0.x, P0.y + 0.8, P0.z]} intensity={(rg * 0.6 + fo * 0.5) * 40} distance={30} decay={2} color="#ffa940" />
-      <pointLight position={chipPos(t).add(new THREE.Vector3(0, 0.6, 0))} intensity={ch * 14} distance={12} decay={2} color="#ffd27a" />
+      <hemisphereLight args={['#3a4660', '#120a08', 0.35]} />
+      <directionalLight position={[-30, 26, 40]} intensity={1.6} color="#ffe6c8" />
+      <directionalLight position={[40, -10, -30]} intensity={1.1} color="#8fb4ff" />
+      <pointLight position={[0, 0, 4]} intensity={7} distance={16} decay={2} color="#ff8a3a" />
 
-      {/* the counter, continuing to the edges */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -40]}>
-        <planeGeometry args={[600, 600]} />
-        <meshStandardMaterial map={R.ctex} roughness={0.85} metalness={0} color="#8a7866" />
-      </mesh>
-      {/* café lights far behind, out of focus */}
-      {R.bokeh.map((b, i) => (
-        <sprite key={i} position={b.p} scale={[b.s, b.s, 1]}>
-          <spriteMaterial map={R.glow} color={b.c} transparent opacity={b.a} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
+      {/* stars and far dust */}
+      {res.stars.map((s, i) => (
+        <sprite key={i} position={s.p} scale={[s.s, s.s, 1]}>
+          <spriteMaterial map={res.glow} color={s.c} transparent opacity={s.a} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </sprite>
       ))}
-
-      {/* the terminal */}
-      <mesh geometry={R.bodyGeo} position={[0, 1.05, 0]}>
-        <meshPhysicalMaterial color="#141317" roughness={0.42} metalness={0.2} clearcoat={0.35} clearcoatRoughness={0.3} envMap={R.env} envMapIntensity={0.2} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 2.13, -1.5]}>
-        <planeGeometry args={[6.4, 8.9]} />
-        <meshStandardMaterial map={R.screens[st]} emissiveMap={R.screens[st]} emissive="#ffffff" emissiveIntensity={0.85} roughness={0.15} metalness={0} envMap={R.env} envMapIntensity={0.7} />
-      </mesh>
-      {R.keys.map((k, i) => (
-        <mesh key={i} position={[k[0], 2.12, k[2] + 0.4]}>
-          <boxGeometry args={[1.5, 0.22, 0.75]} />
-          <meshStandardMaterial color="#26242a" roughness={0.5} metalness={0.1} envMap={R.env} envMapIntensity={0.4} />
-        </mesh>
+      {res.dust.map((d, i) => (
+        <sprite key={`d${i}`} position={d.p} scale={[d.s, d.s, 1]}>
+          <spriteMaterial map={res.glow} color="#7a5a8a" transparent opacity={d.a} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </sprite>
       ))}
-      {/* the reader's own antenna under the glass: a ring that lights when it powers up */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[P0.x, P0.y - 0.04, P0.z]}>
-        <torusGeometry args={[2.5, 0.07 + 0.04 * fo, 8, 96]} />
-        <meshBasicMaterial color="#ffb347" transparent opacity={0.15 + 0.85 * Math.max(rg, fo)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
-      </mesh>
-      <sprite position={[P0.x, P0.y + 0.1, P0.z]} scale={[9 * (0.6 + 0.4 * fo), 9 * (0.6 + 0.4 * fo), 1]}>
-        <spriteMaterial map={R.glow} color="#ff9a30" transparent opacity={0.22 * Math.max(rg, fo)} depthWrite={false} blending={THREE.AdditiveBlending} />
+      {/* the sun's glow far behind, upper left */}
+      <sprite position={[-140, 120, -320]} scale={[120, 120, 1]}>
+        <spriteMaterial map={res.glow} color="#ffcf90" transparent opacity={0.35} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
 
-      {/* the field: lines that fade fast with height, dots that flow one way, then the other */}
-      {FIELD.map((f, i) => (
-        <mesh key={i} geometry={R.fieldGeo[i]}>
-          <meshBasicMaterial vertexColors color="#ffae45" transparent opacity={fo * 0.32} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      {/* the planet: back hemisphere (surface) and the cut face */}
+      <group>
+        <mesh rotation={[0, Math.PI, 0]}>
+          <sphereGeometry args={[R, 128, 64, 0, Math.PI]} />
+          <meshPhysicalMaterial map={res.surf} emissiveMap={res.city} emissive="#ffffff" emissiveIntensity={0.9} roughness={0.55} metalness={0} clearcoat={0.6} clearcoatRoughness={0.25} envMap={env} envMapIntensity={0.25} side={THREE.FrontSide} />
         </mesh>
-      ))}
-      {fo > 0.01 && FIELD.map((f, i) => Array.from({length: N_FIELD_DOTS}, (_, k) => {
-        const u = (((k / N_FIELD_DOTS) + flip * 0.09 + i * 0.013) % 1 + 1) % 1;
-        const p = f.curve.getPointAt(u); const a = fieldFade(p.y);
-        return (
-          <sprite key={`${i}-${k}`} position={p} scale={[0.6, 0.6, 1]}>
-            <spriteMaterial map={R.glow} color="#ffd27a" transparent opacity={fo * a * 0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-          </sprite>
-        );
-      }))}
-
-      {/* the card */}
-      <group position={cp} rotation={[0, spin, 0]}>
-        <group rotation={[tilt * 1.2, 0, 0]}>
-          <mesh geometry={R.cardGeo} renderOrder={3}>
-            <meshPhysicalMaterial color="#1a2030" roughness={0.3} metalness={0.3} clearcoat={1} clearcoatRoughness={0.12} envMap={R.env} envMapIntensity={0.45}
-              transparent opacity={1 - 0.8 * xr} depthWrite={xr < 0.02} />
-          </mesh>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.042, 0]} renderOrder={4}>
-            <planeGeometry args={[8.5, 5.34]} />
-            <meshStandardMaterial map={R.card} roughness={0.25} metalness={0.2} transparent opacity={1 - 0.82 * xr} depthWrite={false} envMap={R.env} envMapIntensity={0.6} />
-          </mesh>
-          {/* the coil inside: copper, glowing with the current */}
-          <mesh geometry={R.coilGeo} renderOrder={1}>
-            <meshStandardMaterial color="#b8733a" metalness={0.8} roughness={0.35} emissive="#ff9a30" emissiveIntensity={0.15 + 1.6 * cur} envMap={R.env} envMapIntensity={0.8}
-              transparent opacity={xr} />
-          </mesh>
-          {xr > 0.01 && cur > 0.01 && Array.from({length: N_COIL_DOTS}, (_, k) => {
-            const u = (((k / N_COIL_DOTS) + flip * 0.05) % 1 + 1) % 1;
-            return (
-              <sprite key={k} position={COIL.getPointAt(u)} scale={[0.5, 0.5, 1]} renderOrder={5}>
-                <spriteMaterial map={R.glow} color="#ffd27a" transparent opacity={cur * xr * 0.8} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-              </sprite>
-            );
-          })}
-          {/* the chip: gold contacts on top, its die lights when it wakes */}
-          <mesh position={[CHIP_LOCAL.x, 0.05, CHIP_LOCAL.z]} renderOrder={6}>
-            <boxGeometry args={[1.2, 0.03, 0.9]} />
-            <meshStandardMaterial map={R.chip} metalness={0.9} roughness={0.25} envMap={R.env} envMapIntensity={1.2} emissive="#ffc45e" emissiveIntensity={ch * 0.45} emissiveMap={R.chip} />
-          </mesh>
-          <sprite position={[CHIP_LOCAL.x, 0.15, CHIP_LOCAL.z]} scale={[2.6 * ch + 0.01, 2.6 * ch + 0.01, 1]} renderOrder={7}>
-            <spriteMaterial map={R.glow} color="#ffd27a" transparent opacity={ch * 0.6} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-          </sprite>
-          {/* a dead chip turns coral-dim when the card leaves the field */}
-          <sprite position={[CHIP_LOCAL.x, 0.15, CHIP_LOCAL.z]} scale={[2.2, 2.2, 1]} renderOrder={7}>
-            <spriteMaterial map={R.glow} color="#ff6a4a" transparent opacity={outOfRange * 0.5} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-          </sprite>
-        </group>
+        {/* atmosphere: a thin blue limb */}
+        <mesh rotation={[0, Math.PI, 0]} scale={1.025}>
+          <sphereGeometry args={[R, 96, 48, 0, Math.PI]} />
+          <meshBasicMaterial color="#5f9bff" transparent opacity={0.08} side={THREE.BackSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </mesh>
+        <mesh position={[0, 0, 0.001]}>
+          <circleGeometry args={[R, 192]} />
+          <meshPhysicalMaterial map={res.face} emissiveMap={res.faceGlow} emissive="#ff9a4a" emissiveIntensity={0.32} roughness={0.62} metalness={0.05} clearcoat={0.5} clearcoatRoughness={0.35} envMap={env} envMapIntensity={0.25} />
+        </mesh>
+        {/* a glossy rim on the cut edge */}
+        <mesh position={[0, 0, 0.01]}>
+          <torusGeometry args={[R, 0.06, 8, 256]} />
+          <meshStandardMaterial color="#8a7e72" metalness={0.6} roughness={0.3} envMap={env} envMapIntensity={0.8} />
+        </mesh>
       </group>
 
-      {/* the range: a ceiling of light 4 cm above the glass and a ruler */}
-      {rs > 0.01 && (
+      {/* the deep tunnel, drilled down in the hook */}
+      {!fanOn && <Channel tn={DEEP} k={drill(t)} />}
+      {drill(t) > 0.001 && drill(t) < 0.999 && (
+        <sprite position={along(DEEP, 0).lerp(DEEP.b, drill(t)).setZ(0.4)} scale={[3, 3, 1]} renderOrder={7}>
+          <spriteMaterial map={res.glow} color="#ffe2b0" transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        </sprite>
+      )}
+      {/* air in the tube: motes that fade out (no air to slow you down) */}
+      {airO > 0.01 && Array.from({length: 46}, (_, i) => {
+        const rr = mkRnd(300 + i); const y = R - rr() * 2 * R; const x = (rr() - 0.5) * 0.3;
+        const drift = Math.sin(t * 1.3 + i) * 0.15;
+        return (
+          <sprite key={`a${i}`} position={[x, y + drift, 0.3]} scale={[0.22, 0.22, 1]} renderOrder={6}>
+            <spriteMaterial map={res.glow} color="#cfe2ff" transparent opacity={airO * 0.8 * (y < R * (1 - 2 * drill(t)) ? 0 : 1)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          </sprite>
+        );
+      })}
+
+      {/* the city-to-city tunnel and its two cities */}
+      {cs > 0 && (
         <>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[P0.x, P0.y + RANGE, P0.z]}>
-            <ringGeometry args={[0.2, 7.5, 64]} />
-            <meshBasicMaterial color="#ffb347" transparent opacity={rs * 0.1} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
-          </mesh>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[P0.x, P0.y + RANGE, P0.z]}>
-            <torusGeometry args={[7.5, 0.06, 6, 128]} />
-            <meshBasicMaterial color="#ffc45e" transparent opacity={rs * 0.9} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
-          </mesh>
-          <group position={[-6.2, P0.y, 3.0]}>
-            <mesh position={[0, 4.5, 0]}>
-              <boxGeometry args={[0.12, 9, 0.12]} />
-              <meshBasicMaterial color="#d8cfc2" transparent opacity={rs * 0.8} toneMapped={false} />
-            </mesh>
-            {Array.from({length: 9}, (_, k) => (
-              <mesh key={k} position={[0.25, k + 0.0, 0]}>
-                <boxGeometry args={[k === RANGE ? 1.1 : 0.5, 0.07, 0.07]} />
-                <meshBasicMaterial color={k === RANGE ? '#ffc45e' : '#d8cfc2'} transparent opacity={rs * 0.9} toneMapped={false} />
-              </mesh>
-            ))}
-          </group>
+          <Channel tn={CHORD} k={cd} />
+          {[CHORD.a, CHORD.b].map((p, i) => (
+            <sprite key={`c${i}`} position={p.clone().multiplyScalar(1.004).setZ(0.4)} scale={[1.6 * ramp(t, L[7] + 0.4 + i * 0.25, L[7] + 0.8 + i * 0.25), 1.6 * ramp(t, L[7] + 0.4 + i * 0.25, L[7] + 0.8 + i * 0.25), 1]} renderOrder={7}>
+              <spriteMaterial map={res.glow} color="#ffd27a" transparent opacity={0.95} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </sprite>
+          ))}
         </>
       )}
+
+      {/* the main capsule */}
+      {!fanOn && t < L[8] && (
+        <Capsule R={res} env={env} p={dp} dir={downward} spd={spd} trailBack={new THREE.Vector3(0, tt <= 1 ? 1 : -1, 0)} scale={name === 'centre' || name === 'jump' || name === 'noair' ? 0.8 : 1.15} />
+      )}
+      {/* the race and the comparison: one capsule in each tunnel, same clock */}
+      {!fanOn && t >= L[8] && (
+        <>
+          <Rider R={res} env={env} tn={DEEP} tt={tt} scale={name === 'steep' ? 0.9 : 1.15} />
+          <Rider R={res} env={env} tn={CHORD} tt={tt} scale={name === 'steep' ? 0.9 : 1.15} light={false} />
+        </>
+      )}
+
+      {/* gravity: pulls toward the centre on the way down, against you on the way up */}
+      {t < L[8] && <Arrow p={dp} v={gArrow(dp)} color="#9FD4FF" o={Math.max(gOn4, gOn6) * 0.95} />}
+      {cmp > 0 && (() => {
+        const pd = along(DEEP, tt), pc = along(CHORD, tt);
+        const dirC = CHORD.b.clone().sub(CHORD.a).normalize();
+        const gc = gArrow(pc, 0.62), gd = gArrow(pd, 0.62);
+        const alongC = dirC.clone().multiplyScalar(gc.dot(dirC));
+        return (
+          <>
+            <Arrow p={pd} v={gd} color="#9FD4FF" o={cmp} w={0.11} />
+            <Arrow p={pc} v={gc} color="#9FD4FF" o={cmp * 0.35} w={0.07} />
+            <Arrow p={pc} v={alongC} color="#9FD4FF" o={cmp * ramp(t, L[9] + 0.8, L[9] + 1.2)} w={0.11} />
+          </>
+        );
+      })()}
+
+      {/* the end: many tunnels, every capsule arrives together */}
+      {fanOn && (
+        <>
+          <Channel tn={DEEP} k={1} />
+          <Rider R={res} env={env} tn={DEEP} tt={ft} scale={1.1} />
+          {FAN.map((tn, i) => (
+            <React.Fragment key={i}>
+              <Channel tn={tn} k={ramp(t, L[10] - 0.1 + i * 0.08, L[10] + 0.5 + i * 0.08)} />
+              {fd > 0.99 && <Rider R={res} env={env} tn={tn} tt={ft} scale={1.1} light={false} />}
+            </React.Fragment>
+          ))}
+          {ft > 0.98 && [DEEP, ...FAN].map((tn, i) => (
+            <sprite key={`f${i}`} position={tn.b.clone().setZ(0.5)} scale={[3.2 * ramp(ft, 0.98, 1), 3.2 * ramp(ft, 0.98, 1), 1]} renderOrder={9}>
+              <spriteMaterial map={res.glow} color="#ffd27a" transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </sprite>
+          ))}
+        </>
+      )}
+
     </>
   );
 };

@@ -1,122 +1,147 @@
 [
  {
-  "t": 0.3,
-  "note": "card glints",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 0.65,
-  "note": "NO BATTERY tag",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 2.84,
-  "note": "cut: the reader",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 3.5,
-  "note": "the reader powers up (hum bed while the field is on)",
+  "t": 0.35,
+  "note": "the drill bores down the tunnel",
   "src": "electrical-hum.flac"
  },
  {
-  "t": 4.4,
-  "note": "cut: the field",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 5.0,
-  "note": "the field blooms up",
-  "src": "electric-spark-crackle.flac"
- },
- {
-  "t": 10.07,
-  "note": "cut: the card above",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 10.67,
-  "note": "x-ray: the coil appears",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 14.85,
-  "note": "current runs round the coil",
-  "src": "electric-zap.flac"
- },
- {
-  "t": 18.02,
-  "note": "cut: the chip",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 18.62,
-  "note": "the chip wakes",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 19.81,
-  "note": "cut: side view, the range",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 20.66,
-  "note": "the card lifts",
-  "src": "servo-arm.flac"
- },
- {
-  "t": 22.17,
-  "note": "past 4 cm: the chip goes dark",
-  "src": "relay-click.flac"
- },
- {
-  "t": 25.85,
-  "note": "back in range: the chip wakes again",
+  "t": 1.0,
+  "note": "TRIP TIME ??:?? card",
   "src": "pop-soft.flac"
  },
  {
-  "t": 27.29,
-  "note": "cut: the code shot",
+  "t": 2.52,
+  "note": "cut: inside the tunnel",
   "src": "whoosh-fast.flac"
  },
  {
-  "t": 29.14,
-  "note": "the code streams to the reader",
-  "src": "tile-clicks.flac"
+  "t": 4.28,
+  "note": "NO AIR tag; motes fade",
+  "src": "pop-soft.flac"
  },
  {
-  "t": 30.34,
-  "note": "APPROVED",
-  "src": "glass-ting.flac"
+  "t": 6.0,
+  "note": "cut: the lip",
+  "src": "whoosh-fast.flac"
  },
  {
-  "t": 32.48,
-  "note": "the code is copied",
-  "src": "dslr-shutter.flac"
+  "t": 6.48,
+  "note": "you tip into the hole",
+  "src": "whoosh-fast.flac"
  },
  {
-  "t": 34.03,
-  "note": "the copy is REJECTED",
+  "t": 7.11,
+  "note": "freeze: pause and guess",
   "src": "impact-deep.flac"
  },
  {
-  "t": 34.93,
-  "note": "a new code streams",
-  "src": "tile-clicks.flac"
+  "t": 7.36,
+  "note": "countdown ring ticks",
+  "src": "clock-tick.flac"
  },
  {
-  "t": 35.93,
-  "note": "APPROVED again",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 36.05,
-  "note": "cut: pull back, payoff",
+  "t": 9.7,
+  "note": "cut: the fall begins",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 37.0,
-  "note": "NO BATTERY end card",
+  "t": 10.95,
+  "note": "the fall gathers speed",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 13.32,
+  "note": "cut: through the centre at top speed",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 14.67,
+  "note": "7.9 km/s tag",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 16.39,
+  "note": "cut: climbing, slowing",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 21.62,
+  "note": "arrives, speed 0",
+  "src": "padlock-close.flac"
+ },
+ {
+  "t": 22.87,
+  "note": "42 MIN card",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 24.28,
+  "note": "cut: the twist",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.33,
+  "note": "city A lights",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 25.58,
+  "note": "city B lights",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 25.93,
+  "note": "the city tunnel is drilled",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 29.18,
+  "note": "cut: the race",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 29.98,
+  "note": "both capsules drop",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 31.93,
+  "note": "both arrive together",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 31.68,
+  "note": "cut: steep vs gentle",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 32.43,
+  "note": "gravity arrows",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 33.03,
+  "note": "the part along the tunnel",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 34.34,
+  "note": "SAME 42 MIN",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 36.53,
+  "note": "cut: many tunnels",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 39.67,
+  "note": "every capsule arrives at once",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 39.72,
+  "note": "42 MIN",
   "src": "glass-ting.flac"
  }
 ]

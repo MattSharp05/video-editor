@@ -2,7 +2,7 @@
 import json, numpy as np, soundfile as sf
 SR = 24000
 IDS = [f'l{i:02d}' for i in range(1, 12)]
-GAP = [0, 0.3, 0.3, 0.35, 0.25, 0.2, 0.5, 0.3, 0.5, 0.35, 0.55]   # longer at the turns: before l07 (range), l09 (code), l11 (payoff)
+GAP = [0, 0.3, 0.3, 1.9, 0.25, 0.25, 0.5, 0.6, 0.35, 0.35, 0.5]   # 1.9 s pause-and-guess before l04; longer at the turns (answer l07, twist l08, payoff l11)
 out, starts, t = [np.zeros(int(0.15 * SR), np.float32)], [], 0.15
 for i, k in enumerate(IDS):
     x, sr = sf.read(f'{k}.wav', dtype='float32'); assert sr == SR
