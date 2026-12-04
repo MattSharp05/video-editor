@@ -1,0 +1,67 @@
+[
+ {
+  "t": 1.29,
+  "note": "camera swings to the cut end",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 4.88,
+  "note": "drop flips red in air",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 5.92,
+  "note": "THE MYTH struck",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 6.24,
+  "note": "camera dives into the vein",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 7.18,
+  "note": "inside the vein: flow bed",
+  "src": "underwater-deep.flac"
+ },
+ {
+  "t": 9.03,
+  "note": "O2 docks on every cell",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 12.42,
+  "note": "one O2 leaves each cell",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 17.26,
+  "note": "pull back out of the vein",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 19.01,
+  "note": "white beam snaps on",
+  "src": "electric-zap.flac"
+ },
+ {
+  "t": 19.86,
+  "note": "photons streaming",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 25.66,
+  "note": "blue bounces back out",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 33.18,
+  "note": "camera rises; skin clears over the vein",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 34.9,
+  "note": "MYTH BUSTED appears",
+  "src": "rubber-stamp.flac"
+ }
+]

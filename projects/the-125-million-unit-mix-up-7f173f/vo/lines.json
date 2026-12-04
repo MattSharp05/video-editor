@@ -1,0 +1,11 @@
+[{"id":"l01","text":"NASA lost a Mars probe to a units mix-up."},
+{"id":"l02","text":"In 1999, the Mars Climate Orbiter reached Mars after a nine-month trip."},
+{"id":"l03","text":"On the way, small thruster puffs gave its path tiny nudges."},
+{"id":"l04","text":"One team's software measured those puffs in pounds of force."},
+{"id":"l05","text":"The other team's software read the numbers as newtons."},
+{"id":"l06","text":"But one pound of force is about four and a half newtons."},
+{"id":"l07","text":"So every puff was really four and a half times bigger than the navigators thought."},
+{"id":"l08","text":"The tiny errors added up."},
+{"id":"l09","text":"It should have passed two hundred twenty-six kilometers above Mars. It dipped to about fifty-seven."},
+{"id":"l10","text":"Too low. It was probably destroyed."},
+{"id":"l11","text":"A hundred and twenty-five million dollar spacecraft, lost to one missing conversion."}]
