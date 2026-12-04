@@ -86,13 +86,13 @@ const presence = (t: number, [a, b]: readonly [number, number]) => ramp(t, a, 0.
 // ---------- camera ----------
 type Key = [number, number[], number[], number?];
 const CAM: Key[] = [
-  [0, [0.3, 3.1, 7.8], [0, 0.75, 0], 28],
-  [B.six, [0.15, 3.2, 8.1], [0, 0.72, 0], 28],
+  [0, [0.25, 2.2, 5.4], [0, 1.12, 0], 28],
+  [B.six + 0.3, [0.1, 2.3, 5.7], [0, 1.08, 0], 28],
   [B.L2 + 0.4, [-0.3, 3.6, 8.6], [0, 0.55, 0], 30],
   [B.L3, [0.25, 3.8, 8.8], [0, 0.45, 0], 30],
   [B.nine, [0.6, 5.6, 8.4], [0, 0.2, 0], 32],
-  [B.twenty + 0.4, [0.2, 9.0, 6.6], [0, 0.0, 0], 36],
-  [B.L4 - 0.15, [0.1, 9.1, 6.4], [0, 0.0, 0], 36],
+  [B.twenty + 0.4, [0.2, 9.0, 6.6], [0, 0.0, 0], 40],
+  [B.L4 - 0.15, [0.1, 9.1, 6.4], [0, 0.0, 0], 40],
   [B.L4 + 0.9, [0.5, 3.0, 7.3], [0, 0.72, 0], 28],
   [B.arm, [-0.4, 3.0, 7.4], [0, 0.72, 0], 28],
   [B.L5, [0.3, 2.9, 7.4], [0, 0.72, 0], 28],
@@ -102,8 +102,8 @@ const CAM: Key[] = [
   [B.L7, [0.3, 3.2, 7.6], [0, 0.6, 0], 28],
   [B.thirst + 0.6, [-0.1, 3.4, 8.0], [0, 0.55, 0], 28],
   [B.L8 + 0.3, [0.1, 5.0, 8.4], [0, 0.25, 0], 32],
-  [B.twenty8 + 0.6, [0.4, 9.0, 6.4], [0, 0.0, 0], 36],
-  [B.total, [-0.6, 8.6, 7.0], [0, 0.0, 0], 36],
+  [B.twenty8 + 0.6, [0.4, 9.0, 6.4], [0, 0.0, 0], 41],
+  [B.total, [-0.6, 8.6, 7.0], [0, 0.0, 0], 41],
 ];
 const camAt = (t: number) => {
   let i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
@@ -124,7 +124,7 @@ const Cam: React.FC<{t: number}> = ({t}) => {
 
 // ---------- materials ----------
 const useMats = () => useMemo(() => {
-  const body = new THREE.MeshPhysicalMaterial({color: '#2b2622', roughness: 0.32, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.2});
+  const body = new THREE.MeshPhysicalMaterial({color: '#3b332c', roughness: 0.32, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.2});
   const ghost = new THREE.MeshPhysicalMaterial({color: '#3a3029', roughness: 0.25, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.3, depthWrite: false});
   const sock = new THREE.MeshStandardMaterial({color: '#1d1a18', roughness: 0.28, metalness: 0.85});
   const sockIn = new THREE.MeshStandardMaterial({color: '#0a0908', roughness: 0.6, metalness: 0.2, emissive: AMBER, emissiveIntensity: 0.05});
@@ -218,7 +218,7 @@ const Figure: React.FC<{t: number; which: 1 | 2; m: ReturnType<typeof useMats>; 
         ))}
         {/* sense glows on the organs (l2) */}
         {[V(0.09, HEAD + 0.05, 0.24), V(-0.26, HEAD, 0.02), V(0, HEAD - 0.02, 0.29), V(0, HEAD - 0.12, 0.23)].map((p, i) => (
-          <Glow key={i} p={p} s={0.22 * organ(i)} o={organ(i)} />
+          <Glow key={i} p={p} s={0.45 * organ(i)} o={organ(i)} />
         ))}
         {brain > 0 && <mesh position={[0, HEAD + 0.04, 0]} material={gemMat(brain * 0.8)}><icosahedronGeometry args={[0.13, 2]} /></mesh>}
         <Glow p={V(0, HEAD + 0.04, 0)} s={0.6 * brain} o={0.7 * brain} />
@@ -230,7 +230,7 @@ const Figure: React.FC<{t: number; which: 1 | 2; m: ReturnType<typeof useMats>; 
       <Limb a={SH} b={E} r={0.065} mat={armMat} />
       <Limb a={E} b={H} r={0.055} mat={armMat} />
       <mesh position={H} material={armMat}><sphereGeometry args={[0.07, 20, 16]} /></mesh>
-      <Glow p={H.clone().add(V(0, 0.03, 0.04))} s={0.35 * Math.max(touchGlow, organ(4))} o={Math.max(touchGlow, organ(4))} />
+      <Glow p={H.clone().add(V(0, 0.03, 0.04))} s={0.35 * Math.max(touchGlow, organ(4), which === 1 ? 0.6 * reach : 0)} o={Math.max(touchGlow, organ(4), which === 1 ? 0.7 * reach : 0)} />
       {/* l4: sensors inside the arm, and the signal to the brain */}
       {sens > 0 && [0.25, 0.5, 0.75].flatMap((f) => [SH.clone().lerp(E, f), E.clone().lerp(H, f)]).map((p, i) => (
         <group key={i}>
@@ -273,13 +273,13 @@ const Ear: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = ({
   const lagTilt = interpolate(lagT, [a0, a0 + 0.7, a0 + 1.6, a0 + 2.4, a0 + 3.2], [0, 0.55, -0.35, 0.18, 0], {...cl, easing: (x) => sm(x)});
   const slosh = (tilt - lagTilt) * 2.2;                     // surface angle relative to the world level
   const plane = useMemo(() => new THREE.Plane(V(0, -1, 0), 0), []);
-  const n = V(Math.sin(slosh), -Math.cos(slosh), 0); const level = 1.0 * on + (on - 1) * 0.6;
+  const n = V(Math.sin(slosh), -Math.cos(slosh), 0); const level = 0.9 + (on - 1) * 0.6;
   plane.normal.copy(n); plane.constant = -n.dot(V(0, level - 0.02, 0));
   const fluid = useMemo(() => new THREE.MeshPhysicalMaterial({color: '#E39A33', roughness: 0.1, clearcoat: 1, emissive: AMBER, emissiveIntensity: 0.55, clippingPlanes: [plane], transparent: true, opacity: 0.92}), [plane]);
   const bend = Math.max(-1, Math.min(1, slosh * 3));
   const hairs = ramp(t, B.sloshes, 0.2) * (0.3 + 0.7 * Math.abs(bend));
   return (
-    <group position={[0, 1.0 + (on - 1) * 0.6, 0]} scale={on} rotation={[0, 0, tilt]}>
+    <group position={[0, 0.9 + (on - 1) * 0.6, 0]} scale={on * 0.85} rotation={[0, 0, tilt]}>
       <mesh material={m.glass}><torusGeometry args={[0.5, 0.13, 32, 96]} /></mesh>
       <mesh material={fluid}><torusGeometry args={[0.5, 0.112, 32, 96]} /></mesh>
       {/* hair cells at the bottom, bending with the flow */}
@@ -302,7 +302,9 @@ const Ear: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = ({
 const Skin: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = ({t, on, m}) => {
   const xs = [-0.45, 0, 0.45];
   const ats = [B.heat, B.cold, B.pain];
-  const hit = (i: number) => ramp(t, ats[i] - 0.05, 0.18) * (1 - 0.6 * ramp(t, ats[i] + 0.6, 0.5));
+  // "separate sensors": each one pings in turn before anything touches it (so the slab is never idle)
+  const ping = (i: number) => { const a = B.L6 + 0.5 + 0.35 * i; return 0.45 * ramp(t, a, 0.12) * (1 - ramp(t, a + 0.3, 0.3)); };
+  const hit = (i: number) => Math.max(ping(i), ramp(t, ats[i] - 0.05, 0.18) * (1 - 0.6 * ramp(t, ats[i] + 0.6, 0.5)));
   const near = (i: number) => ramp(t, ats[i] - 0.55, 0.5) * (1 - ramp(t, ats[i] + 0.5, 0.4));
   const cols = [new THREE.Color('#FF6A2A'), COLD, new THREE.Color('#FFFFFF')];
   const flick = 1 + 0.15 * Math.sin(t * 37) + 0.1 * Math.sin(t * 23);
@@ -312,7 +314,7 @@ const Skin: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = (
       {xs.map((x, i) => (
         <group key={i} position={[x, 0.12, 0.08]}>
           <mesh scale={[1, 0.55, 1]}><sphereGeometry args={[0.085, 24, 16]} />
-            <meshPhysicalMaterial color={'#c98a74'} roughness={0.25} clearcoat={1} emissive={cols[i]} emissiveIntensity={2.2 * hit(i)} />
+            <meshPhysicalMaterial color={'#c98a74'} roughness={0.25} clearcoat={1} emissive={t < ats[i] - 0.1 ? AMBER : cols[i]} emissiveIntensity={2.2 * hit(i)} />
           </mesh>
           <Glow p={V(0, 0.05, 0)} s={0.5 * hit(i)} o={0.8 * hit(i)} color={cols[i]} />
         </group>
@@ -386,14 +388,18 @@ const Belly: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = 
 // ---------- the world behind: a dim nerve web with signals travelling through it ----------
 const useWeb = () => useMemo(() => {
   const curves: THREE.CatmullRomCurve3[] = [];
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 48; i++) {
     const r = (k: number) => random(`web${i}-${k}`);
     const a = r(0) * Math.PI * 2, d = 6 + r(1) * 8, y0 = -0.5 + r(2) * 5.5;
     const pts = Array.from({length: 5}, (_, k) => V(
       Math.sin(a + (k - 2) * (0.25 + r(3) * 0.2)) * (d + (r(4 + k) - 0.5) * 2),
       y0 + (k - 2) * (r(10) - 0.5) * 1.6 + Math.sin(k + i) * 0.4,
       Math.cos(a + (k - 2) * (0.25 + r(3) * 0.2)) * (d + (r(9 + k) - 0.5) * 2) - 2));
-    curves.push(new THREE.CatmullRomCurve3(pts));
+    const c = new THREE.CatmullRomCurve3(pts);
+    // keep strands well clear of the camera path (v1: the camera rose through one at 29.3 s)
+    let near = 1e9;
+    for (let k = 0; k <= 60; k++) { const cp = camAt((k / 60) * B.total).p; for (let u = 0; u <= 1; u += 0.05) near = Math.min(near, c.getPoint(u).distanceTo(cp)); }
+    if (near > 3.0) curves.push(c);
   }
   const geos = curves.map((c) => new THREE.TubeGeometry(c, 48, 0.018, 5, false));
   return {curves, geos};
@@ -439,7 +445,7 @@ const Stage: React.FC<{t: number; m: ReturnType<typeof useMats>}> = ({t, m}) => 
   const ped = Math.max(fig, ear, skin, belly);
   return (
     <>
-      <hemisphereLight args={['#4a3a2c', '#050403', 0.6]} />
+      <hemisphereLight args={['#5a4634', '#050403', 1.0]} />
       <spotLight position={[2.5, 5, 4]} angle={0.42} penumbra={0.8} intensity={70} color={'#fff1dc'} target-position={[0, 0.8, 0]} />
       <spotLight position={[-2.2, 2.6, -3.2]} angle={0.5} penumbra={0.9} intensity={60} color={'#FFA040'} target-position={[0, 1, 0]} />
       <pointLight position={[0, 0.45, 0]} intensity={0.5 + 0.12 * nLit} distance={3.5} decay={2} color={'#FFA436'} />
@@ -503,11 +509,11 @@ const Counter: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <div style={{position: 'absolute', top: 480, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, opacity: show, color: '#fff',
-        transform: `translate(${330 * corner}px, ${-10 * corner}px) scale(${1 - 0.42 * corner})`}}>
+        transform: `translate(${310 * corner}px, ${-10 * corner}px) scale(${1 - 0.3 * corner})`}}>
         <div style={{display: 'inline-block', position: 'relative', fontSize: 130, fontWeight: 800, lineHeight: 1, letterSpacing: -4,
           color: ACCENT, transform: `scale(${pp})`, textShadow: '0 0 40px rgba(255,170,60,0.55), 0 4px 24px rgba(0,0,0,0.6)'}}>
           {big}
-          {strike > 0 && <div style={{position: 'absolute', left: -20, top: '50%', height: 12, width: `${(100 + 30) * strike}%`, background: RED, borderRadius: 6, transform: 'rotate(-12deg)', boxShadow: '0 0 20px rgba(255,74,61,0.6)'}} />}
+          {strike > 0 && <div style={{position: 'absolute', left: '-35%', top: '46%', height: 14, width: `${170 * strike}%`, background: RED, borderRadius: 6, transform: 'rotate(-12deg)', boxShadow: '0 0 20px rgba(255,74,61,0.6)'}} />}
         </div>
         <div style={{fontSize: 34, fontWeight: 700, letterSpacing: 6, color: '#e9dccb', marginTop: 4, textShadow: '0 2px 12px rgba(0,0,0,0.8)'}}>{of}</div>
       </div>
@@ -524,6 +530,25 @@ const Counter: React.FC<{t: number}> = ({t}) => {
         </div>
       )}
     </>
+  );
+};
+
+const NAMES: [number, string][] = [
+  [B.six + 0.2, 'SENSE 6: BODY POSITION'], ...WAVE.map((w, i): [number, string] => [w + 0.35, ['SIGHT', 'HEARING', 'SMELL', 'TASTE', 'TOUCH'][i]]),
+  [B.muscles, 'POSITION SENSE'], [B.balance - 0.6, 'BALANCE'], [B.heat + 0.1, 'HEAT'], [B.cold + 0.1, 'COLD'], [B.pain + 0.1, 'PAIN'],
+  [B.hunger + 0.3, 'HUNGER'], [B.thirst + 0.3, 'THIRST'],
+];
+const NameTag: React.FC<{t: number}> = ({t}) => {
+  let k = -1; NAMES.forEach(([a], i) => { if (t >= a) k = i; });
+  if (k < 0) return null;
+  const [a, name] = NAMES[k], next = NAMES[k + 1]?.[0] ?? 1e9;
+  const hold = k === 6 ? 2.6 : k === 7 ? 1.3 : 1.8;            // position sense and balance explain longer
+  const o = ramp(t, a, 0.12) * (1 - ramp(t, Math.min(a + hold, next) - 0.12, 0.12));
+  if (o < 0.01 || t > B.L8) return null;
+  return (
+    <div style={{position: 'absolute', top: 1300, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 54,
+      letterSpacing: 5, color: ACCENT, opacity: o, transform: `translateY(${(1 - o) * 14}px)`,
+      textShadow: '0 0 26px rgba(255,170,60,0.55), 0 3px 16px rgba(0,0,0,0.9)'}}>{name}</div>
   );
 };
 
@@ -554,11 +579,12 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
     <AbsoluteFill style={{background: '#090706'}}>
       <Finish fr={fr} bloom={0.8}>
         <ThreeCanvas width={W} height={HGT} dpr={1}
-          onCreated={({gl}) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.localClippingEnabled = true; }}>
+          onCreated={({gl}) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.25; gl.localClippingEnabled = true; }}>
           <Scene t={t} />
         </ThreeCanvas>
       </Finish>
       <Counter t={t} />
+      <NameTag t={t} />
       {captions && <Captions t={t} words={words} lines={LINES} accent={ACCENT} font={SANS} top={250} size={64} scrim="10,7,5" />}
       {audio && <Audio src={staticFile('mix.wav')} />}
     </AbsoluteFill>
