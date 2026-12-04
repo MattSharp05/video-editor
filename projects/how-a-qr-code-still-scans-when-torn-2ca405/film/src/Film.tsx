@@ -19,7 +19,7 @@ export const FPS = 30;
 export const DUR = Math.round(T.total * FPS);
 const W = 1080;
 const GOLD = '#FFB547', HOT = '#FFE9B0', SILVER = '#BFCADB', CORAL = '#FF5E4A', INK = '#17120C', PAPER = '#F3E9D8';
-const N = 25, M = 26, CX = 540, CY = 930, X0 = CX - (N * M) / 2, Y0 = CY - (N * M) / 2;
+const N = 25, M = 26, CX = 540, CY = 960, X0 = CX - (N * M) / 2, Y0 = CY - (N * M) / 2;
 type P = number[][];
 const D = dmg as unknown as Record<string, P>;
 const ROLE = qr.role as string[], DARK = qr.dark as number[][], CWI = qr.cw as number[][];
@@ -114,7 +114,7 @@ const Bracket: React.FC<{t: number; lock: number; fail: number; o: number}> = ({
 };
 const Readout: React.FC<{ok: number; fail: number; t: number}> = ({ok, fail}) => {
   const o = Math.max(ok, fail); if (o <= 0) return null;
-  const good = fail <= 0, y = 1478, s = 0.9 + 0.1 * ez(o);
+  const good = fail <= 0, y = 1500, s = 0.9 + 0.1 * ez(o);
   return (
     <g opacity={o} transform={`translate(${CX} ${y}) scale(${s})`}>
       <rect x={-250} y={-52} width={500} height={104} rx={52} fill="rgba(20,15,10,0.85)" stroke={good ? GOLD : CORAL} strokeWidth={4} />
@@ -153,7 +153,7 @@ const Damage: React.FC<{name: string; o: number; drop?: number; kind: 'ink' | 'l
       <rect x={-w / 2 + 6} y={-w / 2 + 14} width={w} height={w} rx={w * 0.22} fill="rgba(0,0,0,0.45)" filter="url(#blur)" />
       <rect x={-w / 2} y={-w / 2} width={w} height={w} rx={w * 0.22} fill="url(#logo)" />
       <rect x={-w / 2 + 8} y={-w / 2 + 6} width={w - 16} height={w * 0.3} rx={w * 0.15} fill="rgba(255,255,255,0.3)" />
-      <path d={`M ${-w * 0.2} ${w * 0.04} L ${-w * 0.04} ${w * 0.2} L ${w * 0.24} ${-w * 0.16}`} stroke={INK} strokeWidth={w * 0.09} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={[...Array(10)].map((_, i) => { const r = (i % 2 ? 0.13 : 0.3) * w, an = -Math.PI / 2 + i * Math.PI / 5; return `${i ? 'L' : 'M'} ${(r * Math.cos(an)).toFixed(1)} ${(r * Math.sin(an)).toFixed(1)}`; }).join(' ') + ' Z'} fill={INK} opacity={0.85} />
     </g>
   );
 };
@@ -164,7 +164,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   // ---- tear 1 (hook) and its return
   const tear1 = ez(span(t, B.tearA, B.tearA + 0.9)) * (1 - eio(span(t, B.trick - 0.2, B.trick + 0.5)));
   // ---- tear 2 (missing) and rebuild
-  const tear2 = ez(span(t, B.missing, B.missing + 0.8)) * (1 - eio(span(t, B.level - 0.35, B.level + 0.25)));
+  const tear2 = ez(span(t, B.missing, B.missing + 0.8)) * (1 - eio(span(t, B.rebuild + 1.2, B.rebuild + 1.7)));
   const rebuild = span(t, B.rebuild - 0.1, B.rebuild + 1.4);
   // ---- l05 damage cycle
   const tearT = ez(span(t, B.torn - 0.15, B.torn + 0.35)) * (1 - ez(span(t, B.smudged - 0.25, B.smudged)));
@@ -172,12 +172,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const logoO = span(t, B.logo - 0.05, B.logo + 0.1) * (1 - ez(span(t, B.catchA - 0.35, B.catchA)));
   const logoDrop = 1 - ez(span(t, B.logo - 0.05, B.logo + 0.3));
   // ---- corner fail
-  const cornerOff = ez(span(t, B.touch - 0.1, B.touch + 0.5)) * (1 - eio(span(t, B.three - 0.35, B.three + 0.25)));
-  const failO = span(t, B.touch + 0.35, B.touch + 0.5) * (1 - span(t, B.three - 0.3, B.three - 0.1));
+  const cornerOff = ez(span(t, B.catchA + 0.15, B.catchA + 0.65)) * (1 - eio(span(t, B.three - 0.1, B.three + 0.4)));
+  const failO = span(t, B.catchA + 0.55, B.catchA + 0.7) * (1 - span(t, B.three - 0.15, B.three + 0.05));
   // ---- finders
   const finder = ez(span(t, B.three, B.three + 0.5));
   // ---- rotation (l07): 30°, then upside down, back upright on "keep"
-  const rot = kf(t, [[B.where - 0.2, 0], [B.where + 0.8, 30], [B.up - 0.6, 30], [B.up + 0.4, 180], [B.keep - 0.3, 180], [B.keep + 0.6, 360]]);
+  const rot = kf(t, [[B.where - 0.2, 0], [B.where + 0.8, 20], [B.up - 0.6, 20], [B.up + 0.4, 180], [B.keep - 0.3, 180], [B.keep + 0.6, 360]]);
   const tri = ez(span(t, B.where - 0.1, B.where + 0.5)) * (1 - ez(span(t, B.beating + 0.2, B.beating + 0.8)));
   // ---- beating (l08)
   const biteO = span(t, B.rest, B.rest + 0.2), smO = ez(span(t, B.take, B.take + 0.25)), stO = span(t, B.beating - 0.15, B.beating);
@@ -196,12 +196,12 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   // ---- bracket lock moments
   const locks = [B.still, B.rebuild + 1.2, B.torn + 0.45, B.smudged + 0.35, B.logo + 0.35, B.where + 0.9, B.up + 0.5, B.beating + 0.35];
   const lastLock = Math.max(-99, ...locks.filter((l) => l <= t));
-  const nextBreak = [B.tearA, B.trick, B.missing, B.torn - 0.15, B.smudged - 0.25, B.logo - 0.3, B.touch, B.where - 0.2, B.up - 0.6, B.rest].filter((x) => x > lastLock && x <= t);
+  const nextBreak = [B.tearA, B.trick, B.missing, B.torn - 0.15, B.smudged - 0.25, B.logo - 0.3, B.catchA + 0.15, B.where - 0.2, B.up - 0.6, B.rest].filter((x) => x > lastLock && x <= t);
   const lock = lastLock > 0 && nextBreak.length === 0 && failO <= 0 ? ez(span(t, lastLock, lastLock + 0.25)) : 0;
   const readOk = lock * (xray > 0.5 ? 0 : 1) * (t > B.level && t < B.torn ? 0 : 1);
   const bracketO = 1 - xray * 0.85;
   // ---- camera: never parks
-  const camS = kf(t, [[0, 1.06], [B.tearA, 1.0], [B.squares, 1.08], [B.missing, 1.04], [B.level, 0.97], [B.catchA, 1.02], [B.where, 0.95], [B.keep, 1.0], [B.total, 1.04]]);
+  const camS = kf(t, [[0, 1.06], [B.tearA, 1.0], [B.squares, 1.08], [B.missing, 1.04], [B.level, 0.97], [B.catchA, 1.02], [B.where, 0.9], [B.keep, 1.0], [B.total, 1.04]]);
   const camY = kf(t, [[0, 0], [B.level, 0], [B.level + 0.6, -30], [B.catchA, -30], [B.catchA + 0.5, 0]]);
   const drift = Math.sin(t * 0.7) * 1.2;
   const pieceTo = (k: number, dx: number, dy: number, dr: number) => `translate(${dx * k} ${dy * k + 400 * k * k}) rotate(${dr * k} ${CX} ${CY})`;
@@ -229,7 +229,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <defs>
           <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={18} /></filter>
           <filter id="soft"><feGaussianBlur stdDeviation={2.5} /></filter>
-          <filter id="inkblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={5} /></filter>
+          <filter id="inkblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={2.5} /></filter>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
           <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="rgba(255,255,255,0.28)" /><stop offset="0.35" stopColor="rgba(255,255,255,0.05)" /><stop offset="0.36" stopColor="rgba(255,255,255,0)" /><stop offset="1" stopColor="rgba(0,0,0,0.12)" /></linearGradient>
           <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b241c" /><stop offset="1" stopColor="#15110d" /></linearGradient>
@@ -250,8 +250,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
               <Damage name="sticker" o={stO} drop={stDrop} kind="logo" />
             </g>
             {/* torn edge fibres on the code */}
-            {tornName && tornK > 0.05 && <path d={path(D[tornName])} fill="none" stroke="rgba(255,248,235,0.85)" strokeWidth={4} clipPath="url(#cardclip)" opacity={1 - xray * 0.6} />}
-            {bite && <path d={path(D.bite)} fill="none" stroke="rgba(255,248,235,0.85)" strokeWidth={4} />}
+            {tornName && tornK > 0.05 && <path d={path(D[tornName])} fill="none" stroke="rgba(255,248,235,0.95)" strokeWidth={8} clipPath="url(#cardclip)" opacity={1 - xray * 0.6} />}
+            {bite && <path d={path(D.bite)} fill="none" stroke="rgba(255,248,235,0.95)" strokeWidth={8} clipPath="url(#cardclip)" />}
             {/* the torn piece flies off */}
             {tornName && tornK > 0.02 && tornK < 0.995 && (
               <g transform={tornName === 'corner' ? pieceTo(tornK, -160, -120, -25) : pieceTo(tornK, 260, -60, 28)} opacity={1 - tornK * tornK}>
@@ -287,20 +287,20 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           <Bracket t={t} lock={lock} fail={failO} o={bracketO} />
         </g>
         {/* labels under the code */}
-        {lbl1 > 0 && <text x={CX} y={1420} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={52} fill={GOLD} opacity={lbl1}>16 message bytes</text>}
-        {lbl2 > 0 && <text x={CX} y={1490} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={52} fill={SILVER} opacity={lbl2}>28 backup bytes</text>}
-        {lblEC > 0 && <text x={CX} y={1555} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={38} fill={SILVER} opacity={lblEC * 0.85} letterSpacing={3}>= ERROR CORRECTION</text>}
+        {lbl1 > 0 && <g opacity={lbl1}><rect x={CX - 250} y={1386} width={40} height={40} rx={9} fill={GOLD} /><text x={CX + 25} y={1422} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={60} fill={GOLD}>16 data bytes</text></g>}
+        {lbl2 > 0 && <g opacity={lbl2}><rect x={CX - 270} y={1458} width={40} height={40} rx={9} fill={SILVER} /><text x={CX + 25} y={1494} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={60} fill={SILVER}>28 backup bytes</text></g>}
+        {lblEC > 0 && <text x={CX} y={1555} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={44} fill={SILVER} opacity={lblEC} letterSpacing={3}>= ERROR CORRECTION</text>}
         {gaugeO > 0 && <g opacity={gaugeO} transform="translate(0 0)">
           {['L', 'M', 'Q', 'H'].map((n, i) => {
-            const on = lvl >= i - 0.05 ? 1 : 0.25, x = CX - 300 + i * 200;
+            const on = lvl >= i - 0.05 ? 1 : 0.45, x = CX - 300 + i * 200;
             return <g key={n} opacity={on}>
               <rect x={x - 80} y={1395} width={160} height={110} rx={22} fill={i === 3 && lvl > 2.9 ? GOLD : 'rgba(255,233,176,0.12)'} stroke={GOLD} strokeWidth={3} />
               <text x={x} y={1446} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={44} fill={i === 3 && lvl > 2.9 ? INK : HOT}>{n}</text>
-              <text x={x} y={1488} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={i === 3 && lvl > 2.9 ? INK : HOT}>{['7%', '15%', '25%', '30%'][i]}</text>
+              <text x={x} y={1488} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={36} fill={i === 3 && lvl > 2.9 ? INK : HOT}>{['7%', '15%', '25%', '30%'][i]}</text>
             </g>;
           })}
         </g>}
-        {big30 > 0 && <text x={CX} y={1640} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={110 + 10 * pulse(t, B.thirty, 0.5)} fill={GOLD} opacity={big30} filter="url(#glow)">30% can go</text>}
+        {big30 > 0 && <text x={CX} y={1640} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={110 + 10 * pulse(t, B.thirty, 0.5)} fill={GOLD} opacity={big30} filter="url(#glow)">up to 30%</text>}
         <Readout ok={readOk} fail={failO} t={t} />
       </svg>
       {captions && <Captions t={t} words={words as {w: string; s: number; e: number}[]} lines={T.captions} accent={GOLD} font={SANS} scrim="12,9,6" />}

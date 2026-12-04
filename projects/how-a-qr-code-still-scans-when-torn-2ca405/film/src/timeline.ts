@@ -32,7 +32,7 @@ export const T = {
   keep: cue('keep'),                  // back upright, corners glow
   rest: cue('rest'),                  // a bite
   take: cue('take'),                  // a smudge
-  beating: cue('beating.'),           // a sticker; final lock
+  beating: cue('hit.'),                // a sticker; final lock
   end: VO_END + 1.4,
   total: VO_END + 1.6,
   captions: [
@@ -40,7 +40,7 @@ export const T = {
     'It [still] [scans.]',
     "Here's the trick.",
     "Most of these squares aren't the [message.]",
-    "They're [backup.|#BFCADB]",
+    'Many are [backup.|#BFCADB]',
     'Extra math, called [error|#BFCADB] [correction.|#BFCADB]',
     'When squares go [missing,]',
     'your phone uses the backup to [rebuild] them.',
@@ -51,6 +51,6 @@ export const T = {
     'They tell the camera [where] the code is',
     'and which way is [up.]',
     'Keep those [corners]',
-    'and the rest can take a [beating.]',
+    'and the rest can take a [hit.]',
   ],
 };

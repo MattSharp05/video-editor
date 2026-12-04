@@ -17,7 +17,7 @@ STEM = len(sys.argv) > 2
 tearA = cue('tear') + 0.05; still = cue('still') + 0.1; trick = cue('trick.'); squares = cue('squares'); message = cue('message.')
 backup = cue('backup.'); missing = cue('missing,') - 0.1; rebuild = cue('rebuild'); level = cue('strongest'); thirty = cue('30%')
 torn = cue('torn,'); smudged = cue('smudged,'); logo = cue('logo.'); touch = cue("don't"); three = cue('three')
-where = cue('where'); up = cue('up.'); keep = cue('keep'); rest = cue('rest'); take = cue('take'); beating = cue('beating.')
+where = cue('where'); up = cue('up.'); keep = cue('keep'); rest = cue('rest'); take = cue('take'); beating = cue('hit.')
 lo = lambda f: f'lowpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
 CUES = [
@@ -40,8 +40,8 @@ CUES = [
  (smudged - 0.05, f'{L_}/water-plunge.flac', f'{lo(1500)},atrim=0:0.5,afade=t=out:st=0.3:d=0.2', -33, 'smudge'),
  (logo, f'{L_}/rubber-stamp.flac', lo(2500), -30, 'logo sticker lands'),
  (logo + 0.35, f'{L_}/dslr-shutter.flac', lo(5000), -31, 'lock'),
- (touch - 0.1, f'{L_}/blade-slice.flac', f'{lo(4500)},{pitch(0.65)}', -27, 'corner torn'),
- (touch + 0.4, f'{L_}/electric-zap.flac', f'{lo(2500)},afade=t=out:st=0.3:d=0.3', -33, 'NO CODE FOUND'),
+ (cue('catch.') + 0.15, f'{L_}/blade-slice.flac', f'{lo(4500)},{pitch(0.65)}', -27, 'corner torn'),
+ (cue('catch.') + 0.6, f'{L_}/electric-zap.flac', f'{lo(2500)},afade=t=out:st=0.3:d=0.3', -33, 'NO CODE FOUND'),
  (three - 0.3, f'{L_}/whoosh-fast.flac', f'{lo(2200)},{pitch(0.85)}', -32, 'corner snaps back'),
  (three, f'{L_}/vault-clank.flac', f'{lo(1800)},afade=t=out:st=0.5:d=0.4', -32, 'three squares rise'),
  (where, f'{L_}/sonar-ping.flac', f'{lo(4000)},atrim=0:1.0,afade=t=out:st=0.6:d=0.4', -33, 'pings on the finders'),
