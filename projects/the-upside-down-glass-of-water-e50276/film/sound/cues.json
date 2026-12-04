@@ -1,97 +1,92 @@
 [
  {
-  "t": 4.82,
-  "note": "muzzle flash (test barrel fires)",
-  "src": "impact-deep.flac"
+  "t": 0.2,
+  "note": "hook: the rig turns the glass",
+  "src": "servo-arm.flac"
  },
  {
-  "t": 4.82,
-  "note": "electromagnet lets go",
-  "src": "relay-click.flac"
+  "t": 2.67,
+  "note": "CUT to the empty glass",
+  "src": "whoosh-deep.flac"
  },
  {
-  "t": 4.85,
-  "note": "bullet streaks out",
-  "src": "whoosh-fast.flac"
+  "t": 3.35,
+  "note": "water pours in",
+  "src": "water-plunge.flac"
  },
  {
-  "t": 9.16,
-  "note": "freeze: guess timer",
+  "t": 4.98,
+  "note": "the card lands on the rim",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 6.26,
+  "note": "the rig flips the glass",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 7.3,
+  "note": "pause: guess timer",
   "src": "clock-tick.flac"
  },
  {
-  "t": 13.07,
-  "note": "CUT to the split screen",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 14.58,
-  "note": "both touch down on one frame",
-  "src": "impact-deep.flac"
- },
- {
-  "t": 14.65,
-  "note": "TIE chip lights gold",
+  "t": 9.7,
+  "note": "STAYS IN lights gold",
   "src": "glass-ting.flac"
  },
  {
-  "t": 15.61,
-  "note": "rewind",
-  "src": "whoosh-fast.flac"
+  "t": 11.36,
+  "note": "the rig shakes the glass",
+  "src": "relay-click.flac"
  },
  {
-  "t": 19.5,
-  "note": "replay landing",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 19.85,
-  "note": "rewind",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 23.47,
-  "note": "replay landing",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 23.27,
-  "note": "CUT to the crane view",
+  "t": 12.15,
+  "note": "CUT: pull back, air specks",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 27.72,
-  "note": "both land, 500 m apart",
-  "src": "impact-deep.flac"
+  "t": 17.06,
+  "note": "specks drum on the card",
+  "src": "tile-clicks.flac"
  },
  {
-  "t": 28.43,
-  "note": "CUT to the end split",
+  "t": 18.5,
+  "note": "the gold arrow grows to 100x",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 20.53,
+  "note": "CUT to the rim macro",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 32.46,
-  "note": "with air: dropped one lands",
+  "t": 22.83,
+  "note": "the water skin glows",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 24.97,
+  "note": "CUT to the medium",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 26.1,
+  "note": "air rushes in as bubbles",
+  "src": "bubbles-burst.flac"
+ },
+ {
+  "t": 27.41,
+  "note": "the water splashes out",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 27.63,
+  "note": "the card lands on the table",
   "src": "pop-soft.flac"
  },
  {
-  "t": 32.68,
-  "note": "with air: fired one lands a blink later",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 33.52,
-  "note": "rewind",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 34.42,
-  "note": "without air: both land together",
-  "src": "impact-deep.flac"
- },
- {
-  "t": 34.32,
-  "note": "PERFECT TIE",
+  "t": 28.41,
+  "note": "TRY IT OVER A SINK",
   "src": "glass-ting.flac"
  }
 ]

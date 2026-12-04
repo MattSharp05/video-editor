@@ -37,9 +37,9 @@ export const shot = (t: number) => (t < T.fill - 0.08 ? 'hook' : t < T.why - 0.0
 // the glass's turn about the axle (0 = upright, PI = upside down)
 export const theta = (t: number) => {
   const s = shot(t);
-  if (s === 'hook') return Math.PI * 0.86 * ramp(t, 0.25, 2.2) + 0.03 * Math.sin(t * 5) * ramp(t, 2.0, 2.4);
+  if (s === 'hook') return Math.PI * ramp(t, 0.25, 1.9) + 0.03 * Math.sin((t - 1.9) * 9) * (ramp(t, 1.85, 2.0) - ramp(t, 2.3, 2.7));
   if (s === 'set') {
-    const jig = 0.06 * Math.sin((t - T.drop) * 16) * (ramp(t, T.drop, T.drop + 0.1) - ramp(t, T.drop + 0.7, T.drop + 1.1));
+    const jig = 0.13 * Math.sin((t - T.drop) * 11) * (ramp(t, T.drop, T.drop + 0.1) - ramp(t, T.drop + 0.7, T.drop + 1.1));
     return Math.PI * ramp(t, T.flip + 0.15, T.flip + 1.05) + jig;
   }
   return Math.PI;

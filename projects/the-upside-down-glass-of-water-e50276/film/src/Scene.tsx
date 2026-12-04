@@ -74,13 +74,16 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
     freeI.frustumCulled = drumI.frustumCulled = false;
     const NB = 18, bub = Array.from({length: NB}, (_, i) => ({t0: i * 0.075 + rnd(`bt${i}`) * 0.04, r: 0.002 + rnd(`br${i}`) * 0.004, dx: (rnd(`bd${i}`) - 0.5) * 0.012, w: rnd(`bw${i}`) * 6.28}));
     const NS = 70, spray = Array.from({length: NS}, (_, i) => ({a: rnd(`sa${i}`) * 6.28, v: 0.25 + rnd(`sv${i}`) * 0.6, up: 0.4 + rnd(`su${i}`) * 0.9, t0: rnd(`st${i}`) * 0.6, r: 0.0015 + rnd(`sr${i}`) * 0.003}));
+    const streams = Array.from({length: 7}, (_, i) => { const a = rnd(`wa${i}`) * 6.28, r = Math.sqrt(rnd(`wr${i}`)) * 0.022; return {x: Math.cos(a) * r, z: Math.sin(a) * r, r: 0.004 + rnd(`ws${i}`) * 0.007, ph: rnd(`wp${i}`) * 6.28}; });
+    const fdrops = Array.from({length: 40}, (_, i) => { const a = rnd(`fa${i}`) * 6.28, r = Math.sqrt(rnd(`fr${i}`)) * 0.03; return {x: Math.cos(a) * r, z: Math.sin(a) * r, r: 0.0015 + rnd(`fq${i}`) * 0.003, ph: rnd(`fp${i}`)}; });
+    const fb = Array.from({length: 46}, (_, i) => { const a = rnd(`ea${i}`) * 6.28, r = Math.sqrt(rnd(`er${i}`)); return {a, r, sp: 0.05 + rnd(`es${i}`) * 0.09, ph: rnd(`ep${i}`), s: 0.0008 + rnd(`ez${i}`) * 0.0018}; });
     const key = new THREE.DirectionalLight('#fff1dc', 2.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, {left: -0.4, right: 0.4, top: 0.4, bottom: -0.4, near: 0.1, far: 4}); key.shadow.bias = -0.0005;
     key.position.set(-0.6, 1.2, 0.8);
     const rim = new THREE.DirectionalLight('#FFB347', 3.2); rim.position.set(0.8, 0.6, -0.9);
     const rim2 = new THREE.DirectionalLight('#FFC27A', 1.4); rim2.position.set(-0.9, 0.3, -0.6);
-    return {speckM, env, glassM, waterM, surfM, streamM, puddleM, steel, brass, tableM, cardM, bokehM, flashM, skinM, bubbleM, dropM, bokeh, free, drum, freeI, drumI, bub, spray, key, rim, rim2, back: backTex(),
-      glassBack: glassM(THREE.BackSide, 0.12), glassFront: glassM(THREE.FrontSide, 0.2), glassRim: glassM(THREE.FrontSide, 0.6), glassBase: glassM(THREE.FrontSide, 0.4)};
+    return {fb, streams, fdrops, speckM, env, glassM, waterM, surfM, streamM, puddleM, steel, brass, tableM, cardM, bokehM, flashM, skinM, bubbleM, dropM, bokeh, free, drum, freeI, drumI, bub, spray, key, rim, rim2, back: backTex(),
+      glassBack: glassM(THREE.BackSide, 0.12), glassFront: glassM(THREE.FrontSide, 0.2), glassRim: glassM(THREE.FrontSide, 0.6), glassBase: glassM(THREE.FrontSide, 0.22)};
   }, [gl]);
 
   const s = shot(t);
@@ -135,7 +138,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
   const flashes: {x: number; z: number; k: number}[] = [];
   if (drumO > 0) {
     R.drum.forEach((q, i) => {
-      const u = tri(q.ph + q.f * t), y = cardY - 0.0012 - q.h * u;
+      const u = 1 - frac(q.ph + q.f * t), y = cardY - 0.0012 - q.h * u;   // rises into the card, flashes, starts again below
       const sc = 0.0012 * drumO; m4.makeScale(sc, sc, sc).setPosition(q.x, y, q.z); R.drumI.setMatrixAt(i, m4);
       if (u < 0.06 && flashes.length < 40) flashes.push({x: q.x, z: q.z, k: 1 - u / 0.06});
     });
@@ -164,7 +167,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
 
       {/* backdrop and bokeh */}
       <mesh position={[0, 0.6, -1.4]}><planeGeometry args={[4.5, 2.4]} /><meshBasicMaterial map={R.back} /></mesh>
-      {R.bokeh.map((b, i) => <sprite key={i} material={R.bokehM} position={[b.x, b.y, -1.3]} scale={[b.s * (1 + 0.08 * Math.sin(t * 0.6 + b.ph)), b.s * (1 + 0.08 * Math.sin(t * 0.6 + b.ph)), 1]} />)}
+      {R.bokeh.map((b, i) => <sprite key={i} material={R.bokehM} position={[b.x + 0.12 * Math.sin(t * 0.35 + b.ph), 0.1 + frac(b.y / 1.5 + t * (0.01 + 0.012 * (i % 3))) * 1.4, -1.3]} scale={[b.s * (1 + 0.08 * Math.sin(t * 0.6 + b.ph)), b.s * (1 + 0.08 * Math.sin(t * 0.6 + b.ph)), 1]} />)}
       {/* table */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} material={R.tableM} receiveShadow><planeGeometry args={[4, 3]} /></mesh>
 
@@ -200,10 +203,20 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       {/* fill stream into the upright glass */}
       {fillStream && <mesh material={R.streamM} position={[0.004, (surfY + AXY + 0.5) / 2, 0]}><cylinderGeometry args={[0.0035, 0.0045, AXY + 0.5 - surfY, 16]} /></mesh>}
       {fillStream && [0, 1, 2].map((k) => { const u = frac(t * 2.2 + k / 3); return <mesh key={k} material={R.surfM} material-opacity={0.5 * (1 - u)} position={[0.004, surfY + 0.0006, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.005 + 0.025 * u, 0.0065 + 0.025 * u, 48]} /></mesh>; })}
+      {/* the pour drags tiny bubbles in: they rise and pop at the surface, thinning out after the card goes on */}
+      {s === 'set' && t > T.fill + 0.1 && t < T.flip + 0.1 && R.fb.map((b, i) => {
+        const life = 1 - ramp(t, T.card + 0.3 + (i % 10) * 0.12, T.card + 0.6 + (i % 10) * 0.12); if (life <= 0) return null;
+        const top = surfY - AXY - 0.002, bot = -GH / 2 + BASE + 0.003; if (top - bot < 0.004) return null;
+        const y = bot + frac(b.ph + t * b.sp / Math.max(0.01, top - bot)) * (top - bot), rr = rAt(y) * 0.9 * b.r;
+        return <mesh key={i} material={R.bubbleM} position={[Math.cos(b.a) * rr + 0.0015 * Math.sin(t * 9 + i), AXY + y, Math.sin(b.a) * rr]}><sphereGeometry args={[b.s * life, 8, 6]} /></mesh>; })}
+      {/* drips from the rim after the pour */}
+      {inverted && t > FALL0() + 0.9 && [0, 1, 2].map((k) => { const u = frac((t - FALL0() - 0.9) * 0.9 + k / 3), y = rimWorldY - 0.5 * 9.81 * Math.pow(u * 0.17, 2) * 1;
+        const a = k * 2.1 + 0.4; return <mesh key={k} material={R.dropM} position={[Math.cos(a) * (R_TOP - 0.002), y, Math.sin(a) * (R_TOP - 0.002)]}><sphereGeometry args={[0.0022, 8, 6]} /></mesh>; })}
       {/* bubbles rushing in */}
       {bubbles.map((b) => <mesh key={b.k} material={R.bubbleM} position={b.p} renderOrder={5}><sphereGeometry args={[b.r, 16, 12]} /></mesh>)}
       {/* pouring out */}
-      {pourK > 0.01 && <mesh material={R.streamM} material-opacity={0.5 * pourK} position={[0, rimWorldY / 2, 0]} renderOrder={5}><cylinderGeometry args={[(R_TOP - 0.006) * pourK, 0.02 * pourK, rimWorldY, 32, 1, true]} /></mesh>}
+      {pourK > 0.01 && R.streams.map((q, i) => { const r = q.r * pourK * (0.8 + 0.3 * Math.sin(t * 23 + q.ph)); return <mesh key={i} material={R.streamM} material-opacity={0.55 * pourK} position={[q.x + 0.002 * Math.sin(t * 17 + q.ph), rimWorldY / 2, q.z]} renderOrder={5}><cylinderGeometry args={[r, r * 0.7, rimWorldY, 12, 1, true]} /></mesh>; })}
+      {pourK > 0.01 && R.fdrops.map((q, i) => { const y = rimWorldY - frac(q.ph + t * 2.4) * rimWorldY; return <mesh key={i} material={R.dropM} position={[q.x, y, q.z]}><sphereGeometry args={[q.r * pourK, 8, 6]} /></mesh>; })}
       {puddleR > 0.001 && <mesh material={R.puddleM} position={[0, 0.0008, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[puddleR, 64]} /></mesh>}
       {inverted && R.spray.map((p, i) => { const a = t - FALL0() - 0.05 - p.t0; if (a < 0 || a > 0.7) return null; const yy = p.up * a - 4.9 * a * a; if (yy < 0) return null;
         return <mesh key={i} material={R.dropM} position={[Math.cos(p.a) * (0.03 + p.v * a), yy, Math.sin(p.a) * (0.03 + p.v * a)]}><sphereGeometry args={[p.r, 8, 6]} /></mesh>; })}

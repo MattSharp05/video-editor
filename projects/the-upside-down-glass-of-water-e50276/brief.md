@@ -31,3 +31,37 @@ Broadcast video e5027675-c2ac-4116-b3b9-ce8a5d39b204, routine "Routine Test Dec2
 GOLD = air and its push (the answer); BLUE = water (tinted so it reads in the glass); WHITE = labels and the card.
 A glossy tumbler on a dark glossy table, amber rim light, dim amber bokeh behind (dark stage). The glass is turned by a
 dark lab rig (stand, axle and clamp ring), no hands.
+- Step 6: references/review.md (full).
+
+## Pictures (chosen directly)
+Hook: the full glass with a card turned all the way over by the rig ("DOES IT POUR OUT?"). Cut to the setup with step
+cards (HOW TO: 1. FILL IT / 2. ADD A CARD / 3. FLIP IT): a stream fills the upright glass to a slight dome, dragging
+tiny bubbles in; the card slides on; the rig flips it. Pause ring and chips POURS OUT / STAYS IN; STAYS IN lights gold
+and the rig shakes the glass. Cut to a wide: gold specks (air, labelled as a drawing) everywhere; down under the card
+the specks rise into it and flash; gold AIR PUSH arrow grows to ~100x beside a small blue WATER'S WEIGHT 1x. Cut to a
+macro of the rim: a glowing blue ring of water (WATER SKIN, IT SEALS THE EDGE, AIR CAN'T GET IN), gold specks bounce
+off it. Cut to a medium: the card's edge dips, a stream of bubbles rushes in, the card falls and the water pours out
+in streams onto the table (puddle, spray, drips). TRY IT OVER A SINK.
+
+## Steps (2026-12-04, one session)
+- idea, script v1 (fact-checked by a fresh agent before the VO: l04, l06, l08 reworded; see script.md), style,
+  visuals posted (all auto-approved).
+- VO: r3-m02 cloned per line (vo/l01..l08.wav, vo/assemble.py -> vo/vo.wav, 31.0 s), aligned; fix_words.py splits
+  Whisper's "waterfall" / "waterways" back to "water fall" / "water weighs".
+- Sound: sound/mix.py, 18 CC0 cues (library/sfx/cstack-cc0), Envision ducked; voice stem -12.5 LUFS, music -25.2
+  (12.7 dB under). Measured only, not listened to.
+
+## Checks
+- Stills (3 rounds, self-read): fixed the camera too close (glass under the captions, cropped in the hook), the gold
+  clamp ring (gold is reserved for air: ring now steel), the grey table horizon (darker table + fog), the white pour
+  cone (now several thin streams and drops), the edge macro framing, labels cropped at the frame edges.
+- Mute test, stills pass (fresh judge, 0.5 s stills, captions off): recovered every claim (stays in, air pushing on
+  everything, air push ~100x the water's weight, the water skin sealing the edge, edge lifted -> air in -> pours out,
+  try it over a sink). Fixed: the hook stopped 30 deg short of upside down (now a full turn); the setup read as the
+  same action twice (HOW TO step cards); the shake invisible (bigger); specks under the card read as falling (they now
+  only rise into the card and flash); unlabelled macro (THE RIM, UP CLOSE); the pour looked like a ghost cup; labels
+  cropped at the edges; the base reading as a grey block when inverted (more transparent).
+- Motion check (quarter-scale preview vs bar s3-taipei-damper): movers median 10 vs 21; flagged seconds 1, 3-8, 11,
+  29. Fixed before the full render (not re-previewed: the quarter preview took 16 min): entrained bubbles rising in
+  the water during the pour, drifting bokeh in every shot, a bigger shake, drips from the rim after the pour. The pause
+  (8-9 s) is still on purpose (the guess). Re-checked on the full cut.

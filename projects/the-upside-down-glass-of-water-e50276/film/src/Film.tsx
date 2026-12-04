@@ -97,23 +97,25 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       </Finish>
 
       {s === 'hook' && <>
-        <Tag t={t} p={V(0, AXY, 0.03)} o={ramp(t, 0.3, 0.7)} text="FULL OF WATER" color={BLUE} dx={150} dy={-260} />
+        <Tag t={t} p={V(0, AXY, 0.03)} o={ramp(t, 0.3, 0.7)} text="FULL OF WATER" color={BLUE} dx={-200} dy={-380} />
         <Card o={ramp(t, 1.4, 1.8)} text="DOES IT POUR OUT?" color={GOLD} y={1560} size={60} />
       </>}
       {s === 'set' && <>
+        <Card o={ramp(t, T.fill, T.fill + 0.2) * (1 - ramp(t, T.pause - 0.3, T.pause - 0.05))} text={t < T.card ? 'HOW TO: 1. FILL IT' : t < T.flip ? 'HOW TO: 2. ADD A CARD' : 'HOW TO: 3. FLIP IT'} color={WHITE} y={1720} size={40} />
         <Tag t={t} p={rimUp} o={ramp(t, T.top, T.top + 0.3) * (1 - ramp(t, T.card - 0.2, T.card))} text="TO THE BRIM" color={BLUE} dx={-150} dy={-200} />
-        <Tag t={t} p={V(-0.03, AXY + RIM + 0.002, 0.03)} o={ramp(t, T.card + 0.4, T.card + 0.7) * (1 - ramp(t, T.flip, T.flip + 0.3))} text="A CARD" color={WHITE} dx={-120} dy={-200} />
+        <Tag t={t} p={V(-0.03, AXY + RIM + 0.002, 0.03)} o={ramp(t, T.card + 0.2, T.card + 0.4) * (1 - ramp(t, T.flip, T.flip + 0.3))} text="A CARD" color={WHITE} dx={-120} dy={-200} />
         <Card o={ramp(t, T.stays + 0.6, T.stays + 0.9) * (1 - ramp(t, T.why - 0.3, T.why - 0.1))} text="SHAKE IT: NOTHING FALLS" color={WHITE} y={1700} size={42} />
       </>}
       {s === 'air' && <>
         <Card o={ramp(t, T.why + 0.4, T.why + 0.8) * (1 - ramp(t, T.here - 0.4, T.here - 0.1))} text="AIR (DRAWN AS GOLD SPECKS)" color={GOLD} y={1560} size={42} />
         <Card o={ramp(t, T.always, T.always + 0.3) * (1 - ramp(t, T.here - 0.4, T.here - 0.1))} text="PUSHING ON EVERYTHING" color={GOLD} y={1680} size={48} />
-        <Arrow x={cardP.x + 40} y={cardP.y + 25 + (160 + 300 * air100) * arrO} len={160 + 300 * air100} up={true} o={arrO} color={GOLD} w={26 + 18 * air100} label="AIR PUSH" sub={air100 > 0.5 ? '~100×' : ''} side={1} />
-        <Arrow x={waterP.x - 20} y={waterP.y} len={60} up={false} o={ramp(t, T.down - 0.1, T.down + 0.3) * arrO} color={BLUE} w={16} label="WATER'S WEIGHT" sub="1×" side={-1} />
+        <Arrow x={cardP.x - 30} y={cardP.y + 25 + (160 + 300 * air100) * arrO} len={160 + 300 * air100} up={true} o={arrO} color={GOLD} w={26 + 18 * air100} label="AIR PUSH" sub={air100 > 0.5 ? '~100×' : ''} side={-1} />
+        <Arrow x={waterP.x - 70} y={waterP.y} len={60} up={false} o={ramp(t, T.down - 0.2, T.down + 0.15) * arrO} color={BLUE} w={16} label="WATER'S WEIGHT" sub="1×" side={1} />
       </>}
       {s === 'edge' && <>
-        <Tag t={t} p={V(-R_TOP + 0.0005, AXY - RIM - 0.0005, 0)} o={ramp(t, T.skin - 0.1, T.skin + 0.25)} text="WATER SKIN SEALS THE EDGE" color={BLUE} dx={40} dy={330} size={44} />
-        <Card o={ramp(t, T.sneak - 0.1, T.sneak + 0.2)} text="AIR CAN'T GET IN" color={GOLD} y={1560} size={50} />
+        <Tag t={t} p={V(-R_TOP + 0.0005, AXY - RIM - 0.0005, 0)} o={ramp(t, T.skin - 0.1, T.skin + 0.25)} text="WATER SKIN" color={BLUE} dx={40} dy={330} size={50} />
+        <Card o={ramp(t, T.edge, T.edge + 0.25) * (1 - ramp(t, T.skin + 0.2, T.skin + 0.4))} text="THE RIM, UP CLOSE" color={WHITE} y={1560} size={46} />
+        <Card o={ramp(t, T.skin + 0.4, T.skin + 0.65)} text={t < T.sneak ? 'IT SEALS THE EDGE' : "AIR CAN'T GET IN"} color={t < T.sneak ? BLUE : GOLD} y={1560} size={50} />
       </>}
       {s === 'end' && <>
         <Card o={ramp(t, T.bubble + 0.7, T.bubble + 1.0) * (1 - ramp(t, FALL0() - 0.2, FALL0()))} text="EDGE LIFTED: AIR GETS IN" color={GOLD} y={1600} size={46} />
