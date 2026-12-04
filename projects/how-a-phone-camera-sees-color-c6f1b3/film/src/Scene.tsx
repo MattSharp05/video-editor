@@ -6,7 +6,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   camAt, FOV, L, NX, NY, cellX, cellZ, bayer, image, lum, PI_, PJ, hookColour, fillWhite, tileDrop, filtered, greenLift,
-  focus, beams, pFull, spread, guessShimmer, PHOTONS_A, PHOTONS_B, FALL, Photon, ramp,
+  focus, beams, pFull, spread, guessShimmer, ripple, goldSweep, PHOTONS_A, PHOTONS_B, FALL, Photon, ramp,
 } from './timeline';
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
@@ -147,9 +147,11 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
         const near = Math.max(Math.abs(i - PI_), Math.abs(j - PJ)) === 1 ? 0.6 : 0.28;
         const dim = 1 - fo * (1 - near); r *= dim; g *= dim; bl *= dim;
       }
+      const rp = ripple(t, j);
+      if (rp > 0.001) { r += rp * 0.45; g += rp * 0.45; bl += rp * 0.45; }
       if (shimmerOn) {
-        const tw = 0.5 + 0.5 * Math.sin(t * 7 + i * 1.7 + j * 2.3);
-        const add = gs * 0.12 * tw; r += add; g += add * 0.75; bl += add * 0.3;
+        const gw = goldSweep(t, i, j) * (1 - 0.5 * ramp(t, 36.0, 36.8));
+        r += gw * 0.38; g += gw * 0.27; bl += gw * 0.06;
       }
     }
     const gain = 1.0;
@@ -160,7 +162,7 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
     const lift = b === 1 ? gl6 * 0.35 : 0;
     const sp2 = i === PI_ && j === PJ ? pf : spread(t, i, j);
     const ty = 0.07 + (1 - td) * 6 + lift;
-    const s = td > 0 ? 1 - 0.8 * sp2 : 0;
+    const s = td > 0 ? 1 - 0.8 * (i === PI_ && j === PJ ? 0 : sp2) : 0;
     q.identity(); sc.set(s, s > 0 ? 1 : 0, s);
     m.compose(pos.set(cellX(i), ty, cellZ(j)), q, sc); res.tile.setMatrixAt(k, m);
     const tc = FILTER[b];
@@ -234,8 +236,8 @@ export const Scene: React.FC<{t: number; fr: number}> = ({t}) => {
         });
       })}
       {name === 'peek' && pf > 0 && pf < 1 && (
-        <sprite position={[P.x, 0.4, P.z]} scale={[2.6 * pf, 2.6 * pf, 1]} renderOrder={9}>
-          <spriteMaterial map={res.glow} color="#ffd27a" transparent opacity={1 - pf} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        <sprite position={[P.x, 0.4, P.z]} scale={[1.4 + 0.6 * pf, 1.4 + 0.6 * pf, 1]} renderOrder={9}>
+          <spriteMaterial map={res.glow} color="#ffd27a" transparent opacity={0.7 * Math.sin(Math.PI * pf)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </sprite>
       )}
       {/* motes near the lens for depth */}

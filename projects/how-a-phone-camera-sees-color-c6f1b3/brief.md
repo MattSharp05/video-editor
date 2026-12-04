@@ -28,3 +28,27 @@ post_at 2026-12-04 08:00 UTC, approval auto, STEP=all, one session). Account @st
   the fix; the film uses v2.
 - Steps 3-5: references/ai-voiceover.md (setup section), the precedent's three.js scaffold; three.md, pipeline and
   studio-sound not re-read (precedent scaffold reused).
+- Step 6: references/review.md read in full before the self-check.
+
+## Film (2026-12-04)
+- VO: r3-m02 cloned per line (`vo/l01..l10.wav`, `vo/assemble.py` -> 37.0 s), aligned to `film/src/words.json`
+  (whisper writes 12 / 36 / 24 as digits; captions follow).
+- World (`film/src/Scene.tsx`, one cell = one pixel, 48 x 80 instanced cells): a sensor die with glossy walls, light
+  wells whose floors glow with what they measured, glass R/G/B filter tiles (Bayer RGGB) and clear microlenses; the
+  die continues past the active grid (tiled texture). The photo is a procedural apple on blue (`image()` in
+  timeline.ts). Hard cuts 0.1 s before line starts (9 shots: hook, wells, count, filters, pass, green, pixel, peek, photo).
+- Visual language: white = light counted; red/green/blue = the filters; coral = missing / no colour; gold = guessed.
+- Sound: `film/sound/mix.py` (CC0 cstack library + VO + Half Mystery at +9 dB: bed ~11 dB under the voice), 30 cues.
+
+## Checks (2026-12-04)
+- Skipped for time: the board judge, the stills mute pass and the quarter-scale motion preview before the first full
+  render (stills contact sheets read by me, 4 rounds: tags off-frame, wells too bright to show "how much").
+- v1 (full render 1.2 s/frame, ~35 min): flicker steps only at the cuts plus 12.43 s (filter tiles landing).
+  Motion readout (mc_readout): median 6.5 movers/s; holds 0-3 s (hook) and 28-35 s (photo).
+- Mute test on v1 (fresh judge, caption band blacked): recovered every claim (sensor, light wells one per pixel,
+  how much light not colour, filters one colour each, half green / eyes, one pixel red seen + two missing, filled
+  from neighbours as GUESSED, 12 M x 3 = 36 M, 24 M guessed, 2 of 3). Fixed for v2: a dead 1.5 s before the filters
+  drop (drop now starts on "So on top"), NO COLOR card held 0.6 s and over A LITTLE, COLOR FILTER and NEIGHBORS tags
+  clipped at the right edge, the guessed pixel shrinking (read as damaged), the leaf cropped in the photo shot, small
+  sub-labels (+12%). Added motion to the holds: the colour drains row by row, a light ripple runs down the photo on
+  "36 million", a gold sweep on "guesses", slow lateral camera moves.

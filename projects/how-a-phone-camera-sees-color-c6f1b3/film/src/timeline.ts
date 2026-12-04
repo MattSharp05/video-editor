@@ -79,7 +79,7 @@ export const T_THIRTY6 = L[8] + 1.2;
 type V3 = [number, number, number];
 export type Shot = {name: string; a: number; b: number; from: [V3, V3]; to: [V3, V3]};
 const SH: {name: string; first: number; from: [V3, V3]; to: [V3, V3]}[] = [
-  {name: 'hook', first: 0, from: [[0, 108, 34], [0, 0, 1]], to: [[0, 96, 30], [0, 0, 1.5]]},
+  {name: 'hook', first: 0, from: [[-3, 110, 36], [0, 0, 1]], to: [[3, 94, 28], [0, 0, 1.5]]},
   {name: 'wells', first: 1, from: [[-9, 7, 14], [-5, 0, 1]], to: [[-6, 5.5, 11], [-4, 0, 1.5]]},
   {name: 'count', first: 2, from: [[0, 21, 21], [-1.5, 0, 3]], to: [[-3, 19.5, 19.5], [-1.5, 0, 3]]},
   {name: 'filters', first: 3, from: [[4, 7, 15], [-1.5, 0, 5]], to: [[1, 6.2, 13.5], [-1.5, 0, 5.5]]},
@@ -87,7 +87,7 @@ const SH: {name: string; first: number; from: [V3, V3]; to: [V3, V3]}[] = [
   {name: 'green', first: 5, from: [[2, 15, 19], [-1.5, 0, 5]], to: [[-2, 17, 21], [-1.5, 0, 4]]},
   {name: 'pixel', first: 6, from: [[-1.5, 7, 12.5], [-1.5, 0, 6.5]], to: [[0.5, 6.4, 11.5], [-1.5, 0, 6.5]]},
   {name: 'peek', first: 7, from: [[-4, 8.5, 13], [-1.5, 0, 6.5]], to: [[-6, 30, 34], [-1.5, 0, 4]]},
-  {name: 'photo', first: 8, from: [[0, 70, 30], [0, 0, 2]], to: [[0, 104, 34], [0, 0, 1.5]]},
+  {name: 'photo', first: 8, from: [[-4, 74, 30], [0, 0, -0.5]], to: [[4, 108, 28], [0, 0, -1]]},
 ];
 export const SHOTS: Shot[] = SH.map((s, i) => ({
   name: s.name, from: s.from, to: s.to,
@@ -125,7 +125,7 @@ const rnd01 = (i: number, j: number, k = 0) => {
 // hook: full colour -> grey on "colorblind" -> colours sparkle back on "guesses"
 export const hookColour = (t: number, i: number, j: number) => {
   if (t >= L[1] - 0.1) return 0;
-  const drain = ramp(t, T_BLIND - 0.05, T_BLIND + 0.6);
+  const drain = ramp(t, T_BLIND - 0.1 + j * 0.008, T_BLIND + 0.25 + j * 0.008);
   const back = ramp(t, T_GUESS1 + rnd01(i, j) * 0.9, T_GUESS1 + rnd01(i, j) * 0.9 + 0.15);
   return Math.max(1 - drain, back);
 };
@@ -139,7 +139,7 @@ export const fillWhite = (t: number, i: number, j: number) => {
 export const tileDrop = (t: number, i: number, j: number) => {
   if (t < L[3] - 0.1) return 0;
   const d = Math.hypot(i - PI_, j - PJ);
-  const a = T_FILTER - 0.6 + d * 0.035;
+  const a = L[3] + 0.3 + d * 0.035;
   return ramp(t, a, a + 0.45);
 };
 // l05+: each well glows in its filter's colour, by how much of that colour arrives
@@ -161,6 +161,18 @@ export const spread = (t: number, i: number, j: number) => {
   return ramp(t, a, a + 0.35);
 };
 // l10: the gold guess shimmer over the photo
+// l09: a bright ripple runs down the photo as 12 million becomes 36 million (three numbers per pixel)
+export const ripple = (t: number, j: number) => {
+  if (t < L[8] - 0.1 || t >= L[9] - 0.1) return 0;
+  const x = (t - (T_THIRTY6 - 0.3)) * 70 - j;      // the band's row offset
+  return Math.exp(-(x * x) / 30);
+};
+// l10: a gold sweep marks two of every three numbers as guessed; it leaves the photo faintly gold behind it
+export const goldSweep = (t: number, i: number, j: number) => {
+  if (t < L[9] - 0.1) return 0;
+  const x = (t - (L[9] + 0.1)) * 60 - (j + i * 0.5);
+  return Math.exp(-(x * x) / 40) + 0.35 * (x > 0 ? 1 : 0);
+};
 export const guessShimmer = (t: number) => (t >= L[9] - 0.1 ? ramp(t, L[9] + 0.1, L[9] + 0.6) * (1 - 0.6 * ramp(t, VO_END - 0.2, VO_END + 0.8)) : 0);
 
 // photons: sparks falling into the wells near the camera's view (l03 and l05)

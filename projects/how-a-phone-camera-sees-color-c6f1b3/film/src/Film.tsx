@@ -27,7 +27,7 @@ const Tag: React.FC<{at: {x: number; y: number}; o: number; text: string; sub?: 
       <div style={{position: 'absolute', left: at.x, top: at.y, width: len * o, height: 3, background: color, opacity: 0.85 * o, transformOrigin: '0 50%', transform: `rotate(${ang}rad)`, boxShadow: `0 0 8px ${color}`}} />
       <div style={{position: 'absolute', left: at.x + dx, top: at.y + dy, transform: `translate(${dx < 0 ? '-100%' : '0'},-50%)`, padding: '0 14px', opacity: o, textAlign: dx < 0 ? 'right' : 'left',
         font: `800 ${size}px ${SANS}`, color: '#fff', textShadow: shadow, whiteSpace: 'nowrap', lineHeight: 1.05}}>
-        {text}{sub && <div style={{font: `700 ${Math.round(size * 0.6)}px ${SANS}`, color, letterSpacing: 2, marginTop: 4}}>{sub}</div>}
+        {text}{sub && <div style={{font: `700 ${Math.round(size * 0.66)}px ${SANS}`, color, letterSpacing: 2, marginTop: 4}}>{sub}</div>}
       </div>
     </>
   );
@@ -39,7 +39,7 @@ const Card: React.FC<{o: number; x?: number; y: number; children: React.ReactNod
     padding: '22px 36px', borderRadius: 28, background: 'linear-gradient(rgba(22,18,14,0.78), rgba(10,9,8,0.78))', border: `2px solid ${color}77`,
     boxShadow: `inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 40px rgba(0,0,0,0.5), 0 0 30px ${color}22`, color: '#fff', textAlign: 'center', whiteSpace: 'nowrap'}}>{children}</div>
 );
-const Small: React.FC<{c?: string; size?: number; children: React.ReactNode}> = ({c = '#cfc6ba', size = 32, children}) => <div style={{font: `700 ${size}px ${SANS}`, letterSpacing: 3, color: c}}>{children}</div>;
+const Small: React.FC<{c?: string; size?: number; children: React.ReactNode}> = ({c = '#cfc6ba', size = 36, children}) => <div style={{font: `700 ${size}px ${SANS}`, letterSpacing: 3, color: c}}>{children}</div>;
 const Big: React.FC<{c?: string; size?: number; children: React.ReactNode}> = ({c = '#fff', size = 66, children}) =>
   <div style={{font: `800 ${size}px ${SANS}`, color: c, textShadow: c === '#fff' ? undefined : `0 0 24px ${c}66`, letterSpacing: -1, lineHeight: 1.12}}>{children}</div>;
 
@@ -84,11 +84,11 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {s.name === 'count' && (
         <>
           <Tag at={project(t, cellPos(HI.i, HI.j, -0.3))} o={between(T_HOWMUCH - 0.1, s.b, 0.25, 0.1)} text="LOTS OF LIGHT" color={WHITE} dx={60} dy={330} size={52} />
-          <Tag at={project(t, cellPos(LO.i, LO.j, -0.3))} o={between(T_HOWMUCH + 0.4, s.b, 0.25, 0.1)} text="A LITTLE" color={WHITE} dx={-60} dy={300} size={52} />
-          <Card o={between(T_HOWMUCH + 1.1, s.b, 0.3, 0.1)} y={1720} color={CORAL} w={640}><Big c={CORAL} size={70}>NO COLOR</Big></Card>
+          <Tag at={project(t, cellPos(LO.i, LO.j, -0.3))} o={between(T_HOWMUCH + 0.4, s.b, 0.25, 0.1)} text="A LITTLE" color={WHITE} dx={-60} dy={200} size={52} />
+          <Card o={between(T_HOWMUCH + 0.55, s.b, 0.25, 0.1)} y={1760} color={CORAL} w={640}><Big c={CORAL} size={70}>NO COLOR</Big></Card>
         </>
       )}
-      {s.name === 'filters' && <Tag at={project(t, cellPos(PI_ + 1, PJ - 2, 0.15))} o={between(T_FILTER + 0.1, s.b, 0.3, 0.1)} text="COLOR FILTER" sub="ONE PER WELL" color={GOLD} dx={60} dy={-360} size={58} />}
+      {s.name === 'filters' && <Tag at={project(t, cellPos(PI_ + 1, PJ - 2, 0.15))} o={between(T_FILTER + 0.1, s.b, 0.3, 0.1)} text="COLOR FILTER" sub="ONE PER WELL" color={GOLD} dx={-60} dy={-360} size={58} />}
       {s.name === 'pass' && (
         <Card o={between(L[4] + 0.2, s.b, 0.3, 0.1)} y={1690} color={AMBER} w={860}>
           <Small>EACH WELL SEES ONE COLOR</Small>
@@ -105,7 +105,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
             <div style={{flex: 1, background: RED}} /><div style={{flex: 2, background: GREEN, boxShadow: `0 0 20px ${GREEN}`}} /><div style={{flex: 1, background: BLUE}} />
           </div>
           <Big c={GREEN} size={76}>HALF ARE GREEN</Big>
-          <Small size={30} c="#d8d0c4">{ramp(t, T_EYES, T_EYES + 0.3) > 0.5 ? 'YOUR EYES ARE MOST SENSITIVE TO GREEN' : '1 RED · 2 GREEN · 1 BLUE'}</Small>
+          <Small size={34} c="#d8d0c4">{ramp(t, T_EYES, T_EYES + 0.3) > 0.5 ? 'YOUR EYES ARE MOST SENSITIVE TO GREEN' : '1 RED · 2 GREEN · 1 BLUE'}</Small>
         </Card>
       )}
       {(s.name === 'pixel' || s.name === 'peek') && (
@@ -116,7 +116,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
             <Bar label="GREEN" c={GREEN} v={0.2} state={s.name === 'peek' && pf > 0.01 ? 'guessed' : ramp(t, T_MISSING, T_MISSING + 0.2) > 0.5 || s.name === 'peek' ? 'missing' : 'missing'} k={pf} />
             <Bar label="BLUE" c={BLUE} v={0.1} state={s.name === 'peek' && pf > 0.01 ? 'guessed' : 'missing'} k={pf} />
           </Card>
-          {s.name === 'peek' && <Tag at={px} o={between(T_PEEK + 0.1, T_PEEK + 1.4, 0.25, 0.25)} text="NEIGHBORS" sub="GREEN AND BLUE NEXT DOOR" color={GOLD} dx={60} dy={360} size={50} />}
+          {s.name === 'peek' && <Tag at={px} o={between(T_PEEK + 0.1, T_PEEK + 1.4, 0.25, 0.25)} text="NEIGHBORS" sub="GREEN + BLUE NEXT DOOR" color={GOLD} dx={-60} dy={360} size={50} />}
         </>
       )}
       {s.name === 'photo' && (
