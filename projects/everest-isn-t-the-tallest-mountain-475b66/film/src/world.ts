@@ -25,7 +25,7 @@ export const ll = (lat: number, lon: number, r = 1) => {
   return new THREE.Vector3(Math.cos(a) * Math.cos(o) * r, Math.sin(a) * r, -Math.cos(a) * Math.sin(o) * r);
 };
 const frontYaw = (lon: number) => { const v = ll(0, lon); return -Math.atan2(v.x, v.z); };
-export const globeYaw = (t: number) => frontYaw(CENTER_LON) + THREE.MathUtils.degToRad(0.8) * (t - T.pokes);
+export const globeYaw = (t: number) => frontYaw(CENTER_LON) + THREE.MathUtils.degToRad(3) * (t - T.pokes);
 // the bulge, exaggerated: equator out, poles in
 export const bulge = (t: number) => ramp(t, T.bulges - 0.1, T.bulges + 0.9);
 export const globeScale = (t: number) => { const b = bulge(t); return new THREE.Vector3(1 + 0.25 * b, 1 - 0.25 * b, 1 + 0.25 * b); };

@@ -65,6 +65,10 @@ export const Scene: React.FC<{t: number; earth: THREE.Texture}> = ({t, earth}) =
           <meshPhysicalMaterial color="#0f3c52" transparent opacity={0.8 - 0.25 * under} roughness={0.05} clearcoat={1} envMap={env} envMapIntensity={0.9} depthWrite={false} /></mesh>
         <mesh position={[(TANK.x0 + TANK.x1) / 2, 0, TANK.z1 + 0.002]} renderOrder={4}><boxGeometry args={[TANK.x1 - TANK.x0, 0.012, 0.004]} />
           <meshBasicMaterial color={new THREE.Color('#7cc6f0').multiplyScalar(1.2)} toneMapped={false} transparent opacity={0.4 + 0.6 * under} /></mesh>
+        {/* bubbles rising off Mauna Kea's flanks: the water is deep and alive */}
+        {BUB.map((b, i) => { const y = FLOOR + 0.1 + ((t * b.v + b.ph) % 1) * (-FLOOR - 0.12); const o = under * Math.min(1, (0 - y) * 6);
+          return <mesh key={i} position={[b.x + 0.03 * Math.sin(t * 3 + i), y, b.z]} scale={b.r}><sphereGeometry args={[1, 10, 8]} />
+            <meshBasicMaterial color="#cfeeff" transparent opacity={0.55 * o} depthWrite={false} /></mesh>; })}
         {/* dark stage floor around the tank */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR - 0.08, -2]}><planeGeometry args={[40, 30]} />
           <meshPhysicalMaterial color="#120c08" roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} envMap={env} envMapIntensity={0.25} /></mesh>
@@ -78,7 +82,7 @@ export const Scene: React.FC<{t: number; earth: THREE.Texture}> = ({t, earth}) =
               <meshPhysicalMaterial map={earth} roughness={0.45} clearcoat={0.35} clearcoatRoughness={0.25} envMap={env} envMapIntensity={0.18} emissive={'#ffffff'} emissiveMap={earth} emissiveIntensity={0.18} /></mesh>
           </group>
           {/* gold axis pin */}
-          <mesh material={gold}><cylinderGeometry args={[0.01, 0.01, 2.5, 12]} /></mesh>
+          <mesh material={gold}><cylinderGeometry args={[0.01, 0.01, 2.2, 12]} /></mesh>
         </group>
         {[sEv, sCh].map((s, i) => <mesh key={i} position={s.p} quaternion={s.q} material={spikeMat}><coneGeometry args={[0.05, s.h, 24]} /></mesh>)}
         <Stars />
@@ -89,7 +93,7 @@ export const Scene: React.FC<{t: number; earth: THREE.Texture}> = ({t, earth}) =
         {plinths.map((p, i) => <primitive key={i} object={p} position={[(i - 1) * PODIUM_DX, 0, 0]} />)}
         <mesh geometry={evGeo} material={mat} position={[-PODIUM_DX, 0.355 + 0.06 * (1 - podK[0]), 0]} scale={[0.42, 0.42 * (0.7 + 0.3 * podK[0]), 0.42]} />
         <mesh geometry={mkGeo} material={mat} position={[0, 0.355 + 0.06 * (1 - podK[1]), 0]} scale={[0.27, 0.27 * (0.7 + 0.3 * podK[1]), 0.27]} />
-        <mesh geometry={chGeo} material={mat} position={[PODIUM_DX, 0.355 + 0.06 * (1 - podK[2]), 0]} scale={[0.55, 0.55 * (0.7 + 0.3 * podK[2]), 0.55]} />
+        <mesh geometry={chGeo} material={mat} position={[PODIUM_DX, 0.355 + 0.06 * (1 - podK[2]), 0]} scale={[0.48, 0.55 * (0.7 + 0.3 * podK[2]), 0.48]} />
         {podK.map((k, i) => <mesh key={i} position={[(i - 1) * PODIUM_DX, 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.38, 0.393, 96]} />
           <meshBasicMaterial color={GOLD.clone().multiplyScalar(0.3 + 0.9 * k)} toneMapped={false} /></mesh>)}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -2]}><planeGeometry args={[30, 20]} />
@@ -99,6 +103,8 @@ export const Scene: React.FC<{t: number; earth: THREE.Texture}> = ({t, earth}) =
   );
 };
 
+// bubbles: seeded positions over the tank, each loops bottom to top
+const BUB = Array.from({length: 46}, (_, i) => ({x: -0.15 + random(`bx${i}`) * 2.1, z: 0.55 + random(`bz${i}`) * 0.35, v: 0.12 + random(`bv${i}`) * 0.15, ph: random(`bp${i}`), r: 0.012 + random(`br${i}`) * 0.02}));
 // a few hundred faint warm specks behind the globe
 const N_S = 500;
 const starGeo = (() => {

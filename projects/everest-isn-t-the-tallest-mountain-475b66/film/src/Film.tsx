@@ -32,7 +32,7 @@ const Pill: React.FC<{x: number; y: number; o: number; color: string; text: stri
   <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.9 + 0.1 * o})`, opacity: o, padding: '8px 24px', borderRadius: 28,
     background: solid ? `${color}e8` : 'rgba(12,8,6,0.82)', border: `2px solid ${color}aa`, textAlign: 'center', whiteSpace: 'nowrap'}}>
     <div style={{font: `800 ${size}px ${SANS}`, color: solid ? '#160c06' : color, lineHeight: 1.1}}>{text}</div>
-    {sub && <div style={{font: `700 ${Math.round(size * 0.6)}px ${SANS}`, color: solid ? '#160c06' : '#f3e6d2', letterSpacing: 2}}>{sub}</div>}
+    {sub && <div style={{font: `700 ${Math.round(size * 0.7)}px ${SANS}`, color: solid ? '#160c06' : '#f3e6d2', letterSpacing: 2}}>{sub}</div>}
   </div>
 );
 const Card: React.FC<{o: number; children: React.ReactNode; color: string; y?: number; dim?: boolean; size?: number}> = ({o, children, color, y = 1560, dim, size = 50}) => o <= 0.01 ? null : (
@@ -63,8 +63,9 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const cut = shot === 'A' || shot === 'B';
 
   // Everest bar: drawn up from the waterline on "Its peak"; on "Taller than" it slides over to stand beside Mauna Kea's, bottoms aligned
-  const slide = ramp(t, T.taller - 0.1, T.taller + 0.6);
-  const evX = -1.52 + (1.62 - -1.52) * slide, evY0 = 0 + (FLOOR - 0) * slide, evZ = 0.8;
+  // across at sea level first, then down into the tank beside Mauna Kea's bar (never underwater next to Everest)
+  const slide = ramp(t, T.taller - 0.1, T.taller + 0.4), drop = ramp(t, T.taller + 0.35, T.taller + 0.75);
+  const evX = -1.52 + (1.62 - -1.52) * slide, evY0 = FLOOR * drop, evZ = 0.8;
   const evA = project(t, V(evX, evY0, evZ)), evB = project(t, V(evX, evY0 + EV_H, evZ));
   const evDraw = ramp(t, T.its - 0.05, T.sea + 0.1);
   // Mauna Kea bar: blue under water on "deep under", then gold above it on "From bottom"
@@ -99,7 +100,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           <line x1={sea0.x} y1={sea0.y} x2={sea1.x} y2={sea1.y} stroke={ICE} strokeWidth={4} strokeDasharray="18 12" /></svg>; })()}
         <Pill x={Math.max(150, sea0.x + 120)} y={sea0.y + 44} o={win(t, T.but + 0.3, T.deep + 0.2, 0.25, 0.3)} color={ICE} text="SEA LEVEL" size={34} />
         <Bar a={evA} b={evB} draw={evDraw} o={1} color={GOLD} />
-        <Pill x={evB.x + (slide > 0.5 ? -120 : 140) } y={evB.y - 10} o={evDraw > 0.95 ? 1 : 0} color={GOLD} text="8,849 m" sub="EVEREST" size={44} />
+        <Pill x={evB.x + (slide > 0.5 ? -150 : 140)} y={evB.y + (slide > 0.5 ? 40 : -10)} o={evDraw > 0.95 ? 1 : 0} color={GOLD} text="8,849 m" sub="EVEREST" size={44} />
         <Bar a={mkA} b={mkW} draw={wDraw} o={1} color={ICE} />
         <Pill x={Math.min(900, mkA.x - 170)} y={(mkA.y + mkW.y) / 2} o={win(t, T.deep + 0.3, T.taller, 0.3, 0.3)} color={ICE} text="~6,000 m" sub="UNDER WATER" size={40} />
         <Bar a={mkW} b={mkB} draw={gDraw} o={1} color={AMBER} />
