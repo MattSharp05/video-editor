@@ -52,10 +52,10 @@ const Teams: React.FC<{t: number}> = ({t}) => {
   const cross = (i: number) => ramp(t, T.newtons - 0.5 + i * 0.18, T.newtons + 0.3 + i * 0.18);
   const born = [T.l04 + 0.5, T.pounds - 0.2, T.pounds + 0.7];
   const panel = (x: number, color: string, title: string, sub: string, lit: number) => (
-    <div style={{position: 'absolute', left: x, top: 1080, width: 430, height: 560, borderRadius: 34, background: 'rgba(8,10,16,0.72)', border: `3px solid ${color}${lit > 0.5 ? 'ee' : '66'}`,
+    <div style={{position: 'absolute', left: x, top: 1190, width: 430, height: 540, borderRadius: 34, background: 'rgba(8,10,16,0.72)', border: `3px solid ${color}${lit > 0.5 ? 'ee' : '66'}`,
       boxShadow: `0 0 ${10 + 30 * lit}px ${color}55, inset 0 2px 0 rgba(255,255,255,0.12)`, backdropFilter: 'blur(6px)', opacity: o}}>
       <div style={{padding: '26px 30px 0', font: `800 36px ${SANS}`, color, letterSpacing: 3}}>{title}</div>
-      <div style={{padding: '4px 30px', font: `700 30px ${SANS}`, color: '#cfc8bf'}}>{sub}</div>
+      <div style={{padding: '4px 30px', font: `700 34px ${SANS}`, color: '#e4ddd4'}}>{sub}</div>
     </div>
   );
   return (
@@ -65,7 +65,7 @@ const Teams: React.FC<{t: number}> = ({t}) => {
       {born.map((b, i) => {
         const k = ramp(t, b, b + 0.45); if (k <= 0) return null;
         const src = W.project(t, W.chasePos(t)), c = cross(i);
-        const x0 = 265, y0 = 1260 + i * 120, x1 = 815;
+        const x0 = 265, y0 = 1380 + i * 110, x1 = 815;
         const x = (1 - k) * src.x + k * (x0 + (x1 - x0) * c), y = (1 - k) * src.y + k * (y0 - 60 * Math.sin(Math.PI * c));
         const fall = ramp(c, 0.25, 0.9), stamp = ramp(c, 0.7, 1);
         const col = c > 0.6 ? CYAN : AMBER;
@@ -132,6 +132,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Tag t={t} p={W.EARTH} o={ramp(t, T.l02 + 0.2, T.l02 + 0.5)} text="EARTH" color="#8fc4ff" dx={70} dy={-110} size={40} />
         <Tag t={t} p={W.MARS_TRIP} o={ramp(t, T.l02 + 0.6, T.l02 + 0.9)} text="MARS" color="#ff9a6a" dx={-60} dy={170} size={40} />
       </>}
+      {sh.name === 'chase' && <Tag t={t} p={V(0, -0.02, W.chasePos(t).z - 2.2)} o={ramp(t, T.l03 + 0.2, T.l03 + 0.5)} text="PLANNED COURSE" color={CYAN} dx={-60} dy={-330} size={44} />}
       {sh.name === 'chase' && <Tag t={t} p={W.chasePos(W.PUFFS[0]).add(V(-0.45, -0.25, 0.1))} o={ramp(t, W.PUFFS[0], W.PUFFS[0] + 0.3) * (1 - ramp(t, W.PUFFS[2], W.PUFFS[2] + 0.3))} text="THRUSTER PUFF" color={AMBER} dx={-40} dy={240} size={46} />}
       <Teams t={t} />
       {sh.name === 'cube' && <>
