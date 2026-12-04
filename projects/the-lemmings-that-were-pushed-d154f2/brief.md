@@ -51,3 +51,18 @@ Broadcast video d154f264-64ce-40a5-92ed-dfc85f34b0c6, routine "Routine Test Dec2
   read as a drop into the dark (lit blue water, a shoreline, ripples behind swimmers).
 - Motion check skipped: quarter-scale preview not run (the 3D canvas renders at full size; render probe 1.2 s/frame);
   mc_readout runs on the full cut instead.
+
+## Checks after the render (2026-12-04)
+- v1 full render: 3 chunks at CONC=4, 14:27-14:56 UTC (817/817 frames, 1.2 s/frame probe). mc_readout median 13.75
+  movers/s, no second under 6. Flicker steps only at the cuts (16.47, 25.10 s), the camera leaving the bright cliff top
+  (14.8-15.0 s) and the end fade.
+- Mute test on v1 (fresh judge, caption band blacked): recovered every claim (myth, faked for a 1958 nature film,
+  shipped in, turntable makes a few look like a crowd, pushed off, real lemmings boom and crash every 3-4 years, spread out
+  across water to find room, not to jump, staged). Flagged: the push beat cropped, with the board in the caption band.
+- v2: push camera moved beside the ledge, away from the rig (frames 349-492 re-rendered with partial.sh, spliced,
+  seams checked at 348/349 and 492/493).
+- Open (not fixed): lemmings are stylised figurines; the gold board sits in the caption band at 15.3-16.4 s; the
+  landed lemmings read as droplet shapes for a moment; the falling line crosses the CRASH label at ~21 s; the MYTH card is
+  dim on the dark cliff in the first frames; the music is the 45 s preview of the track.
+- Final: renders/final.mp4 27.233 s, 30 fps, 1080x1920, -14.2 LUFS, -2.3 dBTP. Cover t=2.9 s (film camera aimed at the
+  lemmings, FAKED card, hook caption). Caption in caption.md, 6 hashtags.
