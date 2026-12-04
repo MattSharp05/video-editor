@@ -78,3 +78,4 @@ in streams onto the table (puddle, spray, drips). TRY IT OVER A SINK.
 - Flicker: steps only at the cuts (21.10, 25.53) and the splash (27.50).
 - v3: 30.7 s, 922 frames, 1080x1920 30 fps, 22.2 MB, -14.1 LUFS, -2.1 dBTP. Cover t=2.6 s (hook: upside-down glass
   over the card, DOES IT POUR OUT?). Sound measured only (not listened to): 18 CC0 cues, music ducked ~13 dB under.
+- Render checkpoint posted 2026-12-04 15:13 UTC: review passed with 4 notes, cover t=2.6 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
