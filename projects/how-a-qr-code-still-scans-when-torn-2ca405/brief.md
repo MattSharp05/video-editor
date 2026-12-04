@@ -59,4 +59,4 @@ Broadcast video 2ca40542-bd69-4aca-ab97-8ced1cfae681, routine "Routine Test Dec2
 - Motion readout (mc_readout, no bar on disk): v2 median 4.5 movers/s, p25 3.5 (2D siblings: 4-4.75).
 - Flicker: steps only at the x-ray-to-paper change (15.7 s) and the corner tear/return (21.0, 22.3 s), all explained.
 - v3: 1080x1920, 30 fps, 30.5 s, 914 frames, 15 MB, -14.2 LUFS, -2.2 dBTP. Render ~8 min at concurrency 4.
-- Cover t=3.0 s (torn code, bracket locked, STILL SCANS). Caption in caption.md.
+- Cover t=3.4 s (torn code, bracket locked, STILL SCANS). Caption in caption.md.
