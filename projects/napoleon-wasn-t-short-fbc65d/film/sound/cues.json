@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0.3,
+  "note": "HIGHEST tick",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 2.25,
+  "note": "TALLEST? cross (red)",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 3.51,
+  "note": "Everest bar draws up",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 5.51,
+  "note": "the sea at the foot",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 6.74,
+  "note": "pull back to the cutaway",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 8.68,
+  "note": "under the water",
+  "src": "underwater-deep.flac"
+ },
+ {
+  "t": 8.83,
+  "note": "~6,000 m under water bar",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 10.31,
+  "note": "Mauna Kea bar draws up",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 11.84,
+  "note": "10,200 m label",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 13.08,
+  "note": "Everest bar slides over",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 13.68,
+  "note": "bars side by side",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 14.76,
+  "note": "cut: the globe",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 15.08,
+  "note": "Everest pin",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 17.48,
+  "note": "reach ring",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 18.89,
+  "note": "the globe squashes",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 20.28,
+  "note": "Chimborazo pin",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 21.81,
+  "note": "+2 km past the ring",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 23.74,
+  "note": "cut: the podium",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 23.91,
+  "note": "HIGHEST",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.25,
+  "note": "TALLEST",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.67,
+  "note": "FARTHEST",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 25.28,
+  "note": "MYTH BUSTED",
+  "src": "rubber-stamp.flac"
+ }
+]
