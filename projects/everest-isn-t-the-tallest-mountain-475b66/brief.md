@@ -49,3 +49,6 @@ Broadcast video 475b6614-b555-4f17-af17-eec33609d1aa, routine "Routine Test Dec2
   Chimborazo wider than its plinth, small sub-labels (0.6 -> 0.7). Open: the +2 km gap is small on screen (exaggerated
   and labelled); "8,849 m EVEREST" tag sits near Mauna Kea's slope after the slide.
 - v2: full re-render with all fixes.
+- v2: 814 frames at CONC=4 (~16 min). Flicker: only the cuts and the end fade. mc_readout median 7.75 movers/s (hook and
+  cutaway livelier; globe opening and 22 s still under 6: one big slow mover). Final: renders/final.mp4 27.1 s, 30 fps,
+  -14.2 LUFS, -2.3 dBTP, 22.3 MB. Cover t=26.0 s (podium: HIGHEST / TALLEST / FARTHEST, MYTH BUSTED).
