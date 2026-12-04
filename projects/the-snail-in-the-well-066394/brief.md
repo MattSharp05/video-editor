@@ -1,6 +1,6 @@
 # The snail in the well (brief)
 
-Status: idea step (2026-12-04). Broadcast routine "Routine Test Dec2nd - Dec5th", slot 37, posts
+Status: script step (2026-12-04), script v1 in `script.md`. Broadcast routine "Routine Test Dec2nd - Dec5th", slot 37, posts
 2026-12-05 02:00 UTC on @storytime_scroll. One session for the whole video (`STEP=all`), approval auto.
 
 ## Facts
@@ -39,3 +39,6 @@ Hook: "A snail climbs 3, slips 2. When does it escape?"
   is cut from it), `video-script/SKILL.md` (Ideas, Script), `profiles/video-script` profile; earlier factory
   brainteaser `a-brainteaser-video-dcbb53` brief and script (format). Repeat check: no `snail` in any
   `projects/*/brief.md`.
+- script step: `video-script/SKILL.md` (Script + checklist), `references/explainers.md`, `references/hooks.json`,
+  `check_script.py` (hooks: 0 flags; script: 0 flags after retiming), `moon-tides-01/readability.py` (grade 1.1).
+  Claims are counting arithmetic, checked in the session; no fresh-agent source check (no external source involved).
