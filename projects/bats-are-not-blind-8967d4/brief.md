@@ -52,3 +52,4 @@ Broadcast video 8967d48a-7da1-4047-9ee8-4fee661086f3, routine "Routine Test Dec2
   large mover each: the bat's flight, the small bat at the start of the void, the cut to dusk), not holds.
 - Final: renders/final.mp4 26.2 s, 30 fps, -14.4 LUFS, -2.2 dBTP, 25 MB. Cover t=2.9 s (eyes open, EYES OPEN card).
   Caption in caption.md, 6 hashtags.
+- Mute test on the full cut (fresh judge, caption band blacked): every claim recovered. Open (not fixed): fig shot crop at 13-14 s, eye close-up reads late, small moth, faceted dusk wings. Render checkpoint posted 2026-12-04 ~00:20 UTC: review passed with 4 notes, cover t=2.9 s; Broadcast answered approved, next_step null.
