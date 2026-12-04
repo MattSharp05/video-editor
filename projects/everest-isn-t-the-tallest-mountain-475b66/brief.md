@@ -52,3 +52,4 @@ Broadcast video 475b6614-b555-4f17-af17-eec33609d1aa, routine "Routine Test Dec2
 - v2: 814 frames at CONC=4 (~16 min). Flicker: only the cuts and the end fade. mc_readout median 7.75 movers/s (hook and
   cutaway livelier; globe opening and 22 s still under 6: one big slow mover). Final: renders/final.mp4 27.1 s, 30 fps,
   -14.2 LUFS, -2.3 dBTP, 22.3 MB. Cover t=26.0 s (podium: HIGHEST / TALLEST / FARTHEST, MYTH BUSTED).
+- Render checkpoint posted 2026-12-04 ~11:52 UTC: review passed with 3 notes, cover t=26.0 s; Broadcast answered approved, next_step null.
