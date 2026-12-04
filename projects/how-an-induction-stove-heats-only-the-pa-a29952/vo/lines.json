@@ -1,0 +1,38 @@
+[
+{
+"id": "l01",
+"text": "This stove can boil water, but its magnet can't heat your hand."
+},
+{
+"id": "l02",
+"text": "Under the glass is a coil of copper wire."
+},
+{
+"id": "l03",
+"text": "Electricity flips back and forth through it, over twenty thousand times a second."
+},
+{
+"id": "l04",
+"text": "That makes a magnetic field that flips just as fast."
+},
+{
+"id": "l05",
+"text": "Put an iron pan on top, and the field stirs up swirling electric currents in the metal."
+},
+{
+"id": "l06",
+"text": "Those currents heat the pan itself, from the inside, until the water boils."
+},
+{
+"id": "l07",
+"text": "But an ice cube on the glass nearby barely melts."
+},
+{
+"id": "l08",
+"text": "Swap in an aluminum pot, and it barely warms at all."
+},
+{
+"id": "l09",
+"text": "Quick test: if a magnet sticks to your pan, it works on induction."
+}
+]
