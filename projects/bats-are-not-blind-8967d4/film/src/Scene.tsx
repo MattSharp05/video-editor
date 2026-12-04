@@ -166,7 +166,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       {/* void: the small bat, the moth, the rings */}
       <primitive object={micro.group} />
       {inVoid && !mothGone && <group position={moth}>
-        {[-1, 1].map((s) => <group key={s} rotation={[s * 0.5 * flapM, 0, 0]}><mesh position={[0, 0, 0.1 * s]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.2, 0.2]} />
+        {[-1, 1].map((s) => <group key={s} rotation={[s * 0.5 * flapM, 0, 0]}><mesh position={[0, 0, 0.1 * s]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.75, 1, 1]}><circleGeometry args={[0.12, 20]} />
           <meshPhysicalMaterial color={new THREE.Color('#e8d2a0')} side={THREE.DoubleSide} roughness={0.5} emissive={ICE} emissiveIntensity={1.2 * hit} /></mesh></group>)}
         <mesh scale={[0.09, 0.03, 0.03]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#6a5030" /></mesh>
         <mesh scale={0.5}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={dotTex} color={ICE.clone().multiplyScalar(0.25 + 0.6 * hit)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
@@ -180,11 +180,11 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh position={[DX.x - 88, 7, -108]}><planeGeometry args={[56, 56]} /><meshBasicMaterial map={sunTex} transparent toneMapped={false} fog={false} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>
         {HILLS.map((h, i) => <mesh key={i} position={[DX.x - 40 + (i - 1) * 6, [6, 3.5, 1.6][i], [-95, -70, -45][i]]}><planeGeometry args={[[280, 220, 180][i], [26, 15, 8][i]]} />
           <meshBasicMaterial map={h} alphaTest={0.5} color={['#5a2a1a', '#33180f', '#1a0d08'][i]} fog={false} /></mesh>)}
-        <group position={[DX.x - 48, 0, -60]} scale={1.1}>
+        <group position={[DX.x - 48, -1.5, -60]} scale={0.85}>
           <mesh position={[0, 4, 0]}><cylinderGeometry args={[0.3, 0.55, 8, 8]} /><meshBasicMaterial color="#0e0705" fog={false} /></mesh>
           {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[Math.sin(i * 2.3) * 2.4, 8.6 + (i % 3) * 1.2, 0]} scale={[2.8 - (i % 2) * 0.7, 1.9, 0.6]}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color="#0e0705" fog={false} /></mesh>)}
         </group>
-        {duskLine > 0.01 && (() => { const a = headPoint(dp, new THREE.Vector3(0, 0.04, 0.17)), b = new THREE.Vector3(DX.x - 48, 9.6, -59); const d = b.clone().sub(a), Ln = d.length() * duskLine;
+        {duskLine > 0.01 && (() => { const a = headPoint(dp, new THREE.Vector3(0, 0.04, 0.17)), b = new THREE.Vector3(DX.x - 48, 6.0, -59); const d = b.clone().sub(a), Ln = d.length() * duskLine;
           const mid = a.clone().add(d.clone().normalize().multiplyScalar(Ln / 2)), qq = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
           return <mesh position={mid} quaternion={qq}><cylinderGeometry args={[0.02, 0.02, Ln, 8]} /><meshBasicMaterial color={AMBER.clone().multiplyScalar(1.6)} toneMapped={false} transparent opacity={0.85} fog={false} /></mesh>; })()}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[DX.x, 0, -40]}><planeGeometry args={[200, 120]} /><meshStandardMaterial color="#120906" roughness={0.9} /></mesh>

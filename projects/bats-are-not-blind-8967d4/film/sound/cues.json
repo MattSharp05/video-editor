@@ -1,117 +1,142 @@
 [
  {
   "t": 0.0,
-  "note": "open on the myth pose",
+  "note": "open on the hanging bat",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 3.09,
-  "note": "the sand goes see-through: no air",
-  "src": "bubbles-burst.flac"
- },
- {
-  "t": 4.14,
-  "note": "the head pulls out of the mound",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 5.02,
-  "note": "camera rises, the mound sinks flat",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 6.79,
-  "note": "the gold ring marks the nest",
+  "t": 2.1,
+  "note": "the eyes open",
   "src": "glass-ting.flac"
  },
  {
-  "t": 8.08,
-  "note": "the foot scrapes sand, sand sprays",
-  "src": "ocean-surface.flac"
- },
- {
-  "t": 10.52,
-  "note": "egg 1 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 10.69,
-  "note": "egg 2 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 10.86,
-  "note": "egg 3 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.03,
-  "note": "egg 4 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.2,
-  "note": "egg 5 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.37,
-  "note": "egg 6 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.54,
-  "note": "egg 7 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 13.58,
-  "note": "the head dips into the bowl",
+  "t": 3.62,
+  "note": "camera pulls back over the colony",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 15.08,
-  "note": "the egg rolls over",
+  "t": 3.82,
+  "note": "the counter climbs to 1,400",
   "src": "tile-clicks.flac"
  },
  {
-  "t": 15.88,
-  "note": "the turned egg glints",
+  "t": 6.9,
+  "note": "the colony eyes light (1)",
   "src": "glass-ting.flac"
  },
  {
-  "t": 16.55,
-  "note": "cut: far and low",
+  "t": 7.02,
+  "note": "the colony eyes light (2)",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 7.14,
+  "note": "the colony eyes light (3)",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 7.26,
+  "note": "the colony eyes light (4)",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 7.98,
+  "note": "cut: close on the eye",
   "src": "whoosh-fast.flac"
  },
  {
-  "t": 19.54,
-  "note": "a predator shadow sweeps over",
+  "t": 9.38,
+  "note": "BIG EYES tag",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 10.51,
+  "note": "the fig drops in and glows",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 12.06,
+  "note": "the sight line draws",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 12.96,
+  "note": "the bat lets go and flies to the fig",
+  "src": "wing-flutter.flac"
+ },
+ {
+  "t": 13.9,
+  "note": "cut: the small bat",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 14.12,
+  "note": "the small bat flaps",
+  "src": "wing-flutter.flac"
+ },
+ {
+  "t": 16.19,
+  "note": "sound pulse 1",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 16.51,
+  "note": "sound pulse 2",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 16.83,
+  "note": "sound pulse 3",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 17.37,
+  "note": "echo 1",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 17.65,
+  "note": "echo 2",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 17.93,
+  "note": "echo 3",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 17.97,
+  "note": "the bat snaps up the moth",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 18.28,
+  "note": "cut: dusk",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 19.94,
-  "note": "the head snaps up",
+  "t": 18.5,
+  "note": "wings over the hills",
+  "src": "wing-flutter.flac"
+ },
+ {
+  "t": 20.95,
+  "note": "the sight line to the far tree",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 22.8,
+  "note": "cut back to the hanging bat",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 24.14,
+  "note": "NOT BLIND",
   "src": "impact-deep.flac"
  },
  {
-  "t": 21.35,
-  "note": "cut: it sprints off",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 22.56,
-  "note": "speed climbs",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 23.84,
-  "note": "counter hits 70 KM/H",
+  "t": 24.18,
+  "note": "the eyes glint",
   "src": "glass-ting.flac"
- },
- {
-  "t": 24.66,
-  "note": "camera brakes, the bird runs into the dark",
-  "src": "whoosh-deep.flac"
  }
 ]

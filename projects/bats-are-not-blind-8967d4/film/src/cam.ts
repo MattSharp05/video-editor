@@ -24,9 +24,10 @@ const shotB = (): K[] => [
   [T.small, 0.0, 1.4, 3.3, 0.45, 1.2, 0.3],
 ];
 const shotC = (): K[] => [
-  [T.small, MX.x + 0.2, MX.y + 2.6, MX.z + 5.4, MX.x + 0.6, MX.y, MX.z],
-  [T.echo, MX.x + 0.45, MX.y + 2.4, MX.z + 5.0, MX.x + 0.7, MX.y + 0.05, MX.z],
-  [T.but, MX.x + 0.95, MX.y + 2.0, MX.z + 4.2, MX.x + 1.1, MX.y + 0.1, MX.z],
+  [T.small, MX.x + 0.25, MX.y + 2.6, MX.z + 5.6, MX.x + 0.55, MX.y, MX.z],
+  [T.echo, MX.x + 0.35, MX.y + 2.5, MX.z + 5.3, MX.x + 0.6, MX.y + 0.05, MX.z],
+  [T.echo + 0.7, MX.x + 0.45, MX.y + 2.4, MX.z + 5.0, MX.x + 0.65, MX.y + 0.05, MX.z],
+  [T.but, MX.x + 0.85, MX.y + 2.0, MX.z + 4.4, MX.x + 1.0, MX.y + 0.1, MX.z],
 ];
 const shotE = (): K[] => [
   [T.end, 0.4, 1.25, 1.9, 0.0, 1.48, 0.0],
@@ -48,7 +49,7 @@ const shotD = (t: number) => {
   const D = 1.0, tau = Math.max(0, Math.min(t - (T.way - 0.3), D));
   const z = b.z - DUSK_V * tau * (1 - tau / (2 * D));
   const swing = ramp(t, T.but, T.eyes + 0.2);
-  const pos = new THREE.Vector3(DX.x + 2.8 - 0.7 * swing, 3.25 - 0.25 * swing, z + 2.7 - 0.4 * swing);
+  const pos = new THREE.Vector3(DX.x + 3.6 - 0.8 * swing, 3.4 - 0.25 * swing, z + 3.6 - 0.5 * swing);
   const target = new THREE.Vector3(DX.x + 0.05, 2.75, z - 0.6 * (1 - swing) - 0.2 * swing);
   const late = ramp(t, T.way - 0.3, T.way + 1.0);
   target.lerp(duskAt(t).pos, late * 0.8);

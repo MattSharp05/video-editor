@@ -43,7 +43,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const fr = useCurrentFrame(), t = fr / FPS;
   const fade = ramp(t, DUR_S - 0.6, DUR_S);
   const n = Math.round(1400 * ramp(t, T.there + 0.2, T.kinds + 0.1));
-  const cnt = win(t, T.there + 0.1, T.every + 0.1, 0.25, 0.3);
+  const cnt = win(t, T.there + 0.1, T.big - 0.05, 0.25, 0.3);
   return (
     <AbsoluteFill style={{background: '#0b0705'}}>
       <Finish fr={fr} bloom={0.6}>
@@ -53,14 +53,14 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
           </ThreeCanvas>
         </AbsoluteFill>
       </Finish>
-      <Card o={win(t, 0.15, T.see - 0.05)} color={RED} dim size={64}>MYTH</Card>
+      <Card o={win(t, 0.15, T.see - 0.05)} color={RED} dim size={56}>MYTH: BATS ARE BLIND</Card>
       <Card o={win(t, T.see + 0.1, T.there - 0.05)} color={GOLD}>EYES OPEN</Card>
       {cnt > 0.01 && <div style={{position: 'absolute', left: 540, top: 1500, transform: `translate(-50%,-50%) scale(${0.9 + 0.1 * cnt})`, opacity: cnt, textAlign: 'center',
         padding: '14px 44px 18px', borderRadius: 44, background: 'rgba(12,8,6,0.72)', border: `2px solid ${AMBER}88`}}>
         <div style={{font: `800 140px ${SANS}`, color: n >= 1400 ? GOLD : AMBER, lineHeight: 1, textShadow: `0 0 ${n >= 1400 ? 40 : 14}px ${AMBER}88`, fontVariantNumeric: 'tabular-nums'}}>{n.toLocaleString('en-US')}{n >= 1400 ? '+' : ''}</div>
         <div style={{font: `800 44px ${SANS}`, color: AMBER, letterSpacing: 6}}>KINDS OF BATS</div>
       </div>}
-      <Card o={win(t, T.canSee - 0.1, T.big - 0.05)} color={GOLD}>EVERY ONE CAN SEE</Card>
+      <Card o={win(t, T.every + 0.1, T.big - 0.05)} color={GOLD} y={1720}>EVERY ONE CAN SEE</Card>
       <Tag t={t} p={headPoint(fruitAt(t), EYE_L)} o={t >= T.big && t < T.find ? win(t, T.huge - 0.05, T.find - 0.05) : 0} text="BIG EYES" color={GOLD} dx={-180} dy={330} />
       <Card o={win(t, T.sight, T.smell - 0.05, 0.2, 0.2)} color={AMBER}>SIGHT</Card>
       <Card o={win(t, T.smell, T.small - 0.05, 0.2, 0.2)} color="#B8F08A" dim>+ SMELL</Card>

@@ -50,7 +50,7 @@ export const fruitAt = (t: number): BatPose => {
   }
   const go = T.smell + 0.15;
   if (t < go) return hang;
-  const u = Math.min(1, (t - go) / 1.4), k = ramp(t, go, go + 0.5);
+  const u = Math.min(1, (t - go) / 1.4), k = ramp(t, go, go + 0.8);
   const p = bez(HANG, new THREE.Vector3(0.1, 1.0, 0.35), FIG.clone().add(new THREE.Vector3(-0.32, 0.03, -0.05)), u * (2 - u) * 0.95);
   return pose({pos: p, pitch: Math.PI / 2 * (1 - k) - 0.15 * k, yaw: Math.PI + (1.2 - Math.PI) * k, fold: 1 - k,
     ph: (t - go) * 2 * Math.PI * 3.2, amp: k, eyes: 1, glow: 0.6, headPitch: -1.4 * (1 - k), headYaw: -0.55 * (1 - k), roll: -0.25 * k});
@@ -58,7 +58,7 @@ export const fruitAt = (t: number): BatPose => {
 
 // the small bat in the void: flies with the camera; the moth flutters ahead; rings go out and come back
 export const MOTH0 = new THREE.Vector3(1.35, 0.25, -0.1);
-export const lunge = (t: number) => ramp(t, T.echo + 0.75, T.echo + 1.25);
+export const lunge = (t: number) => ramp(t, T.echo + 0.15, T.echo + 0.6);
 export const mothAt = (t: number) => MX.clone().add(MOTH0).add(new THREE.Vector3(0.12 * Math.sin(t * 5.1), 0.1 * Math.sin(t * 3.7 + 1), 0.08 * Math.sin(t * 4.3)));
 export const microAt = (t: number): BatPose => {
   const L = lunge(t), m = mothAt(t);
