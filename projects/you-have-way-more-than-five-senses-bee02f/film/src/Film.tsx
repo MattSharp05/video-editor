@@ -351,7 +351,7 @@ const dialTex = () => {
 const Belly: React.FC<{t: number; on: number; m: ReturnType<typeof useMats>}> = ({t, on, m}) => {
   const tex = useMemo(dialTex, []);
   const fuel = 1 - ramp(t, B.hunger - 0.2, 0.7);               // needle F → E
-  const ang = Math.PI * (0.15 + 0.7 * fuel);                    // E on the left
+  const ang = Math.PI * (0.85 - 0.7 * fuel);                    // full points right (F), empty left (E)
   const hungry = ramp(t, B.hunger + 0.3, 0.2);
   const water = 1 - ramp(t, B.thirst - 0.25, 0.8) * 0.9;
   const thirsty = ramp(t, B.thirst + 0.3, 0.2);
@@ -543,7 +543,8 @@ const NameTag: React.FC<{t: number}> = ({t}) => {
   if (k < 0) return null;
   const [a, name] = NAMES[k], next = NAMES[k + 1]?.[0] ?? 1e9;
   const hold = k === 6 ? 2.6 : k === 7 ? 1.3 : 1.8;            // position sense and balance explain longer
-  const o = ramp(t, a, 0.12) * (1 - ramp(t, Math.min(a + hold, next) - 0.12, 0.12));
+  const lineEnd = k === 0 ? 1e9 : [B.L2, B.L3, B.L4, B.L5, B.L6, B.L7, B.L8].find((x) => x > a + 0.05) ?? 1e9;   // a tag never outlives its line
+  const o = ramp(t, a, 0.12) * (1 - ramp(t, Math.min(a + hold, next, lineEnd - 0.1) - 0.12, 0.12));
   if (o < 0.01 || t > B.L8) return null;
   return (
     <div style={{position: 'absolute', top: 1300, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 54,
