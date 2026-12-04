@@ -1,0 +1,122 @@
+[
+ {
+  "t": 0.3,
+  "note": "card glints",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 0.65,
+  "note": "NO BATTERY tag",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 2.84,
+  "note": "cut: the reader",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 3.5,
+  "note": "the reader powers up (hum bed while the field is on)",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 4.4,
+  "note": "cut: the field",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 5.0,
+  "note": "the field blooms up",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 10.07,
+  "note": "cut: the card above",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 10.67,
+  "note": "x-ray: the coil appears",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 14.85,
+  "note": "current runs round the coil",
+  "src": "electric-zap.flac"
+ },
+ {
+  "t": 18.02,
+  "note": "cut: the chip",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 18.62,
+  "note": "the chip wakes",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 19.81,
+  "note": "cut: side view, the range",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 20.66,
+  "note": "the card lifts",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 22.17,
+  "note": "past 4 cm: the chip goes dark",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 25.85,
+  "note": "back in range: the chip wakes again",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.29,
+  "note": "cut: the code shot",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 29.14,
+  "note": "the code streams to the reader",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 30.34,
+  "note": "APPROVED",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 32.48,
+  "note": "the code is copied",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 34.03,
+  "note": "the copy is REJECTED",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 34.93,
+  "note": "a new code streams",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 35.93,
+  "note": "APPROVED again",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 36.05,
+  "note": "cut: pull back, payoff",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 37.0,
+  "note": "NO BATTERY end card",
+  "src": "glass-ting.flac"
+ }
+]

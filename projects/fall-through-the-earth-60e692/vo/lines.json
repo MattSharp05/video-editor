@@ -1,0 +1,13 @@
+[
+{"id":"l01","text":"Your bank card has no battery. So where's the power?"},
+{"id":"l02","text":"It comes from the card reader."},
+{"id":"l03","text":"The reader makes an invisible magnetic field that flips back and forth thirteen million times a second."},
+{"id":"l04","text":"Hidden inside your card, a loop of wire runs around the edge."},
+{"id":"l05","text":"When that field passes through the loop, it pushes electricity into the wire."},
+{"id":"l06","text":"And that wakes up a tiny chip."},
+{"id":"l07","text":"But the field fades fast. Past about four centimeters, the chip goes dark."},
+{"id":"l08","text":"That's why you have to tap so close."},
+{"id":"l09","text":"Once it's awake, the chip makes a secret code, just for this one payment."},
+{"id":"l10","text":"Copy that code, and it's useless. The next payment needs a brand new one."},
+{"id":"l11","text":"No battery. Just a loop of wire, a chip, and a field."}
+]
