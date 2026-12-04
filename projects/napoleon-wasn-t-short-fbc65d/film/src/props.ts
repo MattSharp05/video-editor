@@ -23,6 +23,7 @@ export const figureGeo = (pal: Palette) => {
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
+  g.rotateY(Math.PI);   // the lathe's seam to the back
   return g;
 };
 export const HEAD = {r: HEAD_R, y: HEAD_Y};

@@ -1,4 +1,4 @@
-# Everest isn't the tallest mountain: voice (AI, r3-m02, Broadcast library) up front, "Stay the Course" (Kevin MacLeod,
+# Napoleon wasn't short: voice (AI, r3-m02, Broadcast library) up front, "Stay the Course" (Kevin MacLeod,
 # CC BY 4.0) ducked under speech, and soft sounds with a visible cause, timed from the same words as the picture
 # (src/words.json; mirrors src/timeline.ts). CC0 library (library/sfx/cstack-cc0) only.
 # usage: python3 mix.py [music_dB] [stem]
@@ -15,36 +15,36 @@ VO = f'{HERE}/../../vo/vo.wav'
 MUSIC = f'{HERE}/work/StayTheCourse.mp3'   # incompetech.com source_url from the brief (git-ignored)
 MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 STEM = len(sys.argv) > 2
-B = dict(notT=cue('Not the'), its=cue('Its peak'), sea=cue('above the sea'), but=cue('But Mauna'), deep=cue('deep under'),
-         bottom=cue('From bottom'), ten=cue('10,000'), taller=cue('Taller than'), far=cue('And the peak'), notEv=cue('Not Everest'),
-         bulges=cue('Earth bulges'), chimbo=cue('so'), pokes=cue('pokes out'), highest=cue('Highest', 1), tallest2=cue('tallest', 1),
-         farthest2=cue('farthest', 1), three=cue('Three different'))
+B = dict(ruler1=cue('A ruler'), made=cue('made him'), after=cue('After he'), measured=cue('measured him'), five=cue('Five'),
+         but=cue('But those'), inch=cue('French inch'), longer=cue('longer'), inEng=cue('In English'), seven=cue('seven'),
+         metre=cue("That's", 0), tall=cue("That's", 1), most=cue('most French'), bit=cue('a bit'), so=cue('So why'),
+         british=cue('British'), small=cue('small'), myth=cue('Myth'), ruler2=cue('The ruler'), notMan=cue('not the man'))
 lo = lambda f: f'lowpass=f={f}'
 pitch = lambda k: f'asetrate=48000*{k},aresample=48000'
 fade = lambda d: f'atrim=0:{d},afade=t=in:d=0.2,afade=t=out:st={max(0.05, d - 0.4)}:d=0.4'
 CUES = [
- (0.3, f'{L}/glass-ting.flac', f'{lo(7000)},{pitch(1.1)}', -32, 'HIGHEST tick'),
- (B['notT'] - 0.03, f'{L}/pop-soft.flac', f'{lo(2500)},{pitch(0.8)}', -32, 'TALLEST? cross (red)'),
- (B['its'] - 0.05, f'{L}/rope-or-cable-winch.flac', f'{lo(3000)},{pitch(1.1)},{fade(1.5)}', -36, 'Everest bar draws up'),
- (B['sea'] - 0.05, f'{L}/ocean-surface.flac', f'{lo(1800)},{fade(B["but"] - B["sea"] + 0.6)}', -34, 'the sea at the foot'),
- (B['but'] - 0.1, f'{L}/whoosh-deep.flac', f'{lo(1400)},{pitch(0.8)}', -31, 'pull back to the cutaway'),
- (B['deep'] - 0.1, f'{L}/underwater-deep.flac', f'{lo(1500)},{fade(B["far"] - B["deep"])}', -33, 'under the water'),
- (B['deep'] + 0.05, f'{L}/sonar-ping.flac', f'{lo(4000)}', -36, '~6,000 m under water bar'),
- (B['bottom'] - 0.05, f'{L}/rope-or-cable-winch.flac', f'{lo(3000)},{pitch(1.2)},{fade(1.6)}', -35, 'Mauna Kea bar draws up'),
- (B['ten'] - 0.02, f'{L}/glass-ting.flac', f'{lo(7000)}', -32, '10,200 m label'),
- (B['taller'] - 0.1, f'{L}/whoosh-fast.flac', f'{lo(3000)},{pitch(0.9)}', -33, 'Everest bar slides over'),
- (B['taller'] + 0.5, f'{L}/impact-deep.flac', f'{lo(900)}', -34, 'bars side by side'),
- (B['far'] - 0.12, f'{L}/whoosh-deep.flac', f'{lo(1500)},{pitch(0.9)}', -31, 'cut: the globe'),
- (B['far'] + 0.2, f'{L}/servo-arm.flac', f'{lo(3000)},{fade(0.7)}', -37, 'Everest pin'),
- (B['notEv'] - 0.02, f'{L}/pop-soft.flac', f'{lo(3000)}', -34, 'reach ring'),
- (B['bulges'] - 0.05, f'{L}/rope-or-cable-winch.flac', f'{lo(1500)},{pitch(0.7)},{fade(1.0)}', -34, 'the globe squashes'),
- (B['chimbo'], f'{L}/servo-arm.flac', f'{lo(3000)},{pitch(1.1)},{fade(0.7)}', -36, 'Chimborazo pin'),
- (B['pokes'] - 0.03, f'{L}/glass-ting.flac', f'{lo(7000)},{pitch(1.2)}', -31, '+2 km past the ring'),
- (B['highest'] - 0.12, f'{L}/whoosh-fast.flac', f'{lo(2500)},{pitch(0.8)}', -32, 'cut: the podium'),
- (B['highest'] + 0.05, f'{L}/pop-soft.flac', f'{lo(3000)}', -32, 'HIGHEST'),
- (B['tallest2'] + 0.05, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.1)}', -32, 'TALLEST'),
- (B['farthest2'] + 0.05, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.2)}', -32, 'FARTHEST'),
- (B['three'] + 0.08, f'{L}/rubber-stamp.flac', f'{lo(3000)}', -30, 'MYTH BUSTED'),
+ (0.05, f'{L}/pop-soft.flac', f'{lo(2500)},{pitch(0.8)}', -33, 'SHORT? card (red)'),
+ (B['made'] - 0.02, f'{L}/rope-or-cable-winch.flac', f'{lo(1500)},{pitch(0.6)},{fade(0.4)}', -34, 'the figurine squashes'),
+ (B['after'] - 0.08, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.2)}', -33, 'springs back to true height'),
+ (B['measured'] - 0.25, f'{L}/servo-arm.flac', f'{lo(3000)},{fade(0.7)}', -36, 'the slider slides down the stick'),
+ (B['measured'] + 0.45, f'{L}/relay-click.flac', f'{lo(5000)}', -32, 'slider lands on the head'),
+ (B['five'] - 0.03, f'{L}/glass-ting.flac', f'{lo(7000)}', -33, '5 FT 2 IN tag'),
+ (B['but'] - 0.12, f'{L}/whoosh-fast.flac', f'{lo(2500)},{pitch(0.85)}', -32, 'cut: the two rulers'),
+ (B['longer'] - 0.2, f'{L}/rope-or-cable-winch.flac', f'{lo(3000)},{pitch(1.1)},{fade(1.0)}', -36, 'crane up the rulers'),
+ (B['longer'] + 0.25, f'{L}/glass-ting.flac', f'{lo(7000)},{pitch(1.2)}', -33, '12 marks lit; +2 cm EVERY FOOT'),
+ (B['inEng'] - 0.12, f'{L}/whoosh-deep.flac', f'{lo(1600)},{pitch(0.9)}', -32, 'cut back; the stick turns'),
+ (B['inEng'] + 0.45, f'{L}/relay-click.flac', f'{lo(4000)},{pitch(0.9)}', -33, 'stick settles on its English face'),
+ (B['seven'] - 0.05, f'{L}/glass-ting.flac', f'{lo(7000)},{pitch(1.1)}', -33, '5 FT 7 IN tag'),
+ (B['metre'] - 0.02, f'{L}/pop-soft.flac', f'{lo(3000)}', -32, 'SAME MAN = 1.69 m'),
+ (B['tall'] + 0.1, f'{L}/whoosh-fast.flac', f'{lo(2000)},{pitch(0.8)}', -34, 'the grey men slide in'),
+ (B['most'] - 0.05, f'{L}/tile-clicks.flac', f'{lo(3000)},{fade(0.6)}', -36, 'men settle in line'),
+ (B['bit'] - 0.15, f'{L}/glass-ting.flac', f'{lo(7000)},{pitch(1.25)}', -33, 'his gold line, just above'),
+ (B['so'] - 0.12, f'{L}/card-riffle.flac', f'{lo(4000)},{fade(0.6)}', -33, 'cut: the cartoon card rises'),
+ (B['small'] - 0.08, f'{L}/pop-soft.flac', f'{lo(3000)},{pitch(1.1)}', -32, 'red ring on the tiny figure'),
+ (B['myth'] - 0.1, f'{L}/rubber-stamp.flac', f'{lo(3000)}', -29, 'cut: MYTH BUSTED stamp'),
+ (B['ruler2'] - 0.05, f'{L}/relay-click.flac', f'{lo(4000)}', -34, 'the stick turns French'),
+ (B['ruler2'] + 0.4, f'{L}/relay-click.flac', f'{lo(4000)},{pitch(1.1)}', -34, 'and back to English'),
+ (B['notMan'] - 0.05, f'{L}/glass-ting.flac', f'{lo(6000)},{pitch(0.9)}', -33, 'gold ring under the figurine'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', '0', '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',

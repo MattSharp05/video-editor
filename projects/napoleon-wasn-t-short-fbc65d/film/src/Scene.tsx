@@ -13,6 +13,7 @@ const GOLD = new THREE.Color('#ffd27a');
 const Figure: React.FC<{geo: THREE.BufferGeometry; body: THREE.Material; arm: THREE.Material; head: THREE.Material; hat?: {geo: THREE.BufferGeometry; trim: THREE.BufferGeometry; mat: THREE.Material; gold: THREE.Material}; s?: number; sy?: number; pos: [number, number, number]; yaw?: number}> = ({geo, body, arm, head, hat, s = 1, sy = 1, pos, yaw = 0}) => (
   <group position={pos} rotation={[0, yaw, 0]} scale={[s * (1 + (1 - sy) * 0.35), s * sy, s * (1 + (1 - sy) * 0.35)]}>
     <mesh geometry={geo} material={body} />
+    {[0.98, 1.1, 1.22, 1.34].map((y) => <mesh key={y} position={[0, y, 0.2]} material={hat ? hat.gold : arm}><sphereGeometry args={[0.018, 12, 8]} /></mesh>)}
     <mesh position={[0, HEAD.y, 0]} material={head}><sphereGeometry args={[HEAD.r, 40, 28]} /></mesh>
     {[-1, 1].map((k) => <mesh key={k} position={[k * ARM.x, ARM.y, 0.01]} rotation={[0, 0, k * 0.08]} material={arm}>
       <capsuleGeometry args={[ARM.r, ARM.len, 8, 16]} /></mesh>)}

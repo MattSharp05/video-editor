@@ -67,7 +67,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* l01 hook: the myth in red */}
       <Card o={win(t, 0, T.after, 0.01, 0.25)} color={RED} dim size={60}>SHORT? ✗</Card>
       {/* l02 */}
-      <Card o={win(t, T.after + 0.1, T.fiveTwo, 0.25, 0.2)} color={GOLD} dim size={44}>MEASURED IN 1821</Card>
+      <Card o={win(t, T.after + 0.1, T.fiveTwo, 0.25, 0.2)} color={GOLD} dim size={44}>HIS DOCTOR MEASURED HIM, 1821</Card>
       {stage && <>
         <Pill x={Math.min(tagP.x + 150, 925)} y={tagP.y} o={win(t, T.fiveTwo - 0.05, T.inEng + 0.1, 0.2, 0.15)} color={AMBER} text="5 FT 2 IN" sub="FRENCH FEET" size={50} />
         <Pill x={Math.min(tagP.x + 150, 925)} y={tagP.y} o={win(t, T.seven - 0.05, T.tall + 0.2, 0.2, 0.2)} color={ICE} text="5 FT 7 IN" sub="ENGLISH FEET" size={50} />
@@ -75,7 +75,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         {/* the lineup: the average men's dashed line, his gold one just above */}
         <Line a={avgA} b={avgB} o={ramp(t, T.most - 0.1, T.most + 0.3) * (1 - ramp(t, T.so - 0.3, T.so))} color={GREY} w={5} dash="16 12" />
         <Line a={napA} b={napB} o={ramp(t, T.bit - 0.2, T.bit + 0.2) * (1 - ramp(t, T.so - 0.3, T.so))} color={GOLD} w={7} />
-        <Pill x={540} y={1440} o={win(t, T.most, T.so, 0.25, 0.25)} color={GREY} text="AVERAGE FRENCHMAN ~1.65 m" size={38} />
+        <Pill x={540} y={1410} o={win(t, T.most, T.so, 0.25, 0.25)} color={GREY} text="AVERAGE MAN ~1.65 m" size={46} />
         <Pill x={540} y={1560} o={win(t, T.bit - 0.1, T.so, 0.25, 0.25)} color={GOLD} text="NAPOLEON 1.69 m" size={44} solid />
       </>}
 
@@ -89,7 +89,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
 
       {shot === 'K' && <>
         <Card o={win(t, T.british - 0.05, T.myth, 0.2, 0.2)} color={GOLD} dim y={1500} size={50}>BRITISH CARTOONS</Card>
-        {(() => { const o = ramp(t, T.small - 0.1, T.small + 0.25); return o > 0.01 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
+        {(() => { const o = ramp(t, T.tiny - 0.1, T.tiny + 0.25); return o > 0.01 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
           <circle cx={tiny.x} cy={tiny.y} r={(70 + 16 * (1 - o)) * (2.6 / Math.max(2.4, 2.6))} fill="none" stroke={RED} strokeWidth={7} /></svg>; })()}
       </>}
 
@@ -97,7 +97,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
         <Pill x={Math.min(tagP.x + 150, 925)} y={tagP.y} o={ramp(t, T.myth + 0.2, T.myth + 0.5)} color={GOLD} text="1.69 m" size={54} solid />
         <div style={{position: 'absolute', left: 540, top: 1470, transform: `translate(-50%,-50%) rotate(-6deg) scale(${1 + 0.8 * (1 - stamp)})`, opacity: stamp,
           padding: '14px 40px', border: `8px solid ${RED}`, borderRadius: 18, font: `900 96px ${SANS}`, color: RED, letterSpacing: 6, whiteSpace: 'nowrap', background: 'rgba(12,8,6,0.55)'}}>MYTH BUSTED</div>
-        <Pill x={540} y={1640} o={win(t, T.ruler2 + 0.1, DUR_S + 1, 0.25)} color={fl > 0.5 ? ICE : AMBER} text={fl > 0.5 ? 'ENGLISH FEET' : 'FRENCH FEET'} sub="SAME 1.69 m" size={38} />
+        <Pill x={540} y={1690} o={win(t, T.ruler2 + 0.1, DUR_S + 1, 0.25)} color={fl > 0.5 ? ICE : AMBER} text="SAME 1.69 m" sub={fl > 0.5 ? 'ON ENGLISH FEET' : 'ON FRENCH FEET'} size={54} />
       </>}
 
       {captions && <Captions t={t} words={WORDS} lines={LINES} accent={AMBER} font={SANS} scrim="10,6,5" boxed />}
