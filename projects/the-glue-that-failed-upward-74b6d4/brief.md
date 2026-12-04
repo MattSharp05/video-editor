@@ -65,3 +65,4 @@ Broadcast video 74b6d4e4-7d2c-4ab1-aa2a-63c3fb031046, routine "Routine Test Dec2
 - Flicker: luma steps only at the cut times and the book opening (21.3-21.6 s).
 - Final: renders/final.mp4 38.8 s, 30 fps, 1080x1920, 7.3 MB, -14.1 LUFS, -2.4 dBTP; proxy 8.0 MB. Cover t=2.6 s
   (FAILED glue bottle). Caption in caption.md, 6 hashtags. Nothing synthetic besides the AI voice.
+- Render checkpoint posted 2026-12-04 ~17:25 UTC: review passed with 5 notes, cover t=2.6 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
