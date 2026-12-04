@@ -1,0 +1,152 @@
+[
+ {
+  "t": 0.3,
+  "note": "the sensor glows (hook)",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 0.75,
+  "note": "colour drains to grey",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 1.97,
+  "note": "colours sparkle back",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 3.26,
+  "note": "cut: down to the wells",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 5.71,
+  "note": "12+ MILLION card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 6.9,
+  "note": "cut: light rains in",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 7.45,
+  "note": "sparks land in the wells",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 9.94,
+  "note": "NO COLOR card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 10.29,
+  "note": "cut: the filters",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 12.16,
+  "note": "filter tiles drop in a wave",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 12.86,
+  "note": "COLOR FILTER tag",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 13.07,
+  "note": "cut: coloured light rains",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 13.62,
+  "note": "sparks pass or bounce",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 13.52,
+  "note": "RED",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 13.87,
+  "note": "GREEN",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.22,
+  "note": "BLUE",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 17.98,
+  "note": "cut: pull up over the grid",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 18.7,
+  "note": "green tiles lift",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 18.8,
+  "note": "HALF ARE GREEN",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 21.62,
+  "note": "cut: one pixel",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 22.57,
+  "note": "RED: seen",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.3,
+  "note": "missing two",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 26.66,
+  "note": "neighbour light flows in",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 27.41,
+  "note": "the pixel fills: guessed",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 27.86,
+  "note": "colour spreads, camera pulls back",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 27.85,
+  "note": "cut: the whole photo",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 28.7,
+  "note": "12 MILLION card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 29.7,
+  "note": "36 MILLION",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 32.5,
+  "note": "24 MILLION GUESSED",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 34.2,
+  "note": "2 OUT OF EVERY 3 bars",
+  "src": "pop-soft.flac"
+ }
+]

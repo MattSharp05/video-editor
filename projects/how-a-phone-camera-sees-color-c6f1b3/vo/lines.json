@@ -1,0 +1,42 @@
+[
+ {
+  "id": "l01",
+  "text": "Your camera is colorblind. It guesses most of every color."
+ },
+ {
+  "id": "l02",
+  "text": "The sensor is a grid of millions of tiny light wells."
+ },
+ {
+  "id": "l03",
+  "text": "Each one only counts light. How much, not what color."
+ },
+ {
+  "id": "l04",
+  "text": "So on top of every well sits a tiny color filter."
+ },
+ {
+  "id": "l05",
+  "text": "Red, green, or blue. Each well only sees its one color."
+ },
+ {
+  "id": "l06",
+  "text": "Half of them are green, because your eyes care most about green."
+ },
+ {
+  "id": "l07",
+  "text": "So every pixel knows one color, and is missing two."
+ },
+ {
+  "id": "l08",
+  "text": "The phone guesses those two by peeking at its neighbors."
+ },
+ {
+  "id": "l09",
+  "text": "A twelve megapixel photo has thirty-six million color numbers."
+ },
+ {
+  "id": "l10",
+  "text": "Twenty-four million of them are guesses. Two out of every three."
+ }
+]
