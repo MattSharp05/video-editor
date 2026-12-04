@@ -22,6 +22,8 @@ export const camAt = (t: number) => {
   const a = orbit(-0.015 * (t - T.moon), 2.9, ty + 0.12, [0, ty, 0]);  // lander stays out of frame (23 deg left) until the crane
   // crane back: the two objects at the bottom of frame, the lunar module behind them, Earth above
   const P = new THREE.Vector3(1.0 + 0.08 * (t - T.y1971), 0.9, 3.3 + 0.05 * (t - T.y1971)), G = new THREE.Vector3(-3.2, 0.75, -8);
+  const k = Math.max(0, t - (T.y1971 + 3.4)); // after the crane: a slow truck right so the ending keeps its parallax
+  P.x += 0.12 * k; G.x += 0.05 * k;
   return {pos: a.pos.lerp(P, c), target: a.target.lerp(G, c)};
 };
 const cam = new THREE.PerspectiveCamera(FOV, 1080 / 1920, 0.01, 200);

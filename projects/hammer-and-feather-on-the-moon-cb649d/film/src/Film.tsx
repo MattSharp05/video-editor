@@ -122,7 +122,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Choices t={t} />
       {/* shot B: Earth */}
       {W === 'earth' && <>
-        <Card o={ramp(t, T.earth, T.earth + 0.25) * (1 - ramp(t, T.air - 0.3, T.air))} text="ON EARTH" color="#ffffff" y={1560} />
+        <Card o={ramp(t, T.earth, T.earth + 0.25) * (1 - ramp(t, T.air - 0.3, T.air))} text="ON EARTH" color="#ffffff" y={660} />
         <Tag t={t} p={V(FX + ef.sway, ef.fy + 0.05, 0)} o={ramp(t, T.air - 0.1, T.air + 0.3)} text="AIR PUSHES UP" color={AIR} dx={-70} dy={260} />
         <Tag t={t} p={V(HX - 0.12, 0.05, 0)} o={ef.hy === 0 ? ramp(t, T.earth + 0.95, T.earth + 1.2) * (1 - ramp(t, T.air - 0.2, T.air)) : 0} text="HAMMER WINS" color="#ffffff" dx={40} dy={-300} />
       </>}
