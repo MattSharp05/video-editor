@@ -113,8 +113,8 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Tag t={t} p={new THREE.Vector3(-0.113, 0.381, 0.141)} o={shot === 'C' ? win(t, T.holes, T.same - 0.05, 0.2, 0.2) : 0} text="RIM HOLES" color={GOLD} dx={170} dy={-250} />
       <Card o={win(t, T.shoot + 0.1, T.same - 0.05, 0.2, 0.2)} color={GOLD} y={1600}>ANGLED JETS = SPIN</Card>
       {/* l07 the pair */}
-      <Tag t={t} p={new THREE.Vector3(X2.x - PAIR_DX, 0.7, -0.25)} o={shot === 'D' ? ramp(t, T.sydney - 0.1, T.sydney + 0.25) : 0} text="SYDNEY" sub="SOUTH" color={AMBER} dx={-10} dy={-120} />
-      <Tag t={t} p={new THREE.Vector3(X2.x + PAIR_DX, 0.7, -0.25)} o={shot === 'D' ? ramp(t, T.seattle - 0.1, T.seattle + 0.25) : 0} text="SEATTLE" sub="NORTH" color={AMBER} dx={10} dy={-120} />
+      <Tag t={t} p={new THREE.Vector3(X2.x - PAIR_DX, 0.12, 0.12)} o={shot === 'D' ? ramp(t, T.sydney - 0.1, T.sydney + 0.25) : 0} text="SYDNEY" sub="SOUTH" color={AMBER} dx={-20} dy={170} />
+      <Tag t={t} p={new THREE.Vector3(X2.x + PAIR_DX, 0.12, 0.12)} o={shot === 'D' ? ramp(t, T.seattle - 0.1, T.seattle + 0.25) : 0} text="SEATTLE" sub="NORTH" color={AMBER} dx={20} dy={170} />
       <Card o={win(t, T.sameSwirl - 0.05, T.end - 0.05, 0.2, 0.2)} color={GOLD} size={60}>SAME SWIRL</Card>
       {/* l08 */}
       <Card o={win(t, T.end + 0.05, T.care2 - 0.05, 0.2, 0.15)} color={RED} dim>DOWN UNDER?</Card>

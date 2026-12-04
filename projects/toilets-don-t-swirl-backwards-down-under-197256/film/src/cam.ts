@@ -10,8 +10,8 @@ const shotA = (): K[] => [
 ];
 const shotB = (): K[] => [
   [T.people, G.x + 0.35, G.y + 0.25, 7.6, G.x, G.y, 0],
-  [T.real, G.x + 0.05, G.y + 0.1, 7.2, G.x, G.y - 0.05, 0],
-  [T.but, G.x - 0.05, G.y + 0.05, 7.4, G.x, G.y - 0.1, 0],
+  [T.real, G.x + 0.25, G.y + 0.2, 6.3, G.x, G.y - 0.05, 0],
+  [T.but, G.x - 0.3, G.y - 0.05, 6.9, G.x, G.y - 0.1, 0],
   [T.slow, G.x, G.y + 0.05, 7.8, G.x, G.y - 0.15, 0],
   [T.so, G.x, G.y + 0.05, 7.9, G.x, G.y - 0.15, 0],
 ];

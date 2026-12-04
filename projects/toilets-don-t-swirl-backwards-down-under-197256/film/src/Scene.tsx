@@ -50,7 +50,7 @@ export const Scene: React.FC<{t: number; earth: THREE.Texture}> = ({t, earth}) =
   // the pair: both counterclockwise, both amber
   [pairL, pairR].forEach((p, i) => {
     p.group.visible = onPair; p.group.position.set(X2.x + (i ? PAIR_DX : -PAIR_DX), 0, 0); p.group.scale.setScalar(0.82);
-    p.update(pairSpin(t) + i * 0.4, t, {arrow: ramp(t, T.same + 0.2, T.same + 0.6)});
+    p.update(pairSpin(t) + i * 0.4, t, {arrow: ramp(t, T.same + 0.2, T.same + 0.6), arrowK: 1.5, arrowY: 0.44});
   });
 
   // globe group: tilt, then the day's spin

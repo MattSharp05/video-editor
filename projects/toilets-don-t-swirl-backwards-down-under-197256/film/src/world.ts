@@ -18,8 +18,8 @@ export const ll = (lat: number, lon: number, r = 1) => {
   return new THREE.Vector3(Math.cos(a) * Math.cos(o) * r, Math.sin(a) * r, -Math.cos(a) * Math.sin(o) * r);
 };
 const frontYaw = (lon: number) => { const v = ll(0, lon); return -Math.atan2(v.x, v.z); };
-// Earth turns west to east (CCW seen from the north): a slow 2.5 deg/s, centred on the Pacific mid-beat
-export const globeYaw = (t: number) => frontYaw(CENTER_LON) + THREE.MathUtils.degToRad(1.5) * (t - T.other);
+// Earth turns west to east (CCW seen from the north): 4 deg/s (visibly turning), the Pacific in front on "other way"
+export const globeYaw = (t: number) => frontYaw(CENTER_LON) + THREE.MathUtils.degToRad(4) * (t - T.other);
 // the hero's water: counterclockwise from above, quickening a little when the jets fire
 export const heroSpin = (t: number) => 2.4 * t + 1.6 * ramp(t, T.shoot, T.angle + 0.6) * (t - T.shoot);
 // the pair: both counterclockwise, same speed
