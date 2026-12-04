@@ -43,3 +43,4 @@ pale blue = cold (ice, aluminum). Gold = trim only.
   shown only as rocking beads; SWIRLING CURRENTS share the cyan of the field (one colour for electricity/magnetism by
   design); the iron pot sits on the stage behind the hob after the swap.
 - v2: 35.3 s, 1059/1059 frames, 36.8 MB, -14.2 LUFS, -2.1 dBTP (proxy 6.9 MB). Cover t=1.0 s (hook, BOILING).
+- Render checkpoint posted 09:21 UTC (after ~10 min of Vercel security-checkpoint 403s on Broadcast, retried): review passed with 3 notes, cover t=1.0 s, caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
