@@ -62,3 +62,16 @@ approval). One session for the whole video (STEP=all). Video id bee02f5a-fc49-48
 
 ## Guidance read (render)
 - 2026-12-04: three.md, look-pass.md, review.md, styles/luminous-3d README (again).
+
+## v1 cut checks and v2 fixes (2026-12-04)
+- Mute test (fresh judge, frames only, caption band blacked): recovered the myth stamp, 5 → at least 9 → 20+,
+  heat / cold / pain and hunger / thirst. Missed: the hook gesture (too small, dark), the arm sensors (l4) and the
+  balance ring (l5); flagged a tiny corner badge, the film too dark, the torus top cropped, stray streaks, side crop of
+  the ring in top views.
+- Flicker scan: one bump at 29.3-29.5 s = the camera rising through a background nerve strand.
+- motion_check vs s3-jet-engine bar: movers median 10 vs 50 (accepted Grand Canyon 01 ran 11); flagged seconds
+  are the figure beats. Not redesigned (time); noted for review.
+- v2: a name tag per sense as its gem lands (SENSE 6: BODY POSITION, SIGHT…THIRST, POSITION SENSE, BALANCE) at
+  y 1300; hook closer with a fingertip glow; exposure 1.25 and lighter body; web strands kept >3 m from the camera
+  path; ear ring lower and smaller; wider top views; bigger corner badge; skin sensors ping in turn before the
+  flame (no idle hold); longer strike on the 5.
