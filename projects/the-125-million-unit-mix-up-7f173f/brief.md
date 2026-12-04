@@ -59,3 +59,4 @@ post_at 2026-12-04 08:00 UTC, approval auto, STEP=all, one session). Account @st
 - Mute test on the full cut (fresh judge, caption band masked): recovered every claim; open nits listed in review notes.
 - Flicker scan: steps only at the cut times (3.43, 18.50, 21.70, 25.90, 27.80, 35.70 s). Seam frames checked.
 - Delivered: 41.47 s, 1244 frames, 1080x1920, 21.3 MB, -14.2 LUFS, -2.2 dBTP; proxy 8.5 MB; cover t=37.0 s.
+- Render checkpoint posted 2026-12-04 06:03 UTC: review passed with 5 notes, cover t=37.0 s ($125,000,000 over the Mars limb), caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
