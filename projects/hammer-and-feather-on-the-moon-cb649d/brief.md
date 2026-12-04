@@ -47,3 +47,4 @@ white = labels. Moon: black sky, hard low sun, amber rim light. Earth: grass and
   purpose), 22-23 s (touchdown), 29-30 s (end card; slow truck added, was 0-2). Flicker: steps only at the two cuts.
 - v3 = v2 + partial re-render of frames 305-441 and 863-991. 33.07 s, 992 frames, 1080x1920, 34.3 MB, -14.2 LUFS,
   -2.1 dBTP. Cover t=2.7 s.
+- Render checkpoint posted 2026-12-04 00:19 UTC: review passed with 4 notes, cover t=2.7 s (hook: racers at the start line, Earth behind), caption in caption.md, 6 hashtags. Broadcast answered approved, next_step null.
