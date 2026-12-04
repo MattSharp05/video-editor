@@ -1,6 +1,6 @@
 # The snail in the well (brief)
 
-Status: script step (2026-12-04), script v1 in `script.md`. Broadcast routine "Routine Test Dec2nd - Dec5th", slot 37, posts
+Status: render v1 delivered to Broadcast (2026-12-04); film `film/src/Film.tsx`, mix `film/sound/mix.py`, caption `caption.md`. Broadcast routine "Routine Test Dec2nd - Dec5th", slot 37, posts
 2026-12-05 02:00 UTC on @storytime_scroll. One session for the whole video (`STEP=all`), approval auto.
 
 ## Facts
@@ -59,3 +59,19 @@ Hook: "A snail climbs 3, slips 2. When does it escape?"
   for day 8, eases down for the payoff.
 - VO: r3-m02, 10 lines cloned (`vo/raw/`), assembled with a 2.1 s guess hold (`vo/assemble.py`); transcript matched
   the script (whisper's "10" written back as "ten").
+- render step: `broadcast-factory/SKILL.md` (section 4, 8), `real-sfx/references/studio-sound.md`,
+  `animated-video/references/review.md`; prior factory film's `sound/mix.py` (pattern). Read review.md during the first
+  render, not before it: the captionless-stills mute pass and the quarter-scale preview were skipped and both checks
+  ran on full cuts instead (a 2D render took a few minutes). No fresh-agent fact-check: the claims are counting
+  arithmetic, checked in `script.md`.
+
+## Render v1 (2026-12-04)
+- 36.9 s, 1080×1920, 30 fps, 9 MB; -14.1 LUFS integrated, -1.9 dBTP (measured on the MP4). Music measured ~11 dB under
+  the voice in speech (+9 dB in `sound/mix.py`); 24 CC0 effects (6.5 per 10 s). Not listened to.
+- Mute test (fresh judge, full cut, caption band blacked out): recovered every claim (3 up / 2 down, 1 m net, the
+  naive 10, the zig-zag to 7 m, day 8 out before night, 8 days). Fixed after it: static hook (now a slow push), the
+  16-18 s and 25-28 s holds (ghost snail walks the wrong 1-m-a-day path; the day-8 climb starts on "On day eight"),
+  payoff clear of the caption band, larger day numbers and ghost labels, sun moved off the snail at the rim.
+- `mc_readout`: median 2 movers/s (accepted 3D films 11-24; the earlier factory brainteaser 3.5): one snail on a still
+  stage reads calm. Open: the chart's day numbers are still small at phone size; "YOUR GUESS?" sits over the dimmed
+  chart; captions use a filled key-word tag (routine refs) against the profile's "no boxes" rule.

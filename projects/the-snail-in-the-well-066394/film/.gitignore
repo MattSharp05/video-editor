@@ -3,3 +3,4 @@ out/
 public/mix.wav
 bundle/
 sound/src/*.mp3
+sound/work/

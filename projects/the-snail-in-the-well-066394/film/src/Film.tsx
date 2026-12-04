@@ -31,7 +31,7 @@ const KEYS: Key[] = (() => {
   const k: Key[] = [{t: 0, d: 0}, {t: B.climb1 - 0.1, d: 0}, {t: B.night1 - 0.15, d: 0.5}, {t: B.slide1 + 0.2, d: 0.5},
     {t: B.slide1 + 1.3, d: 1}, {t: COUNT_A, d: 1}];
   for (let i = 1; i <= 6; i++) k.push({t: lerp(COUNT_A, COUNT_B, i / 6), d: 1 + i});
-  k.push({t: B.from7 - 0.25, d: 7}, {t: B.to10_end + 0.1, d: 7.5});
+  k.push({t: B.day8 + 0.35, d: 7}, {t: B.to10_end + 0.1, d: 7.5});
   return k;
 })();
 const dayClock = (t: number) => {
@@ -152,14 +152,16 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
   const pull = s(t, B.well - 0.1, B.ten + 0.9);
   const rimPush = s(t, B.to10 - 0.6, B.out + 0.3) * (1 - s(t, B.eight - 0.4, B.eight + 0.3));
   const payCam = s(t, B.eight - 0.4, B.eight + 0.3);
-  const z = lerp(2.3, 1.12, pull) + 0.18 * rimPush + 0.012 * Math.sin(t / 2.3);
+  const guessPush = s(t, B.ask - 0.2, B.most) * (1 - s(t, B.most, B.most + 0.8));
+  const hookPush = 0.25 * s(t, 0, B.well, (x) => x) * (1 - pull);
+  const z = hookPush + lerp(2.3, 1.12, pull) + 0.18 * rimPush + 0.07 * guessPush + 0.012 * Math.sin(t / 2.3);
   const fx = lerp(SX1 - 60, 375, pull) + rimPush * 95, fy = lerp(BOTTOM - 60, 1095, pull) - rimPush * 115 - payCam * 85;
   const ax = 540, ay = lerp(1120, 1095, pull);
   const cam = `translate(${ax} ${ay}) scale(${z}) translate(${-fx} ${-fy})`;
 
   // the snail's place: up the right wall, then over the rim onto the grass
   const overRim = s(t, B.to10_end - 0.35, B.to10_end + 0.75);
-  const snx = SX1 - 26 + overRim * 110, sny = yOf(h) - 40 * (1 - overRim) - 22 * overRim + Math.sin(overRim * Math.PI) * -26;
+  const snx = SX1 - 26 + overRim * 70, sny = yOf(h) - 40 * (1 - overRim) - 22 * overRim + Math.sin(overRim * Math.PI) * -26;
   const rot = -90 * (1 - overRim);
 
   // sun / moon in the sky (right), day counter (left)
@@ -174,17 +176,21 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
   for (let u = 0; u <= d + 1e-6; u += 0.02) pts.push({x: xOfDay(u), y: yOf(heightAt(u)), up: u - Math.floor(u) <= 0.5 || u >= 7});
   const segs: React.ReactNode[] = [];
   for (let i = 1; i < pts.length; i++) segs.push(<line key={i} x1={pts[i - 1].x} y1={pts[i - 1].y} x2={pts[i].x} y2={pts[i].y} stroke={pts[i].up ? AMBER : VIOLET} strokeWidth="6" strokeLinecap="round" />);
-  const naive = s(t, B.oneday - 0.1, B.oneday_end + 0.8);
+  const naive = s(t, B.most + 0.25, B.oneday_end + 0.9, (x) => x);
   const naiveO = 1 - 0.5 * s(t, B.count, B.count + 0.6);
 
   // tick highlights 8, 9, 10 as the last climb passes them
-  const tickLit = (m: number) => (t > B.day8 && m >= 8 ? s(t, B.from7 + (m - 7) * 0.35 - 0.2, B.from7 + (m - 7) * 0.35 + 0.1) : 0);
+  const tickLit = (m: number) => (t > B.day8 && m >= 8 ? s(t, lerp(B.day8 + 0.35, B.to10_end, (m - 7) / 3) - 0.2, lerp(B.day8 + 0.35, B.to10_end, (m - 7) / 3) + 0.1) : 0);
 
   // hook arrows by the snail
   const hookArrows = 1 - s(t, B.well + 0.3, B.ten);
   // night-8 "−2" arrow that finds nothing
   const n8 = s(t, B.night8 - 0.1, B.night8 + 0.4), n8x = s(t, B.never + 0.1, B.never + 0.6);
 
+  const motes = React.useMemo(() => Array.from({length: 26}, (_, i) => ({x: SX0 + 15 + random(`mx${i}`) * (SX1 - SX0 - 30), y: random(`my${i}`), v: 0.01 + random(`mv${i}`) * 0.02, w: 0.5 + random(`mw${i}`), r: 1.5 + random(`mr${i}`) * 2.5})), []);
+  const flies = React.useMemo(() => Array.from({length: 9}, (_, i) => ({x: random(`fx${i}`) * 1000 + 40, y: GROUND - 30 - random(`fy${i}`) * 140, w: 0.6 + random(`fw${i}`) * 0.8})), []);
+  const ghostH = 10 * s(t, B.most + 0.25, B.oneday_end + 0.9, (x) => x);
+  const ghostO = s(t, B.most + 0.05, B.most + 0.35) * (1 - s(t, B.count - 0.1, B.count + 0.4));
   const stars = React.useMemo(() => Array.from({length: 70}, (_, i) => ({x: random(`sx${i}`) * 1080, y: 40 + random(`sy${i}`) * 680, r: 0.8 + random(`sr${i}`) * 1.8, p: random(`sp${i}`) * 6})), []);
   const pebbles = React.useMemo(() => Array.from({length: 90}, (_, i) => ({x: random(`px${i}`) * 1080, y: GROUND + 30 + random(`py${i}`) * 900, r: 2 + random(`pr${i}`) * 7})).filter((p) => p.x < SX0 - 20 || p.x > SX1 + 20), []);
 
@@ -246,7 +252,7 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
             <line x1={CX0} x2={xOfDay(10)} y1={BOTTOM} y2={BOTTOM} stroke="rgba(255,255,255,0.35)" strokeWidth="2" />
             {Array.from({length: 10}, (_, k) => {
               const lit8 = k === 7 ? s(t, B.eight - 0.1, B.eight + 0.3) : 0;
-              return <text key={k} x={xOfDay(k + 0.5)} y={BOTTOM + 30} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={lit8 ? 22 + 14 * lit8 : 22}
+              return <text key={k} x={xOfDay(k + 0.5)} y={BOTTOM + 30} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={lit8 ? 26 + 12 * lit8 : 26}
                 fill={lit8 ? GOLD : k + 1 <= dayNum && d > 0 && t > B.day1 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.3)'}>{k + 1}</text>;
             })}
             <text x={CX0 - 8} y={BOTTOM + 62} fontFamily={SANS} fontWeight={700} fontSize={20} fill="rgba(255,255,255,0.45)" letterSpacing={3}>DAYS →</text>
@@ -265,7 +271,7 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
             </g>}
           </g>
           {/* "1 m" tag after night 1 */}
-          {(() => { const o = s(t, B.slide1 + 1.2, B.slide1 + 1.5) * (1 - s(t, B.count + 0.3, B.count + 0.6)); return o > 0 ? (
+          {(() => { const o = s(t, B.slide1 + 1.2, B.slide1 + 1.5) * (1 - s(t, B.most, B.most + 0.3)); return o > 0 ? (
             <g opacity={o} transform={`translate(${SX0 + 70} ${yOf(1)})`}>
               <rect x={-52} y={-26} width={104} height={50} rx={12} fill={AMBER} /><text x={0} y={13} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={34} fill={INK}>1 m</text>
             </g>) : null; })()}
@@ -280,6 +286,13 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
           {/* live arrows during day 1 / night 1 */}
           {(() => { const o = s(t, B.climb1 - 0.1, B.climb1 + 0.2) * (1 - s(t, B.night1 - 0.2, B.night1)); return o > 0 ? <g transform={`translate(${SX0 + 55} ${yOf(1.5)})`}><Arrow up n="+3" col={AMBER} len={3 * M - 20} o={o} /></g> : null; })()}
           {(() => { const o = s(t, B.slide1 - 0.2, B.slide1 + 0.1) * (1 - s(t, B.slide1 + 1.4, B.slide1 + 1.8)); return o > 0 ? <g transform={`translate(${SX0 + 55} ${yOf(2)})`}><Arrow up={false} n="−2" col={VIOLET} len={2 * M - 10} o={o} /></g> : null; })()}
+          {/* motes drifting in the shaft and fireflies over the grass: the place's own life */}
+          {motes.map((m, i) => { const y = GROUND + 20 + ((m.y + t * m.v) % 1) * (BOTTOM - GROUND - 30); const x = m.x + 10 * Math.sin(t * m.w + i);
+            return <circle key={i} cx={x} cy={y} r={m.r} fill={GOLD} opacity={0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2 + i))} />; })}
+          {flies.map((m, i) => <circle key={`f${i}`} cx={m.x + 40 * Math.sin(t * m.w + i)} cy={m.y + 18 * Math.cos(t * m.w * 1.3 + i)} r={3} fill="#ffe7a8" opacity={0.25 + 0.5 * nightAmt * (0.5 + 0.5 * Math.sin(t * 3 + i * 2))} />)}
+          {/* the wrong idea: a grey ghost snail walks up 1 m a day to 10 */}
+          {ghostO > 0 && <g opacity={ghostO * 0.55} transform={`translate(${SX0 + 40} ${yOf(ghostH) - 30}) rotate(-90) scale(1.05)`} style={{filter: 'grayscale(1)'}}><Snail fr={fr} gleam={0.3} /></g>}
+          {ghostO > 0 && <text x={SX0 + 82} y={yOf(ghostH) + 8} fontFamily={SANS} fontWeight={800} fontSize={40} fill="#b9b8c2" opacity={ghostO * s(ghostH, 1.6, 2.2)}>DAY {Math.max(1, Math.ceil(ghostH - 1e-6))}?</text>}
           {/* snail glow + snail */}
           <ellipse cx={snx} cy={sny} rx={90} ry={90} fill="url(#glow)" />
           <g transform={`translate(${snx} ${sny}) rotate(${rot}) scale(${1.15})`}><Snail fr={fr} /></g>
@@ -291,8 +304,8 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
             </g>
           )}
           {/* sky icons */}
-          <g opacity={1 - payCam}><g transform={`translate(${lerp(690, 720, (d % 1))} ${650 - 40 * Math.sin(Math.PI * Math.min(1, (d % 1) * 2))})`}><Sun o={sunO * (d >= 7.5 ? 1 - nightAmt : 1)} /></g>
-          <g transform={`translate(720 ${lerp(700, 620, nightAmt)})`}><Moon o={moonO} /></g></g>
+          <g opacity={(1 - payCam) * (1 - s(t, B.oneday_end - 0.3, B.oneday_end) * (1 - s(t, B.count, B.count + 0.3)))}><g transform={`translate(${lerp(770, 790, (d % 1))} ${600 - 30 * Math.sin(Math.PI * Math.min(1, (d % 1) * 2))})`}><Sun o={sunO * (d >= 7.5 ? 1 - nightAmt : 1)} /></g>
+          <g transform={`translate(790 ${lerp(660, 590, nightAmt)})`}><Moon o={moonO} /></g></g>
         </g>
         <rect width={1080} height={1920} fill="url(#vig)" />
         <rect y={760} width={1080} height={1160} fill="#000" opacity={0.45 * s(t, B.ask2 - 0.1, B.ask2 + 0.4)} />
@@ -322,7 +335,7 @@ export const Film: React.FC<{captions?: boolean; audio?: boolean}> = ({captions 
       <Card t={t} a={B.from7} b={B.out - 0.1}>7 + <A>3</A> = <A>10</A></Card>
       <Card t={t} a={B.out} b={B.eight - 0.1}>OUT <A>BEFORE</A> NIGHT</Card>
       {payO > 0 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 470, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 36, opacity: payO,
+        <div style={{position: 'absolute', left: 0, right: 0, top: 500, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 36, opacity: payO,
           transform: `scale(${0.85 + 0.15 * pop(fr, Math.round(B.eight * FPS), 12)})`}}>
           <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 190, color: GOLD, textShadow: '0 0 40px rgba(255,181,52,0.55), 0 6px 0 #8a4a08', lineHeight: 1}}>8 DAYS</div>
           <div style={{position: 'relative', fontFamily: SANS, fontWeight: 800, fontSize: 110, color: GREY, opacity: 0.4 + 0.6 * s(t, B.notten - 0.1, B.notten + 0.1), lineHeight: 1}}>

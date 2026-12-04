@@ -3,7 +3,7 @@
 # Video is capped at 6 Mbit/s so a 60 s Reel lands near 40 MB, under the 50 MB limit (Matthew's rule for every Reel).
 set -e; cd "$(dirname "$0")"; n=${1:-reel}
 npx tsc -p .
-npx remotion render src/index.ts Film out/$n.raw.mp4 --codec h264 --crf 18 --encoding-max-rate=6M --encoding-buffer-size=12M --concurrency=${CONCURRENCY:-2} --log=error
+npx remotion render src/index.ts Film out/$n.raw.mp4 --codec h264 --crf 18 --encoding-max-rate=6M --encoding-buffer-size=12M --concurrency=${CONCURRENCY:-2} --props='{"captions":true,"audio":true}' --log=error
 # Pass 1 measures; pass 2 applies one linear gain (no pumping). linear=true alone can overshoot
 # the peak target, so an oversampled limiter at -2.5 dB catches peaks (measured -2.5 dBTP after AAC).
 m=$(ffmpeg -hide_banner -nostats -i out/$n.raw.mp4 -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')

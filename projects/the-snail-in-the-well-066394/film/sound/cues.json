@@ -1,0 +1,122 @@
+[
+ {
+  "t": 0.05,
+  "note": "hook card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 4.84,
+  "note": "camera pulls back to the whole well",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 5.56,
+  "note": "ruler ticks draw 0-10",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 7.62,
+  "note": "day 1: snail climbs 3",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 10.15,
+  "note": "night 1: snail slides 2",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 11.25,
+  "note": "\"1 m\" tag",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 14.68,
+  "note": "guess ring tick 1",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 15.18,
+  "note": "guess ring tick 2",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 15.68,
+  "note": "guess ring tick 3",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 16.18,
+  "note": "guess ring tick 4",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 20.87,
+  "note": "\"10 DAYS?\" stamps in grey",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 22.28,
+  "note": "day 2 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 22.8,
+  "note": "day 3 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 23.31,
+  "note": "day 4 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 23.82,
+  "note": "day 5 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.34,
+  "note": "day 6 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.85,
+  "note": "day 7 ends",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 26.73,
+  "note": "day 8: the last climb",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 29.36,
+  "note": "snail reaches the rim (OUT)",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 30.0,
+  "note": "moon rises",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 31.62,
+  "note": "the night-8 slide is crossed out",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 32.86,
+  "note": "8 DAYS lands",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 33.73,
+  "note": "10 struck through",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 34.7,
+  "note": "YOUR GUESS? card",
+  "src": "pop-soft.flac"
+ }
+]
