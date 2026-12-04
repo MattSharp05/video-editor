@@ -1,0 +1,97 @@
+[
+ {
+  "t": 4.82,
+  "note": "muzzle flash (test barrel fires)",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 4.82,
+  "note": "electromagnet lets go",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 4.85,
+  "note": "bullet streaks out",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 9.16,
+  "note": "freeze: guess timer",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 13.07,
+  "note": "CUT to the split screen",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 14.58,
+  "note": "both touch down on one frame",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 14.65,
+  "note": "TIE chip lights gold",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 15.61,
+  "note": "rewind",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 19.5,
+  "note": "replay landing",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 19.85,
+  "note": "rewind",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 23.47,
+  "note": "replay landing",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 23.27,
+  "note": "CUT to the crane view",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 27.72,
+  "note": "both land, 500 m apart",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 28.43,
+  "note": "CUT to the end split",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 32.46,
+  "note": "with air: dropped one lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 32.68,
+  "note": "with air: fired one lands a blink later",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 33.52,
+  "note": "rewind",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 34.42,
+  "note": "without air: both land together",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 34.32,
+  "note": "PERFECT TIE",
+  "src": "glass-ting.flac"
+ }
+]
