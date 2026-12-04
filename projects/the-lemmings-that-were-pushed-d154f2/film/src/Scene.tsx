@@ -94,7 +94,7 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
       <directionalLight position={[3, 4, 3]} intensity={2.6} color="#ffc47a" />
       <directionalLight position={[-3.5, 2.6, -2]} intensity={2.0} color="#ffb25a" />
       <directionalLight position={[0.5, 1.4, 5]} intensity={0.7} color="#ffe2bd" />
-      {A && <pointLight position={[CAMERA_AT.x - 0.4, 1.6, CAMERA_AT.z - 0.3]} intensity={rolling ? 1.6 : 0} distance={4} decay={1.5} color="#fff0d8" />}
+      {A && <pointLight position={[CAMERA_AT.x - 0.4, 1.6, CAMERA_AT.z - 0.3]} intensity={rolling ? 0.8 : 0} distance={3} decay={1.5} color="#fff0d8" />}
       {!A && <pointLight position={[0, 2.2, 0.6]} intensity={1.2 + 1.5 * crowdGlow} distance={5} decay={1.4} color="#ffd6a0" />}
 
       {/* dark water floor */}
@@ -127,8 +127,9 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         </group>}
         {/* the push board: a gold plank on a pole, swept by an unseen hand */}
         {bo > 0.01 && <group position={[boardX(t) - 0.03, CH + TT_H + 0.08, TT.z]}>
-          <mesh material={M.gold}><boxGeometry args={[0.05, 0.15, 1.1]} /></mesh>
-          <mesh material={M.black} position={[-0.35, 0.45, 0]} rotation={[0, 0, 0.9]}><cylinderGeometry args={[0.02, 0.02, 1.1, 12]} /></mesh>
+          <mesh material={M.gold}><boxGeometry args={[0.06, 0.2, 1.1]} /></mesh>
+          <mesh position={[0.032, 0, 0]}><boxGeometry args={[0.004, 0.2, 1.1]} /><meshBasicMaterial color={HEAT.clone().multiplyScalar(1.4)} toneMapped={false} /></mesh>
+          <mesh material={M.gold} position={[-0.3, 0.38, 0]} rotation={[0, 0, 0.9]}><cylinderGeometry args={[0.025, 0.025, 0.95, 12]} /></mesh>
         </group>}
         {/* the film camera on its tripod */}
         <group position={[CAMERA_AT.x, 0, CAMERA_AT.z]}>
@@ -152,6 +153,12 @@ export const Scene: React.FC<{t: number}> = ({t}) => {
         {/* the tundra: a snowy island with moss, in the same dark water */}
         <mesh material={M.snow} position={[0, 0.0, 0]}><cylinderGeometry args={[ISLE_R, ISLE_R + 0.06, 0.12, 96]} /></mesh>
         <primitive object={moss} />
+        {/* the water around the island: lit blue, a bright shoreline, ripples behind swimmers */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}><ringGeometry args={[ISLE_R, ISLE_R + 2.2, 96, 1]} />
+          <meshPhysicalMaterial color="#1f4f6e" emissive="#0d3550" emissiveIntensity={0.7} roughness={0.1} clearcoat={1} envMap={env} envMapIntensity={0.8} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}><ringGeometry args={[ISLE_R + 0.04, ISLE_R + 0.09, 96]} /><meshBasicMaterial color={new THREE.Color('#8cc8ff').multiplyScalar(0.8)} toneMapped={false} /></mesh>
+        {lemmingsAt(t).map((p, i) => { const r = Math.hypot(p.pos.x, p.pos.z); if (p.sc < 0.01 || r < ISLE_R + 0.05) return null;
+          const w = 0.12 + 0.05 * Math.sin(t * 6 + i); return <mesh key={`w${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[p.pos.x, 0.015, p.pos.z]}><ringGeometry args={[w, w + 0.018, 32]} /><meshBasicMaterial color="#cfe8ff" transparent opacity={0.8} toneMapped={false} /></mesh>; })}
         <points geometry={snowfall}><pointsMaterial map={dotTex} size={0.035} color="#ffffff" transparent opacity={0.7} depthWrite={false} /></points>
       </group>}
 

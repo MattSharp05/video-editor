@@ -31,13 +31,13 @@ const Graph: React.FC<{t: number}> = ({t}) => {
   const head = pts[pts.length - 1];
   const boomO = ramp(u, 0.66, 0.72), crashO = ramp(u, 0.9, 0.97);
   return (
-    <div style={{position: 'absolute', left: 540 - W / 2, top: 1340, width: W, height: H + 120, opacity: o, borderRadius: 34, background: 'rgba(12,8,6,0.74)', border: `2px solid ${AMBER}55`}}>
+    <div style={{position: 'absolute', left: 540 - W / 2, top: 1300, width: W, height: H + 150, opacity: o, borderRadius: 34, background: 'rgba(12,8,6,0.88)', border: `2px solid ${AMBER}55`}}>
       <div style={{position: 'absolute', top: 16, left: 0, right: 0, textAlign: 'center', font: `800 46px ${SANS}`, color: AMBER, letterSpacing: 2}}>EVERY 3–4 YEARS</div>
-      <svg width={W} height={H} style={{position: 'absolute', top: 90, left: 0}}>
+      <svg width={W} height={H + 30} viewBox={`0 -30 ${W} ${H + 30}`} style={{position: 'absolute', top: 100, left: 0}}>
         <line x1={30} y1={H - 30} x2={W - 30} y2={H - 30} stroke="#ffffff33" strokeWidth={3} />
         <path d={d} fill="none" stroke={GOLD} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" style={{filter: `drop-shadow(0 0 10px ${AMBER})`}} />
         <circle cx={X(head[0])} cy={Y(head[1])} r={13} fill={GOLD} />
-        <text x={X(0.7)} y={Y(0.97) + 6} textAnchor="end" dx={-26} opacity={boomO} style={{font: `900 52px ${SANS}`, fill: GOLD}}>BOOM</text>
+        <text x={X(0.7)} y={Y(0.97) - 18} textAnchor="middle" opacity={boomO} style={{font: `900 52px ${SANS}`, fill: GOLD}}>BOOM</text>
         <text x={X(0.94)} y={Y(0.12) - 34} textAnchor="end" dx={0} opacity={crashO} style={{font: `900 52px ${SANS}`, fill: RED}}>CRASH</text>
       </svg>
     </div>
@@ -72,7 +72,7 @@ export const Film: React.FC<{captions?: boolean}> = ({captions = true}) => {
       <Card o={win(t, T.real + 0.1, T.every - 0.05)} color={MOSS}>REAL LEMMINGS</Card>
       <Graph t={t} />
       <Card o={win(t, T.spread, T.notJump - 0.05)} color={ICE} dim>LOOKING FOR ROOM</Card>
-      <Card o={win(t, T.notJump, T.staged - 0.05)} color={ICE}>NOT TO JUMP</Card>
+      <Card o={win(t, T.notJump - 0.1, T.staged + 0.05, 0.2, 0.2)} color={ICE}>NOT TO JUMP</Card>
       {st > 0.01 && <div style={{position: 'absolute', left: 540, top: 1500, transform: `translate(-50%,-50%) rotate(-8deg) scale(${1.6 - 0.6 * st})`, opacity: st,
         padding: '10px 50px', border: `10px solid ${RED}`, borderRadius: 22, font: `900 150px ${SANS}`, color: RED, letterSpacing: 10,
         background: 'rgba(12,8,6,0.55)', textShadow: `0 0 30px ${RED}66`, boxShadow: `0 0 40px ${RED}55`}}>STAGED</div>}

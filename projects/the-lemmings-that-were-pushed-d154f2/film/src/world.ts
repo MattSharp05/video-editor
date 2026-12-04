@@ -42,15 +42,17 @@ const faller = (x0: number, y0: number, z: number, t0: number, vx: number, vy: n
 
 // G1: lemmings at the cliff edge (the myth picture); one leaps
 const G1 = [-0.55, -0.3, -0.06, 0.18, 0.44].map((z, i) => ({x: EDGE - 0.12 - 0.07 * random(`g1x${i}`), z, yaw: Math.PI / 2 + (random(`g1y${i}`) - 0.5) * 0.7}));
-export const LEAPER = 2, LEAP_T = 0.55;
-SPLASHES.push({t: LEAP_T + landT(CH, 0.9), x: G1[LEAPER].x + 0.55 * landT(CH, 0.9), z: G1[LEAPER].z});
+// two leap (the myth picture at the hook, and again as the 1958 film "showed lemmings leaping")
+export const LEAPS: Record<number, number> = {2: 0.55, 4: T.leaping - 0.1};
+Object.entries(LEAPS).forEach(([i, lt]) => SPLASHES.push({t: lt + landT(CH, 0.9), x: G1[+i].x + 0.1 + 0.55 * landT(CH, 0.9), z: G1[+i].z}));
 const g1At = (i: number, t: number): LPose => { const p = g1Raw(i, t); return {...p, sc: p.sc * SA}; };
 const g1Raw = (i: number, t: number): LPose => {
   if (t >= T.shipped) return hidden();
   const g = G1[i];
-  if (i === LEAPER && t >= LEAP_T - 0.2) {
-    if (t < LEAP_T) return {pos: V(g.x + 0.1 * ramp(t, LEAP_T - 0.2, LEAP_T), CH, g.z), yaw: Math.PI / 2, hop: t * 30, move: 1, tilt: 0.1, roll: 0, sc: 1, sink: 0};
-    return faller(g.x + 0.1, CH, g.z, LEAP_T, 0.55, 0.9, Math.PI / 2, t, 0.3);
+  const LT = LEAPS[i];
+  if (LT !== undefined && t >= LT - 0.2) {
+    if (t < LT) return {pos: V(g.x + 0.1 * ramp(t, LT - 0.2, LT), CH, g.z), yaw: Math.PI / 2, hop: t * 30, move: 1, tilt: 0.1, roll: 0, sc: 1, sink: 0};
+    return faller(g.x + 0.1, CH, g.z, LT, 0.55, 0.9, Math.PI / 2, t, 0.3);
   }
   return {pos: V(g.x, CH, g.z), yaw: g.yaw + 0.25 * Math.sin(t * 1.3 + i), hop: t * 2 + i, move: 0, tilt: -0.25 - 0.1 * Math.sin(t * 2 + i * 1.7), roll: 0, sc: 1, sink: 0};
 };

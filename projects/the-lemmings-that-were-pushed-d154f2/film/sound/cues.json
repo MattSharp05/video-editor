@@ -1,117 +1,142 @@
 [
  {
   "t": 0.0,
-  "note": "open on the myth pose",
+  "note": "open on the cliff edge",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 3.09,
-  "note": "the sand goes see-through: no air",
-  "src": "bubbles-burst.flac"
+  "t": 1.25,
+  "note": "the leaper hits the water",
+  "src": "water-plunge.flac"
  },
  {
-  "t": 4.14,
-  "note": "the head pulls out of the mound",
-  "src": "pop-soft.flac"
+  "t": 6.72,
+  "note": "a second lemming leaps (the film's shot)",
+  "src": "water-plunge.flac"
  },
  {
-  "t": 5.02,
-  "note": "camera rises, the mound sinks flat",
+  "t": 1.53,
+  "note": "FAKED: the film camera is revealed",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 1.68,
+  "note": "the camera pulls back",
   "src": "whoosh-deep.flac"
  },
  {
-  "t": 6.79,
-  "note": "the gold ring marks the nest",
+  "t": 1.88,
+  "note": "the reels turn",
+  "src": "clock-tick.flac"
+ },
+ {
+  "t": 3.49,
+  "note": "1958 card",
   "src": "glass-ting.flac"
  },
  {
-  "t": 8.08,
-  "note": "the foot scrapes sand, sand sprays",
-  "src": "ocean-surface.flac"
- },
- {
-  "t": 10.52,
-  "note": "egg 1 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 10.69,
-  "note": "egg 2 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 10.86,
-  "note": "egg 3 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.03,
-  "note": "egg 4 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.2,
-  "note": "egg 5 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.37,
-  "note": "egg 6 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 11.54,
-  "note": "egg 7 appears",
-  "src": "pop-soft.flac"
- },
- {
-  "t": 13.58,
-  "note": "the head dips into the bowl",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 15.08,
-  "note": "the egg rolls over",
-  "src": "tile-clicks.flac"
- },
- {
-  "t": 15.88,
-  "note": "the turned egg glints",
-  "src": "glass-ting.flac"
- },
- {
-  "t": 16.55,
-  "note": "cut: far and low",
-  "src": "whoosh-fast.flac"
- },
- {
-  "t": 19.54,
-  "note": "a predator shadow sweeps over",
-  "src": "whoosh-deep.flac"
- },
- {
-  "t": 19.94,
-  "note": "the head snaps up",
+  "t": 8.11,
+  "note": "the crate lands",
   "src": "impact-deep.flac"
  },
  {
-  "t": 21.35,
-  "note": "cut: it sprints off",
+  "t": 8.36,
+  "note": "the lid swings open",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 8.76,
+  "note": "lemming 1 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.89,
+  "note": "lemming 2 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.02,
+  "note": "lemming 3 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.15,
+  "note": "lemming 4 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.28,
+  "note": "lemming 5 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.41,
+  "note": "lemming 6 hops out",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.92,
+  "note": "the turntable spins",
+  "src": "servo-arm.flac"
+ },
+ {
+  "t": 10.02,
+  "note": "little feet running",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 14.06,
+  "note": "the board sweeps",
   "src": "whoosh-fast.flac"
  },
  {
-  "t": 22.56,
-  "note": "speed climbs",
+  "t": 14.82,
+  "note": "they splash into the water",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 15.17,
+  "note": "more splashes",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 16.34,
+  "note": "cut: the tundra",
   "src": "whoosh-fast.flac"
  },
  {
-  "t": 23.84,
-  "note": "counter hits 70 KM/H",
+  "t": 18.24,
+  "note": "lemmings pop in: the boom",
+  "src": "card-riffle.flac"
+ },
+ {
+  "t": 19.72,
+  "note": "BOOM peak",
   "src": "glass-ting.flac"
  },
  {
-  "t": 24.66,
-  "note": "camera brakes, the bird runs into the dark",
+  "t": 20.34,
+  "note": "CRASH",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 22.18,
+  "note": "the crowd scurries out",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 23.28,
+  "note": "some swim",
+  "src": "ocean-surface.flac"
+ },
+ {
+  "t": 24.98,
+  "note": "cut back to the film set",
   "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.63,
+  "note": "STAGED stamp",
+  "src": "rubber-stamp.flac"
  }
 ]
