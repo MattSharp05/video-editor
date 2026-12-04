@@ -40,3 +40,25 @@ approval). One session for the whole video (STEP=all). Video id bee02f5a-fc49-48
 ## Guidance read
 - 2026-12-04 steps 1-3: animated-video SKILL.md, styles/luminous-3d/README.md, direct.md, motion-principles.md,
   ai-voiceover.md, remotion-pipeline.md; broadcast-factory SKILL.md (branch claude/broadcast-routines).
+
+## Film (style, visuals, render: 2026-12-04)
+- `film/src/Film.tsx` (`film` composition, 1080x1920, 30 fps, 1036 frames = 34.5 s), timed from `src/beats.json`
+  (VO words). VO: 9 lines cloned in r3-m02 (`vo/raw`, `vo/assemble.py`), transcript matched the script word for
+  word (whisper wrote "6"/"20" as digits; fixed in words.json).
+- Linking device (fresh brainstorm + picker agent): a ring of 24 sockets round a pedestal; each sense is an amber
+  gem that flies out of what senses it and lands lit; the counter counts lit gems (6 on the hook, 5 on the myth,
+  "of at least 9" / "of 20+", 20+ at the end). Counter moves to the top-right corner during l4-l7.
+- Colours: amber = a sense, found/lit; red = myth stamps; blue = cold only (l6). All 3D procedural, no sourced
+  imagery.
+- Sound: `film/sound/mix.py`. Music "Envision" ~16 dB under the voice (stems: voice -12.6, ducked music -28.5 LUFS),
+  30 CC0 cues (pops on gem landings rising in pitch, stamps, whoosh, slosh, needle, bubbles), 8.7 per 10 s.
+  Measured, not heard.
+
+## Checks
+- Stills at every line's key word read at 0.5 and full scale (out/c1-c3, full): fixed camera too close, counter
+  6/5 logic, l3 ring hold, counter crowding the subject.
+- Skipped before the full render (time; scheduled post 02:00 UTC): the mute-test stills pass and the quarter-scale
+  motion check. Both run on the full cut instead.
+
+## Guidance read (render)
+- 2026-12-04: three.md, look-pass.md, review.md, styles/luminous-3d README (again).

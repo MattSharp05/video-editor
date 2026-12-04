@@ -1,39 +1,40 @@
-# One cut, six sides: sound. Voice (AI, r3-m07) up front, "Lightless Dawn" (Kevin MacLeod, CC BY 4.0) ducked under
-# speech, and a few soft sounds with a visible cause, timed from the same beats as the picture (src/beats.json; the
-# offsets mirror state() in src/Film.tsx). CC0 library (library/sfx/cstack-cc0) only.
+# You have way more than five senses: sound. Voice (AI, r3-m02) up front, "Envision" (Kevin MacLeod, CC BY 4.0) ducked
+# under speech, and soft sounds with a visible cause, timed from the same beats as the picture (src/beats.json; offsets
+# mirror GEMS / Counter in src/Film.tsx). CC0 library (library/sfx/cstack-cc0) only. From a-brainteaser-video-dcbb53.
 # usage: python3 sound/mix.py [music_dB] [stem]   (from film/) -> public/mix.wav, sound/cues.json
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.makedirs(f'{HERE}/work', exist_ok=True)
 B = json.load(open(f'{HERE}/../src/beats.json'))
 T = B['total']
-CUT = {i: (0 if i == 1 else B[f'L{i}'] - 0.08) for i in range(1, 12)}   # = CUTS in Film.tsx (scene i starts)
 L = '/home/user/video-editor/library/sfx/cstack-cc0'
 VO = f'{HERE}/../../vo/vo.wav'
-MUSIC = '/home/user/video-editor/library/music/files/Lightless_Dawn.mp3'
+MUSIC = f'{HERE}/music/Envision.mp3'   # incompetech.com, CC BY 4.0 (also Broadcast's library copy)
 MUSIC_START = 0.0
-MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 12
+MUSIC_DB = float(sys.argv[1]) if len(sys.argv) > 1 else -8
 STEM = len(sys.argv) > 2
 pitch = lambda r: f'asetrate=48000*{r},aresample=48000'
-w1 = min(1.0, B['squares'] - 0.5)
+# gem landings = GEMS[i].at in Film.tsx; each new sense lands a pop, rising in pitch as the count grows
+land = [B['sight'], B['hearing'], B['smell'], B['taste'], B['touch2']]
+lands = [(B['six'] + 0.2, 5)] + [(x + 0.35, i) for i, x in enumerate(land)] + [(B['arm'] + 0.35, 5), (B['balance'] + 0.35, 6),
+         (B['heat'] + 0.55, 7), (B['cold'] + 0.55, 8), (B['pain'] + 0.45, 9), (B['hunger'] + 0.6, 10), (B['thirst'] + 0.6, 11)]
 CUES = [
- (0.12, f'{L}/blade-slice.flac', 'lowpass=f=3000', -24, 'the wire drops into the butter'),
- (w1 + 1.05, f'{L}/impact-deep.flac', 'lowpass=f=500', -27, 'the front half lands on its back'),
- (B['straight'] - 0.05, f'{L}/blade-slice.flac', f'{pitch(0.92)},lowpass=f=2800', -23, 'the slanted cut'),
- (max(B['straight'] + 0.7, B['perfect'] - 0.3), f'{L}/whoosh-deep.flac', 'lowpass=f=1200', -29, 'the top half slides up the cut'),
- *[(B[f'n{k}'] - 0.02, f'{L}/pop-soft.flac', f'{pitch(1 + 0.07 * (k - 1))},lowpass=f=2400', -27, f'side {k} lights') for k in range(1, 7)],
- (CUT[4] + 0.95, f'{L}/impact-deep.flac', 'lowpass=f=450', -29, 'the halves close'),
- *[(B['guess_end'] + 0.25 + 0.5 * k, f'{L}/clock-tick.flac', 'lowpass=f=3000,atrim=0:0.25', -27, f'guess hold tick {k + 1}') for k in range(3)],
- (B['corner1'] - 0.03, f'{L}/glass-ting.flac', 'lowpass=f=3500', -28, 'first corner glows'),
- (B['farthest'] - 0.03, f'{L}/glass-ting.flac', f'{pitch(1.19)},lowpass=f=3500', -28, 'far corner glows'),
- (B['knife'] - 0.4, f'{L}/whoosh-fast.flac', 'lowpass=f=2200', -27, 'the knife comes down'),
- (B['crosses'], f'{L}/glass-ting.flac', f'{pitch(1.33)},lowpass=f=3500', -30, 'edge dots light'),
- (CUT[9] + 0.1, f'{L}/whoosh-deep.flac', 'lowpass=f=1000', -28, 'pull back to the whole cube'),
- (CUT[10] + 0.05, f'{L}/whoosh-deep.flac', f'{pitch(0.85)},lowpass=f=900', -29, 'the cube rises and turns'),
- (CUT[11] + 0.15, f'{L}/blade-slice.flac', f'{pitch(0.85)},lowpass=f=2600', -23, 'the cheese is cut'),
+ (B['touch'] + 0.38, f'{L}/glass-ting.flac', 'lowpass=f=4000', -27, 'fingertip lands on the nose'),
+ *[(t - 0.02, f'{L}/pop-soft.flac', f'{pitch(1 + 0.035 * k)},lowpass=f=2600', -26, f'gem {k + 1} lands') for t, k in lands],
+ (B['myth'] - 0.03, f'{L}/rubber-stamp.flac', 'lowpass=f=5000', -20, 'MYTH stamp'),
+ (B['nine'] - 0.1, f'{L}/whoosh-deep.flac', 'lowpass=f=1200', -28, 'camera rises, sockets 7-9 appear'),
+ (B['twenty'] - 0.05, f'{L}/tile-clicks.flac', 'lowpass=f=3500,atrim=0:1.2,afade=t=out:st=0.9:d=0.3', -27, 'sockets ripple round the ring'),
+ (B['muscles'] - 0.1, f'{L}/electrical-hum.flac', 'lowpass=f=1500,atrim=0:1.6,afade=t=in:d=0.2,afade=t=out:st=1.2:d=0.4', -32, 'signal runs up the arm'),
+ (B['sloshes'] - 0.2, f'{L}/water-plunge.flac', 'lowpass=f=1800,atrim=0:1.2,afade=t=out:st=0.8:d=0.4', -30, 'fluid sloshes in the ring'),
+ (B['heat'] - 0.3, f'{L}/electric-spark-crackle.flac', 'lowpass=f=2500,atrim=0:0.6,afade=t=out:st=0.4:d=0.2', -32, 'flame'),
+ (B['pain'] - 0.05, f'{L}/blade-slice.flac', f'{pitch(1.2)},lowpass=f=4000', -30, 'needle pokes'),
+ (B['thirst'] - 0.2, f'{L}/bubbles-burst.flac', 'lowpass=f=2500,atrim=0:0.8,afade=t=out:st=0.5:d=0.3', -31, 'water drains'),
+ (B['five8'] - 0.05, f'{L}/whoosh-fast.flac', 'lowpass=f=2500', -29, 'the 5 is struck out'),
+ *[(B['twenty8'] + 0.25 + 0.07 * (i - 12) - 0.02, f'{L}/pop-soft.flac', f'{pitch(1.3 + 0.03 * (i - 12))},lowpass=f=2800', -31, f'rain gem {i + 1}') for i in range(12, 24, 2)],
+ (B['busted'] - 0.05, f'{L}/rubber-stamp.flac', 'lowpass=f=5000', -19, 'MYTH BUSTED stamp'),
 ]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VO, '-ss', str(MUSIC_START), '-i', MUSIC]
 fc = [f'[0]aresample=48000,aformat=channel_layouts=stereo,highpass=f=70,volume=10dB,apad=whole_dur={T}[vo]', '[vo]asplit=2[voA][key]',
-      f'[1]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{T},afade=t=in:d=1.0,afade=t=out:st={T - 2.5}:d=2.5,volume={MUSIC_DB}dB[m]',
+      f'[1]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{T},afade=t=in:d=0.5,afade=t=out:st={T - 2.5}:d=2.5,volume={MUSIC_DB}dB[m]',
       '[m][key]sidechaincompress=threshold=0.06:ratio=3:attack=60:release=700:makeup=1[mduck]']
 mix = ['[voA]', '[mduck]']
 for t, src, flt, g, note in CUES:

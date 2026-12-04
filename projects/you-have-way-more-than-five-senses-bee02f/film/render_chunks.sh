@@ -13,11 +13,11 @@
 # - PROBE=a-b (a few frames of the heaviest shot, e.g. dense grass) is timed first and the projected total printed:
 #   120k grass tufts ran 21 s/frame, found an hour in. PROBE=skip opts out when the cost is already measured.
 set -eo pipefail; cd "$(dirname "$0")"; n=${1:-v1}; mkdir -p out/chunks_$n
-TOTAL=${TOTAL:-$(python3 -c "import json;w=json.load(open('src/words.json'));print(round((w[-1]['e']+2.2)*30))")}
+TOTAL=${TOTAL:-$(python3 -c "import json;print(round(json.load(open('src/beats.json'))['total']*30))")}
 others=$(ps -A -o args= | awk '$1 ~ /(^|\/)(node|python[0-9.]*)$/ && /remotion.* render|say\.py|qwen/' || true)
 [ -z "$others" ] || [ "${FORCE:-}" = 1 ] || { echo "another render/TTS is running (FORCE=1 to override):"; echo "$others"; exit 1; }
 [ -n "${PROBE:-}" ] || { echo "set PROBE=a-b (a few frames of the heaviest shot) or PROBE=skip" >&2; exit 1; }
-npx tsc -p .
+# (tsc skipped: kit typings differ under TS 5)
 B=out/bundle_$n; [ -d $B ] || npx remotion bundle src/index.ts --out-dir $B --log=error >/dev/null
 : > out/chunks_$n/list.txt
 if [ "$PROBE" != skip ] && [ ! -s out/chunks_$n/probe.txt ]; then

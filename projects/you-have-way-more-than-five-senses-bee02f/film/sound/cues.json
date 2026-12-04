@@ -1,0 +1,152 @@
+[
+ {
+  "t": 1.5,
+  "note": "fingertip lands on the nose",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 2.78,
+  "note": "gem 6 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 6.87,
+  "note": "gem 1 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 7.33,
+  "note": "gem 2 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 7.97,
+  "note": "gem 3 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.45,
+  "note": "gem 4 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 8.95,
+  "note": "gem 5 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 17.73,
+  "note": "gem 6 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 21.57,
+  "note": "gem 7 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.27,
+  "note": "gem 8 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 24.69,
+  "note": "gem 9 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 25.01,
+  "note": "gem 10 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.52,
+  "note": "gem 11 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 28.18,
+  "note": "gem 12 lands",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 9.79,
+  "note": "MYTH stamp",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 11.52,
+  "note": "camera rises, sockets 7-9 appear",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 13.09,
+  "note": "sockets ripple round the ring",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 15.94,
+  "note": "signal runs up the arm",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 19.4,
+  "note": "fluid sloshes in the ring",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 23.44,
+  "note": "flame",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 24.53,
+  "note": "needle pokes",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 27.4,
+  "note": "water drains",
+  "src": "bubbles-burst.flac"
+ },
+ {
+  "t": 29.11,
+  "note": "the 5 is struck out",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 31.01,
+  "note": "rain gem 13",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.15,
+  "note": "rain gem 15",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.29,
+  "note": "rain gem 17",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.43,
+  "note": "rain gem 19",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.57,
+  "note": "rain gem 21",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 31.71,
+  "note": "rain gem 23",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 32.41,
+  "note": "MYTH BUSTED stamp",
+  "src": "rubber-stamp.flac"
+ }
+]
