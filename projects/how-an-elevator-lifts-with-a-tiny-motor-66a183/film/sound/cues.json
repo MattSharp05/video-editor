@@ -1,0 +1,107 @@
+[
+ {
+  "t": 0.0,
+  "note": "motor hums in the hook",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 3.67,
+  "note": "camera drops down the shaft to the car",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 5.18,
+  "note": "glint runs up the cables",
+  "src": "rope-or-cable-winch.flac"
+ },
+ {
+  "t": 9.06,
+  "note": "counterweight shown",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 10.42,
+  "note": "ten plates light amber",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 12.32,
+  "note": "five plates light coral",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 13.27,
+  "note": "hard cut to the seesaw (peaks on the cut)",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 16.73,
+  "note": "counterweight lands on the seesaw",
+  "src": "impact-deep.flac"
+ },
+ {
+  "t": 16.91,
+  "note": "plank rocks level",
+  "src": "ship-creak.flac"
+ },
+ {
+  "t": 17.52,
+  "note": "hard cut back to the car",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 18.52,
+  "note": "person 1 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 18.74,
+  "note": "person 2 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 18.96,
+  "note": "person 3 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 19.18,
+  "note": "person 4 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 19.4,
+  "note": "person 5 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 19.62,
+  "note": "person 6 steps in",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 22.68,
+  "note": "motor works, car rises",
+  "src": "electrical-hum.flac"
+ },
+ {
+  "t": 24.2,
+  "note": "~50 kg card",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 27.02,
+  "note": "counterweight goes",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 27.52,
+  "note": "motor strains red",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 28.64,
+  "note": "1,450 kg card",
+  "src": "impact-deep.flac"
+ }
+]
