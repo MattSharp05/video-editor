@@ -1,0 +1,162 @@
+[
+ {
+  "t": 0.0,
+  "note": "the code rips",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 0.3,
+  "note": "torn piece flies off",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 2.46,
+  "note": "bracket locks",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 2.54,
+  "note": "STILL SCANS",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 3.87,
+  "note": "piece flies back",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 5.36,
+  "note": "x-ray: squares lift",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 6.06,
+  "note": "message bytes turn amber",
+  "src": "pop-soft.flac"
+ },
+ {
+  "t": 7.12,
+  "note": "backup chunks shimmer",
+  "src": "electric-spark-crackle.flac"
+ },
+ {
+  "t": 11.46,
+  "note": "the tear again",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 13.42,
+  "note": "missing bytes refill",
+  "src": "tile-clicks.flac"
+ },
+ {
+  "t": 14.62,
+  "note": "lock",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 14.7,
+  "note": "gauge L",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 15.1,
+  "note": "gauge M",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 15.5,
+  "note": "gauge Q",
+  "src": "relay-click.flac"
+ },
+ {
+  "t": 15.9,
+  "note": "gauge H",
+  "src": "glass-ting.flac"
+ },
+ {
+  "t": 16.43,
+  "note": "torn",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 17.29,
+  "note": "smudge",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 18.74,
+  "note": "logo sticker lands",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 19.09,
+  "note": "lock",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 20.98,
+  "note": "corner torn",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 21.48,
+  "note": "NO CODE FOUND",
+  "src": "electric-zap.flac"
+ },
+ {
+  "t": 21.64,
+  "note": "corner snaps back",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 21.94,
+  "note": "three squares rise",
+  "src": "vault-clank.flac"
+ },
+ {
+  "t": 24.1,
+  "note": "pings on the finders",
+  "src": "sonar-ping.flac"
+ },
+ {
+  "t": 24.0,
+  "note": "code spins 30",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 25.08,
+  "note": "flips upside down",
+  "src": "whoosh-deep.flac"
+ },
+ {
+  "t": 26.18,
+  "note": "lock",
+  "src": "dslr-shutter.flac"
+ },
+ {
+  "t": 26.24,
+  "note": "back upright",
+  "src": "whoosh-fast.flac"
+ },
+ {
+  "t": 27.68,
+  "note": "bite",
+  "src": "blade-slice.flac"
+ },
+ {
+  "t": 28.08,
+  "note": "smudge",
+  "src": "water-plunge.flac"
+ },
+ {
+  "t": 28.3,
+  "note": "sticker",
+  "src": "rubber-stamp.flac"
+ },
+ {
+  "t": 28.75,
+  "note": "final lock: STILL SCANS",
+  "src": "glass-ting.flac"
+ }
+]

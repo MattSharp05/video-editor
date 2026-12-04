@@ -1,0 +1,34 @@
+[
+{
+"id": "l01",
+"text": "Tear a big chunk off this QR code. It still scans."
+},
+{
+"id": "l02",
+"text": "Here's the trick. Most of these squares aren't the message."
+},
+{
+"id": "l03",
+"text": "They're backup. Extra math, called error correction."
+},
+{
+"id": "l04",
+"text": "When squares go missing, your phone uses the backup to rebuild them."
+},
+{
+"id": "l05",
+"text": "At the strongest level, about thirty percent can be torn, smudged, or hidden under a logo."
+},
+{
+"id": "l06",
+"text": "There's one catch. Don't touch these three big squares."
+},
+{
+"id": "l07",
+"text": "They tell the camera where the code is, and which way is up."
+},
+{
+"id": "l08",
+"text": "Keep those corners, and the rest can take a beating."
+}
+]
