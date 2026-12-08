@@ -37,3 +37,6 @@ None yet.
 ## Guidance read
 - `.claude/skills/broadcast-factory/SKILL.md` (full)
 - `.claude/skills/video-script/SKILL.md` (Ideas, Script sections)
+- Script step (2026-12-08): `.claude/skills/video-script/SKILL.md` (Script, checklist),
+  `references/explainers.md`, `references/picture-first.md`, `references/hooks.json`; profile
+  `profiles/video-script.md`. Bolt 9.58 confirmed still the WR (World Athletics, Sep 2026 preview).
