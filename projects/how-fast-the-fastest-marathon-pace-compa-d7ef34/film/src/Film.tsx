@@ -260,7 +260,7 @@ const Overlay: React.FC<{act: Act; t: number; s: Shot}> = ({act, t, s}) => {
     case 'on': {
       const n = Math.round(interpolate(t, [cue('Sawe keeps') - 0.3, cueEnd('422 times', 1) + 0.3], [2, 422], clamp));
       const b = at([laneX(2) + 0.3, 2.1, -128]);
-      return <><Title lines={[['422 in a row', ACCENT]]} /><Tag x={Math.min(860, b.x)} y={b.y} text="Bolt: done" sub="after 9.58 s" color={BOLT} /><Board split="17.0 s" n={n} /></>;
+      return <><Title lines={[['422 in a row', ACCENT]]} />{b.x > 230 && <Tag x={Math.min(860, b.x)} y={b.y} text="Bolt: done" sub="after 9.58 s" color={BOLT} />}<Board split="17.0 s" n={n} /></>;
     }
     case 'cta':
       return <><Title lines={[['Could you do'], ['even one?', ACCENT]]} /><Board split="17.0 s" n={0} /></>;
