@@ -252,8 +252,8 @@ const Overlay: React.FC<{act: Act; t: number; s: Shot}> = ({act, t, s}) => {
           <Title lines={bars ? [['Not even'], ['2× faster']] : [['Same start']]} />
           <Tag x={bp.x + 150} y={bp.y + 30} text={`${(-zb).toFixed(0)} m`} sub="Bolt" color={BOLT} />
           <Tag x={sp.x - 150} y={sp.y + 30} up={false} text={`${(-zs).toFixed(0)} m`} sub="marathon pace" color={ACCENT} />
-          {done ? <Clock x={540} y={1430} text="9.58 s" size={96} color={BOLT} /> : <Tag x={540} y={1400} up={false} text={`${(d9(t)).toFixed(2)} s`} sub="replay, sped up" color="#ffffff" />}
-          {bars && <div style={{position: 'absolute', left: 0, right: 0, top: 1530, textAlign: 'center', fontFamily: SANS, fontSize: 70, fontWeight: 800, color: '#fff'}}>100 ÷ 56 = <span style={{color: BOLT}}>1.8×</span></div>}
+          {done ? <Tag x={540} y={1400} up={false} text="9.58 s · Bolt finishes" color={BOLT} /> : <Tag x={540} y={1400} up={false} text={`${(d9(t)).toFixed(2)} s`} sub="replay, sped up" color="#ffffff" />}
+          {bars && <div style={{position: 'absolute', left: 0, right: 0, top: 1530, textAlign: 'center', fontFamily: SANS, fontSize: 70, fontWeight: 800, color: '#fff'}}><span style={{display: 'inline-block', padding: '8px 30px', borderRadius: 18, background: 'rgba(8,10,12,0.78)'}}>100 ÷ 56 = <span style={{color: BOLT}}>1.8×</span></span></div>}
         </>
       );
     }
