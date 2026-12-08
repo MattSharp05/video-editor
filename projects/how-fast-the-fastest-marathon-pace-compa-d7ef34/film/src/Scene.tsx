@@ -42,7 +42,14 @@ const stand = (seats: THREE.Texture, rows: number) => {
   return {g, rows, seats};
 };
 
-export const Set: React.FC<{lit: [number, number]}> = ({lit}) => {
+// Options for the film's scenes: `road` continues the straight as a marathon road to the horizon (and
+// drops the far bend's stand), `lane` lights one lane white ("your lane"), `strips` paint distance
+// covered in a lane ({lane, to, color}), `marks` are white lines across the track at a z.
+export type Strip = {lane: number; to: number; color: string; from?: number};
+export type SetOpts = {road?: boolean; lane?: {i: number; a: number}; strips?: Strip[]; marks?: number[]};
+export const laneX = (i: number) => (i - 0.5) * LANE; // centre of lane i (1 = inside lane)
+
+export const Set: React.FC<{lit: [number, number]} & SetOpts> = ({lit, road, lane, strips = [], marks = []}) => {
   const m = useMemo(() => {
     const t = trackTex();
     for (const x of [t.color, t.bump, t.rough]) x.repeat.set(LANES * LANE + 2.4, LEN);
@@ -68,7 +75,7 @@ export const Set: React.FC<{lit: [number, number]}> = ({lit}) => {
   // LED strip on the track side of the kerb, one pixel every 5 cm along the first 140 m.
   const leds = useMemo(() => {
     const on: number[] = [], off: number[] = [];
-    for (let z = 0; z > -140; z -= 0.05) (z <= lit[0] && z >= lit[1] ? on : off).push(z);
+    for (let z = 20; z > -240; z -= 0.05) (z <= lit[0] && z >= lit[1] ? on : off).push(z);
     const inst = (zs: number[], mat: THREE.Material) => {
       const im = new THREE.InstancedMesh(m.led, mat, zs.length);
       const o = new THREE.Object3D();
@@ -127,8 +134,55 @@ export const Set: React.FC<{lit: [number, number]}> = ({lit}) => {
       {/* main stand along the outside of the straight, and the far bend's stand */}
       <Stand x0={W + 4} z0={10} z1={-150} rows={24} dir={1} m={m} />
       <Stand x0={-78} z0={10} z1={-150} rows={24} dir={-1} m={m} />
-      <group position={[0, 0, -175]} rotation={[0, Math.PI / 2, 0]}>
-        <Stand x0={0} z0={-60} z1={90} rows={24} dir={1} m={m} />
+      {!road && (
+        <group position={[0, 0, -175]} rotation={[0, Math.PI / 2, 0]}>
+          <Stand x0={0} z0={-60} z1={90} rows={24} dir={1} m={m} />
+        </group>
+      )}
+      {road && <Road m={m} />}
+      {lane && lane.a > 0 && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[laneX(lane.i), 0.007, -50]}>
+          <planeGeometry args={[LANE - 0.08, 100]} />
+          <meshBasicMaterial color={new THREE.Color('#ffffff').multiplyScalar(0.55 * lane.a)} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+      {strips.map((st, i) => (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[laneX(st.lane), 0.008, -((st.from ?? 0) + st.to) / 2]}>
+          <planeGeometry args={[LANE - 0.16, Math.max(0.01, st.to - (st.from ?? 0))]} />
+          <meshBasicMaterial color={new THREE.Color(st.color).multiplyScalar(1.6)} transparent opacity={0.8} depthWrite={false} toneMapped={false} />
+        </mesh>
+      ))}
+      {marks.map((z) => (
+        <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[W / 2, 0.009, z]}>
+          <planeGeometry args={[W, 0.12]} />
+          <meshBasicMaterial color={new THREE.Color('#ffffff').multiplyScalar(1.4)} toneMapped={false} />
+        </mesh>
+      ))}
+    </>
+  );
+};
+
+// The marathon road: asphalt from the end of the straight to the horizon, a green pace line along
+// it, open fields either side, a finish gantry at ROAD_FINISH.
+export const ROAD_FINISH = -900;
+const Road: React.FC<{m: any}> = ({m}) => {
+  const mats = useMemo(() => {
+    const asphalt = std({color: '#3a3936', roughness: 0.85, specularIntensity: 0.3});
+    const field = std({color: '#2f4a24', roughness: 0.95, specularIntensity: 0.2});
+    const line = new THREE.MeshBasicMaterial({color: new THREE.Color(ACCENT).multiplyScalar(1.6), toneMapped: false});
+    return {asphalt, field, line};
+  }, []);
+  const W = LANES * LANE, c = W / 2;
+  return (
+    <>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[c, -0.02, -9000]} material={mats.field}><planeGeometry args={[24000, 18000]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[c, -0.004, -2620]} material={mats.asphalt} receiveShadow><planeGeometry args={[12, 4800]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.3, -0.002, -2620]} material={mats.line}><planeGeometry args={[0.18, 4800]} /></mesh>
+      {/* finish gantry: two posts and a beam with a clock panel facing the runners (+z) */}
+      <group position={[c, 0, ROAD_FINISH]}>
+        {[-6.4, 6.4].map((x) => <mesh key={x} position={[x, 3.2, 0]} material={m.roof} castShadow><boxGeometry args={[0.5, 6.4, 0.5]} /></mesh>)}
+        <mesh position={[0, 6.1, 0]} material={m.roof} castShadow><boxGeometry args={[13.3, 1.6, 0.6]} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}><planeGeometry args={[12, 0.4]} /><meshBasicMaterial color={new THREE.Color('#ffffff').multiplyScalar(1.2)} toneMapped={false} /></mesh>
       </group>
     </>
   );

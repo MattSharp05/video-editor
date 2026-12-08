@@ -40,3 +40,20 @@ None yet.
 - Script step (2026-12-08): `.claude/skills/video-script/SKILL.md` (Script, checklist),
   `references/explainers.md`, `references/picture-first.md`, `references/hooks.json`; profile
   `profiles/video-script.md`. Bolt 9.58 confirmed still the WR (World Athletics, Sep 2026 preview).
+- Visuals step (2026-12-08): `broadcast-factory/SKILL.md` (full), `animated-video/SKILL.md`,
+  `styles/realistic-3d/README.md`, `references/three.md`, `characters.md`, `assembly.md`, `sourcing.md`,
+  `remotion-pipeline.md`, `look-pass.md`, `templates/parts/README.md`, `review.md` (stills, motion).
+
+## Visuals (key stills s1–s11, 2026-12-08)
+- Built in the real film: `film/src/Film.tsx` (acts from `cue()`, shots, HTML layer), `film/src/Runner.tsx`
+  (jointed mannequin rig: run/stand/blocks poses, grounded every frame), `film/src/Scene.tsx` (road, "your lane",
+  distance strips, marks). Timing is a **stand-in** (`film/standin_words.py`, 2.7 words/s from `lines.json`):
+  the render step replaces `src/words.json` with the aligned voice.
+- Colours: green = marathon-record pace / Sawe (pace light, kit, counter) all film; blue = Bolt; white = clocks,
+  distances, "your lane" and the ghost "you".
+- Sourcing: searched Sketchfab for a rigged runner/mannequin ("664230002 Mannequin Running", CC BY, was the best
+  candidate) but downloads return 401 here (no Sketchfab token in this environment), so the runners are built.
+- The race (s8–s9) is a sped-up replay: Bolt's 9.58 s plays between "Race" and "only at 56", labelled
+  "replay, sped up" on screen.
+- Known weak spots for the render step: track→road join in s2 is abrupt (track just ends into asphalt), the far
+  horizon is a flat band; the blocks pose (s6) is approximate; mannequins have no contact-locked feet yet.

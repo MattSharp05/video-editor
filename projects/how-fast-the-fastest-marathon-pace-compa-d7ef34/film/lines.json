@@ -1,0 +1,48 @@
+[
+  {
+    "id": "l01",
+    "slot": "hook",
+    "text": "Can you run 100 metres in 17 seconds? Now do it 422 times."
+  },
+  {
+    "id": "l02",
+    "text": "That is the marathon world record pace. Sabastian Sawe ran it in London."
+  },
+  {
+    "id": "l03",
+    "text": "He finished in under two hours."
+  },
+  {
+    "id": "l04",
+    "text": "Every 100 metres took him about 17 seconds. That is over 21 kilometres an hour."
+  },
+  {
+    "id": "l05",
+    "text": "Try one 100 metres at that pace."
+  },
+  {
+    "id": "l06",
+    "text": "So how fast is the fastest sprint ever?"
+  },
+  {
+    "id": "l07",
+    "text": "Usain Bolt ran 100 metres in 9.58 seconds."
+  },
+  {
+    "id": "l08",
+    "text": "Race Bolt against Sawe. When Bolt finishes, Sawe is only at 56 metres."
+  },
+  {
+    "id": "l09",
+    "text": "So Bolt is not even twice as fast."
+  },
+  {
+    "id": "l10",
+    "text": "But Bolt stops after 9.58 seconds. Sawe keeps that pace 422 times."
+  },
+  {
+    "id": "l11",
+    "slot": "cta",
+    "text": "Could you do even one?"
+  }
+]

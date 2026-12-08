@@ -30,7 +30,7 @@ export const settle = (handle: number) => {
   setTimeout(go, 150);
 };
 
-export const ThreeCanvas: typeof Base = (props) => {
+export const ThreeCanvas = ((props: React.ComponentProps<typeof Base>) => {
   const [handle] = useState(() => delayRender('three canvas: first draw'));
   useEffect(() => () => continueRender(handle), [handle]); // unmounted before it drew
   return (
@@ -39,4 +39,4 @@ export const ThreeCanvas: typeof Base = (props) => {
       <Drawn handle={handle} />
     </Base>
   );
-};
+}) as unknown as typeof Base;
