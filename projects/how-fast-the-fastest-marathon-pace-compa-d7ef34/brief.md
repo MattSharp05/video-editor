@@ -74,4 +74,10 @@ None yet.
   tracked runner per shot; slowest seconds 20–22 (Bolt set in the blocks), 30–33 (the race freeze, on purpose), 40.
   **Skipped before the render**: quarter-scale motion preview and the captionless stills mute pass (CPU time);
   both run on the full cut instead. No narration captions in this film (titles only, as on the approved board).
+- Mute test on the full cut (fresh judge, frames only, 2026-12-08): every claim recovered. Flagged and still open:
+  Bolt cropped at the left edge as the camera passes him (~40 s); tags "1.45 s" and "5 m" overlap at 28 s; tag
+  subtitles small at phone size; the board counter restarts (hook 1→422, then 1→6, then 2→422); the finish shot
+  (11–12.5 s) reads as a dark empty plain, runner cut at the right edge at 12.5 s; "2:00:00" struck-through and the
+  blue "9.58 s" title are faint. ("9 58" behind the strip: fixed in the splice.) First judge run saw only black:
+  `mute_sheets.py --band 0:0` bug, fixed in the template.
 - Still open from the board: track→road join (s2), blocks pose approximate (s6), feet not contact-locked.
