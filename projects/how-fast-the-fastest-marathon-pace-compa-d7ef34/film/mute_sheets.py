@@ -8,6 +8,7 @@
 #       stills rendered with --props='{"captions":false}' named t<sec>.png (snap.sh) or s_<sec>.png; times from names
 #   -> OUTDIR/sheet_N.jpg (24 tiles each, labelled with seconds) + OUTDIR/f_NNN.jpg singles for close looks.
 # --band TOP:HEIGHT in pixels of the 1080x1920 frame (default 230:300: the template captions at y 250 + their scrim).
+# --band 0:0 for a film without captions (FFmpeg's drawbox reads h=0 as the full height: it blacked out every frame).
 import glob, os, re, subprocess, sys
 from PIL import Image, ImageDraw
 
@@ -25,7 +26,7 @@ if os.path.isdir(src):  # stills: black out the band only if captions were left 
         f = f'{out}/f_{i + 1:03d}.jpg'; im.save(f, quality=85); items.append((t, f))
 else:
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf',
-                    f'fps={fps},drawbox=x=0:y={top}:w=1080:h={hgt}:color=black:t=fill,scale=270:-1', f'{out}/f_%03d.jpg'], check=True)
+                    f'fps={fps},' + (f'drawbox=x=0:y={top}:w=1080:h={hgt}:color=black:t=fill,' if hgt > 0 else '') + 'scale=270:-1', f'{out}/f_%03d.jpg'], check=True)
     fs = sorted(glob.glob(f'{out}/f_*.jpg'))
     items = [(i / fps, f) for i, f in enumerate(fs)]
 W, H, cols, per = 270, 480, 8, 24

@@ -218,3 +218,4 @@ List each change here (file, what, why) so an upstream sync keeps it.
   `hero-assets` and `broadcast-factory` branches merged into main (main merged into them, no rebase; this file's
   entries from both kept in date order). The 2026-11-16 "keep this branch's work off main" note no longer applies.
   Why: Content Factory sessions start from main and need both skills.
+- 2026-12-08 (factory render, marathon-pace film): `templates/remotion-film/mute_sheets.py`: `--band 0:0` (a film without captions) blacked out every frame because FFmpeg's drawbox reads h=0 as full height; now skips the box when the height is 0.
