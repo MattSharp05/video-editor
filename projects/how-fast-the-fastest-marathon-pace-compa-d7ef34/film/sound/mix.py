@@ -16,7 +16,7 @@ T = round(W[-1]['e'] + 1.2, 3)        # = TOTAL_S in src/lib.ts
 L = '/home/user/video-editor/library/sfx/cstack-cc0'
 VO = f'{HERE}/../../vo/vo.wav'
 MUSIC = sys.argv[1]
-MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[2].startswith('-') else 12
+MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[2].startswith('-') else 4    # measured 2026-12-08: +4 dB puts Floating Cities ~11 dB under the voice in 1-4 kHz (+12 was 3 dB under)
 STEM = '--stems' in sys.argv
 soft = 'lowpass=f=2500'
 CUES = [

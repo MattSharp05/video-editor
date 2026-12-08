@@ -1,0 +1,46 @@
+[
+ {
+  "t": 5.89,
+  "note": "camera rises off the track onto the marathon road"
+ },
+ {
+  "t": 12.31,
+  "note": "Sawe crosses the finish line"
+ },
+ {
+  "t": 14.94,
+  "note": "he crosses the 100 m line, board ticks"
+ },
+ {
+  "t": 16.32,
+  "note": "speed dial swings to 21 km/h"
+ },
+ {
+  "t": 18.48,
+  "note": "your lane lights up"
+ },
+ {
+  "t": 23.92,
+  "note": "Bolt drives out of the blocks"
+ },
+ {
+  "t": 27.82,
+  "note": "the race replay starts"
+ },
+ {
+  "t": 30.57,
+  "note": "Bolt hits 100 m: freeze, Sawe at 56 m"
+ },
+ {
+  "t": 32.8,
+  "note": "100 / 56 = 1.8x appears"
+ },
+ {
+  "t": 37.62,
+  "note": "split board races to 422"
+ },
+ {
+  "t": 40.62,
+  "note": "back to your lane, 0 / 422"
+ }
+]
