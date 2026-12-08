@@ -57,3 +57,21 @@ None yet.
   "replay, sped up" on screen.
 - Known weak spots for the render step: track→road join in s2 is abrupt (track just ends into asphalt), the far
   horizon is a flat band; the blocks pose (s6) is approximate; mannequins have no contact-locked feet yet.
+- Render step (2026-12-08): `broadcast-factory/SKILL.md` (full), `animated-video/SKILL.md`, `references/ai-voiceover.md`,
+  `references/remotion-pipeline.md`, `real-sfx/references/studio-sound.md`, `references/review.md`.
+
+## Render v1 (2026-12-08)
+- VO: `r3-m02` via `lab/voice-picker/library/say.py` (seed from the library), 11 lines, joined by `vo/assemble.py`
+  (42.7 s). Whisper transcript matched the script on every line (only "9 .58" and "one hundred" spelt differently);
+  words are timed onto the script's own tokens in `film/src/words.json`.
+- Mix: `film/sound/mix.py` (Floating Cities +4 dB: measured 11.3 dB under the voice in 1–4 kHz; at +12 it was only
+  3 dB under), 11 CC0 cues (2.6 per 10 s, `sound/cues.json`). Delivered −14.2 LUFS, −1.9 dBTP, 44 MB, 1281 frames.
+- Picture: full chunked render (~17 min per 300 frames at CONC=3; the probe's 0.2 s/frame badly underestimated it).
+  Fix after it: race "9.58 s" clock and "100 ÷ 56 = 1.8×" sat on the lane strips (blue on blue) → dark plates,
+  partial re-render 910–1055.
+- Checks: stills at every act before the render (Bolt "done" tag clipped at the left edge → hidden off frame);
+  2 s contact sheet of the cut; `mc_readout.py`: median 3.5 movers/s (accepted films 11–24) — the film is one
+  tracked runner per shot; slowest seconds 20–22 (Bolt set in the blocks), 30–33 (the race freeze, on purpose), 40.
+  **Skipped before the render**: quarter-scale motion preview and the captionless stills mute pass (CPU time);
+  both run on the full cut instead. No narration captions in this film (titles only, as on the approved board).
+- Still open from the board: track→road join (s2), blocks pose approximate (s6), feet not contact-locked.
