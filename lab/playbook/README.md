@@ -90,6 +90,32 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
     film whose packages don't match, upgrades as deliberate logged changes.
   - **Review stills in the video reports:** the stills and contact sheet are uploaded with each version and shown on
     the video's reports page with the QA, judges and revision log.
+- **Ch 9–12 (2026-12-13), answers kept for the build** (Matthew: "take the book with a grain of salt, we have
+  Broadcast"):
+  - **Ch 9 skill shape: keep ours.** video-script, animated-video and broadcast-factory stay; the new stages
+    (research + claims, fact plan, reviewer, QA) become sections and references inside them; Broadcast stays the router.
+  - **Missing check inputs fixed at the source:** the film template writes `cues.json` and `qa-facts.json`
+    automatically from its timeline; a file still missing is a **warning** (not a fail).
+  - **Scored visual rubric:** a fresh reviewer scores the review stills 0–2 on 7 criteria (frame 0, safe area,
+    contrast, brand tokens, one highlighted element, matches the script, matches the facts); pass ≥ 12/14 with no 0;
+    saved with the version's reports; a fail goes through the same two fix passes.
+  - **Planted-error tests on skill changes:** a fixtures folder of planted errors per stage (a myth in research, a
+    broken causal link, an uncited number…), run whenever a skill or check changes; a missed catch blocks the change.
+  - **Ch 10 snapshots + rates, in a new "Insights" tab** (a seventh tab; Tracking stays the overall studio view):
+    each post's stats frozen at 24 h / 72 h / 7 d / 28 d; rates computed from raw counts with the denominator named
+    (watch % = avg watch ÷ length, skip rate, sends per reach, likes per reach, follows per 1,000 views, views per
+    viewer); compare videos at the same age; medians by hook technique, structure, style and routine; the readings.
+    Each video's own numbers also appear on its reports page.
+  - **Learning loop feeds the planner:** at each snapshot age a session writes a reading per video (Observed /
+    Hypothesis, no causal claims), shown in its reports; the routine planner reads recent readings and the
+    technique/structure/style stats before planning; a house rule changes only on repeated evidence, logged with the date.
+  - **Hashtags 2–5:** the factory writes 2–5 descriptive hashtags; Broadcast's ready-to-post check refuses more
+    than 5 for Instagram. (Caption first-line rule and same-render-on-two-accounts warnings: not chosen.)
+  - **Ch 11 monetisation: nothing yet.**
+  - **Ch 12 cost metrics in Tracking:** cost per published video (tokens + paid generation), revision share and
+    render attempts per video and per routine, from the revision log; a warning when revision share stays above 30%
+    for three videos running.
+  - **No draft mode** (no model switching or cheap draft pass); stills-first stays as it is.
 - Where the book conflicts with an established rule of ours (music bed, auto-posting, 3D), ours stands unless Matthew
   changes it. One-shot motion was changed in Ch 4.
 
@@ -105,7 +131,7 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 | 6 Production workflow | decided 2026-12-13; to build | |
 | 7 Studio anatomy | decided 2026-12-13; to build | |
 | 8 Building the studio | decided 2026-12-13; to build | |
-| 9 Skills, agents, automation | | |
-| 10 Growth & platforms | | |
-| 11 Monetisation | | |
-| 12 Costs | | |
+| 9 Skills, agents, automation | decided 2026-12-13; to build | |
+| 10 Growth & platforms | decided 2026-12-13; to build | |
+| 11 Monetisation | decided 2026-12-13: nothing yet | |
+| 12 Costs | decided 2026-12-13; to build | |
