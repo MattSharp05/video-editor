@@ -68,7 +68,7 @@ Post progress on anything longer than a minute or two:
 | STEP | Do | Checkpoint `output` |
 |---|---|---|
 | `idea` | A short brief from the idea (the `video-script` skill's brief stage). | `{"title","brief","audience","hook"}` |
-| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). Pick the explainer `structure` first (an id from [structures.json](../video-script/references/structures.json); the slot's on a routine) and write the lines in its parts. Then `pace.json` (each line's idea units, the loops) and `qa.py --stage script` with no fail ([pacing](../video-script/references/pacing.md)). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","structure","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
+| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). In order ([factory notes](../../../lab/playbook/factory-notes-script.md)): `research.json` from a fresh researcher subagent, every quote checked ([research](../video-script/references/research.md)); `plan.json`: objective, misconception, 3–6 link chain, word budget, every claim SAY/SHOW/LABEL/POST CAPTION/CUT, analogy cards, and the `structure` (an id from [structures.json](../video-script/references/structures.json); the slot's on a routine) ([plan](../video-script/references/plan.md)); the lines in the structure's [order](../video-script/references/order.md), each with a spoken `text` and a `caption`, claim ids on every factual line, to the [ear rules](../video-script/references/ear-rules.md), lexicon words in `lexicon.json`. Then `pace.json` (roles, claims, idea units, loops; [pacing](../video-script/references/pacing.md)), `qa.py --stage script --plan plan.json --research research.json` with no fail (at most two fix passes), and the fresh [script reviewer](../video-script/references/script-review.md) (two rounds at most; a blocker still there goes in `intent`). Put the qa summary in `intent` too. With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","structure","visual_hook","promise","lines":[{"id","text","caption"?,"role"?,"claims"?,"slot"?}]}` (`text` is the spoken form) (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
 | `style` | `animated-video`: one frame of the hook beat in the chosen style pack (`styles/<style>/README.md`). JPEG, 9:16. | `{"frames":[{"url","caption"}]}` |
 | `visuals` | Key stills, one per scene, ids `s1`, `s2`… (Matthew can redo one scene). | `{"stills":[{"url","scene","caption"}]}` |
 | `face_quote` | Avatar videos only. `avatar-cutins`: face slots, then `gen_face.py quote` with the brief's `face_model.key`. Nothing is paid here. | `{"model","slots":[{"slot","seconds"}],"quote":{"model","seconds","baseUsd","rerollUsd","totalUsd","free"}}` |
@@ -96,7 +96,9 @@ section 8, where this session goes on with `next_step`).
 - **Voice:** the brief's `voice.key` is a voice in `lab/voice-picker/library/voices.json`: render the
   lines with `lab/voice-picker/library/say.py --voice <key> --lines lines.json --out vo/`, which clones
   every line from that voice's reference clip (never design per line: it drifts). A key that isn't in
-  the library: fail the step and say which voice is missing. Credit: `voice.credit`. Then pace every line
+  the library: fail the step and say which voice is missing. Credit: `voice.credit`. Pass the lexicons
+  (`--lexicon projects/<slug>/lexicon.json`, plus the brand's when there is one) so names and abbreviations are
+  read as respelled; captions use each line's `caption`. Then pace every line
   with `fit_pace.py` before assembling ([AI voiceover](../animated-video/references/ai-voiceover.md#assemble-time-check)):
   a line still too fast at the floor gets shortened (keep the meaning; update `pace.json`) or regenerated.
 - **Music:** the brief's track, baked into the mix (Instagram's library can't be used through the API),
@@ -322,7 +324,8 @@ Nobody watches, so you also check the result and prepare it for posting.
    ```
    Required: without a cover the video can't be posted.
 5. **Caption and hashtags:** write the caption for the account (the hook's promise in the first
-   line, one line of value, a short call to action, then every credit line: music `credit`, voice
+   line, one line of value, the plan's POST CAPTION facts and the caveats the video couldn't say, the company
+   named for any company-authored claim it used, a short call to action, then every credit line: music `credit`, voice
    `credit`, imagery, and the AI disclosure for avatar videos), at most 2200 characters with the
    hashtags; **2–5** relevant hashtags (Broadcast refuses more than 5 for Instagram), without `#` duplicates of
    words in the caption.

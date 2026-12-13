@@ -125,11 +125,11 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 |---|---|---|
 | 1 Hooks | built 2026-12-13; first hand-run video pending | video-script `references/hook-types.{md,json}`, `check_script.py --hooks hooks.json`; broadcast-factory script step, planner rotation, STEP=all frame-0 check; Broadcast `hook_technique` (planner, script checkpoint, recipe, Posts) |
 | 2 Retention & pacing | video-editor side built 2026-12-13 (branch); Broadcast QA chips + skip rule to build | video-script `references/pacing.md`, `scripts/qa.py` (script and render stages); `lab/voice-picker/library/fit_pace.py`; animated-video review "Measured checks" + retention judge; broadcast-factory pace/qa/skip steps |
-| 3 Explaining | decided 2026-12-13; to build | |
+| 3 Explaining | script side built 2026-12-13 (branch) | video-script `references/{plan,order,research}.md`, `scripts/script_checks.py` (via `qa.py --stage script`), structures.json order mapping; fixtures `scripts/run_fixtures.py` |
 | 4 Visual & brand | decided 2026-12-13; to build | |
-| 5 Script | decided 2026-12-13; to build | |
-| 6 Production workflow | decided 2026-12-13; to build | |
-| 7 Studio anatomy | decided 2026-12-13; to build | |
+| 5 Script | built 2026-12-13 (branch); Broadcast structures in progress (BC-58) | `references/{structures.json,ear-rules.md,script-review.md,research.md}`; claim check in `script_checks.py`; factory script step + planner structure rotation |
+| 6 Production workflow | spoken/caption + lexicon, subagent per stage built (branch); revision log viewer in progress (BC-55) | `say.py --lexicon`, pace.json `caption`; broadcast-factory section 8 subagents, "Reports" `revisions` |
+| 7 Studio anatomy | rule audit done 2026-12-13; fixes after the film build | [rule-audit](rule-audit.md) |
 | 8 Building the studio | decided 2026-12-13; to build | |
 | 9 Skills, agents, automation | decided 2026-12-13; to build | |
 | 10 Growth & platforms | decided 2026-12-13; to build | |
