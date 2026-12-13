@@ -67,4 +67,4 @@ The factory writes 2–5 hashtags. Broadcast's ready-to-post check refuses more 
 
 ## Numbering (to avoid the brand epic, BC-47..53)
 
-Broadcast tickets for this build: BC-60 upward. Migrations: `0040_*` upward.
+Broadcast tickets for this build (Notion numbers them itself): BC-54 version QA + skip rule, BC-55 reports page, BC-56 Tracking costs, BC-57 hashtag cap, BC-58 structures, BC-59 Insights tab, BC-60 readings + planner insights. Migrations: `0040_*` upward.
