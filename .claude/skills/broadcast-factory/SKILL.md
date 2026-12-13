@@ -5,8 +5,8 @@ description: >-
   (idea brief, script, style frame, stills, avatar-clip quote, render, or revise: answer Matthew's notes on a
   version with a new version) with the existing skills, post the result back, and stop. For a Broadcast
   routine, also make a whole video in one session, self-checked with its cover and caption (STEP=all),
-  or plan every video of a routine (STEP=plan). Use when a prompt or a <routine-fire-payload> says
-  "Broadcast Content Factory step" or "Broadcast routine plan", or carries BROADCAST_URL /
+  or plan every video of a routine (STEP=plan), or write the daily Insights readings (STEP=insights). Use when a prompt or a <routine-fire-payload> says
+  "Broadcast Content Factory step" or "Broadcast routine plan" or "Broadcast insights readings", or carries BROADCAST_URL /
   BROADCAST_TOKEN / BROADCAST_VIDEO_ID / BROADCAST_ROUTINE_ID / STEP lines. Never posts or queues
   anything: the dashboard and the scheduler do.
 ---
@@ -29,7 +29,8 @@ BATCH=<review batch id>           (only on STEP=revise: the notes to answer)
 ```
 
 `STEP=all` is a routine's video: every step in this one session (section 8). A payload with
-`BROADCAST_ROUTINE_ID` and `STEP=plan` (no video id) is a routine's planner (section 9).
+`BROADCAST_ROUTINE_ID` and `STEP=plan` (no video id) is a routine's planner (section 9). `STEP=insights`
+(no video or routine id) is the daily Insights readings session (section 10).
 
 Export them as environment variables. **Never print, log, commit or write the token to a file.**
 It is scoped to this one video and expires in 24 hours. It is not the content API key, and you never
@@ -67,11 +68,11 @@ Post progress on anything longer than a minute or two:
 | STEP | Do | Checkpoint `output` |
 |---|---|---|
 | `idea` | A short brief from the idea (the `video-script` skill's brief stage). | `{"title","brief","audience","hook"}` |
-| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). Then `pace.json` (each line's idea units, the loops) and `qa.py --stage script` with no fail ([pacing](../video-script/references/pacing.md)). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
+| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). Pick the explainer `structure` first (an id from [structures.json](../video-script/references/structures.json); the slot's on a routine) and write the lines in its parts. Then `pace.json` (each line's idea units, the loops) and `qa.py --stage script` with no fail ([pacing](../video-script/references/pacing.md)). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","structure","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
 | `style` | `animated-video`: one frame of the hook beat in the chosen style pack (`styles/<style>/README.md`). JPEG, 9:16. | `{"frames":[{"url","caption"}]}` |
 | `visuals` | Key stills, one per scene, ids `s1`, `s2`… (Matthew can redo one scene). | `{"stills":[{"url","scene","caption"}]}` |
 | `face_quote` | Avatar videos only. `avatar-cutins`: face slots, then `gen_face.py quote` with the brief's `face_model.key`. Nothing is paid here. | `{"model","slots":[{"slot","seconds"}],"quote":{"model","seconds","baseUsd","rerollUsd","totalUsd","free"}}` |
-| `render` | VO (paced per line), music, avatar clips, Remotion render, measured checks, upload (below). | `{"upload","proxy","git_sha","duration_s","fps","loudness_lufs","true_peak_db","face_share","imagery_credits":[…],"caption_options"?:[…],"qa":[…]}` (`qa`: the `checks` of `qa-render.json`) |
+| `render` | VO (paced per line), music, avatar clips, Remotion render, measured checks, upload (below). | `{"upload","proxy","git_sha","duration_s","fps","loudness_lufs","true_peak_db","face_share","imagery_credits":[…],"caption_options"?:[…],"qa":[…],"visual_score","stills":[…],"contact_sheet","revisions"}` (`qa`: the `checks` of `qa-render.json`; the rest: "Reports" in section 4) |
 | `revise` | Answer the batch of notes with a new version (section 5). Not a checkpoint: `POST /versions`. | — |
 
 Images and the final video go through Broadcast's storage, not git:
@@ -130,6 +131,21 @@ section 8, where this session goes on with `next_step`).
   ([review: measured checks](../animated-video/references/review.md#measured-checks-qapy)). Fix every `fail`
   and render again (a partial re-render where it allows). Send the records as `qa` (the `checks` array of
   `qa-render.json`) with the render checkpoint and with every `/versions` post; Broadcast shows them on the version.
+- **Reports** (Matthew, 2026-12-13: the reports open from the video on the Factory and Posts pages). With the render
+  checkpoint and every `/versions` post, also send:
+  - `visual_score`: the fresh visual reviewer's scores ([review](../animated-video/references/review.md)): seven
+    criteria `frame0`, `safe_area`, `contrast`, `tokens`, `highlight`, `script`, `facts`, each 0–2, `total`,
+    `passed` (total ≥ 12 and no 0) and `notes`. A failed score is fixed like a `qa` fail, within the same two passes.
+  - `stills`: the review stills (frame 0, each scene's key frame, anything a note mentions; at most 40), each
+    uploaded through `/assets` as `image/jpeg`: `{"url","t_s","caption"}`. `contact_sheet`: the uploaded sheet.
+  - `revisions`: what this version took, counted as you go: `voice_takes`, `renders`, `sessions` (1 unless the
+    brief shows an earlier attempt), `fix_passes`, `minutes` (wall clock of this session) and `notes`
+    (`[{"stage","reason"}]`: one line per redo, naming the check or note that sent you back). Keep it honest:
+    Tracking sums it into revision share and cost per published video.
+  ```bash
+  up_jpg() { local r; r=$(api -X POST "$BROADCAST_URL/api/factory/$BROADCAST_VIDEO_ID/assets" -d '{"name":"'"$(basename "$1")"'","content_type":"image/jpeg"}')
+    curl -sS -X PUT -H 'Content-Type: image/jpeg' --data-binary @"$1" "$(jq -r .upload_url <<<"$r")" > /dev/null; jq -r .path <<<"$r"; }
+  ```
 - **Never queue or post it.** No `/api/content`, no upload script: Matthew schedules it on the page.
 
 ### Deliver a version (render and revise)
@@ -187,9 +203,10 @@ new version. Only one batch per video is open at a time.
      --argjson dur "$DUR" --argjson fps "$FPS" --argjson lufs "$LUFS" --argjson peak "$PEAK" \
      --arg intent "Moved the title in 6 frames and enlarged the label; music left as is." \
      --slurpfile answers /tmp/answers.json \
-     --slurpfile qa qa-render.json \
+     --slurpfile qa qa-render.json --slurpfile rep /tmp/reports.json \
      '{batch_id:$batch, upload:$up, proxy:$px, git_sha:$sha, duration_s:$dur, fps:$fps,
-       loudness_lufs:$lufs, true_peak_db:$peak, intent:$intent, answers:$answers[0], qa:$qa[0].checks}' > /tmp/version.json
+       loudness_lufs:$lufs, true_peak_db:$peak, intent:$intent, answers:$answers[0], qa:$qa[0].checks}
+      + $rep[0]' > /tmp/version.json     # /tmp/reports.json: {visual_score, stills, contact_sheet, revisions}
    api -X POST "$BROADCAST_URL/api/factory/$BROADCAST_VIDEO_ID/versions" -d @/tmp/version.json
    # → 201 {"version":"<id>","number":3}
    ```
@@ -273,6 +290,12 @@ Nobody watches, so you also check the result and prepare it for posting.
    - Keep `STEP` in your progress and checkpoint calls set to the step you're on, not `all`.
    - Commit and push `factory/<slug>` after each step, as usual, so a retry in a new session can
      continue.
+   - **One subagent per stage** (Matthew, 2026-12-13). Run each of `script`, `style`/`visuals` and `render` in a
+     fresh subagent: brief it with the step, the project folder, the brief's fields it needs and the skill pages
+     that step lists (it reads them first), and have it return the checkpoint `output` and the files it wrote. You
+     post the checkpoint, keep the token (never put it in a subagent's prompt or files) and keep the `revisions`
+     counts. The judges (hook judge, script reviewer, visual reviewer) stay separate fresh subagents that see only
+     the output, never the maker's reasoning.
 3. **Check your own render** before the render checkpoint, as Matthew would. Make a contact sheet
    (one frame every 2 s), read it, and watch for text cut off or overlapping, scenes out of order, a
    frame that breaks the style pack, black or frozen frames, silence, a voice that drifts, a missing
@@ -301,13 +324,14 @@ Nobody watches, so you also check the result and prepare it for posting.
 5. **Caption and hashtags:** write the caption for the account (the hook's promise in the first
    line, one line of value, a short call to action, then every credit line: music `credit`, voice
    `credit`, imagery, and the AI disclosure for avatar videos), at most 2200 characters with the
-   hashtags; 3–8 relevant hashtags (never more than 30), without `#` duplicates of words in the
-   caption.
+   hashtags; **2–5** relevant hashtags (Broadcast refuses more than 5 for Instagram), without `#` duplicates of
+   words in the caption.
 6. Post the render checkpoint with the usual fields plus:
    ```json
    "review": {"passed": true, "notes": []},
    "cover": "storage:factory/…/cover.jpg", "cover_t_s": 2.4,
-   "caption": "…", "hashtags": ["brainteaser", "puzzle"]
+   "caption": "…", "hashtags": ["brainteaser", "puzzle"],
+   "qa": […], "visual_score": {…}, "stills": […], "contact_sheet": "storage:…", "revisions": {…}
    ```
    Then stop. Broadcast saves the pack, runs the ready-to-post checks (9:16, ≤ 50 MB, 3–90 s,
    −16…−12 LUFS, true peak ≤ −1 dBTP, credits in the caption, cover chosen) and, depending on the
@@ -335,8 +359,10 @@ api "$BROADCAST_URL/api/routines/$BROADCAST_ROUTINE_ID/brief" > /tmp/plan-brief.
 The brief has `routine` (name, time frame, timezone, cadence, approval, tags, `references`, `rules`,
 `use_avatar`, `genre_mix` and `genre_targets`: how many videos of each genre), `accounts` (handle,
 description, tags), `slots` (`id`, `position`, `account`, `post_at`), `allowed` (the styles, voices
-and music you may use, with what each suits) and `past_videos` (every idea already used: made in
-Broadcast or planned by another routine, with `views_24h` when known).
+and music you may use, with what each suits, plus `hook_techniques` and `structures`), `past_videos` (every idea
+already used: made in Broadcast or planned by another routine, with `views_24h` when known) and `insights`
+(`readings`: the latest dated observations and hypotheses; `stats`: median watch %, skip rate and sends per reach at
+7 d by technique, structure, style and routine, with counts).
 
 1. **Know what's been done.** Read `past_videos` and also every `projects/*/brief.md` in this repo
    (some films were never imported into Broadcast). Never plan an idea that repeats one of them or
@@ -345,7 +371,9 @@ Broadcast or planned by another routine, with `views_24h` when known).
 2. **Learn from what worked.** Past videos with high `views_24h`: what genre, hook shape, length,
    style and voice did they have? Lean on those patterns without copying the ideas. Watch the
    `references` (download with `yt-dlp` where it works; otherwise read the page) and take what each
-   note says to take.
+   note says to take. Read `insights`: lean towards the techniques, structures and styles the stats favour where
+   the count is at least 3, keep rotating, and treat a hypothesis as a hypothesis (a house rule changes only on
+   repeated evidence, and that's Matthew's call: suggest it in `notes`, don't apply it).
 3. **Write one brief per slot**, in posting order:
    - `genre` from `genre_mix`, meeting `genre_targets`, spread out so the same genre doesn't post twice
      in a row on one account.
@@ -355,7 +383,11 @@ Broadcast or planned by another routine, with `views_24h` when known).
      formulas when the routine uses an avatar). Write the hook in that technique and from checked facts only
      ([hook-types](../video-script/references/hook-types.md#facts-first)).
    - Rotate techniques like genres: never the same `hook_technique` twice in a row on one account, and no technique
-     on more than about a third of the plan. Choose each from the facts the idea has (a wrong belief → refutation,
+     on more than about a third of the plan.
+   - `structure`: an id from `allowed.structures` ([structures](../video-script/references/structures.json)) that
+     fits the idea's facts (a wrong belief → misconception-correction-demo, a surprising number →
+     unexpected-fact-cause-implication…). Rotate like techniques: never twice in a row on one account, none on more
+     than about a third of a plan of 4 or more. Choose each from the facts the idea has (a wrong belief → refutation,
      an everyday experience → everyday-explained or gap-question, a dated number → dated-number…).
    - `style`, `voice_key`, `music_key` from `allowed` only, matched to the idea (`suits`, mood, bpm).
    - Follow `rules`. When they ask for an experiment (rotate voices, compare hook styles, A/B a
@@ -365,7 +397,7 @@ Broadcast or planned by another routine, with `views_24h` when known).
 4. Post the whole plan:
    ```bash
    api -X POST "$BROADCAST_URL/api/routines/$BROADCAST_ROUTINE_ID/plan" -d @/tmp/plan.json
-   # {"slots":[{"slot_id","title","idea","genre","hook","hook_technique","style","voice_key","music_key","notes"}, …]}
+   # {"slots":[{"slot_id","title","idea","genre","hook","hook_technique","structure","style","voice_key","music_key","notes"}, …]}
    # → 200 {"status":"planned","slots":20}
    # → 422 {"error":"plan_issues","issues":[{"slot_id","message"}]}: nothing saved
    ```
@@ -379,3 +411,37 @@ Stuck (no allowed voice fits, the references can't be read and the rules depend 
 api -X POST "$BROADCAST_URL/api/routines/$BROADCAST_ROUTINE_ID/fail" -d '{"message":"What is wrong and what would fix it."}'
 ```
 The routine goes back to draft with your message.
+
+## 10. Insights readings (STEP=insights)
+Broadcast freezes each post's stats at 24 h, 72 h, 7 d and 28 d (the Insights tab) and fires one session a day to
+read the new snapshots. The payload:
+
+```
+Broadcast insights readings. Follow .claude/skills/broadcast-factory/SKILL.md (Insights readings).
+BROADCAST_URL=…   BROADCAST_TOKEN=bcf_live_…   (scoped to insights)
+STEP=insights
+```
+
+```bash
+export BROADCAST_URL=… BROADCAST_TOKEN=…
+api "$BROADCAST_URL/api/insights/due" > /tmp/due.json
+```
+
+Each due item has the post, its video's recipe (genre, hook, `hook_technique`, `structure`, style, voice, music,
+length), the script lines, the snapshot (`age`, raw counts and rates: watch %, skip rate, sends per reach, likes per
+reach, follows per 1,000 views, views per viewer; `null` where the platform gave no denominator) and the same-age
+medians for the account.
+
+For each item write a reading and post it:
+```bash
+api -X POST "$BROADCAST_URL/api/insights/readings" -d '{"post_id":"…","age":"7d","observed":["Watch 61% vs the account median 48% at 7 d."],"hypotheses":["The misconception-correction structure may hold viewers past the turn at 6 s; test it on two more posts."]}'
+```
+- `observed`: what the numbers show against the account's same-age medians, with the numbers. At most 6, ≤ 300
+  characters each.
+- `hypotheses`: what might explain it and how a later video could test it. At most 6. No causal verbs ("caused",
+  "drove", "because of", "made it go viral"): one post proves nothing, and Broadcast refuses them.
+- Too few views to say anything (under ~200): one observation saying so, no hypotheses.
+- Don't change any profile, skill or rule from a reading. The planner reads them (section 9); Matthew decides house
+  rules.
+
+Then stop; there is nothing to commit. If the endpoints or the token fail, end with the error in your final message.
