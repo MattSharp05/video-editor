@@ -67,11 +67,7 @@ Post progress on anything longer than a minute or two:
 | STEP | Do | Checkpoint `output` |
 |---|---|---|
 | `idea` | A short brief from the idea (the `video-script` skill's brief stage). | `{"title","brief","audience","hook"}` |
-<<<<<<< HEAD
 | `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). Then `pace.json` (each line's idea units, the loops) and `qa.py --stage script` with no fail ([pacing](../video-script/references/pacing.md)). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
-=======
-| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
->>>>>>> 617cd91550e503481c3c8aa020d72dc11ddd4e23
 | `style` | `animated-video`: one frame of the hook beat in the chosen style pack (`styles/<style>/README.md`). JPEG, 9:16. | `{"frames":[{"url","caption"}]}` |
 | `visuals` | Key stills, one per scene, ids `s1`, `s2`… (Matthew can redo one scene). | `{"stills":[{"url","scene","caption"}]}` |
 | `face_quote` | Avatar videos only. `avatar-cutins`: face slots, then `gen_face.py quote` with the brief's `face_model.key`. Nothing is paid here. | `{"model","slots":[{"slot","seconds"}],"quote":{"model","seconds","baseUsd","rerollUsd","totalUsd","free"}}` |
@@ -284,11 +280,7 @@ Nobody watches, so you also check the result and prepare it for posting.
    [frame-0 rules](../video-script/references/hook-types.md#the-frame-0-rules) (subject on screen and already
    moving, one point of change, one card read in under a second, words and picture on the same thing); a frame 0
    that fails is fixed before the render checkpoint. Read and run
-<<<<<<< HEAD
    `animated-video/references/review.md` (measured checks, motion, judges, fact-check, mute test) on the render. Fix
-=======
-   `animated-video/references/review.md` (motion, judges, fact-check, mute test) on the render. Fix
->>>>>>> 617cd91550e503481c3c8aa020d72dc11ddd4e23
    what you can, with a partial re-render where it allows, and render again. Then report honestly:
    `review: {"passed": true|false, "notes": ["what is still wrong, with the time"]}`. `false` makes
    Broadcast redo the render once with your notes as `NOTE`; a second `false` fails the slot.
