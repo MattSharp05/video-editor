@@ -26,7 +26,7 @@ Run, in `film/`:
 5. `python3 visual_check.py --video ../renders/final.mp4 --merge ../qa-render.json`.
 6. A fresh agent scores the stills (`review.md`, scored visual review) → `film/visual-score.json`.
 Fix every `fail` and every visual score under 12/14 or with a 0 before posting the checkpoint (routine videos: a fail
-that survives one fix pass is reported, and Broadcast skips the slot per the skip rule).
+that survives two fix passes is reported, and Broadcast skips the slot per the skip rule).
 
 Send with the render checkpoint / `POST /versions`:
 - `qa`: the `checks` of the merged `qa-render.json` (≤ 80 records; categories include `visual`);
@@ -44,4 +44,4 @@ changed when the timeline did not move; re-run 2–6 and send the new version's 
 
 `film/sound/cues.json` is written by the build: a wipe whoosh 4 frames before each cut (`gen: "wipe"`, source from
 `tokens.audio.whoosh`) and each scene's `sfx`. The mix step reads it; a published video uses CC0 sounds (sfx-29 to
-sfx-61), Matthew's own, or synthesized ones, so the factory must map `whoosh-fast.flac` to a CC0 file.
+sfx-61), Matthew's own, or synthesized ones, and `whoosh-fast.flac` is sfx-46 (CC0, qubodup on Freesound), so it may be published.

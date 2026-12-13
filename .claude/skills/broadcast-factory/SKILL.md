@@ -129,7 +129,16 @@ section 8, where this session goes on with `next_step`).
   (NASA, Wikimedia CC BY-SA…) and, optionally, 2–3 `caption_options` that end with every credit line.
   Broadcast keeps every render as a numbered version (v1, v2…) with its recipe; `git_sha` is required
   (422 `missing_git_sha` without it).
-- **Measured checks:** write `film/qa-facts.json` and run `qa.py --stage render` on the final render
+- **The film is data** ([film notes](../../../lab/playbook/factory-notes-film.md); animated-video
+  `references/remotion-pipeline.md`, `references/families.md`). Save the brief's `video.brand` kit as
+  `film/src/brand.json` unchanged (brand over style: its colours, fonts and never-list win over the pack), write
+  `film/src/spec.json` from the script (one family per beat; numbers as `{text, value, claim, word}` with claim ids;
+  a beat no family fits gets a picture, never a new layout), and `npm ci && npm run build && npm run versions` must
+  print ✓ (fix the spec, never the schema). Transitions are the one brand wipe; the camera only pushes or pans
+  1.05→1.10. Then `node scripts/stills.mts --masks` (review stills + `sheet.jpg`), render, and after `qa.py` run
+  `python3 visual_check.py --video ../renders/final.mp4 --merge ../qa-render.json`; a fresh agent scores the stills
+  into `film/visual-score.json`.
+- **Measured checks:** `film/qa-facts.json` and `sound/cues.json` are written by the build; run `qa.py --stage render` on the final render
   ([review: measured checks](../animated-video/references/review.md#measured-checks-qapy)). Fix every `fail`
   and render again (a partial re-render where it allows). Send the records as `qa` (the `checks` array of
   `qa-render.json`) with the render checkpoint and with every `/versions` post; Broadcast shows them on the version.
