@@ -1,0 +1,9 @@
+{
+ "fail": [
+  "pace.loop"
+ ],
+ "warn": [
+  "pace.loopRole"
+ ],
+ "planted": "the big loop closes on line 6 (the flipped wave, about 40% in): the answer comes early"
+}

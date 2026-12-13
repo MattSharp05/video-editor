@@ -1,0 +1,7 @@
+{
+ "fail": [
+  "caption.match",
+  "facts.claims"
+ ],
+ "planted": "line 9's caption says 40 where the voice says thirty (and 40 is in no claim)"
+}

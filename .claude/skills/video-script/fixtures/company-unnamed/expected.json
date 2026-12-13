@@ -1,0 +1,7 @@
+{
+ "fail": [],
+ "warn": [
+  "facts.company"
+ ],
+ "planted": "line 9 uses Acme Audio's own test without naming Acme aloud (a warning)"
+}

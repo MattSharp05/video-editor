@@ -5,16 +5,23 @@ judge with Claude"). Writes qa-report.json: one record per check,
 
 Two stages:
   --stage script   before the voice exists: line times estimated at the profile's pace. Reads
-                   pace.json (the lines, each tagged with its idea units, and the loops) and hooks.json.
+                   pace.json (the lines, each tagged with its idea units, and the loops) and hooks.json,
+                   then the script checks in script_checks.py (explanation order, spoken vs caption
+                   text, ear rules, claim ids, the fact plan) on research.json, plan.json and the
+                   lexicons (brand: profiles/lexicons/<pace.brand>.json, --lexicon, the project's
+                   lexicon.json). Formats: references/order.md, research.md, plan.md, ear-rules.md.
   --stage render   after the render: the real word timings (film/src/words.json), the sound cues
                    (film/sound/cues.json), the render (renders/final.mp4) and film/qa-facts.json
                    (cuts, on-screen numbers, word-keyed animations, captions, sensitive spans).
 Anything missing is skipped with a note; pace.json is required.
 
 pace.json (written with the script; references/pacing.md):
-  {"target_s": 40,
-   "lines": [{"id": "1", "text": "...", "ideas": 2, "role": "hook"},     roles: hook, rest, payoff,
-             {"id": "6", "text": "...", "ideas": 0, "role": "rest"}],    signoff (optional)
+  {"target_s": 40, "structure": "misconception-correction-demo", "brand": "coding-journey",
+   "lines": [{"id": "1", "text": "spoken form", "caption": "digits ok", "ideas": 2, "role": "hook",
+              "claims": ["F01"], "card": "frame-0 card"},
+             {"id": "6", "text": "...", "ideas": 0, "role": "mechanism", "link": "L2"}],
+   roles: hook, misconception, parts, mechanism, evidence, limit, payoff, signoff (in that order),
+   rest (anywhere), candidate (question structure); "myth": true marks a hook that names the myth
    "loops": [{"kind": "big", "opens": "1", "closes": "8"},
              {"kind": "mid", "opens": "4", "closes": "5"}]}
 qa-facts.json (written by the film from its timeline; every key optional; times in seconds):
@@ -35,6 +42,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import script_checks  # noqa: E402  (the script-stage checks: order, spoken form, claims, plan)
 
 PROFILE = os.path.expanduser("~/.video-script/profile.md")
 
@@ -234,6 +244,11 @@ def check_loops(rep, pace, lines, spans, length, hooks):
         rep.add("pace.loop", "pacing", "fail", "no payoff line", "a big loop that closes after 60%",
                 "name the payoff: loops[kind=big].closes or a line with role payoff")
         return
+    role = lines[ids.index(payoff)].get("role")
+    if big and role and role != "payoff" and any(ln.get("role") == "payoff" for ln in lines):
+        rep.add("pace.loopRole", "pacing", "warn", f"big loop closes on line {payoff} ({role})",
+                "the big loop closes on the payoff line",
+                "the answer comes before the payoff: move it, or point loops[big].closes at the payoff")
     start = spans[ids.index(payoff)][0]
     share = start / length if length else 0
     status = "fail" if share < LOOP_FAIL else "warn" if share < LOOP_PASS else "pass"
@@ -460,6 +475,7 @@ def run(a):
         check_rest(rep, lines, spans, length)
         check_loops(rep, pace, lines, spans, length, hooks)
         check_total(rep, pace, length, "estimated length")
+        script_checks.run_script_checks(rep, a, pace, lines, spans, length)
         return finish(rep, a)
 
     W = load(a.words or pj("film", "src", "words.json"))
@@ -526,6 +542,9 @@ def main():
     ap.add_argument("--pace"); ap.add_argument("--hooks"); ap.add_argument("--words")
     ap.add_argument("--facts"); ap.add_argument("--cues"); ap.add_argument("--video")
     ap.add_argument("--line-starts", dest="line_starts")
+    ap.add_argument("--plan", help="script stage: plan.json (default <project>/plan.json)")
+    ap.add_argument("--research", help="script stage: research.json (default <project>/research.json)")
+    ap.add_argument("--lexicon", action="append", help="script stage: an extra lexicon (repeatable)")
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--wps", type=float, help="script stage: speaking pace, words per second")
     ap.add_argument("--report", help="where to write the report (default <project>/qa-<stage>.json)")
