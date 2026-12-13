@@ -1,0 +1,31 @@
+{
+  "_note": "FIXTURE: invented test data for run_fixtures.py.",
+  "structure": "misconception-correction-demo",
+  "objective": "After watching, the viewer can explain why noise-cancelling headphones add sound, and why hums go but voices don't.",
+  "misconception": "They just block sound, like a really good earplug.",
+  "chain": [
+    {"id": "L1", "link": "the microphone hears the hum", "claims": ["F01"]},
+    {"id": "L2", "link": "the speaker plays the same wave flipped", "claims": ["F01"]},
+    {"id": "L3", "link": "peak meets trough, the two cancel", "claims": ["F03"]}
+  ],
+  "counterfactual": [],
+  "budget": {"seconds": 40, "wpm": 160, "words": 107},
+  "facts": [
+    {"claim": "F01", "outcome": "SAY", "reason": "the correction and links one and two"},
+    {"claim": "F03", "outcome": "SAY", "reason": "link three"},
+    {"claim": "F04", "outcome": "SAY", "reason": "the evidence, named as Acme's own test"},
+    {"claim": "F02", "outcome": "SAY", "qualification": true, "reason": "without it the video implies silence"},
+    {"claim": "F05", "outcome": "POST CAPTION", "reason": "true, interesting, off the chain"}
+  ],
+  "analogies": [
+    {"name": "two people pushing a swing from opposite sides",
+     "card": [
+       {"part": "one pusher", "real": "the outside hum", "maps": true},
+       {"part": "the other pusher, pushing back", "real": "the flipped copy", "maps": true},
+       {"part": "pushers plan ahead", "real": "the headphones react to sound already arriving", "maps": false, "breaks": "headphones react, they don't plan"}
+     ],
+     "decision": "post caption only", "why": "animating the real waves is clearer"}
+  ],
+  "post_caption": ["F05"],
+  "check_question": "Why is a plane engine easier to cancel than a friend's voice?"
+}

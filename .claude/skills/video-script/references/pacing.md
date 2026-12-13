@@ -42,20 +42,34 @@ will say them. Tag every line's units honestly: the code adds them up, the judge
 ```json
 {
   "target_s": 40,
+  "structure": "misconception-correction-demo",
+  "brand": "coding-journey",
   "lines": [
-    {"id": "1", "text": "This road looks solid. But underneath, it's hollow.", "ideas": 2, "role": "hook"},
-    {"id": "6", "text": "Up top, nothing looks wrong.", "ideas": 0, "role": "rest"},
-    {"id": "8", "text": "That's why sinkholes seem to open overnight. The hole was growing for years.", "ideas": 1, "role": "payoff"}
+    {"id": "1", "text": "Your headphones don't just block noise. They add sound.",
+     "caption": "Your headphones don't just block noise. They add sound.",
+     "ideas": 1, "role": "hook", "claims": ["F01"], "card": "THEY ADD SOUND"},
+    {"id": "4", "text": "So what does the speaker play?", "caption": "So what does the speaker play?",
+     "ideas": 0, "role": "rest"},
+    {"id": "9", "text": "In a test by Acme Audio, the hum dropped by thirty decibels.",
+     "caption": "In a test by Acme Audio, the hum dropped by 30 decibels.",
+     "ideas": 1, "role": "evidence", "claims": ["F04"]},
+    {"id": "11", "text": "So the quiet you hear is extra sound, not a wall.",
+     "caption": "So the quiet you hear is extra sound, not a wall.", "ideas": 1, "role": "payoff", "claims": ["F01"]}
   ],
   "loops": [
-    {"kind": "big", "opens": "1", "closes": "8"},
-    {"kind": "mid", "opens": "4", "closes": "5", "question": "Why doesn't the ground fall in?"}
+    {"kind": "big", "opens": "1", "closes": "11"},
+    {"kind": "mid", "opens": "8", "closes": "10", "question": "Why do voices still get through?"}
   ]
 }
 ```
 
-Roles: `hook`, `rest`, `payoff`, `signoff` (optional; a rest, payoff or sign-off may be slower). The big loop's
-`closes` line must deliver the chosen hook's `promise` (hooks.json).
+Each line: `text` (the spoken form, [ear rules](ear-rules.md)), `caption` (the same words, digits allowed), `ideas`,
+`role`, `claims` (research ids, [research](research.md)), `card` (on-screen text, if any) and, for mechanism lines,
+`link` (a plan.json chain link). Roles follow the explanation order: `hook`, `misconception`, `parts`, `mechanism`,
+`evidence`, `limit`, `payoff`, `signoff`, with `rest` anywhere ([order](order.md)); a rest, payoff or sign-off may
+be slower. `structure` is the structures.json id; `brand` loads the brand lexicon. The big loop's `closes` line is
+the payoff and must deliver the chosen hook's `promise` (hooks.json). A video that isn't an explainer sets
+`"explainer": false`.
 
 ## Run it
 
@@ -64,7 +78,8 @@ python3 .claude/skills/video-script/scripts/qa.py --project projects/<slug> --st
 ```
 
 It estimates every line at the profile's pace and writes `projects/<slug>/qa-script.json`. Fix every `fail` before the
-script is delivered; a `warn` stays only with a reason in the delivery. After the render the same script runs with
+script is delivered; a `warn` stays only with a reason in the delivery. The same run also checks the order, the
+spoken and caption text, the claim ids and the fact plan ([order](order.md#what-qapy-checks)). After the render the same script runs with
 `--stage render` on the real word timings.
 
 ## Where viewers leave (for the reviewer and, later, Tracking)

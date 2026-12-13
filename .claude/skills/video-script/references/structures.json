@@ -1,11 +1,27 @@
 {
-  "source": "The Explainer Playbook ch 5 (5.5), adapted 2026-12-13. Choose by what the viewer brings: a wrong belief, a question, or nothing. Proportions are the book's illustrative shares of the runtime.",
+  "source": "The Explainer Playbook ch 5 (5.5), adapted 2026-12-13. Choose by what the viewer brings: a wrong belief, a question, or nothing. Proportions are the book's illustrative shares of the runtime. `order` maps each structure onto the explanation order (ch 3, 3.12; Matthew 2026-12-13: strict, enforced by qa.py --stage script): `parts` says which roles each part of the structure holds, `misconception` whether a myth line is required, `relax` which relaxations of the order it allows. See references/order.md.",
+  "explanation_order": {
+    "roles": ["hook", "misconception", "parts", "mechanism", "evidence", "limit", "payoff", "signoff"],
+    "neutral": ["rest"],
+    "required": ["hook", "mechanism", "payoff"],
+    "expected": ["parts", "evidence", "limit"],
+    "relaxations": {
+      "evidence-in-mechanism": "evidence lines may sit between mechanism lines (a study between two links, or right after the link it supports); they still never come before the first mechanism line",
+      "candidates": "up to two `candidate` lines (a wrong answer the viewer might give, ruled out with its evidence) take the misconception's place; each names a different answer once; a separate myth line stays optional"
+    }
+  },
   "structures": [
-    {"id": "mystery-explanation-payoff", "name": "Mystery → explanation → payoff", "parts": ["mystery", "explanation", "payoff"], "proportions": [20, 60, 20], "viewer_brings": "has seen the effect, never the cause", "watch_out": "the mystery must be real, not manufactured"},
-    {"id": "misconception-correction-demo", "name": "Misconception → correction → demonstration", "parts": ["misconception", "correction", "demonstration"], "proportions": [15, 25, 60], "viewer_brings": "a specific wrong belief", "watch_out": "name the myth once; repeating it reinforces it"},
-    {"id": "question-investigation-mechanism", "name": "Question → investigation → mechanism", "parts": ["question", "investigation", "mechanism"], "proportions": [15, 45, 40], "viewer_brings": "already asks the question", "watch_out": "drags: at most two candidate answers ruled out"},
-    {"id": "unexpected-fact-cause-implication", "name": "Unexpected fact → cause → implication", "parts": ["fact", "cause", "implication"], "proportions": [20, 55, 25], "viewer_brings": "no belief; a fact creates one", "watch_out": "the fact must be accurate as worded; it becomes the promise"},
-    {"id": "before-mechanism-after", "name": "Before → mechanism → after", "parts": ["before", "mechanism", "after"], "proportions": [20, 60, 20], "viewer_brings": "sees a change, not the process", "watch_out": "weak stakes unless the after matters"},
-    {"id": "comparison-insight-conclusion", "name": "Comparison → insight → conclusion", "parts": ["comparison", "insight", "conclusion"], "proportions": [35, 40, 25], "viewer_brings": "confuses two similar things", "watch_out": "needs one shared axis"}
+    {"id": "mystery-explanation-payoff", "name": "Mystery → explanation → payoff", "parts": ["mystery", "explanation", "payoff"], "proportions": [20, 60, 20], "viewer_brings": "has seen the effect, never the cause", "watch_out": "the mystery must be real, not manufactured",
+     "order": {"parts": {"mystery": ["hook", "misconception"], "explanation": ["parts", "mechanism", "evidence", "limit"], "payoff": ["payoff", "signoff"]}, "misconception": "optional", "relax": []}},
+    {"id": "misconception-correction-demo", "name": "Misconception → correction → demonstration", "parts": ["misconception", "correction", "demonstration"], "proportions": [15, 25, 60], "viewer_brings": "a specific wrong belief", "watch_out": "name the myth once; repeating it reinforces it",
+     "order": {"parts": {"misconception": ["hook", "misconception"], "correction": ["parts", "mechanism"], "demonstration": ["mechanism", "evidence", "limit", "payoff", "signoff"]}, "misconception": "required", "relax": []}},
+    {"id": "question-investigation-mechanism", "name": "Question → investigation → mechanism", "parts": ["question", "investigation", "mechanism"], "proportions": [15, 45, 40], "viewer_brings": "already asks the question", "watch_out": "drags: at most two candidate answers ruled out",
+     "order": {"parts": {"question": ["hook"], "investigation": ["candidate", "misconception", "parts"], "mechanism": ["mechanism", "evidence", "limit", "payoff", "signoff"]}, "misconception": "optional", "relax": ["candidates"]}},
+    {"id": "unexpected-fact-cause-implication", "name": "Unexpected fact → cause → implication", "parts": ["fact", "cause", "implication"], "proportions": [20, 55, 25], "viewer_brings": "no belief; a fact creates one", "watch_out": "the fact must be accurate as worded; it becomes the promise",
+     "order": {"parts": {"fact": ["hook"], "cause": ["misconception", "parts", "mechanism", "evidence"], "implication": ["limit", "payoff", "signoff"]}, "misconception": "optional", "relax": ["evidence-in-mechanism"]}},
+    {"id": "before-mechanism-after", "name": "Before → mechanism → after", "parts": ["before", "mechanism", "after"], "proportions": [20, 60, 20], "viewer_brings": "sees a change, not the process", "watch_out": "weak stakes unless the after matters",
+     "order": {"parts": {"before": ["hook", "misconception", "parts"], "mechanism": ["mechanism", "evidence"], "after": ["limit", "payoff", "signoff"]}, "misconception": "optional", "relax": []}},
+    {"id": "comparison-insight-conclusion", "name": "Comparison → insight → conclusion", "parts": ["comparison", "insight", "conclusion"], "proportions": [35, 40, 25], "viewer_brings": "confuses two similar things", "watch_out": "needs one shared axis",
+     "order": {"parts": {"comparison": ["hook", "misconception", "parts"], "insight": ["mechanism", "evidence"], "conclusion": ["limit", "payoff", "signoff"]}, "misconception": "optional", "relax": [], "require": ["parts"]}}
   ]
 }
