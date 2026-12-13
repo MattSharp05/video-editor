@@ -25,6 +25,11 @@
 - Reading level (Matthew, 2026-11-06, moon tides): keep explainer scripts at about a 3rd-grade reading level: short
   sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid).
 - Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...".
+- Hooks (Matthew, 2026-12-13, Explainer Playbook Ch 1): every account writes hooks from the explainer set
+  (`.claude/skills/video-script/references/hook-types.md`): 3 verbal techniques × 3 visual approaches, a matrix, a
+  promise per hook, a fresh judge picks, done in the script step. Avatar accounts keep the creator formulas
+  (`references/hooks.json`). No source or caveat line on screen: caveats go in the caption. No A/B hook tests; each
+  video's technique is recorded in Broadcast so Tracking can show which do well.
 
 ## Avatar accounts (2026-11-12; `.claude/skills/avatar-cutins/`)
 - When the account has an avatar profile, mark each script line FACE or ANIM (a column in the script table). FACE: the

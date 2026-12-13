@@ -67,7 +67,7 @@ Post progress on anything longer than a minute or two:
 | STEP | Do | Checkpoint `output` |
 |---|---|---|
 | `idea` | A short brief from the idea (the `video-script` skill's brief stage). | `{"title","brief","audience","hook"}` |
-| `script` | `video-script`: the lines at grade-3 reading level. With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","lines":[{"id","text","slot"?}]}` (bump `version` on a redo) |
+| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
 | `style` | `animated-video`: one frame of the hook beat in the chosen style pack (`styles/<style>/README.md`). JPEG, 9:16. | `{"frames":[{"url","caption"}]}` |
 | `visuals` | Key stills, one per scene, ids `s1`, `s2`… (Matthew can redo one scene). | `{"stills":[{"url","scene","caption"}]}` |
 | `face_quote` | Avatar videos only. `avatar-cutins`: face slots, then `gen_face.py quote` with the brief's `face_model.key`. Nothing is paid here. | `{"model","slots":[{"slot","seconds"}],"quote":{"model","seconds","baseUsd","rerollUsd","totalUsd","free"}}` |
@@ -256,7 +256,9 @@ Nobody watches, so you also check the result and prepare it for posting.
    `video.tags` are set; `video.style`, `voice` and `music` are already the slot's.
    `hero_assets` is false: **don't** propose hero 3D assets (no one can approve them).
 2. Run the steps in order, `idea → script → style → visuals → (face_quote) → render`, exactly as in
-   section 3, posting each step's checkpoint. Use the slot's hook in the script; follow `rules`.
+   section 3, posting each step's checkpoint. The slot's hook and `hook_technique` are H1 of the three verbal
+   hooks; the other two use other techniques, and the fresh judge picks. Keep the slot's hook when it survives the
+   facts and the judge; otherwise say why in the checkpoint's `intent`. Follow `rules`.
    - The checkpoint answers `{"status":"approved","next_step":"script"}`: go straight on with
      `next_step` in this same session. No new session comes.
    - `{"status":"waiting"}` (for example an avatar quote over the caps): stop. The routine page shows
@@ -267,7 +269,10 @@ Nobody watches, so you also check the result and prepare it for posting.
 3. **Check your own render** before the render checkpoint, as Matthew would. Make a contact sheet
    (one frame every 2 s), read it, and watch for text cut off or overlapping, scenes out of order, a
    frame that breaks the style pack, black or frozen frames, silence, a voice that drifts, a missing
-   credit, and length (3–90 s; the planner's genre usually wants 20–45 s). Read and run
+   credit, and length (3–90 s; the planner's genre usually wants 20–45 s). Score the first frame against the
+   [frame-0 rules](../video-script/references/hook-types.md#the-frame-0-rules) (subject on screen and already
+   moving, one point of change, one card read in under a second, words and picture on the same thing); a frame 0
+   that fails is fixed before the render checkpoint. Read and run
    `animated-video/references/review.md` (motion, judges, fact-check, mute test) on the render. Fix
    what you can, with a partial re-render where it allows, and render again. Then report honestly:
    `review: {"passed": true|false, "notes": ["what is still wrong, with the time"]}`. `false` makes
@@ -333,7 +338,13 @@ Broadcast or planned by another routine, with `views_24h` when known).
    - `genre` from `genre_mix`, meeting `genre_targets`, spread out so the same genre doesn't post twice
      in a row on one account.
    - `title` (short, the video's promise), `idea` (what the video shows and explains, 2–4 sentences,
-     facts checked), `hook` (the first spoken line, under 12 words).
+     facts checked), `hook` (the first spoken line, under 12 words) and `hook_technique`: an id from
+     `allowed.hook_techniques` (the explainer set in `video-script/references/hook-types.json`; the creator
+     formulas when the routine uses an avatar). Write the hook in that technique and from checked facts only
+     ([hook-types](../video-script/references/hook-types.md#facts-first)).
+   - Rotate techniques like genres: never the same `hook_technique` twice in a row on one account, and no technique
+     on more than about a third of the plan. Choose each from the facts the idea has (a wrong belief → refutation,
+     an everyday experience → everyday-explained or gap-question, a dated number → dated-number…).
    - `style`, `voice_key`, `music_key` from `allowed` only, matched to the idea (`suits`, mood, bpm).
    - Follow `rules`. When they ask for an experiment (rotate voices, compare hook styles, A/B a
      length), assign it evenly and on comparable slots, and say in `notes` which arm a slot is
@@ -342,7 +353,7 @@ Broadcast or planned by another routine, with `views_24h` when known).
 4. Post the whole plan:
    ```bash
    api -X POST "$BROADCAST_URL/api/routines/$BROADCAST_ROUTINE_ID/plan" -d @/tmp/plan.json
-   # {"slots":[{"slot_id","title","idea","genre","hook","style","voice_key","music_key","notes"}, …]}
+   # {"slots":[{"slot_id","title","idea","genre","hook","hook_technique","style","voice_key","music_key","notes"}, …]}
    # → 200 {"status":"planned","slots":20}
    # → 422 {"error":"plan_issues","issues":[{"slot_id","message"}]}: nothing saved
    ```

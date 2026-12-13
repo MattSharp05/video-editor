@@ -12,10 +12,17 @@ speaking time at the creator's pace. It flags:
     differently), and a spoken name the row's picture or text never mentions;
   - a row holding longer than 4 s (confirm the picture changes inside it; a default, the
     creator's findings override it).
-Hook mode (--hooks FILE, one option per line as `spoken | on-screen card`) times each hook,
-names its formula from references/hooks.json, and flags dealbreakers: past 3 s, setup words,
-nothing checkable, a card over 6 words, two options built on the same formula. It never ranks
-hooks: the creator's findings and the proof each hook can show decide.
+Hook mode (--hooks FILE) has two forms:
+  - hooks.json (references/hook-types.md): verbal and visual hooks, the matrix and the chosen pair.
+    Flags: fewer than three of either, two on one technique or approach, an unknown id, the first
+    sentence past 3 s, over 25 words, setup words or a banned phrase, a missing or long card, a
+    number not in the hook's facts, no promise (with --script: a promise not found in the script),
+    a missing matrix cell, no chosen pair, and a rubric score with a 0 or under 9 of 12.
+  - a text file, one option per line as `spoken | on-screen card` (creator formulas): times each
+    hook, names its formula from references/hooks.json, and flags past 3 s, setup words, nothing
+    checkable, a card over 6 words, two options on the same formula.
+It never ranks hooks: the fresh judge, the findings and the proof each hook can show decide.
+--list-hooks prints every technique id (explainer set and creator formulas).
 
 Timings are word counts at a words-per-second pace: --wps, else the profile's "Draft at N",
 else 3.0. Exit status 1 when anything is flagged.
@@ -23,7 +30,9 @@ else 3.0. Exit status 1 when anything is flagged.
 Usage
   python3 check_script.py projects/x/script.md
   python3 check_script.py script.md --wps 2.7
+  python3 check_script.py --hooks projects/x/hooks.json --script projects/x/script.md
   python3 check_script.py --hooks hooks.txt
+  python3 check_script.py --list-hooks
 
 Timing and beat checks adapted from beats.py, and the formula bank from hooks.json, in
 Jakeschincariol/instagram-agent-skill (MIT, (c) 2026 Jake Schincariol; see
@@ -38,6 +47,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS_JSON = os.path.join(HERE, "..", "references", "hooks.json")
+HOOK_TYPES_JSON = os.path.join(HERE, "..", "references", "hook-types.json")
+HOOK_MAX_WORDS = 25  # spoken words in one verbal hook
 PROFILE = os.path.expanduser("~/.video-script/profile.md")
 
 HOOK_END = 3.0       # s: the first sentence should be finished
@@ -353,13 +364,163 @@ def check_hooks(path, wps, pace_src):
     return 1 if nflags else 0
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def hook_catalogue():
+    """(explainer verbal ids, visual ids, creator formula keys, the hook-types JSON)."""
+    with open(HOOK_TYPES_JSON, encoding="utf-8") as f:
+        types = json.load(f)
+    with open(HOOKS_JSON, encoding="utf-8") as f:
+        creator = {slug(h["name"]): h for h in json.load(f)["hooks"]}
+    return ({v["id"]: v for v in types["verbal"]}, {v["id"]: v for v in types["visual"]},
+            creator, types)
+
+
+def list_hooks():
+    verbal, visual, creator, _ = hook_catalogue()
+    print("Explainer verbal techniques (hook-types.json):")
+    for k, v in verbal.items():
+        print(f"  {k:<22} {v['code']:<4} {v['name']}")
+    print("Visual approaches (hook-types.json):")
+    for k, v in visual.items():
+        print(f"  {k:<26} {v['code']:<5} {v['name']}")
+    print("Creator formulas, avatar accounts only (hooks.json):")
+    for k, v in creator.items():
+        print(f"  {k:<26} {v['template']}")
+    return 0
+
+
+def check_hooks_json(path, wps, pace_src, script=None):
+    verbal_ids, visual_ids, creator, types = hook_catalogue()
+    with open(path, encoding="utf-8") as f:
+        h = json.load(f)
+    hset = h.get("set", "explainer")
+    known = creator if hset == "creator" else verbal_ids
+    banned = [b.lower() for b in types["banned"]]
+    rubric = types["rubric"]
+    script_text = ""
+    if script:
+        script_text = re.sub(r"\s+", " ", strip_md(open(script, encoding="utf-8").read())).lower()
+
+    print(f"\nHOOK CHECK  {path}  ·  set {hset}  ·  pace {wps} words/s ({pace_src})")
+    print("=" * 78)
+    flags = []
+
+    def flag(where, msg):
+        flags.append(f"{where}: {msg}")
+        print(f"   FLAG {msg}")
+
+    verbal, visual = h.get("verbal", []), h.get("visual", [])
+    for v in verbal:
+        vid, tech = v.get("id", "?"), v.get("technique", "")
+        spoken, card = v.get("spoken", ""), v.get("card", "")
+        first = (SENT_RE.findall(spoken) or [spoken])[0]
+        say = len(words(first)) / wps
+        print(f"{vid} [{tech or 'no technique'}]  {say:.1f}s first sentence, {len(words(spoken))} words")
+        print(f"   {spoken}")
+        print(f"   card: {card or '-'}")
+        if tech not in known:
+            flag(vid, f"technique '{tech}' isn't in the {hset} set (--list-hooks)")
+        if say > HOOK_END:
+            flag(vid, f"first sentence takes {say:.1f}s (by {HOOK_END:.0f}s; about {int(HOOK_END * wps)} words)")
+        if len(words(spoken)) > HOOK_MAX_WORDS:
+            flag(vid, f"{len(words(spoken))} words (max {HOOK_MAX_WORDS})")
+        if SETUP_RE.search(spoken):
+            flag(vid, "setup words: start at the sentence you'd reach at second six")
+        low = spoken.lower() + " " + card.lower()
+        for b in banned:
+            if b in low:
+                flag(vid, f"banned phrase '{b}'")
+        if not card:
+            flag(vid, "no on-screen card")
+        elif len(words(card)) > CARD_WORDS:
+            flag(vid, f"card is {len(words(card))} words (max {CARD_WORDS})")
+        facts = " ".join(v.get("facts", []))
+        fact_nums = numbers(facts)
+        bare = re.compile(r"\bone\b", re.I)  # "every one", "the one that": not a quantity
+        for n in numbers(bare.sub(" ", spoken)) + numbers(card):
+            if not any(abs(n - m) < 1e-9 for m in fact_nums):
+                flag(vid, f"the number {num(n)} isn't in this hook's facts")
+        promise = (v.get("promise") or "").strip()
+        if not promise:
+            flag(vid, "no promise: quote the script line that pays this hook off")
+        elif script_text:
+            p = re.sub(r"\s+", " ", strip_md(promise)).lower().strip(" .\"'")
+            if p not in script_text:
+                flag(vid, "promise not found in the script (quote the payoff line exactly)")
+        sc = v.get("scores")
+        if sc:
+            missing = [c for c in rubric["criteria"] if c not in sc]
+            total = sum(int(sc.get(c, 0)) for c in rubric["criteria"])
+            zeros = [c for c in rubric["criteria"] if c in sc and int(sc[c]) == 0]
+            print(f"   rubric {total}/12")
+            if missing:
+                flag(vid, f"rubric is missing {', '.join(missing)}")
+            if zeros:
+                flag(vid, f"rubric 0 on {', '.join(zeros)}: rewrite")
+            if total < rubric["pass_total"]:
+                flag(vid, f"rubric {total}/12 (pass {rubric['pass_total']})")
+    for v in visual:
+        vid, app = v.get("id", "?"), v.get("approach", "")
+        print(f"{vid} [{app or 'no approach'}]  {v.get('frame0', '')}")
+        if app not in visual_ids:
+            flag(vid, f"approach '{app}' isn't in hook-types.json (--list-hooks)")
+        if not v.get("frame0"):
+            flag(vid, "no frame0: what is on screen at frame 0")
+        if not v.get("moves"):
+            flag(vid, "no moves: what is already moving at frame 0")
+
+    print()
+    for kind, items, key, label in (("verbal", verbal, "technique", "technique"),
+                                    ("visual", visual, "approach", "approach")):
+        if len(items) < 3:
+            flags.append(f"{kind}: only {len(items)}")
+            print(f"FLAG {len(items)} {kind} hook(s): write three, each on a different {label}")
+        seen = {}
+        for it in items:
+            seen.setdefault(it.get(key), []).append(it.get("id", "?"))
+        for k, ids in seen.items():
+            if len(ids) > 1:
+                flags.append(f"{kind}: {k} twice")
+                print(f"FLAG {', '.join(ids)} all use {k}: use different {label}s")
+    cells = {(c.get("verbal"), c.get("visual")) for c in h.get("matrix", [])
+             if c.get("fit") and c.get("risk")}
+    gaps = [f"{a['id']}×{b['id']}" for a in verbal for b in visual
+            if (a.get("id"), b.get("id")) not in cells]
+    if gaps:
+        flags.append("matrix gaps")
+        print(f"FLAG matrix cells missing fit or risk: {', '.join(gaps)}")
+    sel = h.get("selected") or {}
+    vids, wids = {v.get("id") for v in verbal}, {v.get("id") for v in visual}
+    if sel.get("verbal") not in vids or sel.get("visual") not in wids:
+        flags.append("no selected pair")
+        print("FLAG no chosen pair: selected.verbal and selected.visual must name hooks above")
+    elif not sel.get("why"):
+        flags.append("selected without why")
+        print("FLAG selected pair has no why")
+    else:
+        print(f"chosen: {sel['verbal']} × {sel['visual']}  ({sel.get('judge', 'no judge named')})")
+
+    print(f"\n{len(flags)} flag(s). This checks dealbreakers only; the fresh judge picks the pair.")
+    return 1 if flags else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("script", nargs="?", help="script.md with the script table")
-    ap.add_argument("--hooks", help="file of hook options, one per line: spoken | card")
+    ap.add_argument("--hooks", help="hooks.json, or a text file of options (spoken | card)")
+    ap.add_argument("--list-hooks", action="store_true", help="print every hook technique id")
+    ap.add_argument("--script", dest="script_opt", help="with --hooks: the script, to find each promise in")
     ap.add_argument("--wps", type=float, help="speaking pace, words per second")
     a = ap.parse_args()
     wps, src = read_pace(a.wps)
+    a.script = a.script_opt or a.script
+    if a.list_hooks:
+        sys.exit(list_hooks())
+    if a.hooks and a.hooks.endswith(".json"):
+        sys.exit(check_hooks_json(a.hooks, wps, src, a.script))
     if a.hooks:
         sys.exit(check_hooks(a.hooks, wps, src))
     if not a.script:
