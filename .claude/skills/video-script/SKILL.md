@@ -48,7 +48,11 @@ Find the payoff and the strongest proof before the hook, and check the facts the
 - **Explainers and every account without an avatar:** read [hook-types](references/hook-types.md) and its catalogue [hook-types.json](references/hook-types.json) in full. Write three verbal hooks on three different techniques and three visual hooks (frame 0) on three different approaches, the 3×3 matrix, a rubric score and a **promise** (the script line that pays the hook off, quoted) for each, in `projects/<slug>/hooks.json`. A fresh judge picks the pair. Run `python3 SKILL_DIR/scripts/check_script.py --hooks projects/<slug>/hooks.json --script SCRIPT.md` once the script exists, and fix every flag.
 - **Avatar accounts** (a creator persona speaking): three hooks from different formulas in [hooks.json](references/hooks.json) (read its rules and each formula's trap; borrow the mechanism, never the example's wording), one per line as `spoken | card`, checked with `check_script.py --hooks FILE`. The promise check and the frame-0 rules from hook-types apply too.
 
+<<<<<<< HEAD
 The checker catches dealbreakers (setup words, banned phrases, untraced numbers, a long card, two hooks on one technique, a missing promise or matrix cell); it doesn't pick the winner. A first sentence past 3 s is a warning. The chosen pair's technique and approach ids are recorded with the video (Broadcast's script checkpoint).
+=======
+The checker catches dealbreakers (past 3 s, setup words, banned phrases, untraced numbers, a long card, two hooks on one technique, a missing promise or matrix cell); it doesn't pick the winner. The chosen pair's technique and approach ids are recorded with the video (Broadcast's script checkpoint).
+>>>>>>> 617cd91550e503481c3c8aa020d72dc11ddd4e23
 
 Draft at the creator's pace (from the profile; default 3 spoken words a second). A pace measured from the creator's own recorded VO (words over elapsed seconds, pauses included) beats any default; update the profile after each recording. Three moments are tied to the clock; the rest takes the story's own shape:
 
