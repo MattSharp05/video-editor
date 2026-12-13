@@ -62,6 +62,34 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
   - **Ear rules + checker + fresh reviewer:** the 8 rules in the skill; code checks sentences (20 words hard, 12 soft)
     and digits in spoken text; a fresh reviewer that sees only research, hooks and script lists blocking findings
     before the script checkpoint (two rounds at most).
+- **Ch 6 (2026-12-13), answers kept for the build:**
+  - **Spoken and caption text per line, plus a lexicon:** each line carries a spoken form (numbers spelled out, "one
+    in four" not "25%", no abbreviations or symbols) and a caption form with digits; a pronunciation lexicon per brand
+    and per video; a check fails digits or symbols in spoken text. The ASR read-back stays.
+  - **Licences: keep current** (CREDITS.md files and `imagery_credits`); no per-asset ledger or render block.
+  - **Revision log, recorded and viewable:** every video records its voice takes, draft renders, sessions, fix passes,
+    QA fails and Matthew's redo notes with reasons, and **the reports open from the video in Broadcast** (click a video
+    on the Factory or Posts page to see its reports: QA, judges, revisions).
+  - **Subagent per stage** in routine videos: `STEP=all` stays one session, but each heavy stage (research, script,
+    build, review) runs in a fresh subagent that reads only its input files and returns a short result.
+- **Ch 7 (2026-12-13), answers kept for the build:**
+  - **Full rule audit:** every rule in our skills listed with its most reliable home (hook, script/schema, token,
+    component, project file, skill, subagent); what can be computed moves into checks; written first to
+    `lab/playbook/rule-audit.md` for Matthew to skim.
+  - **No hooks (hard locks):** Matthew skipped them, then chose "none, keep as rules" (Ch 8 round). The written rules
+    stand.
+  - **Reference stills per brand, auto-updated:** each brand keeps reference stills per style in Broadcast; the first
+    approved video sets them, Matthew can replace them; the visual judge compares every new video against them.
+  - **Scene families everywhere,** every style including 3D: films build from a fixed set of reviewed scene families;
+    a new family is a reviewed studio change, never a one-off.
+- **Ch 8 (2026-12-13), answers kept for the build:**
+  - **A video is data:** every film is driven by a `spec.json` checked by a zod schema in the template (text ≤ 60
+    characters, scenes ≥ 1 s, known families, claim ids); the render refuses an invalid spec; broken example specs
+    are kept as tests.
+  - **Pin + check versions:** exact Remotion, `@remotion/*` and zod versions in the template, a check that fails a
+    film whose packages don't match, upgrades as deliberate logged changes.
+  - **Review stills in the video reports:** the stills and contact sheet are uploaded with each version and shown on
+    the video's reports page with the QA, judges and revision log.
 - Where the book conflicts with an established rule of ours (music bed, auto-posting, 3D), ours stands unless Matthew
   changes it. One-shot motion was changed in Ch 4.
 
@@ -74,9 +102,9 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 | 3 Explaining | decided 2026-12-13; to build | |
 | 4 Visual & brand | decided 2026-12-13; to build | |
 | 5 Script | decided 2026-12-13; to build | |
-| 6 Production workflow | | |
-| 7 Studio anatomy | | |
-| 8 Building the studio | | |
+| 6 Production workflow | decided 2026-12-13; to build | |
+| 7 Studio anatomy | decided 2026-12-13; to build | |
+| 8 Building the studio | decided 2026-12-13; to build | |
 | 9 Skills, agents, automation | | |
 | 10 Growth & platforms | | |
 | 11 Monetisation | | |
