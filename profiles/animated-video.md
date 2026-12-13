@@ -40,6 +40,17 @@
   the look pass (`.claude/skills/animated-video/references/look-pass.md`); real places start from the terrain kit
   (public elevation data + public-domain imagery). Measure render cost per upgrade and report it with the stills.
 
+## New films: spec, families, brand wipe (Matthew, Explainer Playbook upgrade, 2026-12-13)
+- A new film is data: `film/src/spec.json` of scene families (hook, mechanism, number, comparison, steps, object,
+  signoff; `place` specified, not built), built and validated by the template (`npm run build`); times come from the
+  voice. Existing films are not migrated.
+- One brand wipe between every scene (accent bar, 15 frames, whoosh 4 frames early); the camera only pushes
+  1.05→1.10 or pans. This replaces the one-shot / hard-cut rules below for spec films, and the 3D series' "hard cuts
+  between worlds".
+- The account's brand kit (Broadcast `video.brand`) wins over the style pack on colours, typefaces, signature and
+  never-list; the pack keeps the technique.
+- Before a version goes out: review stills, visual checks pass, and a fresh agent's visual score ≥ 12/14 with no 0.
+
 ## Motion (Matthew, lab rounds 1–3, 2026-11-04/05; rules in `.claude/skills/animated-video/references/motion-principles.md`, his words in `lab/TASTE.md`)
 - One shot: no cuts; each new frame grows from the old one with a single point of focus that guides the eye.
 - Glass: interface layers look like real glass, and 3D components look a bit more real (depth, light, shadow).

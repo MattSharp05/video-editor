@@ -9,6 +9,13 @@ Broadcast's own docs (`docs/factory-api.md`) become the source of truth once eac
 A record: `{"id", "category", "status": "pass"|"warn"|"fail", "measured", "threshold", "note"?}` (strings; `note` ≤ 300
 chars). Categories: `pacing`, `timing`, `sync`, `sound`, `script`, `facts`, `visual`.
 
+`visual` records (animated-video `templates/remotion-film/visual_check.py`, 2026-12-13): `visual.tokenLint` (warn),
+`visual.contrastText` (text ≥ 4.5:1, fail), `visual.contrastGraphics` (key graphics ≥ 3:1, fail), `visual.safeArea`
+(fail), `visual.textLength` (≤ 60 characters per scene, fail), `visual.flashing` (≤ 3 flashes/s, fail). It writes
+`qa-visual.json` in the same report shape (`"stage": "visual"`) and, with `--merge qa-render.json`, replaces the visual
+records there and recomputes the summary, so the version's `qa` carries both. Missing inputs are `warn` records
+(`qa.py` too: `inputs.qaFacts`, `inputs.cues`).
+
 ## Render checkpoint and `POST /versions` (Broadcast)
 
 Both accept these optional fields beside the existing ones. Broadcast stores them **per version**:

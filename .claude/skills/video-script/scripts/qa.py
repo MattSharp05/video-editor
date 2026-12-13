@@ -9,7 +9,8 @@ Two stages:
   --stage render   after the render: the real word timings (film/src/words.json), the sound cues
                    (film/sound/cues.json), the render (renders/final.mp4) and film/qa-facts.json
                    (cuts, on-screen numbers, word-keyed animations, captions, sensitive spans).
-Anything missing is skipped with a note; pace.json is required.
+pace.json is required. A missing qa-facts.json or cues.json is a warn record (inputs.qaFacts / inputs.cues; the
+film template writes both on build); other missing inputs are skipped with a note.
 
 pace.json (written with the script; references/pacing.md):
   {"target_s": 40,
@@ -466,8 +467,15 @@ def run(a):
     if not W:
         print("qa: no words.json (render stage needs the aligned voice)")
         return 2
-    facts = load(a.facts or pj("film", "qa-facts.json")) or {}
-    cues = load(a.cues or pj("film", "sound", "cues.json"))
+    facts_path, cues_path = a.facts or pj("film", "qa-facts.json"), a.cues or pj("film", "sound", "cues.json")
+    facts = load(facts_path) or {}
+    cues = load(cues_path)
+    if not facts:
+        rep.add("inputs.qaFacts", "timing", "warn", "missing", "film/qa-facts.json",
+                f"no {facts_path}: cuts, number holds, keyed motion and captions not checked (`npm run build` writes it)")
+    if cues is None:
+        rep.add("inputs.cues", "sound", "warn", "missing", "film/sound/cues.json",
+                f"no {cues_path}: sound cues not checked (`npm run build` writes it)")
     if isinstance(cues, dict):
         cues = cues.get("cues")
     fps = facts.get("fps") or a.fps
