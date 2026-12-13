@@ -4,7 +4,7 @@
 Script mode reads the Markdown table in a script (columns: Time, Spoken line, On-screen text,
 What the viewer sees, Capture; matched by header words, any order) and estimates each line's
 speaking time at the creator's pace. It flags:
-  - the first sentence ending after 3 s, and the second after 10 s;
+  - the second sentence ending after 10 s (the first ending after 3 s is a warning);
   - a line that takes longer to say than its time slot;
   - no on-screen text column, no hook card at frame 0, a card over 6 words, a card that only
     repeats the spoken line word for word;
@@ -14,13 +14,14 @@ speaking time at the creator's pace. It flags:
     creator's findings override it).
 Hook mode (--hooks FILE) has two forms:
   - hooks.json (references/hook-types.md): verbal and visual hooks, the matrix and the chosen pair.
-    Flags: fewer than three of either, two on one technique or approach, an unknown id, the first
-    sentence past 3 s, over 25 words, setup words or a banned phrase, a missing or long card, a
+    Flags: fewer than three of either, two on one technique or approach, an unknown id, over 25
+    words, setup words or a banned phrase, a missing or long card, a
     number not in the hook's facts, no promise (with --script: a promise not found in the script),
     a missing matrix cell, no chosen pair, and a rubric score with a 0 or under 9 of 12.
   - a text file, one option per line as `spoken | on-screen card` (creator formulas): times each
-    hook, names its formula from references/hooks.json, and flags past 3 s, setup words, nothing
+    hook, names its formula from references/hooks.json, and flags setup words, nothing
     checkable, a card over 6 words, two options on the same formula.
+A first sentence past 3 s is a warning in every mode (Matthew 2026-12-13).
 It never ranks hooks: the fresh judge, the findings and the proof each hook can show decide.
 --list-hooks prints every technique id (explainer set and creator formulas).
 
@@ -291,8 +292,8 @@ def check_script(path, wps, pace_src):
     elif not cards(rows[0][c_text]):
         flags.append((1, "no hook card at frame 0"))
     if sentences:
-        if sentences[0][0] > HOOK_END:
-            flags.append((1, f"first sentence ends at ~{sentences[0][0]:.1f}s (by {HOOK_END:.0f}s): "
+        if sentences[0][0] > HOOK_END:  # a warning, not a flag (Matthew 2026-12-13)
+            notes.append((f"first sentence ends at ~{sentences[0][0]:.1f}s (aim for {HOOK_END:.0f}s): "
                              f"\"{sentences[0][1][:60]}\""))
         if len(sentences) > 1 and sentences[1][0] > SECOND_END:
             flags.append((1, f"second sentence ends at ~{sentences[1][0]:.1f}s "
@@ -332,9 +333,8 @@ def check_hooks(path, wps, pace_src):
         say = len(words(first)) / wps
         h = formula(spoken, ordered)
         fl = []
-        if say > HOOK_END:
-            fl.append(f"first sentence takes {say:.1f}s (by {HOOK_END:.0f}s; "
-                      f"about {int(HOOK_END * wps)} words)")
+        warn = (f"first sentence takes {say:.1f}s (aim for {HOOK_END:.0f}s; about "
+                f"{int(HOOK_END * wps)} words)") if say > HOOK_END else None
         if SETUP_RE.search(spoken):
             fl.append("setup words: start at the sentence you'd reach at second six")
         if not numbers(spoken) and not names(spoken) and not re.search(r"\bthis\b|\bwatch\b", spoken, re.I):
@@ -350,6 +350,8 @@ def check_hooks(path, wps, pace_src):
             print(f"   card: {card}")
         if h:
             print(f"   trap: {h['trap']}")
+        if warn:
+            print(f"     warn {warn}")
         for f in fl:
             print(f"   FLAG {f}")
         nflags += len(fl)
@@ -423,8 +425,8 @@ def check_hooks_json(path, wps, pace_src, script=None):
         print(f"   card: {card or '-'}")
         if tech not in known:
             flag(vid, f"technique '{tech}' isn't in the {hset} set (--list-hooks)")
-        if say > HOOK_END:
-            flag(vid, f"first sentence takes {say:.1f}s (by {HOOK_END:.0f}s; about {int(HOOK_END * wps)} words)")
+        if say > HOOK_END:  # a warning, not a flag (Matthew 2026-12-13)
+            print(f"   warn first sentence takes {say:.1f}s (aim for {HOOK_END:.0f}s; about {int(HOOK_END * wps)} words)")
         if len(words(spoken)) > HOOK_MAX_WORDS:
             flag(vid, f"{len(words(spoken))} words (max {HOOK_MAX_WORDS})")
         if SETUP_RE.search(spoken):

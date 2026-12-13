@@ -1,4 +1,4 @@
-# Review: motion, judges, stills, fact-check, mute test, restart
+# Review: measured checks, motion, judges, stills, fact-check, mute test, restart
 
 **Before every full render, in order** (each links its section; s2-buffon-matches missed one of these after a merge
 because they live in four places):
@@ -6,8 +6,42 @@ because they live in four places):
 2. the [mute test's stills pass](#mute-test) on captionless stills;
 3. a quarter-scale preview through `motion_check.py` ([motion](#motion));
 4. `render_chunks.sh` with `PROBE=` on the heaviest shot (it refuses to start without one).
-After it: [flicker scan](#temporal-checks), frames either side of each cut, the mute test on the real render, and
-`motion_check.py` again on the full cut (s2-buffon-matches: the preview passed an ending the full cut flagged as a 2 s hold).
+After it: [flicker scan](#temporal-checks), frames either side of each cut, the mute test on the real render,
+`motion_check.py` again on the full cut (s2-buffon-matches: the preview passed an ending the full cut flagged as a 2 s hold),
+and the [measured checks](#measured-checks-qapy) (`qa.py --stage render`).
+
+## Measured checks (qa.py)
+
+"Measure with code, judge with Claude" (Explainer Playbook ch 2). What a number can settle, `qa.py` measures; the
+judges below take the rest. Rates and density rules: [pacing](../../video-script/references/pacing.md).
+
+1. Write `film/qa-facts.json` from the timeline (the same beats the film uses, so it can't drift): `fps`, `cuts`
+   (every hard cut and scene-family transition, in seconds), `numbers` (`{text, in, next, key}`: when each on-screen
+   number appears and when the next element arrives; `key` for the hook's or payoff's number), `keyed` (`{at, word,
+   after, what}`: each animation start that answers a word), `captions` (`{in, out, text}` per caption line) and
+   `sensitive` (`[[from, to]]`: a scene with no sound effects: injury, grief, a medical moment). Mark sounds keyed
+   to a word in `sound/cues.json` with `"word"` (and `"after"` for a word said twice), and beds with `"bed": true`.
+2. Run it on the final render:
+   ```bash
+   python3 .claude/skills/video-script/scripts/qa.py --project projects/<slug> --stage render
+   ```
+   It writes `projects/<slug>/qa-render.json`: one record per check, `{id, category, status, measured, threshold,
+   note}`. Without `cuts` it finds them by scene detection.
+3. Fix every `fail` and render again. Factory videos send the records with the render (broadcast-factory).
+
+| Check | Rule | Status |
+|---|---|---|
+| `pace.overallWpm`, `pace.segmentWpm` | 150–165 overall; a line ≤ 170 (questions, payoff, sign-off ≥ 120) | warn; fail above 175 overall / 180 a line |
+| `pace.density`, `pace.rest`, `pace.loop`, `pace.midLoop` | as at the script stage, on the real times | as there |
+| `timing.lastWord` | the last word ends ≥ 0.3 s before the end | fail |
+| `timing.boundaries` | a cut on a sentence boundary or a pause, never inside a word | fail inside a word; warn mid-clause |
+| `timing.minScene` | ≥ 1 s between cuts | warn |
+| `timing.hold` | a number stays ≥ 1.0 s before the next element, 1.5 s for the key number | warn |
+| `sync.keyedEvents` | a keyed picture or sound within ±3 frames of its word | warn; fail beyond 6 or a word never said |
+| `sync.captions` | a caption line on screen no later than its first word | fail |
+| `timing.sfxDensity` | ≤ 4 one-shots in any second, none in a sensitive scene; about 5 per 10 s at most | fail; warn |
+| `sync.transitionWhoosh` | a cut's whoosh starts 4 frames before it | warn |
+| `timing.total` | within 15% of the target | warn |
 
 ## Motion
 
@@ -83,6 +117,10 @@ plus what to keep, so fixes don't break what works. Between them, cover:
   promise (`hooks.json`); can a newcomer retell what physically
   happens in each line with the sound off; which pictures would a viewer share, and which are the
   literal default a better idea would beat; dead stretches.
+- **Retention:** with `qa-render.json`, `pace.json` and the frames, name the second a viewer is most likely to
+  swipe away and why, using the five shapes in [pacing](../../video-script/references/pacing.md#where-viewers-leave-for-the-reviewer-and-later-tracking)
+  (opening cliff, mid ledge, steady leak, exit before payoff, rewatch bump); check that each line advances the chain
+  or a loop, that no term is used before it is earned, and that the payoff is one idea.
 - **Real-world procedures and facts in the picture:** when the film shows how to do something (CPR hand position,
   a safety step, a dose), ask the judge to check the picture against the real procedure, not only the words. On
   s1-heart-middle the board judge caught hands flat, crossed and splayed over the ribs in a film meant to be saved;

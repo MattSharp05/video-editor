@@ -28,7 +28,7 @@ When a step goes to another agent, its brief names the pages to read.
 | | [picture first](../video-script/references/picture-first.md) | the script is (or should be) picture-first |
 | 2. Format and style | [styles](styles/README.md) and the chosen style's pack | |
 | | [look pass](references/look-pass.md) | 3D |
-| 3. Audio spine | [AI voiceover](references/ai-voiceover.md), [pipeline: timing spine, captions](references/remotion-pipeline.md), [studio sound](../real-sfx/references/studio-sound.md) | |
+| 3. Audio spine | [AI voiceover](references/ai-voiceover.md), [pacing](../video-script/references/pacing.md), [pipeline: timing spine, captions](references/remotion-pipeline.md), [studio sound](../real-sfx/references/studio-sound.md) | |
 | | [avatar cut-ins](../avatar-cutins/SKILL.md) | the account has an avatar |
 | 4–5. Skeleton and build | [pipeline](references/remotion-pipeline.md), [parts](templates/parts/README.md) | |
 | | [sourcing](references/sourcing.md) | before modelling any object: search the free sources first |

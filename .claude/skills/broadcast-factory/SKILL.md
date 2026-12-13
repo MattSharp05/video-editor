@@ -67,11 +67,11 @@ Post progress on anything longer than a minute or two:
 | STEP | Do | Checkpoint `output` |
 |---|---|---|
 | `idea` | A short brief from the idea (the `video-script` skill's brief stage). | `{"title","brief","audience","hook"}` |
-| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
+| `script` | `video-script`: the lines at grade-3 reading level, and the hooks: 3 verbal × 3 visual, the matrix, a promise each, and a fresh judge's pick, in `hooks.json` ([hook-types](../video-script/references/hook-types.md); avatar accounts use the creator formulas). Then `pace.json` (each line's idea units, the loops) and `qa.py --stage script` with no fail ([pacing](../video-script/references/pacing.md)). With an avatar, mark the cut-in lines (`avatar-cutins` FACE lines) with `slot` (`hook`, `mid`, `cta`…). | `{"version","hook","hook_technique","visual_hook","promise","lines":[{"id","text","slot"?}]}` (bump `version` on a redo; `promise` is the id of the line that pays the hook off) |
 | `style` | `animated-video`: one frame of the hook beat in the chosen style pack (`styles/<style>/README.md`). JPEG, 9:16. | `{"frames":[{"url","caption"}]}` |
 | `visuals` | Key stills, one per scene, ids `s1`, `s2`… (Matthew can redo one scene). | `{"stills":[{"url","scene","caption"}]}` |
 | `face_quote` | Avatar videos only. `avatar-cutins`: face slots, then `gen_face.py quote` with the brief's `face_model.key`. Nothing is paid here. | `{"model","slots":[{"slot","seconds"}],"quote":{"model","seconds","baseUsd","rerollUsd","totalUsd","free"}}` |
-| `render` | VO, music, avatar clips, Remotion render, upload (below). | `{"upload","proxy","git_sha","duration_s","fps","loudness_lufs","true_peak_db","face_share","imagery_credits":[…],"caption_options"?:[…]}` |
+| `render` | VO (paced per line), music, avatar clips, Remotion render, measured checks, upload (below). | `{"upload","proxy","git_sha","duration_s","fps","loudness_lufs","true_peak_db","face_share","imagery_credits":[…],"caption_options"?:[…],"qa":[…]}` (`qa`: the `checks` of `qa-render.json`) |
 | `revise` | Answer the batch of notes with a new version (section 5). Not a checkpoint: `POST /versions`. | — |
 
 Images and the final video go through Broadcast's storage, not git:
@@ -95,7 +95,9 @@ section 8, where this session goes on with `next_step`).
 - **Voice:** the brief's `voice.key` is a voice in `lab/voice-picker/library/voices.json`: render the
   lines with `lab/voice-picker/library/say.py --voice <key> --lines lines.json --out vo/`, which clones
   every line from that voice's reference clip (never design per line: it drifts). A key that isn't in
-  the library: fail the step and say which voice is missing. Credit: `voice.credit`.
+  the library: fail the step and say which voice is missing. Credit: `voice.credit`. Then pace every line
+  with `fit_pace.py` before assembling ([AI voiceover](../animated-video/references/ai-voiceover.md#assemble-time-check)):
+  a line still too fast at the floor gets shortened (keep the meaning; update `pace.json`) or regenerated.
 - **Music:** the brief's track, baked into the mix (Instagram's library can't be used through the API),
   ducked under speech. Keep its exact credit for the caption.
 - **Avatar clips** (`video.use_avatar`): `avatar-cutins` with `FACE_VIA=broadcast` so every paid call
@@ -124,6 +126,10 @@ section 8, where this session goes on with `next_step`).
   (NASA, Wikimedia CC BY-SA…) and, optionally, 2–3 `caption_options` that end with every credit line.
   Broadcast keeps every render as a numbered version (v1, v2…) with its recipe; `git_sha` is required
   (422 `missing_git_sha` without it).
+- **Measured checks:** write `film/qa-facts.json` and run `qa.py --stage render` on the final render
+  ([review: measured checks](../animated-video/references/review.md#measured-checks-qapy)). Fix every `fail`
+  and render again (a partial re-render where it allows). Send the records as `qa` (the `checks` array of
+  `qa-render.json`) with the render checkpoint and with every `/versions` post; Broadcast shows them on the version.
 - **Never queue or post it.** No `/api/content`, no upload script: Matthew schedules it on the page.
 
 ### Deliver a version (render and revise)
@@ -181,8 +187,9 @@ new version. Only one batch per video is open at a time.
      --argjson dur "$DUR" --argjson fps "$FPS" --argjson lufs "$LUFS" --argjson peak "$PEAK" \
      --arg intent "Moved the title in 6 frames and enlarged the label; music left as is." \
      --slurpfile answers /tmp/answers.json \
+     --slurpfile qa qa-render.json \
      '{batch_id:$batch, upload:$up, proxy:$px, git_sha:$sha, duration_s:$dur, fps:$fps,
-       loudness_lufs:$lufs, true_peak_db:$peak, intent:$intent, answers:$answers[0]}' > /tmp/version.json
+       loudness_lufs:$lufs, true_peak_db:$peak, intent:$intent, answers:$answers[0], qa:$qa[0].checks}' > /tmp/version.json
    api -X POST "$BROADCAST_URL/api/factory/$BROADCAST_VIDEO_ID/versions" -d @/tmp/version.json
    # → 201 {"version":"<id>","number":3}
    ```
@@ -273,10 +280,15 @@ Nobody watches, so you also check the result and prepare it for posting.
    [frame-0 rules](../video-script/references/hook-types.md#the-frame-0-rules) (subject on screen and already
    moving, one point of change, one card read in under a second, words and picture on the same thing); a frame 0
    that fails is fixed before the render checkpoint. Read and run
-   `animated-video/references/review.md` (motion, judges, fact-check, mute test) on the render. Fix
+   `animated-video/references/review.md` (measured checks, motion, judges, fact-check, mute test) on the render. Fix
    what you can, with a partial re-render where it allows, and render again. Then report honestly:
    `review: {"passed": true|false, "notes": ["what is still wrong, with the time"]}`. `false` makes
    Broadcast redo the render once with your notes as `NOTE`; a second `false` fails the slot.
+   **Measured checks get at most two fix passes** (Matthew, 2026-12-13): run `qa.py --stage render`, fix the fails,
+   render, run it again; fix once more if needed. If a `fail` is still there after the second pass, stop fixing:
+   post the render checkpoint with `qa` (the fails in it) and `review.passed: false`. Broadcast then skips the slot
+   and the routine goes on with its next video; it never posts a video with a failed measured check, and doesn't
+   redo it.
 4. **Cover:** pick the frame that reads best as a still (the hook's key visual, big text, no motion
    blur), export it as a 1080×1920 JPEG, and upload it through `/assets` (`image/jpeg`):
    ```bash

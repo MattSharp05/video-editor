@@ -48,7 +48,7 @@ Find the payoff and the strongest proof before the hook, and check the facts the
 - **Explainers and every account without an avatar:** read [hook-types](references/hook-types.md) and its catalogue [hook-types.json](references/hook-types.json) in full. Write three verbal hooks on three different techniques and three visual hooks (frame 0) on three different approaches, the 3×3 matrix, a rubric score and a **promise** (the script line that pays the hook off, quoted) for each, in `projects/<slug>/hooks.json`. A fresh judge picks the pair. Run `python3 SKILL_DIR/scripts/check_script.py --hooks projects/<slug>/hooks.json --script SCRIPT.md` once the script exists, and fix every flag.
 - **Avatar accounts** (a creator persona speaking): three hooks from different formulas in [hooks.json](references/hooks.json) (read its rules and each formula's trap; borrow the mechanism, never the example's wording), one per line as `spoken | card`, checked with `check_script.py --hooks FILE`. The promise check and the frame-0 rules from hook-types apply too.
 
-The checker catches dealbreakers (past 3 s, setup words, banned phrases, untraced numbers, a long card, two hooks on one technique, a missing promise or matrix cell); it doesn't pick the winner. The chosen pair's technique and approach ids are recorded with the video (Broadcast's script checkpoint).
+The checker catches dealbreakers (setup words, banned phrases, untraced numbers, a long card, two hooks on one technique, a missing promise or matrix cell); it doesn't pick the winner. A first sentence past 3 s is a warning. The chosen pair's technique and approach ids are recorded with the video (Broadcast's script checkpoint).
 
 Draft at the creator's pace (from the profile; default 3 spoken words a second). A pace measured from the creator's own recorded VO (words over elapsed seconds, pauses included) beats any default; update the profile after each recording. Three moments are tied to the clock; the rest takes the story's own shape:
 
@@ -57,6 +57,8 @@ Draft at the creator's pace (from the profile; default 3 spoken words a second).
 - **The end**: the payoff, the hook's promise shown on screen, then at most one short call to action. Anything after the payoff plays to a leaving audience.
 
 For an **explainer** (how something works), read [explainers](references/explainers.md) before drafting.
+
+For every video made in code, read [pacing](references/pacing.md) before drafting: write each line to its word budget, tag its idea units in `projects/<slug>/pace.json` with the loops, and run `python3 SKILL_DIR/scripts/qa.py --project projects/<slug> --stage script`. Fix every fail (density over 5 per 10 s, a payoff before 60%); a warning stays only with its reason in the delivery.
 
 Beside every line, write two more things: the on-screen text and the picture. For a video made in code, the picture is written in full, as [picture first](references/picture-first.md) sets out.
 
@@ -87,6 +89,7 @@ Hold the script against these, the findings file and the platform notes before d
 - Every claim is shown. Voice, caption and screen give the same number.
 - The hook card works muted, and every card is six words or fewer.
 - `check_script.py` runs clean, or each remaining flag has a stated reason.
+- `qa.py --stage script` has no fail: about 3 idea units per 10 s (never over 5), a rest every 15 s, the payoff in the final 30–40%, a smaller loop in the middle third ([pacing](references/pacing.md)).
 - Every promise in the hook is paid off on screen.
 - `hooks.json` runs clean through `check_script.py --hooks … --script …` (explainers), and frame 0 meets the frame-0 rules in [hook-types](references/hook-types.md#the-frame-0-rules).
 - Every sentence, read on its own, says who does what to what, and where any result goes. Replace omitted objects and ambiguous references with the noun; keep pronouns whose referent is clear. Revisions break this, so check again after each one.

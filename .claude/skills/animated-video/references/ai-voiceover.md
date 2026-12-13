@@ -43,6 +43,14 @@ the user heard it ("the explainers sound different"). So:
 
 ## Assemble, time, check
 
+**Pace each line before assembling** (Explainer Playbook ch 2: never above ~170 wpm in a line). Inside a line our
+cloned voices read 180–245 wpm (15 films measured 2026-12-13); the pauses between lines hid it in the overall
+rate. After `say.py`, run
+`uv run --with numpy --with soundfile python lab/voice-picker/library/fit_pace.py --lines lines.json --dir projects/<slug>/vo/`:
+it slows each line above 168 wpm toward 162 with a pitch-keeping `atempo`, never more than 15% (keeping the
+original as `<id>.raw.wav`), and lists any line still too fast: shorten it or regenerate it with another seed. Then
+assemble. Listen for stretch artefacts on the first film that uses it (Matthew's ear decides the floor).
+
 1. Trim each line's silence (RMS envelope, threshold about -42 dB, small pre-roll and tail) and
    join with pauses: about 0.25–0.55 s, longer at the turns of the argument; keep each line's
    start in `line_starts.json` (`projects/grand-canyon-01/vo/assemble.py`).

@@ -48,6 +48,10 @@ Three layers, used in this order:
 - Repeats of one kind rise in pitch item by item (found 1, 2, 3) or vary the file.
 - Restraint: every sound has a visible cause; about 7 weighted events per 10 s in an app reel,
   2.7 per 10 s under a voice-led explainer (Grand Canyon 01: 21 cues in 77 s). Print the density.
+- Never more than 4 one-shots in any second, and none in a sensitive scene (injury, grief, a medical moment). A
+  sound that answers a word lands within ±3 frames of it: give its row in `cues.json` the `"word"` (and `"after"`
+  for a word said twice) and mark beds `"bed": true`, so `qa.py --stage render` measures both
+  (animated-video [review](../../animated-video/references/review.md#measured-checks-qapy)).
 - Where the library has no real sound (deep rumble, crumble, grit), a filtered noise layer
   (`anoisesrc` + filters) is acceptable in this studio; label it synthesized. Library gaps:
   `library/sfx/CREDITS.md`.
