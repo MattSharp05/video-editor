@@ -63,8 +63,5 @@ An empty list means no findings. `line` is a pace.json line id, or `"script"` fo
    cheap), reruns `qa.py --stage script` until it has no fail, and keeps round 1 as `review-script.r1.json`.
 2. Round 2: a **new** fresh reviewer (not the first one resumed) reviews the fixed files the same way.
 3. After round 2, stop. Anything still blocking is **reported**: in the delivery (by hand) or in the script
-   checkpoint's `review_blocking` (factory), with the finding text. No third round: endless writer–reviewer loops
+   checkpoint's `intent` (factory), with the finding text. No third round: endless writer–reviewer loops
    burn usage without improving the judgement.
-
-The judgement fixture `fixtures/judgement/reviewer-broken-link.md` tests this brief: a script with a planted broken
-causal link must get a blocking `chain` finding on the right line.

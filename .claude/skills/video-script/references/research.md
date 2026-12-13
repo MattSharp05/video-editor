@@ -82,6 +82,4 @@ Give a fresh subagent only this brief, the topic and the questions (no script, n
 > Return only JSON in the research.json format (questions with answers, claims without `approved`, misconceptions,
 > excluded). No summary, no script ideas.
 
-The main session then runs the fact-check pass (step 3) and writes `projects/<slug>/research.json`. The judgement
-fixture `fixtures/judgement/researcher-planted-myth.md` tests this brief: a popular false statistic must land in
-`excluded`.
+The main session then runs the fact-check pass (step 3) and writes `projects/<slug>/research.json`.
