@@ -1,6 +1,6 @@
 # Video-script profile
 
-- Creator: Matthew. Records his own voiceover.
+- Creator: Matthew (who voices what: "Voiceover" below).
 - Platform: Instagram Reels (9:16) first; others later. Confirm per video.
 - Default goal: reach, unless the brief says otherwise.
 - Pace: measured on trip-social-01 take 1: 89 words in 32.7 s, about 2.7 words a second including
@@ -23,13 +23,24 @@
   (`projects/grand-canyon-01/vo/ref_design-m2_hook.wav`): never design per line (it drifts).
 - design-m2 ran about 2.8 words/s in full sentences (77 s VO): draft scripts for it at that pace.
 - Reading level (Matthew, 2026-11-06, moon tides): keep explainer scripts at about a 3rd-grade reading level: short
-  sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid).
-- Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...".
+  sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid). This is
+  the aim; the checked limits are the ear rules (12 words soft, 20 hard: `references/ear-rules.md`).
+- Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...". "Most" is a
+  claim: keep it only with a poll in the facts, else "Lots of people think..." (`references/hook-types.md`).
 - Hooks (Matthew, 2026-12-13, Explainer Playbook Ch 1): every account writes hooks from the explainer set
   (`.claude/skills/video-script/references/hook-types.md`): 3 verbal techniques × 3 visual approaches, a matrix, a
   promise per hook, a fresh judge picks, done in the script step. Avatar accounts keep the creator formulas
   (`references/hooks.json`). No source or caveat line on screen: caveats go in the caption. No A/B hook tests; each
   video's technique is recorded in Broadcast so Tracking can show which do well.
+- Script stage (Matthew, 2026-12-13, Explainer Playbook Ch 3, 5, 6): explainers are built as files in order:
+  `research.json` (claim ids F01…, quotes, source types, excluded with reasons) → `plan.json` (objective, the viewer's
+  misconception, a 3–6 link cause chain, the word budget, every fact SAY / SHOW / LABEL / POST CAPTION / CUT, an
+  analogy mapping card) → `hooks.json` → lines → `pace.json` → `qa.py --stage script` → a fresh reviewer (two rounds).
+  Strict explanation order (hook → misconception once → parts → mechanism → evidence → limit → payoff), relaxed only
+  as each structure says (`references/order.md`); the structure is recorded. **No on-screen labels** ("Simplified"):
+  simplifications pass the expert test; qualifications are said. Each line has a spoken form (numbers in words) and a
+  caption form (digits); names go in a lexicon (`profiles/lexicons/<brand>.json`, `projects/<slug>/lexicon.json`).
+  Factual lines and on-screen numbers cite claim ids; a company's own study is named aloud.
 
 ## Avatar accounts (2026-11-12; `.claude/skills/avatar-cutins/`)
 - When the account has an avatar profile, mark each script line FACE or ANIM (a column in the script table). FACE: the

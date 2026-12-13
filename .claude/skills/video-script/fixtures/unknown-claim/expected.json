@@ -1,0 +1,4 @@
+{
+ "fail": ["facts.claims", "plan.facts"],
+ "planted": "line 7 cites F09, which research.json doesn't have (so F03, a SAY fact, is left uncited too)"
+}

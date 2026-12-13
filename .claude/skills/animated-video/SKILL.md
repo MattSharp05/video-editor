@@ -28,9 +28,9 @@ When a step goes to another agent, its brief names the pages to read.
 | | [picture first](../video-script/references/picture-first.md) | the script is (or should be) picture-first |
 | 2. Format and style | [styles](styles/README.md) and the chosen style's pack | |
 | | [look pass](references/look-pass.md) | 3D |
-| 3. Audio spine | [AI voiceover](references/ai-voiceover.md), [pipeline: timing spine, captions](references/remotion-pipeline.md), [studio sound](../real-sfx/references/studio-sound.md) | |
+| 3. Audio spine | [AI voiceover](references/ai-voiceover.md), [pacing](../video-script/references/pacing.md), [pipeline: timing spine, captions](references/remotion-pipeline.md), [studio sound](../real-sfx/references/studio-sound.md) | |
 | | [avatar cut-ins](../avatar-cutins/SKILL.md) | the account has an avatar |
-| 4–5. Skeleton and build | [pipeline](references/remotion-pipeline.md), [parts](templates/parts/README.md) | |
+| 4–5. Skeleton and build | [pipeline](references/remotion-pipeline.md) (a video is data), [families](references/families.md), [parts](templates/parts/README.md) | |
 | | [sourcing](references/sourcing.md) | before modelling any object: search the free sources first |
 | | [hero assets](../hero-assets/SKILL.md) | the user asks for a paid generated model |
 | | [three.js](references/three.md) | 3D |
@@ -70,7 +70,7 @@ animators the numbers: lights, fog and grading drift a named colour toward grey.
 the user liked sets the bar for finish and pace, never the ideas, devices or look.
 
 **Motion follows the [motion principles](references/motion-principles.md):** one lead at a time and
-one thread with a carrier at every hand-off, one visual language declared before building,
+scenes joined only by the brand wipe, the camera on a slow push or pan, one visual language declared before building,
 emphasis without boxes, and a background from the film's own world.
 
 **Feedback narrows a picture, never the imagination.** When the user rejects an idea, write down
@@ -120,6 +120,8 @@ the brainstorm runs only for beats it left open, and its look sheet is the writt
 
 ## 2. Lock the format and the style
 
+- When the video's account has a brand kit (Broadcast `video.brand`), save it as `film/src/brand.json`: its
+  colours, typefaces, signature and never-list win over the style pack's; the pack keeps the technique.
 - When the request names the format and style, confirm it in one line. Otherwise show styles that
   genuinely differ as style frames of the same beat ([styles](styles/README.md)) and get a pick;
   read the chosen style's pack when it has one.
@@ -151,8 +153,14 @@ placeholder draft on the board, then quoted face clips composited with `AvatarSl
 
 ## 4. Skeleton and board
 
-Copy `templates/remotion-film/`, wire acts, captions and audio, and render stills across the
-timeline ([pipeline](references/remotion-pipeline.md)). Unverified facts stay out of the film.
+Copy `templates/remotion-film/` and write the film as data (since 2026-12-13): `src/spec.json` lists the scenes,
+each a [scene family](references/families.md) with its text, numbers (with claim ids) and the words they land on;
+the style pack and the account's brand kit (`src/brand.json`) give the tokens. `npm run build` makes the tokens,
+times every scene and cue from `words.json` (length comes from the voice), validates the spec with readable errors,
+and writes `qa-facts.json` and `sound/cues.json` ([pipeline: a video is data](references/remotion-pipeline.md#a-video-is-data-specjson)).
+Never write times or one-off layouts: a beat no family fits becomes a picture (`src/pictures/`) or a proposed new
+family. Scenes join with the one brand wipe; the camera only pushes or pans ([motion principles](references/motion-principles.md)).
+Render the review stills (`npm run stills`). Existing hand-built films keep their acts and are not migrated. Unverified facts stay out of the film.
 A fresh agent [fact-checks](references/review.md#fact-check) every claim as worded, spoken and on
 screen, before the board.
 
@@ -190,6 +198,10 @@ Agents see frames, not playback: check motion as strips of consecutive frames
 was only measured. When you can't trust your own eye, have independent fresh agents judge
 ([review](references/review.md)); stop iterating when a round gains little or the top issue
 needs the user.
+Spec films: [review stills](references/review.md#review-stills-spec-films) with masks, then the
+[visual checks](references/review.md#visual-checks) (`npm run visual`; contrast, flashing, safe area, text length,
+token lint) must pass, and a fresh agent writes the [scored visual review](references/review.md#scored-visual-review)
+(`visual-score.json`, pass ≥ 12/14 with no 0).
 Check [stills](references/review.md#stills-before-renders) at every beat before each full render,
 and fix after it by [partial re-render](references/review.md#fix-by-partial-re-render).
 

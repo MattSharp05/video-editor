@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "source": "Jakeschincariol/instagram-agent-skill skills/ig-reel/hooks.json at d03c56b (2026-09-13), MIT, (c) 2026 Jake Schincariol; licence in hooks.LICENSE. Copied unchanged except this field. The examples come from a business-creator niche: borrow the mechanism, never the wording.",
+  "source": "Jakeschincariol/instagram-agent-skill skills/ig-reel/hooks.json at d03c56b (2026-09-13), MIT, (c) 2026 Jake Schincariol; licence in hooks.LICENSE. Copied unchanged except this field and the payoff-timing rule in `rules` (2026-12-13, to match our pacing rule). The examples come from a business-creator niche: borrow the mechanism, never the wording.",
   "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
   "rules": [
     "Write the spoken line and the on-screen line separately. On screen is the shorter, blunter one, six words or fewer, no punctuation it does not need.",
@@ -8,7 +8,7 @@
     "Say the number. 'A lot' is not a number and neither is 'so much time'.",
     "The first frame is a hook too. A static talking head at 0:00 with no motion and no text is three hooks wasted.",
     "If the hook would work for anyone else in your niche, it is not your hook. Put the thing only you can say in it.",
-    "A hook promises something. Deliver it before the halfway mark or the retention you bought gets handed back."
+    "A hook promises something. Pay it off after 60% of the length, ideally in the final 30%, and never leave it unanswered: answer too early and the rest has no reason to be watched (our pacing rule, pacing.md; the source said before the halfway mark)."
   ],
   "hooks": [
     {

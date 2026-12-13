@@ -1,0 +1,129 @@
+{
+ "_note": "FIXTURE: invented test data for run_fixtures.py.",
+ "target_s": 40,
+ "structure": "misconception-correction-demo",
+ "lines": [
+  {
+   "id": "1",
+   "text": "Your headphones don't just block noise. They add sound.",
+   "caption": "Your headphones don't just block noise. They add sound.",
+   "ideas": 1,
+   "role": "hook",
+   "claims": [
+    "F01"
+   ],
+   "card": "THEY ADD SOUND"
+  },
+  {
+   "id": "2",
+   "text": "Lots of people think they work like a great earplug.",
+   "caption": "Lots of people think they work like a great earplug.",
+   "ideas": 1,
+   "role": "misconception",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "3",
+   "text": "Each ear cup hides a tiny microphone and a speaker.",
+   "caption": "Each ear cup hides a tiny microphone and a speaker.",
+   "ideas": 2,
+   "role": "parts",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "4",
+   "text": "So what does the speaker play?",
+   "caption": "So what does the speaker play?",
+   "ideas": 0,
+   "role": "rest"
+  },
+  {
+   "id": "5",
+   "text": "The microphone hears the hum around you.",
+   "caption": "The microphone hears the hum around you.",
+   "ideas": 1,
+   "role": "mechanism",
+   "link": "L1",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "6",
+   "text": "The speaker plays the same wave, flipped upside down.",
+   "caption": "The speaker plays the same wave, flipped upside down.",
+   "ideas": 1,
+   "role": "mechanism",
+   "link": "L2",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "7",
+   "text": "Where a peak meets a dip, the two cancel out.",
+   "caption": "Where a peak meets a dip, the two cancel out.",
+   "ideas": 1,
+   "role": "mechanism",
+   "link": "L3",
+   "claims": [
+    "F03"
+   ]
+  },
+  {
+   "id": "8",
+   "text": "So why do voices still get through?",
+   "caption": "So why do voices still get through?",
+   "ideas": 0,
+   "role": "rest"
+  },
+  {
+   "id": "9",
+   "text": "In a test by Acme Audio, the hum dropped by 30 decibels.",
+   "caption": "In a test by Acme Audio, the hum dropped by 30 decibels.",
+   "ideas": 1,
+   "role": "evidence",
+   "claims": [
+    "F04"
+   ],
+   "card": "-30 DECIBELS"
+  },
+  {
+   "id": "10",
+   "text": "Voices change too fast, so the padding has to stop them.",
+   "caption": "Voices change too fast, so the padding has to stop them.",
+   "ideas": 2,
+   "role": "limit",
+   "claims": [
+    "F02"
+   ]
+  },
+  {
+   "id": "11",
+   "text": "So the quiet you hear is extra sound, not a wall.",
+   "caption": "So the quiet you hear is extra sound, not a wall.",
+   "ideas": 1,
+   "role": "payoff",
+   "claims": [
+    "F01"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "11"
+  },
+  {
+   "kind": "mid",
+   "opens": "8",
+   "closes": "10",
+   "question": "Why do voices still get through?"
+  }
+ ]
+}

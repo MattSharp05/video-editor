@@ -224,3 +224,48 @@ List each change here (file, what, why) so an upstream sync keeps it.
   Script section and checklist in `SKILL.md` routing to them; `references/hooks.json` (creator formulas) is now the
   avatar-account set. One line in `animated-video/references/review.md` (Story judge scores frame 0 against the
   frame-0 rules and checks the promise). Why: Matthew's playbook upgrade, chapter 1 (`lab/playbook/`).
+- 2026-12-13 `video-script` (Explainer Playbook Ch 3, 5, 6, 9; `lab/playbook/README.md` decisions): new references
+  `research.md` (research.json, claim ids, researcher subagent brief), `plan.md` (plan.json: objective,
+  misconception, cause chain, word budget, fact outcomes, analogy mapping cards), `order.md` (the strict explanation
+  order, line roles, how each structure maps onto it, every qa.py script check), `ear-rules.md` (the eight rules,
+  spoken vs caption text, the pronunciation lexicon) and `script-review.md` (fresh reviewer rubric, brief,
+  `review-script.json`, two rounds); `structures.json` gains `explanation_order` and an `order` per structure;
+  `pacing.md` and `explainers.md` route to them. `scripts/script_checks.py` (imported by `qa.py --stage script`;
+  qa.py gains `--plan`, `--research`, `--lexicon` and a `pace.loopRole` warning), `scripts/run_fixtures.py` and
+  `fixtures/` (15 planted-error cases + 2 judgement cases). The Script section and checklist in `SKILL.md` give the
+  file order. Outside the skill: `lab/voice-picker/library/say.py --lexicon` (and pace.json input) and a lexicon
+  section in `animated-video/references/ai-voiceover.md`. Why: Matthew's playbook upgrade, chapters 3, 5, 6 and 9.
+- 2026-12-13 `animated-video` film foundation (Explainer Playbook upgrade, chapters 2, 4, 8, 9; `lab/playbook/`).
+  `templates/remotion-film/`: a video is data (`src/spec.json` + zod schema `src/spec/schema.ts`, checks/retime/facts/
+  stills plan `src/spec/check.ts`, `scripts/*.mts` build, tokens, retime, validate, facts, stills, versions, test-spec
+  with broken fixtures in `scripts/fixtures/`; `calculateMetadata` refuses an invalid spec); scene families
+  (`src/families/`, 2D and a shared three.js stage; `place` specified only) with a picture slot (`src/pictures/`);
+  the one brand wipe (`src/kit/wipe.tsx`) and push/pan-only camera (`src/kit/move.ts`); tokens generated from the
+  Broadcast brand kit over the pack's new `styles/<pack>/tokens.json`; `qa-facts.json` and `sound/cues.json` written
+  on build; `visual_check.py` (token lint, contrast, flashing, safe area, text length: category `visual`),
+  `contact_sheet.py`, `standin_words.py`; exact version pins (`versions.json`, `VERSIONS.md` upgrade log). Docs:
+  new `references/families.md`; spec sections in `references/remotion-pipeline.md`; review stills, visual checks and
+  the scored visual reviewer in `references/review.md`; the wipe and camera rules in `references/motion-principles.md`
+  and the style pack READMEs; `SKILL.md` steps 2, 4, 6 and the read table. `video-script/scripts/qa.py`: a missing
+  `qa-facts.json` or `cues.json` is a `warn` record (`inputs.qaFacts`, `inputs.cues`). `lab/playbook/contracts.md`:
+  the visual record ids. Why: Matthew's playbook upgrade (consistent, checkable films from data). Existing project
+  films are not migrated.
+- 2026-12-13 rule-audit fixes (`lab/playbook/rule-audit.md` contradictions; `lab/playbook/README.md` decisions win).
+  Brand wipe and push/pan for every new film and style, 3D included (was scoped to spec films): `animated-video`
+  `references/motion-principles.md` ("One shot, one thread" becomes "Inside a scene: one lead"; hand-offs, carriers,
+  hard cuts and free camera dropped; wipe whoosh starts 4 frames before the cut, was "peaks on the cut"; motion_check
+  bars flagged for recalibration on push/pan films), `review.md`, `three.md`, `look-pass.md`, `compositing.md`,
+  `SKILL.md` motion line, the five style packs, `templates/parts/README.md` and the motion kit README (camera rig kept
+  for older films); `video-script` `references/picture-first.md` (thread without carriers, no continuous shot) and
+  `hook-types.md` ("3D, one shot"). Hooks: `hook-types.md` and `.json` say "most people" needs a poll (picture-first
+  points there), a hook is ≤ 25 words in sentences ≤ 12, its first sentence the planner's `hook` (< 12).
+  `references/hooks.json` payoff rule now matches pacing (after 60 %), noted in its `source`. No A/B tests:
+  `references/insights.md#testing` is the one home; `video-script/SKILL.md` and `avatar-cutins/SKILL.md` point there.
+  `broadcast-factory/SKILL.md` §3 script line (plain words inside the ear rules, was "grade-3") and §5 example (music
+  11 dB under, was 18). `video-edit` never posts: `references/publish.md` hands off to Broadcast, `SKILL.md`
+  description and pointer. Setup lines in `three.md`, `templates/parts/README.md` and the water kit README use the
+  template's pinned `package.json`. Duplicates removed: `ai-voiceover.md` (one CPU job, once), `picture-first.md`
+  scout time-box (points to sourcing), `reflection.md` approval (points to reflect). Profiles (`profiles/`):
+  `animated-video.md` (wipe for every film, face share 20–30 %, no A/B), `video-script.md` (reading level is an aim
+  inside the ear rules; "most" needs a poll; one voiceover line). real-sfx: its own `UPSTREAM.md`. Why: the Ch 7 rule
+  audit.

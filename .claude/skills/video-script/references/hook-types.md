@@ -20,7 +20,9 @@ What the evidence says, so we don't over-learn it:
 - Question hooks aren't better by default, and clickbait costs credibility a little every time.
 - Famous numbers ("1.7 seconds", "63% in 3 seconds", the goldfish) describe ads or are myths. There is no proven ideal
   hook length. Our target stays: **the gap is open by about 3 s** (Instagram counts a skip in the first 3 s), and the
-  first sentence finishing by 3 s stays a checker flag. A hook takes as many words as it needs, up to 25.
+  first sentence finishing by 3 s stays a checker flag. A hook takes as many words as it needs, up to 25 in all, in
+  sentences of 12 words or fewer ([ear rules](ear-rules.md)); its first sentence is the routine planner's `hook`, under
+  12 words.
 
 ## Facts first
 
@@ -32,16 +34,17 @@ Choose the technique from the facts you have:
 - a dated, surprising fact → state it (dated-number, counter-intuitive), and let the picture show it;
 - an everyday experience → ask the specific question it raises (gap-question, everyday-explained, almost-know);
 - a wrong belief people really hold → name it once, then contradict it (refutation; Matthew's favourite shape,
-  "Most people think... but actually...");
+  "Most people think... but actually..."). "Most" is itself a claim: keep it only when a poll in the facts supports
+  it; otherwise "Lots of people think..." or "You might think..." (both s1 myth-busters were reworded this way);
 - none of these → there is no hook yet: go back to the research.
 
 ## Write three and three, then the matrix
 
-1. **Three verbal hooks, three different techniques** from `verbal`. Each: the spoken line (≤ 25 words, numbers spelled
-   as spoken), the on-screen card (six words or fewer, works muted), the facts it uses, and its **promise**: the exact
+1. **Three verbal hooks, three different techniques** from `verbal`. Each: the spoken line (≤ 25 words, each sentence
+   ≤ 12, numbers spelled as spoken), the on-screen card (six words or fewer, works muted), the facts it uses, and its **promise**: the exact
    script line that pays it off, quoted. No payoff line, no hook.
 2. **Three visual hooks, three different approaches** from `visual`. Each: what frame 0 shows, what is already moving,
-   and the card's place. Design them in the film's style and world (most of ours are 3D, one shot): a style frame of the
+   and the card's place. Design them in the film's style and world (most of ours are 3D; frame 0 is scene 1 on its slow push): a style frame of the
    chosen one comes later in the `style` step.
 3. **The 3×3 matrix**: every verbal × visual pair, one sentence on fit and one on risk. The best pairs show the same
    thing the words say at the same moment. Watch for two classic failures:

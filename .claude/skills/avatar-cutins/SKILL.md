@@ -88,8 +88,9 @@ override it. Providers ([face-models.md](references/face-models.md)):
 Keys never go in the repo, the profile or a prompt.
 
 ## What to try (log results in the avatar's notes)
-Face share (15/25/35 %), burst length, layout (full vs PiP), and face model are the variables; test them as
-A/B Trial Reels and read retention by part in Broadcast.
+Burst length, layout (full vs PiP) and face model are the variables; face share stays at 20–30 % (`face_slots.py`).
+No A/B Trial Reels ([testing](../video-script/references/insights.md#testing)): note what each video used and read
+retention by part in Broadcast across videos.
 
 ## Status (2026-11-12)
 - **Tested end to end on Grand Canyon 01's real VO and words**, using the `placeholder` model:

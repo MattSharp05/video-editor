@@ -1,8 +1,8 @@
 # Reflection protocol
 
 When the user asks for a reflection after an animated-video session, review the work and propose
-updates to this skill. Apply edits only after the user approves them; a standing approval in the
-user's profile counts.
+updates to this skill. Approval works as in the [reflect skill](../../reflect/SKILL.md): no durable edit without it;
+a standing approval in the user's profile counts.
 
 1. Read the session's corrections, the final render, the review results and the open issues.
    Compare completion claims with what was actually checked, and label missing evidence.

@@ -18,7 +18,7 @@ Measure first: time 40 frames of a typical shot before and after (`npx remotion 
 | 7 | Stones: lumpy flattened icosahedrons seated into the ground, contact-shadow blobs, roll with travel | floating balls | low |
 | 8 | One fitted shadow map only in close shots (frustum = 0.85 x camera distance) | close-ups without shadows | medium, only while on |
 | 9 | Vignette + 4 cycled grain plates (CSS overlay); glow = additive halo mesh, not bloom | finish | ~none |
-| 10 | Camera through keys with a monotone cubic (PCHIP): no stop at each key, no overshoot; big zooms aim early | mechanical moves, dives through ground | none |
+| 10 | Camera eased with a monotone cubic (PCHIP): no stop, no overshoot. New films move it only by the slow 1.05→1.10 push or pan ([motion principles](motion-principles.md)) | mechanical moves | none |
 
 Lessons with numbers:
 - Environment (PMREM) lighting on every surface cost ~0.8 s/frame in software rendering; put it on the water (or hero

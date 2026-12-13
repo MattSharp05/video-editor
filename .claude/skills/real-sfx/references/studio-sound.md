@@ -39,8 +39,9 @@ Three layers, used in this order:
 ## 3. Events from the same beats as the picture
 
 - Times come from the film's own numbers: `beats.json` (animated-video's timing spine) or an
-  exported event list, never read off the picture. One-shot films have no cuts: ignore cut-sync
-  warnings.
+  exported event list, never read off the picture. A film's only cuts are its brand wipes (`qa-facts.json` `wipes`):
+  each wipe's whoosh starts 4 frames before the cut (the build writes it), and a cut-sync warning away from a wipe is
+  a false alarm.
 - Write a small events script per film: `(beat + offset, kind, gain, note)` rows, one sound per
   state of the visual language, mapped to files through the palette
   (`projects/trip-social-01/film-v2/sound/events.py` writes real-sfx's cue sheet with explicit
@@ -48,6 +49,10 @@ Three layers, used in this order:
 - Repeats of one kind rise in pitch item by item (found 1, 2, 3) or vary the file.
 - Restraint: every sound has a visible cause; about 7 weighted events per 10 s in an app reel,
   2.7 per 10 s under a voice-led explainer (Grand Canyon 01: 21 cues in 77 s). Print the density.
+- Never more than 4 one-shots in any second, and none in a sensitive scene (injury, grief, a medical moment). A
+  sound that answers a word lands within ±3 frames of it: give its row in `cues.json` the `"word"` (and `"after"`
+  for a word said twice) and mark beds `"bed": true`, so `qa.py --stage render` measures both
+  (animated-video [review](../../animated-video/references/review.md#measured-checks-qapy)).
 - Where the library has no real sound (deep rumble, crumble, grit), a filtered noise layer
   (`anoisesrc` + filters) is acceptable in this studio; label it synthesized. Library gaps:
   `library/sfx/CREDITS.md`.

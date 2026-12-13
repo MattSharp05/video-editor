@@ -9,6 +9,8 @@ Graphic films built from a strict system of type, shape and colour, drawn as SVG
   interface on a dark stage, headline lines in sequence, smooth ease-in-out with no bounce, and
   outgoing text leaving before incoming arrives.
 
+**Every film (2026-12-13), every style:** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below come from films made before then; new films don't use them.
+
 ## Built in code
 - Set the system before components: type scale, spacing ramp and palette, each accent with a
   single meaning.

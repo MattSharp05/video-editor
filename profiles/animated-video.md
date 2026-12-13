@@ -7,7 +7,7 @@
 - Route: made in code (Remotion). No paid AI video generation unless he asks; the exception is avatar cut-ins below.
 - Avatar cut-ins (Matthew, 2026-11-12: "a technique or skill that we use with all our videos"): when the account has
   an avatar profile, the animation carries the film and the avatar cuts in for short bursts (hook, turns, reaction,
-  call to action), about 15 s of a 60 s video to start; the right share is to be found by A/B tests. Skill:
+  call to action), 20–30 % of the runtime (`face_slots.py`; no A/B tests: video-script `references/insights.md#testing`). Skill:
   `.claude/skills/avatar-cutins/`. Goals he named: save time, tokens and cost. Always disclosed as AI (he: "i dont
   want to deceive anyone or break any rules"). Quote paid face clips before generating; stay within the avatar's cap.
 - Hero assets (Matthew, 2026-11-12): a focal object with a real shape (the Sphere, a PS5, a sneaker) may be an
@@ -22,8 +22,8 @@
 - Show a key-frame board before full animation; short pieces still get concept approval first.
 - 3D explainer series (Matthew, 2026-11-19, after turbulence-seat-01: "they must all be 3d animation like this. They
   must all use this voice and song"): realistic three.js like `projects/turbulence-seat-01`, voice m5
-  (`library/voices/m5/`, cloned from `ref_m5.wav`, never redesigned), music Floating Cities (`library/music/`), hard cuts
-  between worlds allowed (motion-principles "Hard cuts are allowed"). Series sessions run fully unsupervised: the
+  (`library/voices/m5/`, cloned from `ref_m5.wav`, never redesigned), music Floating Cities (`library/music/`), scenes
+  joined by the brand wipe like every film (since 2026-12-13). Series sessions run fully unsupervised: the
   board and concept approvals go to fresh judge agents instead of him, and he gets the finished videos.
 - Delivery (Matthew, 2026-11-16, "a rule for every reel"): every Reel file is under 50 MB.
 - Unsupervised by default (Matthew, 2026-11-16: "the idea is for this process to happen without my supervision"):
@@ -40,11 +40,23 @@
   the look pass (`.claude/skills/animated-video/references/look-pass.md`); real places start from the terrain kit
   (public elevation data + public-domain imagery). Measure render cost per upgrade and report it with the stills.
 
+## New films: spec, families, brand wipe (Matthew, Explainer Playbook upgrade, 2026-12-13)
+- A new film is data: `film/src/spec.json` of scene families (hook, mechanism, number, comparison, steps, object,
+  signoff; `place` specified, not built), built and validated by the template (`npm run build`); times come from the
+  voice. Existing films are not migrated.
+- One brand wipe between every scene (accent bar, 15 frames, whoosh 4 frames early); the camera only pushes
+  1.05→1.10 or pans. This holds for every film and every style, 3D included, and replaces the old one-shot,
+  hard-cut and free-camera rules.
+- The account's brand kit (Broadcast `video.brand`) wins over the style pack on colours, typefaces, signature and
+  never-list; the pack keeps the technique.
+- Before a version goes out: review stills, visual checks pass, and a fresh agent's visual score ≥ 12/14 with no 0.
+
 ## Motion (Matthew, lab rounds 1–3, 2026-11-04/05; rules in `.claude/skills/animated-video/references/motion-principles.md`, his words in `lab/TASTE.md`)
-- One shot: no cuts; each new frame grows from the old one with a single point of focus that guides the eye.
+- A single point of focus guides the eye inside each scene; scenes join only by the brand wipe (the 2026-11 "one
+  shot, no cuts" rule was replaced on 2026-12-13).
 - Glass: interface layers look like real glass, and 3D components look a bit more real (depth, light, shadow).
 - Fluid motion; anything that leaves its place returns smoothly ("make sure the transition is smooth").
-- Zooms keep components fully on screen: "Don't cut any parts off when zooming in".
+- The push keeps components fully on screen: "Don't cut any parts off when zooming in".
 - Emphasise words without boxes; a scan must look like actually reading.
 - Consistency: one look per state for the whole film (an inconsistent highlight was "very obvious").
 - No empty black background ("feels more like a presentation rather than a reel"): subtle background
@@ -54,6 +66,6 @@
 - Animations are a design philosophy reused as concept, never copy-paste shots.
 - Water (Matthew, Water Picker 2026-11-06): rated rivers, rapids, ocean, beach and waterfall 5/5 as built by the water
   kit (`references/water.md`); underwater clear 4, muddy 3, flood front 2 (revised, awaiting re-rating).
-- Movie, not presentation (Matthew, 2026-11-06): explanation beats must show the mechanism acting with the camera
-  moving; no static diagram where only arrows/labels appear (`references/motion-principles.md`). Run motion_check on a
+- Movie, not presentation (Matthew, 2026-11-06): explanation beats must show the mechanism acting, the world
+  moving (the camera only pushes or pans); no static diagram where only arrows/labels appear (`references/motion-principles.md`). Run motion_check on a
   preview before every full render.

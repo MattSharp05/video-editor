@@ -2,11 +2,20 @@
 
 ## Template (`templates/remotion-film/`): style-neutral infrastructure
 
-Usage lines live in each script's header.
+Usage lines live in each script's header. Since 2026-12-13 a new film is **data**: `src/spec.json` (scenes from the
+[families](families.md)) plus the voice's `src/words.json`; the film components read the spec, and `npm run build`
+checks and times it ([a video is data](#a-video-is-data-specjson)). The older hand-built route (`ACTS`, acts per
+film) stays for existing films and is not migrated.
+- Spec route: `src/spec/` (schema, checks, retime, facts, stills plan), `src/families/` (one component per family, a
+  2D layout and the three.js stage), `src/pictures/` (the film's own pictures), `src/Film.tsx` (scenes, wipe,
+  camera, captions), `src/kit/move.ts` (the only camera moves), `src/kit/wipe.tsx` (the brand wipe),
+  `src/kit/captions.tsx`, `src/brand/` (generated tokens, fonts), `scripts/*.mts` (build, tokens, retime, validate,
+  facts, stills, versions, test-spec; run with plain `node`), `visual_check.py`, `contact_sheet.py`,
+  `standin_words.py`, `versions.json` + `VERSIONS.md` (pinned versions and the upgrade log).
 - `src/lib.ts`: `cue()`/`cueEnd()` (phrase to seconds; a phrase said twice needs `nth`), `f()`
   (seconds to frames), `prog()` (eased 0→1), `pop()` (spring), `voLevel(fr)` (VO loudness),
   `chunk()` (hand-authored caption lines checked against the transcript), and an `ACTS` table.
-- `src/kit/camera.tsx`: keyframed pan, zoom and rotate, shake, handheld drift, parallax layers.
+- `src/kit/camera.tsx`: keyframed pan, zoom and rotate, shake, handheld drift, parallax layers (hand-built route only; spec films move the camera only with `src/kit/move.ts`: a 1.05→1.10 push or a slow pan).
 - `src/kit/three-canvas.tsx`, `src/kit/finish.tsx`: see [three.js](three.md).
 - `audio/dsp.py`: numpy/scipy synthesis and mixing helpers, plus a `cue()` that reads the same
   `src/words.json`, so sound is timed from the words too.
@@ -18,9 +27,56 @@ Usage lines live in each script's header.
 - Optional parts with a look of their own: [templates/parts/](../templates/parts/README.md).
 - Written per project: `src/index.ts`, `src/Root.tsx`, a film shell that switches acts and draws
   captions and audio, the scenes, and every visual asset.
-- Setup: `npm i remotion @remotion/cli @remotion/google-fonts react react-dom typescript
-  @types/react`, a tsconfig with `lib: ["ES2023","DOM"]`, a Python venv with `faster-whisper`,
-  and `git init`.
+- Setup: copy the template and `npm ci` (exact versions are pinned in `package.json`; never `npm i <pkg>@latest`
+  into a film: upgrades follow `templates/remotion-film/VERSIONS.md`), a Python venv with `faster-whisper` for
+  `align.py`, and `git init`.
+
+## A video is data (spec.json)
+
+The spec says what the film shows; the template decides how it looks. Steps, in the film folder:
+
+1. **Words.** `src/words.json` from the voice (`align.py`), or stand-in timings before it exists
+   (`python3 standin_words.py --script ../script.md --wps 2.7`, labelled stand-in).
+2. **Spec.** Write `src/spec.json`: `style` (a pack), `brand` (the account's brand, see tokens), `target_s`,
+   `captions` (hand-written sense units, `[word]` marks the accent), and `scenes`: each a [family](families.md) with
+   its props, `from` {word} where it starts (scene 2 onward), `camera`, and anchored fields (`word`, `nth` within the
+   scene). Numbers only as `{text, value, claim, word}` with a claim id from `../research.json`. Never write times:
+   retime does.
+3. **Build.** `npm run build` = tokens → retime → validate → facts:
+   - `tokens` writes `src/brand/tokens.ts` and fetches the two typefaces into `public/fonts/` (below);
+   - `retime` writes every scene `window` and anchor `at` from the words: a scene starts in the pause before its
+     `from` word (never inside a word), the last ends `tail_s` (default 1 s) after the last word, so the film's
+     length comes from the voice and never cuts it;
+   - `validate` (also `npm run validate`) prints readable problems and exits 1: unknown or unbuilt family, unknown
+     field, more than 60 characters of text in a scene, a digit outside a number, a claim id not in research (or
+     excluded), a word not said inside its scene, windows that don't touch or are under 1 s, stale times, a caption
+     that isn't what was said, the voice cut. `calculateMetadata` runs the same checks, so the studio and the
+     renderer refuse an invalid spec with the same message;
+   - `facts` writes `qa-facts.json` and `sound/cues.json` (below).
+   `npm run test:spec` runs the validator against the broken fixtures in `scripts/fixtures/` (each must be refused).
+4. **Look.** `npm run stills` (review stills + contact sheet), then `npm run visual` (visual checks), then
+   `npm run render` (rebuilds, checks versions, renders `out/film.mp4`).
+
+**Tokens from the brand.** `scripts/tokens.mts` reads the style pack's `styles/<pack>/tokens.json` (palette by role,
+two typefaces, technique) and, when present, `src/brand.json`: the account's `video.brand` kit from Broadcast (ADR
+0011: roles ink, paper, muted, signal, second, problem; a headline and a body typeface from the allowlist;
+treatments; signature; never-list; kit version). Brand wins on colours, typefaces, signature and never-list; the pack
+keeps the technique (2D/3D, ground, surface, twos, finish). A missing brand role falls back to the pack's. Contrast of
+each text role on paper is printed. Components import only from `src/brand/tokens.ts`.
+
+**The wipe.** Scenes join with one brand wipe: the incoming scene is revealed by a `signal`-coloured bar crossing
+the frame over 15 frames (`motion.wipe`) starting on the scene's first frame, the outgoing scene keeps playing under
+it. Its whoosh (`audio.whoosh`) starts 4 frames before the cut and is written into `sound/cues.json` with
+`gen: "wipe"`. No other transitions.
+
+**QA facts and cues, written on build.** `qa-facts.json` = {fps, total_s, cuts, numbers {text, in, next, key},
+keyed {at, word, after, what}, captions {in, out, text}, sensitive, scenes, wipes, text}: what `qa.py --stage render`
+needs, from the same timeline the film renders. `sound/cues.json` = {beds, cues: wipe whooshes and every scene's
+`sfx` with its word}. Never edit either by hand; change the spec and build.
+
+**Versions.** `npm run versions` checks that every Remotion package, zod, React and three are installed at the
+exact pinned versions in the skill's `templates/remotion-film/versions.json` (all `@remotion/*` equal to `remotion`).
+`npm run render` runs it first.
 
 ## Structural conventions
 
