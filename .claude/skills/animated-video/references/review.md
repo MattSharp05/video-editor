@@ -1,4 +1,4 @@
-# Review: measured checks, motion, judges, stills, fact-check, mute test, restart
+# Review: measured checks, visual checks, motion, judges, stills, fact-check, mute test, restart
 
 **Before every full render, in order** (each links its section; s2-buffon-matches missed one of these after a merge
 because they live in four places):
@@ -6,6 +6,8 @@ because they live in four places):
 2. the [mute test's stills pass](#mute-test) on captionless stills;
 3. a quarter-scale preview through `motion_check.py` ([motion](#motion));
 4. `render_chunks.sh` with `PROBE=` on the heaviest shot (it refuses to start without one).
+Spec films (template since 2026-12-13) replace step 1 with [review stills](#review-stills-spec-films) and add the
+[visual checks](#visual-checks) and the [scored visual review](#scored-visual-review) before the render goes out.
 After it: [flicker scan](#temporal-checks), frames either side of each cut, the mute test on the real render,
 `motion_check.py` again on the full cut (s2-buffon-matches: the preview passed an ending the full cut flagged as a 2 s hold),
 and the [measured checks](#measured-checks-qapy) (`qa.py --stage render`).
@@ -15,7 +17,8 @@ and the [measured checks](#measured-checks-qapy) (`qa.py --stage render`).
 "Measure with code, judge with Claude" (Explainer Playbook ch 2). What a number can settle, `qa.py` measures; the
 judges below take the rest. Rates and density rules: [pacing](../../video-script/references/pacing.md).
 
-1. Write `film/qa-facts.json` from the timeline (the same beats the film uses, so it can't drift): `fps`, `cuts`
+1. Spec films: `npm run build` writes `film/qa-facts.json` and `film/sound/cues.json` from the spec's timeline; skip
+   to 2 (a missing file is a `warn` record, `inputs.qaFacts` / `inputs.cues`). Hand-built films: write `film/qa-facts.json` from the timeline (the same beats the film uses, so it can't drift): `fps`, `cuts`
    (every hard cut and scene-family transition, in seconds), `numbers` (`{text, in, next, key}`: when each on-screen
    number appears and when the next element arrives; `key` for the hook's or payoff's number), `keyed` (`{at, word,
    after, what}`: each animation start that answers a word), `captions` (`{in, out, text}` per caption line) and
@@ -168,6 +171,58 @@ Two blind spots of stills taken at round seconds (Octopus 01, ~45 min of re-rend
   the next key: Octopus 01's move to a dish passed through a brain coral, then a branching coral, and no key still
   showed either. For every camera segment, render stills at 1/4, 1/2 and 3/4 of the way, or test the sampled path
   against each prop's bounding sphere in code (distance > radius + near plane) and move the key or the prop.
+
+## Review stills (spec films)
+
+`npm run stills` renders the fixed points from one bundle (`stillsPlan` in `src/spec/check.ts`): frame 0, each scene's
+text 45 frames after its wipe, each scene's midpoint, every anchored element 24 frames after its word (it has landed),
+and 30 frames before the end (at most 40). It writes `out/review/sNN.jpg`, `stills.json` ([{file, frame, t_s,
+caption}]) and `sheet.jpg`, the `stills` and `contact_sheet` a factory version uploads (contracts.md). `--masks` also
+renders each still with text hidden and with key graphics hidden, for the visual checks. Read the sheet before any
+full render: every still, not only the first.
+
+## Visual checks
+
+`npm run visual` (`python3 visual_check.py [--video out/film.mp4] [--merge ../qa-render.json]`) measures what a number
+can settle on the stills (with masks), the render and the source, and writes `<project>/qa-visual.json` in the check
+record format (category `visual`); `--merge` puts them into `qa-render.json` so one report goes with the version.
+
+| Check | Rule | Status |
+|---|---|---|
+| `visual.tokenLint` | no hex colours, `rgb()` or px sizes typed in scene code outside `src/brand/` (a `lint-ok` comment with the reason exempts a line) | warn |
+| `visual.contrastText` | text ≥ 4.5:1 against what is behind it, on every still | fail |
+| `visual.contrastGraphics` | key graphics (`qa-graphic`) ≥ 3:1 | fail |
+| `visual.safeArea` | every text pixel inside the Reels safe area | fail |
+| `visual.textLength` | ≤ 60 characters of on-screen text per scene | fail |
+| `visual.flashing` | ≤ 3 flashes in any second (WCAG 2.3.1), on the render | fail |
+
+A missing input (no masks, no render, no qa-facts.json) is a `warn`. A contrast fail mid-wipe is real: the reader
+sees that frame too; fix the colour, not the still.
+
+## Scored visual review
+
+After the visual checks pass, a **fresh** agent that did not build the film scores the review stills (the sheet and
+the full-size stills), the spec and the script, 0-2 on each item, and writes `film/visual-score.json`:
+
+| Item | 2 | 1 | 0 |
+|---|---|---|---|
+| `frame0` | frame 0 shows the subject already moving and the claim readable | readable but static or slow | blank, a title card, or unreadable |
+| `safe_area` | nothing that matters under the Reels UI or the caption band | a label grazes an edge | text or the lead hidden |
+| `contrast` | every word easy to read at phone size | one hard spot | text lost on its background |
+| `tokens` | colours, type and spacing look like one system (the brand's) | one stray colour or size | looks hand-styled per scene |
+| `highlight` | one accent per scene, on the thing that matters | two accents, or on the wrong word | no accent or accents everywhere |
+| `script` | each still shows what its line says, in order | one still off its line | pictures don't follow the script |
+| `facts` | every number on screen matches its claim and the voice | a rounding or label mismatch | a number with no claim, or wrong |
+
+```json
+{"scores": {"frame0": 2, "safe_area": 2, "contrast": 2, "tokens": 2, "highlight": 1, "script": 2, "facts": 2},
+ "total": 13, "passed": true, "notes": ["s07: two accents in the comparison"]}
+```
+
+`passed` = total ≥ 12 of 14 and no 0 (the `visual_score` shape in `lab/playbook/contracts.md`). When the account has
+a brand kit with **reference stills** (Broadcast `video.brand`), the reviewer also puts each reference still beside the
+closest review still and notes in `notes` where the film's palette, type, signature or treatment drifts from it
+(drift lowers `tokens`). A version that does not pass is fixed and re-scored by a new fresh agent, not by the builder.
 
 ## Fix by partial re-render
 

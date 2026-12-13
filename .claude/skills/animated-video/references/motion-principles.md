@@ -5,7 +5,24 @@ into the Grand Canyon explainer; the evidence, verdicts and studies are in `lab/
 `lab/TASTE.md` (the user's words) and `lab/round-0*/`. Principles are a vocabulary for inventing
 shots, never shots to copy.
 
+## Scenes, the brand wipe and the camera (Matthew, 2026-12-13; supersedes the older rules where they differ)
+
+Films made from the spec template ([families](families.md)) move like this; existing hand-built films keep their own.
+- **Between scenes: one brand wipe, nothing else.** The incoming scene is revealed by a bar in the brand's accent
+  (`signal`) crossing the frame over 15 frames, starting on the cut; the outgoing scene keeps playing underneath. Its
+  whoosh starts 4 frames early and is written into `sound/cues.json` by the build. No other transitions: no
+  fly-throughs, morphs, dips, flashes or hard cuts between scenes, and no carriers to design.
+- **The cut lands in the pause before a scene's first word** (retime puts it there), never inside a word.
+- **Camera: a slow push from 1.05 to 1.10 over the scene, a slow pan, or still.** No orbit, dolly, crane, drone,
+  zoom, shake or handheld drift; the film applies the move, scenes never move the camera.
+- **Inside a scene the rest of this page still holds:** one lead with the one accent, the mechanism acting rather
+  than a diagram, several things moving at once at different scales, the state of the world changing on the words.
+  Those moves live in the scene's picture (`src/pictures/`), never in the camera.
+
 ## One shot, one thread
+
+Hand-built films (before 2026-12-13). In spec films the wipe replaces the hand-offs below between scenes; inside a
+picture, transform / travel / open still describe how a thing changes.
 
 - At every moment exactly one thing is **the lead**: it carries the accent and is the brightest,
   sharpest, most-moving thing in frame. Everything else supports it or waits.
@@ -50,8 +67,9 @@ more like a presentation rather than a movie." (Moon tides 01, 16-29 s; motion_c
   visibly moves the thing it acts on. Tides: water streams across the ocean toward the bulges while the pull grows,
   the ocean swells as you watch, the moon travels its orbit, Earth keeps turning. Arrows and labels are accents on a
   moving picture, never the event themselves.
-- **The camera never parks.** Through every explanation it orbits, dollies or cranes slowly, so there is always
-  parallax (near things against far ones). A drift alone is not enough if nothing in the world changes.
+- **The camera never parks.** In spec films it always pushes (1.05→1.10) or pans slowly; the parallax and life come
+  from the world moving inside the picture, not from orbits or dollies (2026-12-13). A drift alone is not enough if
+  nothing in the world changes.
 - **Several things move at once, at different scales:** the subject, the medium around it (water, air, particles), the
   background (stars, clouds), the camera. One mover at a time reads as slides.
 - **No more than ~3 s where only overlays change.** If a line needs longer, the world must keep doing something

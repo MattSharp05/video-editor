@@ -1,0 +1,4 @@
+node_modules/
+out/
+sound/work/
+public/fonts/*.woff2

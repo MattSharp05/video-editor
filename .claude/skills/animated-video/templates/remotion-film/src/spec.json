@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "motion-graphics",
+ "brand": null,
+ "target_s": 25,
+ "tail_s": 1.0,
+ "captions": [
+  "Why does a [tiny] gear",
+  "make a steep hill feel easy?",
+  "Every push on the pedals",
+  "pulls the [chain] around the teeth of a gear.",
+  "Most people think the bigger gear is easier.",
+  "It's the [opposite:]",
+  "the small gear is easier.",
+  "With half the teeth,",
+  "each push needs about [half] the force.",
+  "You just spin your legs faster,",
+  "and the hill gets [softer.]"
+ ],
+ "beds": [
+  {
+   "id": "room",
+   "src": "syn:pink",
+   "note": "quiet room tone bed (whole film)",
+   "gain": -30
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "camera": "push",
+   "props": {
+    "headline": "Why a tiny gear makes hills easy",
+    "highlight": "tiny gear",
+    "object": {
+     "kind": "shape",
+     "shape": "gear",
+     "role": "signal"
+    }
+   },
+   "sfx": [
+    {
+     "id": "tick",
+     "src": "pop-soft.flac",
+     "word": "tiny",
+     "note": "the gear lands"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "family": "object",
+   "from": {
+    "word": "Every push"
+   },
+   "camera": "pan-left",
+   "props": {
+    "object": {
+     "kind": "shape",
+     "shape": "gear",
+     "role": "paper"
+    },
+    "spin": 30,
+    "labels": [
+     {
+      "text": "chain",
+      "point": [
+       0.9,
+       0.0,
+       0.1
+      ],
+      "word": "chain"
+     },
+     {
+      "text": "teeth",
+      "point": [
+       -0.6,
+       0.6,
+       0.1
+      ],
+      "word": "teeth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "myth",
+   "family": "comparison",
+   "from": {
+    "word": "Most people"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Which gear is easier?",
+    "left": {
+     "label": "Bigger gear",
+     "word": "bigger"
+    },
+    "right": {
+     "label": "Smaller gear",
+     "word": "small"
+    },
+    "verdict": {
+     "word": "opposite"
+    }
+   },
+   "sfx": [
+    {
+     "id": "stamp",
+     "src": "rubber-stamp.flac",
+     "word": "opposite",
+     "note": "the myth is struck"
+    }
+   ]
+  },
+  {
+   "id": "force",
+   "family": "number",
+   "from": {
+    "word": "With half"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Half the teeth, half the force",
+    "num": {
+     "text": "50%",
+     "value": 50,
+     "claim": "C01",
+     "key": true,
+     "word": "half",
+     "nth": 2
+    },
+    "label": "force per push"
+   }
+  },
+  {
+   "id": "end",
+   "family": "signoff",
+   "from": {
+    "word": "You just"
+   },
+   "camera": "still",
+   "props": {
+    "line": "Spin faster, push softer"
+   }
+  }
+ ]
+}
