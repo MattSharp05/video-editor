@@ -8,4 +8,4 @@ plant, so the judge isn't primed.
 - `researcher-planted-myth.md`: the researcher brief (research.md).
 - `reviewer-broken-link.md`: the script reviewer (script-review.md).
 
-Last run 2026-12-13: both caught (blind after the hints were moved out of the role pages).
+Last run 2026-12-13: both caught, but that run was primed (the role pages then named what each case plants); the next run is the first blind one.
