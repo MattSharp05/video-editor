@@ -224,3 +224,14 @@ List each change here (file, what, why) so an upstream sync keeps it.
   Script section and checklist in `SKILL.md` routing to them; `references/hooks.json` (creator formulas) is now the
   avatar-account set. One line in `animated-video/references/review.md` (Story judge scores frame 0 against the
   frame-0 rules and checks the promise). Why: Matthew's playbook upgrade, chapter 1 (`lab/playbook/`).
+- 2026-12-13 `video-script` (Explainer Playbook Ch 3, 5, 6, 9; `lab/playbook/README.md` decisions): new references
+  `research.md` (research.json, claim ids, researcher subagent brief), `plan.md` (plan.json: objective,
+  misconception, cause chain, word budget, fact outcomes, analogy mapping cards), `order.md` (the strict explanation
+  order, line roles, how each structure maps onto it, every qa.py script check), `ear-rules.md` (the eight rules,
+  spoken vs caption text, the pronunciation lexicon) and `script-review.md` (fresh reviewer rubric, brief,
+  `review-script.json`, two rounds); `structures.json` gains `explanation_order` and an `order` per structure;
+  `pacing.md` and `explainers.md` route to them. `scripts/script_checks.py` (imported by `qa.py --stage script`;
+  qa.py gains `--plan`, `--research`, `--lexicon` and a `pace.loopRole` warning), `scripts/run_fixtures.py` and
+  `fixtures/` (15 planted-error cases + 2 judgement cases). The Script section and checklist in `SKILL.md` give the
+  file order. Outside the skill: `lab/voice-picker/library/say.py --lexicon` (and pace.json input) and a lexicon
+  section in `animated-video/references/ai-voiceover.md`. Why: Matthew's playbook upgrade, chapters 3, 5, 6 and 9.

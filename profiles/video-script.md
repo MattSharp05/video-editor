@@ -30,6 +30,15 @@
   promise per hook, a fresh judge picks, done in the script step. Avatar accounts keep the creator formulas
   (`references/hooks.json`). No source or caveat line on screen: caveats go in the caption. No A/B hook tests; each
   video's technique is recorded in Broadcast so Tracking can show which do well.
+- Script stage (Matthew, 2026-12-13, Explainer Playbook Ch 3, 5, 6): explainers are built as files in order:
+  `research.json` (claim ids F01…, quotes, source types, excluded with reasons) → `plan.json` (objective, the viewer's
+  misconception, a 3–6 link cause chain, the word budget, every fact SAY / SHOW / LABEL / POST CAPTION / CUT, an
+  analogy mapping card) → `hooks.json` → lines → `pace.json` → `qa.py --stage script` → a fresh reviewer (two rounds).
+  Strict explanation order (hook → misconception once → parts → mechanism → evidence → limit → payoff), relaxed only
+  as each structure says (`references/order.md`); the structure is recorded. **No on-screen labels** ("Simplified"):
+  simplifications pass the expert test; qualifications are said. Each line has a spoken form (numbers in words) and a
+  caption form (digits); names go in a lexicon (`profiles/lexicons/<brand>.json`, `projects/<slug>/lexicon.json`).
+  Factual lines and on-screen numbers cite claim ids; a company's own study is named aloud.
 
 ## Avatar accounts (2026-11-12; `.claude/skills/avatar-cutins/`)
 - When the account has an avatar profile, mark each script line FACE or ANIM (a column in the script table). FACE: the
