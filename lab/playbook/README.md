@@ -25,6 +25,8 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 - **Fully automated is the goal.** Matthew and Claude run the new process by hand on a few videos first to iron out
   kinks; the book's human gates become automated checks and judges, not permanent manual steps.
 - **No A/B testing** for now (the book's Trial Reel / experiment material in Ch 1 and Ch 10 is parked).
+- **Ch 1 (2026-12-13):** no source or caveat line on screen; 3+3 hooks, matrix and judge in the script step; creator
+  formulas kept for avatar accounts only; Broadcast records the hook technique.
 - Where the book conflicts with an established rule of ours (one-shot motion, music bed, auto-posting, 3D), ours stands
   unless Matthew changes it.
 
@@ -32,7 +34,7 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 
 | Chapter | Status | Where it landed |
 |---|---|---|
-| 1 Hooks | in review | |
+| 1 Hooks | built 2026-12-13; first hand-run video pending | video-script `references/hook-types.{md,json}`, `check_script.py --hooks hooks.json`; broadcast-factory script step, planner rotation, STEP=all frame-0 check; Broadcast `hook_technique` (planner, script checkpoint, recipe, Posts) |
 | 2 Retention & pacing | | |
 | 3 Explaining | | |
 | 4 Visual & brand | | |

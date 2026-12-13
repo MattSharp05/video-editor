@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "source": "Adapted from The Explainer Playbook (Spare Thought Studio, Nov 2026), Ch 1 'The Psychology of Hooks', pp. 33-55: the thirteen verbal techniques, fourteen visual approaches, frame-0 rules and review rubric, reworded for our faceless 3D explainers. Notes: lab/playbook/notes-A.md. Adopted with Matthew 2026-12-13.",
+  "note": "The explainer hook set. Every account uses it, except avatar accounts, which use the creator formulas in hooks.json. A hook is a pair: a verbal technique (what is said) and a visual approach (what frame 0 shows). Ids are stable: Broadcast mirrors them (node scripts/sync-hook-types.mjs) to record and filter each video's hook. Add new entries at the end; never rename an id.",
+  "verbal": [
+    {
+      "id": "gap-question", "code": "T1", "name": "Specific gap question",
+      "how": "Names a gap the viewer half-feels and signals that the answer is coming.",
+      "instruction": "One question naming a specific object and a contrast the viewer has lived; answerable from the checked facts.",
+      "example": "Why does a cut onion make you cry when a whole one never does?",
+      "weak": "Ever wondered about onions?",
+      "must_deliver": "The full answer, shown, by the payoff.",
+      "misleads_when": "The answer is 'nobody knows', or never comes."
+    },
+    {
+      "id": "almost-know", "code": "T2", "name": "You almost know this",
+      "how": "Reminds viewers they do this all the time, so the gap feels close enough to close.",
+      "instruction": "Open with a habit the viewer repeats; ask about its hidden step.",
+      "example": "You tap your card to pay every day. So where does a card with no battery get its power?",
+      "weak": "Contactless cards are clever.",
+      "must_deliver": "The hidden step, performed on screen.",
+      "misleads_when": "The 'you do this' claim is false for much of the audience."
+    },
+    {
+      "id": "refutation", "code": "T3", "name": "Refutation (most people think... but actually)",
+      "how": "States a belief the viewer really holds, then contradicts it at once.",
+      "instruction": "State the wrong belief in the viewer's own words; contradict it with one checked fact.",
+      "example": "Bats aren't blind. Some see better in the dark than you do in daylight.",
+      "weak": "Most people are wrong about bats.",
+      "must_deliver": "The mechanism, and anything fair in the old belief.",
+      "misleads_when": "The belief is a straw man, or the contradiction overstates."
+    },
+    {
+      "id": "dated-number", "code": "T4", "name": "Dated, startling number",
+      "how": "A concrete number tied to a specific event or place: surprise plus stakes.",
+      "instruction": "Lead with one checked number, with its place and date, spelled as spoken.",
+      "example": "In 1999 a 125-million-dollar spacecraft was lost because of one unit mix-up.",
+      "weak": "Space missions are expensive.",
+      "must_deliver": "Why the number happened.",
+      "misleads_when": "The number loses its caveats or is rounded into drama."
+    },
+    {
+      "id": "counter-intuitive", "code": "T5", "name": "Counter-intuitive claim",
+      "how": "A true fact most viewers would predict wrongly, so their prediction fails.",
+      "instruction": "State one true fact most viewers would get wrong; resolve it in the video.",
+      "example": "Your contactless card has no battery. The shop's reader powers it, through the air.",
+      "weak": "Contactless payments are interesting.",
+      "must_deliver": "The mechanism, simple enough to repeat to a friend.",
+      "misleads_when": "It is only counter-intuitive because of slippery wording."
+    },
+    {
+      "id": "hidden-mechanism", "code": "T6", "name": "Hidden mechanism",
+      "how": "Points at something happening out of sight inside a familiar object or moment.",
+      "instruction": "Describe an invisible process at a moment the viewer knows.",
+      "example": "The moment your knife cuts an onion, two enzymes start making a gas that drifts up to your eyes.",
+      "weak": "Onions have chemicals in them.",
+      "must_deliver": "The process, visualised step by step.",
+      "misleads_when": "It is simplified until false."
+    },
+    {
+      "id": "predict-first", "code": "T7", "name": "Predict first",
+      "how": "Asks for a guess, so the answer tests the viewer's own belief.",
+      "instruction": "Ask for one numerical or yes/no prediction; reveal the answer within about 2 s, then explain.",
+      "example": "A snail climbs 3 metres a day and slips 2 at night. When does it escape a 10-metre well? Guess.",
+      "weak": "Here's a puzzle for you.",
+      "must_deliver": "The answer fast, then the reason.",
+      "misleads_when": "The reveal is held to the end just to force watch time."
+    },
+    {
+      "id": "everyday-explained", "code": "T8", "name": "Everyday experience, explained",
+      "how": "Opens on an experience everyone recognises and explains it unexpectedly.",
+      "instruction": "Describe the everyday experience in under 15 words; end with the specific 'why'.",
+      "example": "Why does your ear pop on a plane but never in a lift?",
+      "weak": "Let's talk about ears.",
+      "must_deliver": "The cause of that exact experience.",
+      "misleads_when": "The experience is invented or not common."
+    },
+    {
+      "id": "contradiction", "code": "T9", "name": "The contradiction",
+      "how": "Two true facts side by side that seem incompatible.",
+      "instruction": "Pair two checked facts that seem to conflict; don't resolve them in the hook.",
+      "example": "Glass is a solid. Old church windows are thicker at the bottom.",
+      "weak": "Glass is weird.",
+      "must_deliver": "Why both are true.",
+      "misleads_when": "One half is a marketing claim presented as fact."
+    },
+    {
+      "id": "before-after", "code": "T10", "name": "Before and after",
+      "how": "Two states of one thing; asks what changed.",
+      "instruction": "Name states A and B in parallel phrases, then ask what changed.",
+      "example": "A whole onion: no sting. One cut later: tears. What changed?",
+      "weak": "Onions are different when you cut them.",
+      "must_deliver": "The change that turns A into B.",
+      "misleads_when": "The 'after' is staged or exaggerated."
+    },
+    {
+      "id": "unusual-comparison", "code": "T11", "name": "Unusual comparison",
+      "how": "Links the unfamiliar thing to a familiar one, unexpectedly.",
+      "instruction": "Compare to one familiar object; note where the comparison breaks and correct it in the video.",
+      "example": "A contactless card is a radio with no battery, powered by the signal it answers.",
+      "weak": "A contactless card is like magic.",
+      "must_deliver": "The comparison, and where it stops being true.",
+      "misleads_when": "The analogy implies something false that is never corrected."
+    },
+    {
+      "id": "honest-stakes", "code": "T12", "name": "Honest stakes",
+      "how": "Says what is really at stake for a person.",
+      "instruction": "State one concrete consequence for a person; no 'everyone'.",
+      "example": "If you're struck by lightning in a car, the metal shell saves you, not the tyres.",
+      "weak": "This affects everyone!",
+      "must_deliver": "The consequence and its cause.",
+      "misleads_when": "The stakes are inflated or a benefit is promised that the video can't support."
+    },
+    {
+      "id": "mystery", "code": "T13", "name": "Visual or verbal mystery",
+      "how": "Shows something unnamed; identifying it becomes the gap.",
+      "instruction": "Pair with a picture revealing a hidden part; name the object in the first sentence.",
+      "example": "This wire loop is inside the card in your wallet. It's why the card works without a battery.",
+      "weak": "Guess what this is!",
+      "must_deliver": "What it is and what it does.",
+      "misleads_when": "The mystery lasts so long it feels like a trick."
+    }
+  ],
+  "visual": [
+    { "id": "subject-alive", "code": "VH1", "name": "Subject alive at frame 0",
+      "frame0": "The subject already moving where the change happens; the rest of the frame still.",
+      "risk": "A busy frame: keep everything except the one change quiet." },
+    { "id": "unexpected-scale", "code": "VH2", "name": "Unexpected scale",
+      "frame0": "A small thing filling the screen (or a huge thing made small), with one part lighting up.",
+      "risk": "Scale must stay truthful, or be clearly a magnified view." },
+    { "id": "extreme-close-up", "code": "VH3", "name": "Extreme close-up",
+      "frame0": "Macro on the exact place the mechanism starts, one thing changing.",
+      "risk": "Unreadable without context: pull back within a beat or two." },
+    { "id": "moving-comparison", "code": "VH4", "name": "Moving comparison",
+      "frame0": "Two versions of one thing side by side, diverging as we watch.",
+      "risk": "Halves everything on a phone, and can answer the question before it is asked." },
+    { "id": "apparent-impossibility", "code": "VH5", "name": "Apparent impossibility",
+      "frame0": "Something happening that looks like it shouldn't (water staying in an upturned glass).",
+      "risk": "Must be resolved, and must be physically real." },
+    { "id": "visual-contradiction", "code": "VH6", "name": "Visual contradiction",
+      "frame0": "Two things that seem incompatible happening together on screen.",
+      "risk": "The surprising half must be true." },
+    { "id": "diagram-reveal", "code": "VH7", "name": "Diagram reveal",
+      "frame0": "The object's outline with its working parts arriving and labelling themselves.",
+      "risk": "Three labels at most; it must still move like a movie, not a slide." },
+    { "id": "object-transformation", "code": "VH8", "name": "Object transformation",
+      "frame0": "One state of an object turning into another over about a second.",
+      "risk": "Can look gimmicky if the change isn't the point of the video." },
+    { "id": "counter-intuitive-data", "code": "VH9", "name": "Counter-intuitive data",
+      "frame0": "A quantity moving the 'wrong' way: a bar falling, a counter running backwards.",
+      "risk": "Next beat must show the mechanism behind the number." },
+    { "id": "unusual-framing", "code": "VH10", "name": "Unusual framing",
+      "frame0": "A familiar scene from an unfamiliar viewpoint (from above, from inside, from the object's side).",
+      "risk": "The viewer must still recognise what they are looking at." },
+    { "id": "kinetic-type", "code": "VH11", "name": "Kinetic typography",
+      "frame0": "The key number or word large and moving in the film's world.",
+      "risk": "Words alone show no mechanism: the next beat must." },
+    { "id": "dramatic-zoom", "code": "VH12", "name": "Dramatic scale change",
+      "frame0": "A fast push from wide to the one place that matters, already in motion.",
+      "risk": "Start mid-move, not from a held wide shot." },
+    { "id": "familiar-seen-differently", "code": "VH13", "name": "Familiar object, seen differently",
+      "frame0": "An everyday object opened up, cut away or exploded into its layers.",
+      "risk": "No real brand logos." },
+    { "id": "real-place-annotated", "code": "VH14", "name": "Real place or photo, annotated",
+      "frame0": "A real place or photo with one callout drawing to the thing that matters.",
+      "risk": "Licensed imagery only; no identifiable people." }
+  ],
+  "frame0_rules": [
+    "The subject is on screen and already moving at frame 0. No logo, title card, black or fade-in.",
+    "One point of change. If everything moves, nothing surprises.",
+    "At most one line of text, read in under a second (the hook card: six words or fewer), inside the safe area.",
+    "Picture and words show the same thing at the same moment."
+  ],
+  "banned": [
+    "won't believe", "mind-blowing", "mind blowing", "secret", "hack",
+    "ever wondered", "let's talk about", "here's a fun fact", "fun fact", "nobody talks about",
+    "this affects everyone", "guess what this is", "explained."
+  ],
+  "rubric": {
+    "criteria": {
+      "specificity": ["generic ('ever wondered')", "topic named", "object, moment or number named"],
+      "grounding": ["uses an unchecked fact", "checked, but loosely paraphrased", "every fact listed and worded as checked"],
+      "promise": ["no identifiable payoff", "payoff implied", "names the script line that pays it off"],
+      "honesty": ["overstates or hides a caveat", "neutral", "carries any caveat the claim needs"],
+      "sound_off": ["meaning lost without audio", "partly carried by the card", "frame 0 and the card carry the topic alone"],
+      "contiguity": ["words and picture show different things", "loosely related", "same thing, same moment"]
+    },
+    "pass_total": 9,
+    "no_zero": true
+  }
+}

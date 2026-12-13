@@ -218,3 +218,9 @@ List each change here (file, what, why) so an upstream sync keeps it.
   `hero-assets` and `broadcast-factory` branches merged into main (main merged into them, no rebase; this file's
   entries from both kept in date order). The 2026-11-16 "keep this branch's work off main" note no longer applies.
   Why: Content Factory sessions start from main and need both skills.
+- 2026-12-13 `video-script`: added `references/hook-types.md` and `references/hook-types.json` (13 verbal techniques,
+  14 visual approaches, frame-0 rules, banned phrases, rubric; adapted from The Explainer Playbook Ch 1), a
+  `hooks.json` mode, `--script` and `--list-hooks` in `scripts/check_script.py` (the text mode is unchanged), and the
+  Script section and checklist in `SKILL.md` routing to them; `references/hooks.json` (creator formulas) is now the
+  avatar-account set. One line in `animated-video/references/review.md` (Story judge scores frame 0 against the
+  frame-0 rules and checks the promise). Why: Matthew's playbook upgrade, chapter 1 (`lab/playbook/`).

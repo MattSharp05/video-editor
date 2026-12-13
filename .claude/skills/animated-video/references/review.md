@@ -77,7 +77,10 @@ themselves and relating them to `words.json`. Useful output: issues with time ra
 plus what to keep, so fixes don't break what works. Between them, cover:
 - **Motion:** on-model consistency, acting, continuity across cuts, broken frames, a presenter's
   eyeline at every cut.
-- **Story and ideas:** does frame 0 stop the scroll; can a newcomer retell what physically
+- **Story and ideas:** does frame 0 stop the scroll, scored against the
+  [frame-0 rules](../../video-script/references/hook-types.md#the-frame-0-rules) (subject already moving, one point of
+  change, one card read in under a second, words and picture on the same thing) and does the film pay off the hook's
+  promise (`hooks.json`); can a newcomer retell what physically
   happens in each line with the sound off; which pictures would a viewer share, and which are the
   literal default a better idea would beat; dead stretches.
 - **Real-world procedures and facts in the picture:** when the film shows how to do something (CPR hand position,

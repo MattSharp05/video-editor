@@ -43,7 +43,12 @@ screen-recording video skips this and uses the Script task below.
 
 State the idea in one sentence, with its goal. An idea that needs two sentences is two videos; ask which to make first.
 
-Find the payoff and the strongest proof before the hook. Then write **three hooks** from the most surprising true claims or proof you have, each from a different formula in [hooks.json](references/hooks.json) (read its rules and each formula's trap; borrow the mechanism, never the example's wording). Different formulas, not three rewordings of one. Each hook is a spoken line, an on-screen card and its own second sentence. Put them in a file, one per line as `spoken | card`, run `python3 SKILL_DIR/scripts/check_script.py --hooks FILE` and fix every flag. The checker catches dealbreakers (past 3 s, setup words, nothing checkable, a long card, two hooks on one formula) and names each formula; it doesn't pick the winner. Choose by the findings and by the proof each hook can show on screen; the other two ship as the alternative hooks, and two that are both strong make a [trial pair](references/insights.md#testing).
+Find the payoff and the strongest proof before the hook, and check the facts the hook will use. Then write the hooks:
+
+- **Explainers and every account without an avatar:** read [hook-types](references/hook-types.md) and its catalogue [hook-types.json](references/hook-types.json) in full. Write three verbal hooks on three different techniques and three visual hooks (frame 0) on three different approaches, the 3×3 matrix, a rubric score and a **promise** (the script line that pays the hook off, quoted) for each, in `projects/<slug>/hooks.json`. A fresh judge picks the pair. Run `python3 SKILL_DIR/scripts/check_script.py --hooks projects/<slug>/hooks.json --script SCRIPT.md` once the script exists, and fix every flag.
+- **Avatar accounts** (a creator persona speaking): three hooks from different formulas in [hooks.json](references/hooks.json) (read its rules and each formula's trap; borrow the mechanism, never the example's wording), one per line as `spoken | card`, checked with `check_script.py --hooks FILE`. The promise check and the frame-0 rules from hook-types apply too.
+
+The checker catches dealbreakers (past 3 s, setup words, banned phrases, untraced numbers, a long card, two hooks on one technique, a missing promise or matrix cell); it doesn't pick the winner. The chosen pair's technique and approach ids are recorded with the video (Broadcast's script checkpoint).
 
 Draft at the creator's pace (from the profile; default 3 spoken words a second). A pace measured from the creator's own recorded VO (words over elapsed seconds, pauses included) beats any default; update the profile after each recording. Three moments are tied to the clock; the rest takes the story's own shape:
 
@@ -83,6 +88,7 @@ Hold the script against these, the findings file and the platform notes before d
 - The hook card works muted, and every card is six words or fewer.
 - `check_script.py` runs clean, or each remaining flag has a stated reason.
 - Every promise in the hook is paid off on screen.
+- `hooks.json` runs clean through `check_script.py --hooks … --script …` (explainers), and frame 0 meets the frame-0 rules in [hook-types](references/hook-types.md#the-frame-0-rules).
 - Every sentence, read on its own, says who does what to what, and where any result goes. Replace omitted objects and ambiguous references with the noun; keep pronouns whose referent is clear. Revisions break this, so check again after each one.
 - Lines are full, connected sentences in the creator's voice (the voice guide the profile names), easy to say aloud. A line cut so short that it raises a question ("the full route" of what?) costs more than the seconds it saves.
 - Each line moves the story forward (a line that restates the one before or announces what's coming doesn't), and the runtime is as short as the story allows.
