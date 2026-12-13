@@ -1,0 +1,22 @@
+{
+  "_doc": "Pinned versions for every film made from this template (Explainer Playbook ch 8: pin every version). scripts/versions.mts fails a film whose package.json or node_modules differ. Upgrade only by the procedure in VERSIONS.md, logged there.",
+  "remotion": "4.0.544",
+  "zod": "4.6.7",
+  "packages": {
+    "remotion": "4.0.544",
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "@remotion/zod-types": "4.0.544",
+    "zod": "4.6.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "@react-three/fiber": "9.8.2",
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "@types/node": "22.20.8"
+  }
+}

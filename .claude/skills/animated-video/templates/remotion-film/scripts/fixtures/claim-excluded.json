@@ -1,0 +1,1 @@
+{"why": "the claim is on research.json's excluded list", "expect": "excluded list", "research": {"claims": [{"id": "C01"}], "excluded": ["C01"]}}
