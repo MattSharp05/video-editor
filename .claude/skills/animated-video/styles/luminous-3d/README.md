@@ -1,9 +1,12 @@
 # Luminous 3D
 
 A dark world where information and energy are the light sources: real 3D space with fog and
-depth, a few emissive accents, modelled real objects, a camera that travels from macro to micro.
+depth, a few emissive accents, modelled real objects, a camera that travels from macro to micro
+(hand-built films; spec films show macro and micro as two scenes joined by the wipe, each with a push).
 It suits systems, infrastructure, science and scale. Colours, subjects and density are chosen per
 brief; a luminous film can be warm or cold, sparse or dense, stylised or near-photoreal.
+
+**Spec films (2026-12-13):** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below are for hand-built films.
 
 ## Built in code
 three.js in Remotion: [three.js mechanics](../../references/three.md). Useful parts

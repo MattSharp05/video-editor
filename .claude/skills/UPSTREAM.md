@@ -224,3 +224,18 @@ List each change here (file, what, why) so an upstream sync keeps it.
   Script section and checklist in `SKILL.md` routing to them; `references/hooks.json` (creator formulas) is now the
   avatar-account set. One line in `animated-video/references/review.md` (Story judge scores frame 0 against the
   frame-0 rules and checks the promise). Why: Matthew's playbook upgrade, chapter 1 (`lab/playbook/`).
+- 2026-12-13 `animated-video` film foundation (Explainer Playbook upgrade, chapters 2, 4, 8, 9; `lab/playbook/`).
+  `templates/remotion-film/`: a video is data (`src/spec.json` + zod schema `src/spec/schema.ts`, checks/retime/facts/
+  stills plan `src/spec/check.ts`, `scripts/*.mts` build, tokens, retime, validate, facts, stills, versions, test-spec
+  with broken fixtures in `scripts/fixtures/`; `calculateMetadata` refuses an invalid spec); scene families
+  (`src/families/`, 2D and a shared three.js stage; `place` specified only) with a picture slot (`src/pictures/`);
+  the one brand wipe (`src/kit/wipe.tsx`) and push/pan-only camera (`src/kit/move.ts`); tokens generated from the
+  Broadcast brand kit over the pack's new `styles/<pack>/tokens.json`; `qa-facts.json` and `sound/cues.json` written
+  on build; `visual_check.py` (token lint, contrast, flashing, safe area, text length: category `visual`),
+  `contact_sheet.py`, `standin_words.py`; exact version pins (`versions.json`, `VERSIONS.md` upgrade log). Docs:
+  new `references/families.md`; spec sections in `references/remotion-pipeline.md`; review stills, visual checks and
+  the scored visual reviewer in `references/review.md`; the wipe and camera rules in `references/motion-principles.md`
+  and the style pack READMEs; `SKILL.md` steps 2, 4, 6 and the read table. `video-script/scripts/qa.py`: a missing
+  `qa-facts.json` or `cues.json` is a `warn` record (`inputs.qaFacts`, `inputs.cues`). `lab/playbook/contracts.md`:
+  the visual record ids. Why: Matthew's playbook upgrade (consistent, checkable films from data). Existing project
+  films are not migrated.
