@@ -124,14 +124,14 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 | Chapter | Status | Where it landed |
 |---|---|---|
 | 1 Hooks | built 2026-12-13; first hand-run video pending | video-script `references/hook-types.{md,json}`, `check_script.py --hooks hooks.json`; broadcast-factory script step, planner rotation, STEP=all frame-0 check; Broadcast `hook_technique` (planner, script checkpoint, recipe, Posts) |
-| 2 Retention & pacing | video-editor side built 2026-12-13 (branch); Broadcast QA chips + skip rule to build | video-script `references/pacing.md`, `scripts/qa.py` (script and render stages); `lab/voice-picker/library/fit_pace.py`; animated-video review "Measured checks" + retention judge; broadcast-factory pace/qa/skip steps |
-| 3 Explaining | script side built 2026-12-13 (branch) | video-script `references/{plan,order,research}.md`, `scripts/script_checks.py` (via `qa.py --stage script`), structures.json order mapping; fixtures `scripts/run_fixtures.py` |
-| 4 Visual & brand | decided 2026-12-13; to build | |
-| 5 Script | built 2026-12-13 (branch); Broadcast structures in progress (BC-58) | `references/{structures.json,ear-rules.md,script-review.md,research.md}`; claim check in `script_checks.py`; factory script step + planner structure rotation |
-| 6 Production workflow | spoken/caption + lexicon, subagent per stage built (branch); revision log viewer in progress (BC-55) | `say.py --lexicon`, pace.json `caption`; broadcast-factory section 8 subagents, "Reports" `revisions` |
-| 7 Studio anatomy | rule audit done 2026-12-13; fixes after the film build | [rule-audit](rule-audit.md) |
-| 8 Building the studio | decided 2026-12-13; to build | |
-| 9 Skills, agents, automation | decided 2026-12-13; to build | |
-| 10 Growth & platforms | decided 2026-12-13; to build | |
+| 2 Retention & pacing | built 2026-12-13; Broadcast check results per version + skip rule (BC-54, #57) | video-script `references/pacing.md`, `scripts/qa.py` (script and render stages); `lab/voice-picker/library/fit_pace.py`; animated-video review "Measured checks" + retention judge; broadcast-factory pace/qa/skip steps |
+| 3 Explaining | built 2026-12-13 | video-script `references/{plan,order,research}.md`, `scripts/script_checks.py` (via `qa.py --stage script`), structures.json order mapping; fixtures `scripts/run_fixtures.py` |
+| 4 Visual & brand | built 2026-12-13; brand kit itself is the brand epic (BC-47..53) | animated-video template: brand tokens over the pack, one brand wipe, push/pan camera, `visual_check.py` (tokens, contrast, flashing, safe area, text length) |
+| 5 Script | built 2026-12-13; Broadcast structures (BC-58, #56) | `references/{structures.json,ear-rules.md,script-review.md,research.md}`; claim check in `script_checks.py`; factory script step + planner structure rotation |
+| 6 Production workflow | built 2026-12-13; revision log on the reports page (BC-55, #57) | `say.py --lexicon`, pace.json `caption`; broadcast-factory section 8 subagents, "Reports" `revisions` |
+| 7 Studio anatomy | rule audit done and contradictions fixed 2026-12-13; `move→check` items to build | [rule-audit](rule-audit.md) |
+| 8 Building the studio | built 2026-12-13 | template `spec.json` + zod (render refuses an invalid spec), `versions.json` pins + `VERSIONS.md`, review stills on the reports page (BC-55) |
+| 9 Skills, agents, automation | built 2026-12-13 | auto-written `cues.json`/`qa-facts.json` (missing = warn), scored visual reviewer (7×0–2, pass ≥12 no 0), planted-error fixtures (`run_fixtures.py`, `fixtures/judgement/`, template `test-spec`) |
+| 10 Growth & platforms | built 2026-12-13 | Broadcast Insights tab, snapshots, readings session, planner insights (BC-59/60, #56); hashtags 2–5 (BC-57) |
 | 11 Monetisation | decided 2026-12-13: nothing yet | |
-| 12 Costs | decided 2026-12-13; to build | |
+| 12 Costs | built 2026-12-13 | Broadcast Tracking: cost per published video, revision share warning, render attempts (BC-56, #57) |
