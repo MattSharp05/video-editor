@@ -1,6 +1,6 @@
 # Video-script profile
 
-- Creator: Matthew. Records his own voiceover.
+- Creator: Matthew (who voices what: "Voiceover" below).
 - Platform: Instagram Reels (9:16) first; others later. Confirm per video.
 - Default goal: reach, unless the brief says otherwise.
 - Pace: measured on trip-social-01 take 1: 89 words in 32.7 s, about 2.7 words a second including
@@ -23,8 +23,10 @@
   (`projects/grand-canyon-01/vo/ref_design-m2_hook.wav`): never design per line (it drifts).
 - design-m2 ran about 2.8 words/s in full sentences (77 s VO): draft scripts for it at that pace.
 - Reading level (Matthew, 2026-11-06, moon tides): keep explainer scripts at about a 3rd-grade reading level: short
-  sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid).
-- Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...".
+  sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid). This is
+  the aim; the checked limits are the ear rules (12 words soft, 20 hard: `references/ear-rules.md`).
+- Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...". "Most" is a
+  claim: keep it only with a poll in the facts, else "Lots of people think..." (`references/hook-types.md`).
 - Hooks (Matthew, 2026-12-13, Explainer Playbook Ch 1): every account writes hooks from the explainer set
   (`.claude/skills/video-script/references/hook-types.md`): 3 verbal techniques × 3 visual approaches, a matrix, a
   promise per hook, a fresh judge picks, done in the script step. Avatar accounts keep the creator formulas

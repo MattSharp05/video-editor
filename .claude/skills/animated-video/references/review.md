@@ -61,13 +61,11 @@ things transform, so check motion moving, or as strips of consecutive frames.
 - **Look for holds:** stretches where the voice explains and the picture only drifts or pans. In
   two rejected explainers the composition stayed nearly unchanged three to four times as often as
   in the film they were measured against.
-- **Each beat has an event.** Secondary action it causes, the place's own life and a camera that
-  answers it (with anticipation and settle) make it physical.
-- **Every change of scene has a carrier.** Before the first full render, list each hand-off: lead,
-  move, next lead, carrier ([one shot, one thread](motion-principles.md#one-shot-one-thread)). A
-  dissolve, fade or dip between two worlds has no carrier: make it a hard cut on the words
-  ([hard cuts](motion-principles.md#one-shot-one-thread)) rather than a patched move. code-history-01 shipped six
-  as "stand-ins" that were never replaced.
+- **Each beat has an event.** Secondary action it causes and the place's own life make it physical; the camera
+  stays on its push or pan.
+- **Scenes change only at the brand wipe** ([motion principles](motion-principles.md)). A dissolve, fade, dip,
+  fly-through or hard cut between scenes is a bug; code-history-01 shipped six dissolves as "stand-ins" that were
+  never replaced.
 - **Effects are punctuation:** tied to an event, brief, the hero kept in view.
 - No bar film on disk (cloud sessions: renders are git-ignored)? Read the cut's own readout
   (`templates/remotion-film/mc_readout.py CUT.mp4`) against recorded medians of accepted films: Grand Canyon 01 11

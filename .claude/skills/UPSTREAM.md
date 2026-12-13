@@ -250,3 +250,22 @@ List each change here (file, what, why) so an upstream sync keeps it.
   `qa-facts.json` or `cues.json` is a `warn` record (`inputs.qaFacts`, `inputs.cues`). `lab/playbook/contracts.md`:
   the visual record ids. Why: Matthew's playbook upgrade (consistent, checkable films from data). Existing project
   films are not migrated.
+- 2026-12-13 rule-audit fixes (`lab/playbook/rule-audit.md` contradictions; `lab/playbook/README.md` decisions win).
+  Brand wipe and push/pan for every new film and style, 3D included (was scoped to spec films): `animated-video`
+  `references/motion-principles.md` ("One shot, one thread" becomes "Inside a scene: one lead"; hand-offs, carriers,
+  hard cuts and free camera dropped; wipe whoosh starts 4 frames before the cut, was "peaks on the cut"; motion_check
+  bars flagged for recalibration on push/pan films), `review.md`, `three.md`, `look-pass.md`, `compositing.md`,
+  `SKILL.md` motion line, the five style packs, `templates/parts/README.md` and the motion kit README (camera rig kept
+  for older films); `video-script` `references/picture-first.md` (thread without carriers, no continuous shot) and
+  `hook-types.md` ("3D, one shot"). Hooks: `hook-types.md` and `.json` say "most people" needs a poll (picture-first
+  points there), a hook is ≤ 25 words in sentences ≤ 12, its first sentence the planner's `hook` (< 12).
+  `references/hooks.json` payoff rule now matches pacing (after 60 %), noted in its `source`. No A/B tests:
+  `references/insights.md#testing` is the one home; `video-script/SKILL.md` and `avatar-cutins/SKILL.md` point there.
+  `broadcast-factory/SKILL.md` §3 script line (plain words inside the ear rules, was "grade-3") and §5 example (music
+  11 dB under, was 18). `video-edit` never posts: `references/publish.md` hands off to Broadcast, `SKILL.md`
+  description and pointer. Setup lines in `three.md`, `templates/parts/README.md` and the water kit README use the
+  template's pinned `package.json`. Duplicates removed: `ai-voiceover.md` (one CPU job, once), `picture-first.md`
+  scout time-box (points to sourcing), `reflection.md` approval (points to reflect). Profiles (`profiles/`):
+  `animated-video.md` (wipe for every film, face share 20–30 %, no A/B), `video-script.md` (reading level is an aim
+  inside the ear rules; "most" needs a poll; one voiceover line). real-sfx: its own `UPSTREAM.md`. Why: the Ch 7 rule
+  audit.

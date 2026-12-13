@@ -15,7 +15,8 @@ A short plan the user can react to:
 - **Hook picture:** what the first 3 seconds show, already moving.
 - **Key moments:** the 3–6 pictures the video will be remembered for, each as an event (something
   happens to something), not a diagram.
-- **Thread:** the one device carried through the film (here: three cups), and each hand-off's carrier.
+- **Thread:** the one device carried through the film (here: three cups). Scenes change only by the brand wipe
+  (animated-video [motion principles](../../animated-video/references/motion-principles.md)), so no carriers to plan.
 - **Build or source, per moment:** build in code what is abstract, diagrammatic, typographic, an
   exact interface, or must bend and change on cue (it is the film's lead or thread); source what
   is natural, organic or a recognisable real thing (animals, vehicles, landmarks, old tech, props).
@@ -28,7 +29,7 @@ Follow animated-video's [sourcing](../../animated-video/references/sourcing.md) 
   anything else.
 - **Judge by rendered sheets, never by names.** Download up to three per need and render them in
   one light; a hero asset also gets a view from the angle the film needs (inside a cabin, side-on).
-- **Time-box each need (~10 min) and allow a partial find.** "Find a piece, build the rest" is a
+- **Allow a partial find** (sourcing's ~10-minute stop holds per need). "Find a piece, build the rest" is a
   normal outcome: full cabins failed (1.4M triangles, no usable camera inside), one good seat
   instanced into rows was better.
 - **Record what was found** (source, author, licence, triangles, static or controllable) in the
@@ -46,15 +47,14 @@ Write it to `script.md`. Two layers:
 **Look sheet (once per film).** Style (name the animated-video style pack and the look pass instead
 of restating them); world and scale (1 unit = 1 m, real dimensions); light as a table (time of day,
 sun direction relative to the camera, colours, exposure per place); colour meanings (one colour per
-role, kept all film: here amber = calm/the answer, coral = rough); materials; lens and camera rules;
-safe areas; the visual-language states (each item's states and one look per state); the thread table
-(lead → move → next lead → carrier).
+role, kept all film: here amber = calm/the answer, coral = rough); materials; lens (the camera only
+pushes 1.05→1.10 or pans); safe areas; the visual-language states (each item's states and one look per state).
 
 **Per beat:** time, the spoken line, then
 - **Start frame:** what fills the frame, where (pixel positions in the 1080×1920 frame), lens, camera
   position and distance.
 - **Action:** what happens, to what, when (seconds or the cue word), how big.
-- **Camera:** the move across the beat.
+- **Camera:** push (default), a slow pan, or still.
 - **Lead:** what the eye is on, word by word if it changes.
 - **End frame:** the state the next beat starts from.
 
@@ -91,11 +91,9 @@ before writing a shot:
 ### Checklist (on top of the script checklist in SKILL.md)
 - Every line's picture is an event a muted viewer could follow.
 - Every colour, shape or position that carries meaning is shown once before it is relied on.
-- Each beat's end frame is the next beat's start frame (one continuous shot unless a cut is chosen).
-- A camera move that passes through a solid (a hull, a wall, a window into a lit interior) is written as a
-  cut, not a fly-through: the near plane clips the surface and the exposure jumps between inside and out.
-  The turbulence film's four crossings glitched through two renders of glare patches and shipped as cuts on
-  the words (Matthew, 2026-11-18: one continuous shot is not required).
+- Scenes join only by the brand wipe; a beat inside a scene ends in the state the next beat starts from. A new world
+  (inside a hull, the room behind a window) is a new scene, never a fly-through (the turbulence film's four
+  crossings glitched through two renders of glare patches).
 - Every new device (a ghost copy, dots that stand for air, pistons, a graph) is named on screen in one or two words
   the first time it appears, then carried without a label. Both s3 films' mute tests (2026-11-19) lost exactly the
   devices that were never named: the ghost tower, the pistons, the dots of air, the shaft pulse. Use the everyday noun,
@@ -110,9 +108,8 @@ A fresh agent fact-checks every claim as worded, spoken and on screen, against p
 (animated-video [review: fact-check](../../animated-video/references/review.md#fact-check)). Here it
 reworded two lines ("barely moves" → "moves least"; "most people hurt" → "most passengers
 seriously hurt") and found an on-screen number (NASA 757 tests: +40 % load at the aft galley).
-A myth-buster hook ("Most people think ...") is itself a claim: no survey supported "most" for either s1 topic
-(heart on the left; knuckle cracking and arthritis), and both were reworded to "Lots of people think ...". Find the
-poll before writing "most", or word the hook so it claims nothing ("You might think ...").
+A myth-buster hook ("Most people think ...") is itself a claim: keep "most" only with a poll in the facts
+([hook-types: facts first](hook-types.md#facts-first)).
 Analogies are checked earlier, before the pictures are brainstormed ([direct](../../animated-video/references/direct.md#find-the-pictures)).
 
 ## 6. Reference frames from the real scene

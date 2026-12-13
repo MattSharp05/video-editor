@@ -3,7 +3,8 @@
 Mechanics for any film with a three.js scene, whatever its style. Each item comes from a bug seen
 in a render.
 
-- Stack: `npm i @remotion/three three @react-three/fiber @types/three`. Use the template's
+- Stack: `@remotion/three`, `three`, `@react-three/fiber` and `@types/three` come pinned in the template's
+  `package.json` (`npm ci`; upgrades follow `templates/remotion-film/VERSIONS.md`). Use the template's
   `src/kit/three-canvas.tsx` instead of the stock `ThreeCanvas`: it holds each frame until the
   scene inside has drawn, so the first frame after a mount is never captured empty. Its `settle()`
   releases a `delayRender` after a state change.
@@ -66,9 +67,9 @@ in a render.
   6,771 km). Keep animated characters near the origin, or bake the pose on the CPU into a static mesh each frame
   (`getVertexPosition` per vertex: projects/s4-iss-gravity `Scene.tsx` `pose()`). Plain meshes are fine far out:
   three's model-view maths runs in float64.
-- Never fly the camera through a solid into a different interior (a hull, a wall, a window): cut instead
-  ([hard cuts](motion-principles.md#one-shot-one-thread), the motion kit's `shots()`). Inside/outside sets that swap
-  by camera position (cabin shown when the camera is inside the hull) are safe only within one shot.
+- A different interior (a hull, a wall, a window) is its own scene after the wipe, never a fly-through
+  ([motion principles](motion-principles.md#inside-a-scene-one-lead)). Inside/outside sets that swap by camera
+  position are safe only within one scene.
 - A glass shell over things drawn later must not write depth (`depthWrite = false` while it is glass), or everything
   inside it fails the depth test and disappears (turbulence-seat-01's seat map).
 - Load every texture and data file a film needs once at the top of the composition, outside the canvas, and mount the

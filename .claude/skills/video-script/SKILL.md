@@ -29,7 +29,7 @@ Go wide before judging: candidates that differ in kind, not variations of one id
 
 Judge them against the goal by the three choices: a stake that lands outside the niche, proof the creator has or can capture, and a hook that surprises about the viewer or what's on screen. A pattern that failed in the library is worth retrying as a deliberate test of a fix. Hold an idea that would muddle a running test until that test is read.
 
-Develop the strongest for the creator to choose between, each with its first two sentences (the first finishing within 3 seconds), the proof the viewer will see, and the finding or open hypothesis it relies on or tests. Two versions of one idea that differ mainly in the opening are one [trial pair](references/insights.md#testing). Save the rest as a one-line backlog.
+Develop the strongest for the creator to choose between, each with its first two sentences (the first finishing within 3 seconds), the proof the viewer will see, and the finding or open hypothesis it relies on or tests. Two versions of one idea that differ mainly in the opening are one idea: pick one ([no A/B tests](references/insights.md#testing)). Save the rest as a one-line backlog.
 
 ## Plan (videos made in code)
 

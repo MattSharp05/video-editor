@@ -24,7 +24,7 @@
     {
       "id": "refutation", "code": "T3", "name": "Refutation (most people think... but actually)",
       "how": "States a belief the viewer really holds, then contradicts it at once.",
-      "instruction": "State the wrong belief in the viewer's own words; contradict it with one checked fact.",
+      "instruction": "State the wrong belief in the viewer's own words; contradict it with one checked fact. \"Most people\" is a claim: only with a poll in the facts, else \"lots of people\" or \"you might think\".",
       "example": "Bats aren't blind. Some see better in the dark than you do in daylight.",
       "weak": "Most people are wrong about bats.",
       "must_deliver": "The mechanism, and anything fair in the old belief.",

@@ -39,8 +39,9 @@ Three layers, used in this order:
 ## 3. Events from the same beats as the picture
 
 - Times come from the film's own numbers: `beats.json` (animated-video's timing spine) or an
-  exported event list, never read off the picture. One-shot films have no cuts: ignore cut-sync
-  warnings.
+  exported event list, never read off the picture. A film's only cuts are its brand wipes (`qa-facts.json` `wipes`):
+  each wipe's whoosh starts 4 frames before the cut (the build writes it), and a cut-sync warning away from a wipe is
+  a false alarm.
 - Write a small events script per film: `(beat + offset, kind, gain, note)` rows, one sound per
   state of the visual language, mapped to files through the palette
   (`projects/trip-social-01/film-v2/sound/events.py` writes real-sfx's cue sheet with explicit

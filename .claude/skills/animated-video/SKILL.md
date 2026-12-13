@@ -70,7 +70,7 @@ animators the numbers: lights, fog and grading drift a named colour toward grey.
 the user liked sets the bar for finish and pace, never the ideas, devices or look.
 
 **Motion follows the [motion principles](references/motion-principles.md):** one lead at a time and
-one thread with a carrier at every hand-off, one visual language declared before building,
+scenes joined only by the brand wipe, the camera on a slow push or pan, one visual language declared before building,
 emphasis without boxes, and a background from the film's own world.
 
 **Feedback narrows a picture, never the imagination.** When the user rejects an idea, write down

@@ -1,10 +1,10 @@
 # Realistic 3D
 
 A photoreal or physically detailed world (a street, a field, a house, an engine room) and a
-camera that moves through it believably. It reads as real when its scale, materials, light, air
+camera that frames it like a real lens. It reads as real when its scale, materials, light, air
 and motion obey physics; adjectives in a prompt or more objects in a frame don't get there.
 
-**Spec films (2026-12-13):** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below are for hand-built films.
+**Every film (2026-12-13), every style:** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below come from films made before then; new films don't use them.
 
 The three.js route has a tested starting kit, `templates/parts/src/kit/realism/`, with a runnable
 example shot in `examples/realistic-3d/` at the repo root. The kit is a detailed procedural
@@ -164,9 +164,8 @@ skin, one flat skin tone, fingers bending past their limits, a pinch that never 
   after its wheels. Heavy things accelerate and stop slowly.
 - **Simulate offline, play by frame:** bake physics or cloth to keyframes or a per-frame array and
   look the frame up. Wind and ambient life come from noise driven by the frame number.
-- **A real camera:** set the lens by focal length (`PerspectiveCamera.setFocalLength(mm)`), move it
-  like a dolly, crane or drone with limited acceleration (hand-built films; spec films only push or pan), and shake it only when a person is
-  holding it. Motion blur matches a 180° shutter (three.js needs sub-frame accumulation; Cycles has
+- **A real camera:** set the lens by focal length (`PerspectiveCamera.setFocalLength(mm)`), and move it
+  only with the film's slow 1.05→1.10 push or pan (no dolly, crane, drone or shake since 2026-12-13). Motion blur matches a 180° shutter (three.js needs sub-frame accumulation; Cycles has
   it built in).
 - **Determinism:** every random value seeded; in Blender, fix the seed and sample count and bake
   simulations.
