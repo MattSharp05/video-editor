@@ -172,3 +172,18 @@ blocks; no eye close-up at 40 s; small blinders at 36 s. What changed (`scenes.t
 ### Guidance read (render redo)
 broadcast-factory SKILL.md (§1–4, §8 steps 3–6); the v1 notes above; scenes.tsx / world.tsx / kit/move.ts,
 motion_check.py and mc_readout.py headers; families/hook.tsx and parts.tsx (`textIn`).
+
+### v2 result (2026-12-14 ~15:00 UTC)
+- Renders: v2 full (chunks, ~22 min), v3 full after a second motion pass (crowd shift, Berlin medium-wide, Pfungst
+  writes, lab gestures), then two partial fixes for `render.flicker` (in-picture hard cuts now flagged `cut: true` on
+  spec cues and listed in qa-facts `cuts`; wider hoof close-ups D 3.6 and a strike-ring fade-in). Muxed at CRF 21
+  (CRF 19 was 50.07 MB, over the cap): 32.6 MB, -14.0 LUFS, -2.2 dBTP, 48.63 s.
+- qa-render: 18 pass / 5 warn / 0 fail (+ visual 5 pass / 1 warn). Warns: hook first sentence 4.2 s, pace, length 48.6 s,
+  timing.boundaries (40.7 s eye cut mid-clause), tokenLint.
+- Motion readout (full render, camera-compensated): median 10.5 movers/s (v1 3), p25 7; still under the accepted 19–54.
+  Low seconds: 14–15, 22–24, 29–30, 33, 41, 46.
+- Visual score (fresh agent): 11/14, not passed (safe_area 1, highlight 1, script 1). Its notes: head-lift beat crops the
+  questioner at the right edge; cards in every scene; stray amber (owner's trace arc, a window); horse head intersects
+  the owner; blinders read as boxes. It did not see the eye close-up: the review stills plan stops at 40.1 s and the eye
+  shot starts at 40.7 s (a stillsPlan gap: in-picture cuts get no still).
+- review.passed false (motion under the bar, visual 11/14). Second false: Broadcast fails the slot.
