@@ -390,7 +390,7 @@ already used: made in Broadcast or planned by another routine, with `views_24h` 
    - `genre` from `genre_mix`, meeting `genre_targets`, spread out so the same genre doesn't post twice
      in a row on one account.
    - `title` (short, the video's promise), `idea` (what the video shows and explains, 2–4 sentences,
-     facts checked), `hook` (the first spoken line, under 12 words) and `hook_technique`: an id from
+     facts checked), `hook` (the first spoken line, at most 12 words: Broadcast refuses longer) and `hook_technique`: an id from
      `allowed.hook_techniques` (the explainer set in `video-script/references/hook-types.json`; the creator
      formulas when the routine uses an avatar). Write the hook in that technique and from checked facts only
      ([hook-types](../video-script/references/hook-types.md#facts-first)).
