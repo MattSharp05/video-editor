@@ -1,8 +1,8 @@
 {
  "stage": "visual",
  "summary": {
-  "pass": 5,
-  "warn": 1,
+  "pass": 2,
+  "warn": 4,
   "fail": 0
  },
  "checks": [
@@ -17,23 +17,26 @@
   {
    "id": "visual.contrastText",
    "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, worst 5.9:1 at 32.47s",
-   "threshold": ">= 4.5:1 against what is behind it"
-  },
-  {
-   "id": "visual.safeArea",
-   "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, 0 with text outside",
-   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": ">= 4.5:1",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
   },
   {
    "id": "visual.contrastGraphics",
    "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, no graphic found",
-   "threshold": ">= 3.0:1 against what is behind it"
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": ">= 3.0:1",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": "text inside the Reels safe area",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
   },
   {
    "id": "visual.textLength",
@@ -46,7 +49,7 @@
    "id": "visual.flashing",
    "category": "visual",
    "status": "pass",
-   "measured": "most 1 flash(es) in a second at 12.9s",
+   "measured": "most 1 flash(es) in a second at 4.9s",
    "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]

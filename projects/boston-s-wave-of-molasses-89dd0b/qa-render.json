@@ -1,8 +1,8 @@
 {
  "stage": "render",
  "summary": {
-  "pass": 23,
-  "warn": 7,
+  "pass": 20,
+  "warn": 10,
   "fail": 0
  },
  "checks": [
@@ -162,7 +162,7 @@
    "id": "frame0.alive",
    "category": "visual",
    "status": "pass",
-   "measured": "frame 0 luma mean 76.8, std 53.6; frame 0→6 Δ 16.20",
+   "measured": "frame 0 luma mean 75.8, std 52.1; frame 0→6 Δ 15.75",
    "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
   },
   {
@@ -190,23 +190,26 @@
   {
    "id": "visual.contrastText",
    "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, worst 5.9:1 at 32.47s",
-   "threshold": ">= 4.5:1 against what is behind it"
-  },
-  {
-   "id": "visual.safeArea",
-   "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, 0 with text outside",
-   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": ">= 4.5:1",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
   },
   {
    "id": "visual.contrastGraphics",
    "category": "visual",
-   "status": "pass",
-   "measured": "23 stills, no graphic found",
-   "threshold": ">= 3.0:1 against what is behind it"
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": ">= 3.0:1",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": "text inside the Reels safe area",
+   "note": "no /home/user/video-editor/projects/boston-s-wave-of-molasses-89dd0b/film/out/review/stills.json: run node scripts/stills.mts --masks"
   },
   {
    "id": "visual.textLength",
@@ -219,7 +222,7 @@
    "id": "visual.flashing",
    "category": "visual",
    "status": "pass",
-   "measured": "most 1 flash(es) in a second at 12.9s",
+   "measured": "most 1 flash(es) in a second at 4.9s",
    "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]

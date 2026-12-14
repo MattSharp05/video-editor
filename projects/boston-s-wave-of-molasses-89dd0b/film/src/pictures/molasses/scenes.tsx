@@ -5,7 +5,7 @@
 // The thread: the molasses, glossy and fast in daylight (1-4), still, dull and wrinkled in the cold (7-10).
 import React from 'react';
 import type {Picture, PictureProps} from '../index';
-import {Beaker, Bench, DayLight, Elevated, LOOKS, Lantern, MolassesWave, Person, Seam, Set, Sky, Street, SyrupPool, TANK, Thermometer,
+import {Beaker, Bench, DayLight, Elevated, Gulls, LOOKS, Lantern, MolassesWave, Person, Seam, Set, Sky, Street, SyrupPool, TANK, Thermometer,
   WaveDebris, WaveSpray, Wagon, WoodHouse, Breath, STREET, M, after, clamp01, lerp, runPhase, smooth} from './world';
 import {Shot, frame, mixShot} from './shots';
 
@@ -58,10 +58,19 @@ const Tank: React.FC<PictureProps> = (pp) => {
     <group>
       <DayLight />
       <Sky />
-      <Shot {...tankShot(smooth(p))}>
+      {/* render v2: a slow arc round the tank (parallax: the houses slide across it) and a gull flock in front of the brown
+          plates; v1's push alone read as a still frame (motion 0-2 movers/s, 4-10 s) */}
+      <Shot {...mixShot(tankShot(0), frame({P: [-24, 8, -40], D: 5.0, s: 0.07, v: 0.52, yaw: -0.4, pitch: 0.12, floor: 0.02}), smooth(p))}>
         <Set t={t} ooze={1} sky={false} />
-        <Wagon p={[2.5, 0.03, -28 + 3 * t]} ry={-Math.PI / 2} t={t} dist={3 * t} trot={0.8} load />
-        {[0, 1, 2].map((i) => <Person key={i} p={[-8 + 0.4 * i, 0.15, -40 + 6 * i + 1.3 * t * (i % 2 ? -1 : 1)]} ry={i % 2 ? Math.PI / 2 : -Math.PI / 2} look={[LOOKS.clerk, LOOKS.woman, LOOKS.boy][i]} pose={{run: runPhase(1.3 * t) + i, runK: 0.35}} t={t} seed={i} />)}
+        <group position={[-18, 9, -34]} scale={1.7}><Gulls t={t * 1.6} n={14} p={[0, 0, 0]} r={5} seed="tk" /></group>
+        <Wagon p={[2.5, 0.03, -28 + 3.4 * t]} ry={-Math.PI / 2} t={t} dist={3.4 * t} trot={0.9} load />
+        <Wagon p={[-2.5, 0.03, -14 - 3 * t]} ry={Math.PI / 2} t={t} dist={3 * t} trot={0.8} />
+        {/* render v2: the wharf street is busy (v1's tank shot read nearly still: motion under the bar 4-10 s) */}
+        {Array.from({length: 9}, (_, i) => {
+          const back = i % 2 === 1, x = (i % 3 === 2 ? 5.6 : -5.6) + 0.3 * (i % 4), v = 1.3 + 0.25 * (i % 3);
+          return <Person key={i} p={[x, 0.15, -44 + 4 * i + v * t * (back ? -1 : 1)]} ry={back ? Math.PI / 2 : -Math.PI / 2}
+            look={[LOOKS.clerk, LOOKS.woman, LOOKS.boy, LOOKS.worker, LOOKS.teamster][i % 5]} pose={{run: runPhase(v * t) + i, runK: 0.35}} t={t} seed={i} />;
+        })}
       </Shot>
     </group>
   );
@@ -144,6 +153,10 @@ const Wave: React.FC<PictureProps> = (pp) => {
         <MolassesWave t={t} p={[0, 0, W0]} front={F - W0} height={6.5} depth={1.8} width={20} bow={2} seed={2} />
         <WaveSpray t={t} p={[0, 0, W0]} front={F - W0} height={6.5} width={18} n={160} />
         <WaveDebris t={t} p={[0, 0, W0]} front={F - W0} height={6.5} width={16} />
+        {/* render v2: people and a horse wagon flee ahead of the front (v1: no people on "people and horses", 15.5 s) */}
+        <Wagon p={[-3.2, 0.03, F + 7 + 4 * t]} ry={-Math.PI / 2} t={t} dist={4 * t} trot={1} caught={0.1} />
+        {[0, 1, 2, 3].map((i) => <Person key={i} p={[-0.8 + 1.5 * i, 0.03, F + 5 + 2.2 * i + 4.4 * t]} ry={-Math.PI / 2} look={[LOOKS.worker, LOOKS.woman, LOOKS.clerk, LOOKS.boy][i]}
+          pose={{run: runPhase(4.4 * t) + i * 1.3, runK: 1, look: i === 1 ? 0.6 : 0}} t={t} seed={80 + i} />)}
       </Shot>
     </group>
   );
@@ -214,7 +227,7 @@ const Cold: React.FC<PictureProps> = (pp) => {
         <DayLight k={0.55} cold={1} />
         <Sky cold={1} />
         <Shot {...sh}>
-          <Street len={[-20, 10]} />
+          <Street len={[-20, 10]} snow />
           <SyrupPool t={t} w={14} d={12} level={0.42} thick={0.4 + 0.6 * smooth(k / 1.2)} holes={[{x: -0.6, z: -0.8, r: 0.12}, {x: -0.35, z: -0.85, r: 0.12}]} />
           <Person p={[-0.5, 0, -0.85]} ry={0.4} look={LOOKS.teamster} pose={{sink: 0.4, struggle: 0.5 * (1 - smooth(k / 1.2)) + 0.1}} t={t} seed={51} breath={1} />
         </Shot>
@@ -229,10 +242,13 @@ const Cold: React.FC<PictureProps> = (pp) => {
         <DayLight k={0.6} cold={1} />
         <Sky cold={1} />
         <Shot {...sh}>
-          <Street len={[-20, 6]} />
+          <Street len={[-20, 6]} snow />
           <mesh position={[0, 1.6, -0.06]} castShadow><boxGeometry args={[0.3, 3.2, 0.1]} /><meshStandardMaterial color={M.clap2} roughness={0.9} /></mesh>
           <Thermometer p={[0, 1.5, 0.02]} temp={40 - 14 * smooth(k / 1.8)} frost={0.3 + 0.5 * smooth(k / 1.8)} mark={32} />
           <SyrupPool t={t} p={[0, 0, -3]} w={14} d={8} level={0.4} thick={0.8} />
+          {/* render v2: a mover in the close-up (v1 low motion 26-28 s): a rescuer's lantern crosses behind (breath clouds here
+              popped in at full size this close: render.flicker 26.77 s) */}
+          <Lantern p={[-1.6 + 1.1 * t, 1.0 + 0.08 * Math.sin(t * 3), -1.6]} t={t} seed={7} />
         </Shot>
       </group>
     );
@@ -285,7 +301,7 @@ const Held: React.FC<PictureProps> = (pp) => {
       <DayLight k={0.35} cold={1} />
       <Sky cold={1} />
       <Shot {...sh}>
-        <Street len={[-30, 20]} />
+        <Street len={[-30, 20]} snow />
         <WoodHouse p={[-STREET.halfW - STREET.walk + 6, 0, -5]} w={10} h={9} tone={M.clap2} seed="fh" sign="ENGINE 31" shove={1} flatten={0.25} />
         <SyrupPool t={t} w={16} d={14} level={0.48} thick={1} holes={[{x: 0, z: 0, r: 0.22, pull: 0.25 * haul, top: 0.9}]} />
         <Person p={[0, 0, 0]} ry={Math.PI} look={LOOKS.teamster} pose={{sink: 0.55, struggle: 0.25, reach: 0.7 * haul, lean: -0.1}} t={t} seed={71} breath={1} />
@@ -301,8 +317,8 @@ const Held: React.FC<PictureProps> = (pp) => {
 const Payoff: React.FC<PictureProps> = (pp) => {
   const {t, p} = pp; const c = useCue(pp);
   const frost = after(c('cold'), 1.2);
-  const sh = mixShot(frame({P: [-14, 4, -38], D: 8.6, s: 0.05, v: 0.62, yaw: -0.22, pitch: 0.22, floor: 0.02}),
-    frame({P: [-26, 6, -46], D: 7.6, s: 0.05, v: 0.62, yaw: -0.22, pitch: 0.22, floor: 0.02}), smooth(p));
+  const sh = mixShot(frame({P: [-14, 4, -38], D: 8.6, s: 0.05, v: 0.5, yaw: -0.22, pitch: 0.22, floor: 0.02}),
+    frame({P: [-26, 6, -46], D: 7.6, s: 0.05, v: 0.5, yaw: -0.22, pitch: 0.22, floor: 0.02}), smooth(p));
   return (
     <group>
       <DayLight k={0.4} cold={1} />
@@ -311,7 +327,7 @@ const Payoff: React.FC<PictureProps> = (pp) => {
         <Set t={t} burst={2} buckle={{z: -22, k: 1}} flatten={1} shove={1} cold={1} sky={false} />
         <MolassesWave t={t} p={[0, 0, W0]} front={80} height={0.9} depth={0.8} width={22} slump={1} thick={0.7 + 0.3 * frost} speed={1} seed={3} />
         <MolassesWave t={t} p={GUSH.p} ry={GUSH.ry} front={34} height={1.4} depth={1.1} width={40} slump={1} thick={0.7 + 0.3 * frost} seed={8} />
-        {[0, 1, 2, 3, 4].map((i) => <Lantern key={i} p={[-3 + 1.6 * i + 0.8 * Math.sin(t * 0.5 + i), 1.2, -30 + 7 * i + lerp(0, 1.5, Math.sin(t * 0.4 + i))]} t={t} seed={i} />)}
+        {Array.from({length: 10}, (_, i) => <Lantern key={i} p={[-5 + 1.2 * i + 1.6 * Math.sin(t * 0.9 + i), 1.2, -40 + 5 * i + lerp(-3, 3, 0.5 + 0.5 * Math.sin(t * 0.8 + i * 1.7))]} t={t} seed={i} />)}
       </Shot>
     </group>
   );

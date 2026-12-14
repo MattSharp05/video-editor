@@ -73,13 +73,13 @@ const Limb: React.FC<{a: V3; b: V3; r: number; mat: THREE.Material}> = ({a, b, r
 
 // ───────── light, sky, environment
 /** Noon in January: a low, slightly warm sun from the south-west through thin cloud, cool sky fill, warm ground bounce. */
-const NIGHT_KEY = '#9fb4e0', NIGHT_SKY = '#5a6f9c'; // lint-ok: moonlight tints for the night scenes
+const NIGHT_KEY = '#9fb4e0', NIGHT_SKY = '#4a5f92', NIGHT_GROUND = '#1a1f2c'; // lint-ok: moonlight tints for the night scenes
 export const DayLight: React.FC<{k?: number; cold?: number}> = ({k = 1, cold = 0}) => (
   <>
     {/* colours blend with `cold` (a switch at 0.5 stepped the luma one frame: qa render.flicker 24.4 s, render v1) */}
-    <directionalLight position={[-9, 9, 7]} intensity={2.0 * k * (1 - 0.45 * cold)} color={new THREE.Color(M.sun).lerp(new THREE.Color(NIGHT_KEY), cold)} />
+    <directionalLight position={[-9, 9, 7]} intensity={2.0 * k * (1 - 0.62 * cold)} color={new THREE.Color(M.sun).lerp(new THREE.Color(NIGHT_KEY), cold)} />
     {/* night: the fill drops and turns blue (render v1, 2026-12-14: the white key read as a dull dusk) */}
-    <hemisphereLight args={[new THREE.Color(M.hemiSky).lerp(new THREE.Color(NIGHT_SKY), cold), M.hemiGround, 1.35 * k * (1 - 0.3 * cold)]} />
+    <hemisphereLight args={[new THREE.Color(M.hemiSky).lerp(new THREE.Color(NIGHT_SKY), cold), new THREE.Color(M.hemiGround).lerp(new THREE.Color(NIGHT_GROUND), cold), 1.35 * k * (1 - 0.55 * cold)]} />
   </>
 );
 const skyCanvas = (g: CanvasRenderingContext2D, w: number, h: number, cold: number) => {
@@ -97,7 +97,7 @@ export const Sky: React.FC<{cold?: number}> = ({cold = 0}) => {
   return (
     <mesh renderOrder={-10}>
       <sphereGeometry args={[300, 32, 16]} />
-      <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} depthWrite={false} color={cold > 0 ? new THREE.Color('#ffffff').lerp(new THREE.Color('#1d2a48'), 0.8 * cold) : '#ffffff'} /* lint-ok: neutral tint to night blue */ />
+      <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} depthWrite={false} color={cold > 0 ? new THREE.Color('#ffffff').lerp(new THREE.Color('#0f1830'), 0.93 * cold) : '#ffffff'} /* lint-ok: neutral tint to night blue */ />
     </mesh>
   );
 };
@@ -177,15 +177,17 @@ const useTankPaint = () => useMemo(() => canvasTex(512, 512, (g) => {
     g.fillStyle = gr; g.fillRect(x, y0, 3 + 6 * random(`lw${i}`), 420);
   }
   g.fillStyle = M.rivet;
-  for (let k = 0; k < 512; k += 16) { g.beginPath(); g.arc(k + 8, 8, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(k + 8, 504, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(504, k + 8, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(8, k + 8, 3.5, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(0, 0, 512, 2); g.fillRect(0, 0, 2, 512);
+  for (let k = 0; k < 512; k += 16) { g.beginPath(); g.arc(k + 8, 8, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(k + 8, 504, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(k + 8, 24, 3.5, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(k + 16, 488, 3.5, 0, Math.PI * 2); g.fill(); }
+  // vertical seams: one faint rivet line only (v1's dark edge lines every plate read as wooden staves)
+  g.globalAlpha = 0.5; for (let k = 0; k < 512; k += 24) { g.beginPath(); g.arc(506, k + 12, 2.5, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1;
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, 512, 5); g.fillStyle = 'rgba(255,235,210,0.18)'; g.fillRect(0, 5, 512, 3); // lap seam: shadow + lit lip
 }), []);
 
 // ───────── the street
 export const STREET = {halfW: 7, walk: 2, z0: -90, z1: 40};
 const floorMat = (o: Record<string, unknown>) => ({...o, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
 /** Cobbled street, raised sidewalks with kerbs, old snow banks along the kerbs, gutters with slush. */
-export const Street: React.FC<{len?: [number, number]}> = ({len = [STREET.z0, STREET.z1]}) => {
+export const Street: React.FC<{len?: [number, number]; snow?: boolean}> = ({len = [STREET.z0, STREET.z1], snow = false}) => {
   const cob = useCobble();
   const L = len[1] - len[0], zc = (len[0] + len[1]) / 2;
   const snowBanks = useMemo(() => {
@@ -211,7 +213,7 @@ export const Street: React.FC<{len?: [number, number]}> = ({len = [STREET.z0, ST
           <mesh position={[s * (STREET.halfW + STREET.walk + 4), 0.03, zc]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, L]} /><meshStandardMaterial color={M.walk} roughness={0.95} {...floorMat({})} /></mesh>
         </group>
       ))}
-      {snowBanks.map((b, i) => <mesh key={i} position={b.p} rotation={[0, b.r, 0]} scale={b.s} material={snowMat} receiveShadow castShadow><sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>)}
+      {snow && snowBanks.map((b, i) => <mesh key={i} position={b.p} rotation={[0, b.r, 0]} scale={b.s} material={snowMat} receiveShadow castShadow><sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>)}
     </group>
   );
 };
@@ -271,10 +273,10 @@ export const TANK = {p: [-30, 0, -50] as V3, r: 13.7, h: 15.2, rings: 7, plates:
  *  tilts, rivets shoot out ballistically; ooze 0..1 (before the burst): drips running down the seams. */
 export const Tank: React.FC<{p?: V3; burst?: number; t: number; ooze?: number}> = ({p = TANK.p, burst = 0, t, ooze = 0}) => {
   const paint = useTankPaint();
-  const plateMat = useMemo(() => new THREE.MeshStandardMaterial({map: paint, roughness: 0.62, metalness: 0.25, side: THREE.DoubleSide}), [paint]);
+  const plateMat = useMemo(() => new THREE.MeshStandardMaterial({map: paint, roughness: 0.42, metalness: 0.55, envMapIntensity: 0.6, side: THREE.DoubleSide}), [paint]);
   const roofMat = useMemo(() => new THREE.MeshStandardMaterial({color: M.tank, roughness: 0.7, metalness: 0.2, side: THREE.DoubleSide}), []);
   const rh = TANK.h / TANK.rings, th = (Math.PI * 2) / TANK.plates;
-  const plateGeo = useMemo(() => new THREE.CylinderGeometry(TANK.r, TANK.r, rh, 6, 1, true, 0, th), [rh, th]);
+  const plateGeo = useMemo(() => new THREE.CylinderGeometry(TANK.r, TANK.r, rh, 12, 1, true, 0, th), [rh, th]);
   const b = clamp01(burst);
   const plates = [];
   for (let ring = 0; ring < TANK.rings; ring++) for (let i = 0; i < TANK.plates; i++) {
@@ -872,8 +874,8 @@ export const Set: React.FC<{t: number; burst?: number; ooze?: number; buckle?: {
   <group>
     {sky && <Sky cold={cold} />}
     {/* an apron of wharf and yards around everything, so a high or far shot never sees the set's edge */}
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[56, 0.01, 0]} receiveShadow><planeGeometry args={[200, 400]} /><meshStandardMaterial color={M.walk} roughness={0.95} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} /></mesh>
-    <Street />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[56, 0.01, 0]} receiveShadow><planeGeometry args={[200, 400]} /><meshStandardMaterial color={new THREE.Color(M.walk).lerp(new THREE.Color(M.gap), 0.7 * cold)} roughness={0.95} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} /></mesh>
+    <Street snow={cold > 0} />
     <BrickRow n={rowN} />
     <Elevated buckle={buckle} />
     {/* left side, from the tank down the street: two wooden houses, the firehouse, then more houses */}
@@ -906,8 +908,8 @@ export const Lantern: React.FC<{p: V3; t: number; k?: number; seed?: number}> = 
  *  drops; chilled (cold 1): frost on the glass and the molasses hangs from the spoon in a thick rope. lift 0..1. */
 export const Beaker: React.FC<{p: V3; t: number; cold: number; lift: number}> = ({p, t, cold, lift}) => {
   const mol = useMolMat(cold);
-  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({color: M.glassT, roughness: 0.08, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false}), []);
-  const frost = useMemo(() => new THREE.MeshStandardMaterial({color: M.snow, roughness: 1, transparent: true, opacity: 0.2, depthWrite: false}), []); // 0.45 hid the fill (render v1)
+  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({color: M.glassT, roughness: 0.05, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false}), []);
+  const frost = useMemo(() => new THREE.MeshStandardMaterial({color: M.snow, roughness: 1, transparent: true, opacity: 0.1, depthWrite: false}), []); // 0.45, then 0.2 hid the fill (render v1)
   const steel = useMemo(() => new THREE.MeshStandardMaterial({color: M.rail, roughness: 0.25, metalness: 0.9}), []);
   const R = 0.11, H = 0.26, level = 0.17;
   const sy = level + 0.02 + 0.22 * lift, sx = 0.02;
@@ -916,7 +918,10 @@ export const Beaker: React.FC<{p: V3; t: number; cold: number; lift: number}> = 
   return (
     <group position={p}>
       <mesh material={glass} position={[0, H / 2, 0]}><cylinderGeometry args={[R, R, H, 32, 1, true]} /></mesh>
-      <mesh material={mol} position={[0, level / 2, 0]}><cylinderGeometry args={[R - 0.004, R - 0.004, level, 32]} /></mesh>
+      <mesh position={[0, level / 2, 0]}><cylinderGeometry args={[R - 0.004, R - 0.004, level, 32]} /><meshStandardMaterial color={M.molThin} emissive={M.molThin} emissiveIntensity={0.35} roughness={0.15} /></mesh>
+      <mesh position={[0, level + 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[R - 0.004, 32]} /><meshStandardMaterial color={M.mol} roughness={cold > 0.5 ? 0.7 : 0.1} /></mesh>
+      <mesh material={glass} position={[0, H, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[R, 0.004, 6, 40]} /></mesh>
+      <mesh material={glass} position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[R + 0.006, 32]} /></mesh>
       {cold > 0.5 && <mesh material={frost} position={[0, H / 2, 0]} scale={1.01}><cylinderGeometry args={[R, R, H, 32, 1, true]} /></mesh>}
       {/* spoon: bowl and handle */}
       <group position={[sx, sy, 0]} rotation={[0, 0, 0.25]}>
