@@ -1,0 +1,22 @@
+[
+  {"line": "2", "rule": "picture-first", "severity": "major",
+   "fix": "'The tank' is the first mention of any tank: the hook names only a wave, so the viewer has not been told there was a giant tank holding the molasses. Name the part (a huge tank of molasses by the harbour) before giving its faults, with the tank on screen as it is named."},
+  {"line": "9", "rule": "numbers", "severity": "major",
+   "fix": "F32's caveat (lab measurements on modern molasses, cooled from 10 to 0 degrees C) is not in the voice or on the card '3× THICKER'. 'Can' only partly hedges it, and a listener hears 'any cooling, three times'. Add the condition aloud in a few words (e.g. 'in lab tests' and/or 'cooled to freezing'), and keep the card tied to the same condition."},
+  {"line": "4", "rule": "numbers", "severity": "minor",
+   "fix": "'Reported' suggests an account from 1919, but twenty-five feet is the 2016 study's and AP's estimate (F09). 1919 papers said thirty to fifty feet (F48), and F09's caveat asks for 'up to' or a range. Say 'up to' or 'estimated at', and keep the range in the post caption as planned."},
+  {"line": "4", "rule": "myth-once", "severity": "minor",
+   "fix": "plan.json's misconception_note says 'slow as molasses' is answered by 'the reported speed (line 4)', but line 4 now gives the height and the speed is only in the post caption. Make the plan note match the script, or put the speed back in the voice if the plan still depends on it."},
+  {"line": "3", "rule": "simplification", "severity": "minor",
+   "fix": "Nothing in the voice says the day was mild (F26 is SHOW only). With 'the cold' in lines 8 and 12, a viewer can come away with the false belief that the cold burst the tank (research.json misconceptions). Add 'on a mild day' to the split line, or make sure the picture clearly reads as mild."},
+  {"line": "7", "rule": "picture-first", "severity": "minor",
+   "fix": "'Rescue' comes up for the first time inside a question that assumes it was hard. No rescuers have been shown or mentioned yet. Have the rescue picture (rescuers at the wreckage) already on screen as the line is spoken, or say first that rescuers came."},
+  {"line": "8", "rule": "simplification", "severity": "minor",
+   "fix": "Molasses is always thick, so 'made the molasses thick' doesn't say what changed. F34 and F36 describe it getting much thicker as it cooled (and F34 is a reconstruction). Say 'much thicker'."},
+  {"line": "10", "rule": "ear", "severity": "minor",
+   "fix": "L4's link is causal (thick molasses held people, so rescue took hours), but the line is two flat statements with no causal join, and 'stuck fast' doesn't say what held them. Name the molasses as what held people and join the two sentences with 'so'."},
+  {"line": "11", "rule": "simplification", "severity": "minor",
+   "fix": "'An inquiry blamed the tank' leaves out what F24 actually found: structural failure and negligence by the owners. In a line about blame, the owners' part is the point. Say the inquiry blamed the owners' neglect or found the tank simply failed. Calling it 'a court-appointed auditor' is optional."},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "It's unclear what 'it' in 'The cold made it a trap' refers to: the sentence before has two nouns, 'tank' (the subject) and 'wave'. Name it: 'the molasses'."}
+]

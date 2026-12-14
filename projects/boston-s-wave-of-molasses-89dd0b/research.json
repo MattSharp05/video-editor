@@ -1,0 +1,832 @@
+{
+ "topic": "The Great Molasses Flood, Boston North End, 15 January 1919: what happened, why the tank failed, and why the cold made rescue hard",
+ "researched": "fresh researcher subagent (claude -p, brief per research.md; the Agent tool isn't available in this subagent) + fact-check pass in the main session, 2026-12-14: every approved quote found verbatim in the page text fetched with curl (boston.gov, massmoments.org, insurancejournal.com (AP), sciencedaily.com (AIP release), foxnews.com (Live Science reprint), popsci.com, history.com, boston.com) except F22/F37 (read in the reprint) — all found. The state.ma.us transcript did not load: F02 and F19 re-sourced to Mass Moments, F40 left unapproved. F47-F50 added by the fact-check. Researcher's note: researcher subagent, 2026-12-14 (no fact-check pass yet). Not reachable (403/404): the APS DFD 2016 abstract L27.00008 (archive.aps.org and meetings.aps.org), APS News Jan 2017, Live Science original (read via Fox News reprint), Smithsonian 1983 (Edwards Park), CBC interview, NPR. Ogden's 1925 auditor's report and the 1919 newspapers were not found online; they are quoted only through secondary pages. The web-fetch tool cut long quotes to fragments of 125 characters or fewer, so some quotes are fragments of longer sentences.",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "When and where did it happen, who owned the tank, how big was the tank and how much molasses was in it?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "How high and how fast was the wave, and are the figures measurements or contemporary reports/estimates?",
+   "answer": [
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F47",
+    "F48"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How many died and were injured? Were horses killed? Who were some of the victims?",
+   "answer": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Why did the tank fail (thin steel, never tested, leaks, painted brown, Arthur Jell, Ogden's finding, temperature rise)?",
+   "answer": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "What did the wave damage: the elevated railway, buildings, the firehouse, wagons?",
+   "answer": [
+    "F27",
+    "F28",
+    "F29",
+    "F30"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Why was rescue hard? What did the 2016 Harvard study (Sharp, Kennedy, Rubinstein; APS DFD, Nov 2016) find about cooling and viscosity?",
+   "answer": [
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F49",
+    "F50"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Aftermath: lawsuit outcome and settlement, building rules requiring engineers to sign off, how long the cleanup took?",
+   "answer": [
+    "F40",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Popular beliefs: the smell on hot days, a 40-foot wave, the cold made it explode, a slow-moving joke disaster: which does any source support?",
+   "answer": [
+    "F46"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "The tank burst shortly after 12:40 p.m. on 15 January 1919 in Boston's North End.",
+   "quote": "On Jan. 15, 1919, shortly after 12:40 p.m. local time, a giant storage tank collapsed in Boston's crowded North End",
+   "source": "\"Molasses creates a sticky situation\", American Institute of Physics press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "other sources say 12:45 p.m. (Mass. Secretary of the Commonwealth) or 'about 1 p.m.' (City of Boston); say 'just after lunchtime' or 'around 12:40'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "The tank stood by Boston's Commercial Street wharf, on the edge of the North End.",
+   "quote": "Boston's Commercial Street wharf, on the edge of the densely populated North End, was bustling.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "re-sourced in the fact-check: the State House transcript did not load",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "Purity Distilling Company built the molasses tank in 1915.",
+   "quote": "The hulking molasses tank had been built by Purity Distilling Company only a few years earlier, in 1915.",
+   "source": "\"100 years ago today: Molasses crashes through Boston's North End\", City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "The tank's owner at the time of the flood was U.S. Industrial Alcohol, which blamed anarchists.",
+   "quote": "The tank's owner, U.S. Industrial Alcohol, claimed that anarchists had dynamited it as an act of sabotage.",
+   "source": "\"January 15, 1919: Molasses Floods Boston's North End\", Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Purity Distilling was USIA's subsidiary (a reader comment on the same page: 'Purity Distilling Co., owned by U. S. Industrial Alcohol'); the purchase date was not confirmed",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "The tank was 50 feet tall and held 2,300,000 gallons of molasses.",
+   "quote": "a 50-foot-tall brown metal tank. It contained 2,300,000 gallons of molasses.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the City of Boston agrees ('A 50-foot tall tank ruptured, sending 2.3 million gallons'); other figures seen: 'over 2.2 million' (Boston.com), '2.5 million' (Boston.com victims page), '8.7 million liters' (AIP); the State House transcript calls it a '3 million gallon tank' (its capacity)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "That was about 26,000,000 pounds of molasses.",
+   "quote": "26,000,000 pounds of molasses",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "'13,000 tons' is arithmetic (26,000,000 lb ÷ 2,000), not printed here; Wikipedia gives 'approximately' 13,000 short tons; use '26 million pounds' if a printed number is needed",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "The wave is usually given as 15 feet high and moving at 35 miles per hour.",
+   "quote": "a wave of molasses 15 feet high and 160 feet wide. Moving at 35 miles per hour,",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a later summary from contemporary accounts, not a measurement; nobody measured the wave in 1919; the State House page also says 'The initial wave was 15 feet high' and History.com 'A fifteen-foot wall of syrup ... at 35 miles per hour'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "Popular Science calls 15 feet and 35 mph reported figures, not measurements.",
+   "quote": "reportedly reaching heights of up to 15 feet and speeds of up to 35 miles per hour.",
+   "source": "\"In 1919, a deadly wave of molasses killed 21 people\", Popular Science, https://www.popsci.com/science/great-molasses-flood-boston/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a report; use it to frame the numbers as 'reported'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "Other accounts put the first wave at 25 feet tall.",
+   "quote": "was initially 25 feet tall – nearly as high as a football goalpost.",
+   "source": "William J. Kole (Associated Press), \"Study Explains How Winter Chill Contributed to Deadly 1919 Molasses Disaster in Massachusetts\", Insurance Journal, 29 Nov 2016, https://www.insurancejournal.com/news/east/2016/11/29/433372.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "an estimate, not a measurement; the AIP release for the 2016 study says 'The initial wave was 7.6 meters tall' (=25 ft), and Live Science (Charles Q. Choi, 2016) 'about 25 feet tall'; sources disagree (15 ft, 25 ft; the Boston Post of 16 Jan 1919, as excerpted on Mass Moments, said 'Thirty feet high'); give a range or say 'up to'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "The Harvard team's release put the wave's speed at more than 15 metres per second.",
+   "quote": "moving more than 15 meters per second, about 11 miles per hour",
+   "source": "\"Molasses creates a sticky situation\", American Institute of Physics press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "the release's '11 miles per hour' is a conversion error (15 m/s ≈ 34 mph); Live Science says the researchers gave 'more than 50 feet per second'; '34 mph' is arithmetic, not printed; a model estimate, not a measurement; do not quote '11 mph'; fact-check: low: the release's own conversion is wrong (15 m/s printed as 11 mph); 35 mph is carried by F07/F47",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F11",
+   "claim": "The Harvard researchers concluded that reports of the flood's high speed were believable.",
+   "quote": "The researchers concluded that the reports of the high speed of the flood were credible.",
+   "source": "Wikipedia, \"Great Molasses Flood\" (cites a 2016 New York Times article on the Harvard study), https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "Wikipedia's summary; the NYT article and the APS abstract were not read; fact-check: low: Wikipedia summary of an unread NYT article",
+   "verification": "secondary",
+   "approved": false
+  },
+  {
+   "id": "F12",
+   "claim": "The flood killed 21 people and injured 150.",
+   "quote": "Despite heroic efforts, the molasses killed 21 people and injured 150.",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "every source read agrees on 21 dead and 150 injured; on the night itself the Boston Post reported 11 known dead",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "Horses were killed too; a newspaper the next day wrote that they 'died like so many flies on sticky fly paper.'",
+   "quote": "Horses died like so many flies on sticky fly paper.",
+   "source": "The Boston Post, 16 Jan 1919, as excerpted on Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "1919 newspaper read only as an excerpt; the number of horses is uncertain (Boston.com: 'Of the 25 horses'; Wikipedia: 'several horses')",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "Two of the dead were 10-year-olds, Pasquale Iantosca and Maria Distasio.",
+   "quote": "Pasquale Iantosca and Maria Distasio, two 10-year-olds who had been out enjoying the unseasonably warm day,",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "spelling varies ('Di Stasio' on History.com and Wikipedia)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "The children had been gathering firewood near the tank; Maria's body was found under molasses barrels near its base.",
+   "quote": "buried beneath a pile of molasses barrels near the base of the wrecked tank,",
+   "source": "Dialynn Dwyer, \"'There was no escape from the wave': These are the 21 victims of the Great Boston Molasses Flood\", Boston.com, 13 Jan 2019, https://www.boston.com/news/history/2019/01/13/victims-great-boston-molasses-flood-1919/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "same page: 'She had been gathering wood in the yard' and Pasquale 'was reportedly collecting firewood near the molasses tank'; cause of death differs between accounts (History.com: Maria 'suffocated', Pasquale 'struck by a railroad car')",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F16",
+   "claim": "Firefighter George Layhe, 38, of Engine 31, died in the wreck of his firehouse.",
+   "quote": "The 38-year-old firefighter, assigned to Engine 31, was crushed in the wreckage of the nearby firehouse, according to Puleo and the Globe.",
+   "source": "Dialynn Dwyer, Boston.com, 13 Jan 2019, https://www.boston.com/news/history/2019/01/13/victims-great-boston-molasses-flood-1919/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "accounts differ on how he died: 'crushed' (Boston.com) vs drowned after hours trapped (Sharp in Live Science, F37); say he died in the wrecked firehouse",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "Structural engineers later said the tank's walls were far too thin.",
+   "quote": "Structural engineers later reported that the tank's walls were far too thin",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote is a fragment of a longer sentence",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "A later study by engineer Ronald Mayville found the walls were at least 50 percent too thin.",
+   "quote": "the walls of the tank were at least 50 percent too thin",
+   "source": "\"1919 Boston Molasses Disaster Due to Inadequate Tank\", Claims Journal, 15 Jan 2015 (reporting The Boston Globe), https://claimsjournal.com/news/east/2015/01/15/260217.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a modern reanalysis, not the 1925 court finding; Mayville's own paper not read; same article: steel 'was brittle because it contained a low amount of the chemical element manganese,' 'making it more likely to crack'; fact-check: source not re-opened in the fact-check; not used",
+   "verification": "secondary",
+   "approved": false
+  },
+  {
+   "id": "F19",
+   "claim": "The tank's strength was not tested before it was filled.",
+   "quote": "the strength of the tank was not tested before it was filled.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "re-sourced in the fact-check (State House transcript did not load); the original testimony was not read",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F20",
+   "claim": "The tank leaked from the start, and local people knew it.",
+   "quote": "The tank, they insisted, had leaked or \"wept\" molasses consistently since its construction in 1915.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the testimony of witnesses ('they insisted'); City of Boston: 'Local residents knew that it leaked.'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F21",
+   "claim": "The company painted the tank brown to disguise the leaks.",
+   "quote": "Purity Distilling painted the tank brown, to disguise the oozing molasses.",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Nicole Sharp (Live Science) and the State House page say the same",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F22",
+   "claim": "The tank was built under a manager, Arthur Jell, who had no technical background.",
+   "quote": "The molasses tank was originally built in December 1915 under the direction of a manager, Arthur Jell, with no technical background,",
+   "source": "Nicole Sharp, quoted in Charles Q. Choi, \"Great Molasses Flood of 1919: Why This Deluge of Goo Was So Deadly\", Live Science, Nov 2016 (read via Fox News reprint), https://www.foxnews.com/science/great-molasses-flood-of-1919-why-this-deluge-of-goo-was-so-deadly.print",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "read in a reprint; Wikipedia calls Jell 'USIA's treasurer'; the State House transcript misspells him 'Gell'/'Gelb'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F23",
+   "claim": "No engineer or architect was consulted on the tank or ever inspected it.",
+   "quote": "No engineers or architects were consulted; nor did an architect or engineer ever inspect it.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F24",
+   "claim": "The court-appointed auditor, Hugh Ogden, found the tank failed structurally, not by sabotage, and found negligence by the owner, U.S.I.A.",
+   "quote": "The destruction of the tank was not an act of sabotage, Col. Ogden determined, but the result of structural failure ... Instead he found a history of negligence and mismanagement on the part of U.S.I.A.",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "Ogden's report itself was not read; same page: 'The destruction of the tank was not an act of sabotage, Col. Ogden determined, but the result of structural failure'; City of Boston: 'In 1925, a court-appointed auditor ruled that the negligence by the tank's owners was to blame'; State House gives the date 'April 28th, 1925'; 1925 per City of Boston ('In 1925, a court-appointed auditor ruled that the negligence by the tank's owners was to blame')",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F25",
+   "claim": "Two days before, warm molasses from the Caribbean had topped up the tank, so the molasses inside was warmer than the winter air.",
+   "quote": "Two days before the disaster, the tank had been topped off with a fresh shipment of molasses",
+   "source": "William J. Kole (Associated Press), Insurance Journal, 29 Nov 2016, https://www.insurancejournal.com/news/east/2016/11/29/433372.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "the AIP release agrees ('A fresh shipment of molasses had arrived from the Caribbean to top off the tank only two days prior' and the molasses 'was likely warmer than the surrounding air by about 5 degrees Celsius'); Wikipedia's Flood section says 'the previous day' instead",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F26",
+   "claim": "The day was unusually mild for January, over 40 degrees.",
+   "quote": "Temperatures on the afternoon of January 15, 1919, were over 40 degrees—unusually mild for a Boston winter",
+   "source": "Evan Andrews, \"The Great Molasses Flood of 1919\", History.com, https://www.history.com/articles/the-great-molasses-flood-of-1919",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a jump from 2 °F to 41 °F the day before is only on Wikipedia (citation not checked), so it is excluded; whether the warmth helped cause the failure is a hypothesis (City of Boston: 'a sudden temperature change ... resulted in a rupture'), not Ogden's finding",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F27",
+   "claim": "The wave bent and snapped the steel girders of the elevated railway.",
+   "quote": "It smote the huge steel girders of the \"L\" structure and bent, twisted, and snapped them,",
+   "source": "The Boston Post, 16 Jan 1919, as excerpted on Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "1919 newspaper read only as an excerpt; City of Boston: 'It knocked an Elevated train off of its tracks'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F28",
+   "claim": "It crushed buildings and moved a firehouse.",
+   "quote": "It knocked an Elevated train off of its tracks, crushed buildings, moved a firehouse",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote is a fragment of a longer sentence",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F29",
+   "claim": "The Engine 31 firehouse was knocked off its foundation and its upper floor collapsed.",
+   "quote": "The Engine 31 firehouse was knocked clean off its foundation, causing its second story to collapse into its first.",
+   "source": "Evan Andrews, History.com, https://www.history.com/articles/the-great-molasses-flood-of-1919",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F30",
+   "claim": "A newspaper the next day reported it crushed buildings, horse teams, cars and streetcars.",
+   "quote": "crushing buildings, teams, automobiles, and street cars",
+   "source": "The Boston Post, 16 Jan 1919, as excerpted on Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "'teams' means horse-drawn wagons; 1919 newspaper read only as an excerpt",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F31",
+   "claim": "In 2016 Nicole Sharp, Jordan Kennedy and Shmuel Rubinstein of Harvard presented the physics of the flood at the American Physical Society's fluid dynamics meeting.",
+   "quote": "During the 69th Annual Meeting of the APS Division of Fluid Dynamics held in Portland, Oregon, Nov. 20-22, 2016, a trio of fluid dynamics physicists at Harvard University will explain how",
+   "source": "\"Molasses creates a sticky situation\", American Institute of Physics press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a conference talk and abstract (Bulletin of the APS, Abstract L27.00008, 'In a sea of sticky molasses: The physics of the Boston Molasses Flood'), not a peer-reviewed paper; the abstract page itself returned 403/404; Sharp is a science communicator who worked with Harvard researchers",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F32",
+   "claim": "Molasses gets much thicker as it cools: from 10 °C to 0 °C its viscosity triples.",
+   "quote": "Cooling molasses from 10 to 0 degrees Celsius increases its viscosity by a factor of 3",
+   "source": "AIP press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "lab measurements on modern blackstrap molasses, not the 1919 molasses; the release adds 'as the molasses cools further, the increase in viscosity becomes more extreme'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F33",
+   "claim": "Temperature mattered far more than how fast the molasses flowed: in their tests it became more than 10 times thicker after an 18 °F drop.",
+   "quote": "the molasses became more than 10 times thicker when the temperature dropped by just 18 degrees Fahrenheit",
+   "source": "\"In 1919, a deadly wave of molasses killed 21 people\", Popular Science, https://www.popsci.com/science/great-molasses-flood-boston/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "conflicts with the AIP release's 'factor of 3' for 10 °C (18 °F); do not use without checking the abstract; same page: 'Even when they applied force 100 times faster, the viscosity changed by less than a factor of two.'; fact-check: low: conflicts with the AIP release's factor of 3 for the same 10 °C drop",
+   "verification": "secondary",
+   "approved": false
+  },
+  {
+   "id": "F34",
+   "claim": "Once out of the tank, the molasses cooled fast, especially after sunset, and grew much thicker.",
+   "quote": "it would have cooled more rapidly, especially in the dropping temperatures after the sunset",
+   "source": "AIP press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a reconstruction ('would have'), not a measurement; next sentence: 'The viscosity of the molasses would have then increased dramatically with this cooling'; no cooling rate was given",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F35",
+   "claim": "That thickening made it harder to rescue victims.",
+   "quote": "complicating attempts to rescue victims and to begin recovery and cleanup",
+   "source": "AIP press release (ScienceDaily), 21 Nov 2016, https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "AP: 'A winter chill rapidly cooled the molasses as it streamed through the streets, complicating rescuers' frantic efforts to free victims.'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F36",
+   "claim": "Nicole Sharp: temperatures dipped just below freezing that night, possibly making the molasses four or more times thicker, a major factor for rescue work.",
+   "quote": "Based on our data, it's possible the viscosity of the molasses increased by a factor of four or more",
+   "source": "Nicole Sharp, quoted in Charles Q. Choi, Live Science, Nov 2016 (read via Fox News reprint), https://www.foxnews.com/science/great-molasses-flood-of-1919-why-this-deluge-of-goo-was-so-deadly.print",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "her words, 'it's possible': an estimate; same article: 'Temperatures dipped just below freezing the night following the accident,' and 'the high viscosity of the molasses was a major factor for rescue work.'; the reporter gives the air at 'around 41 degrees Fahrenheit' and the molasses 'a balmy 50 to 68 degrees F when it was first delivered'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F37",
+   "claim": "Men were trapped in the collapsed firehouse; reaching them took hours, and George Layhe grew so exhausted he drowned.",
+   "quote": "grew so exhausted fighting against the molasses hour after hour that he ultimately drowned when he could no longer hold his head up.",
+   "source": "Nicole Sharp, quoted in Charles Q. Choi, Live Science, Nov 2016 (read via Fox News reprint), https://www.foxnews.com/science/great-molasses-flood-of-1919-why-this-deluge-of-goo-was-so-deadly.print",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "preceding words: 'Reaching them took hours, and one of the men, George Layhe,'; Boston.com says he was 'crushed'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F38",
+   "claim": "The cold quickly thickened the molasses; in spring, summer or fall it might have killed few people, if any.",
+   "quote": "cold temperatures quickly thickened the syrupy mess, which might have claimed few if any lives had it occurred in spring, summer or fall.",
+   "source": "William J. Kole (Associated Press), Insurance Journal, 29 Nov 2016, https://www.insurancejournal.com/news/east/2016/11/29/433372.htm",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "the AP's paraphrase of the study, not a quote from the researchers; a strong counterfactual; people were also crushed by debris; fact-check: low: the AP's paraphrase, a strong counterfactual; not used",
+   "verification": "secondary",
+   "approved": false
+  },
+  {
+   "id": "F39",
+   "claim": "Molasses coated the wreckage, so moving debris to reach people was almost impossible.",
+   "quote": "Molasses coated the wreckage making it almost impossible to move fragments of building and vehicles.",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Boston.com (Puleo) adds that some bodies 'would remain frozen in their positions for days'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F40",
+   "claim": "Victims filed 119 claims, combined into the largest class-action lawsuit in Massachusetts history.",
+   "quote": "filed 119 claims and combined them into the largest class action lawsuit in Massachusetts history.",
+   "source": "\"Molasses Flood\", Secretary of the Commonwealth of Massachusetts, https://www.sec.state.ma.us/divisions/state-house-tours/did-you-know/Molasses-Flood.htm",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a video transcript; the auditor's process took about six years; fact-check: the State House transcript did not load in the fact-check; not used",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F41",
+   "claim": "The company paid the victims and families $628,000 in damages.",
+   "quote": "pay the flood victims and their family members $628,000 in damages",
+   "source": "Evan Andrews, History.com, https://www.history.com/articles/the-great-molasses-flood-of-1919",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "sources conflict: Mass Moments says Ogden 'ordered the company to pay $1,000,000 in compensation'; Wikipedia gives $628,000 and 'around $7,000 per victim'; the court record was not read; say 'hundreds of thousands of dollars' or check the original; fact-check: low: sources disagree ($628,000 vs $1,000,000); not used",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F42",
+   "claim": "After the ruling, Massachusetts and most other states passed laws to certify engineers.",
+   "quote": "Massachusetts and most other states responded to the verdict by passing laws to certify engineers",
+   "source": "Mass Moments, Mass Humanities, https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a claim about cause; the laws themselves were not read; City of Boston: engineers had to 'sign and seal plans' and 'architects needed to show their work all came as a result of Boston's molasses flood'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F43",
+   "claim": "City workers found that salt water broke down the molasses, and used it to wash the streets.",
+   "quote": "City workers finally realized that saltwater broke down the molasses",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Popular Science: 'Crews eventually used salt water from fireboats to wash the syrup away'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F44",
+   "claim": "Getting the area back to normal took about six months, including rebuilding the elevated railway.",
+   "quote": "In total, it would take about six months to get the area back to normal, including the reconstruction of the damaged elevated railway",
+   "source": "Christopher Gavin, \"'Masses of wreckage': The painstaking cleanup and tragic aftermath of Boston's Great Molasses Flood\", Boston.com, 14 Jan 2019 (citing Stephen Puleo), https://www.boston.com/news/history/2019/01/14/great-molasses-flood-cleanup-aftermath/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "the street cleanup itself took weeks (State House: 'weeks of pumping seawater'; Wikipedia: 'two-week long cleanup'); keep 'six months' for the full recovery; fact-check: source not re-opened in the fact-check; not used",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F45",
+   "claim": "Boston Harbor stayed stained brown until the summer.",
+   "quote": "the waters of Boston Harbor remained stained brown until the summer.",
+   "source": "Evan Andrews, History.com, https://www.history.com/articles/the-great-molasses-flood-of-1919",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F46",
+   "claim": "For decades afterwards, residents reported a smell of molasses in the North End, especially on hot days.",
+   "quote": "the smell of molasses would reportedly hang above the North End, wafting out of basements on hot days in particular, for decades to come.",
+   "source": "Christopher Gavin, Boston.com, 14 Jan 2019, https://www.boston.com/news/history/2019/01/14/great-molasses-flood-cleanup-aftermath/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "anecdote ('reportedly'), not evidence; it supports a past smell, not one you can smell today; say 'people said'; fact-check: low: anecdote ('reportedly'); not used",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F47",
+   "claim": "The wave of molasses rushed through the North End at about 35 miles per hour.",
+   "quote": "The wave of molasses rushed through the North End at about 35 miles per hour.",
+   "source": "City of Boston Archives and Records Management, https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a historical account, not a measurement; say 'reported'. The 2016 Harvard team said the speed was credible (AP: 'Sharp says the sticky tsunami raced through the cobblestone streets at 35 miles per hour')",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F48",
+   "claim": "Newspaper reports on the day after gave the wave as 30 or even 50 feet high, so heights in accounts vary.",
+   "quote": "A 50-foot wave of molasses—2,300,000 gallons of it—released in some manner yet unexplained ... Thirty feet high, it smashed against tenements on the edge of Copp's Hill.",
+   "source": "The Boston Post, 16 Jan 1919, as excerpted on Mass Moments (Primary Source), https://www.massmoments.org/moment-details.html?mid=19",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "contemporary reports disagree (15, 25, 30, 50 ft); the script says 'reported' and uses the 25 ft figure that the 2016 study and the AP give (F09); the range goes in the caption",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F49",
+   "claim": "People in the wave's path were swept into debris or trapped beneath collapsed buildings and heavy, dense molasses.",
+   "quote": "People caught in its path were knocked off their feet and swept into the debris or became trapped beneath collapsed buildings and heavy, dense molasses.",
+   "source": "\"In 1919, a deadly wave of molasses killed 21 people\", Popular Science, https://www.popsci.com/science/great-molasses-flood-boston/",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a magazine summary; same page: 'making it increasingly difficult for rescuers to clear debris and for victims trapped in the brown sludge to escape'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F50",
+   "claim": "Nicole Sharp: a group of men were trapped in the firehouse when the molasses knocked it off its foundation.",
+   "quote": "a group of men were trapped in a nearby firehouse when the molasses knocked the building off its foundation and caused the upper floor to collapse atop them,",
+   "source": "Nicole Sharp, quoted in Charles Q. Choi, Live Science, Nov 2016 (read via Fox News reprint), https://www.foxnews.com/science/great-molasses-flood-of-1919-why-this-deluge-of-goo-was-so-deadly.print",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "read in a reprint",
+   "verification": "secondary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "You can still smell molasses in the North End on hot days.",
+   "where_seen": "Wikipedia lead; NPR 2019 (a coffee shop owner: 'supposedly'); a PBS Curiosity Desk segment tested it",
+   "verdict": "partly supported: residents reported a smell 'for decades' (F46); no source shows it can be smelled today"
+  },
+  {
+   "belief": "The wave was 40 feet tall.",
+   "where_seen": "Bostonian Society plaque, as quoted on Wikipedia ('A 40-foot wave of molasses')",
+   "verdict": "unsupported: sources give 15 ft, 25 ft or 'Thirty feet' (Boston Post 1919); see excluded"
+  },
+  {
+   "belief": "The cold made the molasses explode / burst the tank.",
+   "where_seen": "common retelling",
+   "verdict": "false: the day was unusually mild (F26) and the molasses was warmer than the air (F25); the cold mattered afterwards, by thickening the spill (F34–F36)"
+  },
+  {
+   "belief": "It was a slow, harmless, comic disaster: 'slow as molasses'.",
+   "where_seen": "common framing of the story as a joke",
+   "verdict": "false: 21 dead, 150 injured (F12); reported speed 35 mph (F07); Sharp: 'this molasses wasn't slow' (Insurance Journal/AP, 2016)"
+  },
+  {
+   "belief": "Anarchists bombed the tank.",
+   "where_seen": "the company's defence in 1919–1925 (F04)",
+   "verdict": "false: the auditor found structural failure, not sabotage (F24)"
+  },
+  {
+   "belief": "The wave speed and height were measured.",
+   "where_seen": "numbers often stated as fact",
+   "verdict": "false: they are contemporary reports and later estimates (F07–F10)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "The wave was 40 feet tall",
+   "reason": "only on a modern plaque (seen via Wikipedia); no 1919 account or study gives it"
+  },
+  {
+   "item": "The cold made the molasses explode",
+   "reason": "no source supports it; sources say the day was mild and the molasses was warmer than the air"
+  },
+  {
+   "item": "It was a slow-moving joke disaster",
+   "reason": "contradicted by the death toll and reported speed; no source supports it"
+  },
+  {
+   "item": "You can still smell molasses in the North End today",
+   "reason": "only past anecdotes ('reportedly', 'for decades'); nothing supports a present-day smell"
+  },
+  {
+   "item": "Air temperature rose from 2 °F to 41 °F the day before",
+   "reason": "seen only on Wikipedia, citation not checked; no primary weather record found"
+  },
+  {
+   "item": "Fermentation/CO2 raised the pressure inside the tank",
+   "reason": "a hypothesis (Wikipedia 'may have'; Boston.com: federal investigators found 'some fermentation'); not Ogden's finding; needs a caveat longer than the video"
+  },
+  {
+   "item": "Prohibition race: the company rushed to make alcohol before Prohibition",
+   "reason": "'Several authors say' (Wikipedia); off the chain for this video"
+  },
+  {
+   "item": "Failure began at a manhole cover near the base (fatigue crack)",
+   "reason": "seen only on Wikipedia and a student blog summarising Mayville; his paper not read"
+  },
+  {
+   "item": "Ogden took six years, 3,000 witnesses, 45,000 pages",
+   "reason": "seen only in aggregators and the State House transcript ('3000 witness testimonies'); not checked against the report"
+  },
+  {
+   "item": "The AIP release's 'about 11 miles per hour'",
+   "reason": "a unit-conversion error in the release (15 m/s ≈ 34 mph)"
+  },
+  {
+   "item": "The wave 'moved at about 11 miles per hour' (AIP release)",
+   "reason": "the release's unit conversion is wrong: 15 m/s is about 34 mph"
+  },
+  {
+   "item": "F06 (claim row kept for its id)",
+   "reason": "cut by the plan: a second size figure the video doesn't need"
+  },
+  {
+   "item": "F08 (claim row kept for its id)",
+   "reason": "cut by the plan: the 15 ft report is covered by the range in the caption (F48)"
+  },
+  {
+   "item": "F15 (claim row kept for its id)",
+   "reason": "cut by the plan: detail of a child's death, not for this video"
+  },
+  {
+   "item": "F10 (claim row kept for its id)",
+   "reason": "unapproved: the release's speed conversion is wrong"
+  },
+  {
+   "item": "F11 (claim row kept for its id)",
+   "reason": "unapproved: Wikipedia summary of an unread article"
+  },
+  {
+   "item": "F18 (claim row kept for its id)",
+   "reason": "unapproved: source not re-opened"
+  },
+  {
+   "item": "F33 (claim row kept for its id)",
+   "reason": "unapproved: conflicts with F32"
+  },
+  {
+   "item": "F38 (claim row kept for its id)",
+   "reason": "unapproved: AP paraphrase, strong counterfactual"
+  },
+  {
+   "item": "F40 (claim row kept for its id)",
+   "reason": "unapproved: source did not load"
+  },
+  {
+   "item": "F41 (claim row kept for its id)",
+   "reason": "unapproved: sources disagree on the amount"
+  },
+  {
+   "item": "F44 (claim row kept for its id)",
+   "reason": "unapproved: source not re-opened"
+  },
+  {
+   "item": "F46 (claim row kept for its id)",
+   "reason": "unapproved: anecdote"
+  }
+ ]
+}

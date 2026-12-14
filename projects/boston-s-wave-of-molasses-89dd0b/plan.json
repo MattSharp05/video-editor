@@ -1,0 +1,332 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "structure_why": "the routine slot's structure, kept: the viewer brings no belief; the fact (a deadly wave of molasses in a city street, F01, F05, F12) creates the question, the cause (a too-thin, leaking tank) and the cold's thickening explain it, and the implication is why rescue was so hard.",
+ "objective": "After watching, the viewer can explain why a burst molasses tank killed people in Boston in 1919: the tank was built too thin and leaked, it split and released a fast wave, and as the evening cooled the molasses thickened and held people, so rescue took hours.",
+ "misconception": "none",
+ "misconception_note": "the structure allows none; 'slow as molasses' is answered by the picture (the wave rushing at camera) and the reported speed in the post caption; 'the cold burst the tank' is headed off by 'on a mild day' (line 3)",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "on a mild day the too-thin tank split open and let the molasses out as a wave",
+   "claims": [
+    "F17",
+    "F24",
+    "F26"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the wave crushed buildings and caught people and horses",
+   "claims": [
+    "F28",
+    "F30",
+    "F13"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "as evening came and the air cooled, the spilled molasses grew much thicker",
+   "claims": [
+    "F34",
+    "F36"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the thick molasses held people fast, so some rescues took hours",
+   "claims": [
+    "F37",
+    "F49",
+    "F35"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 40,
+  "wpm": 160,
+  "words": 107
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "1919, Boston (hook); the time of day goes in the caption"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "the giant tank holding the molasses (parts); 2.3 million gallons stays in the caption"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "walls far too thin (parts, payoff)"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "leaked from the start: cut from the voice for length (r1 fixes made the script too long); in the caption with the brown paint"
+  },
+  {
+   "claim": "F24",
+   "outcome": "SAY",
+   "reason": "structural failure, not sabotage: the tank split (L1)"
+  },
+  {
+   "claim": "F04",
+   "outcome": "POST CAPTION",
+   "reason": "the owners blamed a bomb: the voice names no one and blames only the tank's build, so the objection and the inquiry's answer go in the caption"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "wave height said as 'accounts put it at about', not as a measurement"
+  },
+  {
+   "claim": "F48",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "contemporary heights vary; the voice says 'reported' and the range goes in the caption"
+  },
+  {
+   "claim": "F07",
+   "outcome": "POST CAPTION",
+   "reason": "reported 35 mph: cut from the voice for length; in the caption, worded as reported"
+  },
+  {
+   "claim": "F47",
+   "outcome": "POST CAPTION",
+   "reason": "reported 35 mph: cut from the voice for length; in the caption, worded as reported"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "crushed buildings (L2)"
+  },
+  {
+   "claim": "F30",
+   "outcome": "SAY",
+   "reason": "buildings, horse teams (L2)"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "horses died (L2)"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "21 dead; the stake, said plainly and respectfully"
+  },
+  {
+   "claim": "F34",
+   "outcome": "SAY",
+   "reason": "cooled after sunset and thickened (L3)"
+  },
+  {
+   "claim": "F36",
+   "outcome": "SAY",
+   "reason": "temperatures dipped below freezing that night (L3)"
+  },
+  {
+   "claim": "F31",
+   "outcome": "SAY",
+   "reason": "the 2016 Harvard team, named aloud as Harvard scientists (evidence)"
+  },
+  {
+   "claim": "F32",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "'can make' three times thicker: 10 to 0 degrees C on modern molasses, said as 'can'"
+  },
+  {
+   "claim": "F35",
+   "outcome": "SAY",
+   "reason": "thickening complicated rescue (L4)"
+  },
+  {
+   "claim": "F37",
+   "outcome": "SAY",
+   "reason": "reaching the trapped firemen took hours (L4)"
+  },
+  {
+   "claim": "F49",
+   "outcome": "SAY",
+   "reason": "people trapped in dense molasses (L4)"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SHOW",
+   "reason": "the elevated railway's girders bent: the picture carries it"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SHOW",
+   "reason": "the firehouse knocked off its foundation, in the rescue picture"
+  },
+  {
+   "claim": "F50",
+   "outcome": "SHOW",
+   "reason": "men trapped in the firehouse: the rescue picture"
+  },
+  {
+   "claim": "F39",
+   "outcome": "SHOW",
+   "reason": "molasses-coated wreckage rescuers struggle to move"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SHOW",
+   "reason": "Commercial Street by the wharf, the North End: the setting"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SAY",
+   "reason": "'on a mild day': without it the viewer may think the cold burst the tank (r1 review)",
+   "qualification": true
+  },
+  {
+   "claim": "F21",
+   "outcome": "POST CAPTION",
+   "reason": "painted brown to hide the leaks: striking, not needed"
+  },
+  {
+   "claim": "F19",
+   "outcome": "POST CAPTION",
+   "reason": "never tested before filling"
+  },
+  {
+   "claim": "F23",
+   "outcome": "POST CAPTION",
+   "reason": "no engineer or architect consulted"
+  },
+  {
+   "claim": "F22",
+   "outcome": "POST CAPTION",
+   "reason": "built under a manager with no technical background"
+  },
+  {
+   "claim": "F42",
+   "outcome": "POST CAPTION",
+   "reason": "led to laws certifying engineers"
+  },
+  {
+   "claim": "F14",
+   "outcome": "POST CAPTION",
+   "reason": "two of the dead were ten-year-olds; in the caption with respect, not in the voice"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "firefighter George Layhe died at Engine 31"
+  },
+  {
+   "claim": "F43",
+   "outcome": "POST CAPTION",
+   "reason": "salt water washed it away"
+  },
+  {
+   "claim": "F45",
+   "outcome": "POST CAPTION",
+   "reason": "harbor stained brown until summer"
+  },
+  {
+   "claim": "F25",
+   "outcome": "POST CAPTION",
+   "reason": "warm molasses topped up two days before; off the chain"
+  },
+  {
+   "claim": "F03",
+   "outcome": "POST CAPTION",
+   "reason": "built by Purity Distilling in 1915"
+  },
+  {
+   "claim": "F06",
+   "outcome": "CUT",
+   "reason": "26 million pounds: a second size figure the video doesn't need"
+  },
+  {
+   "claim": "F08",
+   "outcome": "CUT",
+   "reason": "Popular Science's 15 ft report: the range is covered by F48 in the caption"
+  },
+  {
+   "claim": "F15",
+   "outcome": "CUT",
+   "reason": "detail of a child's death; not for this video"
+  },
+  {
+   "claim": "F10",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F18",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F33",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F38",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F40",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F41",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F44",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  },
+  {
+   "claim": "F46",
+   "outcome": "CUT",
+   "reason": "not approved in the fact-check (see research.json caveat)"
+  }
+ ],
+ "analogies": [],
+ "analogy_note": "no analogy: the real events (the split tank, the wave, the cooling, the trapped people) are animated directly",
+ "post_caption": [
+  "F21",
+  "F19",
+  "F23",
+  "F22",
+  "F42",
+  "F14",
+  "F16",
+  "F43",
+  "F45",
+  "F25",
+  "F03",
+  "F07",
+  "F47",
+  "F20",
+  "F04",
+  "F24"
+ ],
+ "post_caption_caveats": [
+  "Wave height and speed are contemporary accounts and later estimates, not measurements: reports range from 15 to 50 feet; 25 feet is the figure the 2016 study used; the speed is reported as about 35 mph.",
+  "The 2016 Harvard work (Nicole Sharp, Jordan Kennedy, Shmuel Rubinstein) was a talk at the American Physical Society's fluid dynamics meeting, not a peer-reviewed paper; the 'three times thicker' is for cooling modern molasses from 10 to 0 degrees C.",
+  "The 1925 inquiry was a court-appointed auditor, Hugh Ogden, who found structural failure and negligence, not sabotage."
+ ],
+ "check_question": "Why did the cold evening make rescue so hard?"
+}

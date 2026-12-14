@@ -1,0 +1,193 @@
+{
+ "set": "explainer",
+ "slot": {
+  "hook": "In 1919, a wave of molasses swept through Boston.",
+  "hook_technique": "dated-number",
+  "note": "routine planner's H1, kept as H1"
+ },
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "dated-number",
+   "spoken": "In nineteen nineteen, a wave of molasses swept through Boston.",
+   "card": "A WAVE OF MOLASSES",
+   "facts": [
+    "The tank burst shortly after 12:40 p.m. on 15 January 1919 in Boston's North End (F01)",
+    "The tank held 2,300,000 gallons of molasses (F05)",
+    "The flood killed 21 people and injured 150 (F12)"
+   ],
+   "promise": "A weak tank let the molasses out. The cold made it a trap.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "counter-intuitive",
+   "spoken": "Slow as molasses? In Boston, a wave of it was reported at thirty-five miles an hour.",
+   "card": "NOT SO SLOW",
+   "facts": [
+    "The wave of molasses rushed through the North End at about 35 miles per hour (F47)",
+    "Contemporary accounts and later estimates, not measurements (F07)"
+   ],
+   "promise": "A weak tank let the molasses out. The cold made it a trap.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "gap-question",
+   "spoken": "How could a wave of molasses kill twenty-one people in Boston?",
+   "card": "HOW DID SYRUP KILL?",
+   "facts": [
+    "The flood killed 21 people and injured 150 (F12)",
+    "The cooling molasses complicated attempts to rescue victims (F35)"
+   ],
+   "promise": "A weak tank let the molasses out. The cold made it a trap.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Street level on Commercial Street, North End, a mild January noon in 1919: a dark-brown wave already surging toward camera under the steel girders of the elevated railway; a horse-drawn wagon in its path; cobbles, brick warehouses.",
+   "moves": "Only the wave moves, rolling forward and up the frame; the wagon and the street are still.",
+   "card_place": "upper third, above the wave crest, inside the safe area"
+  },
+  {
+   "id": "V2",
+   "approach": "dramatic-zoom",
+   "frame0": "Already mid-push from high above the North End waterfront down to the huge round tank, a vertical seam splitting open with brown molasses bursting out.",
+   "moves": "The push lands on the split as the molasses pours out.",
+   "card_place": "upper third, centred"
+  },
+  {
+   "id": "V3",
+   "approach": "unusual-framing",
+   "frame0": "Looking up from under the elevated railway: girders overhead, and over them the brown crest of the wave curling into frame against a pale sky.",
+   "moves": "The crest rolls over the girders; one girder starts to bend.",
+   "card_place": "upper third, left"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "'A wave of molasses swept through Boston' is exactly what frame 0 shows, as it is said.",
+   "risk": "The wave must read as molasses (dark brown, glossy, thick), not mud or water."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Shows where the wave comes from, with a big moving push.",
+   "risk": "A tank splitting isn't yet 'a wave through Boston': the words run ahead of the picture, and it gives the cause away early."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Dramatic scale; the girders place it in a city.",
+   "risk": "From below, 'Boston' and 'molasses' are hard to read in one glance."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The wave rushing at camera shows the speed the words claim.",
+   "risk": "'Slow as molasses' needs sound; muted, the card 'NOT SO SLOW' is vague."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The burst is fast motion.",
+   "risk": "Speed of a wave in the words, a tank in the picture: different things."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The crest over the girders shows force.",
+   "risk": "Speed doesn't read from below."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The question sits over the wave that kills.",
+   "risk": "Leads with deaths as a puzzle; may feel sensational for a tragedy."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Picture starts at the cause the question asks about.",
+   "risk": "The picture answers half the question before the words finish."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The bending girder hints at the force.",
+   "risk": "Words about people, picture of steel: loose contiguity."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The spoken line, the card and frame 0 all show the same wave sweeping a 1919 Boston street at the same moment; every word is checked and the tone is respectful, so this pair alone scores full marks.",
+  "judge": "fresh agent (claude -p, read only hook-types.md/.json, hooks.json and the approved facts), 2026-12-14"
+ },
+ "judge": {
+  "scores": {
+   "H1": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2,
+    "total": 12,
+    "note": "Date, place and event named. 1919, Boston and 'a wave of molasses swept through' check against F01/F47 and need no caveat. F05 and F12 are listed but the line doesn't use them, which is harmless. The payoff answers the implied 'how' and 'why'. The card 'A WAVE OF MOLASSES' plus a wave at frame 0 carries the hook with sound off. The tone is factual. The weakness: 1919 is a date, not a startling number, so the gap rests on the picture."
+   },
+   "H2": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2,
+    "total": 10,
+    "note": "The 35 mph figure is traced to F47 and correctly hedged as 'reported' (F07/F08). But the payoff (weak tank, cold trap) never explains the speed, so the promise is mismatched. Muted, 'NOT SO SLOW' is vague. Its second sentence runs 13 words, over the 12-word ear rule. Opening on the 'slow as molasses' pun is a light tone for a story where 21 people died."
+   },
+   "H3": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 1,
+    "total": 10,
+    "note": "21 dead is checked (F12; every source agrees) and the cold-trap payoff answers it. But the card calls the molasses 'SYRUP', which is not the checked wording. 'HOW DID SYRUP KILL?' also turns the deaths into a riddle (the matrix flags this as sensational). Words about people over pictures of a wave or steel give only loose contiguity."
+   }
+  },
+  "rejected": [
+   {
+    "id": "H3",
+    "why": "Tone problem: the hook and the card 'HOW DID SYRUP KILL?' frame 21 deaths as a puzzle, with flippant 'syrup' wording for a tragedy."
+   }
+  ]
+ }
+}
