@@ -1,0 +1,36 @@
+# The missing dollar
+
+Broadcast factory video `8a762439-4ebb-4c56-84d1-ba2b8d5d7317`, routine **MonDec14** (slot 5, auto approval,
+post at 2026-12-14 14:35 UTC), account **@storytime_scroll**. Genre: brainteaser. No avatar.
+
+## Idea
+Three friends pay $30 for a room; the clerk realises it costs $25 and sends $5 back with the bellhop, who keeps $2
+and returns $1 each. Now they've paid $27, plus the bellhop's $2 makes $29, so where is the last dollar? Nowhere:
+the $27 already includes the bellhop's $2; the right sum is $25 + $2 + $3 = $30.
+
+## Audience
+Scrollers who like a quick puzzle: no maths background assumed. They should feel the trap, guess, then see the
+trick in one clean picture.
+
+## Hook (slot H1, technique `mystery`)
+"Three friends pay $30 for a room. One dollar vanishes."
+
+## Structure
+`mystery-explanation-payoff`. Planner notes: pause for a guess before the reveal; show the bills as objects so the
+wrong sum is visibly double-counted.
+
+## Style, voice, music
+- Style pack: `motion-graphics`. No brand kit in the brief (pack tokens).
+- References (style, graphics, animations, colours): three Instagram reels in the routine (see Broadcast).
+- Voice: `r3-m02` (curious explainer). Credit: Voice: AI (Qwen3-TTS)
+- Music: "Envision", Kevin MacLeod. Credit: Music: "Envision" by Kevin MacLeod (incompetech.com), CC BY 4.0
+
+## Rules
+Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesized only.
+
+## Guidance read
+- `.claude/skills/broadcast-factory/SKILL.md` (from main)
+- `lab/playbook/factory-notes-film.md`
+
+## Outstanding corrections
+None yet.

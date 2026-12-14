@@ -1,0 +1,3 @@
+{"why": "every .glb object declares its triangle count (the validator also reads the real count from the file)",
+ "expect": "props.object.triangles: missing",
+ "edit": [{"set": "scenes.1.props.object", "to": {"kind": "glb", "src": "models/scan.glb"}}]}
