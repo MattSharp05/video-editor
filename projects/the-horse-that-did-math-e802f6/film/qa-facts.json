@@ -1,7 +1,7 @@
 {
  "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
  "fps": 30,
- "total_s": 48.333,
+ "total_s": 48.633,
  "cuts": [
   4.5,
   8.44,
@@ -90,9 +90,9 @@
    "what": "reading: the cue line runs to his eye"
   },
   {
-   "at": 46.68,
+   "at": 46.98,
    "word": "know",
-   "after": 46.63,
+   "after": 46.93,
    "what": "lab: the sealed envelope glows"
   }
  ],
@@ -159,7 +159,7 @@
   },
   {
    "word": "know",
-   "after": 46.63,
+   "after": 46.93,
    "what": "lab: the sealed envelope glows"
   }
  ],
@@ -281,19 +281,19 @@
   },
   {
    "in": 43.76,
-   "out": 45.62,
+   "out": 45.92,
    "text": "are now run blind."
   },
   {
-   "in": 45.62,
-   "out": 48.22,
+   "in": 45.92,
+   "out": 48.52,
    "text": "The tester doesn't know the answer."
   }
  ],
  "sensitive": [],
  "holds": [],
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "scenes": [
   {
    "id": "hook",
@@ -380,7 +380,7 @@
    "family": "mechanism",
    "window": [
     42.04,
-    48.32
+    48.62
    ]
   }
  ],
@@ -439,7 +439,7 @@
   },
   {
    "scene": "owner",
-   "chars": 20,
+   "chars": 15,
    "max": 60
   },
   {

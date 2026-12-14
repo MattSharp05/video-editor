@@ -278,7 +278,10 @@ def main():
     print(f"wrote {out}")
     if a.merge:
         rep = json.load(open(a.merge)) if os.path.exists(a.merge) else {"stage": "render", "checks": []}
-        rep["checks"] = [r for r in rep.get("checks", []) if r.get("category") != "visual"] + checks
+        # replace only the records this script writes: qa.py's own visual-category checks (render.dead, frame0.alive,
+        # render.flicker) stay (they were dropped, pass or fail: the-horse-that-did-math, 2026-12-14)
+        mine = {r["id"] for r in checks}
+        rep["checks"] = [r for r in rep.get("checks", []) if r.get("id") not in mine] + checks
         rep["summary"] = {s: sum(1 for r in rep["checks"] if r["status"] == s) for s in ("pass", "warn", "fail")}
         json.dump(rep, open(a.merge, "w"), indent=1, ensure_ascii=False)
         print(f"merged into {a.merge}")

@@ -1,0 +1,53 @@
+{
+ "stage": "visual",
+ "summary": {
+  "pass": 5,
+  "warn": 1,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "visual.tokenLint",
+   "category": "visual",
+   "status": "warn",
+   "measured": "3 literal value(s) outside src/brand/",
+   "threshold": "none: colours, sizes and durations come from src/brand/tokens.ts",
+   "note": "src/pictures/hans/world.tsx:47 rgb() colour; src/pictures/hans/world.tsx:50 rgb() colour; src/pictures/hans/world.tsx:125 rgb() colour"
+  },
+  {
+   "id": "visual.contrastText",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, worst 5.9:1 at 19.67s",
+   "threshold": ">= 4.5:1 against what is behind it"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, 0 with text outside",
+   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+  },
+  {
+   "id": "visual.contrastGraphics",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, no graphic found",
+   "threshold": ">= 3.0:1 against what is behind it"
+  },
+  {
+   "id": "visual.textLength",
+   "category": "visual",
+   "status": "pass",
+   "measured": "longest scene 23 characters",
+   "threshold": "<= 60 per scene"
+  },
+  {
+   "id": "visual.flashing",
+   "category": "visual",
+   "status": "pass",
+   "measured": "most 0 flash(es) in a second",
+   "threshold": "<= 3 in any second (WCAG 2.3.1)"
+  }
+ ]
+}

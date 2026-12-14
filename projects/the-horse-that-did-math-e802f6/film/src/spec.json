@@ -9,33 +9,33 @@
  "target_s": 42,
  "tail_s": 1,
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "captions": [
   "A horse kept getting the math [right]",
-  "without knowing any [math.]",
+  "without knowing any math.",
   "In Berlin, Clever Hans",
   "tapped out sums with his [hoof.]",
   "Was his owner secretly signaling him?",
   "A panel found no [cheating.]",
   "Then a scientist, Oskar [Pfungst,]",
   "tested Hans.",
-  "If [nobody] there knew the answer,",
+  "If nobody there knew the answer,",
   "Hans [failed.|problem]",
-  "So the answer came from a [person.]",
+  "So the answer came from a person.",
   "The questioner [leaned] in",
   "to watch the hoof, so Hans tapped.",
   "At the right number,",
   "the questioner's head [lifted] slightly.",
-  "Hans [stopped.]",
+  "Hans stopped.",
   "The questioners gave these [cues]",
   "without knowing it.",
-  "When [blinders] hid the questioner from him,",
+  "When blinders hid the questioner from him,",
   "Hans [failed.|problem]",
   "Hans wasn't doing math.",
   "He was [reading] people.",
   "Hans is part of why experiments",
   "are now run [blind.]",
-  "The tester doesn't [know] the answer."
+  "The tester doesn't know the answer."
  ],
  "scenes": [
   {
@@ -72,7 +72,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "A trick? None found.",
+    "headline": "Was it a trick?",
     "picture": "hans-owner"
    },
    "from": {
@@ -297,13 +297,22 @@
      "id": "know",
      "word": "know",
      "what": "the sealed envelope glows",
-     "at": 46.68
+     "at": 46.98
     }
    ],
    "window": [
     42.04,
-    48.32
+    48.62
    ]
+  }
+ ],
+ "beds": [
+  {
+   "id": "music",
+   "src": "music/dreamer.mp3",
+   "music": true,
+   "gain": -12,
+   "note": "\"Dreamer\" by Kevin MacLeod (incompetech.com), CC BY 4.0"
   }
  ]
 }

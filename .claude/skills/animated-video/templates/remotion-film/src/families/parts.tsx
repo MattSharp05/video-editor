@@ -31,7 +31,10 @@ export const ramp = (k: number, d: number = motion.base) => interpolate(k, [0, d
 export const pop = (k: number, fps: number) => spring({frame: k, fps, config: motion.springPop});
 export const settle = (k: number, fps: number) => spring({frame: k, fps, config: motion.spring});
 /** Frames from the scene's text-in moment (its first frame + a few, inside the wipe; frame 0 already moving). */
-export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? 8 : -4);
+// The hook's card is already settled at frame 0 (read in under a second); arriving words read as a half card on the
+// cover (the-horse-that-did-math visual review, 2026-12-14). lf + 20: the last word is still landing, so frame 6 differs
+// (lf + 40 measured frame0.alive Δ 0.95 < 1.0 with a slow subject).
+export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? 20 : -4);
 
 // ───────── text
 export type Size = keyof typeof type;
@@ -48,14 +51,22 @@ export const Headline: React.FC<{text: string; highlight?: string; k: number; fp
   const words = text.split(/\s+/);
   const hl = highlight ? highlight.split(/\s+/) : [];
   const hlStart = hl.length ? words.findIndex((_, i) => hl.every((h, j) => words[i + j] === h)) : -1;
+  // 3D packs set the headline on a dark glass panel (the pack's "text on dark glass panels"): over a lit set (brick,
+  // sky, windows) bare paper text failed contrast (the-horse-that-did-math, 2026-12-14). It arrives with the first word.
+  const glass = style.surface === 'glass';
+  const p0 = Math.min(1, settle(k, fps) * 1.4);
   return (
-    <div style={{position: 'absolute', top, left: safe.left, right: safe.right, display: 'flex', flexWrap: 'wrap', gap: `0 ${space(2)}px`}}>
+    <div style={{position: 'absolute', top, left: safe.left, right: safe.right}}>
+     <div style={{position: 'relative', display: 'inline-flex', flexWrap: 'wrap', gap: `0 ${space(2)}px`}}>
+      {glass && <div style={{position: 'absolute', left: -space(2), right: -space(2), top: -space(1.5), bottom: -space(1.5), borderRadius: space(3),
+        background: alpha(color.ink, 0.8), border: `${line.hair}px solid ${alpha(color.paper, 0.14)}`, opacity: p0}} />}
       {words.map((w, i) => {
         const hot = hlStart >= 0 && i >= hlStart && i < hlStart + hl.length;
         const s = (hot ? pop : settle)(k - i * motion.stagger - (hot ? motion.fast : 0), fps);
         return <T key={i} size={size} role={hot ? 'signal' : 'paper'} style={{display: 'inline-block', opacity: Math.min(1, s * 1.4),
           transform: `translateY(${(1 - s) * space(5)}px)`}}>{w}</T>;
       })}
+     </div>
     </div>
   );
 };

@@ -1,5 +1,13 @@
 [
  {
+  "t": 0,
+  "src": "music/dreamer.mp3",
+  "note": "\"Dreamer\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "bed": true,
+  "gain": -12,
+  "music": true
+ },
+ {
   "t": 4.367,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into berlin",

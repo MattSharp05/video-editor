@@ -1,0 +1,216 @@
+{
+ "stage": "render",
+ "summary": {
+  "pass": 24,
+  "warn": 5,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "pace.units",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "11 lines, 11 tagged",
+   "threshold": "every line tags its idea units"
+  },
+  {
+   "id": "hook.firstSentence",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "ends at 4.2s",
+   "threshold": "by 3 s",
+   "note": "\"A horse kept getting the math right, without knowing any mat\""
+  },
+  {
+   "id": "pace.overallWpm",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "147 wpm (117 words in 47.6s)",
+   "threshold": "150–165 wpm"
+  },
+  {
+   "id": "pace.segmentWpm",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "135–180 wpm across 11 lines",
+   "threshold": "130–170, fail above 180 (questions, payoff, sign-off ≥ 120)",
+   "note": "line 5 172 wpm; line 6 170 wpm; line 8 179 wpm; line 9 180 wpm; line 10 178 wpm; line 11 175 wpm"
+  },
+  {
+   "id": "pace.density",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "peak 3.4/10 s at 0.5s–10.5s, average 2.7",
+   "threshold": "≤ 5 per 10 s (aim ~3)"
+  },
+  {
+   "id": "pace.rest",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "longest stretch without a rest 9.6s (from 13.0s)",
+   "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+  },
+  {
+   "id": "pace.loop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "payoff (line 10) starts at 38.7s = 80%",
+   "threshold": "after 60%, ideally the final 30%"
+  },
+  {
+   "id": "pace.midLoop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "1 smaller loop(s)",
+   "threshold": "a smaller question opens in the middle third"
+  },
+  {
+   "id": "timing.total",
+   "category": "timing",
+   "status": "warn",
+   "measured": "length 48.6s",
+   "threshold": "40 s ± 15%"
+  },
+  {
+   "id": "timing.lastWord",
+   "category": "timing",
+   "status": "pass",
+   "measured": "\"answer.\" ends 47.6s, 1.01s before the end",
+   "threshold": "≥ 0.3 s"
+  },
+  {
+   "id": "timing.boundaries",
+   "category": "timing",
+   "status": "pass",
+   "measured": "10 cuts (qa-facts.json)",
+   "threshold": "on a sentence boundary or a pause, never inside a word"
+  },
+  {
+   "id": "timing.minScene",
+   "category": "timing",
+   "status": "pass",
+   "measured": "shortest shot 3.06s",
+   "threshold": "≥ 1.0 s"
+  },
+  {
+   "id": "sync.keyedEvents",
+   "category": "sync",
+   "status": "pass",
+   "measured": "13 keyed events, worst +0 frames",
+   "threshold": "±3 frames of the word"
+  },
+  {
+   "id": "sync.captions",
+   "category": "sync",
+   "status": "pass",
+   "measured": "25 caption lines",
+   "threshold": "each line on screen no later than its first word"
+  },
+  {
+   "id": "timing.sfxDensity",
+   "category": "sound",
+   "status": "pass",
+   "measured": "10 one-shots, peak 1/s, 2.1 per 10 s",
+   "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
+  },
+  {
+   "id": "sync.transitionWhoosh",
+   "category": "sound",
+   "status": "pass",
+   "measured": "10 cut whooshes, leads 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 frames",
+   "threshold": "starts 4 frames before the cut"
+  },
+  {
+   "id": "sync.transcript",
+   "category": "sync",
+   "status": "pass",
+   "measured": "0 difference(s) in 116 script words",
+   "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
+  },
+  {
+   "id": "mix.musicGap",
+   "category": "sound",
+   "status": "pass",
+   "measured": "11.1 dB (voice -26.3, music -37.3 dBFS while speaking; music in pauses -35.3)",
+   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)"
+  },
+  {
+   "id": "sound.keyWords",
+   "category": "sound",
+   "status": "pass",
+   "measured": "10 one-shots vs 13 key words, 0 on a key word",
+   "threshold": "no one-shot onset inside a key spoken word (± 2 frames)"
+  },
+  {
+   "id": "render.dead",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s)",
+   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
+  },
+  {
+   "id": "frame0.alive",
+   "category": "visual",
+   "status": "pass",
+   "measured": "frame 0 luma mean 56.0, std 41.0; frame 0→6 Δ 1.36",
+   "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
+  },
+  {
+   "id": "render.flicker",
+   "category": "visual",
+   "status": "pass",
+   "measured": "32 luma step(s) > 3.0 over 1459 frames, 0 away from a cut",
+   "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)"
+  },
+  {
+   "id": "rights.sfx",
+   "category": "sound",
+   "status": "pass",
+   "measured": "11 cues, none with unverified rights",
+   "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
+  },
+  {
+   "id": "visual.tokenLint",
+   "category": "visual",
+   "status": "warn",
+   "measured": "3 literal value(s) outside src/brand/",
+   "threshold": "none: colours, sizes and durations come from src/brand/tokens.ts",
+   "note": "src/pictures/hans/world.tsx:47 rgb() colour; src/pictures/hans/world.tsx:50 rgb() colour; src/pictures/hans/world.tsx:125 rgb() colour"
+  },
+  {
+   "id": "visual.contrastText",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, worst 5.9:1 at 19.67s",
+   "threshold": ">= 4.5:1 against what is behind it"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, 0 with text outside",
+   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+  },
+  {
+   "id": "visual.contrastGraphics",
+   "category": "visual",
+   "status": "pass",
+   "measured": "23 stills, no graphic found",
+   "threshold": ">= 3.0:1 against what is behind it"
+  },
+  {
+   "id": "visual.textLength",
+   "category": "visual",
+   "status": "pass",
+   "measured": "longest scene 23 characters",
+   "threshold": "<= 60 per scene"
+  },
+  {
+   "id": "visual.flashing",
+   "category": "visual",
+   "status": "pass",
+   "measured": "most 0 flash(es) in a second",
+   "threshold": "<= 3 in any second (WCAG 2.3.1)"
+  }
+ ]
+}

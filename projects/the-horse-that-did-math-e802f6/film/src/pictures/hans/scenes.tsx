@@ -33,7 +33,7 @@ const Hook: React.FC<PictureProps> = (pp) => {
   );
 };
 
-// 2 · Berlin: wider, the courtyard crowd around him; a harder sum (fractions) on the board, the hoof the only fast thing.
+// 2 · Berlin: wider, the courtyard crowd around him; the hoof the only fast thing.
 const Berlin: React.FC<PictureProps> = (pp) => {
   const {t} = pp; const at: V3 = [0.2, 0, -2.2];
   clear('hans', at, 1, 1.6);
@@ -45,7 +45,7 @@ const Berlin: React.FC<PictureProps> = (pp) => {
         <Courtyard depth={-6} />
         <Crowd t={t} z={-2.6} n={11} spread={6.5} seed="cb" />
         <Crowd t={t} z={1.0} n={2} spread={6.2} seed="cf" />
-        <Chalkboard p={[1.25, 0, -0.9]} ry={-0.3} text="2/5 + 1/2" s={1.2} />
+        {/* render 2026-12-14: no board here: on either side of Hans it was cut off by his head, body or the crowd ("2/5 + 1/"); the hook's 3 + 2 board carries the sums */}
         <Horse p={[-0.55, 0, 0]} tap={tp.lift} glow={tp.glow} t={t} />
         <Dust p={[-0.55 + HOOF[0], 0.02, HOOF[2]]} g={tp.glow} seed={`d2-${tp.n}`} />
       </Shot>
