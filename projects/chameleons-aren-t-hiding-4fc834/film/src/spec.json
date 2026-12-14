@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "title": "Chameleons aren't hiding",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "realistic-3d",
+ "brand": null,
+ "target_s": 38,
+ "tail_s": 1,
+ "kind": "explainer",
+ "draft": true,
+ "captions": [
+  "Chameleons don't change color",
+  "to match what they're sitting on.",
+  "Mostly, they're sending [signals]",
+  "to each other.",
+  "This calm male panther chameleon",
+  "already blends in.",
+  "Under his skin sit",
+  "tiny [crystals] in a grid.",
+  "Then a [rival] climbs onto his branch.",
+  "The first male gets excited,",
+  "so his crystals [spread] apart.",
+  "Wider gaps reflect [redder] light,",
+  "so green flares yellow and [orange.]",
+  "Across dwarf chameleon species,",
+  "the biggest changers make",
+  "the [boldest] displays.",
+  "Changing color can also help",
+  "chameleons warm up, or hide.",
+  "So that flash isn't a disguise.",
+  "It's a [message] to his rival."
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "camera": "push",
+   "props": {
+    "headline": "Not matching the branch",
+    "picture": "cham-hook"
+   },
+   "cues": [
+    {
+     "id": "sending",
+     "word": "sending",
+     "what": "a second male steps in at the far end of the branch",
+     "at": 4.936
+    },
+    {
+     "id": "other",
+     "word": "other",
+     "what": "the second male's head turns toward him",
+     "at": 6.364
+    }
+   ],
+   "window": [
+    0,
+    7.011
+   ]
+  },
+  {
+   "id": "calm",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "This calm"
+   },
+   "props": {
+    "headline": "Calm and green",
+    "picture": "cham-calm"
+   },
+   "cues": [
+    {
+     "id": "blends",
+     "word": "blends",
+     "what": "his eye swivels; he is nearly lost against the leaves",
+     "at": 9.234
+    }
+   ],
+   "window": [
+    7.011,
+    10.239
+   ]
+  },
+  {
+   "id": "crystals",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "Under his"
+   },
+   "props": {
+    "headline": "Tiny crystals",
+    "picture": "cham-crystals"
+   },
+   "cues": [
+    {
+     "id": "crystals",
+     "word": "crystals",
+     "what": "the crystal grid glints inside the cell",
+     "at": 12.104
+    },
+    {
+     "id": "grid",
+     "word": "grid",
+     "what": "a ray of light bounces off the grid, blue-green",
+     "at": 13.176
+    }
+   ],
+   "window": [
+    10.239,
+    13.823
+   ]
+  },
+  {
+   "id": "rival",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "Then a"
+   },
+   "props": {
+    "headline": "A rival arrives",
+    "picture": "cham-rival"
+   },
+   "cues": [
+    {
+     "id": "climbs",
+     "word": "climbs",
+     "what": "the blue-green rival steps onto the branch from the right",
+     "at": 14.974
+    }
+   ],
+   "window": [
+    13.823,
+    16.693
+   ]
+  },
+  {
+   "id": "excited",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "The first"
+   },
+   "props": {
+    "headline": "He gets excited",
+    "picture": "cham-excited"
+   },
+   "cues": [
+    {
+     "id": "excited",
+     "word": "gets",
+     "what": "his casque lifts and his body flattens sideways",
+     "at": 17.844
+    }
+   ],
+   "window": [
+    16.693,
+    18.559
+   ]
+  },
+  {
+   "id": "spread",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "so his"
+   },
+   "props": {
+    "headline": "Crystals spread apart",
+    "picture": "cham-spread",
+    "labels": [
+     {
+      "text": "Redder light",
+      "word": "redder",
+      "x": 0.86,
+      "y": 0.1,
+      "at": 21.866
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "spread",
+     "word": "spread",
+     "what": "the crystal grid widens, the plates drift apart",
+     "at": 19.71
+    },
+    {
+     "id": "redder",
+     "word": "redder",
+     "what": "the reflected ray slides from blue-green to orange",
+     "at": 21.866
+    }
+   ],
+   "window": [
+    18.559,
+    22.58
+   ]
+  },
+  {
+   "id": "flare",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "so green"
+   },
+   "props": {
+    "headline": "Green to yellow and orange",
+    "picture": "cham-flare"
+   },
+   "cues": [
+    {
+     "id": "flares",
+     "word": "flares",
+     "what": "his whole flank flares yellow and orange, facing the rival",
+     "at": 23.374
+    }
+   ],
+   "window": [
+    22.58,
+    25.093
+   ]
+  },
+  {
+   "id": "dwarfs",
+   "family": "mechanism",
+   "camera": "pan-right",
+   "from": {
+    "word": "Across"
+   },
+   "props": {
+    "headline": "Biggest changers, boldest displays",
+    "picture": "cham-dwarfs"
+   },
+   "cues": [
+    {
+     "id": "biggest",
+     "word": "biggest",
+     "what": "three dwarf chameleons flash their displays, weakest to strongest",
+     "at": 27.039
+    },
+    {
+     "id": "boldest",
+     "word": "boldest",
+     "what": "the biggest changer flares brightest",
+     "at": 28.467
+    }
+   ],
+   "window": [
+    25.093,
+    29.471
+   ]
+  },
+  {
+   "id": "warm",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "Changing"
+   },
+   "props": {
+    "headline": "Also: warming up, hiding",
+    "picture": "cham-warm"
+   },
+   "cues": [
+    {
+     "id": "warm",
+     "word": "warm",
+     "what": "the sun reaches him and he turns dark",
+     "at": 31.694
+    },
+    {
+     "id": "hide",
+     "word": "hide",
+     "what": "he pales back to leaf-green among the leaves",
+     "at": 32.846
+    }
+   ],
+   "window": [
+    29.471,
+    33.493
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "So that"
+   },
+   "props": {
+    "headline": "A message, not a disguise",
+    "picture": "cham-payoff"
+   },
+   "cues": [
+    {
+     "id": "flash",
+     "word": "flash",
+     "what": "the two males face off, the first fully flared",
+     "at": 34.287
+    },
+    {
+     "id": "rival",
+     "word": "rival",
+     "what": "the rival backs off along the branch",
+     "at": 37.721
+    }
+   ],
+   "window": [
+    33.493,
+    39.025
+   ]
+  }
+ ]
+}

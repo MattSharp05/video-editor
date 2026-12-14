@@ -1,0 +1,1 @@
+{"why": "a camera move outside push/pan", "expect": "camera", "edit": [{"set": "scenes.1.camera", "to": "orbit"}]}

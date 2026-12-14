@@ -1,0 +1,494 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 39.033,
+ "cuts": [
+  7.011,
+  10.239,
+  13.823,
+  16.693,
+  18.559,
+  22.58,
+  25.093,
+  29.471,
+  33.493
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "Redder light",
+   "in": 21.866,
+   "next": 22.58,
+   "scene": "spread"
+  }
+ ],
+ "keyed": [
+  {
+   "at": 4.936,
+   "word": "sending",
+   "after": 4.886,
+   "what": "hook: a second male steps in at the far end of the branch"
+  },
+  {
+   "at": 6.364,
+   "word": "other",
+   "after": 6.314,
+   "what": "hook: the second male's head turns toward him"
+  },
+  {
+   "at": 9.234,
+   "word": "blends",
+   "after": 9.184,
+   "what": "calm: his eye swivels; he is nearly lost against the leaves"
+  },
+  {
+   "at": 12.104,
+   "word": "crystals",
+   "after": 12.054,
+   "what": "crystals: the crystal grid glints inside the cell"
+  },
+  {
+   "at": 13.176,
+   "word": "grid",
+   "after": 13.126,
+   "what": "crystals: a ray of light bounces off the grid, blue-green"
+  },
+  {
+   "at": 14.974,
+   "word": "climbs",
+   "after": 14.924,
+   "what": "rival: the blue-green rival steps onto the branch from the right"
+  },
+  {
+   "at": 17.844,
+   "word": "gets",
+   "after": 17.794,
+   "what": "excited: his casque lifts and his body flattens sideways"
+  },
+  {
+   "at": 21.866,
+   "word": "redder",
+   "after": 21.816,
+   "what": "spread: Redder light"
+  },
+  {
+   "at": 19.71,
+   "word": "spread",
+   "after": 19.66,
+   "what": "spread: the crystal grid widens, the plates drift apart"
+  },
+  {
+   "at": 21.866,
+   "word": "redder",
+   "after": 21.816,
+   "what": "spread: the reflected ray slides from blue-green to orange"
+  },
+  {
+   "at": 23.374,
+   "word": "flares",
+   "after": 23.324,
+   "what": "flare: his whole flank flares yellow and orange, facing the rival"
+  },
+  {
+   "at": 27.039,
+   "word": "biggest",
+   "after": 26.989,
+   "what": "dwarfs: three dwarf chameleons flash their displays, weakest to strongest"
+  },
+  {
+   "at": 28.467,
+   "word": "boldest",
+   "after": 28.417,
+   "what": "dwarfs: the biggest changer flares brightest"
+  },
+  {
+   "at": 31.694,
+   "word": "warm",
+   "after": 31.644,
+   "what": "warm: the sun reaches him and he turns dark"
+  },
+  {
+   "at": 32.846,
+   "word": "hide",
+   "after": 32.796,
+   "what": "warm: he pales back to leaf-green among the leaves"
+  },
+  {
+   "at": 34.287,
+   "word": "flash",
+   "after": 34.237,
+   "what": "payoff: the two males face off, the first fully flared"
+  },
+  {
+   "at": 37.721,
+   "word": "rival",
+   "after": 37.671,
+   "what": "payoff: the rival backs off along the branch"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "sending",
+   "after": 4.886,
+   "what": "hook: a second male steps in at the far end of the branch"
+  },
+  {
+   "word": "other",
+   "after": 6.314,
+   "what": "hook: the second male's head turns toward him"
+  },
+  {
+   "word": "blends",
+   "after": 9.184,
+   "what": "calm: his eye swivels; he is nearly lost against the leaves"
+  },
+  {
+   "word": "crystals",
+   "after": 12.054,
+   "what": "crystals: the crystal grid glints inside the cell"
+  },
+  {
+   "word": "grid",
+   "after": 13.126,
+   "what": "crystals: a ray of light bounces off the grid, blue-green"
+  },
+  {
+   "word": "climbs",
+   "after": 14.924,
+   "what": "rival: the blue-green rival steps onto the branch from the right"
+  },
+  {
+   "word": "gets",
+   "after": 17.794,
+   "what": "excited: his casque lifts and his body flattens sideways"
+  },
+  {
+   "word": "redder",
+   "after": 21.816,
+   "what": "spread: Redder light"
+  },
+  {
+   "word": "spread",
+   "after": 19.66,
+   "what": "spread: the crystal grid widens, the plates drift apart"
+  },
+  {
+   "word": "redder",
+   "after": 21.816,
+   "what": "spread: the reflected ray slides from blue-green to orange"
+  },
+  {
+   "word": "flares",
+   "after": 23.324,
+   "what": "flare: his whole flank flares yellow and orange, facing the rival"
+  },
+  {
+   "word": "biggest",
+   "after": 26.989,
+   "what": "dwarfs: three dwarf chameleons flash their displays, weakest to strongest"
+  },
+  {
+   "word": "boldest",
+   "after": 28.417,
+   "what": "dwarfs: the biggest changer flares brightest"
+  },
+  {
+   "word": "warm",
+   "after": 31.644,
+   "what": "warm: the sun reaches him and he turns dark"
+  },
+  {
+   "word": "hide",
+   "after": 32.796,
+   "what": "warm: he pales back to leaf-green among the leaves"
+  },
+  {
+   "word": "flash",
+   "after": 34.237,
+   "what": "payoff: the two males face off, the first fully flared"
+  },
+  {
+   "word": "rival",
+   "after": 37.671,
+   "what": "payoff: the rival backs off along the branch"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.08,
+   "out": 1.509,
+   "text": "Chameleons don't change color"
+  },
+  {
+   "in": 1.509,
+   "out": 4.021,
+   "text": "to match what they're sitting on."
+  },
+  {
+   "in": 4.021,
+   "out": 5.53,
+   "text": "Mostly, they're sending signals"
+  },
+  {
+   "in": 5.53,
+   "out": 6.971,
+   "text": "to each other."
+  },
+  {
+   "in": 6.971,
+   "out": 8.757,
+   "text": "This calm male panther chameleon"
+  },
+  {
+   "in": 8.757,
+   "out": 10.199,
+   "text": "already blends in."
+  },
+  {
+   "in": 10.199,
+   "out": 11.627,
+   "text": "Under his skin sit"
+  },
+  {
+   "in": 11.627,
+   "out": 13.783,
+   "text": "tiny crystals in a grid."
+  },
+  {
+   "in": 13.783,
+   "out": 16.653,
+   "text": "Then a rival climbs onto his branch."
+  },
+  {
+   "in": 16.653,
+   "out": 18.519,
+   "text": "The first male gets excited,"
+  },
+  {
+   "in": 18.519,
+   "out": 20.674,
+   "text": "so his crystals spread apart."
+  },
+  {
+   "in": 20.674,
+   "out": 22.54,
+   "text": "Wider gaps reflect redder light,"
+  },
+  {
+   "in": 22.54,
+   "out": 25.053,
+   "text": "so green flares yellow and orange."
+  },
+  {
+   "in": 25.053,
+   "out": 26.561,
+   "text": "Across dwarf chameleon species,"
+  },
+  {
+   "in": 26.561,
+   "out": 27.99,
+   "text": "the biggest changers make"
+  },
+  {
+   "in": 27.99,
+   "out": 29.431,
+   "text": "the boldest displays."
+  },
+  {
+   "in": 29.431,
+   "out": 31.217,
+   "text": "Changing color can also help"
+  },
+  {
+   "in": 31.217,
+   "out": 33.453,
+   "text": "chameleons warm up, or hide."
+  },
+  {
+   "in": 33.453,
+   "out": 35.816,
+   "text": "So that flash isn't a disguise."
+  },
+  {
+   "in": 35.816,
+   "out": 38.925,
+   "text": "It's a message to his rival."
+  }
+ ],
+ "sensitive": [],
+ "holds": [],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    7.011
+   ]
+  },
+  {
+   "id": "calm",
+   "family": "mechanism",
+   "window": [
+    7.011,
+    10.239
+   ]
+  },
+  {
+   "id": "crystals",
+   "family": "mechanism",
+   "window": [
+    10.239,
+    13.823
+   ]
+  },
+  {
+   "id": "rival",
+   "family": "mechanism",
+   "window": [
+    13.823,
+    16.693
+   ]
+  },
+  {
+   "id": "excited",
+   "family": "mechanism",
+   "window": [
+    16.693,
+    18.559
+   ]
+  },
+  {
+   "id": "spread",
+   "family": "mechanism",
+   "window": [
+    18.559,
+    22.58
+   ]
+  },
+  {
+   "id": "flare",
+   "family": "mechanism",
+   "window": [
+    22.58,
+    25.093
+   ]
+  },
+  {
+   "id": "dwarfs",
+   "family": "mechanism",
+   "window": [
+    25.093,
+    29.471
+   ]
+  },
+  {
+   "id": "warm",
+   "family": "mechanism",
+   "window": [
+    29.471,
+    33.493
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    33.493,
+    39.025
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 7.011,
+   "frames": 15
+  },
+  {
+   "at": 10.239,
+   "frames": 15
+  },
+  {
+   "at": 13.823,
+   "frames": 15
+  },
+  {
+   "at": 16.693,
+   "frames": 15
+  },
+  {
+   "at": 18.559,
+   "frames": 15
+  },
+  {
+   "at": 22.58,
+   "frames": 15
+  },
+  {
+   "at": 25.093,
+   "frames": 15
+  },
+  {
+   "at": 29.471,
+   "frames": 15
+  },
+  {
+   "at": 33.493,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "calm",
+   "chars": 14,
+   "max": 60
+  },
+  {
+   "scene": "crystals",
+   "chars": 13,
+   "max": 60
+  },
+  {
+   "scene": "rival",
+   "chars": 15,
+   "max": 60
+  },
+  {
+   "scene": "excited",
+   "chars": 15,
+   "max": 60
+  },
+  {
+   "scene": "spread",
+   "chars": 33,
+   "max": 60
+  },
+  {
+   "scene": "flare",
+   "chars": 26,
+   "max": 60
+  },
+  {
+   "scene": "dwarfs",
+   "chars": 34,
+   "max": 60
+  },
+  {
+   "scene": "warm",
+   "chars": 24,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
+   "chars": 25,
+   "max": 60
+  }
+ ]
+}

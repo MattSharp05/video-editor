@@ -1,0 +1,74 @@
+[
+ {
+  "t": 6.878,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into calm",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "calm"
+ },
+ {
+  "t": 10.106,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into crystals",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "crystals"
+ },
+ {
+  "t": 13.69,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into rival",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "rival"
+ },
+ {
+  "t": 16.56,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into excited",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "excited"
+ },
+ {
+  "t": 18.426,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into spread",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "spread"
+ },
+ {
+  "t": 22.447,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into flare",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "flare"
+ },
+ {
+  "t": 24.96,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into dwarfs",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "dwarfs"
+ },
+ {
+  "t": 29.338,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into warm",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "warm"
+ },
+ {
+  "t": 33.36,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ }
+]
