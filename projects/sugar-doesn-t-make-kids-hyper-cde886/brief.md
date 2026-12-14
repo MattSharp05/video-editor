@@ -103,3 +103,7 @@ and §8 (3: self-check, 4: cover); video-script references/hook-types.md#the-fra
   - Caption keyword colours removed (one accent per scene: the picture's/headline's).
 - Render 3 (1390 f, 46.33 s): qa 18 pass / 6 warn / 0 fail; visual_check 6/6; -14.2 LUFS, -2.2 dBTP, 24.4 MB; proxy
   9.7 MB (-14.2 LUFS, -1.7 dBTP). Cover 3.0 s. Stills, final-sheet, mute sheets remade.
+- 2026-12-14 delivered: render checkpoint posted (v1, git 49cabf2, 46.3 s, -14.2 LUFS / -2.2 dBTP, qa-render 21 pass
+  6 warn 0 fail, visual score 12/14 after r1 8/14), cover at 3.0 s, caption.md, hashtags mythbusting, parenting,
+  psychology, sciencefacts. Scorer r2 said the cup-tip reveal (line 7) is never seen: checked frames 27.0-28.5 s,
+  both cups show the teal cube; it is there. Not queued or posted (Broadcast decides).
