@@ -127,3 +127,14 @@ mechanics); `real-sfx/references/studio-sound.md`; CLAUDE.md SFX rule; this brie
 - Delivered: `renders/final.mp4` 1080x1920 H.264 30 fps, 40.53 s, 1216 frames, 29.2 MB, -14.1 LUFS, -1.7 dBTP;
   `renders/proxy.mp4` 8.3 MB; `renders/cover.jpg` (1.0 s); review stills `film/out/review/` (22, `stills.json`,
   `sheet.jpg`). Not run: determinism, mute test, fresh visual score (left to the main session's judges).
+
+## Delivered v1 (2026-12-14, STEP=all routine session)
+- Render checkpoint posted with `review.passed: true` (Broadcast: approved, next_step null). git e37f2c8. 40.5 s,
+  30 fps, -14.1 LUFS, -1.7 dBTP, 29.2 MB. qa-render 25 pass · 5 warn · 0 fail. Fresh visual score 13/14 passed
+  (highlight 1). Cover 1.0 s. Caption: caption.txt; hashtags reptiles, animalfacts, mythbusting, sciencefacts.
+
+## Outstanding corrections (minor, not fixed in v1)
+- 27.4 s card "Biggest changers, boldest displays" drops "dwarf" (voice and caption keep it).
+- 23.3 s "Redder light" label small (~26 px) and on screen 0.85 s.
+- 21–23 s: two caption accents ("spread", "redder"); keep "redder" only.
+- Listen: l01/l02/l10 at 0.78× atempo; "Chameleons" in l01 voiced without the lexicon respelling.
