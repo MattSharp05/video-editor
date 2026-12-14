@@ -30,8 +30,10 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const ramp = (k: number, d: number = motion.base) => interpolate(k, [0, d], [0, 1], {...clamp, easing: ease});
 export const pop = (k: number, fps: number) => spring({frame: k, fps, config: motion.springPop});
 export const settle = (k: number, fps: number) => spring({frame: k, fps, config: motion.spring});
-/** Frames from the scene's text-in moment (its first frame + a few, inside the wipe; frame 0 already moving). */
-export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? 8 : -4);
+/** Frames from the scene's text-in moment (its first frame + a few, inside the wipe). Scene 1 starts 30 frames in, so
+ *  the hook card is readable at frame 0 while its last words are still settling (frame-0 rules: already moving, the
+ *  card read in under a second; at 8 only the first two words showed, the-missing-dollar 2026-12-14). */
+export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? 30 : -4);
 
 // ───────── text
 export type Size = keyof typeof type;

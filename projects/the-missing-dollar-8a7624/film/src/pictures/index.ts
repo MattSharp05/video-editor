@@ -4,6 +4,7 @@
 // d2 (HTML/SVG in stage coordinates) everywhere else. A picture never sets the camera or changes scenes.
 import type React from 'react';
 import {Flow} from './flow';
+import {Bellhop, Desk, Follow, Ghost, Total, WrongSum} from './dollar';
 
 export type PictureProps = {
   t: number; dur: number; p: number; fps: number;
@@ -15,5 +16,11 @@ export type PictureProps = {
 };
 export type Picture = {d2?: React.FC<PictureProps>; d3?: React.FC<PictureProps>};
 export const PICTURES: Record<string, Picture> = {
-  flow: Flow, // example: a cause sends a stream of particles that fills the effect (replace with the film's own)
+  flow: Flow, // template example (unused by this film)
+  desk: Desk,         // hook: $10 bills into the till, the dashed $1 gap
+  bellhop: Bellhop,   // the $5 change splits: 2 to the pocket, 1 to each friend
+  wrongsum: WrongSum, // 3 x paid $9 -> $27 pile + the bellhop's 2 = $29, one outline short
+  follow: Follow,     // the $27 splits: 25 into the till, 2 into the pocket
+  ghost: Ghost,       // the +2 of the wrong sum are ghost copies of the 2 inside the $27
+  total: Total,       // 25 + 2 + 3 = 30; the outline and $29 dissolve
 };

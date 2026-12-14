@@ -1,33 +1,38 @@
 {
  "version": 1,
- "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "title": "The missing dollar (stand-in words)",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "motion-graphics",
  "brand": null,
- "target_s": 25,
- "tail_s": 1,
+ "target_s": 41,
+ "tail_s": 1.5,
  "captions": [
-  "Why does a [tiny] gear",
-  "make a steep hill feel easy?",
-  "Every push on the pedals",
-  "pulls the [chain] around the teeth of a gear.",
-  "Most people think the bigger gear is easier.",
-  "It's the [opposite:]",
-  "the small gear is easier.",
-  "With half the teeth,",
-  "each push needs about [half] the force.",
-  "You just spin your legs faster,",
-  "and the hill gets [softer.]"
- ],
- "beds": [
-  {
-   "id": "room",
-   "src": "syn:pink",
-   "note": "quiet room tone bed (whole film)",
-   "gain": -30
-  }
+  "Three friends pay $30 for a room.",
+  "One dollar [vanishes.]",
+  "The room costs [25,]",
+  "so the change goes back.",
+  "The bellhop [keeps] 2",
+  "and gives each friend a dollar.",
+  "So they paid [27.|second]",
+  "Plus the bellhop's 2 makes [29.|problem]",
+  "Pause and guess.",
+  "Where did the last dollar go?",
+  "[Nowhere.]",
+  "Follow the $27.",
+  "25 is in the hotel till.",
+  "2 are with the bellhop.",
+  "So the bellhop's 2",
+  "is [already] in the 27.",
+  "Adding it again",
+  "counts it [twice.]",
+  "The other 3",
+  "are back with the friends.",
+  "25 plus 2 plus 3",
+  "is [30.]",
+  "No dollar vanished.",
+  "29 was never a [real] total."
  ],
  "scenes": [
   {
@@ -35,146 +40,367 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why tiny gears make hills easy",
-    "highlight": "tiny gears",
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "signal"
-    }
+    "headline": "Where did one dollar go?",
+    "highlight": "one dollar",
+    "picture": "desk"
    },
-   "sfx": [
+   "cues": [
     {
-     "id": "tick",
-     "src": "pop-soft.flac",
-     "word": "tiny",
-     "note": "the gear lands",
-     "at": 1.354
+     "id": "vanish",
+     "word": "vanishes",
+     "what": "the dashed $1 outline on the counter pulses: the riddle's gap",
+     "at": 3.42
     }
    ],
    "window": [
     0,
-    4.721
+    4.043
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
-   "from": {
-    "word": "Every push"
-   },
-   "camera": "pan-left",
-   "props": {
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "paper"
-    },
-    "spin": 30,
-    "labels": [
-     {
-      "text": "chain",
-      "point": [
-       0.9,
-       0,
-       0.1
-      ],
-      "word": "chain",
-      "at": 7.493
-     },
-     {
-      "text": "teeth",
-      "point": [
-       -0.6,
-       0.6,
-       0.1
-      ],
-      "word": "teeth",
-      "at": 8.647
-     }
-    ]
-   },
-   "window": [
-    4.721,
-    10.475
-   ]
-  },
-  {
-   "id": "myth",
-   "family": "comparison",
-   "from": {
-    "word": "Most people"
-   },
-   "camera": "push",
-   "props": {
-    "headline": "Which gear is easier?",
-    "left": {
-     "label": "Bigger gear",
-     "word": "bigger",
-     "at": 12.094
-    },
-    "right": {
-     "label": "Smaller gear",
-     "word": "small",
-     "at": 15.391
-    },
-    "verdict": {
-     "word": "opposite",
-     "at": 14.622
-    }
-   },
-   "sfx": [
-    {
-     "id": "stamp",
-     "src": "rubber-stamp.flac",
-     "word": "opposite",
-     "note": "the myth is struck",
-     "at": 14.622
-    }
-   ],
-   "window": [
-    10.475,
-    17.219
-   ]
-  },
-  {
-   "id": "force",
+   "id": "room",
    "family": "number",
    "from": {
-    "word": "With half"
-   },
-   "camera": "push",
-   "props": {
-    "headline": "Half the teeth, half the force",
-    "num": {
-     "text": "50%",
-     "value": 50,
-     "claim": "C01",
-     "key": true,
-     "word": "half",
-     "nth": 2,
-     "at": 20.456
-    },
-    "label": "force per push"
-   },
-   "window": [
-    17.219,
-    21.9
-   ]
-  },
-  {
-   "id": "end",
-   "family": "signoff",
-   "from": {
-    "word": "You just"
+    "word": "The room"
    },
    "camera": "still",
    "props": {
-    "line": "Spin faster, push softer"
+    "headline": "The room costs less",
+    "num": {
+     "text": "$25",
+     "value": 25,
+     "claim": "F02",
+     "word": "25",
+     "at": 5.123
+    },
+    "label": "room",
+    "compare": {
+     "label": "paid",
+     "num": {
+      "text": "$30",
+      "value": 30,
+      "claim": "F01",
+      "word": "room",
+      "at": 4.457
+     }
+    }
    },
    "window": [
-    21.9,
-    27.233
+    4.043,
+    7.493
+   ]
+  },
+  {
+   "id": "bellhop",
+   "family": "mechanism",
+   "from": {
+    "word": "The bellhop keeps"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "The change splits",
+    "picture": "bellhop",
+    "labels": [
+     {
+      "text": "bellhop",
+      "x": 0.25,
+      "y": 0.92,
+      "word": "bellhop",
+      "at": 7.907
+     },
+     {
+      "text": "friends",
+      "x": 0.72,
+      "y": 0.92,
+      "word": "friend",
+      "at": 9.907
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "keep",
+     "word": "keeps",
+     "what": "two $1 bills slide into the bellhop's pocket",
+     "at": 8.24
+    },
+    {
+     "id": "give",
+     "word": "gives",
+     "what": "three $1 bills hop one each to the friends",
+     "at": 9.24
+    }
+   ],
+   "window": [
+    7.493,
+    11.197
+   ]
+  },
+  {
+   "id": "sum",
+   "family": "mechanism",
+   "from": {
+    "word": "So they paid"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "The riddle's sum",
+    "picture": "wrongsum"
+   },
+   "cues": [
+    {
+     "id": "paid",
+     "word": "27",
+     "what": "the three 'paid $9' rows merge into the $27 pile",
+     "at": 12.277
+    },
+    {
+     "id": "plus",
+     "word": "Plus",
+     "what": "the bellhop's two $1 bills slide in beside the pile",
+     "at": 12.83
+    },
+    {
+     "id": "total",
+     "word": "29",
+     "what": "the running total stops at $29, one dashed outline short",
+     "at": 14.497
+    }
+   ],
+   "window": [
+    11.197,
+    15.12
+   ]
+  },
+  {
+   "id": "guess",
+   "family": "number",
+   "from": {
+    "word": "Pause"
+   },
+   "camera": "still",
+   "hold": true,
+   "props": {
+    "headline": "Pause and guess",
+    "num": {
+     "text": "$29",
+     "value": 29,
+     "claim": "F04",
+     "word": "guess",
+     "at": 15.867
+    },
+    "label": "the riddle's sum",
+    "compare": {
+     "label": "paid",
+     "num": {
+      "text": "$30",
+      "value": 30,
+      "claim": "F01",
+      "word": "last",
+      "at": 17.42
+     }
+    }
+   },
+   "window": [
+    15.12,
+    19.71
+   ]
+  },
+  {
+   "id": "follow",
+   "family": "mechanism",
+   "from": {
+    "word": "Nowhere."
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Follow the money",
+    "picture": "follow",
+    "labels": [
+     {
+      "text": "hotel till",
+      "x": 0.23,
+      "y": 0.93,
+      "word": "hotel",
+      "at": 23.047
+     },
+     {
+      "text": "bellhop",
+      "x": 0.73,
+      "y": 0.93,
+      "word": "bellhop",
+      "at": 25.267
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "lift",
+     "word": "Follow",
+     "what": "the $27 pile lifts and glows",
+     "at": 20.343
+    },
+    {
+     "id": "till",
+     "word": "25",
+     "what": "25 bills fly into the hotel till",
+     "at": 21.713
+    },
+    {
+     "id": "bell",
+     "word": "2 are",
+     "what": "the last two bills turn amber and fly into the bellhop's pocket; a $27 bracket draws over both",
+     "at": 23.933
+    }
+   ],
+   "window": [
+    19.71,
+    25.89
+   ]
+  },
+  {
+   "id": "ghost",
+   "family": "mechanism",
+   "from": {
+    "word": "So the bellhop's"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Counted twice",
+    "picture": "ghost",
+    "labels": [
+     {
+      "text": "ghost copy",
+      "x": 0.47,
+      "y": 0.92,
+      "word": "again",
+      "at": 29.857
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "inside",
+     "word": "already",
+     "what": "the bellhop's two bills inside the $27 glow",
+     "at": 27.637
+    },
+    {
+     "id": "link",
+     "word": "Adding",
+     "what": "the +2 bills of the wrong sum turn to ghosts; dotted lines link each to its original",
+     "at": 29.19
+    },
+    {
+     "id": "twice",
+     "word": "twice",
+     "what": "the ghosts fade; the $29 dims",
+     "at": 30.857
+    }
+   ],
+   "window": [
+    25.89,
+    31.48
+   ]
+  },
+  {
+   "id": "total",
+   "family": "mechanism",
+   "from": {
+    "word": "The other"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Where all of it is",
+    "picture": "total",
+    "labels": [
+     {
+      "text": "friends",
+      "x": 0.45,
+      "y": 0.99,
+      "word": "friends",
+      "at": 33.893
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "friends",
+     "word": "other",
+     "what": "the friends' three $1 bills light up",
+     "at": 31.893
+    },
+    {
+     "id": "a25",
+     "word": "25",
+     "what": "the $25 chip lights; the friends' bills fly up into the row",
+     "at": 34.597
+    },
+    {
+     "id": "a2",
+     "word": "plus",
+     "nth": 1,
+     "what": "the $2 chip lights",
+     "at": 34.93
+    },
+    {
+     "id": "a3",
+     "word": "plus",
+     "nth": 2,
+     "what": "the $3 chip lights",
+     "at": 35.597
+    },
+    {
+     "id": "a30",
+     "word": "30",
+     "what": "the total lands on $30; the dashed outline dissolves with the $29 tag",
+     "at": 36.597
+    }
+   ],
+   "window": [
+    31.48,
+    37.22
+   ]
+  },
+  {
+   "id": "verdict",
+   "family": "comparison",
+   "from": {
+    "word": "No dollar"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "No dollar vanished",
+    "left": {
+     "label": "Paid plus kept",
+     "num": {
+      "text": "$29",
+      "claim": "F04",
+      "word": "29",
+      "at": 38.52
+     },
+     "word": "29",
+     "at": 38.52
+    },
+    "right": {
+     "label": "Where it is",
+     "num": {
+      "text": "$30",
+      "claim": "F07",
+      "word": "real",
+      "at": 39.853
+     },
+     "word": "real",
+     "at": 39.853
+    },
+    "verdict": {
+     "word": "never",
+     "at": 39.187
+    }
+   },
+   "window": [
+    37.22,
+    41.97
    ]
   }
  ]
