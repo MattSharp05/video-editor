@@ -1,14 +1,11 @@
-{"scores": {"frame0": 2, "safe_area": 1, "contrast": 2, "tokens": 1, "highlight": 1, "script": 1, "facts": 2},
- "total": 10, "passed": false,
- "notes": [
-  "s01 (t 0.00): good frame 0 - the wave is already surging with flying droplets, wagon and walkers in its path, one readable caption line, no title card.",
-  "s02/s03 (t 1.50-2.40) and s21-s23 (t 39.07-42.27): the headline cards are left-aligned and wider than everything else. Their left edge sits at about x=48 of 1080, past the ~70 px gutter every caption and number card keeps. The card also overlaps the caption pill above it with only ~60 px between them.",
-  "s21-s23 (t 39.07-42.27): the payoff card wraps as 'A WEAK TANK. A COLD / TRAP.', leaving the key word alone on line 2. The hook card wraps 'MOLASSES FLOOD, / BOSTON'. Break the payoff card as 'A WEAK TANK. / A COLD TRAP.'",
-  "tokens: there are three different text-box styles. Captions are centred pills sized to their text, number cards (s10, s18) are centred glass panels, and headline cards (s02, s21) are flush-left wide boxes in larger white type. The headline cards look hand-styled next to the other two.",
-  "s18 (t 32.47): two accents at once - the caption's 'thicker.' and the card's '3x' are both orange. Keep the accent on the 3x card and leave the caption word white, as the toll scene does (s10: only '21' is orange).",
-  "s08/s09 (t 15.53-15.93): the line on screen is 'and caught people and horses.', but neither still shows a person or a horse. They show the wave, the girders and an empty street. The 'people' cut is at 16.06, after the word is already on screen. Move the cut earlier or put figures and the wagon in this shot.",
-  "s06/s07 (t 11.87-12.20): 'On a mild January day' plays over snowbanks along the street, which works against 'mild'. The script asked for mild noon cues (light coats, laundry, a JANUARY calendar), and none of them appear.",
-  "s14/s15 and s19/s20 (t 24.97-35.33): 'After dark' scenes still have a grey daytime sky. Only the lantern glow says night, so the cold change the viewer has to see is weak. In s19 the trapped figures are side-on with faces showing, while the script says 'from behind, no face'.",
-  "s04/s05 (t 6.30-7.60): the tank reads as wooden staves with a flat brown cone, not a riveted steel tank. This is minor, but 'walls too thin' depends on it looking like metal plate.",
-  "facts OK: '21 lives lost' (s10) matches the voice's 'Twenty-one' and F12. '3x thicker' (s18) matches 'three times' and F32. The caption '1919' matches the voice. No source or year appears on any card."
- ]}
+{"frame0":1,"safe_area":1,"contrast":2,"tokens":2,"highlight":1,"script":1,"facts":1,"total":9,"passed":false,"notes":[
+"s_0: wave moving and caption readable, but the hook card MOLASSES FLOOD, BOSTON is not on screen at t=0 (arrives ~0.5 s); the splash drops are hard glossy ellipsoids that read as coffee beans or jellybeans, not liquid molasses (also 1.5, 2.4, 15.53).",
+"s_1.5/2.4: hook card (y~1065-1300) sits right on the horse and wagon, hiding the one horse the wave is about to catch; the card is translucent, so the busy wave shows through behind BOSTON.",
+"s_7.6 -> s_11.87: no still shows 'Engineers later found its walls too thin' (tank at 7.6 is whole and dark, with no thin or failing wall), and 12.2 is a calm street while the line goes to 'the tank burst open'. The burst is never shown before the payoff.",
+"s_15.53/15.93: 'crushed buildings' isn't shown (wave rolls behind an intact trestle and brick block); the people walk calmly in front of it, not caught. At 15.93 the woman's head is cut by the bottom edge, under the Reels UI area.",
+"s_18.67/19.3: black curved strips float in the sky above the toll card with nothing to explain them (frozen debris or tank hoops?); they read as a render glitch. The toll card itself is clean and readable: orange 21, white 'lives lost'.",
+"s_25.8: thermometer red column stops ABOVE the orange freezing tick, so the picture says above freezing while the caption says 'dropped below freezing'. Also no still covers 'The molasses grew much thicker' (~27-29 s).",
+"s_29.6/30.6: lab beakers have no cue for which one is chilled (no frost, label or colour); the drip on the left is a string of beads, not a stream. s_32.47: right beaker is cropped at the frame edge and its rod runs up behind the caption pill.",
+"s_32.47: card '3x thicker' drops the 'can get' / 'about' hedge of F32 that the voice keeps ('can get 3 times thicker'), so it reads as a flat measured fact. The 21 card matches F12.",
+"Highlight: accents are inconsistent. The caption key word is orange only in some scenes (molasses 2.4, trap 42.27), most scenes have none (6.3, 11.87, 15.53, 21.x, 34.6), and the payoff card has no accent while the caption highlights 'trap' beside it.",
+"Tokens/contrast OK: one sans face, matching dark rounded pills and cards, one orange accent; every caption is readable at phone size (unspoken karaoke words in grey still pass). Payoff 39.07-42.27 shows the split tank and the flooded street clearly."]}
