@@ -1,0 +1,6 @@
+{
+ "kilometers": {"say": "kilometers", "note": "American 'kih-LAH-mih-ters' or 'KILL-oh-mee-ters' both fine; keep it the same in every line"},
+ "km/h": {"say": "kilometers an hour", "note": "cards and the post caption only; the spoken text already says 'kilometers an hour' in words"},
+ "zig-zag": {"say": "zig-zag", "note": "one word, two beats; check the voice doesn't spell the hyphen"},
+ "zig-zags": {"say": "zig-zags", "note": "as zig-zag"}
+}

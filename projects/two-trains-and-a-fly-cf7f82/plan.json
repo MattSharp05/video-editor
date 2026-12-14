@@ -1,0 +1,36 @@
+{
+ "structure": "question-investigation-mechanism",
+ "structure_why": "the slot's structure, and the facts carry it: the question is the hook (how far does the fly go?), the investigation rules out one approach (adding every zig-zag: an endless sum) and names the part to watch (the gap between the trains), the mechanism is the closing speed -> one hour -> seventy-five kilometers",
+ "objective": "After watching, the viewer can explain why the fly flies seventy-five kilometers: the trains close the hundred-kilometer gap at a hundred kilometers an hour, so they meet in one hour, and the fly flies that whole hour at seventy-five.",
+ "misconception": "none",
+ "misconception_note": "the structure makes the myth line optional; the trap ('add up every zig-zag') is the one candidate line (5), ruled out in line 6 ('the zig-zags never end') as the planner asked: only the zig-zag sum is ruled out before the shortcut. The video never calls the sum wrong (it also gives 75, F08: shown, and in the post caption)",
+ "chain": [
+  {"id": "L1", "link": "both trains close in at once: fifty plus fifty, the gap shrinks a hundred kilometers an hour", "claims": ["F03"]},
+  {"id": "L2", "link": "so the hundred-kilometer gap closes in exactly one hour", "claims": ["F03"]},
+  {"id": "L3", "link": "the fly never stops, so it flies that whole hour at seventy-five, which is seventy-five kilometers", "claims": ["F02", "F04"]}
+ ],
+ "counterfactual": [],
+ "budget": {"seconds": 40, "wpm": 160, "words": 107},
+ "facts": [
+  {"claim": "F01", "outcome": "SAY", "reason": "the puzzle's setup: distance and train speeds"},
+  {"claim": "F02", "outcome": "SAY", "reason": "the fly's speed and its back-and-forth; link three"},
+  {"claim": "F03", "outcome": "SAY", "reason": "links one and two: closing speed and the one-hour meeting"},
+  {"claim": "F04", "outcome": "SAY", "reason": "the payoff: seventy-five kilometers"},
+  {"claim": "F05", "outcome": "SAY", "reason": "the candidate line: the first zig-zag is sixty kilometers"},
+  {"claim": "F06", "outcome": "SHOW", "reason": "the twenty-kilometer gap after leg one is drawn as the trains' new spacing while the zig-zag trail shrinks; not said (density)"},
+  {"claim": "F07", "outcome": "SAY", "reason": "the candidate line: each zig-zag shorter, twelve after sixty, without end; why the sum is ruled out as a method"},
+  {"claim": "F08", "outcome": "LABEL", "via": "show", "reason": "honesty: the zig-zag sum isn't wrong, only endless. During the payoff a running total along the zig-zag trail ticks 60 -> 72 -> 74.4 -> 75 and lands on the same 75; also in the post caption"},
+  {"claim": "F09", "outcome": "SHOW", "reason": "the trains meet at the 50 km mark of a distance ruler under the track at the end of line 8; not said"}
+ ],
+ "show": [
+  "Frame 0: two trains on one straight track across a landscape, already rolling toward each other; a fly already zipping off the front of the left train, leaving a thin bright trail line. Card HOW FAR DOES THE FLY GO?",
+  "Line 2-3: a distance ruler under the track reads 100 km; small speed tags 50 km/h on each train and 75 km/h by the fly (cards in km/h are fine; the voice says the words).",
+  "Line 5 (candidate): the fly's trail draws as a zig-zag; leg one labels 60 km, leg two 12 km, then the legs shrink too small to label as the trains close (F05, F06, F07).",
+  "Line 6-8 (mechanism): the fly and its trail dim; the gap between the trains is lit as one bar; it shrinks from both ends, a clock at 0:00 runs to 1:00 as the bar reaches zero at the ruler's 50 km mark (F03, F09).",
+  "Line 9-10 (payoff): the fly is lit again; its whole zig-zag trail straightens out into one 75 km line along the ruler; a running sum 60 + 12 + 2.4 + ... ticks to 75 beside it (F04, F08). Card 75 KM."
+ ],
+ "analogies": [],
+ "post_caption": ["F08", "F06", "F09"],
+ "post_caption_note": "F08 (the endless zig-zag sum also lands on 75: 60 + 12 + 2.4 + ... = 75), F06 (the gap is 20 km after leg one), F09 (the trains meet halfway), and the caveat that the puzzle's fly is idealised (turns instantly, never slows).",
+ "check_question": "Why don't you need to add up the zig-zags to know how far the fly flies?"
+}

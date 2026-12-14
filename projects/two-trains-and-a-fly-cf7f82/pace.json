@@ -1,0 +1,132 @@
+{
+ "target_s": 40,
+ "structure": "question-investigation-mechanism",
+ "avatar": false,
+ "explainer": true,
+ "lines": [
+  {
+   "id": "1",
+   "text": "Two trains, one fly. Guess how far the fly travels.",
+   "caption": "Two trains, one fly. Guess how far the fly travels.",
+   "ideas": 1,
+   "role": "hook",
+   "claims": [
+    "F01",
+    "F02"
+   ],
+   "card": "HOW FAR DOES THE FLY GO?"
+  },
+  {
+   "id": "2",
+   "text": "The trains start a hundred kilometers apart, each going fifty an hour.",
+   "caption": "The trains start 100 kilometers apart, each going 50 an hour.",
+   "ideas": 2,
+   "role": "hook",
+   "claims": [
+    "F01"
+   ],
+   "card": "50 km/h · 50 km/h"
+  },
+  {
+   "id": "3",
+   "text": "The fly zips back and forth at seventy-five an hour. It stops when the trains meet.",
+   "caption": "The fly zips back and forth at 75 an hour. It stops when the trains meet.",
+   "ideas": 2,
+   "role": "hook",
+   "claims": [
+    "F02"
+   ],
+   "card": "75 km/h"
+  },
+  {
+   "id": "4",
+   "text": "Pause and guess.",
+   "caption": "Pause and guess.",
+   "ideas": 0,
+   "role": "rest",
+   "claims": [],
+   "card": "HOW FAR?"
+  },
+  {
+   "id": "5",
+   "text": "You could add up every zig-zag: sixty kilometers, then twelve, then less.",
+   "caption": "You could add up every zig-zag: 60 kilometers, then 12, then less.",
+   "ideas": 2,
+   "role": "candidate",
+   "claims": [
+    "F05",
+    "F07"
+   ]
+  },
+  {
+   "id": "6",
+   "text": "But the zig-zags never end. So watch the gap instead.",
+   "caption": "But the zig-zags never end. So watch the gap instead.",
+   "ideas": 1,
+   "role": "parts",
+   "claims": [
+    "F07"
+   ]
+  },
+  {
+   "id": "7",
+   "text": "Both trains close in. Fifty plus fifty is a hundred kilometers an hour.",
+   "caption": "Both trains close in. 50 plus 50 is 100 kilometers an hour.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F01",
+    "F03"
+   ],
+   "link": "L1",
+   "card": "50 + 50 = 100 km/h"
+  },
+  {
+   "id": "8",
+   "text": "So the trains meet in exactly one hour.",
+   "caption": "So the trains meet in exactly one hour.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F03"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "9",
+   "text": "And the fly keeps going that whole hour, at seventy-five an hour.",
+   "caption": "And the fly keeps going that whole hour, at 75 an hour.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F02",
+    "F04"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "10",
+   "text": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+   "caption": "So the fly travels 75 kilometers. No zig-zags needed.",
+   "ideas": 1,
+   "role": "payoff",
+   "claims": [
+    "F04"
+   ],
+   "card": "75 KM"
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "10"
+  },
+  {
+   "kind": "mid",
+   "opens": "6",
+   "closes": "8",
+   "question": "Why watch the gap instead of the fly?"
+  }
+ ]
+}

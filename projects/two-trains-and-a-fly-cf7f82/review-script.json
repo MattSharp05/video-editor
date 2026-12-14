@@ -1,0 +1,6 @@
+[
+  {"line": "8", "rule": "chain", "severity": "minor",
+   "fix": "L2 relies on the viewer recalling 'a hundred kilometers apart' from line 2 (20 s earlier); the picture carries it (the gap bar sits on the 100 km ruler and the clock runs to 1:00), so it holds. If the voice needs it: 'So the hundred kilometers close in exactly one hour.'"},
+  {"line": "6", "rule": "simplification", "severity": "minor",
+   "fix": "'the zig-zags never end' is true only of the puzzle's idealised fly (F07 caveat); fine inside a puzzle, and the caption says the fly is idealised. The video never says the endless sum can't be done, and line 10's picture shows it landing on 75 (F08): keep it that way"}
+]

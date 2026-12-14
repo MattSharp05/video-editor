@@ -2,68 +2,191 @@
  "topic": "The two trains and a fly puzzle: how far the fly flies before the trains meet",
  "researched": "script-stage subagent, 2026-12-14. No researcher subagent could be spawned in this session (no Agent tool), so the session researched itself: the classic puzzle's wording and solution were read at Wolfram MathWorld ('Two Trains Puzzle', fetched 2026-12-14) and every leg of the zig-zag was computed with python3. The puzzle is hypothetical: its numbers are premises, not measurements.",
  "questions": [
-  {"id": "Q1", "question": "What does the puzzle state: distance, train speeds, fly speed, when it ends?", "answer": ["F01", "F02"]},
-  {"id": "Q2", "question": "When do the trains meet, and why (closing speed)?", "answer": ["F03"]},
-  {"id": "Q3", "question": "How far does the fly fly in total?", "answer": ["F04"]},
-  {"id": "Q4", "question": "What do the zig-zags look like: how long is the first leg and how fast do they shrink?", "answer": ["F05", "F06", "F07"]},
-  {"id": "Q5", "question": "Does adding up every zig-zag give the same answer (block: 'endless legs means an endless distance')?", "answer": ["F08"]},
-  {"id": "Q6", "question": "Where do the trains meet?", "answer": ["F09"]},
-  {"id": "Q7", "question": "Did John von Neumann really sum the series in his head when asked this?", "answer": "not found"}
+  {
+   "id": "Q1",
+   "question": "What does the puzzle state: distance, train speeds, fly speed, when it ends?",
+   "answer": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "When do the trains meet, and why (closing speed)?",
+   "answer": [
+    "F03"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How far does the fly fly in total?",
+   "answer": [
+    "F04"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "What do the zig-zags look like: how long is the first leg and how fast do they shrink?",
+   "answer": [
+    "F05",
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "Does adding up every zig-zag give the same answer (block: 'endless legs means an endless distance')?",
+   "answer": [
+    "F08"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Where do the trains meet?",
+   "answer": [
+    "F09"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Did John von Neumann really sum the series in his head when asked this?",
+   "answer": "not found"
+  }
  ],
  "claims": [
-  {"id": "F01", "claim": "In the puzzle, two trains start one hundred kilometers apart and head toward each other at fifty kilometers an hour each.",
+  {
+   "id": "F01",
+   "claim": "In the puzzle, two trains start one hundred kilometers apart and head toward each other at fifty kilometers an hour each.",
    "quote": "Two trains are on the same track a distance 100 km apart heading towards one another, each at a speed of 50 km/h.",
    "source": "Eric W. Weisstein, 'Two Trains Puzzle', Wolfram MathWorld, https://mathworld.wolfram.com/TwoTrainsPuzzle.html",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "a puzzle's premise, not a real event; present it as the puzzle", "verification": "primary", "approved": true},
-  {"id": "F02", "claim": "A fly flies back and forth between the trains at seventy-five kilometers an hour until they meet.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "a puzzle's premise, not a real event; present it as the puzzle",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "A fly flies back and forth between the trains at seventy-five kilometers an hour until they meet.",
    "quote": "A fly starting out at the front of one train, flies towards the other at a speed of 75 km/h. Upon reaching the other train, the fly turns around and continues towards the first train.",
    "source": "Eric W. Weisstein, 'Two Trains Puzzle', Wolfram MathWorld, https://mathworld.wolfram.com/TwoTrainsPuzzle.html",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "an idealised fly: it turns around instantly and never slows", "verification": "primary", "approved": true},
-  {"id": "F03", "claim": "Together the trains close the gap at one hundred kilometers an hour, so the hundred-kilometer gap closes in exactly one hour.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "an idealised fly: it turns around instantly and never slows",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "Together the trains close the gap at one hundred kilometers an hour, so the hundred-kilometer gap closes in exactly one hour.",
    "quote": "Now, the trains take one hour to collide (their relative speed is 100 km/h and they are 100 km apart initially).",
    "source": "Eric W. Weisstein, 'Two Trains Puzzle', Wolfram MathWorld, https://mathworld.wolfram.com/TwoTrainsPuzzle.html; arithmetic 50 + 50 = 100, 100 / 100 = 1 checked with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "none", "verification": "primary", "approved": true},
-  {"id": "F04", "claim": "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers.",
    "quote": "Since the fly is flying at 75 km/h, it must therefore travel 75 km in the hour's time.",
    "source": "Eric W. Weisstein, 'Two Trains Puzzle', Wolfram MathWorld, https://mathworld.wolfram.com/TwoTrainsPuzzle.html; 75 x 1 = 75 checked with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "none", "verification": "primary", "approved": true},
-  {"id": "F05", "claim": "On its first leg the fly and the oncoming train close at one hundred twenty-five kilometers an hour, so they meet after 0.8 hours, and the fly has flown sixty kilometers.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "On its first leg the fly and the oncoming train close at one hundred twenty-five kilometers an hour, so they meet after 0.8 hours, and the fly has flown sixty kilometers.",
    "quote": "derivation: closing speed 75 + 50 = 125 km/h; time 100 / 125 = 0.8 h; fly distance 75 x 0.8 = 60 km",
    "source": "Derivation from F01 and F02, computed with python3 (MathWorld describes this 'brute force method' of solving each traversal)",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "none", "verification": "primary", "approved": true},
-  {"id": "F06", "claim": "When the fly reaches the second train, the trains are twenty kilometers apart.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "When the fly reaches the second train, the trains are twenty kilometers apart.",
    "quote": "derivation: 100 - 0.8 x 100 = 20 km",
    "source": "Derivation from F03 and F05, computed with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "none", "verification": "primary", "approved": true},
-  {"id": "F07", "claim": "Each zig-zag is one fifth of the one before: sixty kilometers, then twelve, then 2.4, and so on without end.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "Each zig-zag is one fifth of the one before: sixty kilometers, then twelve, then 2.4, and so on without end.",
    "quote": "derivation: 20 / 100 = 0.2 = 1/5; legs 60, 12, 2.4, 0.48, 0.096 km (python3); the gap never reaches zero after a finite number of legs",
    "source": "Derivation from F05 and F06, computed with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "endless only in the idealised puzzle (a point-sized fly that turns instantly)", "verification": "primary", "approved": true},
-  {"id": "F08", "claim": "Adding up every zig-zag, sixty plus twelve plus 2.4 and so on, also gives seventy-five kilometers.",
-   "quote": "Continuing, the total distance traveled by the fly is given by summing the series (derivation: 60 / (1 - 0.2) = 75; partial sums 60, 72, 74.4, 74.88)",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "endless only in the idealised puzzle (a point-sized fly that turns instantly)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "Adding up every zig-zag, sixty plus twelve plus 2.4 and so on, also gives seventy-five kilometers.",
+   "quote": "Continuing, the total distance traveled by the fly is given by summing the series (derivation: legs 60 + 12 + 2.4 + ...; 60 / (1 - 0.2) = 75; partial sums 60, 72, 74.4, 74.88)",
    "source": "Eric W. Weisstein, 'Two Trains Puzzle', Wolfram MathWorld, https://mathworld.wolfram.com/TwoTrainsPuzzle.html; geometric series computed with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "the series itself is an equation image on the page; its sum was computed here", "verification": "primary", "approved": true},
-  {"id": "F09", "claim": "In the hour, each train travels fifty kilometers, so they meet halfway.",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the series itself is an equation image on the page; its sum was computed here",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "In the hour, each train travels fifty kilometers, so they meet halfway.",
    "quote": "derivation: 50 km/h x 1 h = 50 km each; 50 + 50 = 100",
    "source": "Derivation from F01 and F03, computed with python3",
-   "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-   "caveat": "none", "verification": "primary", "approved": true}
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  }
  ],
  "misconceptions": [
-  {"belief": "You have to add up every zig-zag, and there are endless zig-zags, so it can't be worked out.", "where_seen": "the puzzle's own trap (MathWorld: the 'brute force method')", "verdict": "false: the trip time alone gives 75 km (F03, F04), and the endless sum also comes to 75 (F08)"},
-  {"belief": "Endless zig-zags means the fly flies an endless distance.", "where_seen": "a common guess with infinite series", "verdict": "false: each leg is a fifth of the last, so the total stops at 75 km (F07, F08)"}
+  {
+   "belief": "You have to add up every zig-zag, and there are endless zig-zags, so it can't be worked out.",
+   "where_seen": "the puzzle's own trap (MathWorld: the 'brute force method')",
+   "verdict": "false: the trip time alone gives 75 km (F03, F04), and the endless sum also comes to 75 (F08)"
+  },
+  {
+   "belief": "Endless zig-zags means the fly flies an endless distance.",
+   "where_seen": "a common guess with infinite series",
+   "verdict": "false: each leg is a fifth of the last, so the total stops at 75 km (F07, F08)"
+  }
  ],
  "excluded": [
-  {"item": "John von Neumann summed the series in his head when asked (MathWorld: 'is reputed to have')", "reason": "folklore: MathWorld itself says 'reputed', and it was told of a fly and two bicycles; not verified, so left out of the video and caption"},
-  {"item": "The fly is squashed when the trains collide", "reason": "MathWorld's wording; off the chain and a grim note for the tone; the video says the trains 'meet'"},
-  {"item": "A real fly's top speed or turning time", "reason": "the puzzle is idealised; a real-world aside would need its own sources and isn't on the chain"}
+  {
+   "item": "John von Neumann summed the series in his head when asked (MathWorld: 'is reputed to have')",
+   "reason": "folklore: MathWorld itself says 'reputed', and it was told of a fly and two bicycles; not verified, so left out of the video and caption"
+  },
+  {
+   "item": "The fly is squashed when the trains collide",
+   "reason": "MathWorld's wording; off the chain and a grim note for the tone; the video says the trains 'meet'"
+  },
+  {
+   "item": "A real fly's top speed or turning time",
+   "reason": "the puzzle is idealised; a real-world aside would need its own sources and isn't on the chain"
+  }
  ]
 }

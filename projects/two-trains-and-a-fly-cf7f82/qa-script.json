@@ -1,0 +1,194 @@
+{
+ "stage": "script",
+ "summary": {
+  "pass": 25,
+  "warn": 1,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "pace.units",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "10 lines, 10 tagged",
+   "threshold": "every line tags its idea units"
+  },
+  {
+   "id": "hook.firstSentence",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "ends at 1.7s",
+   "threshold": "by 3 s"
+  },
+  {
+   "id": "pace.density",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "peak 3.7/10 s at 4.5s–14.5s, average 2.8",
+   "threshold": "≤ 5 per 10 s (aim ~3)"
+  },
+  {
+   "id": "pace.rest",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "longest stretch without a rest 11.4s (from 3.9s)",
+   "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+  },
+  {
+   "id": "pace.loop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "payoff (line 10) starts at 38.9s = 90%",
+   "threshold": "after 60%, ideally the final 30%"
+  },
+  {
+   "id": "pace.midLoop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "1 smaller loop(s)",
+   "threshold": "a smaller question opens in the middle third"
+  },
+  {
+   "id": "timing.total",
+   "category": "timing",
+   "status": "pass",
+   "measured": "estimated length 43.2s",
+   "threshold": "40 s ± 15%"
+  },
+  {
+   "id": "order.structure",
+   "category": "script",
+   "status": "pass",
+   "measured": "question-investigation-mechanism",
+   "threshold": "an id from structures.json"
+  },
+  {
+   "id": "order.roles",
+   "category": "script",
+   "status": "pass",
+   "measured": "10 lines, in order",
+   "threshold": "hook → misconception → parts → mechanism → evidence → limit → payoff → signoff (relaxed: candidates)"
+  },
+  {
+   "id": "order.required",
+   "category": "script",
+   "status": "warn",
+   "measured": "missing evidence, limit",
+   "threshold": "hook, mechanism, payoff required; parts, evidence, limit expected",
+   "note": "a limit or objection is where fairness goes; evidence is one sourced number or case"
+  },
+  {
+   "id": "order.myth",
+   "category": "script",
+   "status": "pass",
+   "measured": "named 0 time(s), 1 candidate(s)",
+   "threshold": "the misconception named once, in the first third"
+  },
+  {
+   "id": "order.links",
+   "category": "script",
+   "status": "pass",
+   "measured": "3 links, 3 explained",
+   "threshold": "mechanism lines walk the chain in order, one link per line"
+  },
+  {
+   "id": "spoken.form",
+   "category": "script",
+   "status": "pass",
+   "measured": "10 lines",
+   "threshold": "spoken text says numbers in words, no symbols or abbreviations (a lexicon word is allowed)"
+  },
+  {
+   "id": "caption.match",
+   "category": "script",
+   "status": "pass",
+   "measured": "10 captions, 0 differ from the voice",
+   "threshold": "caption = the spoken words; digits allowed for numbers"
+  },
+  {
+   "id": "ear.sentences",
+   "category": "script",
+   "status": "pass",
+   "measured": "longest sentence 12 spoken words",
+   "threshold": "≤ 20 words (hard), ≤ 12 (soft)"
+  },
+  {
+   "id": "ear.pronouns",
+   "category": "script",
+   "status": "pass",
+   "measured": "0 lines opening on a pronoun",
+   "threshold": "a pronoun points to the sentence just before (heuristic)"
+  },
+  {
+   "id": "facts.research",
+   "category": "facts",
+   "status": "pass",
+   "measured": "9 claims, 3 excluded, 7 questions",
+   "threshold": "every claim: quote, source, source type, access date, confidence, caveat, verification; every exclusion a reason"
+  },
+  {
+   "id": "facts.claims",
+   "category": "facts",
+   "status": "pass",
+   "measured": "29 numbers, 0 problems",
+   "threshold": "every spoken, caption and card number is in a cited, approved claim's claim or quote"
+  },
+  {
+   "id": "facts.cited",
+   "category": "facts",
+   "status": "pass",
+   "measured": "0 factual lines without claim ids",
+   "threshold": "misconception, mechanism and evidence lines cite claim ids"
+  },
+  {
+   "id": "plan.schema",
+   "category": "script",
+   "status": "pass",
+   "measured": "3-link chain, budget 107 words",
+   "threshold": "objective, misconception, 3–6 linked claims, budget = seconds × 160 ÷ 60, structure"
+  },
+  {
+   "id": "plan.facts",
+   "category": "script",
+   "status": "pass",
+   "measured": "9 facts sorted",
+   "threshold": "one outcome per fact; qualifications SAY; SAY cited by a line; CUT nowhere"
+  },
+  {
+   "id": "plan.budget",
+   "category": "script",
+   "status": "pass",
+   "measured": "105 spoken words of 107 budgeted (98%)",
+   "threshold": "≤ 110% of the budget (fail over 130%)"
+  },
+  {
+   "id": "script.readingLevel",
+   "category": "script",
+   "status": "pass",
+   "measured": "grade 2.5, 111 words, 7.4 words/sentence",
+   "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)"
+  },
+  {
+   "id": "script.wordBudget",
+   "category": "script",
+   "status": "pass",
+   "measured": "0 of 10 lines timed",
+   "threshold": "words ≤ seconds × 160 ÷ 60 per line (+10 % warn, more fails)",
+   "note": "10 line(s) without `seconds` or plan.json budget.lines: only the total is checked (plan.budget)"
+  },
+  {
+   "id": "script.absolutes",
+   "category": "script",
+   "status": "pass",
+   "measured": "0 uncited absolutes",
+   "threshold": "only / never / all / always / every / most cite a claim id; \"most people think\" needs one"
+  },
+  {
+   "id": "script.sourceOnScreen",
+   "category": "script",
+   "status": "pass",
+   "measured": "0 source lines on screen",
+   "threshold": "no source or citation on screen (`source:`, `via …`, a parenthetical year or citation, a URL)"
+  }
+ ]
+}

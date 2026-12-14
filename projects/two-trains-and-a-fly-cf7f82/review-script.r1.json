@@ -1,0 +1,10 @@
+[
+  {"line": "3", "rule": "ear", "severity": "major",
+   "fix": "'at seventy-five' has no unit: after 'fifty an hour' in line 2 the ear may hear seventy-five kilometers (a distance), which is the very answer being asked for. Say 'seventy-five an hour', and keep each sentence at 12 words or fewer"},
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "L3 needs the fly's speed as a speed: 'at seventy-five' again lacks 'an hour', so 'seventy-five kilometers' in line 10 reads as a restatement rather than speed x one hour. Say 'at seventy-five an hour'"},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'the fly flies' / 'It flies' is a stumble at speed; 'keeps going' says non-stop in plain words"},
+  {"line": "1", "rule": "ear", "severity": "minor",
+   "fix": "'Guess' in line 1 and 'Pause and guess' in line 4 repeat; acceptable (the planner asked for a guess beat and line 1 is the slot's hook word for word)"}
+]

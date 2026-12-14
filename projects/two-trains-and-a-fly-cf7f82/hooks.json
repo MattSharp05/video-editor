@@ -1,0 +1,153 @@
+{
+ "set": "explainer",
+ "slot_hook": "Two trains, one fly. Guess how far the fly travels.",
+ "slot_hook_note": "H1 keeps the slot's predict-first hook word for word. It survives the facts: it states no number, and the setup it relies on is F01/F02; the answer it asks for is paid off by line 10 (F04). Predict-first's 'reveal within about 2 s' is relaxed by the structure: the guess is asked at 0 s and paused at line 4, and the answer lands with its reason (lines 7-10), not held for watch time: the explanation is the content.",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "predict-first",
+   "spoken": "Two trains, one fly. Guess how far the fly travels.",
+   "card": "HOW FAR DOES THE FLY GO?",
+   "facts": [
+    "In the puzzle, two trains start one hundred kilometers apart and head toward each other (F01)",
+    "A fly flies back and forth between the trains until they meet (F02)"
+   ],
+   "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "contradiction",
+   "spoken": "A fly zig-zags between two trains forever. Yet its trip has an exact length.",
+   "card": "ENDLESS ZIG-ZAGS. EXACT DISTANCE.",
+   "facts": [
+    "In the puzzle, two trains start one hundred kilometers apart and head toward each other (F01)",
+    "Each zig-zag is one fifth of the one before, without end (F07)",
+    "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers (F04)"
+   ],
+   "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 2,
+    "contiguity": 2
+   },
+   "note": "'forever' is true only for the idealised fly (F07 caveat); honesty 1. If picked, line 1 becomes this hook and lines 2-3 stay as the setup."
+  },
+  {
+   "id": "H3",
+   "technique": "counter-intuitive",
+   "spoken": "A fly zig-zags between two trains. To find how far it flies, ignore the zig-zags.",
+   "card": "IGNORE THE ZIG-ZAGS",
+   "facts": [
+    "In the puzzle, two trains start one hundred kilometers apart and head toward each other (F01)",
+    "Together the trains close the gap at one hundred kilometers an hour, so they meet in exactly one hour (F03)",
+    "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers (F04)"
+   ],
+   "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   },
+   "note": "Gives the method away in the hook, which clashes with the planner's 'pause for a guess' and with ruling out the zig-zag sum in line 5-6."
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Low three-quarter view of one straight track across a sunlit grass landscape: two trains, one at each side, already rolling toward each other; a small dark fly (scaled up as a device, ~40 px) already leaving the left train's nose, a thin bright trail line drawn behind it.",
+   "moves": "Only the fly and its trail move fast; the trains creep in. On 'Guess how far' the trail keeps drawing toward the right train.",
+   "card_place": "upper third (y 520-700), centred over the track, clear of the caption band"
+  },
+  {
+   "id": "V2",
+   "approach": "unusual-framing",
+   "frame0": "Straight overhead: the track runs top to bottom of the 9:16 frame through fields, a train entering at each end; the fly's trail is already drawing a line from the top train downward, like a pen on a map.",
+   "moves": "The trail bounces off the bottom train and starts back up: the first zig-zag forms as the hook is spoken.",
+   "card_place": "left of the track, upper third"
+  },
+  {
+   "id": "V3",
+   "approach": "dramatic-zoom",
+   "frame0": "Already mid-push from a wide aerial of the landscape toward the nose of the left train, where the fly is lifting off.",
+   "moves": "The push settles on the fly at about 1.5 s, then the camera holds a slow 1.05-1.10 push.",
+   "card_place": "upper third, appears with the settle"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Trains and fly are the words' subjects, on screen and moving at frame 0; the trail is the distance the viewer is asked to guess.",
+   "risk": "A small fly in a wide set: it must be scaled up and lit, or it reads as a speck."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Overhead makes the trail read as a distance, the thing being guessed.",
+   "risk": "A fully drawn zig-zag before line 5 previews the trap; keep only the first leg drawing during the hook."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Lands on the fly as 'one fly' is said.",
+   "risk": "The push starts on the landscape, so 'two trains' is said while the trains are leaving frame: words and picture diverge for a second."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The trail bouncing between trains shows 'turning back'.",
+   "risk": "'Forever' can't be seen in 3 s; the contradiction stays in the words."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Overhead zig-zags shrinking toward a point show 'forever' and 'exact length' at once.",
+   "risk": "Shows the whole series before the investigation: the candidate line has nothing new to show."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Ends on the fly, the subject.",
+   "risk": "No zig-zag in frame while the words are about zig-zags."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The fly and trail are on screen as the line says 'ignore'.",
+   "risk": "Tells the viewer the method before they guess: the planner's guess beat loses its point."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The drawn zig-zag is the thing to ignore.",
+   "risk": "Words say ignore it while the picture asks you to watch it."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Fast and energetic.",
+   "risk": "Neither the zig-zags nor the gap is on screen: sound-off viewers get nothing."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "Kept the slot's predict-first hook: it survives the facts (no number; setup F01/F02, answer F04 in line 10) and re-scores 12/12. With V1 the words and picture match from frame 0: two trains rolling, one fly zipping, the card asks the question, and the guess beat (line 4) is honoured. H2 leans on 'forever' (idealised, honesty 1) and its best visual (V2) gives away the series; H3 gives the method away before the guess. Condition: the fly is scaled up and lit (at least ~40 px with a bright trail) so it reads at frame 0.",
+  "judge": "same-session judge pass, 2026-12-14: no subagent tool was available to this script subagent, so this is NOT a fresh judge; the coordinator should rerun a fresh judge on hooks.json + plan.json if it can"
+ }
+}
