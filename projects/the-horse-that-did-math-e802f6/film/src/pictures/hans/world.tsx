@@ -158,8 +158,8 @@ const Leg: React.FC<{p: V3; front: boolean; up: number; knee: number; coat: THRE
     </group>
   );
 };
-export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; turn?: number; blinders?: boolean; t: number; glow?: number; glowColor?: string}> =
-  ({p, ry = 0, tap, nod = 0, turn = 0, blinders = false, t, glow = 0, glowColor}) => {
+export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; turn?: number; blinders?: boolean; t: number; glow?: number; glowColor?: string; eyeGlow?: number}> =
+  ({p, ry = 0, tap, nod = 0, turn = 0, blinders = false, t, glow = 0, glowColor, eyeGlow = 0}) => {
   const coatMap = useMemo(() => canvasTex(256, 256, (g) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); // lint-ok: neutral base (the colour comes from the material)
     for (let i = 0; i < 260; i++) { const v = 200 + Math.round(55 * random(`hc${i}`)); g.fillStyle = `rgba(${v},${v - 8},${v - 16},0.35)`;
@@ -169,9 +169,11 @@ export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; tur
   const mane = useMemo(() => new THREE.MeshStandardMaterial({color: M.mane, roughness: 0.85}), []);
   const hoof = useMemo(() => new THREE.MeshStandardMaterial({color: M.hoof, roughness: 0.6}), []);
   const leather = useMemo(() => new THREE.MeshStandardMaterial({color: M.leather, roughness: 0.55}), []);
-  const tan = useMemo(() => new THREE.MeshStandardMaterial({color: M.wood, roughness: 0.4, metalness: 0.05}), []);
   const breathe = 1 + 0.012 * Math.sin(t * 2.1);
-  const tail = 0.08 * Math.sin(t * 1.3);
+  // render redo 2026-12-14 (motion readout median 3 movers/s): the horse is never still: tail swish, ear flicks, a neck bob
+  const tail = 0.28 * Math.sin(t * 1.3), tailY = 0.22 * Math.sin(t * 0.83 + 1);
+  const ear = (s: number) => 0.35 * Math.max(0, Math.sin(t * 1.9 + s * 1.3)) ** 3;
+  const bob = 0.05 * Math.sin(t * 1.6);
   // the tap: the upper leg swings forward, the knee folds back; a planted foot stays planted (up = 0, knee = 0)
   const up = 0.55 * tap, knee = -1.25 * tap;
   return (
@@ -181,7 +183,7 @@ export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; tur
       <mesh position={[-0.55, 1.28, 0]} scale={[1, 0.82, 0.8]} material={coat} castShadow><sphereGeometry args={[0.42, 18, 14]} /></mesh>
       <mesh position={[0.55, 1.3, 0]} scale={[1, 0.88, 0.76]} material={coat} castShadow><sphereGeometry args={[0.4, 18, 14]} /></mesh>
       {/* neck and head */}
-      <group position={[0.78, 1.45, 0]} rotation={[turn, 0, -0.75 + 0.12 * nod]}>
+      <group position={[0.78, 1.45, 0]} rotation={[turn, 0, -0.75 + 0.12 * nod + bob]}>
         <mesh position={[0, 0.42, 0]} scale={[1, 1, 0.72]} material={coat} castShadow><cylinderGeometry args={[0.17, 0.36, 0.95, 16]} /></mesh>
         {Array.from({length: 12}, (_, i) => <mesh key={`m${i}`} position={[-0.2 - 0.02 * Math.sin(i), 0.05 + i * 0.075, (i % 2 ? 0.05 : -0.03)]} rotation={[0, 0, 0.9 + 0.25 * random(`mr${i}`) + 0.05 * Math.sin(t * 1.7 + i)]} material={mane} castShadow><boxGeometry args={[0.025, 0.16 + 0.08 * random(`ml${i}`), 0.05]} /></mesh>)}
         <mesh position={[-0.17, 0.47, 0]} scale={[0.7, 1.05, 0.32]} material={mane} castShadow><cylinderGeometry args={[0.15, 0.24, 1.0, 10]} /></mesh>
@@ -192,12 +194,15 @@ export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; tur
           <mesh position={[0.09, 0.1, 0]} scale={[0.9, 1.2, 0.95]} material={coat} castShadow><sphereGeometry args={[0.13, 14, 10]} /></mesh>
           {[-1, 1].map((s) => <mesh key={`n${s}`} position={[-0.03, 0.62, s * 0.045]}><sphereGeometry args={[0.018, 8, 6]} /><meshStandardMaterial color={M.mane} roughness={0.9} /></mesh>)}
           {/* ears, eyes, forelock */}
-          {[-1, 1].map((s) => <mesh key={`e${s}`} position={[-0.12, -0.06, s * 0.06]} rotation={[s * 0.3, 0, 2.3]} material={coat} castShadow><coneGeometry args={[0.035, 0.16, 8]} /></mesh>)}
-          {[-1, 1].map((s) => <mesh key={`y${s}`} position={[-0.07, 0.12, s * 0.115]}><sphereGeometry args={[0.025, 10, 8]} /><meshStandardMaterial color={M.hoof} roughness={0.1} /></mesh>)}
+          {[-1, 1].map((s) => <mesh key={`e${s}`} position={[-0.12, -0.06, s * 0.06]} rotation={[s * 0.3 + s * ear(s), 0, 2.3 - ear(s)]} material={coat} castShadow><coneGeometry args={[0.035, 0.16, 8]} /></mesh>)}
+          {[-1, 1].map((s) => <mesh key={`y${s}`} position={[-0.07, 0.12, s * 0.115]}><sphereGeometry args={[0.025, 14, 10]} /><meshStandardMaterial color={M.hoof} roughness={0.08} /></mesh>)}
+          {/* catch-light, and on "reading" the questioner's amber cue reflected in the near eye */}
+          <mesh position={[-0.078, 0.128, 0.137]}><sphereGeometry args={[0.006, 8, 6]} /><meshBasicMaterial color={M.chalk} toneMapped={false} /></mesh>
+          {eyeGlow > 0.01 && <mesh position={[-0.064, 0.118, 0.139]}><sphereGeometry args={[0.009, 10, 8]} /><meshBasicMaterial color={color.signal} transparent opacity={eyeGlow} toneMapped={false} /></mesh>}
           {/* bridle */}
           <mesh position={[0, 0.3, 0]} rotation={[0, 0, 0]} scale={[1, 1, 0.85]} material={leather}><torusGeometry args={[0.135, 0.014, 6, 20]} /></mesh>
           {blinders && [-1, 1].map((s) => (
-            <mesh key={`b${s}`} position={[-0.06, 0.12, s * 0.17]} rotation={[0, 0, 0]} material={tan} castShadow><boxGeometry args={[0.3, 0.24, 0.03]} /></mesh>
+            <mesh key={`b${s}`} position={[-0.05, 0.12, s * 0.17]} rotation={[s * 0.18, 0, 0]} material={leather} castShadow><boxGeometry args={[0.3, 0.2, 0.03]} /></mesh>
           ))}
         </group>
       </group>
@@ -207,7 +212,7 @@ export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; tur
       <Leg p={[-0.66, 1.08, 0.2]} front={false} up={-0.05} knee={0.08} coat={coat} hoof={hoof} />
       <Leg p={[-0.66, 1.08, -0.2]} front={false} up={-0.05} knee={0.08} coat={coat} hoof={hoof} />
       {/* tail */}
-      <group position={[-0.95, 1.4, 0]} rotation={[tail, 0, -0.35]}>
+      <group position={[-0.95, 1.4, 0]} rotation={[tail, tailY, -0.35]}>
         <mesh position={[0, -0.4, 0]} material={mane} castShadow><coneGeometry args={[0.12, 0.9, 10]} /></mesh>
       </group>
       {/* the strike glow under the tapping hoof */}
@@ -243,13 +248,17 @@ export const Dust: React.FC<{p: V3; g: number; seed: string}> = ({p, g, seed}) =
 
 // ───────── people: facing +x, origin at the feet. lean (rad, forward at the hip), lift (rad, head up at the neck).
 export type Look = {coat: string; hat?: 'bowler' | 'homburg' | 'cap' | 'none' | 'bonnet'; beard?: boolean; glasses?: boolean; skirt?: boolean; notebook?: boolean; h?: number; card?: boolean; cardColor?: string};
-export const Person: React.FC<{p: V3; ry?: number; look: Look; lean?: number; lift?: number; arm?: number; t: number; seed?: number; trace?: number}> =
-  ({p, ry = 0, look, lean = 0, lift = 0, arm = 0, t, seed = 0, trace = 0}) => {
+export const Person: React.FC<{p: V3; ry?: number; look: Look; lean?: number; lift?: number; arm?: number; t: number; seed?: number; trace?: number; idle?: number}> =
+  ({p, ry = 0, look, lean = 0, lift = 0, arm = 0, t, seed = 0, trace = 0, idle = 0.15}) => {
   const coat = useMemo(() => new THREE.MeshStandardMaterial({color: look.coat, roughness: 0.85}), [look.coat]);
   const skin = useMemo(() => new THREE.MeshStandardMaterial({color: M.skin, roughness: 0.6}), []);
   const dark = useMemo(() => new THREE.MeshStandardMaterial({color: M.hat, roughness: 0.7}), []);
   const h = look.h ?? 1;
-  const sway = 0.012 * Math.sin(t * 1.1 + seed * 2.3);
+  // idle (0..1): weight shifts, head turns and, in the crowd, every third person gestures (render redo: a frozen crowd read as a still)
+  const sway = (0.012 + 0.05 * idle) * Math.sin(t * 1.1 + seed * 2.3);
+  const yaw = 0.45 * idle * Math.sin(t * 0.9 + seed * 1.7);
+  const gest = idle >= 0.8 && seed % 3 === 0 ? 0.55 * Math.max(0, Math.sin(t * 1.2 + seed)) : 0;
+  arm = Math.max(arm, gest);
   return (
     <group position={p} rotation={[0, ry, 0]} scale={h}>
       {look.skirt
@@ -272,7 +281,7 @@ export const Person: React.FC<{p: V3; ry?: number; look: Look; lean?: number; li
           {look.notebook && <mesh position={[0.2, -0.43, 0.02]} rotation={[0, 0, 0.3]}><boxGeometry args={[0.16, 0.22, 0.03]} /><meshStandardMaterial color={M.shirt} roughness={0.9} /></mesh>}
         </group>
         {/* head pivots at the neck */}
-        <group position={[0, 0.66, 0]} rotation={[0, 0, lift]}>
+        <group position={[0, 0.66, 0]} rotation={[0, yaw, lift]}>
           <mesh position={[0, 0.05, 0]} material={skin}><cylinderGeometry args={[0.05, 0.06, 0.1, 10]} /></mesh>
           <mesh position={[0.01, 0.2, 0]} material={skin} castShadow scale={[1, 1.15, 0.92]}><sphereGeometry args={[0.11, 18, 14]} /></mesh>
           <mesh position={[0.11, 0.18, 0]} material={skin}><coneGeometry args={[0.022, 0.06, 8]} /></mesh>
@@ -325,7 +334,7 @@ export const Crowd: React.FC<{t: number; n?: number; z?: number; spread?: number
       const k = Math.floor(random(`${seed}k${i}`) * 6), x = -spread / 2 + (spread * (i + 0.5)) / n + (random(`${seed}x${i}`) - 0.5) * 0.4;
       const look: Look = {coat: CROWD_COATS[k], hat: HATS[k], skirt: k === 4, beard: random(`${seed}b${i}`) > 0.75, h: 0.93 + 0.12 * random(`${seed}h${i}`)};
       return <Person key={i} p={[x, 0, z + (random(`${seed}z${i}`) - 0.5) * 1.0 + Math.abs(x) * 0.15]} ry={Math.PI / 2 + (x > 0 ? 0.35 : -0.35) - 0.2 * Math.sign(x)}
-        look={look} lean={0.03 * Math.sin(t * 0.8 + i) * shift} t={t} seed={i} />;
+        look={look} lean={0.03 * Math.sin(t * 0.8 + i) * shift} t={t} seed={i} idle={1} />;
     })}
   </group>
 );
@@ -368,3 +377,33 @@ export const LOOKS = {
   woman: {coat: M.dress, hat: 'bonnet', skirt: true} as Look,
 };
 export const MAT = M;
+
+/** Pigeons on the cobbles: they peck and hop; from `fly` (seconds) they take off and flap up and away to the right. */
+export const Birds: React.FC<{t: number; n?: number; x?: number; z?: number; spread?: number; fly?: number; seed?: string}> = ({t, n = 5, x = 0, z = 0.8, spread = 2.4, fly = Infinity, seed = 'pg'}) => {
+  const body = useMemo(() => new THREE.MeshStandardMaterial({color: M.stone, roughness: 0.7}), []);
+  const dark = useMemo(() => new THREE.MeshStandardMaterial({color: M.gap, roughness: 0.7}), []);
+  return (
+    <group position={[x, 0, z]}>
+      {Array.from({length: n}, (_, i) => {
+        const r = (k: string) => random(`${seed}${k}${i}`);
+        const f = t - fly - 0.12 * i, up = f > 0 ? f : 0;
+        const hop = up > 0 ? 0 : Math.max(0, Math.sin(t * 3.1 + r('h') * 9)) ** 6 * 0.06;
+        const walk = up > 0 ? 0 : 0.12 * Math.sin(t * 0.7 + r('w') * 6);
+        const peck = up > 0 ? 0 : 0.7 * Math.max(0, Math.sin(t * 4.2 + r('p') * 7)) ** 4;
+        const flap = up > 0 ? 0.9 * Math.sin(t * 38 + i) : 0;
+        const bx = (r('x') - 0.5) * spread + walk + 2.2 * up * up + 1.2 * up, by = 0.03 + hop + 1.6 * up + 0.5 * up * up, bz = (r('z') - 0.5) * 0.8;
+        return (
+          <group key={i} position={[bx, by, bz]} rotation={[0, (r('a') - 0.5) * 2.4 * (up > 0 ? 0 : 1), up > 0 ? 0.35 : 0]} scale={0.9 + 0.3 * r('s')}>
+            <mesh position={[0, 0.08, 0]} scale={[1.4, 0.9, 0.85]} material={body} castShadow><sphereGeometry args={[0.06, 10, 8]} /></mesh>
+            <group position={[0.07, 0.11, 0]} rotation={[0, 0, -peck]}>
+              <mesh position={[0.03, 0.03, 0]} material={dark}><sphereGeometry args={[0.032, 8, 6]} /></mesh>
+              <mesh position={[0.065, 0.025, 0]} rotation={[0, 0, -Math.PI / 2]} material={dark}><coneGeometry args={[0.008, 0.03, 6]} /></mesh>
+            </group>
+            <mesh position={[-0.09, 0.09, 0]} rotation={[0, 0, 0.3]} material={dark}><boxGeometry args={[0.07, 0.01, 0.05]} /></mesh>
+            {[-1, 1].map((sd) => <mesh key={sd} position={[0, 0.1, sd * 0.05]} rotation={[sd * (0.2 + flap), 0, 0]} material={dark}><boxGeometry args={[0.09, 0.008, 0.12]} /></mesh>)}
+          </group>
+        );
+      })}
+    </group>
+  );
+};

@@ -36,6 +36,18 @@
    "what": "pfungst: Pfungst walks in and faces Hans"
   },
   {
+   "at": 19.12,
+   "word": "failed",
+   "after": 19.07,
+   "what": "nobody: cut close to the hoof: the taps run on, red"
+  },
+  {
+   "at": 20.42,
+   "word": "So",
+   "after": 20.37,
+   "what": "nobody: back out to the people"
+  },
+  {
    "at": 21.76,
    "word": "person",
    "after": 21.71,
@@ -64,6 +76,12 @@
    "word": "lifted",
    "after": 28.83,
    "what": "lift: the head lifts a hair"
+  },
+  {
+   "at": 30,
+   "word": "Hans",
+   "after": 29.95,
+   "what": "lift: cut close to the hoof"
   },
   {
    "at": 30.58,
@@ -113,6 +131,16 @@
    "what": "pfungst: Pfungst walks in and faces Hans"
   },
   {
+   "word": "failed",
+   "after": 19.07,
+   "what": "nobody: cut close to the hoof: the taps run on, red"
+  },
+  {
+   "word": "So",
+   "after": 20.37,
+   "what": "nobody: back out to the people"
+  },
+  {
    "word": "person",
    "after": 21.71,
    "what": "nobody: the people in front shift"
@@ -136,6 +164,11 @@
    "word": "lifted",
    "after": 28.83,
    "what": "lift: the head lifts a hair"
+  },
+  {
+   "word": "Hans",
+   "after": 29.95,
+   "what": "lift: cut close to the hoof"
   },
   {
    "word": "stopped",

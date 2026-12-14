@@ -134,6 +134,18 @@
    },
    "cues": [
     {
+     "id": "failed",
+     "word": "failed",
+     "what": "cut close to the hoof: the taps run on, red",
+     "at": 19.12
+    },
+    {
+     "id": "so",
+     "word": "So",
+     "what": "back out to the people",
+     "at": 20.42
+    },
+    {
      "id": "person",
      "word": "person",
      "what": "the people in front shift",
@@ -198,6 +210,12 @@
      "word": "lifted",
      "what": "the head lifts a hair",
      "at": 28.88
+    },
+    {
+     "id": "hans",
+     "word": "Hans",
+     "what": "cut close to the hoof",
+     "at": 30
     },
     {
      "id": "stopped",

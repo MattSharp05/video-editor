@@ -150,3 +150,25 @@ v1 (render 2026-12-14): see "Render" below for what was fixed. Still open:
 Posted v1 (git f122b7b) with review.passed=false: motion low (median 3 movers/s, nearly every scene the same wide
 courtyard shot), frame 0 two text blocks, no eye close-up at 40 s, small blinders at 36 s, static lab ending, 48.6 s
 vs 42 s. qa 24 pass / 5 warn / 0 fail; visual 12/14. Broadcast redoes the render once with these notes as NOTE.
+
+## Render redo (2026-12-14, attempt 2, v2)
+NOTE (from the v1 review): motion median 3 movers/s, nearly every scene the same wide courtyard shot; frame 0 two text
+blocks; no eye close-up at 40 s; small blinders at 36 s. What changed (`scenes.tsx`, `world.tsx`, `parts.tsx`, spec cues):
+- Shots by distance: `frameOn(P, D, v, u)` moves the world to the fixed push camera (raised for the hoof: floors stay
+  above the stage ground). Hook: low medium on the forefoot and the 3 + 2 board with a slow dolly; Berlin stays the one
+  wide; owner and Pfungst medium (the frame travels with Pfungst's walk); "nobody" cuts medium → hoof close-up on
+  "failed" (red) → the people on "So"; lean dollies from the pair to the questioner; lift is a head close-up, cut to the
+  hoof on "Hans … stopped"; cues travels questioner to questioner; blinders a head close-up (leather flaps, strain), cut
+  to the red hoof on "failed"; reading: the two faces, then on "reading" an extreme close-up of Hans's eye with the amber
+  dots arriving and the cue lit in the eye; the lab dollies in on the envelope, the tester writes, the subject fidgets.
+  New spec cues: nobody `failed`, `so`; lift `hans`.
+- Motion in the world: crowd idle (weight shifts, head turns, every third gestures), horse tail swish, ear flicks, neck
+  bob, pigeons that peck/hop (hook, Pfungst) and take off (Berlin on "hoof").
+- Frame 0: the hook card starts arriving at 0.5 s (`textIn` lf - 15), so frame 0 carries the caption alone.
+- Unchanged: VO, music, mix, captions, length (48.6 s; shortening needs a script change).
+- Render: chunks of 150 at concurrency 4 (`out/run_v2.sh`, render_chunks.sh without the motion gate); the motion readout
+  is taken on the full render (`mc_readout.py`), as for v1: the quarter-scale preview did not finish in 21 min last time.
+
+### Guidance read (render redo)
+broadcast-factory SKILL.md (§1–4, §8 steps 3–6); the v1 notes above; scenes.tsx / world.tsx / kit/move.ts,
+motion_check.py and mc_readout.py headers; families/hook.tsx and parts.tsx (`textIn`).
