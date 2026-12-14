@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "hook": "Chameleons don't change color to match what they're sitting on.",
   "hook_technique": "refutation",
   "structure": "misconception-correction-demo",
@@ -27,8 +27,8 @@
     },
     {
       "id": "3",
-      "text": "This calm male panther chameleon is green, and already blends in.",
-      "caption": "This calm male panther chameleon is green, and already blends in.",
+      "text": "This calm male panther chameleon already blends in.",
+      "caption": "This calm male panther chameleon already blends in.",
       "role": "parts",
       "claims": [
         "F05",
@@ -38,8 +38,8 @@
     },
     {
       "id": "4",
-      "text": "His skin cells, called iridophores, hold tiny crystals in a grid.",
-      "caption": "His skin cells, called iridophores, hold tiny crystals in a grid.",
+      "text": "Under his skin sit tiny crystals in a grid.",
+      "caption": "Under his skin sit tiny crystals in a grid.",
       "role": "parts",
       "claims": [
         "F04"
@@ -56,8 +56,8 @@
     },
     {
       "id": "6",
-      "text": "The first male gets excited, and his crystals spread apart.",
-      "caption": "The first male gets excited, and his crystals spread apart.",
+      "text": "The first male gets excited, so his crystals spread apart.",
+      "caption": "The first male gets excited, so his crystals spread apart.",
       "role": "mechanism",
       "claims": [
         "F06",
@@ -66,8 +66,8 @@
     },
     {
       "id": "7",
-      "text": "Wider gaps reflect redder light, so his green flares yellow and orange.",
-      "caption": "Wider gaps reflect redder light, so his green flares yellow and orange.",
+      "text": "Wider gaps reflect redder light, so green flares yellow and orange.",
+      "caption": "Wider gaps reflect redder light, so green flares yellow and orange.",
       "role": "mechanism",
       "claims": [
         "F07"
@@ -75,8 +75,8 @@
     },
     {
       "id": "8",
-      "text": "Across dwarf chameleons, the best color changers show the boldest displays.",
-      "caption": "Across dwarf chameleons, the best color changers show the boldest displays.",
+      "text": "Across dwarf chameleon species, the biggest changers make the boldest displays.",
+      "caption": "Across dwarf chameleon species, the biggest changers make the boldest displays.",
       "role": "evidence",
       "claims": [
         "F02"
@@ -94,8 +94,8 @@
     },
     {
       "id": "10",
-      "text": "So that bright flash isn't a disguise. It's a message to his rival.",
-      "caption": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "text": "So that flash isn't a disguise. It's a message to his rival.",
+      "caption": "So that flash isn't a disguise. It's a message to his rival.",
       "role": "payoff",
       "claims": [
         "F09",

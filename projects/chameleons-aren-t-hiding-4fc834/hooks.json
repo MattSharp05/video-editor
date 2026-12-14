@@ -12,7 +12,7 @@
         "In dwarf chameleons, the ability to change color evolved for social signaling, not, as popularly believed, camouflage (F01)",
         "Across dwarf chameleon species, a bigger capacity for color change goes with more conspicuous signals in male contests and courtship (F02)"
       ],
-      "promise": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "promise": "So that flash isn't a disguise. It's a message to his rival.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
@@ -33,7 +33,7 @@
         "In excited skin the crystals sit farther apart (F06)",
         "Wider spacing shifts reflection toward red, so green skin turns yellow or orange (F07)"
       ],
-      "promise": "Wider gaps reflect redder light, so his green flares yellow and orange.",
+      "promise": "Wider gaps reflect redder light, so green flares yellow and orange.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
@@ -53,7 +53,7 @@
         "The color change happens when a male meets a male rival (F09)",
         "Green skin turns yellow or orange as the crystal spacing widens (F07)"
       ],
-      "promise": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "promise": "So that flash isn't a disguise. It's a message to his rival.",
       "scores": {
         "specificity": 2,
         "grounding": 2,

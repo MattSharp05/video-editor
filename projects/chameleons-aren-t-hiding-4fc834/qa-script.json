@@ -1,7 +1,7 @@
 {
  "stage": "script",
  "summary": {
-  "pass": 24,
+  "pass": 23,
   "warn": 3,
   "fail": 0
  },
@@ -24,30 +24,23 @@
   {
    "id": "pace.density",
    "category": "pacing",
-   "status": "pass",
-   "measured": "peak 3.7/10 s at 26.0s–36.0s, average 3.1",
-   "threshold": "≤ 5 per 10 s (aim ~3)"
+   "status": "warn",
+   "measured": "peak 4.0/10 s at 6.5s–16.5s, average 3.3",
+   "threshold": "≤ 5 per 10 s (aim ~3)",
+   "note": "split the line, move a unit into the picture, or cut it"
   },
   {
    "id": "pace.rest",
    "category": "pacing",
    "status": "pass",
-   "measured": "longest stretch without a rest 8.8s (from 19.0s)",
+   "measured": "longest stretch without a rest 8.5s (from 17.1s)",
    "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
-  },
-  {
-   "id": "pace.promise",
-   "category": "pacing",
-   "status": "warn",
-   "measured": "payoff line 10",
-   "threshold": "the payoff line delivers the chosen hook's promise",
-   "note": "hooks.json promise: \"So that bright flash isn't a disguise. It's a message to the rival.\""
   },
   {
    "id": "pace.loop",
    "category": "pacing",
    "status": "pass",
-   "measured": "payoff (line 10) starts at 36.3s = 86%",
+   "measured": "payoff (line 10) starts at 34.1s = 86%",
    "threshold": "after 60%, ideally the final 30%"
   },
   {
@@ -61,7 +54,7 @@
    "id": "timing.total",
    "category": "timing",
    "status": "pass",
-   "measured": "estimated length 42.1s",
+   "measured": "estimated length 39.5s",
    "threshold": "38 s ± 15%"
   },
   {
@@ -117,7 +110,7 @@
    "id": "ear.sentences",
    "category": "script",
    "status": "pass",
-   "measured": "longest sentence 12 spoken words",
+   "measured": "longest sentence 11 spoken words",
    "threshold": "≤ 20 words (hard), ≤ 12 (soft)"
   },
   {
@@ -166,16 +159,16 @@
    "id": "plan.budget",
    "category": "script",
    "status": "pass",
-   "measured": "102 spoken words of 101 budgeted (101%)",
+   "measured": "95 spoken words of 101 budgeted (94%)",
    "threshold": "≤ 110% of the budget (fail over 130%)"
   },
   {
    "id": "script.readingLevel",
    "category": "script",
    "status": "warn",
-   "measured": "grade 5.0, 102 words, 9.3 words/sentence",
+   "measured": "grade 5.0, 95 words, 8.6 words/sentence",
    "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)",
-   "note": "hardest: line 8 grade 8.0; line 3 grade 6.9; line 9 grade 6.0. Shorter sentences, plainer words"
+   "note": "hardest: line 8 grade 9.1; line 3 grade 8.2; line 9 grade 6.0. Shorter sentences, plainer words"
   },
   {
    "id": "script.wordBudget",

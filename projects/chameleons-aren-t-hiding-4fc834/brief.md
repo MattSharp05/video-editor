@@ -49,3 +49,7 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
 
 ## Outstanding corrections
 None yet.
+- Script v2 (main session, 2026-12-14): fresh hook judge + reviewer r1 (`review-script.r1.fresh.json`, 0 blocker,
+  3 major, 3 minor). Applied: slot hook kept word for word (fallback condition: L2 "Mostly" follows with no pause
+  > 0.3 s, L9 keeps "or hide"); length cuts L3/L4/L7/L8/L10 (95 words); L4 drops "iridophores" (post caption only);
+  L6 "so"; L8 "dwarf chameleon species, the biggest changers". qa script 23 pass · 3 warn · 0 fail.

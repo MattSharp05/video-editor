@@ -36,14 +36,14 @@ words (no numbers in this script). American spelling "color" throughout.
 |---|---|---|---|---|
 | 0.0-3.7 | Chameleons don't change color to match what they're sitting on. | NOT MATCHING THE BRANCH | Frame 0: a male panther chameleon on the mossy branch, flank already flaring from green to bright yellow and orange (head first, tail still green), the one thing in the green canopy that clearly doesn't match it. The flare spreads along the body; slow push 1.05. | Code: canopy set, chameleon, color ramp |
 | 4.0-6.6 | Mostly, they're sending signals to each other. | | The camera pans a little: at the far end of the branch a second chameleon's head turns toward him (the "each other"). | Code: second chameleon |
-| 6.9-11.0 | This calm male panther chameleon is green, and already blends in. | | Brand wipe: the same male, calm and leaf-green, mid-step on the branch, nearly lost against the leaves; his eye swivels. | Code: calm state |
-| 11.3-15.3 | His skin cells, called iridophores, hold tiny crystals in a grid. | TINY CRYSTALS | Brand wipe into the skin cutaway: yellow pigment layer on top, under it the crystal grid inside a cell, glinting; one blue ray bounces back off it. | Code: cutaway |
+| 6.9-11.0 | This calm male panther chameleon already blends in. | | Brand wipe: the same male, calm and leaf-green, mid-step on the branch, nearly lost against the leaves; his eye swivels. | Code: calm state |
+| 11.3-15.3 | Under his skin sit tiny crystals in a grid. | TINY CRYSTALS | Brand wipe into the skin cutaway: yellow pigment layer on top, under it the crystal grid inside a cell, glinting; one blue ray bounces back off it. | Code: cutaway |
 | 15.6-18.2 | Then a rival climbs onto his branch. | | Brand wipe back to the branch: the blue-green rival walks in from frame-right toward the calm male. | Code: rival walk |
-| 18.5-22.2 | The first male gets excited, and his crystals spread apart. | | The first male's casque lifts and body flattens sideways; wipe into the cutaway: the crystal grid widens, plates drifting apart. | Code: posture, grid spread |
-| 22.5-27.0 | Wider gaps reflect redder light, so his green flares yellow and orange. | | In the cutaway the reflected ray slides from blue to orange; wipe back to the branch: his whole flank flares yellow and orange, facing the rival. | Code: ray color, flare |
-| 27.3-31.4 | Across dwarf chameleons, the best color changers show the boldest displays. | | A row of small dwarf chameleons on separate twigs in one light: each flashes its display; the ones that change most flash brightest. | Code: dwarf row |
+| 18.5-22.2 | The first male gets excited, so his crystals spread apart. | | The first male's casque lifts and body flattens sideways; wipe into the cutaway: the crystal grid widens, plates drifting apart. | Code: posture, grid spread |
+| 22.5-27.0 | Wider gaps reflect redder light, so green flares yellow and orange. | | In the cutaway the reflected ray slides from blue to orange; wipe back to the branch: his whole flank flares yellow and orange, facing the rival. | Code: ray color, flare |
+| 27.3-31.4 | Across dwarf chameleon species, the biggest changers make the boldest displays. | | A row of small dwarf chameleons on separate twigs in one light: each flashes its display; the ones that change most flash brightest. | Code: dwarf row |
 | 31.7-35.4 | Changing color can also help chameleons warm up, or hide. | | The male alone in low cool morning light turns darker as the sun reaches him (warming), then pales back toward leaf-green among the leaves (hiding). | Code: dark/pale states |
-| 35.7-40.5 | So that bright flash isn't a disguise. It's a message to his rival. | A MESSAGE, NOT A DISGUISE | The two males face off on the branch, the first fully flared yellow and orange, the rival backing off. Hold ~1 s on the card. | Code: face-off |
+| 35.7-40.5 | So that flash isn't a disguise. It's a message to his rival. | A MESSAGE, NOT A DISGUISE | The two males face off on the branch, the first fully flared yellow and orange, the rival backing off. Hold ~1 s on the card. | Code: face-off |
 
 ## Draft post caption
 
