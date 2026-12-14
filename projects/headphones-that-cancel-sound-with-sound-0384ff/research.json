@@ -1,0 +1,438 @@
+{
+ "topic": "How noise-cancelling headphones cancel sound with sound",
+ "researched": "fresh researcher subagent (claude -p, WebSearch/WebFetch) + fact-check pass in the script session, 2026-12-14",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "How do noise-cancelling headphones detect the noise around the listener (what part measures it, where is it)?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What sound do the headphones play to cancel the noise (the flipped / opposite / 180-degree wave)?",
+   "answer": [
+    "F04",
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "Why do a wave and its flipped copy cancel (peak meets trough; destructive interference)?",
+   "answer": [
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Which sounds does active cancellation reduce best (steady, low-frequency sounds such as engine hum)?",
+   "answer": [
+    "F09",
+    "F10",
+    "F11",
+    "F22"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "Why is it less effective on sudden, fast-changing or high-pitched sounds, such as voices?",
+   "answer": [
+    "F12",
+    "F13",
+    "F22",
+    "F23"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "What reduces the high-frequency sound instead (passive padding, ear cushions, seal)?",
+   "answer": [
+    "F14",
+    "F15",
+    "F16"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Is the cancellation complete (true silence), or only partial? Any figure for how much quieter?",
+   "answer": [
+    "F17"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Which popular beliefs about noise-cancelling headphones are false?",
+   "answer": [
+    "F17",
+    "F19",
+    "F20",
+    "F21"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Small microphones on the outside of the headphones measure the incoming noise.",
+   "quote": "In noise-cancellation headphones, small microphones outside the headphones measure the incoming ambient noise, and the measured signal is then fed to circuitry that produces output noise in the headset that cancels out the ambient sound",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, pp. 509-511 (textbook technology brief), hosted by University of Michigan EECS, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "textbook technology brief hosted by U. Michigan EECS (pdf pages don't print the book's authors); some designs also put a microphone inside the ear cup (F02), so the script says 'each earpiece', not 'outside'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "In AirPods, an outward-facing microphone detects outside sounds, and an inward-facing one listens inside the ear.",
+   "quote": "an outward-facing microphone or microphones detect external sounds … An inward-facing microphone listens inside your ear for unwanted internal sounds",
+   "source": "Apple Support, Active Noise Cancellation and Transparency modes for AirPods, https://support.apple.com/en-us/108918",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Apple's description of its own product; the two sentences are quoted separately (joined with …), not one sentence",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "Sony says its headphones sense outside noise with built-in microphones.",
+   "quote": "senses outside noise with built-in microphones",
+   "source": "Sony Help Guide, WH-1000XM3, What is noise canceling?, https://helpguide.sony.net/mdr/wh1000xm3/v1/en/contents/TP0001703073.html",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "phrase-level quote from a longer sentence; one model's help page (the same wording appears across Sony models)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "The headphones play an equal-but-opposite signal to cancel the noise.",
+   "quote": "an equal-but-opposite canceling signal",
+   "source": "Sony Help Guide, WH-1000XM3, What is noise canceling?, https://helpguide.sony.net/mdr/wh1000xm3/v1/en/contents/TP0001703073.html",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "phrase-level quote",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "The cancelling sound is a copy of the noise shifted by 180 degrees, which is the same as flipping it upside down.",
+   "quote": "The basic idea is to add a replica of the environmental noise signal, but shifted in phase by 180°, which is equivalent to multiplying the added signal waveform by (−1).",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, p. 509, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'flipped upside down' = the source's 'multiplying by (−1)'; exact in principle, approximate in a real headset (F17)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "Apple calls the cancelling sound 'anti-noise', which cancels outside sounds before you hear them.",
+   "quote": "then counter with anti-noise, canceling the external sounds before you hear them",
+   "source": "Apple Support, Active Noise Cancellation and Transparency modes for AirPods, https://support.apple.com/en-us/108918",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Apple's own description",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "Adding one wave to another so they cancel is called destructive interference.",
+   "quote": "The general phenomenon whereby one waveform is added to another to cancel it out is called destructive interference.",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, p. 509, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "same attribution note as F01",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "When two waves of the same size and pitch are 180 degrees apart, they add up to no wave at all.",
+   "quote": "If we precisely time the second wave so that it is the exact mirror of the first (i.e., it is phase-shifted by 180° from the first wave), the two waves will cancel out exactly, and the string will not vibrate.",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, p. 509 (vibrating-string analogy; Fig. TF22-3 shows 'Wave 1 + Wave 2' = 'No wave'), https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'in principle', an idealised string; the script says 'mostly' in the payoff (F17). 'Peak meets dip' is our plain wording of 'exact mirror'; expert test passes",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "Active cancellation removes the lower frequencies, such as airplane engine hum.",
+   "quote": "Padding and passive layers are instead used to absorb the high frequencies and the system actively cancels out only the lower frequencies (e.g., the airplane engine hum).",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, p. 511, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'most commercial' headphones; the engine hum is the source's own example",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "Sony says its noise cancelling works mainly on low-frequency noise such as vehicles and air conditioning.",
+   "quote": "The noise canceling function works primarily on noise in the low frequency band such as vehicles and air conditioning.",
+   "source": "Sony Help Guide, WF-1000XM4, What is noise canceling?, https://helpguide.sony.net/mdr/wf1000xm4/v1/en/contents/TP1000239147.html",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the maker's help page for its own product; describes what it does, not a study",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "Active noise cancellation reduces low-frequency noise, typically at 500 Hz and below.",
+   "quote": "actively reducing the level of low-frequency noise (typically at 500 Hz and below)",
+   "source": "Gallagher HL, Murphy WJ. Rating the Performance of Active Noise Cancellation Devices. Spectrum (National Hearing Conservation Association) 34(1):13-16, 2017; CDC Stacks record, https://stacks.cdc.gov/view/cdc/210761",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "quoted from the CDC Stacks record abstract; the full-text PDF returned 404. NIOSH authors writing about hearing-protector headsets, not consumer earbuds; not used in the script",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "Noise cancellation works well only on repeating sound; random or very fast-changing noise is hard to cancel because the system can't work out the cancelling signal instantly.",
+   "quote": "In general, noise cancellation only works well for sound that is periodic. Noise that is random or has very fast changes is very hard to mask, because the system cannot compute what the interfering signal should be instantaneously.",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, p. 511, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the source doesn't name voices; voices are tied to it by F22 (speech is sudden, irregular). The script says voices 'change too fast', not 'are high-pitched'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "High frequencies are the hardest to cancel, and most noise-cancelling headphones don't try to cancel them.",
+   "quote": "High frequencies are the hardest to match, because to correctly cancel them, the system would need to employ large arrays of microphones and speakers. … However, most commercial noise-cancellation headphones do not attempt to cancel high frequencies.",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, pp. 509-511, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "the first sentence is about large 3-D spaces (car or airplane cabin); the text adds the situation 'is somewhat easier for headphones'. Two sentences joined with …",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "Sound insulation removes the high-frequency noise, while the active system removes the low-frequency sound.",
+   "quote": "Sound insulation is used commonly to remove high-frequency noise signals, while the active system removes low-frequency sound.",
+   "source": "Technology Brief 22: Noise-Cancellation Headphones, Figure TF22-2 caption, p. 510, https://c3.eecs.umich.edu/techbriefs/tb22.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "figure label also reads 'Insulation attenuates high frequencies'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "In one lab test, the tight seal of the earbuds alone cut sounds above 3000 Hz by about 30 dB.",
+   "quote": "The tight seal of the ear canal provides approximately 30 dB attenuation of frequencies above 3000 Hz",
+   "source": "Chong-White N, Mejia J, Edwards B (National Acoustic Laboratories). Evaluating Apple AirPods Pro 2 Hearing Protection and Listening. Hearing Review, June 2023; reprinted Canadian Audiologist, 12 Jun 2023, https://canadianaudiologist.ca/evaluating-apple-airpods-pro-2-hearing-protection-and-listening/",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "one product, one lab; trade-journal article (read as a reprint), not peer-reviewed; funding and Apple involvement not stated on the page; one product, off the chain: CUT",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F16",
+   "claim": "Apple says noise cancellation works best when the AirPods fit well.",
+   "quote": "Active Noise Cancellation and Transparency mode work best when",
+   "source": "Apple Support, Active Noise Cancellation and Transparency modes for AirPods, https://support.apple.com/en-us/108918",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "low",
+   "caveat": "only the start of the sentence was returned verbatim; the rest ('your AirPods Pro fit well') was a bracketed paraphrase from the fetch. Re-open the page before using",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F17",
+   "claim": "Sony says noise is reduced, not completely cancelled.",
+   "quote": "Although noise is reduced, it is not completely canceled.",
+   "source": "Sony Help Guide, WF-1000XM4, What is noise canceling?, https://helpguide.sony.net/mdr/wf1000xm4/v1/en/contents/TP1000239147.html (same sentence on the WH-1000XM3 page)",
+   "source_type": "company page",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the maker's own help page; re-read 2026-12-14 on the WF-1000XM4 and WH-1000XM3 pages",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "In a National Acoustic Laboratories test, AirPods Pro 2 cut sound by around 35 dB at 250 Hz and by 27 dB on average across frequencies.",
+   "quote": "The AirPods Pro 2 achieved around 35 dB at 250 Hz and an average overall attenuation across frequencies of 27 dB.",
+   "source": "Chong-White N, Mejia J, Edwards B (National Acoustic Laboratories). Evaluating Apple AirPods Pro 2 Hearing Protection and Listening. Hearing Review, June 2023; reprinted Canadian Audiologist, https://canadianaudiologist.ca/evaluating-apple-airpods-pro-2-hearing-protection-and-listening/",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "one product, one lab, trade journal; the quote combines passive seal and active cancellation (confirm the mode in the article); dB is not 'how much quieter it sounds'. The same article says the gain at low frequencies came 'at the cost of slightly less high-frequency attenuation above 3000 Hz'",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F19",
+   "claim": "In one study, people set their music quieter when the over-ear headphones' noise reduction was switched on.",
+   "quote": "When the noise reduction circuit was used with the over-the-ear headphones, the average PLL was even lower.",
+   "source": "Hodgetts WE, Rieger JM, Szarko RA. The effects of listening environment and earphone style on preferred listening levels of normal hearing adults using an MP3 player. Ear and Hearing 28(3):290-297, 2007. PMID 17485978 (abstract via Europe PMC)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "abstract only; 38 adults; PLL = preferred listening level; shows lower volume settings, not hearing outcomes",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F20",
+   "claim": "In one study, people's chosen listening level was above 85 dBA with ordinary earphones and headphones but below 75 dBA with noise-cancelling canal earphones.",
+   "quote": "The average PLL while using earphones and headphones exceeded 85 dBA … in the case of canal earphones with noise cancelling (NC), it was below 75 dBA",
+   "source": "Hoshina T, Fujiyama D, Koike T, Ikeda K. Effects of an Active Noise Control Technology Applied to Earphones on Preferred Listening Levels in Noisy Environments. Journal of Audiology & Otology 26(3):122-129, 2022. doi:10.7874/jao.2021.00612 (abstract via Europe PMC)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "abstract only; 23 adults aged 20-40; two clauses of the abstract joined with …; check author affiliations for industry ties",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F21",
+   "claim": "One study found noise cancelling significantly lowered low-frequency sound levels for all earphone types and suggested it may help protect hearing.",
+   "quote": "in the low-frequency range, sound pressure levels were significantly decreased for all types of earphones … suggesting a potential of the noise-canceling technology in hearing protection.",
+   "source": "Seol HY, Kim SH, Kim GY, Jo M, Cho YS, Hong SH, Moon IJ. Influence of the Noise-Canceling Technology on How We Hear Sounds. Healthcare (Basel) 10(8):1449, 2022. doi:10.3390/healthcare10081449 (abstract via Europe PMC)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "abstract only; 30 participants plus manikin measurements; 'potential' is the source's own hedge",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F22",
+   "claim": "Noise cancelling is most effective on constant low sounds like aircraft engines; sudden or irregular sounds, including speech, are harder to remove.",
+   "quote": "The technology is generally most effective at reducing constant low-frequency sounds such as aircraft engines, air conditioning systems, road noise, and train rumble. Sudden or irregular sounds, including speech, alarms, or nearby conversations, are more difficult to eliminate",
+   "source": "Wikipedia, Noise-cancelling headphones (citing Elliott, Signal Processing for Active Control, Academic Press 2001), https://en.wikipedia.org/wiki/Noise-cancelling_headphones",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "an encyclopedia summary of Elliott (2001), which was not read; the only source found that names speech; agrees with F12 (fast changes) and F10/F09 (low hum). Say 'harder', never 'can't'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F23",
+   "claim": "Cancellation is less effective on short, sharp sounds like voices or breaking glass.",
+   "quote": "Cancellation focuses on constant droning sounds like road noise and is less effective on short/sharp sounds like voices or breaking glass.",
+   "source": "Wikipedia, Noise-cancelling headphones, https://en.wikipedia.org/wiki/Noise-cancelling_headphones",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "uncited sentence in an encyclopedia; corroborates F22 only, never cited alone",
+   "verification": "secondary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Noise-cancelling headphones just block sound, like a good earplug.",
+   "where_seen": "common consumer assumption; contrasted on maker and explainer pages",
+   "verdict": "false: they also play an opposite signal (F01, F04, F05). Passive padding and the seal do block the high frequencies (F14), so the belief is half true"
+  },
+  {
+   "belief": "Noise-cancelling headphones create total silence.",
+   "where_seen": "common consumer expectation",
+   "verdict": "false (F17; F13: high frequencies aren't actively cancelled)"
+  },
+  {
+   "belief": "Noise cancelling cancels every sound equally, voices included.",
+   "where_seen": "common consumer expectation",
+   "verdict": "false: it works mainly on low-frequency, periodic noise (F09, F10, F11, F12). No source names voices specifically"
+  },
+  {
+   "belief": "Noise-cancelling headphones harm your hearing.",
+   "where_seen": "forums and social posts",
+   "verdict": "no source supports it; excluded"
+  },
+  {
+   "belief": "The pressure or 'eardrum suck' feeling from ANC means it is damaging your ears.",
+   "where_seen": "forums and reviews",
+   "verdict": "not researched; no source found. See excluded"
+  },
+  {
+   "belief": "Fit doesn't matter for noise cancelling.",
+   "where_seen": "implicit in how people wear earbuds",
+   "verdict": "false per Apple (F16, low confidence until re-read) and the NAL seal figure (F15)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Noise-cancelling headphones damage hearing",
+   "reason": "no source found that supports it; a health claim. The three studies found suggest lower listening levels instead (F19-F21)"
+  },
+  {
+   "item": "ANC pressure / 'eardrum suck' is harmful",
+   "reason": "no primary source found either way; a health claim the video can't support"
+  },
+  {
+   "item": "Voices get through because speech is mostly high-pitched",
+   "reason": "no source found that states it about voices directly; the sources support only the general rule (high frequencies, random or fast-changing noise: F12, F13). Use it as a labelled inference or drop it"
+  },
+  {
+   "item": "Noise-cancelling headphones 'were invented by Amar Bose in 1978'",
+   "reason": "stated in the Tech Brief (p. 509), which also credits earlier work by Paul Lueg; off the learning objective, and the origin story would need its own tracing"
+  },
+  {
+   "item": "RTINGS figures ('best ANC headphones block over 15 dB in the low range')",
+   "reason": "seen only in a search summary from a consumer review site, not read; a lab-review figure is not needed when F18 exists"
+  },
+  {
+   "item": "Dyson: '8 microphones … 384,000 times per second'",
+   "reason": "seen only in a search summary; a single product's marketing figure, off the chain"
+  },
+  {
+   "item": "Apple: noise cancellation 'adapts the sound signal 200 times per second'",
+   "reason": "original AirPods Pro (2019) only; an adaptation rate, not a loudness figure, and off the chain"
+  },
+  {
+   "item": "Bose's own explanation page",
+   "reason": "bose.com returned empty pages (HTTP 202); not read"
+  },
+  {
+   "item": "F15, F18 (NAL lab figures for AirPods Pro 2: 30 dB seal, 35 dB at 250 Hz, 27 dB average)",
+   "reason": "one product, one lab, trade journal; a decibel figure needs a caveat longer than its line and is off the chain"
+  },
+  {
+   "item": "F16 (Apple: works best when the fit is right)",
+   "reason": "low confidence: only half the sentence was read verbatim; off the chain"
+  },
+  {
+   "item": "F19, F20, F21 (listening-level and hearing-protection studies)",
+   "reason": "abstracts only, small samples; a health angle off the chain that needs its own video"
+  },
+  {
+   "item": "Headphones make 'silence' (the slot hook's word)",
+   "reason": "Sony: 'not completely canceled' (F17); the hook says 'quieter' instead"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+# Headphones that cancel sound with sound
+
+Broadcast Content Factory video `0384ff08-e0b5-483c-87f7-1d020769238d`, routine "MonDec14" slot 3
+(post at 2026-12-14 09:50 UTC, approval: auto). One session (`STEP=all`), branch `factory/headphones-that-cancel-sound-with-sound-0384ff`.
+
+- **Account:** @storytime_scroll (no avatar, no brand kit).
+- **Genre:** explainer. **Structure:** unexpected-fact-cause-implication. **Hook technique:** counter-intuitive.
+- **Platform / format:** Instagram Reels, 9:16, 1080×1920, aim 25–40 s.
+- **Style:** luminous-3d.
+- **Voice:** r3-m02 (Man: curious explainer). Credit: "Voice: AI (Qwen3-TTS)".
+- **Music:** "Envision" by Kevin MacLeod. Credit: `Music: "Envision" by Kevin MacLeod (incompetech.com), CC BY 4.0`.
+
+## Idea
+Noise-cancelling headphones use small microphones to measure incoming sound and play the same wave flipped upside
+down, so peaks meet troughs and cancel (destructive interference). It works best on steady low sounds like engine hum
+and less well on sudden or high-pitched sounds, which is why voices still get through. Show two waves sliding together
+into a flat line.
+
+- **Audience:** curious scrollers who wear earbuds or headphones daily, no physics background.
+- **Hook (slot draft, H1):** "Your headphones make silence by playing more sound."
+- **Payoff:** two waves slide together into a flat line; why the plane hum vanishes but voices don't.
+- **Caption caveat (planner):** passive padding also blocks some high-frequency noise.
+
+## Corrections outstanding
+None yet.
+
+## Guidance read
+- 2026-12-14 idea: broadcast-factory SKILL.md, lab/playbook/factory-notes-script.md, factory-notes-film.md,
+  animated-video SKILL.md, profiles/video-script.md.
+- 2026-12-14 script: video-script SKILL.md (Script) and references research.md, plan.md, structures.json,
+  hook-types.md + hook-types.json, explainers.md, order.md, ear-rules.md, pacing.md, script-review.md;
+  lab/playbook/factory-notes-script.md; broadcast-factory SKILL.md §3 (script row) and §8 step 2; profiles/video-script.md.
+
+## Script (2026-12-14)
+- H1 kept as the slot's counter-intuitive hook, reworded "make silence" → "cut noise" (Sony: noise "is not completely
+  canceled", F17). Fresh judge picked H1 × V1 (subject-alive). Structure kept: unexpected-fact-cause-implication.
+- qa.py --stage script: 26 pass · 1 warn (hook first sentence ~3.2 s at 2.7 w/s, ~3.0 s at r3-m02's 2.8) · 0 fail.
+- Fresh reviewers: r1 0 blocking / 2 major / 3 minor; r2 0 blocking / 2 major / 4 minor; all majors and minors fixed.
+- Subagents (researcher, judge, reviewers) ran as separate `claude -p` sessions: this run had no subagent tool.

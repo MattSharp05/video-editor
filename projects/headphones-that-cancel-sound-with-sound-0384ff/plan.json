@@ -1,0 +1,187 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "structure_why": "the slot's structure; the facts carry it: the unexpected fact (more sound makes it quieter) is F01/F05, the cause is the flip and cancel chain, the implication is why the hum fades but voices don't",
+ "objective": "After watching, the viewer can explain how noise-cancelling headphones make things quieter by playing a flipped copy of the noise, and why a steady engine hum fades while voices still get through.",
+ "misconception": "none",
+ "misconception_note": "the structure needs no myth line: the hook's fact creates the belief to resolve. The researcher's 'they just block sound like earplugs' is half true (padding does block high sounds, F14), so naming it would cost a fairness line",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "tiny microphones measure the noise coming in",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the speaker plays a copy of that noise, flipped upside down",
+   "claims": [
+    "F05"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "each peak meets a dip, so the two waves cancel",
+   "claims": [
+    "F08"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 33,
+  "wpm": 160,
+  "words": 88
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "the hook's fact and link one"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SHOW",
+   "reason": "microphones outside and inside the earpiece: the picture places them, no words needed"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SHOW",
+   "reason": "built-in microphones, the parts shot"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SHOW",
+   "reason": "equal-but-opposite: the two mirrored waves"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "link two, the flipped copy"
+  },
+  {
+   "claim": "F06",
+   "outcome": "POST CAPTION",
+   "reason": "the name 'anti-noise' is nice but a new term"
+  },
+  {
+   "claim": "F07",
+   "outcome": "POST CAPTION",
+   "reason": "the term 'destructive interference' for the curious; the voice shows it instead of naming it"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "link three, peak meets dip"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "the evidence: lower frequencies like engine hum are what gets cancelled"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SHOW",
+   "reason": "Sony's help page agrees with F09 (low band, vehicles); the picture's plane hum carries it, no line cites it"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "the 500 Hz figure is a number the video doesn't need"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "steady (periodic) sounds work; fast changes can't be flipped in time: the limit"
+  },
+  {
+   "claim": "F13",
+   "outcome": "POST CAPTION",
+   "reason": "high-pitched sounds are hardest; the caption adds it"
+  },
+  {
+   "claim": "F14",
+   "outcome": "POST CAPTION",
+   "reason": "the planner's caveat: the padding blocks the high sounds"
+  },
+  {
+   "claim": "F15",
+   "outcome": "CUT",
+   "reason": "unapproved, one product"
+  },
+  {
+   "claim": "F16",
+   "outcome": "CUT",
+   "reason": "unapproved, low confidence"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "without 'mostly' the payoff implies total silence"
+  },
+  {
+   "claim": "F18",
+   "outcome": "CUT",
+   "reason": "unapproved, one product"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "unapproved, off the chain"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "unapproved, off the chain"
+  },
+  {
+   "claim": "F21",
+   "outcome": "CUT",
+   "reason": "unapproved, off the chain"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "without it the video implies voices vanish too; ties speech to the fast-change limit"
+  },
+  {
+   "claim": "F23",
+   "outcome": "SAY",
+   "reason": "corroborates F22 on the limit line"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "tug of war (two teams pulling equally, the rope doesn't move)",
+   "card": [
+    {
+     "part": "one team pulling",
+     "real": "the outside noise pushing the air",
+     "maps": true
+    },
+    {
+     "part": "the other team pulling the other way",
+     "real": "the flipped copy pushing the opposite way",
+     "maps": true
+    },
+    {
+     "part": "the teams pull steadily for minutes",
+     "real": "the copy must follow every wiggle of the wave, moment by moment",
+     "maps": false,
+     "breaks": "a wave reverses direction constantly; a tug of war is one steady pull, so it hides why fast-changing voices escape"
+    }
+   ],
+   "decision": "drop",
+   "why": "animating the two real waves meeting is clearer and costs no extra words"
+  }
+ ],
+ "post_caption": [
+  "F07",
+  "F13",
+  "F14",
+  "F06"
+ ],
+ "check_question": "Why does a plane's engine hum fade in noise-cancelling headphones while voices still get through?"
+}

@@ -1,0 +1,12 @@
+[
+  {"line": "8", "rule": "simplification", "severity": "major",
+   "fix": "'too fast for the headphones to flip in time' says voices can't be cancelled at all; F22's caveat is 'say harder, never can't' and F12 says 'very hard'. Soften to 'often too fast' / 'mostly too fast' so the limit stays partial, matching line 6's 'still get through'"},
+  {"line": "8", "rule": "chain", "severity": "major",
+   "fix": "the limit rests on timing ('in time'), but lines 3-5 never say the flipped copy has to keep up with the noise moment by moment; the viewer meets that requirement for the first time in line 8. Make the timing explicit in line 4 or 5 (the copy must match the wave as it arrives), so line 8 follows from what came before and the check question's 'why' is fully answerable"},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'your quiet is the hum, mostly erased…' heard once parses as 'the quiet is the hum'; put the subject first (rule 2) so the hum being erased is the main clause and 'mostly' stays"},
+  {"line": "4", "rule": "picture-first", "severity": "minor",
+   "fix": "'flipped upside down' only means something if the noise is a wave, and no line says so until line 5's 'two waves'. Make sure the amber wave is on screen under line 3 and the flip is drawn under line 4 (V1 starts with it; keep it there through the parts line)"},
+  {"line": "7", "rule": "numbers", "severity": "minor",
+   "fix": "cites F10, Sony's own help page, without naming Sony aloud; either say 'Sony says…' or drop F10 from claims and let F09/F12/F22 carry the line"}
+]

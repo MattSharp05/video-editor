@@ -1,0 +1,14 @@
+[
+  {"line": "7", "rule": "simplification", "severity": "major",
+   "fix": "'steady, low sounds' set against 'voices' on the next line invites the excluded inference 'voices get through because they are high-pitched' (research.json excluded; no source says it of voices), and nothing in the voice explains why 'low' matters. Drop 'low' from the spoken line so the contrast rests on steady vs fast-changing (F12, F22), and leave low/high to the F13/F14 post caption"},
+  {"line": "6", "rule": "picture-first", "severity": "major",
+   "fix": "'voices' first appears here, but nothing earlier puts a voice on screen (the hook matrix already noted no voice in V1). Show a voice, e.g. a person talking with a jagged, fast-changing wave next to the smooth amber hum, as this line is spoken, so line 8 has a picture to point at"},
+  {"line": "3", "rule": "picture-first", "severity": "minor",
+   "fix": "'a plane's hum' names a plane that V1 doesn't show (dark space, ear cup, amber wave). Add a small plane or cabin cue to the amber wave's source on this line; line 7's 'that hum' depends on it"},
+  {"line": "5", "rule": "simplification", "severity": "minor",
+   "fix": "card 'FLAT LINE' together with 'cancel out' reads as total silence for four lines until 'mostly' on line 9 (F08 is 'in principle', F17 'not completely canceled'). Let the line settle almost flat rather than perfectly flat, or change the card to 'PEAK + DIP = CANCEL'"},
+  {"line": "8", "rule": "simplification", "severity": "minor",
+   "fix": "the card 'TOO FAST TO KEEP UP' drops the voice's 'often', so with sound off it reads as voices never being reduced (F22 says only 'harder'). Make the card 'OFTEN TOO FAST' or 'VOICES: TOO FAST'"},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'So' follows the voices line, so it sounds as if the hum being erased is a result of voices changing fast. Use a join that returns to the main loop (e.g. open on 'But the hum' or 'The steady hum') and keep the verb 'cancel' used on line 5 rather than switching to 'erased'"}
+]
