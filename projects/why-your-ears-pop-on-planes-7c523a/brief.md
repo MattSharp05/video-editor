@@ -103,3 +103,11 @@ None yet.
     highlight prop; amber on "open"/"block" would break amber = air).
   - signoff: the plane descends (900 + 45 px/s, was 16) nose-down (pitch -0.3, was -0.12).
   - Not done: the empty bottom third of the ear scenes (reframing needs layout/camera work, no time).
+  - Render v3: chunks at CONC 4 (~18 min), `mux.sh v3`. Delivered: `renders/final.mp4` 1080x1920 H.264 30 fps, 45.77 s,
+    1373 frames, 35.0 MB, -14.2 LUFS, -2.2 dBTP; `renders/proxy.mp4` 720x1280, 9.6 MB; `renders/cover.jpg` re-exported at
+    3.0 s (card "Your ears pop on planes." + the glowing tube); `stills/contact-2s.jpg` and `film/out/review/` re-shot.
+  - qa-render.json after pass 2: 26 pass, 4 warn, 0 fail (same warns as v1; frame0.alive Δ 1.17; visual.contrastText
+    worst 5.7:1 at 36.33 s, the red "block"). render.dead / frame0.alive / render.flicker restored by hand after the merge.
+  - Still open: the bottom third of the ear scenes is empty; the open card wraps to two lines ("Swallow or yawn can /
+    open it", 29.8-34.8 s); motion stays low (v1 readout median 1.5 movers/s, not re-measured on v3); quarter-scale
+    preview, mute test and determinism not run; a new fresh visual score is needed (not by the builder).

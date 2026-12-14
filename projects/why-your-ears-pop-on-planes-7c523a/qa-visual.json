@@ -18,7 +18,7 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, worst 10.4:1 at 43.40s",
+   "measured": "23 stills, worst 5.7:1 at 36.33s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
