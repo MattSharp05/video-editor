@@ -1,8 +1,8 @@
 {
  "stage": "visual",
  "summary": {
-  "pass": 4,
-  "warn": 2,
+  "pass": 5,
+  "warn": 1,
   "fail": 0
  },
  "checks": [
@@ -45,10 +45,9 @@
   {
    "id": "visual.flashing",
    "category": "visual",
-   "status": "warn",
-   "measured": "not measured",
-   "threshold": "<= 3 flashes in any second",
-   "note": "no render at None"
+   "status": "pass",
+   "measured": "most 0 flash(es) in a second",
+   "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]
 }

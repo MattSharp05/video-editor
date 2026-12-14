@@ -277,3 +277,4 @@ List each change here (file, what, why) so an upstream sync keeps it.
   `kit/captions.tsx` caption scrim on from frame 0 (a -9 luma step when it popped on with line 1) and unspoken words
   at 0.86 (0.62 measured 4.4:1); `families/hook.tsx` the frame-0 card already settled at frame 0). Why: the next film
   shouldn't rediscover them (factory why-your-ears-pop-on-planes). Ours; keep on sync.
+- 2026-12-14 `video-script`: qa.py check_captions matches a caption's first three words (was one): "the cabin air presses less." matched the earlier "the plane" and called an on-time caption 1.18 s late (why-your-ears-pop-on-planes; same lines as the-missing-dollar / two-trains-and-a-fly branches). Keep on sync.

@@ -89,9 +89,16 @@ const on = (pp: PictureProps, id: string, frac: number, d: number, lead = 0.1) =
 //     drawn shut, glows along its length on "tiny tube". No flow through it, no pulse, the eardrum never moves.
 const Hook: React.FC<PictureProps> = (pp) => {
   clearEar();
-  const drift = 0.15 + 0.85 * smooth(pp.t / Math.max(1.5, durS(pp)));
-  return <Ear t={pp.t + 1.5} s={{bulge: 0, ear: 1, out: 0.6, drift, glow: on(pp, 'glow', 0.3, 0.45), open: 0.12}} />;
+  // frame0.alive (qa, v1 measured Δ 0.56 at frame 6): the drift eases OUT (fastest at frame 0) and the whole ear set
+  // glides toward the lens from frame 0 (the camera push eases in, so alone it barely moves in the first frames).
+  const x = Math.min(1, pp.t / Math.max(1.5, durS(pp))), drift = 0.15 + 0.85 * (1 - (1 - x) * (1 - x));
+  return (
+    <group position={[0, 0, GLIDE * pp.t]}>
+      <Ear t={pp.t + 1.5} s={{bulge: 0, ear: 1, out: 0.6, drift, glow: on(pp, 'glow', 0.3, 0.45), open: 0.12}} />
+    </group>
+  );
 };
+const GLIDE = 0.1; // scene units per second toward the camera, hook only
 // parts: the air pocket lights on "pocket", the tube on "tube" (it leads down to the back of the nose).
 const Parts: React.FC<PictureProps> = (pp) => {
   clearEar();

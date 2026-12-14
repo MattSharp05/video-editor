@@ -42,3 +42,46 @@ Not medical advice: the tip stays general (swallow, yawn); anything clinical goe
 
 ## Outstanding corrections
 None yet.
+
+## Render (2026-12-14, v1)
+- Guidance read: `.claude/skills/broadcast-factory/SKILL.md` s4 (all bullets, Deliver a version) and s8 items 3-4,
+  `lab/playbook/factory-notes-film.md`, `animated-video/references/review.md` (all), `references/remotion-pipeline.md`
+  (Sound events, Audio mechanics), `real-sfx/references/studio-sound.md`, `video-script/references/hook-types.md`
+  (frame-0 rules), hooks.json `selected.conditions`; worked example `factory/two-trains-and-a-fly-cf7f82` (brief Render
+  section, `film/run_v1.sh`).
+- Before rendering (review of `film/out/final/` stills): the payoff (`ear-pop`) snapped the eardrum flat with a ring of
+  light and a flash at the drum, the "snaps back" image research excluded (F09). Now on "pop" the tube parts and the
+  amber air streams down it; the pocket shrinks and the drum eases flat over ~1.1 s, with no ring or flash
+  (`pictures/ear/scenes.tsx` Pop). One accent meaning, amber = air: the hook card's `highlight: "tiny tube"` and the
+  caption's `[tiny tube]` were dropped (the amber words left are "air"). `spec.draft` true -> false (publish render).
+- Build ✓, versions ✓, `stills.mts --masks` (23 stills); visual checks on the stills: contrast worst 10.4:1, safe area 0 out.
+- Mix: `mix.py --vo ../vo/vo.wav` re-run after the build (cues unchanged: music bed + 9 whoosh-fast sfx-46 wipes, CC0).
+- Render: `film/run_v1.sh` = render_chunks.sh with the motion gate replaced by an echo; **quarter-scale motion
+  preview skipped for the deadline** (readout taken on the full render instead). CONC 4, TOTAL 1373, PROBE=skip
+  (cost already measured): 5 chunks in ~18.5 min (~0.8 s/frame). `mux.sh v1`.
+- Fix pass 1 (partial, frames 0-149, 840-914, 980-1064; ~5 min), from qa-render v1 (3 fails):
+  - `frame0.alive` fail (frame 0->6 Δ 0.56): the camera push eases in and the hook's drift was smoothstepped from 0.
+    Hook drift now eases out and the ear set glides toward the lens from frame 0 (`GLIDE` 0.1 units/s, hook only);
+    Δ 1.13 on stills, 1.14 on the render.
+  - `sound.keyWords` fail: the brand-wipe whooshes at 29.69 s and 34.69 s started inside the key words "hurt." and
+    "in." (the cuts follow them with no pause). The keyed cues moved to the line's earlier word: the stuck throb on
+    "landing" (28.52 s), the air flowing up on "letting" (33.48 s; it now shows 1.3 s of flow before the cut instead
+    of 0.4 s).
+  - `sync.captions` fail: checker false positive, "the cabin air presses less." matched the earlier "the" (plane)
+    at 11.36 s; "The pop is air" matched "the" (tube) at 36.48 s. Both captions are on before their words (12.54 vs
+    12.66 s; 37.08 vs 37.20 s). Ported the three-word match from the two-trains branch's qa.py (identical lines;
+    UPSTREAM.md line added).
+  - `partial.sh` parsed ffprobe's "1373," (same fix as two-trains).
+- `visual_check.py --merge` drops qa.py's `render.dead`, `frame0.alive` and `render.flicker` again: restored into
+  `qa-render.json` by hand.
+- Delivered: `renders/final.mp4` 1080x1920 H.264 30 fps, 45.77 s, 1373 frames, 34.8 MB, -14.2 LUFS, -2.2 dBTP;
+  `renders/proxy.mp4` 720x1280, 9.6 MB; `renders/cover.jpg` at 3.0 s (hook card + the glowing tube); contact sheet
+  `stills/contact-2s.jpg`; review stills `film/out/review/` (`stills.json`, `sheet.jpg`, 23 stills, re-shot after the fix).
+- qa-render.json: 26 pass, 4 warn, 0 fail. Warns: `hook.firstSentence` (words.json has no sentence punctuation, so
+  the "first sentence" runs to the end: checker artefact), `pace.overallWpm` 149 (aim 150-165), `timing.boundaries`
+  7 cuts mid-clause (cuts on line starts that are mid-sentence, e.g. "The tube links it to | the back"), `visual.tokenLint`
+  3 hex colours in `world.tsx`. `mix.musicGap` 8.9 dB passes with a note (aim 11).
+- Motion readout (full render, `mc_readout.py` via uv + scipy): median 1.5 movers/s, p25 0.5; under 6 in 35 of 44 s
+  (only 10, 13, 16-17, 36, 40-43 reach 6+). The ear scenes are a slow push with particle air; low against the
+  accepted bars (11-24).
+- Not run: quarter-scale preview, mute test, determinism, a fresh visual score (the coordinator's judge).

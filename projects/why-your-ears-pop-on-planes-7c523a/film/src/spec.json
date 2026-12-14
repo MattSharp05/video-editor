@@ -194,9 +194,9 @@
    "cues": [
     {
      "id": "hurt",
-     "word": "hurt.",
-     "what": "strain glows on the eardrum",
-     "at": 29.34
+     "word": "landing",
+     "what": "strain throbs on the eardrum",
+     "at": 28.52
     }
    ],
    "window": [
@@ -224,9 +224,9 @@
     },
     {
      "id": "in",
-     "word": "in.",
+     "word": "letting",
      "what": "air flows up into the ear",
-     "at": 34.38
+     "at": 33.48
     }
    ],
    "window": [
