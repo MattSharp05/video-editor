@@ -259,8 +259,8 @@
    "source": "MSD Manual Consumer Version, 'Barotrauma of the Ear', https://www.msdmanuals.com/home/ear-nose-and-throat-disorders/middle-ear-disorders/barotrauma-of-the-ear",
    "source_type": "other",
    "accessed": "2026-12-14",
-   "confidence": "medium",
-   "caveat": "not re-opened in the fact-check pass (msdmanuals.com not fetched); MSD Manual consumer page; post caption only",
+   "confidence": "high",
+   "caveat": "quote re-read at msdmanuals.com 2026-12-14 (fact-check pass, round 1 fix): matches. Say only that a cold can block the tube; no tears, bruising or medicine in the voice (clinical detail stays in the caption)",
    "verification": "primary",
    "approved": true
   },

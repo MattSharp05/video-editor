@@ -92,7 +92,7 @@ export const Sky: React.FC = () => {
 // the cloud sea: procedural noise in the shader, lit from the sunset side, fading into the horizon band
 const SEA_V = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const SEA_F = `varying vec3 vW; uniform float uT; uniform vec3 lo; uniform vec3 hi; uniform vec3 hor; uniform vec3 rim; uniform vec3 cam;
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
  return mix(mix(h(i), h(i + vec2(1, 0)), u.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), u.x), u.y); }
 float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a * n(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
@@ -109,7 +109,7 @@ void main(){
 export const CloudSea: React.FC<{t: number; y: number}> = ({t, y}) => {
   const m = useMemo(() => new THREE.ShaderMaterial({vertexShader: SEA_V, fragmentShader: SEA_F, fog: false,
     // lint-ok: cloud tops in dusk light (shadowed blue-grey, lit lilac-grey, rose rim from the sunset)
-    uniforms: {uT: {value: 0}, lo: {value: C('#121a33')}, hi: {value: C('#454a6e')}, hor: {value: C(SKY.hor)}, rim: {value: C('#9a6466')}, cam: {value: CAM.position.clone()}}}), []);
+    uniforms: {uT: {value: 0}, lo: {value: C('#1a2242')}, hi: {value: C('#454a6e')}, hor: {value: C(SKY.hor)}, rim: {value: C('#9a6466')}, cam: {value: CAM.position.clone()}}}), []);
   m.uniforms.uT.value = t;
   return <mesh material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, -60]}><planeGeometry args={[400, 400]} /></mesh>;
 };
@@ -191,13 +191,13 @@ export const Airliner: React.FC<{t: number; windows?: number}> = ({t, windows = 
       <mesh geometry={fus} material={body} />
       {/* belly fairing and cockpit glass */}
       <mesh material={belly} position={[0.05, -0.08, 0]} scale={[0.7, 0.07, 0.11]}><sphereGeometry args={[1, 24, 12]} /></mesh>
-      <mesh material={dark} position={[1.07, 0.06, 0]} rotation={[0, 0, -0.5]} scale={[0.07, 0.03, 0.105]}><sphereGeometry args={[1, 16, 10]} /></mesh>
+      <mesh material={dark} position={[1.04, 0.075, 0]} rotation={[0, 0, -0.42]} scale={[0.06, 0.02, 0.112]}><sphereGeometry args={[1, 16, 10]} /></mesh>
       <primitive object={win} />
       {[1, -1].map((side) => (
         <group key={side} scale={[1, 1, side]}>
           <mesh geometry={wing} material={body} position={[0.12, -0.07, 0.11]} rotation={[0, 0, 0.04]} />
           {/* winglet */}
-          <mesh material={body} position={[-0.42, -0.0, 1.23]} rotation={[0.25, 0, 0]}><boxGeometry args={[0.1, 0.16, 0.012]} /></mesh>
+          <mesh material={body} position={[-0.27, -0.02, 1.265]} rotation={[0.2, 0, 0]}><boxGeometry args={[0.11, 0.13, 0.012]} /></mesh>
           {/* engine: nacelle, intake, fan face, pylon */}
           <group position={[0.18, -0.17, 0.42]}>
             <mesh material={body} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.072, 0.06, 0.32, 24]} /></mesh>
@@ -208,8 +208,8 @@ export const Airliner: React.FC<{t: number; windows?: number}> = ({t, windows = 
           </group>
           <mesh geometry={stab} material={body} position={[-1.02, 0.05, 0.04]} />
           {/* nav light on the wing tip: red left, green right (quiet roles: no meaning in the film) */}
-          <mesh position={[-0.42, -0.04, 1.2]}><sphereGeometry args={[0.014, 8, 6]} /><meshBasicMaterial color={side > 0 ? color.problem : '#5cff9a'} toneMapped={false} /></mesh>{/* lint-ok: green nav light */}
-          <sprite position={[-0.42, -0.04, 1.2]} scale={[0.16, 0.16, 1]}><spriteMaterial map={halo()} color={side > 0 ? color.problem : '#5cff9a'} transparent opacity={0.8} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite>{/* lint-ok: green nav light */}
+          <mesh position={[-0.3, -0.06, 1.25]}><sphereGeometry args={[0.014, 8, 6]} /><meshBasicMaterial color={side > 0 ? color.problem : '#5cff9a'} toneMapped={false} /></mesh>{/* lint-ok: green nav light */}
+          <sprite position={[-0.3, -0.06, 1.25]} scale={[0.16, 0.16, 1]}><spriteMaterial map={halo()} color={side > 0 ? color.problem : '#5cff9a'} transparent opacity={0.8} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite>{/* lint-ok: green nav light */}
         </group>
       ))}
       <mesh geometry={fin} material={body} position={[-0.95, 0.1, -0.009]} />
@@ -293,10 +293,10 @@ const faceTexture = () => {
   const S = 0.5, c = document.createElement('canvas'); c.width = 540; c.height = 960;
   const g = c.getContext('2d')!; g.scale(S, S);
   const hex = (k: THREE.Color) => `#${k.getHexString()}`;
-  const tissue = hex(mix(color.surface, color.problem, 0.2).multiplyScalar(0.9));
+  const tissue = hex(mix(color.surface, color.problem, 0.14).multiplyScalar(0.62));
   const brain = hex(mix(color.surface, color.muted, 0.18).lerp(C(color.problem), 0.08));
-  const bone = hex(mix(color.surface, color.muted, 0.55));
-  const boneHi = hex(mix(color.muted, color.paper, 0.25));
+  const bone = hex(mix(color.surface, color.muted, 0.4));
+  const boneHi = hex(mix(color.muted, color.paper, 0.1));
   const pore = hex(mix(color.surface, color.ink, 0.5));
   const skin = hex(mix(color.muted, color.problem, 0.35));
   const fat = hex(mix(color.surface, color.signal, 0.12));
@@ -325,13 +325,12 @@ const faceTexture = () => {
     g.strokeStyle = boneHi; g.globalAlpha = 0.55; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
   }
   // the jaw joint (mandible head) under the canal
-  g.fillStyle = bone; g.beginPath(); g.ellipse(300, 1010, 95, 62, -0.15, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = boneHi; g.lineWidth = 8; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1;
-  g.fillStyle = bone; g.beginPath(); g.moveTo(230, 1050); g.lineTo(370, 1050); g.lineTo(330, 1700); g.lineTo(200, 1700); g.closePath(); g.fill();
+  g.globalAlpha = 0.55; g.fillStyle = bone; g.beginPath(); g.ellipse(300, 1000, 80, 52, -0.15, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = boneHi; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1;
   // muscle fibres below
-  g.strokeStyle = hex(mix(color.surface, color.problem, 0.38)); g.lineWidth = 3;
+  g.strokeStyle = hex(mix(color.surface, color.problem, 0.3).multiplyScalar(0.8)); g.lineWidth = 3;
   for (let i = 0; i < 140; i++) { const x = 380 + random(`fx${i}`) * 700, y = 1100 + random(`fy${i}`) * 820;
-    g.globalAlpha = 0.25 + random(`fa${i}`) * 0.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 90, y + 180); g.stroke(); }
+    g.globalAlpha = 0.15 + random(`fa${i}`) * 0.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 90, y + 180); g.stroke(); }
   g.globalAlpha = 1;
   // skin and fat along the outside
   g.lineCap = 'round';
@@ -341,7 +340,7 @@ const faceTexture = () => {
   }
   // value: darker away from the middle ear
   const vg = g.createRadialGradient(600, 900, 120, 600, 900, 1100);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.72)'); // lint-ok: vignette alpha ramp
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.8)'); // lint-ok: vignette alpha ramp
   g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   // map slab-local (x, y) to the canvas: affine from three corners (the slab is nearly square to the camera)
@@ -354,15 +353,9 @@ const extrude = (s: THREE.Shape, depth: number, bevel: number) => {
   g.translate(0, 0, -depth); return g;
 };
 // lint-ok-free colours: anatomy from the palette (bone = muted over surface, soft tissue = a little problem-red)
-const BONE = () => mix(color.surface, color.muted, 0.42);
 const SOFT = () => mix(color.surface, color.problem, 0.22).lerp(C(color.muted), 0.18);
 const LINING = () => mix(color.ink, color.problem, 0.16).lerp(C(color.muted), 0.12);
 
-/** a tube through slab-local points (px list), radius in px */
-const pxTube = (pts: P2[], rpx: number, z: number, seg = 48) => {
-  const curve = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(...L3(x, y, z))));
-  return new THREE.TubeGeometry(curve, seg, rpx * UPX, 12, false);
-};
 
 /** The fixed anatomy: both pieces of the cut, the cavity lining behind, the outer ear, inner ear and the backdrop. */
 export const EarSet: React.FC = () => {
@@ -378,7 +371,7 @@ export const EarSet: React.FC = () => {
       wall: new THREE.MeshStandardMaterial({color: mix(color.muted, color.problem, 0.25), map: tx, roughness: 0.6, metalness: 0}),
       lining: new THREE.MeshStandardMaterial({color: LINING(), map: tissueTex('lin'), roughness: 0.55, metalness: 0}),
       skin: new THREE.MeshStandardMaterial({color: SOFT(), map: tx, bumpMap: tx, bumpScale: 0.6, roughness: 0.6}),
-      inner: new THREE.MeshStandardMaterial({color: mix(color.muted, color.second, 0.18), roughness: 0.45, metalness: 0.1, emissive: C(color.second), emissiveIntensity: 0.04}),
+      inner: new THREE.MeshStandardMaterial({color: mix(color.muted, color.surface, 0.35), roughness: 0.45, metalness: 0.1}),
       back: new THREE.MeshBasicMaterial({color: mix(color.ink, color.second, 0.1)}),
     };
   }, []);
@@ -404,7 +397,6 @@ export const EarSet: React.FC = () => {
       pts.push(new THREE.Vector3(...L3(x + r * Math.cos(u), y + r * Math.sin(u), 0.025))); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 7 * UPX, 8, false);
   }), []);
-  const canalSkin = useMemo(() => [pxTube([[150, 768], [300, 772], [426, 768]], 8, 0.02), pxTube([[150, 886], [300, 882], [434, 886]], 8, 0.02)], []);
   // the backdrop: the cabin beyond the head (dark, a little blue), far enough to hide the stage floor
   const back = useMemo(() => { const a = pxAtZ(-200, -300, 1.0), b = pxAtZ(1300, 2200, 1.0); return {c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 1.0] as V3, w: b[0] - a[0], h: a[1] - b[1]}; }, []);
   return (
@@ -416,7 +408,6 @@ export const EarSet: React.FC = () => {
         {/* the cavities' far wall, lined with soft tissue (inside the head only: the outside stays open air) */}
         <mesh geometry={lining} position={[0, 0, -D + 0.004]} material={mats.lining} />
         <mesh geometry={pinna} material={mats.skin} position={[0, 0, 0.02]} />
-        {canalSkin.map((g, i) => <mesh key={i} geometry={g} material={mats.skin} />)}
         <mesh geometry={cochlea} material={mats.inner} />
         {canals.map((g, i) => <mesh key={i} geometry={g} material={mats.inner} />)}
         {/* a cool rim from the upper left catches every bevel */}

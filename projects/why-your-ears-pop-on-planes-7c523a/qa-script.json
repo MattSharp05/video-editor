@@ -10,7 +10,7 @@
    "id": "pace.units",
    "category": "pacing",
    "status": "pass",
-   "measured": "9 lines, 9 tagged",
+   "measured": "10 lines, 10 tagged",
    "threshold": "every line tags its idea units"
   },
   {
@@ -24,21 +24,21 @@
    "id": "pace.density",
    "category": "pacing",
    "status": "pass",
-   "measured": "peak 3.1/10 s at 5.0s–15.0s, average 2.6",
+   "measured": "peak 3.5/10 s at 9.0s–19.0s, average 2.9",
    "threshold": "≤ 5 per 10 s (aim ~3)"
   },
   {
    "id": "pace.rest",
    "category": "pacing",
    "status": "pass",
-   "measured": "longest stretch without a rest 10.0s (from 20.1s)",
+   "measured": "longest stretch without a rest 10.3s (from 19.4s)",
    "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
   },
   {
    "id": "pace.loop",
    "category": "pacing",
    "status": "pass",
-   "measured": "payoff (line 8) starts at 35.6s = 78%",
+   "measured": "payoff (line 8) starts at 37.1s = 83%",
    "threshold": "after 60%, ideally the final 30%"
   },
   {
@@ -52,7 +52,7 @@
    "id": "timing.total",
    "category": "timing",
    "status": "pass",
-   "measured": "estimated length 45.5s",
+   "measured": "estimated length 44.7s",
    "threshold": "40 s ± 15%"
   },
   {
@@ -66,14 +66,14 @@
    "id": "order.roles",
    "category": "script",
    "status": "pass",
-   "measured": "9 lines, in order",
+   "measured": "10 lines, in order",
    "threshold": "hook → misconception → parts → mechanism → evidence → limit → payoff → signoff"
   },
   {
    "id": "order.required",
    "category": "script",
    "status": "warn",
-   "measured": "missing evidence, limit",
+   "measured": "missing evidence",
    "threshold": "hook, mechanism, payoff required; parts, evidence, limit expected",
    "note": "a limit or objection is where fairness goes; evidence is one sourced number or case"
   },
@@ -95,14 +95,14 @@
    "id": "spoken.form",
    "category": "script",
    "status": "pass",
-   "measured": "9 lines",
+   "measured": "10 lines",
    "threshold": "spoken text says numbers in words, no symbols or abbreviations (a lexicon word is allowed)"
   },
   {
    "id": "caption.match",
    "category": "script",
    "status": "pass",
-   "measured": "9 captions, 0 differ from the voice",
+   "measured": "10 captions, 0 differ from the voice",
    "threshold": "caption = the spoken words; digits allowed for numbers"
   },
   {
@@ -158,23 +158,23 @@
    "id": "plan.budget",
    "category": "script",
    "status": "pass",
-   "measured": "112 spoken words of 107 budgeted (105%)",
+   "measured": "109 spoken words of 107 budgeted (102%)",
    "threshold": "≤ 110% of the budget (fail over 130%)"
   },
   {
    "id": "script.readingLevel",
    "category": "script",
    "status": "pass",
-   "measured": "grade 1.2, 112 words, 8.0 words/sentence",
+   "measured": "grade 1.9, 109 words, 8.4 words/sentence",
    "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)"
   },
   {
    "id": "script.wordBudget",
    "category": "script",
    "status": "pass",
-   "measured": "0 of 9 lines timed",
+   "measured": "0 of 10 lines timed",
    "threshold": "words ≤ seconds × 160 ÷ 60 per line (+10 % warn, more fails)",
-   "note": "9 line(s) without `seconds` or plan.json budget.lines: only the total is checked (plan.budget)"
+   "note": "10 line(s) without `seconds` or plan.json budget.lines: only the total is checked (plan.budget)"
   },
   {
    "id": "script.absolutes",

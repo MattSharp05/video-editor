@@ -122,8 +122,8 @@
   },
   {
    "claim": "F14",
-   "outcome": "SAY",
-   "reason": "the payoff: air pushed in can pop too, so 'up or down'; the Valsalva manoeuvre itself (gently) goes to the post caption"
+   "outcome": "POST CAPTION",
+   "reason": "the Valsalva manoeuvre (blow GENTLY) and 'air pushed in can pop' go to the caption; the payoff no longer says 'up or down' (review r1)"
   },
   {
    "claim": "F15",
@@ -132,13 +132,13 @@
   },
   {
    "claim": "F16",
-   "outcome": "SAY",
-   "reason": "the tip: stay awake on descent"
+   "outcome": "POST CAPTION",
+   "reason": "'stay awake on descent' moved to the caption (review r1: one piece of advice per sentence; its reason didn't fit the budget)"
   },
   {
    "claim": "F17",
-   "outcome": "POST CAPTION",
-   "reason": "a cold or allergy can block the tube: clinical, so the caption (brief rule)"
+   "outcome": "SAY",
+   "reason": "the limit line (review r1, fairness): a cold can block the tube, so the tip can fail; re-read at MSD 2026-12-14"
   },
   {
    "claim": "F18",
@@ -154,8 +154,9 @@
   "Line 5: plane descending; outside particles crowd in, the eardrum bows inward.",
   "Line 6: particles at the bottom of the tube bump against the closed slit and don't get through; a red-ish strain glow on the eardrum on 'hurt' (pack's warning colour, not gore).",
   "Line 7: a simple stylised jaw/throat outline moves (swallow); the tube flicks open for a beat and particles flow up into the pocket; eardrum relaxes flat.",
-  "Line 8: both flows replayed side by side in the tube (out on the climb, in on the descent), each with a ring pulse. Card AIR THROUGH A TINY TUBE.",
-  "Line 9: a simple icon pair (swallow, yawn) over the descending plane. Card SWALLOW OR YAWN ON DESCENT."
+  "Line 10 (limit, before the payoff): a soft grey haze fills the tube's lower end; particles stall against it. No warning sound on this beat.",
+  "Line 8 (payoff): particles move through the tube with a ring pulse at the tube (not the eardrum). Card AIR THROUGH A TINY TUBE.",
+  "Line 9: the descending plane with two small icons (swallow, yawn) pulsing beside it. Card SWALLOW OR YAWN ON DESCENT."
  ],
  "analogies": [],
  "post_caption": [
@@ -164,9 +165,10 @@
   "F05",
   "F07",
   "F14",
-  "F17",
+  "F16",
   "F18"
  ],
- "post_caption_note": "F01/F03 (cabins can be kept no higher than 8,000 ft equivalent; there the air pressure is about 75 kPa vs 101 at sea level, roughly a quarter less), F05 (the Eustachian tube, about 3.6 cm long in adults), F07 (a swallow or yawn opens it for about half a second, not every time), F14 (pinch the nose and blow GENTLY), F17 (a cold or allergies can block the tube), F18 (see a doctor if pain or muffled hearing lasts more than a few days); not medical advice.",
- "check_question": "Why can your ears hurt when the plane comes down, and what helps?"
+ "post_caption_note": "F01/F03 (cabins can be kept no higher than 8,000 ft equivalent; there the air pressure is about 75 kPa vs 101 at sea level, roughly a quarter less), F05 (the Eustachian tube, about 3.6 cm long in adults), F07 (a swallow or yawn opens it for about half a second, not every time), F14 (pinch the nose and blow GENTLY), F18 (see a doctor if pain or muffled hearing lasts more than a few days); not medical advice. F16 (stay awake on descent: you swallow less asleep). F17 is now SAY (limit line); allergies stay in the caption.",
+ "check_question": "Why can your ears hurt when the plane comes down, and what helps?",
+ "review_r1": "applied all 6 findings (2 major, 4 minor): review-script.r1.json"
 }

@@ -1,9 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "hook": "Your ears pop on planes. A tiny tube is doing it.",
   "hook_technique": "everyday-explained",
   "structure": "before-mechanism-after",
-  "visual_hook": "V1 familiar-seen-differently: dark luminous-3d void, a stylised glowing ear cross-section (canal, eardrum, air pocket, tiny tube to the back of the nose); accent air particles already drifting toward the tube, which glows on 'tiny tube'. Card THE TINY TUBE BEHIND THE POP from frame 0.",
+  "visual_hook": "V1 familiar-seen-differently: dark luminous-3d void, a stylised glowing ear cross-section (canal, eardrum, air pocket, mostly closed tiny tube to the back of the nose); accent air particles already drifting toward the tube mouth, the tube glowing on 'tiny tube'. Card THE TINY TUBE BEHIND THE POP from frame 0.",
   "promise": "8",
   "lines": [
     {
@@ -18,8 +18,8 @@
     },
     {
       "id": "2",
-      "text": "Behind your eardrum is air. The tube links it to the back of your nose.",
-      "caption": "Behind your eardrum is air. The tube links it to the back of your nose.",
+      "text": "There's air behind your eardrum. The tube links that space to the back of your nose.",
+      "caption": "There's air behind your eardrum. The tube links that space to the back of your nose.",
       "role": "parts",
       "claims": [
         "F04"
@@ -37,8 +37,8 @@
     },
     {
       "id": "4",
-      "text": "So that air swells and slips out down the tube. You may feel a pop.",
-      "caption": "So that air swells and slips out down the tube. You may feel a pop.",
+      "text": "So the air behind your eardrum swells, and slips down the tube.",
+      "caption": "So the air behind your eardrum swells, and slips down the tube.",
       "role": "mechanism",
       "claims": [
         "F08",
@@ -47,8 +47,8 @@
     },
     {
       "id": "5",
-      "text": "Coming down, the cabin air presses harder and pushes your eardrum in.",
-      "caption": "Coming down, the cabin air presses harder and pushes your eardrum in.",
+      "text": "Coming down, the cabin air presses harder, pushing your eardrum in.",
+      "caption": "Coming down, the cabin air presses harder, pushing your eardrum in.",
       "role": "mechanism",
       "claims": [
         "F10"
@@ -56,8 +56,8 @@
     },
     {
       "id": "6",
-      "text": "But air doesn't always get back in by itself. So landing can hurt.",
-      "caption": "But air doesn't always get back in by itself. So landing can hurt.",
+      "text": "But air doesn't always get back in behind it by itself. So landing can hurt.",
+      "caption": "But air doesn't always get back in behind it by itself. So landing can hurt.",
       "role": "mechanism",
       "claims": [
         "F11",
@@ -66,8 +66,8 @@
     },
     {
       "id": "7",
-      "text": "A swallow or a yawn can pull the tube open. Air gets back in.",
-      "caption": "A swallow or a yawn can pull the tube open. Air gets back in.",
+      "text": "A swallow or yawn can pull the tube open, letting air in.",
+      "caption": "A swallow or yawn can pull the tube open, letting air in.",
       "role": "mechanism",
       "claims": [
         "F07",
@@ -75,23 +75,30 @@
       ]
     },
     {
+      "id": "10",
+      "text": "A cold can block the tube.",
+      "caption": "A cold can block the tube.",
+      "role": "limit",
+      "claims": [
+        "F17"
+      ]
+    },
+    {
       "id": "8",
-      "text": "Up or down, the pop is air moving through that tiny tube.",
-      "caption": "Up or down, the pop is air moving through that tiny tube.",
+      "text": "The pop is air moving through that tiny tube.",
+      "caption": "The pop is air moving through that tiny tube.",
       "role": "payoff",
       "claims": [
-        "F09",
-        "F14"
+        "F09"
       ]
     },
     {
       "id": "9",
-      "text": "On the way down, swallow or yawn often, and stay awake.",
-      "caption": "On the way down, swallow or yawn often, and stay awake.",
+      "text": "On the way down, swallow or yawn often.",
+      "caption": "On the way down, swallow or yawn often.",
       "role": "signoff",
       "claims": [
-        "F15",
-        "F16"
+        "F15"
       ]
     }
   ]

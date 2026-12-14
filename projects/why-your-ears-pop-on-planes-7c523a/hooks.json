@@ -12,15 +12,16 @@
         "The air space behind the eardrum is connected to the back of the nose by a tiny tube (F04)",
         "You may feel a pop as air escapes along the tube (F09)"
       ],
-      "promise": "Up or down, the pop is air moving through that tiny tube.",
+      "promise": "The pop is air moving through that tiny tube.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
         "promise": 2,
         "honesty": 2,
-        "sound_off": 2,
+        "sound_off": 1,
         "contiguity": 2
-      }
+      },
+      "judge_notes": "Sound-off 1 (writer gave 2): the card and the ear carry 'ear pop' but nothing muted says 'planes'. Promise 2: it names the tube but not what the tube does (air moving), so the payoff line adds the mechanism rather than restating it."
     },
     {
       "id": "H2",
@@ -31,16 +32,17 @@
         "As the plane climbs, the air behind your eardrum expands and slips out through the tube (F08)",
         "You may feel a pop as air escapes along the tube (F09)"
       ],
-      "promise": "Up or down, the pop is air moving through that tiny tube.",
+      "promise": "The pop is air moving through that tiny tube.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
         "promise": 1,
         "honesty": 2,
-        "sound_off": 2,
+        "sound_off": 1,
         "contiguity": 2
       },
-      "note": "Gives the answer in the hook, so the payoff (line 8) only restates it: promise 1."
+      "note": "Gives the answer in the hook, so the payoff (line 8) only restates it: promise 1.",
+      "judge_notes": "Passes but gives the whole answer in the hook (agree with writer's promise 1); card has no ear/plane word; 'Your ear pop' reads awkwardly aloud."
     },
     {
       "id": "H3",
@@ -52,16 +54,17 @@
         "On the way down, the tube doesn't always let air back in by itself (F11)",
         "Ear pain usually happens as the plane comes down to land (F13)"
       ],
-      "promise": "But air doesn't always get back in by itself. So landing can hurt.",
+      "promise": "But air doesn't always get back in behind it by itself. So landing can hurt.",
       "scores": {
-        "specificity": 2,
+        "specificity": 1,
         "grounding": 2,
         "promise": 2,
         "honesty": 2,
         "sound_off": 1,
         "contiguity": 1
       },
-      "note": "Its question (why does landing hurt?) is answered by line 6, a mechanism line, before the payoff; 'clear easily' is F09's 'escape easily'. The card needs the ear on screen to mean anything; with V1 the words are about up/down while the picture is the ear."
+      "note": "Its question (why does landing hurt?) is answered by line 6, a mechanism line, before the payoff; 'clear easily' is F09's 'escape easily'. The card needs the ear on screen to mean anything; with V1 the words are about up/down while the picture is the ear.",
+      "judge_notes": "Just passes. Facts worded within caveats (F09 'easily', F11/F13 'can hurt'), but no plane or pop named in the spoken line, it is off the title's question (the pop), its 'take-off hurts' belief is unpolled, and its gap closes at line 6 before the named payoff."
     }
   ],
   "visual": [
@@ -146,7 +149,17 @@
   "selected": {
     "verbal": "H1",
     "visual": "V1",
-    "why": "PROVISIONAL (writer's ranking, not the judge's): the slot's hook survives the facts and the tube it names is on screen and lit as it is said. To be replaced by the fresh judge's pick.",
-    "judge": "pending: fresh agent"
+    "why": "The slot's hook survives the facts (F04 'tiny channel', F09 pop as air escapes from the tube) and leaves the how open for the payoff, while V1 lights the exact tube as it is named: same thing, same moment, one change.",
+    "judge": "fresh agent, 2026-12-14: H1 x V1 (H1 11/12, H2 10/12, H3 9/12; matrix: H1xV1 the only cell with no structural risk beyond execution)",
+    "conditions": [
+      "Frame 0 is already moving (particles drifting, 1.05-1.10 push under way): no fade-in, no held still, no title.",
+      "One change at frame 0: particles drift toward the tube mouth; the tube glow starts on the spoken 'tiny tube' (about 1.5 s), not before.",
+      "No particle passes through the tube and no pulse/pop ring in the hook: the air moving through the tube is the payoff line's picture, not the hook's.",
+      "Tube drawn mostly closed (F06), never as an open pipe with continuous flow; the eardrum must not flex, snap or 'pop' (F09 caveat).",
+      "Don't commit to a direction in the hook (payoff says 'up or down'); drift toward the tube mouth reads as climb (F08), which is fine, but no inward-push imagery yet.",
+      "Card stays at six words or fewer, one line, upper third clear of captions, readable in under 1 s. Optional sound-off fix: a card that carries 'plane' (e.g. 'WHY EARS POP ON PLANES' is weaker on contiguity); if kept as written, accept sound_off 1.",
+      "Stylised anatomy, no scale or length on screen (F05 caption only); no source line or 'Eustachian' on screen.",
+      "Run check_script.py --hooks/--script after writing the selection into hooks.json."
+    ]
   }
 }

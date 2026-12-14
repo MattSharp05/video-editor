@@ -58,7 +58,7 @@ const Cabin: React.FC<PictureProps> = (pp) => {
   return (
     <group>
       <SkySet t={t} sea={0.2 - 0.12 * smooth(pp.p)} puffs={1 - 0.6 * k} />
-      <AirMotes center={[at[0], at[1] + 0.1, at[2] - 0.4]} size={[3.4, 4.6, 2.4]} n={160} t={t} thin={k} px={0.07} />
+      <AirMotes center={[at[0], at[1] + 0.1, at[2] - 0.4]} size={[3.4, 4.6, 2.4]} n={220} t={t} thin={k} px={0.11} />
       <Plane t={t} at={at} s={0.62} />
     </group>
   );
