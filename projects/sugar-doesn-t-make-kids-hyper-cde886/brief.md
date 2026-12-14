@@ -110,3 +110,5 @@ and §8 (3: self-check, 4: cover); video-script references/hook-types.md#the-fra
 - 2026-12-14 render redo (NOTE: "#psychology repeats a word of the caption"): film unchanged (v1, git 49cabf2);
   hashtags now mythbusting, sciencefacts, momlife, nutrition. Dropped psychology (in "Child Psychology") and
   parenting ("parent" is in the caption). Rule for next time: no hashtag that contains a caption word, stems included.
+  Reposting v1's upload/proxy paths got a 500 twice; re-rendered the same film (render_chunks + mix + mux, 1390 f,
+  -14.2 LUFS / -2.2 dBTP, PSNR 49 dB vs v1 proxy), uploaded fresh, checkpoint 200 approved. Not queued or posted.
