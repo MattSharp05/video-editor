@@ -54,7 +54,7 @@
         "On the way down, the tube doesn't always let air back in by itself (F11)",
         "Ear pain usually happens as the plane comes down to land (F13)"
       ],
-      "promise": "But air doesn't always get back in behind it by itself. So landing can hurt.",
+      "promise": "But air doesn't always get back up the tube by itself. So landing can hurt.",
       "scores": {
         "specificity": 1,
         "grounding": 2,

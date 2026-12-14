@@ -1,117 +1,117 @@
 {
- "step": "script",
- "intent": "Slot hook+structure kept; 10 lines, 109 words; qa script 25 pass/1 warn/0 fail; judge H1×V1, review r1: 0 blocking (6 fixes applied)",
- "output": {
-  "version": 2,
-  "hook": "Your ears pop on planes. A tiny tube is doing it.",
-  "hook_technique": "everyday-explained",
-  "structure": "before-mechanism-after",
-  "visual_hook": "V1 familiar-seen-differently: dark luminous-3d void, a stylised glowing ear cross-section (canal, eardrum, air pocket, mostly closed tiny tube to the back of the nose); accent air particles already drifting toward the tube mouth, the tube glowing on 'tiny tube'. Card THE TINY TUBE BEHIND THE POP from frame 0.",
-  "promise": "8",
-  "lines": [
-   {
-    "id": "1",
-    "text": "Your ears pop on planes. A tiny tube is doing it.",
-    "caption": "Your ears pop on planes. A tiny tube is doing it.",
-    "role": "hook",
-    "claims": [
-     "F04",
-     "F09"
+  "step": "script",
+  "intent": "Slot hook+structure kept; 10 lines, 110 words; qa 25 pass/1 warn/0 fail; judge H1×V1; review r2: 0 blocking, 0 major (2 minors applied)",
+  "output": {
+    "version": 2,
+    "hook": "Your ears pop on planes. A tiny tube is doing it.",
+    "hook_technique": "everyday-explained",
+    "structure": "before-mechanism-after",
+    "visual_hook": "V1 familiar-seen-differently: dark luminous-3d void, a stylised glowing ear cross-section (canal, eardrum, air pocket, mostly closed tiny tube to the back of the nose); accent air particles already drifting toward the tube mouth, the tube glowing on 'tiny tube'. Card THE TINY TUBE BEHIND THE POP from frame 0.",
+    "promise": "8",
+    "lines": [
+      {
+        "id": "1",
+        "text": "Your ears pop on planes. A tiny tube is doing it.",
+        "caption": "Your ears pop on planes. A tiny tube is doing it.",
+        "role": "hook",
+        "claims": [
+          "F04",
+          "F09"
+        ]
+      },
+      {
+        "id": "2",
+        "text": "There's a pocket of air behind your eardrum. The tube links it to the back of your nose.",
+        "caption": "There's a pocket of air behind your eardrum. The tube links it to the back of your nose.",
+        "role": "parts",
+        "claims": [
+          "F04"
+        ]
+      },
+      {
+        "id": "3",
+        "text": "As the plane climbs, the cabin air presses less.",
+        "caption": "As the plane climbs, the cabin air presses less.",
+        "role": "mechanism",
+        "claims": [
+          "F01",
+          "F03"
+        ]
+      },
+      {
+        "id": "4",
+        "text": "So the air behind your eardrum swells, and slips down the tube.",
+        "caption": "So the air behind your eardrum swells, and slips down the tube.",
+        "role": "mechanism",
+        "claims": [
+          "F08",
+          "F09"
+        ]
+      },
+      {
+        "id": "5",
+        "text": "Coming down, the cabin air presses harder, pushing your eardrum in.",
+        "caption": "Coming down, the cabin air presses harder, pushing your eardrum in.",
+        "role": "mechanism",
+        "claims": [
+          "F10"
+        ]
+      },
+      {
+        "id": "6",
+        "text": "But air doesn't always get back up the tube by itself. So landing can hurt.",
+        "caption": "But air doesn't always get back up the tube by itself. So landing can hurt.",
+        "role": "mechanism",
+        "claims": [
+          "F11",
+          "F13"
+        ]
+      },
+      {
+        "id": "7",
+        "text": "A swallow or yawn can pull the tube open, letting air in.",
+        "caption": "A swallow or yawn can pull the tube open, letting air in.",
+        "role": "mechanism",
+        "claims": [
+          "F07",
+          "F15"
+        ]
+      },
+      {
+        "id": "10",
+        "text": "A cold can block the tube.",
+        "caption": "A cold can block the tube.",
+        "role": "limit",
+        "claims": [
+          "F17"
+        ]
+      },
+      {
+        "id": "8",
+        "text": "The pop is air moving through that tiny tube.",
+        "caption": "The pop is air moving through that tiny tube.",
+        "role": "payoff",
+        "claims": [
+          "F09"
+        ]
+      },
+      {
+        "id": "9",
+        "text": "On the way down, swallow or yawn often.",
+        "caption": "On the way down, swallow or yawn often.",
+        "role": "signoff",
+        "claims": [
+          "F15"
+        ]
+      }
+    ],
+    "post_caption": [
+      "Why do your ears pop on planes? A tiny tube, the Eustachian tube, links the air behind your eardrum to the back of your nose.",
+      "Climbing, the cabin air presses less, so air slips out down the tube: pop. Coming down, air has to get back in, and the tube doesn't always open by itself. That's why landing can hurt. A swallow or a yawn opens it, for about half a second (not every swallow does). Air pushed back in can pop too.",
+      "Cabins can be kept no higher than 8,000 ft equivalent: there the air pressure is about 75 kPa, against 101 at sea level, roughly a quarter less. The adult tube is about 3.6 cm long. Stay awake for landing: you swallow less when asleep. You can also pinch your nose and blow GENTLY to push air in. A cold or allergies can block the tube. If pain or muffled hearing lasts more than a few days, see a doctor. General info, not medical advice.",
+      "Swallow or yawn on the way down.",
+      "Music: \"Inspired\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+      "Voice: AI (Qwen3-TTS)"
     ]
-   },
-   {
-    "id": "2",
-    "text": "There's air behind your eardrum. The tube links that space to the back of your nose.",
-    "caption": "There's air behind your eardrum. The tube links that space to the back of your nose.",
-    "role": "parts",
-    "claims": [
-     "F04"
-    ]
-   },
-   {
-    "id": "3",
-    "text": "As the plane climbs, the cabin air presses less.",
-    "caption": "As the plane climbs, the cabin air presses less.",
-    "role": "mechanism",
-    "claims": [
-     "F01",
-     "F03"
-    ]
-   },
-   {
-    "id": "4",
-    "text": "So the air behind your eardrum swells, and slips down the tube.",
-    "caption": "So the air behind your eardrum swells, and slips down the tube.",
-    "role": "mechanism",
-    "claims": [
-     "F08",
-     "F09"
-    ]
-   },
-   {
-    "id": "5",
-    "text": "Coming down, the cabin air presses harder, pushing your eardrum in.",
-    "caption": "Coming down, the cabin air presses harder, pushing your eardrum in.",
-    "role": "mechanism",
-    "claims": [
-     "F10"
-    ]
-   },
-   {
-    "id": "6",
-    "text": "But air doesn't always get back in behind it by itself. So landing can hurt.",
-    "caption": "But air doesn't always get back in behind it by itself. So landing can hurt.",
-    "role": "mechanism",
-    "claims": [
-     "F11",
-     "F13"
-    ]
-   },
-   {
-    "id": "7",
-    "text": "A swallow or yawn can pull the tube open, letting air in.",
-    "caption": "A swallow or yawn can pull the tube open, letting air in.",
-    "role": "mechanism",
-    "claims": [
-     "F07",
-     "F15"
-    ]
-   },
-   {
-    "id": "10",
-    "text": "A cold can block the tube.",
-    "caption": "A cold can block the tube.",
-    "role": "limit",
-    "claims": [
-     "F17"
-    ]
-   },
-   {
-    "id": "8",
-    "text": "The pop is air moving through that tiny tube.",
-    "caption": "The pop is air moving through that tiny tube.",
-    "role": "payoff",
-    "claims": [
-     "F09"
-    ]
-   },
-   {
-    "id": "9",
-    "text": "On the way down, swallow or yawn often.",
-    "caption": "On the way down, swallow or yawn often.",
-    "role": "signoff",
-    "claims": [
-     "F15"
-    ]
-   }
-  ],
-  "post_caption": [
-   "Why do your ears pop on planes? A tiny tube, the Eustachian tube, links the air behind your eardrum to the back of your nose.",
-   "Climbing, the cabin air presses less, so air slips out down the tube: pop. Coming down, air has to get back in, and the tube doesn't always open by itself. That's why landing can hurt. A swallow or a yawn opens it, for about half a second (not every swallow does). Air pushed back in can pop too.",
-   "Cabins can be kept no higher than 8,000 ft equivalent: there the air pressure is about 75 kPa, against 101 at sea level, roughly a quarter less. The adult tube is about 3.6 cm long. Stay awake for landing: you swallow less when asleep. You can also pinch your nose and blow GENTLY to push air in. A cold or allergies can block the tube. If pain or muffled hearing lasts more than a few days, see a doctor. General info, not medical advice.",
-   "Swallow or yawn on the way down.",
-   "Music: \"Inspired\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
-   "Voice: AI (Qwen3-TTS)"
-  ]
- }
+  }
 }

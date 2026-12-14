@@ -18,8 +18,8 @@
     },
     {
       "id": "2",
-      "text": "There's air behind your eardrum. The tube links that space to the back of your nose.",
-      "caption": "There's air behind your eardrum. The tube links that space to the back of your nose.",
+      "text": "There's a pocket of air behind your eardrum. The tube links it to the back of your nose.",
+      "caption": "There's a pocket of air behind your eardrum. The tube links it to the back of your nose.",
       "role": "parts",
       "claims": [
         "F04"
@@ -56,8 +56,8 @@
     },
     {
       "id": "6",
-      "text": "But air doesn't always get back in behind it by itself. So landing can hurt.",
-      "caption": "But air doesn't always get back in behind it by itself. So landing can hurt.",
+      "text": "But air doesn't always get back up the tube by itself. So landing can hurt.",
+      "caption": "But air doesn't always get back up the tube by itself. So landing can hurt.",
       "role": "mechanism",
       "claims": [
         "F11",

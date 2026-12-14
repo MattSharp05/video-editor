@@ -1,14 +1,10 @@
 [
-  {"line": "4", "rule": "chain", "severity": "major",
-   "fix": "'that air' points back to line 3's subject, 'the cabin air', so L2 can be heard as the cabin air swelling and slipping down the tube. Name the noun: 'So the air behind your eardrum swells and slips out down the tube.'"},
-  {"line": "script", "rule": "fairness", "severity": "major",
-   "fix": "This is a harm topic (ear pain) and the film ends on advice, but there is no limit line: nothing says the tip can fail (a cold or stuffy nose can block the tube, F17) or that pain that lasts needs a doctor (F18). Both are POST CAPTION only. Add one short limit line before line 8, e.g. 'A stuffy nose can block the tube.' (plan.json: F17 to SAY), and pay for the words elsewhere (see the line 9 finding). The alternative is a card on line 9, with the plan noting why the voice leaves it out."},
-  {"line": "8", "rule": "promise", "severity": "minor",
-   "fix": "The promise holds (Q: 'why do my ears pop on planes / what is the tiny tube doing?' A, line 8: 'Up or down, the pop is air moving through that tiny tube.'). But the script only ever puts the pop on the way up (line 4); line 7 never says air coming back in can pop, so 'or down' arrives unprepared. Add 'You may feel a pop.' to line 7 (F14: air pushed in can pop) or drop 'Up or down'."},
-  {"line": "6", "rule": "chain", "severity": "minor",
-   "fix": "Between L3 and L4, nothing says why air must get back in (F10: air has to travel up the tube to even out the push). 'Back in' also leaves the place unsaid. Make it e.g. 'But air doesn't always get back in behind it by itself.' and let the picture (particles stopped at the slit) carry the rest."},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "fix": "'behind it' leans on 'eardrum' at the end of line 5 and 'back in' never says by which way; name the path the next line opens: 'But air can't always get back up the tube by itself.' (keeps F11's 'not always')"},
   {"line": "2", "rule": "ear", "severity": "minor",
-   "fix": "The subject comes last ('Behind your eardrum is air'), against ear rule 2, and 'links it' makes the tube link 'air' rather than the space. Use 'There's air behind your eardrum. The tube links that space to the back of your nose.'"},
-  {"line": "9", "rule": "ear", "severity": "minor",
-   "fix": "Two pieces of advice in one sentence (rule 1), and 'stay awake' has no reason (F16: you swallow less asleep), so it reads as a bare order. If the limit line needs words, cut ', and stay awake' and put it in the post caption. Otherwise split it: 'Stay awake, so you keep swallowing.'"}
+   "fix": "'that space' points to a noun nobody said (sentence one names 'air', not a space); e.g. 'There's a pocket of air behind your eardrum. The tube links it to the back of your nose.'"},
+  {"line": "10", "rule": "chain", "severity": "minor",
+   "fix": "the limit gives no consequence, so it reads as a stray fact between the fix and the payoff; if a word or two fits, tie it to line 7: 'A cold can block the tube, so it may not open.' (stay within F17: no medicine or damage in the voice)"},
+  {"line": "script", "rule": "budget", "severity": "minor",
+   "fix": "about 109 spoken words (budget 107) is about 41 s at 160 wpm before pauses, over the 25 to 40 s target; trimming lines 2, 6 or 10 as above, or dropping 'often' in line 9, brings it under 40 s"}
 ]
