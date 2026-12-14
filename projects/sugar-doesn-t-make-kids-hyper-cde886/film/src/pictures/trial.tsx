@@ -19,7 +19,7 @@ const HyperKid: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
   const s = 1.55;
   return (
     <Svg>
-      <Scribbles cx={cx} cy={feet - hop - 230 * s} r={250} amp={1 - calm} fr={fr} seed="hk" n={7} />
+      <Scribbles cx={cx} cy={feet - hop - 180 * s} r={215} amp={1 - calm} fr={fr} seed="hk" n={7} />
       <Kid x={cx} y={feet} s={s} hop={hop} arms={arms} blind={blind}
         hand={<Cube x={0} y={-8} size={56} fill={color.problem} rot={t * 90 * (1 - calm)} />} />
       {/* the parent: head and pointing arm from the left edge */}
@@ -40,7 +40,7 @@ const HyperKid: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
  *  one into day two's on "fake"; on "Nobody" blindfolds land on the kid(s), the parent, then the researcher. */
 const Calendar: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
   const ks = since(anchors.sugar), kf = since(anchors.fake), kn = since(anchors.nobody);
-  const pageW = 390, gap = stage.width - pageW * 2, top = stage.top + 50, pageH = 450;
+  const pageW = 390, gap = stage.width - pageW * 2, top = stage.top + 80, pageH = 330;
   const pages = [stage.left, stage.left + pageW + gap];
   const fall = (k: number) => interpolate(k, [0, 12], [-260, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const blindK = (d: number) => ramp(kn - d, motion.fast + 4);
@@ -50,13 +50,13 @@ const Calendar: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
       {pages.map((x, i) => {
         const on = i === 0 ? 1 : Math.max(second, ramp(since(anchors.sugar) - 20, motion.base));
         const k = i === 0 ? ks : kf, fill = i === 0 ? color.problem : color.second;
-        const cupX = x + pageW * 0.74, cupY = top + pageH - 50;
+        const cupX = x + pageW * 0.74, cupY = top + pageH - 30;
         return (
           <g key={i} opacity={0.35 + 0.65 * on} transform={`translate(0 ${(1 - on) * 30})`}>
             <rect x={x} y={top} width={pageW} height={pageH} rx={22} fill={color.surface} stroke={color.edge} strokeWidth={line.rule} />
             <rect x={x} y={top} width={pageW} height={46} rx={22} fill={k >= 0 ? fill : color.edge} />
             {[0.25, 0.5, 0.75].map((u) => <rect key={u} x={x + pageW * u - 8} y={top - 22} width={16} height={44} rx={8} fill={color.muted} stroke={color.shade} strokeWidth={line.hair} />)}
-            <Kid x={x + pageW * 0.36} y={top + pageH - 22} s={0.92} hop={bounce(t, 1.1, 10, i * 0.5)} blind={blindK(0)} look={0.6} />
+            <Kid x={x + pageW * 0.36} y={top + pageH - 22} s={0.74} hop={bounce(t, 1.1, 10, i * 0.5)} blind={blindK(0)} look={0.6} />
             {k >= 0 && <Cube x={cupX} y={cupY - 120 + fall(k)} size={44} fill={fill} rot={k < 12 ? k * 8 : 0} glow={1 - ramp(k - 12, 20)} />}
             <Cup x={cupX} y={cupY} s={0.95} />
           </g>

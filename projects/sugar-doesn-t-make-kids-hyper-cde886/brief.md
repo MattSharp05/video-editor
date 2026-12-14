@@ -25,6 +25,10 @@ approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. 
   (misconception-correction-demo), order.md, ear-rules.md, pacing.md, hook-types.md, hook-types.json (in full),
   research.md, picture-first.md; lab/playbook/factory-notes-script.md; profiles/video-script.md; fixtures/clean
   (file shapes).
+- style/visuals (2026-12-14): animated-video SKILL.md (Read before each step), references/direct.md,
+  motion-principles.md, remotion-pipeline.md (a video is data), families.md, templates/parts/README.md,
+  styles/README.md, styles/motion-graphics/README.md + tokens.json; lab/playbook/factory-notes-film.md;
+  video-script references/hook-types.md (frame-0 rules); script.md, pace.json, hooks.json, research.json, plan.json.
 
 ## Steps
 - 2026-12-14 idea: brief written from the slot.
@@ -38,3 +42,11 @@ approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. 
   card "BLIND TESTS FOUND NO SUGAR HIGH"; "sugar-sensitive" on the line 6 card). Fresh judge's pick H1 x V1 kept;
   H2 rewritten ("rated", not "turn hyper"). 103 words, ~38 s speech. qa.py 26 pass / 0 warn / 0 fail;
   check_script.py hooks + script 0 flags.
+- 2026-12-14 style/visuals: film/src/spec.json (11 scenes: hook, trial, no-difference [23 F01], why, party, belief
+  [35 F04], told, rating, closer, caveat, payoff; 21 caption sense units), 9 film pictures in film/src/pictures/
+  (draw.tsx kit, trial.tsx, study.tsx; example `flow` removed). Pack tokens (no brand kit): coral `problem` = sugar,
+  teal `second` = sugar-free, ink band = blindfold, amber `signal` = the answer; dark ink ground per the pack (script's
+  cream ground not used). Built on the real aligned voice (44.6 s). npm run build ✓, typecheck clean. Stills: two fix
+  rounds (calendar/adult overlap, empty number frames -> 23 lands on "sugar", scribbles into the headline, mums
+  scaled up, payoff balloons under the headline, told labels vs bubbles, closer overlap, sight cone). Exports:
+  stills/style.jpg (hook, 1.5 s), stills/s1-s11.jpg.

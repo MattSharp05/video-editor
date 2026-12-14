@@ -6,6 +6,7 @@ import {ramp} from '../families/parts';
 import {Adult, Balloon, Cake, Clipboard, Cube, Cup, Glow, Kid, Scribbles, Svg, Table, bounce} from './draw';
 import type {Picture, PictureProps} from './index';
 
+const SM = 1.0; // mums' scale
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const mix = (a: string, b: string, k: number) => {
   const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -14,7 +15,7 @@ const mix = (a: string, b: string, k: number) => {
 };
 
 /** A party table: cake (never glows), balloons, kids running a game of tag in front. `fun` 0..1 lights the game. */
-const PartyScene: React.FC<{t: number; x0: number; x1: number; floor: number; s: number; fun: number; arrive: number}> = ({t, x0, x1, floor, s, fun, arrive}) => {
+const PartyScene: React.FC<{t: number; x0: number; x1: number; floor: number; s: number; fun: number; arrive: number; bh?: number}> = ({t, x0, x1, floor, s, fun, arrive, bh = 330}) => {
   const w = x1 - x0, tableY = floor - 210 * s;
   const speed = 1 + fun * 1.4;
   return (
@@ -22,8 +23,8 @@ const PartyScene: React.FC<{t: number; x0: number; x1: number; floor: number; s:
       <Glow x={x0 + w * 0.5} y={floor - 120 * s} r={w * 0.55} k={fun * (0.75 + 0.25 * Math.sin(t * 8))} />
       {[0.1, 0.24, 0.8, 0.93].map((u, i) => (
         <g key={i} transform={`translate(0 ${(1 - arrive) * 260})`} opacity={arrive}>
-          <Glow x={x0 + w * u} y={tableY - 330 * s} r={110 * s} k={fun} />
-          <Balloon x={x0 + w * u} y={tableY - 330 * s + Math.sin(t * 2 + i) * 10} r={52 * s} fill={fun > 0.3 ? mix(color.muted, color.signal, fun) : color.muted} sway={Math.sin(t * 1.6 + i) * 8} />
+          <Glow x={x0 + w * u} y={tableY - bh * s} r={110 * s} k={fun} />
+          <Balloon x={x0 + w * u} y={tableY - bh * s + Math.sin(t * 2 + i) * 10} r={52 * s} fill={fun > 0.3 ? mix(color.muted, color.signal, fun) : color.muted} sway={Math.sin(t * 1.6 + i) * 8} />
         </g>
       ))}
       <Table x0={x0 + w * 0.2} x1={x0 + w * 0.8} y={tableY} />
@@ -46,8 +47,8 @@ const Party: React.FC<PictureProps> = ({t, since, stage, anchors}) => {
 
 // ── the two groups (one study): left = told sugar (coral tag), right = told sugar-free (teal tag)
 const groups = (stage: PictureProps['stage']) => {
-  const floor = (stage.top + stage.height) - 70;
-  return {floor, mums: [stage.left + 110, stage.left + stage.width / 2 + 120], boys: [stage.left + 310, (stage.left + stage.width) - 90]};
+  const floor = (stage.top + stage.height) - 60;
+  return {floor, mums: [stage.left + 95, stage.left + stage.width / 2 + 100], boys: [stage.left + 315, (stage.left + stage.width) - 85]};
 };
 
 type Mode = 'told' | 'rating' | 'closer';
@@ -64,11 +65,11 @@ const Mums = (mode: Mode): React.FC<PictureProps> => {
     const hyper = mode === 'rating' ? ramp(since(anchors.hyper), motion.base) : 0;
     const closer = mode === 'closer' ? ramp(since(anchors.closer), motion.slow * 1.5) : 0;
     const hop = mode === 'rating' ? bounce(t, 1.6, 26) : bounce(t, 0.8, 6);
-    const mumX = [mums[0] + closer * 110, mums[1]];
+    const mumX = [mums[0] + closer * 75, mums[1]];
     return (
       <Svg>
         <defs>
-          <clipPath id="cone"><path d={`M ${mumX[0] + 20} ${floor - 395 * 0.78} L ${boys[0] + 210} ${floor - 330} L ${boys[0] + 160} ${floor + 30} Z`} /></clipPath>
+          <clipPath id="cone"><path d={`M ${mumX[0] + 20} ${floor - 395 * SM} L ${boys[0] + 280} ${floor - 480} L ${boys[0] + 280} ${floor + 40} Z`} /></clipPath>
         </defs>
         {[0, 1].map((i) => {
           const tag = i === 0 ? tagL : tagR, fill = i === 0 ? color.problem : color.second;
@@ -77,19 +78,19 @@ const Mums = (mode: Mode): React.FC<PictureProps> => {
           const bub = i === 0 ? tagL : tagR;
           return (
             <g key={i}>
-              <Adult x={mumX[i]} y={floor} s={0.78} lean={i === 0 ? closer * 8 : 0}
+              <Adult x={mumX[i]} y={floor} s={SM} lean={i === 0 ? closer * 8 : 0}
                 arm={mode === 'rating' ? 0.15 : 0}
                 hand={mode === 'rating' ? <Clipboard x={10} y={40} s={0.95} fill={(i === 0 ? 0.88 : 0.3) * rated} /> : undefined} />
-              <Kid x={boys[i]} y={floor} s={0.62} hop={hop} look={i === 0 ? -0.6 : -0.6} />
+              <Kid x={boys[i]} y={floor} s={0.8} hop={hop} look={i === 0 ? -0.6 : -0.6} />
               {/* the same white cup, with the tag the mum was told */}
               <g>
-                <Cup x={cx} y={cupY} s={0.62} tip={flip} />
-                {flip > 0 && <Cube x={cx - 30 * flip} y={cupY - 70 - 70 * flip} size={36} fill={color.second} glow={flip} />}
-                <Tag x={cx + 18} y={cupY - 52} fill={fill} k={tag} />
+                <Cup x={cx} y={cupY} s={0.8} tip={flip} />
+                {flip > 0 && <Cube x={cx - 30 * flip} y={cupY - 90 - 80 * flip} size={36} fill={color.second} glow={flip} />}
+                <Tag x={cx + 22} y={cupY - 66} fill={fill} k={tag} />
               </g>
               {/* what the researcher told the mum: a bubble with the cube colour (no words in the picture) */}
               {told && bub > 0 && (
-                <g transform={`translate(${mumX[i] + 70},${floor - 430}) scale(${bub})`}>
+                <g transform={`translate(${mumX[i] + 80},${floor - 560}) scale(${bub})`}>
                   <path d="M -60 -50 L 60 -50 Q 80 -50 80 -30 L 80 20 Q 80 40 60 40 L -10 40 L -40 70 L -30 40 L -60 40 Q -80 40 -80 20 L -80 -30 Q -80 -50 -60 -50 Z"
                     fill={color.paper} stroke={color.shade} strokeWidth={line.rule} />
                   <Cube x={0} y={-5} size={46} fill={fill} />
@@ -115,9 +116,9 @@ const Mums = (mode: Mode): React.FC<PictureProps> => {
         })}
         {mode === 'rating' && (
           <>
-            <path d={`M ${mumX[0] + 20} ${floor - 395 * 0.78} L ${boys[0] + 210} ${floor - 330} M ${mumX[0] + 20} ${floor - 395 * 0.78} L ${boys[0] + 160} ${floor + 30}`}
+            <path d={`M ${mumX[0] + 20} ${floor - 395 * SM} L ${boys[0] + 280} ${floor - 480} M ${mumX[0] + 20} ${floor - 395 * SM} L ${boys[0] + 280} ${floor + 40}`}
               stroke={alpha(color.paper, 0.5)} strokeWidth={line.rule} strokeDasharray="12 12" opacity={rated} />
-            <g clipPath="url(#cone)"><Scribbles cx={boys[0]} cy={floor - 150 - hop} r={150} amp={hyper} fr={fr} seed="cone" n={6} /></g>
+            <g clipPath="url(#cone)"><Scribbles cx={boys[0]} cy={floor - 190 - hop} r={170} amp={hyper} fr={fr} seed="cone" n={6} /></g>
           </>
         )}
         {mode !== 'told' && <rect x={stage.left + stage.width / 2 + 5} y={stage.top + 60} width={line.rule} height={stage.height - 80} fill={alpha(color.muted, 0.35)} />}
@@ -184,7 +185,7 @@ const Payoff: React.FC<PictureProps> = ({t, since, stage, anchors}) => {
   const tagFill = mix(color.problem, color.signal, exp);
   return (
     <Svg>
-      <PartyScene t={t} x0={stage.left + 40} x1={(stage.left + stage.width) - 40} floor={mid - 20} s={0.78} fun={0.35 + 0.65 * party} arrive={1} />
+      <PartyScene t={t} x0={stage.left + 40} x1={(stage.left + stage.width) - 40} floor={mid - 20} s={0.78} bh={200} fun={0.35 + 0.65 * party} arrive={1} />
       <rect x={stage.left + 40} y={mid + 6} width={stage.width - 80} height={line.rule} fill={alpha(color.muted, 0.5)} />
       <Glow x={cupX + 120} y={cupY - 140} r={230} k={exp} />
       <Cup x={cupX} y={cupY} s={1.9} />

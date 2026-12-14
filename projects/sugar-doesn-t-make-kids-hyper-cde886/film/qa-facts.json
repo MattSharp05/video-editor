@@ -17,7 +17,7 @@
  "numbers": [
   {
    "text": "23 studies",
-   "in": 11.64,
+   "in": 9.72,
    "next": 13.14,
    "key": true,
    "scene": "no-difference"
@@ -112,9 +112,9 @@
    "what": "trial: blindfolds land on the kid, the parent, the researcher"
   },
   {
-   "at": 11.64,
-   "word": "difference",
-   "after": 11.59,
+   "at": 9.72,
+   "word": "sugar",
+   "after": 9.67,
    "what": "no-difference: 23 studies"
   },
   {
@@ -274,8 +274,8 @@
    "what": "trial: blindfolds land on the kid, the parent, the researcher"
   },
   {
-   "word": "difference",
-   "after": 11.59,
+   "word": "sugar",
+   "after": 9.67,
    "what": "no-difference: 23 studies"
   },
   {

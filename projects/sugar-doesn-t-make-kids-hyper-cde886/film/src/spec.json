@@ -102,14 +102,14 @@
       "text": "Sugar",
       "word": "sugar",
       "x": 0.25,
-      "y": 0.06,
+      "y": 0.03,
       "at": 5.24
      },
      {
       "text": "Sugar-free",
       "word": "fake",
       "x": 0.75,
-      "y": 0.06,
+      "y": 0.03,
       "at": 6.96
      }
     ]
@@ -171,8 +171,8 @@
      "value": 23,
      "claim": "F01",
      "key": true,
-     "word": "difference",
-     "at": 11.64
+     "word": "sugar",
+     "at": 9.72
     },
     "label": "same kids, both days"
    },
@@ -290,14 +290,14 @@
       "word": "sugar",
       "nth": 1,
       "x": 0.25,
-      "y": 0.04,
+      "y": 0.01,
       "at": 23.6
      },
      {
       "text": "Told sugar-free",
       "word": "others",
       "x": 0.75,
-      "y": 0.04,
+      "y": 0.01,
       "at": 24.76
      }
     ]
