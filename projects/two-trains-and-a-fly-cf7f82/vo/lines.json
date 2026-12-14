@@ -1,0 +1,42 @@
+[
+  {
+    "id": "l01",
+    "text": "Two trains, one fly. Guess how far the fly travels."
+  },
+  {
+    "id": "l02",
+    "text": "The trains start a hundred kilometers apart, each going fifty an hour."
+  },
+  {
+    "id": "l03",
+    "text": "The fly zips back and forth at seventy-five an hour. It stops when the trains meet."
+  },
+  {
+    "id": "l04",
+    "text": "Pause and guess."
+  },
+  {
+    "id": "l05",
+    "text": "You could add up every zig-zag: sixty kilometers, then twelve, then less."
+  },
+  {
+    "id": "l06",
+    "text": "But the zig-zags never end. So watch the gap instead."
+  },
+  {
+    "id": "l07",
+    "text": "Both trains close in. Fifty plus fifty is a hundred kilometers an hour."
+  },
+  {
+    "id": "l08",
+    "text": "So the trains meet in exactly one hour."
+  },
+  {
+    "id": "l09",
+    "text": "And the fly keeps going that whole hour, at seventy-five an hour."
+  },
+  {
+    "id": "l10",
+    "text": "So the fly travels seventy-five kilometers. No zig-zags needed."
+  }
+]
