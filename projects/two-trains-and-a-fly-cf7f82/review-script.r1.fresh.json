@@ -1,0 +1,68 @@
+{
+ "round": 1,
+ "reviewer": "fresh agent, 2026-12-14",
+ "verdict": "fix",
+ "counts": {
+  "blocking": 0,
+  "major": 4,
+  "minor": 4
+ },
+ "findings": [
+  {
+   "line": "6",
+   "rule": "simplification",
+   "severity": "major",
+   "fix": "Rule the sum out as slow, not impossible.",
+   "resolution": "'In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.'"
+  },
+  {
+   "line": "6",
+   "rule": "numbers",
+   "severity": "major",
+   "fix": "Keep F07's caveat (idealised puzzle).",
+   "resolution": "'In the puzzle, ...'"
+  },
+  {
+   "line": "1",
+   "rule": "numbers",
+   "severity": "major",
+   "fix": "Present the setup as a puzzle (F01 caveat).",
+   "resolution": "Slot hook kept word for word; line 4 now says 'A classic puzzle. Pause and guess.'"
+  },
+  {
+   "line": "7",
+   "rule": "chain",
+   "severity": "major",
+   "fix": "Name what closes at 100 km/h.",
+   "resolution": "'The gap shrinks by fifty plus fifty: a hundred kilometers an hour.'"
+  },
+  {
+   "line": "8",
+   "rule": "chain",
+   "severity": "minor",
+   "fix": "Restate the gap.",
+   "resolution": "'So the gap closes in exactly one hour.' (gap named; 100 km on screen, word budget)"
+  },
+  {
+   "line": "10",
+   "rule": "ear",
+   "severity": "minor",
+   "fix": "'No adding zig-zags needed.'",
+   "resolution": "done"
+  },
+  {
+   "line": "2",
+   "rule": "ear",
+   "severity": "minor",
+   "fix": "Say the unit once.",
+   "resolution": "'Each goes fifty kilometers an hour.'"
+  },
+  {
+   "line": "4",
+   "rule": "order",
+   "severity": "minor",
+   "fix": "Hold ~1.5-2 s for the guess.",
+   "resolution": "pace.json line 4 hold_s 1.8"
+  }
+ ]
+}

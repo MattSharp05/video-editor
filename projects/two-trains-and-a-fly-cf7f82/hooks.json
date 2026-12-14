@@ -12,7 +12,7 @@
         "In the puzzle, two trains start one hundred kilometers apart and head toward each other (F01)",
         "A fly flies back and forth between the trains until they meet (F02)"
       ],
-      "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+      "promise": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
@@ -32,7 +32,7 @@
         "Each zig-zag is one fifth of the one before, without end (F07)",
         "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers (F04)"
       ],
-      "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+      "promise": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
       "scores": {
         "specificity": 2,
         "grounding": 2,
@@ -53,7 +53,7 @@
         "Together the trains close the gap at one hundred kilometers an hour, so they meet in exactly one hour (F03)",
         "Flying the whole hour at seventy-five kilometers an hour, the fly covers seventy-five kilometers (F04)"
       ],
-      "promise": "So the fly travels seventy-five kilometers. No zig-zags needed.",
+      "promise": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
       "scores": {
         "specificity": 2,
         "grounding": 2,

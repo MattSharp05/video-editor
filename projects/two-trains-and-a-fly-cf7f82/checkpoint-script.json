@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "hook": "Two trains, one fly. Guess how far the fly travels.",
  "hook_technique": "predict-first",
  "structure": "question-investigation-mechanism",
@@ -18,8 +18,8 @@
   },
   {
    "id": "2",
-   "text": "The trains start a hundred kilometers apart, each going fifty an hour.",
-   "caption": "The trains start 100 kilometers apart, each going 50 an hour.",
+   "text": "The trains start a hundred kilometers apart. Each goes fifty kilometers an hour.",
+   "caption": "The trains start 100 kilometers apart. Each goes 50 kilometers an hour.",
    "role": "hook",
    "claims": [
     "F01"
@@ -36,8 +36,8 @@
   },
   {
    "id": "4",
-   "text": "Pause and guess.",
-   "caption": "Pause and guess.",
+   "text": "A classic puzzle. Pause and guess.",
+   "caption": "A classic puzzle. Pause and guess.",
    "role": "rest",
    "claims": []
   },
@@ -53,8 +53,8 @@
   },
   {
    "id": "6",
-   "text": "But the zig-zags never end. So watch the gap instead.",
-   "caption": "But the zig-zags never end. So watch the gap instead.",
+   "text": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
+   "caption": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
    "role": "parts",
    "claims": [
     "F07"
@@ -62,8 +62,8 @@
   },
   {
    "id": "7",
-   "text": "Both trains close in. Fifty plus fifty is a hundred kilometers an hour.",
-   "caption": "Both trains close in. 50 plus 50 is 100 kilometers an hour.",
+   "text": "The gap shrinks by fifty plus fifty: a hundred kilometers an hour.",
+   "caption": "The gap shrinks by 50 plus 50: 100 kilometers an hour.",
    "role": "mechanism",
    "claims": [
     "F01",
@@ -72,11 +72,12 @@
   },
   {
    "id": "8",
-   "text": "So the trains meet in exactly one hour.",
-   "caption": "So the trains meet in exactly one hour.",
+   "text": "So the gap closes in exactly one hour.",
+   "caption": "So the gap closes in exactly one hour.",
    "role": "mechanism",
    "claims": [
-    "F03"
+    "F03",
+    "F01"
    ]
   },
   {
@@ -91,8 +92,8 @@
   },
   {
    "id": "10",
-   "text": "So the fly travels seventy-five kilometers. No zig-zags needed.",
-   "caption": "So the fly travels 75 kilometers. No zig-zags needed.",
+   "text": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
+   "caption": "So the fly travels 75 kilometers. No adding zig-zags needed.",
    "role": "payoff",
    "claims": [
     "F04"
