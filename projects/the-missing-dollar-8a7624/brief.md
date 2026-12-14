@@ -43,6 +43,9 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
   `tokens.json`, `references/remotion-pipeline.md`, `references/families.md`, `templates/parts/README.md`,
   `video-script/references/picture-first.md`, `hook-types.md` (frame-0 rules); project brief, script, hooks, plan,
   research, review-script.
+- Render step (2026-12-14, film subagent): `broadcast-factory/SKILL.md` s4 (render) and s8 item 3,
+  `animated-video/references/ai-voiceover.md` (Assemble, time, check), `references/review.md` (all),
+  `real-sfx/references/studio-sound.md`, `references/remotion-pipeline.md` (Sound steps); CLAUDE.md SFX rule.
 
 ## Outstanding corrections
 None yet.

@@ -102,19 +102,21 @@ export const Till: React.FC<{x: number; y: number; w: number; h: number; display
 /** The till's slot, where bills disappear. */
 export const slotOf = (x: number, y: number, h: number) => ({x, y: y - h / 2 + h * 0.52 + line.connector});
 
-/** The film's world behind every picture: faint bill outlines drifting slowly upward (money in circulation),
- *  about a fifth of the foreground's speed, never competing. */
+/** The film's world behind every scene (registered as `world`, drawn by the families' Backdrop on the film clock):
+ *  bill outlines drifting up through the frame at different sizes and speeds, about a fifth of the foreground's
+ *  speed, muted and low-contrast so they never compete (money in circulation). */
 export const Drift: React.FC<{t: number}> = ({t}) => (
-  <g>
-    {Array.from({length: 14}, (_, i) => {
-      const x = 40 + random(`dx${i}`) * 1000, sp = 10 + random(`ds${i}`) * 14;
-      const y = ((((random(`dy${i}`) * 2200 - t * sp) % 2200) + 2200) % 2200) - 140;
-      const rot = (random(`dr${i}`) - 0.5) * 50 + t * 2 * (i % 2 ? 1 : -1);
-      const sc = 0.7 + random(`dz${i}`) * 0.7;
-      return <rect key={i} x={-60} y={-28} width={120} height={56} rx={8} fill="none" stroke={alpha(color.muted, 0.09)} strokeWidth={line.rule}
+  <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+    {Array.from({length: 18}, (_, i) => {
+      const sp = 22 + random(`ds${i}`) * 26, span = 2300;
+      const y = ((((random(`dy${i}`) * span - t * sp) % span) + span) % span) - 190;
+      const x = 40 + random(`dx${i}`) * 1000 + Math.sin(t * 0.6 + i) * 24;
+      const rot = (random(`dr${i}`) - 0.5) * 60 + t * 7 * (i % 2 ? 1 : -1);
+      const sc = 0.8 + random(`dz${i}`) * 0.9;
+      return <rect key={i} x={-70} y={-33} width={140} height={66} rx={10} fill="none" stroke={alpha(color.muted, 0.12)} strokeWidth={line.connector}
         transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc})`} />;
     })}
-  </g>
+  </svg>
 );
 
 /** A horizontal bracket over a span (ticks down at both ends), drawn left to right by u. */

@@ -21,7 +21,9 @@ export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = (
   if (idx < 0) return null;
   const c = chunks[idx], next = chunks[idx + 1];
   const outAt = next ? next.ws[0].s - 0.12 : c.ws[c.ws.length - 1].e + 0.9;
-  const o = Math.min(interpolate(t, [c.ws[0].s - 0.12, c.ws[0].s], [0, 1], clamp), interpolate(t, [outAt - 0.1, outAt], [1, 0], clamp));
+  // Lines switch hard (on 0.12 s before the first word, off when the next comes on): fade frames put the line at
+  // 30-60 % opacity, under 4.5:1 for whoever reads that frame (visual.contrastText, the-missing-dollar 2026-12-14).
+  const o = t < outAt ? 1 : 0;
   return (
     <>
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: layout.captionTop + layout.captionHeight + space(10),

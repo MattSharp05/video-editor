@@ -275,3 +275,13 @@ List each change here (file, what, why) so an upstream sync keeps it.
 - 2026-12-14 animated-video template `src/families/parts.tsx` `textIn`: scene 1's text starts 30 frames in (was 8), so
   the hook card is readable at frame 0 while still settling (frame-0 rules; at 8 frame 0 showed two words). Why: the
   missing dollar's judge condition "card up from frame 0". Ours; keep on sync.
+- 2026-12-14 animated-video template `src/kit/captions.tsx`: caption lines switch hard (no 0.12 s fade-in / 0.1 s
+  fade-out): with a real voice the review stills landed in the fades and failed `visual.contrastText` (1.9:1). Why:
+  the missing dollar's render stage. Ours; keep on sync.
+- 2026-12-14 animated-video template `src/families/backdrop.tsx`: an optional film picture registered as `world` is
+  drawn behind every 2D scene (all families), on the film clock. Why: the missing dollar's number and comparison
+  scenes had no background life and failed the motion readout as sparse; motion principles ask for the film's world
+  behind every scene. Ours; keep on sync.
+- 2026-12-14 video-script `scripts/qa.py` `sync.captions`: a caption line is found by its first two words, not its
+  first word, so "The bellhop…" no longer matches the "the" of the line before and reads 1.2 s late (false fail on the
+  missing dollar). Ours; keep on sync.

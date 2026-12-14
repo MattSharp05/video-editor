@@ -1,594 +1,579 @@
 {
  "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
  "fps": 30,
- "total_s": 47.233,
+ "total_s": 47.267,
  "cuts": [
-  4.22,
-  8.04,
-  12.04,
-  16.5,
-  21.76,
-  29.66,
-  34.88,
-  41.34
+  4.856,
+  8.335,
+  12.544,
+  17.209,
+  22,
+  29.53,
+  35.531,
+  41.952
  ],
  "numbers": [
   {
    "text": "$25",
-   "in": 5.56,
-   "next": 8.04,
+   "in": 6.02,
+   "next": 8.335,
    "key": false,
    "scene": "room"
   },
   {
    "text": "$30",
-   "in": 5.02,
-   "next": 5.56,
+   "in": 5.583,
+   "next": 6.02,
    "key": false,
    "scene": "room"
   },
   {
    "text": "$29",
-   "in": 17.88,
-   "next": 19.6,
+   "in": 18.215,
+   "next": 19.714,
    "key": false,
    "scene": "guess"
   },
   {
    "text": "$30",
-   "in": 19.6,
-   "next": 21.76,
+   "in": 19.714,
+   "next": 22,
    "key": false,
    "scene": "guess"
-  },
-  {
-   "text": "$29",
-   "in": 43.14,
-   "next": 44.5,
-   "key": false,
-   "scene": "verdict"
-  },
-  {
-   "text": "$30",
-   "in": 45.1,
-   "next": 47.233,
-   "key": false,
-   "scene": "verdict"
   }
  ],
  "labels": [
   {
    "text": "bellhop",
-   "in": 8.52,
-   "next": 9.02,
+   "in": 8.827,
+   "next": 9.256,
    "scene": "bellhop"
   },
   {
    "text": "friends",
-   "in": 11.18,
-   "next": 12.04,
+   "in": 11.484,
+   "next": 12.544,
    "scene": "bellhop"
   },
   {
    "text": "hotel till",
-   "in": 25.96,
-   "next": 27.38,
+   "in": 26.077,
+   "next": 27.716,
    "scene": "follow"
   },
   {
    "text": "bellhop",
-   "in": 28.68,
-   "next": 29.66,
+   "in": 28.812,
+   "next": 29.53,
    "scene": "follow"
   },
   {
    "text": "ghost copy",
-   "in": 33.38,
-   "next": 34.52,
+   "in": 33.823,
+   "next": 34.783,
    "scene": "ghost"
   },
   {
    "text": "friends",
-   "in": 37.74,
-   "next": 38.86,
+   "in": 38.032,
+   "next": 38.921,
    "scene": "total"
-  },
-  {
-   "text": "Paid plus kept",
-   "in": 43.14,
-   "next": 44.5,
-   "scene": "verdict"
-  },
-  {
-   "text": "Where it is",
-   "in": 45.1,
-   "next": 47.233,
-   "scene": "verdict"
   }
  ],
  "keyed": [
   {
-   "at": 3.66,
+   "at": 3.072,
+   "word": "One",
+   "after": 3.022,
+   "what": "hook: the friends look around: one dollar is gone"
+  },
+  {
+   "at": 3.873,
    "word": "vanishes",
-   "after": 3.61,
+   "after": 3.823,
    "what": "hook: the dashed $1 outline on the counter pulses: the riddle's gap"
   },
   {
-   "at": 5.56,
+   "at": 6.02,
    "word": "25",
-   "after": 5.51,
+   "after": 5.97,
    "what": "room: $25"
   },
   {
-   "at": 5.02,
+   "at": 5.583,
    "word": "room",
-   "after": 4.97,
+   "after": 5.533,
    "what": "room: $30"
   },
   {
-   "at": 8.52,
+   "at": 8.827,
    "word": "bellhop",
-   "after": 8.47,
+   "after": 8.777,
    "what": "bellhop: bellhop"
   },
   {
-   "at": 11.18,
+   "at": 11.484,
    "word": "friend",
-   "after": 11.13,
+   "after": 11.434,
    "what": "bellhop: friends"
   },
   {
-   "at": 9.02,
+   "at": 9.256,
    "word": "keeps",
-   "after": 8.97,
+   "after": 9.206,
    "what": "bellhop: two $1 bills slide into the bellhop's pocket"
   },
   {
-   "at": 10.56,
+   "at": 11.025,
    "word": "gives",
-   "after": 10.51,
+   "after": 10.975,
    "what": "bellhop: three $1 bills hop one each to the friends"
   },
   {
-   "at": 13.16,
+   "at": 13.487,
    "word": "27",
-   "after": 13.11,
+   "after": 13.437,
    "what": "sum: the three 'paid $9' rows merge into the $27 pile"
   },
   {
-   "at": 13.84,
+   "at": 14.195,
    "word": "Plus",
-   "after": 13.79,
+   "after": 14.145,
    "what": "sum: the bellhop's two $1 bills slide in beside the pile"
   },
   {
-   "at": 15.78,
+   "at": 15.937,
    "word": "29",
-   "after": 15.73,
+   "after": 15.887,
    "what": "sum: the running total stops at $29, one dashed outline short"
   },
   {
-   "at": 17.88,
+   "at": 18.215,
    "word": "guess",
-   "after": 17.83,
+   "after": 18.165,
    "what": "guess: $29"
   },
   {
-   "at": 19.6,
+   "at": 19.714,
    "word": "last",
-   "after": 19.55,
+   "after": 19.664,
    "what": "guess: $30"
   },
   {
-   "at": 25.96,
+   "at": 26.077,
    "word": "hotel",
-   "after": 25.91,
+   "after": 26.027,
    "what": "follow: hotel till"
   },
   {
-   "at": 28.68,
+   "at": 28.812,
    "word": "bellhop",
-   "after": 28.63,
+   "after": 28.762,
    "what": "follow: bellhop"
   },
   {
-   "at": 22.6,
+   "at": 23.097,
    "word": "Follow",
-   "after": 22.55,
+   "after": 23.047,
    "what": "follow: the $27 pile lifts and glows"
   },
   {
-   "at": 24.88,
+   "at": 24.921,
    "word": "25",
-   "after": 24.83,
+   "after": 24.871,
    "what": "follow: 25 bills fly into the hotel till"
   },
   {
-   "at": 27.38,
+   "at": 27.716,
    "word": "2 are",
-   "after": 27.33,
+   "after": 27.666,
    "what": "follow: the last two bills turn amber and fly into the bellhop's pocket; a $27 bracket draws over both"
   },
   {
-   "at": 33.38,
+   "at": 33.823,
    "word": "again",
-   "after": 33.33,
+   "after": 33.773,
    "what": "ghost: ghost copy"
   },
   {
-   "at": 30.98,
+   "at": 31.021,
    "word": "already",
-   "after": 30.93,
+   "after": 30.971,
    "what": "ghost: the bellhop's two bills inside the $27 glow"
   },
   {
-   "at": 32.36,
+   "at": 32,
+   "word": "27",
+   "after": 31.95,
+   "what": "ghost: a wave runs through the $27 group: the bellhop's two are inside it"
+  },
+  {
+   "at": 32.963,
    "word": "Adding",
-   "after": 32.31,
+   "after": 32.913,
    "what": "ghost: the +2 bills of the wrong sum turn to ghosts; dotted lines link each to its original"
   },
   {
-   "at": 34.52,
+   "at": 34.783,
    "word": "twice",
-   "after": 34.47,
+   "after": 34.733,
    "what": "ghost: the ghosts fade; the $29 dims"
   },
   {
-   "at": 37.74,
+   "at": 38.032,
    "word": "friends",
-   "after": 37.69,
+   "after": 37.982,
    "what": "total: friends"
   },
   {
-   "at": 35.74,
+   "at": 36.102,
    "word": "other",
-   "after": 35.69,
+   "after": 36.052,
    "what": "total: the friends' three $1 bills light up"
   },
   {
-   "at": 38.86,
+   "at": 37.073,
+   "word": "Back",
+   "after": 37.023,
+   "what": "total: the friends' three bills hop"
+  },
+  {
+   "at": 38.921,
    "word": "25",
-   "after": 38.81,
+   "after": 38.871,
    "what": "total: the $25 chip lights; the friends' bills fly up into the row"
   },
   {
-   "at": 39.36,
+   "at": 39.416,
    "word": "plus",
-   "after": 39.31,
+   "after": 39.366,
    "what": "total: the $2 chip lights"
   },
   {
-   "at": 39.98,
+   "at": 40.029,
    "word": "plus",
-   "after": 39.93,
+   "after": 39.979,
    "what": "total: the $3 chip lights"
   },
   {
-   "at": 40.84,
+   "at": 40.88,
    "word": "30",
-   "after": 40.79,
+   "after": 40.83,
    "what": "total: the total lands on $30; the dashed outline dissolves with the $29 tag"
   },
   {
-   "at": 43.14,
-   "word": "29",
-   "after": 43.09,
-   "what": "verdict: Paid plus kept"
+   "at": 42.829,
+   "word": "vanished",
+   "after": 42.779,
+   "what": "verdict: till, bellhop's pocket and the friends' bills light together"
   },
   {
-   "at": 43.14,
-   "word": "29",
-   "after": 43.09,
-   "what": "verdict: $29"
-  },
-  {
-   "at": 45.1,
-   "word": "real",
-   "after": 45.05,
-   "what": "verdict: Where it is"
-  },
-  {
-   "at": 45.1,
-   "word": "real",
-   "after": 45.05,
-   "what": "verdict: $30"
-  },
-  {
-   "at": 44.5,
+   "at": 44.774,
    "word": "never",
-   "after": 44.45,
-   "what": "verdict: verdict"
+   "after": 44.724,
+   "what": "verdict: the $29 tag shatters and falls"
+  },
+  {
+   "at": 45.268,
+   "word": "real",
+   "after": 45.218,
+   "what": "verdict: $30 lands where $29 was"
   }
  ],
  "key_words": [
   {
+   "word": "One",
+   "after": 3.022,
+   "what": "hook: the friends look around: one dollar is gone"
+  },
+  {
    "word": "vanishes",
-   "after": 3.61,
+   "after": 3.823,
    "what": "hook: the dashed $1 outline on the counter pulses: the riddle's gap"
   },
   {
    "word": "25",
-   "after": 5.51,
+   "after": 5.97,
    "what": "room: $25"
   },
   {
    "word": "room",
-   "after": 4.97,
+   "after": 5.533,
    "what": "room: $30"
   },
   {
    "word": "bellhop",
-   "after": 8.47,
+   "after": 8.777,
    "what": "bellhop: bellhop"
   },
   {
    "word": "friend",
-   "after": 11.13,
+   "after": 11.434,
    "what": "bellhop: friends"
   },
   {
    "word": "keeps",
-   "after": 8.97,
+   "after": 9.206,
    "what": "bellhop: two $1 bills slide into the bellhop's pocket"
   },
   {
    "word": "gives",
-   "after": 10.51,
+   "after": 10.975,
    "what": "bellhop: three $1 bills hop one each to the friends"
   },
   {
    "word": "27",
-   "after": 13.11,
+   "after": 13.437,
    "what": "sum: the three 'paid $9' rows merge into the $27 pile"
   },
   {
    "word": "Plus",
-   "after": 13.79,
+   "after": 14.145,
    "what": "sum: the bellhop's two $1 bills slide in beside the pile"
   },
   {
    "word": "29",
-   "after": 15.73,
+   "after": 15.887,
    "what": "sum: the running total stops at $29, one dashed outline short"
   },
   {
    "word": "guess",
-   "after": 17.83,
+   "after": 18.165,
    "what": "guess: $29"
   },
   {
    "word": "last",
-   "after": 19.55,
+   "after": 19.664,
    "what": "guess: $30"
   },
   {
    "word": "hotel",
-   "after": 25.91,
+   "after": 26.027,
    "what": "follow: hotel till"
   },
   {
    "word": "bellhop",
-   "after": 28.63,
+   "after": 28.762,
    "what": "follow: bellhop"
   },
   {
    "word": "Follow",
-   "after": 22.55,
+   "after": 23.047,
    "what": "follow: the $27 pile lifts and glows"
   },
   {
    "word": "25",
-   "after": 24.83,
+   "after": 24.871,
    "what": "follow: 25 bills fly into the hotel till"
   },
   {
    "word": "2 are",
-   "after": 27.33,
+   "after": 27.666,
    "what": "follow: the last two bills turn amber and fly into the bellhop's pocket; a $27 bracket draws over both"
   },
   {
    "word": "again",
-   "after": 33.33,
+   "after": 33.773,
    "what": "ghost: ghost copy"
   },
   {
    "word": "already",
-   "after": 30.93,
+   "after": 30.971,
    "what": "ghost: the bellhop's two bills inside the $27 glow"
   },
   {
+   "word": "27",
+   "after": 31.95,
+   "what": "ghost: a wave runs through the $27 group: the bellhop's two are inside it"
+  },
+  {
    "word": "Adding",
-   "after": 32.31,
+   "after": 32.913,
    "what": "ghost: the +2 bills of the wrong sum turn to ghosts; dotted lines link each to its original"
   },
   {
    "word": "twice",
-   "after": 34.47,
+   "after": 34.733,
    "what": "ghost: the ghosts fade; the $29 dims"
   },
   {
    "word": "friends",
-   "after": 37.69,
+   "after": 37.982,
    "what": "total: friends"
   },
   {
    "word": "other",
-   "after": 35.69,
+   "after": 36.052,
    "what": "total: the friends' three $1 bills light up"
   },
   {
+   "word": "Back",
+   "after": 37.023,
+   "what": "total: the friends' three bills hop"
+  },
+  {
    "word": "25",
-   "after": 38.81,
+   "after": 38.871,
    "what": "total: the $25 chip lights; the friends' bills fly up into the row"
   },
   {
    "word": "plus",
-   "after": 39.31,
+   "after": 39.366,
    "what": "total: the $2 chip lights"
   },
   {
    "word": "plus",
-   "after": 39.93,
+   "after": 39.979,
    "what": "total: the $3 chip lights"
   },
   {
    "word": "30",
-   "after": 40.79,
+   "after": 40.83,
    "what": "total: the total lands on $30; the dashed outline dissolves with the $29 tag"
   },
   {
-   "word": "29",
-   "after": 43.09,
-   "what": "verdict: Paid plus kept"
-  },
-  {
-   "word": "29",
-   "after": 43.09,
-   "what": "verdict: $29"
-  },
-  {
-   "word": "real",
-   "after": 45.05,
-   "what": "verdict: Where it is"
-  },
-  {
-   "word": "real",
-   "after": 45.05,
-   "what": "verdict: $30"
+   "word": "vanished",
+   "after": 42.779,
+   "what": "verdict: till, bellhop's pocket and the friends' bills light together"
   },
   {
    "word": "never",
-   "after": 44.45,
-   "what": "verdict: verdict"
+   "after": 44.724,
+   "what": "verdict: the $29 tag shatters and falls"
+  },
+  {
+   "word": "real",
+   "after": 45.218,
+   "what": "verdict: $30 lands where $29 was"
   }
  ],
  "captions": [
   {
-   "in": 0,
-   "out": 2.72,
+   "in": 0.18,
+   "out": 2.952,
    "text": "Three friends pay $30 for a room."
   },
   {
-   "in": 2.72,
-   "out": 4.1,
+   "in": 2.952,
+   "out": 4.816,
    "text": "One dollar vanishes."
   },
   {
-   "in": 4.1,
-   "out": 6.16,
+   "in": 4.816,
+   "out": 6.482,
    "text": "The room costs 25,"
   },
   {
-   "in": 6.16,
-   "out": 7.92,
+   "in": 6.482,
+   "out": 8.295,
    "text": "so the change goes back."
   },
   {
-   "in": 7.92,
-   "out": 9.7,
+   "in": 8.295,
+   "out": 10.357,
    "text": "The bellhop keeps 2."
   },
   {
-   "in": 9.7,
-   "out": 11.92,
+   "in": 10.357,
+   "out": 12.504,
    "text": "He gives each friend a dollar."
   },
   {
-   "in": 11.92,
-   "out": 13.72,
+   "in": 12.504,
+   "out": 14.075,
    "text": "So they paid 27."
   },
   {
-   "in": 13.72,
-   "out": 16.38,
+   "in": 14.075,
+   "out": 17.169,
    "text": "Plus the bellhop's 2 makes 29."
   },
   {
-   "in": 16.38,
-   "out": 18.64,
+   "in": 17.169,
+   "out": 18.914,
    "text": "Pause and guess."
   },
   {
-   "in": 18.64,
-   "out": 21.72,
+   "in": 18.914,
+   "out": 21.96,
    "text": "Where did the last dollar go?"
   },
   {
-   "in": 21.72,
-   "out": 22.48,
+   "in": 21.96,
+   "out": 22.977,
    "text": "Nowhere."
   },
   {
-   "in": 22.48,
-   "out": 24.76,
+   "in": 22.977,
+   "out": 24.801,
    "text": "Follow the $27."
   },
   {
-   "in": 24.76,
-   "out": 27.26,
+   "in": 24.801,
+   "out": 27.596,
    "text": "25 is in the hotel till."
   },
   {
-   "in": 27.26,
-   "out": 29.62,
+   "in": 27.596,
+   "out": 29.49,
    "text": "2 are with the bellhop."
   },
   {
-   "in": 29.62,
-   "out": 30.62,
+   "in": 29.49,
+   "out": 30.628,
    "text": "So the bellhop's 2"
   },
   {
-   "in": 30.62,
-   "out": 32.24,
+   "in": 30.628,
+   "out": 32.843,
    "text": "is already in the 27."
   },
   {
-   "in": 32.24,
-   "out": 33.7,
+   "in": 32.843,
+   "out": 34.073,
    "text": "Adding it again"
   },
   {
-   "in": 33.7,
-   "out": 34.76,
+   "in": 34.073,
+   "out": 35.491,
    "text": "counts it twice."
   },
   {
-   "in": 34.76,
-   "out": 36.26,
+   "in": 35.491,
+   "out": 36.953,
    "text": "The other 3?"
   },
   {
-   "in": 36.26,
-   "out": 38.74,
+   "in": 36.953,
+   "out": 38.801,
    "text": "Back with the friends."
   },
   {
-   "in": 38.74,
-   "out": 40.44,
+   "in": 38.801,
+   "out": 40.483,
    "text": "25 plus 2 plus 3"
   },
   {
-   "in": 40.44,
-   "out": 41.22,
+   "in": 40.483,
+   "out": 41.912,
    "text": "is 30."
   },
   {
-   "in": 41.22,
-   "out": 43.02,
+   "in": 41.912,
+   "out": 43.535,
    "text": "No dollar vanished."
   },
   {
-   "in": 43.02,
-   "out": 46.62,
+   "in": 43.535,
+   "out": 46.678,
    "text": "29 was never a real total."
   }
  ],
  "sensitive": [],
  "holds": [
   [
-   16.5,
-   21.76
+   17.209,
+   22
   ]
  ],
  "kind": "explainer",
@@ -599,105 +584,105 @@
    "family": "hook",
    "window": [
     0,
-    4.22
+    4.856
    ]
   },
   {
    "id": "room",
    "family": "number",
    "window": [
-    4.22,
-    8.04
+    4.856,
+    8.335
    ]
   },
   {
    "id": "bellhop",
    "family": "mechanism",
    "window": [
-    8.04,
-    12.04
+    8.335,
+    12.544
    ]
   },
   {
    "id": "sum",
    "family": "mechanism",
    "window": [
-    12.04,
-    16.5
+    12.544,
+    17.209
    ]
   },
   {
    "id": "guess",
    "family": "number",
    "window": [
-    16.5,
-    21.76
+    17.209,
+    22
    ]
   },
   {
    "id": "follow",
    "family": "mechanism",
    "window": [
-    21.76,
-    29.66
+    22,
+    29.53
    ]
   },
   {
    "id": "ghost",
    "family": "mechanism",
    "window": [
-    29.66,
-    34.88
+    29.53,
+    35.531
    ]
   },
   {
    "id": "total",
    "family": "mechanism",
    "window": [
-    34.88,
-    41.34
+    35.531,
+    41.952
    ]
   },
   {
    "id": "verdict",
-   "family": "comparison",
+   "family": "mechanism",
    "window": [
-    41.34,
-    47.22
+    41.952,
+    47.278
    ]
   }
  ],
  "wipes": [
   {
-   "at": 4.22,
+   "at": 4.856,
    "frames": 15
   },
   {
-   "at": 8.04,
+   "at": 8.335,
    "frames": 15
   },
   {
-   "at": 12.04,
+   "at": 12.544,
    "frames": 15
   },
   {
-   "at": 16.5,
+   "at": 17.209,
    "frames": 15
   },
   {
-   "at": 21.76,
+   "at": 22,
    "frames": 15
   },
   {
-   "at": 29.66,
+   "at": 29.53,
    "frames": 15
   },
   {
-   "at": 34.88,
+   "at": 35.531,
    "frames": 15
   },
   {
-   "at": 41.34,
+   "at": 41.952,
    "frames": 15
   }
  ],
@@ -744,7 +729,7 @@
   },
   {
    "scene": "verdict",
-   "chars": 49,
+   "chars": 18,
    "max": 60
   }
  ]
