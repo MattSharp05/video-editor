@@ -143,3 +143,13 @@ which made rescue so hard.
   step 6) and references ai-voiceover.md, remotion-pipeline.md, review.md (in full); video-script
   references/hook-types.md (frame-0 rules); precedent the-horse-that-did-math-e802f6 brief (VO, Render, Render redo, v2
   result) and vo/assemble.py, mix.py, mux.sh, render_chunks.sh.
+
+## Render checkpoint (2026-12-14 17:55 UTC)
+Posted v1 (git 7fb3ac0) with review.passed=false: motion median 8.25 movers/s (bar 19–54; tank shot 4–10 s nearly
+still), visual score 10/14 (cards flush-left near captions, payoff card wraps, two accents at 32.5 s, "people and
+horses" over no people at 15.5 s, snow under "mild", night reads as dusk, hook card over the crest, tank reads as wood
+staves, beakers hard to read). qa 23 pass / 7 warn / 0 fail; 43.3 s, −14.2 LUFS, −2.3 dBTP; cover t 0.3 s; caption +
+4 hashtags in caption.json. Broadcast answered `approved, next_step null`; per §8.3 a false review makes it redo the
+render once with these notes as NOTE.
+- Guidance read (orchestrator): broadcast-factory SKILL.md (main, full); lab/playbook/factory-notes-film.md;
+  video-script references/hook-types.md (frame-0 rules); precedent brief (the-horse-that-did-math-e802f6).
