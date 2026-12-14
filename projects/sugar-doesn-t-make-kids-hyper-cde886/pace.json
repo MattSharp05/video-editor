@@ -18,8 +18,8 @@
   },
   {
    "id": "2",
-   "text": "Each kid had sugar one day, a fake another. Nobody knew which.",
-   "caption": "Each kid had sugar one day, a fake another. Nobody knew which.",
+   "text": "Each kid had sugar once, and a sugar-free fake once. Nobody knew which.",
+   "caption": "Each kid had sugar once, and a sugar-free fake once. Nobody knew which.",
    "ideas": 2,
    "role": "parts",
    "claims": [
@@ -30,8 +30,8 @@
   },
   {
    "id": "3",
-   "text": "Kids acted the same on both days.",
-   "caption": "Kids acted the same on both days.",
+   "text": "With sugar or without, no difference showed up.",
+   "caption": "With sugar or without, no difference showed up.",
    "ideas": 1,
    "role": "mechanism",
    "link": "L1",
@@ -62,12 +62,13 @@
   },
   {
    "id": "6",
-   "text": "In one study, some mums were told sugar, others sugar-free.",
-   "caption": "In one study, some mums were told sugar, others sugar-free.",
+   "text": "Belief plays a part too. Some mums were told their son had sugar, others sugar-free.",
+   "caption": "Belief plays a part too. Some mums were told their son had sugar, others sugar-free.",
    "ideas": 1,
    "role": "mechanism",
    "link": "L3",
    "claims": [
+    "F03",
     "F04",
     "F05"
    ],
@@ -119,8 +120,8 @@
   },
   {
    "id": "11",
-   "text": "So the sugar rush is likely the party, and what adults expect.",
-   "caption": "So the sugar rush is likely the party, and what adults expect.",
+   "text": "So the sugar rush may be the party, and what adults expect.",
+   "caption": "So the sugar rush may be the party, and what adults expect.",
    "ideas": 1,
    "role": "payoff",
    "claims": [

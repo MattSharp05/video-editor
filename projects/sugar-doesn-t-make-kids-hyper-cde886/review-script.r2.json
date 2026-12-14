@@ -1,0 +1,18 @@
+[
+  {"line": "2", "rule": "simplification", "severity": "major",
+   "fix": "'one day ... another' adds a time unit research.json doesn't give: F01 says only within-subject (each child had both sugar and placebo), and F13, a sugar-sensitive trial of the same era, ran 3-week diets. Say 'Each kid had sugar once, and a sugar-free fake once' (or 'sometimes sugar, sometimes a fake'); the card already carries the blinding"},
+  {"line": "3", "rule": "simplification", "severity": "major",
+   "fix": "'on both days' carries over the unsupported 'days'; and 'acted the same' is stronger than F03's pooled 'does not affect' (all CIs include 0, small effect not ruled out, F12). Say e.g. 'With sugar or without, no difference showed up.'"},
+  {"line": "6", "rule": "chain", "severity": "major",
+   "fix": "Nothing tells the viewer that line 6 starts a second reason after the party (L2 -> L3): the study arrives unannounced. Open with a bridge to expectation, e.g. 'And belief plays a part. In one study ...' (no new claim needed; F03 'expectancy')"},
+  {"line": "6", "rule": "picture-first", "severity": "major",
+   "fix": "The sons are never introduced aloud before 'some mums were told sugar' and 'No boy had any sugar' (the boys exist only on the card). Name them first: 'some mums were told their son had sugar, others sugar-free' (F05)"},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "fix": "'were told sugar' is clipped and hard to parse by ear; 'told their son had sugar' (F05: 'told their children had received a large dose of sugar') also restores who got what"},
+  {"line": "11", "rule": "simplification", "severity": "major",
+   "fix": "'likely' upgrades both sources' 'may' (F03: belief 'may be due to expectancy'; F09: 'may be due more to the stimulation of the event'). Use 'may well be' or 'is probably partly' rather than 'likely', or keep 'likely' only if the planner accepts it as within F03/F09's caveat"},
+  {"line": "2", "rule": "ear", "severity": "minor",
+   "fix": "'a fake another' leaves 'fake' without its noun on first hearing; say 'a sugar-free fake' so the placebo is clear (F02: artificial sweetener)"},
+  {"line": "9", "rule": "chain", "severity": "minor",
+   "fix": "'stayed closer' lands without saying why it matters (plan: evidence the label changes what the mums do). Either tie it in ('they even acted differently: they stayed closer than the other mums') or cut it to the post caption, where F07's trends already go"}
+]

@@ -11,7 +11,7 @@
         "The review found that sugar does not affect children's behaviour or thinking, and said parents' strong belief may come from expectation and common association (F03)",
         "Belief: 'many parents swear that sugar makes their kids hyperactive' (research.json misconceptions, eatright.org)"
       ],
-      "promise": "So the sugar rush is likely the party, and what adults expect.",
+      "promise": "So the sugar rush may be the party, and what adults expect.",
       "promise_line": "11",
       "scores": {
         "specificity": 2,
@@ -32,7 +32,7 @@
         "Half the mothers were told their son had a big dose of sugar; every boy actually got a sugar-free placebo (aspartame) (F05)",
         "Mothers who thought their son had sugar rated him as more hyperactive (F06)"
       ],
-      "promise": "So the sugar rush is likely the party, and what adults expect.",
+      "promise": "So the sugar rush may be the party, and what adults expect.",
       "promise_line": "11",
       "scores": {
         "specificity": 2,
@@ -54,7 +54,7 @@
         "Paediatricians say kids' wild behaviour after a birthday party or Halloween may come more from the excitement of the event than from the sugar (F09)",
         "Nutrition experts say a child at a party may be wired by games and friends, not by the sweets (F10)"
       ],
-      "promise": "So the sugar rush is likely the party, and what adults expect.",
+      "promise": "So the sugar rush may be the party, and what adults expect.",
       "promise_line": "11",
       "scores": {
         "specificity": 2,
