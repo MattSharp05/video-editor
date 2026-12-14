@@ -56,7 +56,7 @@ const Hook: React.FC<PictureProps> = (pp) => {
 // 2 · Berlin: the one wide shot: the whole courtyard crowd around him; on "hoof" the pigeons take off across frame.
 const Berlin: React.FC<PictureProps> = (pp) => {
   const {t, p} = pp;
-  const at: V3 = [0.2, 0, -2.6 + 0.9 * smooth(p)];
+  const at = frameOn([0.3, 1.2, -0.6], 9.0 - 1.8 * smooth(p), 0.58);
   clear('hans', at, 1, 1.6);
   const tp = tapping(t, 0.62);
   return (
@@ -64,12 +64,12 @@ const Berlin: React.FC<PictureProps> = (pp) => {
       <DayLight />
       <Shot at={at}>
         <Courtyard depth={-6} />
-        <Crowd t={t} z={-2.6} n={11} spread={6.5} seed="cb" />
+        <Crowd t={t} z={-2.6} n={11} spread={6.5} seed="cb" shift={4} />
         <Crowd t={t} z={1.0} n={2} spread={6.2} seed="cf" />
         {/* render 2026-12-14: no board here: on either side of Hans it was cut off by his head, body or the crowd ("2/5 + 1/"); the hook's 3 + 2 board carries the sums */}
         <Horse p={[-0.55, 0, 0]} tap={tp.lift} glow={tp.glow} t={t} />
         <Dust p={[-0.55 + HOOF[0], 0.02, HOOF[2]]} g={tp.glow} seed={`d2-${tp.n}`} />
-        <Birds t={t} n={7} x={0.9} z={1.6} spread={2.6} fly={2.4} seed="p2" />
+        <Birds t={t} n={10} x={0.6} z={1.4} spread={2.8} fly={1.1} seed="p2" />
       </Shot>
     </group>
   );
@@ -107,7 +107,7 @@ const Pfungst: React.FC<PictureProps> = (pp) => {
   const {t} = pp; const c = useCue(pp);
   const walk = after(c('scientist') + 0.3, 1.6);
   const x = 1.15 + 2.6 * (1 - walk);
-  const at = frameOn([0.35 + 0.75 * (x - 1.15), 1.55, 0.2], 4.6, 0.6);
+  const at = frameOn([0.6 + 0.75 * (x - 1.15), 1.55, 0.2], 4.9, 0.6);
   near('pfungst', at, [x, 1.2, 0.25], 0.6);
   return (
     <group>
@@ -115,8 +115,8 @@ const Pfungst: React.FC<PictureProps> = (pp) => {
       <Shot at={at}>
         <Courtyard depth={-7} />
         <Crowd t={t} z={-3.2} n={9} spread={6} seed="cp" />
-        <Horse p={[-0.7, 0, -0.1]} tap={0} t={t} nod={0.3 * walk} turn={0.12 * walk} />
-        <Person p={[x, 0, 0.25]} ry={R} look={LOOKS.pfungst} t={t} lean={0.03 + 0.05 * Math.sin(t * 6) * (1 - walk)} lift={0.08 * walk * Math.sin(t * 1.3)} arm={0.1 + 0.15 * walk} seed={2} idle={0.4} />
+        <Horse p={[-0.7, 0, -0.1]} tap={0} t={t} nod={0.3 * walk + 0.4 * walk * Math.sin(t * 2.3)} turn={0.12 * walk} />
+        <Person p={[x, 0, 0.25]} ry={R} look={LOOKS.pfungst} t={t} lean={0.03 + 0.05 * Math.sin(t * 6) * (1 - walk)} lift={0.08 * walk * Math.sin(t * 1.3)} arm={0.1 + 0.15 * walk + 0.12 * walk * Math.sin(t * 9)} seed={2} idle={0.4} />
         <Birds t={t} n={3} x={2.6} z={0.9} spread={1.0} fly={c('scientist') + 0.2} seed="p4" />
       </Shot>
     </group>
@@ -159,10 +159,10 @@ const TwoShot: React.FC<{t: number; tap: number; glow: number; glowColor?: strin
   return (
     <Shot at={at} s={s}>
       <Courtyard depth={-7} />
-      {crowd && <Crowd t={t} z={-3.4} n={8} spread={6} seed="c2" />}
+      {crowd && <Crowd t={t} z={-3.4} n={8} spread={6} seed="c2" shift={4} />}
       <Horse p={[-0.95, 0, 0]} tap={tap} glow={glow} glowColor={glowColor} t={t} />
       <Dust p={[-0.95 + HOOF[0], 0.02, HOOF[2]]} g={glow} seed={`${seed}${n}`} />
-      <Person p={QP} ry={R} look={Q_LOOK} lean={lean} lift={lift} trace={trace} t={t} seed={1} arm={0.05} />
+      <Person p={QP} ry={R} look={Q_LOOK} lean={lean} lift={lift} trace={trace} t={t} seed={1} arm={0.05 + 0.3 * Math.max(0, Math.sin(t * 2.4)) * (lean < 0.05 ? 1 : 0)} />
       {line > 0 && <Dots a={eye} b={hoof} k={line} />}
       {level > 0 && <Dots a={[eye[0] + 0.04, eye[1], eye[2]]} b={[eye[0] - 0.9, eye[1], eye[2]]} k={1} n={12} r={0.014} c={color.paper} />}
     </Shot>
@@ -300,8 +300,8 @@ const LabShot: React.FC<PictureProps> = (pp) => {
       <DayLight k={0.9} />
       <Shot at={at}>
         <Lab t={t} />
-        <Person p={[-1.0, 0, -0.1]} look={LAB_LOOKS.researcher} t={t} seed={4} lean={0.12 + 0.03 * Math.sin(t * 2)} arm={0.35 + 0.08 * Math.sin(t * 11)} lift={-0.12 + 0.1 * Math.max(0, Math.sin(t * 1.3))} idle={0.4} />
-        <Person p={[1.0, 0, 0.1]} ry={R} look={LAB_LOOKS.subject} t={t} seed={5} lean={0.05 + 0.04 * Math.sin(t * 0.9)} lift={0.06 * Math.sin(t * 1.5)} arm={0.2 * Math.max(0, Math.sin(t * 1.7 + 1))} idle={0.6} />
+        <Person p={[-1.0, 0, -0.1]} look={LAB_LOOKS.researcher} t={t} seed={4} lean={0.12 + 0.06 * Math.sin(t * 2)} arm={0.35 + 0.15 * Math.sin(t * 11)} lift={-0.12 + 0.1 * Math.max(0, Math.sin(t * 1.3))} idle={0.4} />
+        <Person p={[1.0, 0, 0.1]} ry={R} look={LAB_LOOKS.subject} t={t} seed={5} lean={0.05 + 0.04 * Math.sin(t * 0.9)} lift={0.06 * Math.sin(t * 1.5)} arm={0.45 * Math.max(0, Math.sin(t * 1.7 + 1))} idle={0.8} />
         <Envelope p={[0.05, 0.775, 0.05]} glow={0.4 + 0.6 * glow} />
       </Shot>
     </group>

@@ -328,13 +328,13 @@ export const Dots: React.FC<{a: V3; b: V3; k: number; c?: string; n?: number; r?
 /** The 1904 crowd: people in coats and hats standing in an arc behind, each with a seeded look and idle sway. */
 const CROWD_COATS = [M.suit, M.suit2, M.suit3, M.uniform, M.dress, M.coat];
 const HATS: Look['hat'][] = ['bowler', 'homburg', 'cap', 'homburg', 'bonnet', 'bowler'];
-export const Crowd: React.FC<{t: number; n?: number; z?: number; spread?: number; shift?: number; seed?: string}> = ({t, n = 9, z = -3.2, spread = 5.5, shift = 0, seed = 'cr'}) => (
+export const Crowd: React.FC<{t: number; n?: number; z?: number; spread?: number; shift?: number; seed?: string}> = ({t, n = 9, z = -3.2, spread = 5.5, shift = 2, seed = 'cr'}) => (
   <group>
     {Array.from({length: n}, (_, i) => {
       const k = Math.floor(random(`${seed}k${i}`) * 6), x = -spread / 2 + (spread * (i + 0.5)) / n + (random(`${seed}x${i}`) - 0.5) * 0.4;
       const look: Look = {coat: CROWD_COATS[k], hat: HATS[k], skirt: k === 4, beard: random(`${seed}b${i}`) > 0.75, h: 0.93 + 0.12 * random(`${seed}h${i}`)};
       return <Person key={i} p={[x, 0, z + (random(`${seed}z${i}`) - 0.5) * 1.0 + Math.abs(x) * 0.15]} ry={Math.PI / 2 + (x > 0 ? 0.35 : -0.35) - 0.2 * Math.sign(x)}
-        look={look} lean={0.03 * Math.sin(t * 0.8 + i) * shift} t={t} seed={i} idle={1} />;
+        look={look} lean={0.03 * Math.sin(t * 1.3 + i * 1.9) * shift} t={t} seed={i} idle={1} />;
     })}
   </group>
 );
