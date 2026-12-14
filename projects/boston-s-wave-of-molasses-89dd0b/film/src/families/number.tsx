@@ -61,7 +61,7 @@ export const NumberScene: React.FC = () => {
       {nk >= 0 && (
         <div style={{position: 'absolute', top: numTop, left: stage.left, width: stage.width, textAlign: 'center',
           transform: `scale(${interpolate(pop(nk, s.fps), [0, 1], [0.7, 1])})`,
-          opacity: interpolate(nk, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) /* the dark panel popped in one frame: render.flicker 31.7 s */}}>
+          opacity: interpolate(nk, [0, 15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) /* the dark panel popped in one frame, then stepped 3.1 a frame over a 6-frame fade: render.flicker 31.7 s; 15 frames */}}>
           {is3d ? <Panel w={stage.width} h={pr.label && !bars ? space(40) : space(30)} x={0} y={0} seed="num" fr={s.fr}>
             <div style={{width: '100%', textAlign: 'center'}}>
               <T size="display" role="signal">{count(pr.num, nk)}</T>

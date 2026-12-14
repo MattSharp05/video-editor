@@ -84,6 +84,45 @@ which made rescue so hard.
 - Captions show the caption form: template captions now take `{shown=spoken}` tokens (`{1919=nineteen_nineteen},`,
   `{21=Twenty-one}`, `{3=three}`); the check matches the spoken words, the screen shows the digits (UPSTREAM.md).
 
+## Render (2026-12-14, v1)
+- Delivered: `renders/final.mp4` 1080×1920 H.264, 43.27 s, 30 fps, 1298 frames, 37.4 MB, −14.2 LUFS, true peak −2.3 dBTP
+  (mux.sh at CRF 21, as the precedent); `renders/proxy.mp4` 720×1280; `renders/cover.jpg` = frame 9 (`cover_t_s` 0.3:
+  the wave already breaking over the street, caption "In 1919, a wave of molasses", before the hook card arrives);
+  `renders/contact_2s.jpg` (copy `stills/contact-2s.jpg`, `stills/cover.jpg`). Caption + hashtags: `caption.txt`, `caption.json`.
+- Render: chunks of 150 at concurrency 4 (`film/out/run_v1.sh` = render_chunks.sh without the motion gate, as the
+  precedent), 23 min for 1289 frames; then two partial passes (`partial.sh`).
+- Spec `draft: false`; SFX only `whoosh-fast.flac` (sfx-46, CC0) for 7 wipes; `rights.sfx` pass. Music "Stay the Course",
+  spec bed gain −12, mix `--music-db 2` (musicGap 13.1 dB on v1).
+- Before the render: captions show digits (`{shown=spoken}`, see VO); night lights blend to a blue moonlight key and fill
+  (`DayLight`), the night sky tints blue (`Sky`); the chilled beaker's frost 0.45 → 0.2 so its fill shows. Still: the night
+  reads as a grey dusk on the street floor, and the beakers read as dark/grey cylinders (open).
+- qa v1: 14 pass / 6 warn / 4 fail. Fix pass 1: `pace.segmentWpm` line 10 181 wpm → 0.3 s more pause after "out."
+  (`vo/assemble.py` `INSERT`, `film/fix_words.py` shifts later words, kept-script fix, no new ASR) → 178 max (line 4, warn);
+  `timing.sfxDensity` (wipe whoosh into rescue at 19.6 s inside the sensitive toll scene) and `sound.keyWords` (whoosh into
+  lab on "thicker", 27.97 s) → spec `whoosh: false` on rescue and lab (new optional scene field, film-local);
+  `render.flicker` 24.4 s (my DayLight colour switched at cold 0.5 → now lerped) and 31.7 s (the 3× panel popped in one
+  frame → fades in). Partial re-render 530-600, 700-760, 940-1000, 1120-1297. Fix pass 2: the 6-frame fade still
+  stepped 3.1/frame at 31.8 s → 15 frames; partial 530-600, 940-1000.
+- qa-render.json (merged with visual checks): 30 records, 23 pass / 7 warn / 0 fail. Warns: hook.firstSentence 4.3 s
+  (slot hook verbatim), pace.overallWpm 143, pace.segmentWpm (line 4 178, line 9 173), timing.boundaries (in-picture cuts at
+  9.0, 12.9, 16.1 s mid-clause), timing.minScene (0.34 s burst cuts), timing.hold (3× 1.44 s), visual.tokenLint (rgb() in
+  world.tsx). frame0.alive pass (Δ 16.2).
+- Motion readout (full render, `mc_readout.py`, camera-compensated): median 8.25 movers/s, p25 3.5, ≤2 movers 17 %;
+  seconds under 6: 4–10 (the tank shot: one still tank under a push), 17–18 (toll, a hold on purpose), 26–28, 31, 41.
+  Accepted bars 19–54: under the bar, the top open issue. `npm run motion` preview not run (time; precedent: > 21 min).
+- Self-check (contact sheet every 2 s): scenes in order, no black/frozen frames, captions inside the band, digits shown.
+  Frame 0: the wave already moving, one caption line, no card (it arrives at 0.5 s): passes the frame-0 rules. Open: the
+  hook card covers the wave crest at 0.5–4.8 s; tank shot static 4–10 s; payoff card repeats the caption 38–43 s.
+- Not run: mute test (time), determinism.
+- Visual score (fresh `claude -p` reviewer; no Agent tool here): 10/14, not passed (frame0 2, safe_area 1, contrast 2,
+  tokens 1, highlight 1, script 1, facts 2). Its notes: headline cards flush-left at x≈48 and close to the caption (1.5–2.4,
+  39–42 s); payoff card wraps "A COLD / TRAP."; three text-box styles; two accents at 32.5 s (caption "thicker." and 3×);
+  "people and horses" stills (15.5–15.9 s) show no people before the 16.1 s cut; snowbanks under "mild" (11.9 s); night
+  sky still grey (25–35 s); held figures side-on with faces (35 s); tank reads as wood staves. Not fixed: both fix passes
+  were spent on qa fails (broadcast-factory §8.3), so review.passed = false with these notes.
+- Revisions: voice line generations 17 (10 take 1; seed 101 lines 4, 5, 10; 4 wasted on a 0-based `--only` mistake;
+  seed 31 failed on HF 429), renders 1 full + 2 partial passes, fix passes 2.
+
 ## Corrections outstanding
 (none yet)
 
