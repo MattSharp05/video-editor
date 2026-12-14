@@ -285,3 +285,12 @@ List each change here (file, what, why) so an upstream sync keeps it.
   ("nineteen nineteen" -> 1919, "twenty fourteen" -> 2014), as script_checks.py already did; it summed them (38), so a
   dated-number hook with a year false-flagged "the number isn't in this hook's facts". Still open: the hook check strips
   a bare "one" before parsing, so "twenty-one" reads as 20. Why: a false flag on the slot's dated-number hook.
+- 2026-12-14 (boston-s-wave-of-molasses visuals + render): animated-video template captions take a `{shown=spoken}`
+  token (`{1919=nineteen_nineteen},`, `{21=Twenty-one}`): `src/spec/words.ts` `capTokens`/`spokenLine`/`shownLine`,
+  `captionSpans` matches the spoken words, `src/kit/captions.tsx` shows the digits, `check.ts` writes the spoken line to
+  qa-facts; documented in references/remotion-pipeline.md (Captions). Why: the burned-in captions showed "nineteen
+  nineteen" because the caption check matched words only. Film-local edits (in this film's `film/` only, not yet in
+  the template): the hook card starts arriving at ~0.5 s (frame 0 carries the picture and caption only); spec cues
+  with `cut: true` (in-picture hard cuts) are added to qa-facts `cuts` (`check.ts`); `headline` optional on scenes; the
+  `number` family takes a `picture` behind the number. Why: frame-0 rules, render.flicker false fails on in-picture
+  cuts, and pictures behind numbers.

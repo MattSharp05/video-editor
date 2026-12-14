@@ -83,6 +83,7 @@ const sceneBase = {
   window: z.tuple([z.number().min(0), z.number().min(0)]).optional(), // seconds, written by `npm run retime`
   camera: z.enum(CAMERA_MOVES).default('push'),
   sensitive: z.boolean().optional(), // injury, grief, a medical moment: no sound effects
+  whoosh: z.boolean().optional(),    // false: no wipe whoosh into this scene (its lead would fall in a sensitive scene or on a key word)
   hold: z.boolean().optional(),      // the picture is meant to stand still here (qa-facts `holds`: render.dead skips it)
   // cut: the picture hard-cuts to another shot on this cue (the-horse-that-did-math redo): qa-facts lists it as a cut
   cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), cut: z.boolean().optional(), ...anchor})).optional(),
@@ -103,7 +104,7 @@ export const SpecSchema = z.strictObject({
   brand: z.strictObject({name: z.string().optional(), kit_version: z.number().int().optional()}).nullable().optional(),
   target_s: z.number().positive().optional(),
   tail_s: z.number().min(0.3).max(3).default(1.0), // after the last word (qa timing.lastWord needs >= 0.3)
-  captions: z.array(z.string().min(1)).min(1),     // hand-written sense units, [key] words, checked against words.json
+  captions: z.array(z.string().min(1)).min(1),     // hand-written sense units, [key] words, {shown=spoken} digits, checked against words.json
   // beds: whole-film sound under the voice; `music: true` marks the music bed (mix.py ducks it and writes it as
   // sound/work/stem_music.wav for qa.py mix.musicGap); `hold` spans below are still pictures on purpose
   beds: z.array(z.strictObject({id: z.string(), src: z.string(), note: z.string().optional(), gain: z.number().optional(), music: z.boolean().optional()})).optional(),

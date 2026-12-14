@@ -102,7 +102,7 @@ export const SpecSchema = z.strictObject({
   brand: z.strictObject({name: z.string().optional(), kit_version: z.number().int().optional()}).nullable().optional(),
   target_s: z.number().positive().optional(),
   tail_s: z.number().min(0.3).max(3).default(1.0), // after the last word (qa timing.lastWord needs >= 0.3)
-  captions: z.array(z.string().min(1)).min(1),     // hand-written sense units, [key] words, checked against words.json
+  captions: z.array(z.string().min(1)).min(1),     // hand-written sense units, [key] words, {shown=spoken} digits, checked against words.json
   // beds: whole-film sound under the voice; `music: true` marks the music bed (mix.py ducks it and writes it as
   // sound/work/stem_music.wav for qa.py mix.musicGap); `hold` spans below are still pictures on purpose
   beds: z.array(z.strictObject({id: z.string(), src: z.string(), note: z.string().optional(), gain: z.number().optional(), music: z.boolean().optional()})).optional(),

@@ -67,6 +67,23 @@ which made rescue so hard.
 - Files: research.json, plan.json, hooks.json, pace.json, lexicon.json, qa-script.json, review-script.r1.json,
   review-script.r2.json, script.md.
 
+## VO (2026-12-14)
+- r3-m02 via `say.py --voice r3-m02 --lines pace.json --lexicon lexicon.json` (take 1, all 10 lines, `vo/take1/`), then
+  `fit_pace.py` (floor 0.85): slowed 3, 4, 5, 6, 10; still above 168 at the floor: 4 (173–177), 5 (195: three words, below
+  qa's 4-word minimum so not measured), 10 (176). Regenerated 4, 5, 10 with seed 101 (`vo/take_s101/`; seed 31 failed on
+  a Hugging Face 429): 5 and 10 came out faster (222, 211), so take 1 kept for them; line 4's seed-101 take kept because
+  take 1 reads "people **in** horses" in unbiased ASR (both raw and paced) and seed 101 reads "people and horses" ✓.
+  Note: `say.py --only` takes 0-based line indexes, not ids (`--only 3,4,9` = lines 4, 5, 10).
+- Molasses ("muh-LASS-iz"): unbiased ASR per line heard "muh-lasses", "moolasses", "moulases", "molasses": the stress
+  lands on the second syllable, as intended; not listened to (frames and measures only).
+- `vo/vo.wav` 42.64 s (`vo/assemble.py`, pauses 0.3–0.5 s, longer before 5, 6, 7, 10); film 43.0 s (last word + 1 s),
+  target 40 (within 15%).
+- Aligned (`film/align.py`, faster-whisper small.en via `uv run --with faster-whisper`) to `film/src/words.json`: the
+  transcript matches the spoken script word for word after `film/fix_words.py` (kept-script fix: ASR "1919" → two timed
+  words "nineteen nineteen", "21" → "Twenty-one"). `npm run build` ✓ (10 scenes, 1289 frames).
+- Captions show the caption form: template captions now take `{shown=spoken}` tokens (`{1919=nineteen_nineteen},`,
+  `{21=Twenty-one}`, `{3=three}`); the check matches the spoken words, the screen shows the digits (UPSTREAM.md).
+
 ## Corrections outstanding
 (none yet)
 
@@ -78,3 +95,12 @@ which made rescue so hard.
   order.md, ear-rules.md, pacing.md, script-review.md, explainers.md, picture-first.md (§1–4); profiles/video-script.md;
   precedent files (the-horse-that-did-math-e802f6: brief, research, plan, hooks, pace, lexicon, script, qa-script,
   review r1).
+- 2026-12-14 style + visuals (visuals agent): phase 1+2 read lab/playbook/factory-notes-film.md, broadcast-factory
+  SKILL.md §4 and §8, animated-video SKILL.md + references direct.md, motion-principles.md, look-pass.md,
+  remotion-pipeline.md, families.md, three.md, sourcing.md; styles/README.md, styles/realistic-3d/README.md + tokens.json;
+  templates/parts/README.md; profiles/animated-video.md; the precedent's world/scenes/spec/brief (the-horse-that-did-math).
+- 2026-12-14 VO + render: broadcast-factory SKILL.md §4 (all: Voice, Music, The film is data, Measured checks, Reports,
+  Deliver a version) and §8 steps 3–6; lab/playbook/factory-notes-film.md; animated-video SKILL.md (read-before table,
+  step 6) and references ai-voiceover.md, remotion-pipeline.md, review.md (in full); video-script
+  references/hook-types.md (frame-0 rules); precedent the-horse-that-did-math-e802f6 brief (VO, Render, Render redo, v2
+  result) and vo/assemble.py, mix.py, mux.sh, render_chunks.sh.

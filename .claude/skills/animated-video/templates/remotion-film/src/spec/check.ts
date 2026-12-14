@@ -3,7 +3,7 @@
 // and the review-stills plan. Pure: no I/O, no JSX.
 import {FAMILIES, FAMILY_IDS, MAX_CARD_WORDS, MAX_SCENE_TEXT, MIN_SCENE_S, SpecSchema, type SceneSpec, type Spec} from './schema.ts';
 import {layoutProblems, triangleProblems} from './layout.ts';
-import {captionSpans, findPhrase, type Word} from './words.ts';
+import {captionSpans, findPhrase, spokenLine, type Word} from './words.ts';
 
 export const WIPE_FRAMES = 15;  // the one brand wipe (ch 4)
 export const WHOOSH_LEAD = 4;   // frames the wipe's whoosh starts before the cut
@@ -274,7 +274,7 @@ export const buildFacts = (spec: Spec, words: Word[], opts: {whoosh: string; who
   const captions = cap.spans.map(([a, b], j) => {
     const next = cap.spans[j + 1];
     return {in: r3(Math.max(0, words[a].s - CAPTION_LEAD)), out: r3(next ? words[next[0]].s - CAPTION_LEAD : Math.min(tl.total_s, words[b].e + 0.9)),
-      text: spec.captions[j].replace(/\|[a-z]+\]/g, ']').replace(/[[\]]/g, '')};
+      text: spokenLine(spec.captions[j])};
   });
   const sensitive = tl.scenes.filter((s) => spec.scenes[s.i].sensitive).map((s) => [s.s, s.e]);
   const qaFacts = {

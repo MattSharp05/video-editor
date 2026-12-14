@@ -73,10 +73,13 @@ const Limb: React.FC<{a: V3; b: V3; r: number; mat: THREE.Material}> = ({a, b, r
 
 // ───────── light, sky, environment
 /** Noon in January: a low, slightly warm sun from the south-west through thin cloud, cool sky fill, warm ground bounce. */
+const NIGHT_KEY = '#9fb4e0', NIGHT_SKY = '#5a6f9c'; // lint-ok: moonlight tints for the night scenes
 export const DayLight: React.FC<{k?: number; cold?: number}> = ({k = 1, cold = 0}) => (
   <>
-    <directionalLight position={[-9, 9, 7]} intensity={2.0 * k * (1 - 0.45 * cold)} color={cold > 0.5 ? M.hemiSky : M.sun} />
-    <hemisphereLight args={[M.hemiSky, M.hemiGround, 1.35 * k]} />
+    {/* colours blend with `cold` (a switch at 0.5 stepped the luma one frame: qa render.flicker 24.4 s, render v1) */}
+    <directionalLight position={[-9, 9, 7]} intensity={2.0 * k * (1 - 0.45 * cold)} color={new THREE.Color(M.sun).lerp(new THREE.Color(NIGHT_KEY), cold)} />
+    {/* night: the fill drops and turns blue (render v1, 2026-12-14: the white key read as a dull dusk) */}
+    <hemisphereLight args={[new THREE.Color(M.hemiSky).lerp(new THREE.Color(NIGHT_SKY), cold), M.hemiGround, 1.35 * k * (1 - 0.3 * cold)]} />
   </>
 );
 const skyCanvas = (g: CanvasRenderingContext2D, w: number, h: number, cold: number) => {
@@ -94,7 +97,7 @@ export const Sky: React.FC<{cold?: number}> = ({cold = 0}) => {
   return (
     <mesh renderOrder={-10}>
       <sphereGeometry args={[300, 32, 16]} />
-      <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} depthWrite={false} color={cold > 0 ? shade('#ffffff', 1 - 0.4 * cold) : '#ffffff'} /* lint-ok: neutral tint */ />
+      <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} depthWrite={false} color={cold > 0 ? new THREE.Color('#ffffff').lerp(new THREE.Color('#1d2a48'), 0.8 * cold) : '#ffffff'} /* lint-ok: neutral tint to night blue */ />
     </mesh>
   );
 };
@@ -904,7 +907,7 @@ export const Lantern: React.FC<{p: V3; t: number; k?: number; seed?: number}> = 
 export const Beaker: React.FC<{p: V3; t: number; cold: number; lift: number}> = ({p, t, cold, lift}) => {
   const mol = useMolMat(cold);
   const glass = useMemo(() => new THREE.MeshPhysicalMaterial({color: M.glassT, roughness: 0.08, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false}), []);
-  const frost = useMemo(() => new THREE.MeshStandardMaterial({color: M.snow, roughness: 1, transparent: true, opacity: 0.45, depthWrite: false}), []);
+  const frost = useMemo(() => new THREE.MeshStandardMaterial({color: M.snow, roughness: 1, transparent: true, opacity: 0.2, depthWrite: false}), []); // 0.45 hid the fill (render v1)
   const steel = useMemo(() => new THREE.MeshStandardMaterial({color: M.rail, roughness: 0.25, metalness: 0.9}), []);
   const R = 0.11, H = 0.26, level = 0.17;
   const sy = level + 0.02 + 0.22 * lift, sx = 0.02;

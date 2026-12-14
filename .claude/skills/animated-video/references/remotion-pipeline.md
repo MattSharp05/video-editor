@@ -138,6 +138,9 @@ The look-agnostic `chunk()` is in `lib.ts`; a ready look is `templates/parts/src
 - Key words take the film's accent (the visual language's "found" look: colour, weight, lift,
   glow, never a box), one idea per line.
 - A `captions` prop turns them off for the mute test.
+- The voice reads numbers as words, the caption shows the caption form: write `{1919=nineteen_nineteen},`, `{21=Twenty-one}`
+  or `{3=three}` (`_` joins spoken words; trailing punctuation outside the braces). The check matches the spoken words; the
+  caption shows the digits, lit on the first spoken word (boston-s-wave-of-molasses, 2026-12-14).
 - A key word that means something other than the accent takes its own colour: `[burned.|#FF5A3C]`
   (the colour the picture uses for that thing), so captions and picture keep one colour language.
 

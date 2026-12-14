@@ -6,16 +6,17 @@
 import React, {useMemo} from 'react';
 import {interpolate} from 'remotion';
 import {alpha, color, font, layout, space, style, type, weight, type ColorRole} from '../brand/tokens';
-import {captionSpans, type Word} from '../spec/words';
+import {capTokens, captionSpans, type Word} from '../spec/words';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = ({t, words, lines}) => {
   const chunks = useMemo(() => {
     const {spans} = captionSpans(words, lines);
     return spans.map(([a, b], j) => {
-      const raw = lines[j].split(/\s+/).filter(Boolean);
-      return {ws: words.slice(a, b + 1), toks: raw.map((x) => x.replace(/\|[a-z]+\]$/, ']').replace(/[[\]]/g, '')),
-        key: raw.map((x) => /^\[.*\]$/.test(x)), role: raw.map((x) => (/\|([a-z]+)\]$/.exec(x)?.[1] ?? 'signal') as ColorRole)};
+      // one shown token per caption token; a {shown=spoken} token spans its spoken words and lights on the first
+      const ct = capTokens(lines[j]); let k = a;
+      const ws = ct.map((c) => { const w0 = words[k], w1 = words[k + c.spoken.length - 1]; k += c.spoken.length; return {w: c.show, s: w0.s, e: w1.e}; });
+      return {first: words[a], ws, toks: ct.map((c) => c.show), key: ct.map((c) => c.key), role: ct.map((c) => c.role as ColorRole)};
     });
   }, [words, lines]);
   const idx = chunks.findIndex((c, n) => t >= c.ws[0].s - 0.12 && (n === chunks.length - 1 || t < chunks[n + 1].ws[0].s - 0.12));

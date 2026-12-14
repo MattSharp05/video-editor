@@ -8,7 +8,7 @@
   "music": true
  },
  {
-  "t": 4.008,
+  "t": 4.667,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into tank",
   "gain": -6,
@@ -16,7 +16,7 @@
   "scene": "tank"
  },
  {
-  "t": 9.598,
+  "t": 10.247,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into burst",
   "gain": -6,
@@ -24,7 +24,7 @@
   "scene": "burst"
  },
  {
-  "t": 13.263,
+  "t": 13.907,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into wave",
   "gain": -6,
@@ -32,7 +32,7 @@
   "scene": "wave"
  },
  {
-  "t": 16.847,
+  "t": 17.667,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into toll",
   "gain": -6,
@@ -40,15 +40,7 @@
   "scene": "toll"
  },
  {
-  "t": 18.288,
-  "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into rescue",
-  "gain": -6,
-  "gen": "wipe",
-  "scene": "rescue"
- },
- {
-  "t": 22.093,
+  "t": 23.347,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into cold",
   "gain": -6,
@@ -56,15 +48,7 @@
   "scene": "cold"
  },
  {
-  "t": 27.048,
-  "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into lab",
-  "gain": -6,
-  "gen": "wipe",
-  "scene": "lab"
- },
- {
-  "t": 31.347,
+  "t": 32.967,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into held",
   "gain": -6,
@@ -72,7 +56,7 @@
   "scene": "held"
  },
  {
-  "t": 35.726,
+  "t": 37.447,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into payoff",
   "gain": -6,
