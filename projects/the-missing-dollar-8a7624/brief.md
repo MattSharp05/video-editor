@@ -37,6 +37,12 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
   `hook-types.json`, `research.md`, `plan.md`, `order.md`, `structures.json`, `pacing.md`, `script-review.md`,
   `picture-first.md`, `explainers.md`; `animated-video/styles/motion-graphics/README.md` (first part, for the
   visual hooks)
+- Style + visuals steps (2026-12-14, film subagent): `broadcast-factory/SKILL.md` (s3 `style`/`visuals` rows, s4 "The
+  film is data"), `lab/playbook/factory-notes-film.md`, `lab/playbook/contracts.md`, `animated-video/SKILL.md`,
+  `references/direct.md`, `references/motion-principles.md`, `styles/README.md`, `styles/motion-graphics/README.md` +
+  `tokens.json`, `references/remotion-pipeline.md`, `references/families.md`, `templates/parts/README.md`,
+  `video-script/references/picture-first.md`, `hook-types.md` (frame-0 rules); project brief, script, hooks, plan,
+  research, review-script.
 
 ## Outstanding corrections
 None yet.

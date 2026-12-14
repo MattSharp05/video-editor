@@ -17,9 +17,9 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "fail",
-   "measured": "29 stills, worst 4.5:1 at 1.50s",
+   "measured": "29 stills, worst 3.3:1 at 26.03s",
    "threshold": ">= 4.5:1 against what is behind it",
-   "note": "1.50s (hook: text settled after the w) 4.46:1 at (798, 1150, 836, 1184)"
+   "note": "26.03s (follow: bellhop landed) 3.32:1 at (212, 336, 246, 398); 26.03s (follow: bellhop landed) 3.26:1 at (266, 336, 500, 398); 26.03s (follow: bellhop landed) 3.25:1 at (520, 336, 616, 398); 26.03s (follow: bellhop landed) 3.29:1 at (636, 336, 866, 398)"
   },
   {
    "id": "visual.safeArea",
@@ -32,7 +32,7 @@
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "29 stills, worst 3.2:1 at 28.70s",
+   "measured": "29 stills, worst 3.2:1 at 28.90s",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {

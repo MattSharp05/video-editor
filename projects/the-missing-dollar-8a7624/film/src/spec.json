@@ -6,15 +6,15 @@
  "height": 1920,
  "style": "motion-graphics",
  "brand": null,
- "target_s": 41,
+ "target_s": 45,
  "tail_s": 1.5,
  "captions": [
   "Three friends pay $30 for a room.",
   "One dollar [vanishes.]",
   "The room costs [25,]",
   "so the change goes back.",
-  "The bellhop [keeps] 2",
-  "and gives each friend a dollar.",
+  "The bellhop [keeps] 2.",
+  "He gives each friend a dollar.",
   "So they paid [27.|second]",
   "Plus the bellhop's 2 makes [29.|problem]",
   "Pause and guess.",
@@ -27,8 +27,8 @@
   "is [already] in the 27.",
   "Adding it again",
   "counts it [twice.]",
-  "The other 3",
-  "are back with the friends.",
+  "The other 3?",
+  "[Back] with the friends.",
   "25 plus 2 plus 3",
   "is [30.]",
   "No dollar vanished.",
@@ -113,7 +113,7 @@
       "x": 0.72,
       "y": 0.92,
       "word": "friend",
-      "at": 9.907
+      "at": 10.127
      }
     ]
    },
@@ -128,12 +128,12 @@
      "id": "give",
      "word": "gives",
      "what": "three $1 bills hop one each to the friends",
-     "at": 9.24
+     "at": 9.46
     }
    ],
    "window": [
     7.493,
-    11.197
+    11.417
    ]
   },
   {
@@ -152,24 +152,24 @@
      "id": "paid",
      "word": "27",
      "what": "the three 'paid $9' rows merge into the $27 pile",
-     "at": 12.277
+     "at": 12.497
     },
     {
      "id": "plus",
      "word": "Plus",
      "what": "the bellhop's two $1 bills slide in beside the pile",
-     "at": 12.83
+     "at": 13.05
     },
     {
      "id": "total",
      "word": "29",
      "what": "the running total stops at $29, one dashed outline short",
-     "at": 14.497
+     "at": 14.717
     }
    ],
    "window": [
-    11.197,
-    15.12
+    11.417,
+    15.34
    ]
   },
   {
@@ -187,7 +187,7 @@
      "value": 29,
      "claim": "F04",
      "word": "guess",
-     "at": 15.867
+     "at": 16.087
     },
     "label": "the riddle's sum",
     "compare": {
@@ -197,13 +197,13 @@
       "value": 30,
       "claim": "F01",
       "word": "last",
-      "at": 17.42
+      "at": 17.64
      }
     }
    },
    "window": [
-    15.12,
-    19.71
+    15.34,
+    19.93
    ]
   },
   {
@@ -222,14 +222,14 @@
       "x": 0.23,
       "y": 0.93,
       "word": "hotel",
-      "at": 23.047
+      "at": 23.267
      },
      {
       "text": "bellhop",
       "x": 0.73,
       "y": 0.93,
       "word": "bellhop",
-      "at": 25.267
+      "at": 25.487
      }
     ]
    },
@@ -238,24 +238,24 @@
      "id": "lift",
      "word": "Follow",
      "what": "the $27 pile lifts and glows",
-     "at": 20.343
+     "at": 20.563
     },
     {
      "id": "till",
      "word": "25",
      "what": "25 bills fly into the hotel till",
-     "at": 21.713
+     "at": 21.933
     },
     {
      "id": "bell",
      "word": "2 are",
      "what": "the last two bills turn amber and fly into the bellhop's pocket; a $27 bracket draws over both",
-     "at": 23.933
+     "at": 24.153
     }
    ],
    "window": [
-    19.71,
-    25.89
+    19.93,
+    26.11
    ]
   },
   {
@@ -274,7 +274,7 @@
       "x": 0.47,
       "y": 0.92,
       "word": "again",
-      "at": 29.857
+      "at": 30.077
      }
     ]
    },
@@ -283,24 +283,24 @@
      "id": "inside",
      "word": "already",
      "what": "the bellhop's two bills inside the $27 glow",
-     "at": 27.637
+     "at": 27.857
     },
     {
      "id": "link",
      "word": "Adding",
      "what": "the +2 bills of the wrong sum turn to ghosts; dotted lines link each to its original",
-     "at": 29.19
+     "at": 29.41
     },
     {
      "id": "twice",
      "word": "twice",
      "what": "the ghosts fade; the $29 dims",
-     "at": 30.857
+     "at": 31.077
     }
    ],
    "window": [
-    25.89,
-    31.48
+    26.11,
+    31.7
    ]
   },
   {
@@ -319,7 +319,7 @@
       "x": 0.45,
       "y": 0.99,
       "word": "friends",
-      "at": 33.893
+      "at": 34
      }
     ]
    },
@@ -328,38 +328,38 @@
      "id": "friends",
      "word": "other",
      "what": "the friends' three $1 bills light up",
-     "at": 31.893
+     "at": 32.113
     },
     {
      "id": "a25",
      "word": "25",
      "what": "the $25 chip lights; the friends' bills fly up into the row",
-     "at": 34.597
+     "at": 34.703
     },
     {
      "id": "a2",
      "word": "plus",
      "nth": 1,
      "what": "the $2 chip lights",
-     "at": 34.93
+     "at": 35.037
     },
     {
      "id": "a3",
      "word": "plus",
      "nth": 2,
      "what": "the $3 chip lights",
-     "at": 35.597
+     "at": 35.703
     },
     {
      "id": "a30",
      "word": "30",
      "what": "the total lands on $30; the dashed outline dissolves with the $29 tag",
-     "at": 36.597
+     "at": 36.703
     }
    ],
    "window": [
-    31.48,
-    37.22
+    31.7,
+    37.327
    ]
   },
   {
@@ -377,10 +377,10 @@
       "text": "$29",
       "claim": "F04",
       "word": "29",
-      "at": 38.52
+      "at": 38.627
      },
      "word": "29",
-     "at": 38.52
+     "at": 38.627
     },
     "right": {
      "label": "Where it is",
@@ -388,19 +388,19 @@
       "text": "$30",
       "claim": "F07",
       "word": "real",
-      "at": 39.853
+      "at": 39.96
      },
      "word": "real",
-     "at": 39.853
+     "at": 39.96
     },
     "verdict": {
      "word": "never",
-     "at": 39.187
+     "at": 39.293
     }
    },
    "window": [
-    37.22,
-    41.97
+    37.327,
+    42.077
    ]
   }
  ]
