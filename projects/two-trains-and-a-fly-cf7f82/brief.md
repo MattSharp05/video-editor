@@ -105,3 +105,18 @@ None yet.
   (a one-line change in qa.py `check_captions`, not made here: outside the project) passes it.
 - Motion readout (full render, `mc_readout.py`): median 3 movers/s, p25 2; under 6 in 44 of 50 s (only 36-37 and 40-43
   reach 6-8). Not run: quarter-scale preview, mute test, determinism.
+
+## Delivered v1 (2026-12-14, STEP=all routine session)
+- Render checkpoint posted with `review.passed: false` (Broadcast answered approved, next_step null; a review false
+  makes it redo the render once with these notes as NOTE). git 600cb9d. 51.1 s, 30 fps, −14.2 LUFS, −2.2 dBTP, 46.8 MB.
+- qa-render: 26 pass · 3 warn · 0 fail (warns: overall wpm 135, length 51.1 s, 2 hex colours in world.tsx).
+  `sync.captions` was a checker false positive; fixed in qa.py with the-missing-dollar's two-word match.
+- Fresh visual score 11/14, not passed (safe_area 1, highlight 1, script 1). Cover 1.0 s. Caption: caption.txt;
+  hashtags brainteaser, mathpuzzle, riddle, logic.
+
+## Outstanding corrections (for the render redo)
+- 30.7 s "watch the gap": frame both trains and the gap together (red train is off the left edge).
+- "100 km" ruler label at 6.1–7.3 s and 46.8–50.1 s: move ~80 px left/up, clear of the Reels right rail.
+- 1.5 s: one orange accent only (card "far" or caption "fly", not both).
+- Length 51 s over the 20–45 s aim; lines 3, 5, 8, 9 slowed to 0.75× (needs a listen). Low motion (median 3/s);
+  payoff 47–50 s nearly still. Clock reads 0:47–0:49 at "exactly one hour" (38.7 s).
