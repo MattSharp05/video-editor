@@ -31,7 +31,8 @@ are not migrated.
 - Pace comes from changes of scale, speed and state landing on the words.
 - A different world (inside a hull, the room behind a window) is its own scene after the wipe; the camera never
   flies through a solid to reach it.
-- At the wipe, each scene is clean on its own:
+- At the wipe, each scene is clean on its own (`src/kit/cut.ts` draws the wipe; `npm run test:cuts` checks every
+  frame around every cut):
   - states switch on the cut frame (`t < CUT ? 1 : 0`): a ramp ending on the cut leaves a frame of the next state;
   - a scene that returns to an earlier picture (a loop to the cover) resets what grew: s3-taipei-damper's loop showed
     the tower 29 m off its base, still at typhoon sway;
@@ -58,11 +59,16 @@ more like a presentation rather than a movie." (Moon tides 01, 16-29 s; motion_c
   that the line is about.
 - **Each step changes the state of the world** (the ocean is a different shape after "two bumps" than before), so the
   picture at the end of a line is not the picture at its start with arrows added.
-- **Check it, don't trust it:** before the full render, render a quarter-scale preview and run
-  `templates/remotion-film/motion_check.py film PREVIEW.mp4 --bar BAR.mp4` (bar: an accepted film of the same kind).
-  Every flagged second gets redesigned with the rules above, not patched with camera drift; re-run until it passes.
-  Its bars and the movers/s medians in [review](review.md#motion) were measured on free-camera films and count camera
-  motion: recalibrate them on the first push/pan films before treating a pass or fail as final (not done yet).
+- **Check it, don't trust it:** before the full render, `npm run motion` renders a quarter-scale preview, runs
+  `motion_check.py` on it and writes `motion-readout.json`; `npm run render`, `render.sh` and `render_chunks.sh` refuse
+  without a fresh one (made from the current source) that passed or was accepted with a reason
+  (`node scripts/motion.mts accept "why"`, only for a still that is on purpose). Every flagged second gets redesigned
+  with the rules above, not patched with camera drift. Recalibrated 2026-12-14 for the push/pan camera: the readout
+  first removes the push or pan from each frame pair, so only the world counts (camera-only clips of template stills
+  read 16-39 movers/s raw when panning and 0 compensated; a push or pan raised the 2 s change to 0.06-0.83, enough to
+  hide a hold). Bars: a hold is >= 2 s with <= 1 mover and the picture barely changing; sparse is >= 3 s with <= 2
+  movers (the ~3 s rule above). Accepted bars, compensated: s3-jet-engine median 54 movers/s, s3-taipei-damper 19;
+  neither has a sparse second. The numbers and how they were measured: `motion_check.py`'s header.
 
 ## One visual language per film
 
@@ -93,8 +99,9 @@ more like a presentation rather than a movie." (Moon tides 01, 16-29 s; motion_c
 ## Panes never intersect
 
 Glass cutting into what's behind it reads as broken. Keep each pane's gap to its neighbours larger
-than its thickness plus half its width × sin(tilt); folded panes rest a few px apart, never on one
-plane; moving pieces pass in front of panes, never through them.
+than its thickness plus half its width × sin(tilt) (`src/kit/panes.ts`: declare the panes and call `checkPanes`,
+which throws so the still fails); folded panes rest a few px apart, never on one plane; moving pieces pass in front
+of panes, never through them.
 
 ## The background is the film's world
 

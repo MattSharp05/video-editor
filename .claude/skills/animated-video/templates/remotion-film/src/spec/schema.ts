@@ -27,6 +27,7 @@ export const COLOR_ROLES = ['ink', 'paper', 'muted', 'signal', 'second', 'proble
 
 export const MAX_SCENE_TEXT = 60; // characters of on-screen text per scene (house cap)
 export const MIN_SCENE_S = 1.0;   // seconds
+export const MAX_CARD_WORDS = 6;  // words per on-screen card (video-script check_script.py CARD_WORDS)
 
 // ---- building blocks
 const txt = z.string().min(1).max(MAX_SCENE_TEXT);
@@ -51,7 +52,10 @@ const label = z.strictObject({text: txt, x: z.number().min(0).max(1).optional(),
 const role = z.enum(COLOR_ROLES);
 const Obj = z.discriminatedUnion('kind', [
   z.strictObject({kind: z.literal('shape'), shape: z.enum(['gear', 'sphere', 'box', 'torus', 'capsule', 'cylinder', 'cone']), role: role.optional()}),
-  z.strictObject({kind: z.literal('glb'), src: z.string().regex(/^models\/.+\.glb$/, 'a file under public/models/'), scale: z.number().positive().optional(), role: role.optional()}),
+  // triangles: the model's triangle count (`node scripts/glb.mts public/models/x.glb` prints it; the validator reads the
+  // real count when the file is there); at most 300k per object (layout.ts TRIANGLE_BUDGET, Matthew 2026-12-14)
+  z.strictObject({kind: z.literal('glb'), src: z.string().regex(/^models\/.+\.glb$/, 'a file under public/models/'), scale: z.number().positive().optional(),
+    triangles: z.number().int().positive(), role: role.optional()}),
 ]);
 
 // ---- family props
@@ -79,6 +83,7 @@ const sceneBase = {
   window: z.tuple([z.number().min(0), z.number().min(0)]).optional(), // seconds, written by `npm run retime`
   camera: z.enum(CAMERA_MOVES).default('push'),
   sensitive: z.boolean().optional(), // injury, grief, a medical moment: no sound effects
+  hold: z.boolean().optional(),      // the picture is meant to stand still here (qa-facts `holds`: render.dead skips it)
   cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), ...anchor})).optional(),
   sfx: z.array(z.strictObject({id: z.string().min(1), src: z.string().min(1), note: z.string().optional(),
     gain: z.number().optional(), ...anchor})).optional(),
@@ -98,7 +103,11 @@ export const SpecSchema = z.strictObject({
   target_s: z.number().positive().optional(),
   tail_s: z.number().min(0.3).max(3).default(1.0), // after the last word (qa timing.lastWord needs >= 0.3)
   captions: z.array(z.string().min(1)).min(1),     // hand-written sense units, [key] words, checked against words.json
-  beds: z.array(z.strictObject({id: z.string(), src: z.string(), note: z.string().optional(), gain: z.number().optional()})).optional(),
+  // beds: whole-film sound under the voice; `music: true` marks the music bed (mix.py ducks it and writes it as
+  // sound/work/stem_music.wav for qa.py mix.musicGap); `hold` spans below are still pictures on purpose
+  beds: z.array(z.strictObject({id: z.string(), src: z.string(), note: z.string().optional(), gain: z.number().optional(), music: z.boolean().optional()})).optional(),
+  kind: z.enum(['explainer', 'app-reel']).default('explainer'), // qa.py sfx density row
+  draft: z.boolean().default(true),                              // false only for the render that is published (sfx-01..28 then fail)
   scenes: z.array(Scene).min(1),
 });
 

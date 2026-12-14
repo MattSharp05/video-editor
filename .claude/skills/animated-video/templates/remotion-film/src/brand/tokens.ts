@@ -33,8 +33,13 @@ export const line = {hair: 2, rule: 4, connector: 6} as const;
 export const canvas = {width: 1080, height: 1920, fps: 30} as const;
 // Instagram Reels UI (remotion-pipeline.md, platform facts): top ~220 and bottom ~420 covered, right rail x > 930.
 export const safe = {top: 224, bottom: 424, left: 64, right: 150} as const;
-// Fixed anchors: captions in the top band, the headline under them, the stage, the source line above the safe bottom.
-export const layout = {captionTop: 250, captionHeight: 220, headlineY: 500, stageTop: 680, stageBottom: 1400, sourceY: 1440} as const;
+// Bands (Matthew's safe areas, every film since s1): captions only in y 250-470; the lead and every other card, label
+// and number inside x 60-1020, y 520-1500. src/spec/layout.ts validates the fixed anchors and the spec's positions
+// against them (npm run validate).
+export const bands = {caption: {top: 250, bottom: 470}, lead: {left: 60, right: 1020, top: 520, bottom: 1500}} as const;
+// Fixed anchors: captions in the caption band, the headline at the top of the lead band, the stage, the source line.
+export const layout = {captionTop: bands.caption.top, captionHeight: bands.caption.bottom - bands.caption.top, headlineY: bands.lead.top,
+  stageTop: 680, stageBottom: 1400, sourceY: 1440} as const;
 export const motion = {
   fast: 8, base: 15, slow: 24, stagger: 4,
   ease: [0.2, 0, 0, 1] as const,                      // "standard" ease-out

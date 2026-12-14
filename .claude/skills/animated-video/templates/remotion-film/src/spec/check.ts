@@ -1,7 +1,8 @@
 // Everything computed from spec.json + words.json, shared by the film (Root, Film) and the node scripts
 // (validate, retime, facts, stills): readable checks, the retime step, the timeline, the QA facts and sound cues,
 // and the review-stills plan. Pure: no I/O, no JSX.
-import {FAMILIES, FAMILY_IDS, MAX_SCENE_TEXT, MIN_SCENE_S, SpecSchema, type SceneSpec, type Spec} from './schema.ts';
+import {FAMILIES, FAMILY_IDS, MAX_CARD_WORDS, MAX_SCENE_TEXT, MIN_SCENE_S, SpecSchema, type SceneSpec, type Spec} from './schema.ts';
+import {layoutProblems, triangleProblems} from './layout.ts';
 import {captionSpans, findPhrase, type Word} from './words.ts';
 
 export const WIPE_FRAMES = 15;  // the one brand wipe (ch 4)
@@ -139,7 +140,11 @@ export const timeline = (spec: Spec): Timeline => {
 export type Research = {claims?: {id: string}[]; excluded?: ({id?: string} | string)[]} | {id: string}[];
 export type CheckResult = {ok: boolean; problems: string[]; warnings: string[]; spec?: Spec; tl?: Timeline};
 
-export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Research | null} = {}): CheckResult => {
+/** Words on a card, counted like video-script's check_script.py (tokens with a letter or digit). */
+export const cardWords = (text: string) => text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+
+/** opts.glbTriangles: real triangle counts by spec `src`, read from the .glb files by the node scripts (glb.mts). */
+export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Research | null; glbTriangles?: Record<string, number>} = {}): CheckResult => {
   const {spec, problems} = parseSpec(json);
   const warnings: string[] = [];
   if (!spec) return {ok: false, problems, warnings};
@@ -155,6 +160,9 @@ export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Resea
     if (len > MAX_SCENE_TEXT) problems.push(`${p}: ${len} characters of on-screen text, max ${MAX_SCENE_TEXT} (${texts.map((t) => `"${t.text}"`).join(' + ')})`);
     for (const t of texts) if (!t.isNum && /\d/.test(t.text))
       problems.push(`${p}.${t.path}: "${t.text}" has a digit outside a number; put the number in a {text, claim, word} entry`);
+    // cards: every on-screen text is read in a glance (video-script: six words or fewer)
+    for (const t of texts) if (cardWords(t.text) > MAX_CARD_WORDS)
+      problems.push(`${p}.${t.path}: card "${t.text}" is ${cardWords(t.text)} words, max ${MAX_CARD_WORDS}`);
     const props = s.props as Obj;
     if (typeof props.highlight === 'string' && typeof props.headline === 'string' && !props.headline.includes(props.highlight))
       problems.push(`${p}.props.highlight: "${props.highlight}" is not part of the headline`);
@@ -167,6 +175,11 @@ export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Resea
       }
     }
   });
+  // frame 0: the film opens on a hook scene, whose headline (the hook card) is arriving at t = 0 (hook-types frame-0 rules)
+  if (spec.scenes[0].family !== 'hook')
+    problems.push(`scenes.0: the film opens on a "${spec.scenes[0].family}" scene; scene 1 must be a hook, whose headline is the hook card on screen at t = 0`);
+  // positions against the bands, the camera against the objects, triangles against the budget (layout.ts)
+  problems.push(...triangleProblems(spec, opts.glbTriangles));
   // windows: present, contiguous from 0, each >= 1 s; anchors inside their scene
   const missing = spec.scenes.filter((s) => !s.window).map((s) => s.id);
   if (missing.length) problems.push(`scenes ${missing.join(', ')}: no window; run \`npm run retime\` (windows come from words.json)`);
@@ -219,6 +232,7 @@ export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Resea
     const tot = spec.scenes[spec.scenes.length - 1].window![1];
     if (Math.abs(tot - spec.target_s) / spec.target_s > 0.15) warnings.push(`length ${tot.toFixed(1)}s is more than 15% off the target ${spec.target_s}s`);
   }
+  if (!missing.length) problems.push(...layoutProblems(spec));
   const ok = problems.length === 0;
   return {ok, problems, warnings, spec, tl: ok ? timeline(spec) : undefined};
 };
@@ -245,6 +259,17 @@ export const buildFacts = (spec: Spec, words: Word[], opts: {whoosh: string; who
     return {text: (a.obj as {text?: string}).text, in: r3(t), next: r3(next), key: Boolean((a.obj as {key?: boolean}).key), scene: spec.scenes[a.i].id};
   });
   const keyed = visible.map((a) => ({at: r3(a.obj.at!), word: a.obj.word, after: r3(Math.max(0, a.obj.at! - (a.obj.offset ?? 0) - 0.05)), what: a.what}));
+  // labels: every other anchored text (labels, steps, sides) with when it lands and when the next element arrives
+  const labels = visible.filter((a) => a.kind !== 'number' && a.kind !== 'cue').flatMap((a) => {
+    const o = a.obj as {text?: string; label?: string};
+    const text = o.text ?? o.label;
+    if (!text) return [];
+    const t = a.obj.at!;
+    return [{text, in: r3(t), next: r3(times.find((x) => x > t + 1e-6) ?? tl.total_s), scene: spec.scenes[a.i].id}];
+  });
+  // key spoken words: the word every number, label and keyed cue lands on (qa.py sound.keyWords keeps one-shots off them)
+  const key_words = visible.map((a) => ({word: a.obj.word, after: r3(Math.max(0, a.obj.at! - (a.obj.offset ?? 0) - 0.05)), what: a.what}));
+  const holds = tl.scenes.filter((s) => spec.scenes[s.i].hold).map((s) => [s.s, s.e]);
   const cap = captionSpans(words, spec.captions);
   const captions = cap.spans.map(([a, b], j) => {
     const next = cap.spans[j + 1];
@@ -254,14 +279,15 @@ export const buildFacts = (spec: Spec, words: Word[], opts: {whoosh: string; who
   const sensitive = tl.scenes.filter((s) => spec.scenes[s.i].sensitive).map((s) => [s.s, s.e]);
   const qaFacts = {
     _doc: 'Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).',
-    fps, total_s: r3(tl.total_s), cuts: tl.cuts.map(r3), numbers, keyed, captions, sensitive,
+    fps, total_s: r3(tl.total_s), cuts: tl.cuts.map(r3), numbers, labels, keyed, key_words, captions, sensitive, holds,
+    kind: spec.kind ?? 'explainer', draft: spec.draft ?? true,
     scenes: tl.scenes.map((s) => ({id: s.id, family: s.family, window: [s.s, s.e]})),
     wipes: tl.cuts.map((c) => ({at: r3(c), frames: WIPE_FRAMES})),
     text: spec.scenes.map((s) => ({scene: s.id, chars: sceneTexts(s).reduce((n, x) => n + x.text.length, 0), max: MAX_SCENE_TEXT})),
   };
-  type Cue = {t: number; src: string; note: string; word?: string; after?: number; bed?: boolean; gain?: number; gen?: string; scene?: string};
+  type Cue = {t: number; src: string; note: string; word?: string; after?: number; bed?: boolean; music?: boolean; gain?: number; gen?: string; scene?: string};
   const cues: Cue[] = [];
-  for (const b of spec.beds ?? []) cues.push({t: 0, src: b.src, note: b.note ?? `${b.id} bed (whole film)`, bed: true, gain: b.gain});
+  for (const b of spec.beds ?? []) cues.push({t: 0, src: b.src, note: b.note ?? `${b.id} bed (whole film)`, bed: true, gain: b.gain, ...(b.music ? {music: true} : {})});
   tl.scenes.slice(1).forEach((s) => cues.push({t: r3(s.s - WHOOSH_LEAD / fps), src: opts.whoosh, note: `brand wipe whoosh into ${s.id}`, gain: opts.whooshGain, gen: 'wipe', scene: s.id}));
   for (const a of all.filter((x) => x.kind === 'sfx' && x.obj.at !== undefined)) {
     const o = a.obj as unknown as {src: string; note?: string; gain?: number; id: string};

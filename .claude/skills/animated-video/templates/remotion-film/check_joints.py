@@ -4,15 +4,20 @@ Usage:  python -I check_joints.py scene.glb joints.json [--spacing 0.005]
 
 joints.json:
   {"joints": [{"a": "neck", "b": "head",    "max_gap": 0.003, "min_overlap": 0.01},
-              {"a": "neck", "b": "blanket", "max_gap": 0.003}],
+              {"a": "neck", "b": "blanket", "max_gap": 0.003},
+              {"a": "arm",  "b": "torso",   "max_gap": 0.003, "radius": 0.04}],
    "one_piece": [["head", "neck", "blanket"]]}
 
 - gap  = min distance between the two surfaces (KD-tree on dense surface samples, accuracy ~ spacing).
 - min_overlap: how deep A's surface goes under B's (signed distance along B's normals) - proves A is sunk in.
+  With `radius` (the child A's radius at the joint) and no min_overlap, the house default applies: half the radius
+  plus 15 % (SINK = 0.575 x radius; assembly.md "sink, never butt"; the same number as kit/joints.ts sinkDepth).
 - one_piece: the contact graph (edge = gap <= max(spacing*2, smallest declared tol)) must be one group.
 Exits 1 on any failure. Needs only trimesh + numpy + scipy.
 """
 import json, sys, argparse
+
+SINK = 0.5 * 1.15   # default sink: half the child's radius + 15 % for later scaling (kit/joints.ts SINK)
 import numpy as np, trimesh
 from scipy.spatial import cKDTree
 
@@ -62,6 +67,8 @@ def main():
         g, pa, pb = gap(A, B, o.spacing, cache)
         ok = g <= j["max_gap"] + o.spacing
         msg = f"{j['a']:>10} <-> {j['b']:<10} gap {g:.4f} (max {j['max_gap']})"
+        if "min_overlap" not in j and "radius" in j:
+            j["min_overlap"] = round(SINK * j["radius"], 5)
         if "min_overlap" in j:
             dep = overlap_depth(A, B, cache[id(A)])
             msg += f"  sunk {dep:.4f} (min {j['min_overlap']})"

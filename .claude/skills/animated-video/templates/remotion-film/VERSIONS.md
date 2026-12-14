@@ -16,7 +16,7 @@ Upgrade on purpose, never as a side effect (`npm i x@latest` in a film is a mist
 2. In a copy of the template: set every `remotion` / `@remotion/*` package to the same new version, zod to what
    `@remotion/zod-types` wants, React and three only if needed; `npm install`, then `npx remotion versions` must show
    one version.
-3. Run `npm run build`, `npm run test:spec`, `npm run typecheck`, `npm run stills -- --masks` in a 2D and a 3D pack,
+3. Run `npm run build`, `npm test`, `npm run typecheck`, `npm run determinism`, `npm run stills -- --masks` in a 2D and a 3D pack,
    `python3 visual_check.py`, and a short low-res render; compare the stills with the previous version's.
 4. Update `versions.json` and `package.json` together, add a row below (date, from → to, why, what was checked,
    anything that changed), and commit in one change. Films in progress move with their next render; a shipped film
@@ -26,4 +26,5 @@ Upgrade on purpose, never as a side effect (`npm i x@latest` in a film is a mist
 
 | Date | Change | Why | Checked |
 | --- | --- | --- | --- |
+| 2026-12-14 | Added oxlint 1.97.0 (dev) | the code lint (`scripts/lint.mts`: clock / unseeded random, `react/no-unstable-nested-components`); ESLint's typescript-eslint needs TypeScript < 6.1 and eslint-plugin-react ESLint ≤ 9.7, both behind our pins | lint fires on every planted error (`test:checks`), build, test, typecheck, determinism, a full render |
 | 2026-12-13 | Pinned remotion + @remotion/* 4.0.544, zod 4.6.7, react 19.3.1, three 0.187.0, @react-three/fiber 9.8.2, typescript 7.0.2 | the versions the s2–s4 films rendered with; first pin | build, test:spec, typecheck, stills in motion-graphics, editorial-collage, handmade-2d and luminous-3d, visual checks, a half-scale render |

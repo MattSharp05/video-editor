@@ -222,6 +222,21 @@ record format (category `visual`); `--merge` puts them into `qa-render.json` so 
 A missing input (no masks, no render, no qa-facts.json) is a `warn`. A contrast fail mid-wipe is real: the reader
 sees that frame too; fix the colour, not the still.
 
+**Code and spec checks before any still** (since 2026-12-14; every computable rule of the rule audit is a check). They
+run in `npm run build` (so `npm run stills` and `npm run render` refuse a film that fails) or as their own scripts;
+details in the [pipeline](remotion-pipeline.md#a-video-is-data-specjson):
+
+| Check | Rule | Where |
+|---|---|---|
+| lint | no `Math.random`, `Date.now`, `performance.now`, crypto random or `new Date()` in `src/`; no component defined inside another (`react/no-unstable-nested-components`) | `npm run lint`, build step 0 |
+| cards | every on-screen text ≤ 6 words | validate |
+| hook card | scene 1 is a `hook`: its headline is on screen at t = 0 | validate |
+| bands | captions only in y 250–470; the lead, labels and every card inside x 60–1020, y 520–1500 (tokens `bands`), at every sampled point of the camera move | validate (`src/spec/layout.ts`) |
+| 3D | camera distance > prop bounding radius + near plane at 21 points of every move; ≤ 300k triangles per object (a `.glb` declares its count; the real count is read from the file) | validate |
+| cut hygiene | at every wipe the incoming scene appears on the cut frame and never samples a frame before it (twos included); the outgoing scene and the bar leave exactly 15 frames later | `npm run test:cuts` |
+| determinism | three frames rendered twice in two browsers match by framemd5 | `npm run determinism` |
+| motion readout | a fresh quarter-scale readout (camera-compensated `motion_check.py`), passed or accepted with a reason | `npm run motion`; `npm run render`, `render.sh` and `render_chunks.sh` refuse without one |
+
 ## Scored visual review
 
 After the visual checks pass, a **fresh** agent that did not build the film scores the review stills (the sheet and
@@ -302,7 +317,8 @@ How:
    > short spans). Say where you can't tell. Be concrete about what physically happens to what. Then list (a) the
    > moments that were confusing or that you could not interpret, and (b) anything that looked broken (glitches,
    > cropped subjects, objects popping, unreadable cards). Under 700 words. Do not read any other files in the project.
-   Labels are part of the picture for this viewer: each needs about 1.5-2 s on screen and one place to itself. On
+   Labels are part of the picture for this viewer: each needs 1.5 s on screen before the next element (the one hold,
+   qa.py `timing.hold`) and one place to itself. On
    s1-knuckle-crack a "no pop" label crossfading under a clock read as a glitch, and labels held 0.5-1 s were missed.
 3. List the script's claims, one per sentence. A claim is recovered when the judge's account states it or shows its
    mechanism. Each missed claim goes back to its shot with the judge's words; fix it in the picture first (show the

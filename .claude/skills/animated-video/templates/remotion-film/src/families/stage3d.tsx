@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {random} from 'remotion';
 import {ThreeCanvas} from '../kit/three-canvas';
-import {move3d, type Move} from '../kit/move';
+import {FAR, NEAR, move3d, type Move} from '../kit/move';
 import {color, style, type ColorRole} from '../brand/tokens';
 
 type V3 = [number, number, number];
@@ -19,7 +19,7 @@ export const ground = style.dimension === '3d' ? style.ground : 'toon';
 /** Same camera as the stage, for projecting 3D points to the screen (labels drawn in HTML). */
 export const cameraAt = (move: Move, p: number, base: Cam) => {
   const m = move3d(move, p, base);
-  const cam = new THREE.PerspectiveCamera(m.fov, 1080 / 1920, 0.1, 500);
+  const cam = new THREE.PerspectiveCamera(m.fov, 1080 / 1920, NEAR, FAR);
   cam.position.set(...m.pos); cam.lookAt(...m.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   return cam;
 };
@@ -50,7 +50,7 @@ const Shell: React.FC<{cam: Cam; move: Move; p: number}> = ({cam, move, p}) => {
   const sky = useMemo(() => (ground === 'sky' ? skyTexture() : null), []);
   const m = move3d(move, p, cam);
   const c = camera as THREE.PerspectiveCamera;
-  c.fov = m.fov; c.position.set(...m.pos); c.lookAt(...m.look); c.updateProjectionMatrix();
+  c.fov = m.fov; c.near = NEAR; c.far = FAR; c.position.set(...m.pos); c.lookAt(...m.look); c.updateProjectionMatrix();
   gl.toneMapping = ground === 'toon' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = style.stage?.exposure ?? 1;
   scene.background = ground === 'fog' ? new THREE.Color(color.ink) : sky;

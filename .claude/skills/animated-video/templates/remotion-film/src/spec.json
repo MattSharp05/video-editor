@@ -7,7 +7,7 @@
  "style": "motion-graphics",
  "brand": null,
  "target_s": 25,
- "tail_s": 1.0,
+ "tail_s": 1,
  "captions": [
   "Why does a [tiny] gear",
   "make a steep hill feel easy?",
@@ -35,8 +35,8 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why a tiny gear makes hills easy",
-    "highlight": "tiny gear",
+    "headline": "Why tiny gears make hills easy",
+    "highlight": "tiny gears",
     "object": {
      "kind": "shape",
      "shape": "gear",
@@ -48,8 +48,13 @@
      "id": "tick",
      "src": "pop-soft.flac",
      "word": "tiny",
-     "note": "the gear lands"
+     "note": "the gear lands",
+     "at": 1.354
     }
+   ],
+   "window": [
+    0,
+    4.721
    ]
   },
   {
@@ -71,10 +76,11 @@
       "text": "chain",
       "point": [
        0.9,
-       0.0,
+       0,
        0.1
       ],
-      "word": "chain"
+      "word": "chain",
+      "at": 7.493
      },
      {
       "text": "teeth",
@@ -83,10 +89,15 @@
        0.6,
        0.1
       ],
-      "word": "teeth"
+      "word": "teeth",
+      "at": 8.647
      }
     ]
-   }
+   },
+   "window": [
+    4.721,
+    10.475
+   ]
   },
   {
    "id": "myth",
@@ -99,14 +110,17 @@
     "headline": "Which gear is easier?",
     "left": {
      "label": "Bigger gear",
-     "word": "bigger"
+     "word": "bigger",
+     "at": 12.094
     },
     "right": {
      "label": "Smaller gear",
-     "word": "small"
+     "word": "small",
+     "at": 15.391
     },
     "verdict": {
-     "word": "opposite"
+     "word": "opposite",
+     "at": 14.622
     }
    },
    "sfx": [
@@ -114,8 +128,13 @@
      "id": "stamp",
      "src": "rubber-stamp.flac",
      "word": "opposite",
-     "note": "the myth is struck"
+     "note": "the myth is struck",
+     "at": 14.622
     }
+   ],
+   "window": [
+    10.475,
+    17.219
    ]
   },
   {
@@ -133,10 +152,15 @@
      "claim": "C01",
      "key": true,
      "word": "half",
-     "nth": 2
+     "nth": 2,
+     "at": 20.456
     },
     "label": "force per push"
-   }
+   },
+   "window": [
+    17.219,
+    21.9
+   ]
   },
   {
    "id": "end",
@@ -147,7 +171,11 @@
    "camera": "still",
    "props": {
     "line": "Spin faster, push softer"
-   }
+   },
+   "window": [
+    21.9,
+    27.233
+   ]
   }
  ]
 }

@@ -15,8 +15,8 @@ export type SceneCtx = {scene: SceneSpec; time: SceneTime; fr: number; fps: numb
 export const Ctx = createContext<SceneCtx | null>(null);
 export const useScene = () => {
   const c = useContext(Ctx)!;
-  // collage and handmade animate on twos (12 fps)
-  const fr = style.twos ? c.fr - (c.fr % 2) : c.fr;
+  // c.fr is already the frame this scene samples (Film: layersAt, on twos counted from the scene's own cut)
+  const fr = c.fr;
   const lf = fr - c.time.from;                    // local frame
   const dur = c.time.to - c.time.from;
   const p = Math.min(1, Math.max(0, lf / dur));   // scene progress (camera)
@@ -44,12 +44,12 @@ export const G: React.FC<{children?: React.ReactNode; style?: React.CSSPropertie
   <div className="qa-graphic" style={st}>{children}</div>;
 
 /** The scene's claim at the fixed headline anchor; words arrive staggered, the highlight lands last in signal. */
-export const Headline: React.FC<{text: string; highlight?: string; k: number; fps: number; size?: Size}> = ({text, highlight, k, fps, size = 'h2'}) => {
+export const Headline: React.FC<{text: string; highlight?: string; k: number; fps: number; size?: Size; top?: number}> = ({text, highlight, k, fps, size = 'h2', top = layout.headlineY}) => {
   const words = text.split(/\s+/);
   const hl = highlight ? highlight.split(/\s+/) : [];
   const hlStart = hl.length ? words.findIndex((_, i) => hl.every((h, j) => words[i + j] === h)) : -1;
   return (
-    <div style={{position: 'absolute', top: layout.headlineY, left: safe.left, right: safe.right, display: 'flex', flexWrap: 'wrap', gap: `0 ${space(2)}px`}}>
+    <div style={{position: 'absolute', top, left: safe.left, right: safe.right, display: 'flex', flexWrap: 'wrap', gap: `0 ${space(2)}px`}}>
       {words.map((w, i) => {
         const hot = hlStart >= 0 && i >= hlStart && i < hlStart + hl.length;
         const s = (hot ? pop : settle)(k - i * motion.stagger - (hot ? motion.fast : 0), fps);
