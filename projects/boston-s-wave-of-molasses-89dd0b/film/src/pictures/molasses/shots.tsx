@@ -30,6 +30,8 @@ export const frame = ({P, D, u = 0.5, v = 0.58, s = 1, yaw = 0, pitch = 0, floor
   const e = new THREE.Euler(pitch, yaw, 0, 'XYZ');
   const rp = new THREE.Vector3(...P).multiplyScalar(s).applyEuler(e);
   const at = target.sub(rp);
+  // never below the stage ground (the precedent's Math.max(0, ...)): a sunk set loses its floor and people's legs
+  if (at.y < 0) at.y = 0;
   // the stage ground (y = 0) hides anything below it. A set pitched toward the lens has its ground cross y = 0 near
   // the camera: lift it until its ground, where the bottom edge of the frame meets it, sits `floor` above the stage
   // ground (the visible ground then only rises). Keep pitch <= ~0.2 rad: steeper sets climb out of frame when lifted.
