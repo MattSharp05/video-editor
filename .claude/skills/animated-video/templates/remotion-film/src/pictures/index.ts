@@ -6,6 +6,7 @@ import type React from 'react';
 import {Flow} from './flow';
 
 export type PictureProps = {
+  /** t: seconds into the scene; dur: the scene length in FRAMES (t / (dur / fps) = p); p: progress 0..1 */
   t: number; dur: number; p: number; fps: number;
   /** frames since an absolute time (an anchor's `at` in the spec); negative before it */
   since: (atS: number | undefined) => number;
