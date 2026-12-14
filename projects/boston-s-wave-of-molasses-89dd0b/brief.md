@@ -140,6 +140,14 @@ Fixes (film source only; VO, words, music, cues unchanged):
 - Motion: tank shot 9 walkers both ways + 2 wagons; thermometer close-up breath clouds + a lantern crossing behind;
   payoff 10 lanterns moving along the street.
 - Render: `film/run_v2.sh` (= render_chunks.sh, motion gate off, 150-frame chunks, CONC 4), mix.py --music-db 2, mux.sh.
+- Result v2 (git eb77db5): 43.27 s, 1298 frames, 37.1 MB, −14.2 LUFS, −2.3 dBTP; qa 18 pass / 6 warn / 0 fail (fix pass 1:
+  render.flicker 26.77 s, breath clouds popping in the thermometer close-up → removed). Motion median 12.25 movers/s (v1
+  8.25); tank shot after a partial re-render (dolly + gull flock) 14-31 movers/s; still under 6: 8-11, 17-18, 26-28, 31 s.
+- Fresh visual reviewer (subagent): 9/14, not passed (frame0 1, safe_area 1, contrast 2, tokens 2, highlight 1, script 1,
+  facts 1). Open: thermometer above the freezing tick at 25.8 s; black hoops floating in the toll sky 18.7-19.3 s; hook card
+  over the horse and wagon and not on at frame 0; splash drops read as beads; no chilled cue on the beakers; "3×" card
+  without "can get"; uneven caption accents. Checkpoint posted 2026-12-14 ~19:00 UTC with review.passed=false (second false:
+  Broadcast fails the slot). Broadcast answered approved, next_step null.
 - Guidance read (v2): broadcast-factory SKILL.md (factory branch copy, full); v1 brief sections above; visual score notes.
 
 ## Corrections outstanding
