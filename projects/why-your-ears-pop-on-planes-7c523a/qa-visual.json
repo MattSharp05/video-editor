@@ -18,21 +18,21 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, worst 5.7:1 at 36.33s",
+   "measured": "24 stills, worst 5.7:1 at 36.33s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
    "id": "visual.safeArea",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, 0 with text outside",
+   "measured": "24 stills, 0 with text outside",
    "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
   },
   {
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, no graphic found",
+   "measured": "24 stills, no graphic found",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {

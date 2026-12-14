@@ -81,7 +81,7 @@
    "id": "timing.boundaries",
    "category": "timing",
    "status": "warn",
-   "measured": "9 cuts (qa-facts.json)",
+   "measured": "10 cuts (qa-facts.json)",
    "threshold": "on a sentence boundary or a pause, never inside a word",
    "note": "4.3s mid-clause; 10.6s mid-clause; 24.0s mid-clause; 29.8s mid-clause; 34.8s mid-clause; 37.2s mid-clause; 41.0s mid-clause"
   },
@@ -89,7 +89,7 @@
    "id": "timing.minScene",
    "category": "timing",
    "status": "pass",
-   "measured": "shortest shot 2.38s",
+   "measured": "shortest shot 1.82s",
    "threshold": "\u2265 1.0 s"
   },
   {
@@ -103,7 +103,7 @@
    "id": "sync.keyedEvents",
    "category": "sync",
    "status": "pass",
-   "measured": "16 keyed events, worst +0 frames",
+   "measured": "19 keyed events, worst +0 frames",
    "threshold": "\u00b13 frames of the word"
   },
   {
@@ -117,14 +117,14 @@
    "id": "timing.sfxDensity",
    "category": "sound",
    "status": "pass",
-   "measured": "9 one-shots, peak 1/s, 2.0 per 10 s",
+   "measured": "10 one-shots, peak 1/s, 2.2 per 10 s",
    "threshold": "\u2264 4/s, \u2264 5 per 10 s (explainer), none in sensitive scenes"
   },
   {
    "id": "sync.transitionWhoosh",
    "category": "sound",
    "status": "pass",
-   "measured": "9 cut whooshes, leads 4, 4, 4, 4, 4, 4, 4, 4, 4 frames",
+   "measured": "10 cut whooshes, leads 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 frames",
    "threshold": "starts 4 frames before the cut"
   },
   {
@@ -146,14 +146,14 @@
    "id": "sound.keyWords",
    "category": "sound",
    "status": "pass",
-   "measured": "9 one-shots vs 14 key words, 0 on a key word",
+   "measured": "10 one-shots vs 17 key words, 0 on a key word",
    "threshold": "no one-shot onset inside a key spoken word (\u00b1 2 frames)"
   },
   {
    "id": "rights.sfx",
    "category": "sound",
    "status": "pass",
-   "measured": "10 cues, none with unverified rights",
+   "measured": "11 cues, none with unverified rights",
    "threshold": "no sfx-01\u2026sfx-28 (unverified rights) unless the render is a draft"
   },
   {
@@ -168,21 +168,21 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, worst 5.7:1 at 36.33s",
+   "measured": "24 stills, worst 5.7:1 at 36.33s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
    "id": "visual.safeArea",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, 0 with text outside",
+   "measured": "24 stills, 0 with text outside",
    "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
   },
   {
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, no graphic found",
+   "measured": "24 stills, no graphic found",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {
@@ -210,14 +210,14 @@
    "id": "frame0.alive",
    "category": "visual",
    "status": "pass",
-   "measured": "frame 0 luma mean 31.4, std 30.8; frame 0\u21926 \u0394 1.17",
+   "measured": "frame 0 luma mean 34.8, std 31.5; frame 0\u21926 \u0394 1.30",
    "threshold": "frame 0 not black (mean luma \u2265 20) or uniform (std \u2265 5); frame 6 differs (mean |\u0394| \u2265 1.0)"
   },
   {
    "id": "render.flicker",
    "category": "visual",
    "status": "pass",
-   "measured": "24 luma step(s) > 3.0 over 1373 frames, 0 away from a cut",
+   "measured": "29 luma step(s) > 3.0 over 1373 frames, 0 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within \u00b1 1 frame of a cut (or inside its wipe)"
   }
  ]
