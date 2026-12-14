@@ -49,3 +49,11 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
 
 ## Outstanding corrections
 None yet.
+
+## Delivered v1 (2026-12-14, STEP=all routine session)
+- Render checkpoint approved by Broadcast (`next_step: null`). 47.3 s, 30 fps, −14.3 LUFS, −2.2 dBTP, 20.6 MB.
+- qa-render: 21 pass · 6 warn · 0 fail. Visual score 12/14 (passed, no zero). Cover at 2.9 s.
+- Open, minor (in the review notes): the $25 counter still counting at 6.4–6.6 s; red $29 lingers 43.5–46.3 s;
+  amber doubles as caption accent and change colour; mix measured, not listened to.
+- Template changes made in this film and copied to the skill template (logged in UPSTREAM.md): hook text-in at
+  frame 30, captions switch with no fade, `world` backdrop slot, qa.py `sync.captions` two-word match.
