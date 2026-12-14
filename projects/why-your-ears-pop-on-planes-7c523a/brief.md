@@ -111,3 +111,19 @@ None yet.
   - Still open: the bottom third of the ear scenes is empty; the open card wraps to two lines ("Swallow or yawn can /
     open it", 29.8-34.8 s); motion stays low (v1 readout median 1.5 movers/s, not re-measured on v3); quarter-scale
     preview, mute test and determinism not run; a new fresh visual score is needed (not by the builder).
+
+## Delivered v3 (2026-12-14, STEP=all routine session)
+- Render checkpoint posted with `review.passed: false` (Broadcast: approved, next_step null; a review false makes it
+  redo the render once with the notes as NOTE). git 8818af4. 45.8 s, 30 fps, −14.2 LUFS, −2.2 dBTP, 35.0 MB.
+- qa-render: 26 pass · 4 warn · 0 fail. Fresh visual score: v1 9/14, v3 10/14 (not passed; frame0, tokens,
+  highlight, script at 1). Cover 3.0 s. Caption: caption.txt; hashtags aviation, anatomy, flyingtips, science.
+- Guidance read (coordinator): broadcast-factory SKILL.md s3, s4, s8; factory-notes-film/script; luminous-3d README.
+
+## Outstanding corrections (for the render redo, from the v3 visual review)
+- 0–2 s: frame 0 needs a clear point of change (air already moving at the tube mouth).
+- 30.0–32.2 s: the tube must visibly open and air flow up on "pull … open, letting air in" (now opens at 32.2 s).
+- 20–24 s: eardrum bowing inward not visible at phone size.
+- 40.0–42.5 s: "On the way down," caption over the payoff scene; sign-off plane reads level; no swallow/yawn shown.
+- 34.0 s: cold caption over the previous card; cold scene short.
+- All ear scenes: bottom ~35% empty dark tissue (luminous-3d typical failure); low motion (median 1.5 movers/s).
+- Card "Swallow or yawn can / open it" wraps to two lines.

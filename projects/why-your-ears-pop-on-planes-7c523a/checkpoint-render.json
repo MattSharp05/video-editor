@@ -1,0 +1,430 @@
+{
+  "step": "render",
+  "intent": "v3 after 2 fix passes: qa 26 pass/4 warn/0 fail, visual score 10/14 (not passed): open and sign-off pictures, frame 0, empty bottom third.",
+  "output": {
+    "upload": "storage:videos/00000000-0000-4000-8000-000000000001/videos/factory-7c523a2d-7ea84185-1937-4baa-a677-fde0f4f3dcde.mp4",
+    "proxy": "storage:videos/00000000-0000-4000-8000-000000000001/videos/factory-7c523a2d-636fffc6-2928-4b1f-afc4-185bcc82478a.mp4",
+    "git_sha": "8818af4f072d340210f8648b1b06e0c1bc3c65e3",
+    "duration_s": 45.766667,
+    "fps": 30,
+    "loudness_lufs": -14.2,
+    "true_peak_db": -2.2,
+    "face_share": null,
+    "imagery_credits": [],
+    "qa": [
+      {
+        "id": "pace.units",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "10 lines, 10 tagged",
+        "threshold": "every line tags its idea units"
+      },
+      {
+        "id": "hook.firstSentence",
+        "category": "pacing",
+        "status": "warn",
+        "measured": "ends at 44.6s",
+        "threshold": "by 3 s",
+        "note": "\"Your ears pop on planes A tiny tube is doing it There's a po\""
+      },
+      {
+        "id": "pace.overallWpm",
+        "category": "pacing",
+        "status": "warn",
+        "measured": "149 wpm (111 words in 44.6s)",
+        "threshold": "150–165 wpm"
+      },
+      {
+        "id": "pace.segmentWpm",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "138–162 wpm across 10 lines",
+        "threshold": "130–170, fail above 180 (questions, payoff, sign-off ≥ 120)"
+      },
+      {
+        "id": "pace.density",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "peak 3.4/10 s at 10.0s–20.0s, average 2.8",
+        "threshold": "≤ 5 per 10 s (aim ~3)"
+      },
+      {
+        "id": "pace.rest",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "longest stretch without a rest 10.4s (from 20.1s)",
+        "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+      },
+      {
+        "id": "pace.loop",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "payoff (line 8) starts at 37.9s = 83%",
+        "threshold": "after 60%, ideally the final 30%"
+      },
+      {
+        "id": "pace.midLoop",
+        "category": "pacing",
+        "status": "pass",
+        "measured": "1 smaller loop(s)",
+        "threshold": "a smaller question opens in the middle third"
+      },
+      {
+        "id": "timing.total",
+        "category": "timing",
+        "status": "pass",
+        "measured": "length 45.8s",
+        "threshold": "40 s ± 15%"
+      },
+      {
+        "id": "timing.lastWord",
+        "category": "timing",
+        "status": "pass",
+        "measured": "\"often\" ends 44.6s, 1.21s before the end",
+        "threshold": "≥ 0.3 s"
+      },
+      {
+        "id": "timing.boundaries",
+        "category": "timing",
+        "status": "warn",
+        "measured": "9 cuts (qa-facts.json)",
+        "threshold": "on a sentence boundary or a pause, never inside a word",
+        "note": "4.3s mid-clause; 10.6s mid-clause; 24.0s mid-clause; 29.8s mid-clause; 34.8s mid-clause; 37.2s mid-clause; 41.0s mid-clause"
+      },
+      {
+        "id": "timing.minScene",
+        "category": "timing",
+        "status": "pass",
+        "measured": "shortest shot 2.38s",
+        "threshold": "≥ 1.0 s"
+      },
+      {
+        "id": "timing.hold",
+        "category": "timing",
+        "status": "pass",
+        "measured": "0 on-screen numbers, 2 labels",
+        "threshold": "≥ 1.5 s before the next element"
+      },
+      {
+        "id": "sync.keyedEvents",
+        "category": "sync",
+        "status": "pass",
+        "measured": "16 keyed events, worst +0 frames",
+        "threshold": "±3 frames of the word"
+      },
+      {
+        "id": "sync.captions",
+        "category": "sync",
+        "status": "pass",
+        "measured": "22 caption lines",
+        "threshold": "each line on screen no later than its first word"
+      },
+      {
+        "id": "timing.sfxDensity",
+        "category": "sound",
+        "status": "pass",
+        "measured": "9 one-shots, peak 1/s, 2.0 per 10 s",
+        "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
+      },
+      {
+        "id": "sync.transitionWhoosh",
+        "category": "sound",
+        "status": "pass",
+        "measured": "9 cut whooshes, leads 4, 4, 4, 4, 4, 4, 4, 4, 4 frames",
+        "threshold": "starts 4 frames before the cut"
+      },
+      {
+        "id": "sync.transcript",
+        "category": "sync",
+        "status": "pass",
+        "measured": "0 difference(s) in 111 script words",
+        "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
+      },
+      {
+        "id": "mix.musicGap",
+        "category": "sound",
+        "status": "pass",
+        "measured": "8.9 dB (voice -27.5, music -36.4 dBFS while speaking; music in pauses -36.7)",
+        "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)",
+        "note": "music crowds the voice: lower it (set the gain from this measurement; aim 11 dB)"
+      },
+      {
+        "id": "sound.keyWords",
+        "category": "sound",
+        "status": "pass",
+        "measured": "9 one-shots vs 14 key words, 0 on a key word",
+        "threshold": "no one-shot onset inside a key spoken word (± 2 frames)"
+      },
+      {
+        "id": "rights.sfx",
+        "category": "sound",
+        "status": "pass",
+        "measured": "10 cues, none with unverified rights",
+        "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
+      },
+      {
+        "id": "visual.tokenLint",
+        "category": "visual",
+        "status": "warn",
+        "measured": "3 literal value(s) outside src/brand/",
+        "threshold": "none: colours, sizes and durations come from src/brand/tokens.ts",
+        "note": "src/pictures/ear/world.tsx:77 hex colour; src/pictures/ear/world.tsx:112 hex colour; src/pictures/ear/world.tsx:142 hex colour"
+      },
+      {
+        "id": "visual.contrastText",
+        "category": "visual",
+        "status": "pass",
+        "measured": "23 stills, worst 5.7:1 at 36.33s",
+        "threshold": ">= 4.5:1 against what is behind it"
+      },
+      {
+        "id": "visual.safeArea",
+        "category": "visual",
+        "status": "pass",
+        "measured": "23 stills, 0 with text outside",
+        "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+      },
+      {
+        "id": "visual.contrastGraphics",
+        "category": "visual",
+        "status": "pass",
+        "measured": "23 stills, no graphic found",
+        "threshold": ">= 3.0:1 against what is behind it"
+      },
+      {
+        "id": "visual.textLength",
+        "category": "visual",
+        "status": "pass",
+        "measured": "longest scene 38 characters",
+        "threshold": "<= 60 per scene"
+      },
+      {
+        "id": "visual.flashing",
+        "category": "visual",
+        "status": "pass",
+        "measured": "most 0 flash(es) in a second",
+        "threshold": "<= 3 in any second (WCAG 2.3.1)"
+      },
+      {
+        "id": "render.dead",
+        "category": "visual",
+        "status": "pass",
+        "measured": "0 black, 0 frozen, 0 silent run(s)",
+        "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
+      },
+      {
+        "id": "frame0.alive",
+        "category": "visual",
+        "status": "pass",
+        "measured": "frame 0 luma mean 31.4, std 30.8; frame 0→6 Δ 1.17",
+        "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
+      },
+      {
+        "id": "render.flicker",
+        "category": "visual",
+        "status": "pass",
+        "measured": "24 luma step(s) > 3.0 over 1373 frames, 0 away from a cut",
+        "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)"
+      }
+    ],
+    "visual_score": {
+      "frame0": 1,
+      "safe_area": 2,
+      "contrast": 2,
+      "tokens": 1,
+      "highlight": 1,
+      "script": 1,
+      "facts": 2,
+      "total": 10,
+      "passed": false,
+      "notes": [
+        "frame0 (s01, 0.00 s): the ear cutaway is on screen and the one-line card 'Your ears pop on planes.' reads in under a second, but nothing in it starts to change. The tube, which is the subject, only lights up at about 2 s (contact 2 s). s01 against s02 (1.5 s later) differs by a mean of only 5 grey levels, and the caption arriving accounts for part of that. The card also differs from the planned pace.json card 'THE TINY TUBE BEHIND THE POP'. Fix: make the tube the point of change at frame 0 (air already pulsing through it), or justify the change of card.",
+        "script, open (s15 31.33 s, s16 32.33 s): 'A swallow or yawn can pull the tube open, letting air in' shows the same plain pink tube as the stuck scene (s13/s14). Nothing opens and no air moves up into the pocket, so the picture doesn't show the mechanism.",
+        "script, signoff (s21 42.53 s to s23 44.77 s): 'On the way down, swallow or yawn often' shows a plane cruising level over clouds. Nothing shows a descent or a swallow or yawn.",
+        "script, descent (s11 21.17 s, s12 21.83 s): 'pushing your eardrum in': at still size the eardrum doesn't visibly bow inward compared with s01. The card 'Coming down: pushed in' carries the claim alone.",
+        "script sync: at 40.0 s (contact-2s) the caption 'On the way down,' is already on screen over the ear scene while the card still reads 'Air through a tiny tube'. The signoff picture and card only arrive at about 42.5 s. The cold scene is short: its midpoint (36.03 s) falls before its 'text settled' still (36.33 s), and at 34.0 s the caption 'A cold can block the tube.' sits over the previous card 'Swallow or yawn can open it'.",
+        "script, what works: the hook (0 to 2 s), parts with the 'air pocket' and 'tube' labels (5.6 to 8.9 s), climb with the plane (12 s), swell with air glowing down the tube (16 to 18 s), cold with the red blocked tube (36 s) and payoff with sparks moving down the tube (38.7 to 39.1 s) all show their lines.",
+        "highlight: caption accent words change colour from scene to scene: 'air' orange (s04, s09), 'harder' blue (s12), 'block' red (s18). Hook, climb, stuck, open, payoff and signoff have no accented word. The orange middle-ear glow stays the brightest thing even in scenes about the tube (open, stuck), so the eye doesn't land on the tube.",
+        "tokens: type and the caption and card treatments are consistent. Stray colours: the blue on 'harder' (s12) and the red on 'block' and the tube (s17, s18) each appear once, outside the orange accent. The two-line card box in s15 and s16 ('Swallow or yawn can / open it') runs well past its text on the right, unlike the other cards. Luminous-3d bar: in every ear scene the bottom ~35% of the frame (below about y 1300) is empty dark ground, the style's 'Typical failure'.",
+        "safe_area: captions sit in the top band (about y 300 to 430 at full size) and the cards' top edges at about y 505, which grazes the 520 band line and is worth checking with npm run visual. Nothing reaches the right-hand Reels buttons or the bottom UI.",
+        "contrast: white captions and cards on dark plates read well throughout. The only faint text is mid-wipe ('Air' at 14 s, 'On the way down,' fading at 40 s), which is expected.",
+        "facts: there are no numbers on screen. Every label ('Less air pressure', 'Air swells, slips out', 'Coming down: pushed in', 'Air may not get back up', 'A cold can block it', 'Air through a tiny tube') matches its approved claim (F01/F03, F08, F10, F11, F17, F09) and its hedging ('may not', 'can'). Nothing shows the eardrum 'popping'."
+      ]
+    },
+    "stills": [
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/eec129e6-a337-41e3-8a15-057405bfd8d9.jpg",
+        "t_s": 0,
+        "caption": "frame 0"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/d66979e4-918f-44bf-b0a4-306b801cd7fa.jpg",
+        "t_s": 1.5,
+        "caption": "hook: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/9e233ea2-b46c-4647-a2fc-1d14aa4aa1bf.jpg",
+        "t_s": 2.13,
+        "caption": "hook: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/58b2c3fd-ad08-484f-b377-005d990587d1.jpg",
+        "t_s": 5.63,
+        "caption": "parts: air pocket landed"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/6064a756-33b2-459b-b820-ebcab6fbcd71.jpg",
+        "t_s": 7.43,
+        "caption": "parts: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/c58b1e66-7cad-4b49-98dd-c0b9d35df6c0.jpg",
+        "t_s": 8.87,
+        "caption": "parts: tube landed"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/88f15a22-29f1-4f9d-9201-dd795bb4c21e.jpg",
+        "t_s": 12.07,
+        "caption": "climb: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/cb6f30d0-ff11-4fe9-a4d8-8bda3e4c884e.jpg",
+        "t_s": 12.67,
+        "caption": "climb: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/6b717999-af49-4951-b71c-562bc5429518.jpg",
+        "t_s": 16.23,
+        "caption": "swell: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/5b6a57fa-eaca-432f-8615-7e096a926fde.jpg",
+        "t_s": 17.2,
+        "caption": "swell: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/2fc5c10e-2f6b-4a08-b0fd-e33253866d9d.jpg",
+        "t_s": 21.17,
+        "caption": "descent: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/9b6900b2-9280-4a38-ba18-feef9ea99b36.jpg",
+        "t_s": 21.83,
+        "caption": "descent: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/bb6a6b80-fe71-42cb-ad3e-0f39e4c50680.jpg",
+        "t_s": 25.5,
+        "caption": "stuck: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/55c5a6b0-9cbe-44e0-bbf7-f0c1bf15e361.jpg",
+        "t_s": 26.93,
+        "caption": "stuck: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/386d685e-a631-4ef5-be41-1edb121cd339.jpg",
+        "t_s": 31.33,
+        "caption": "open: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/528cf11c-26be-445a-9f04-c8bbae9bedba.jpg",
+        "t_s": 32.33,
+        "caption": "open: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/f307c4c9-c229-46e7-bcee-51085197dbe4.jpg",
+        "t_s": 36.03,
+        "caption": "cold: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/c0172208-bf5c-46db-b388-5a5591be46b6.jpg",
+        "t_s": 36.33,
+        "caption": "cold: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/d5262f88-4d87-45ad-93ea-5b8afcd146c2.jpg",
+        "t_s": 38.7,
+        "caption": "payoff: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/681bdcf5-5d0a-4f1a-a67a-b2329b62e63c.jpg",
+        "t_s": 39.13,
+        "caption": "payoff: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/5bd24ee7-40a4-41c2-b35e-70930da1a820.jpg",
+        "t_s": 42.53,
+        "caption": "signoff: text settled after the wipe"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/a58b0bcf-5fbc-4a06-9e03-033d102e9013.jpg",
+        "t_s": 43.4,
+        "caption": "signoff: midpoint"
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/504a93ea-5cc6-457f-81d8-24cbf0cdb73c.jpg",
+        "t_s": 44.77,
+        "caption": "30 frames before the end"
+      }
+    ],
+    "contact_sheet": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/73436183-9586-49df-bdf3-d69589fbbac1.jpg",
+    "revisions": {
+      "voice_takes": 2,
+      "renders": 3,
+      "sessions": 1,
+      "fix_passes": 2,
+      "minutes": 95,
+      "notes": [
+        {
+          "stage": "script",
+          "reason": "review r1: 2 major + 4 minor applied (line 4 referent, limit line F17, lines 2/6/7/9)"
+        },
+        {
+          "stage": "render",
+          "reason": "voice: lines 1, 2, 10 regenerated with seed 11 (fit_pace still fast at floor 0.85)"
+        },
+        {
+          "stage": "render",
+          "reason": "frame0.alive fail (delta 0.56): hook drift ease-out + glide"
+        },
+        {
+          "stage": "render",
+          "reason": "sound.keyWords fail: wipe whoosh on hurt./in.; keyed cues moved to landing/letting"
+        },
+        {
+          "stage": "render",
+          "reason": "sync.captions false positive: qa.py three-word match"
+        },
+        {
+          "stage": "render",
+          "reason": "visual score 9/14: hedged cards, one-line frame 0, open/cold pictures, plated labels, descending plane; full re-render v3"
+        }
+      ]
+    },
+    "review": {
+      "passed": false,
+      "notes": [
+        "Visual score 10/14 after two fix passes (frame0, tokens, highlight, script at 1).",
+        "0.0-2.0 s: frame 0 has no clear point of change; the tube only lights at ~2 s. Make air already moving at the tube mouth at frame 0.",
+        "30.0-32.2 s: open scene shows the same shut pink tube as the stuck scene until 32.2 s; the tube must visibly open and air flow up on \"pull ... open, letting air in\".",
+        "20-24 s: the eardrum bowing inward is not visible at phone size; exaggerate it.",
+        "40.0-42.5 s: the caption \"On the way down,\" plays over the payoff ear scene; the sign-off plane looks level, not descending, and nothing shows a swallow or yawn.",
+        "34.0 s: caption \"A cold can block the tube.\" sits over the previous card; the cold scene is short.",
+        "All ear scenes: the bottom ~35% of the frame (below y~1300) is empty dark tissue (luminous-3d typical failure); frame the section larger/lower.",
+        "Motion low: median 1.5 movers/s on v1 (35 of 44 s under 6); ear scenes are a slow push with particle air.",
+        "Card \"Swallow or yawn can / open it\" wraps to two lines (29.8-34.8 s).",
+        "Not run: quarter-scale motion preview, mute test, determinism."
+      ]
+    },
+    "cover": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/5e2f473c-5e2d-4a33-bcef-f680abe410a1.jpg",
+    "cover_t_s": 3.0,
+    "caption": "That pop in your ears on a plane? It's air moving through one tiny tube.\n\nThe tube (the Eustachian tube, about 3.6 cm long in adults) links the air behind your eardrum to the back of your nose. It stays shut most of the time: a swallow or yawn pulls it open for about half a second, though not every time.\n\nWhy landing hurts more: cabins are kept no higher than about 8,000 ft, where air pressure is roughly a quarter lower than at sea level. On the way up, air slips out of the ear easily. On the way down, air has to get back in, and the tube doesn't always let it in by itself.\n\nWhat helps on descent:\n• Stay awake: you swallow less when you're asleep.\n• Swallow or yawn often.\n• Pinch your nose, close your mouth and blow gently.\n• A cold or allergies can block the tube, so a stuffy nose makes ear pain more likely.\n\nIf pain or muffled hearing lasts more than a few days, see a doctor. This is general info, not medical advice.\n\nFollow for more everyday things, explained.\n\nMusic: \"Inspired\" by Kevin MacLeod (incompetech.com), CC BY 4.0\nVoice: AI (Qwen3-TTS)\n",
+    "hashtags": [
+      "aviation",
+      "anatomy",
+      "flyingtips",
+      "science"
+    ]
+  }
+}
