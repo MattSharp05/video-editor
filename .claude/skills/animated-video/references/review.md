@@ -24,12 +24,18 @@ judges below take the rest. Rates and density rules: [pacing](../../video-script
    after, what}`: each animation start that answers a word), `captions` (`{in, out, text}` per caption line) and
    `sensitive` (`[[from, to]]`: a scene with no sound effects: injury, grief, a medical moment). Mark sounds keyed
    to a word in `sound/cues.json` with `"word"` (and `"after"` for a word said twice), and beds with `"bed": true`.
+   Optional keys the render checks read (both kinds of film): `labels` (`{text, in, next}`, held like numbers),
+   `holds` (`[[from, to]]`: a still picture on purpose, exempt from `render.dead`), `key_words` (`[{word, after}]`),
+   `kind` (`explainer` | `app-reel`, the density row below) and `draft: true`. A pace.json line may list its key
+   words as `"key": ["tides"]`. For `mix.musicGap`, write the stems before the final mix: voice and ducked music
+   as `film/sound/work/stem_voice.wav` and `stem_music.wav` (`projects/moon-tides-01/film/sound/mix.py … stem`).
 2. Run it on the final render:
    ```bash
-   python3 .claude/skills/video-script/scripts/qa.py --project projects/<slug> --stage render
+   python3 .claude/skills/video-script/scripts/qa.py --project projects/<slug> --stage render [--draft] [--kind app-reel]
    ```
    It writes `projects/<slug>/qa-render.json`: one record per check, `{id, category, status, measured, threshold,
-   note}`. Without `cuts` it finds them by scene detection.
+   note}`. Without `cuts` it finds them by scene detection. `--draft` marks a draft render (sfx-01…28 then warn);
+   `--stem-voice` / `--stem-music` point at stems elsewhere. A missing input is a `warn` under the check's own id.
 3. Fix every `fail` and render again. Factory videos send the records with the render (broadcast-factory).
 
 | Check | Rule | Status |
@@ -39,12 +45,31 @@ judges below take the rest. Rates and density rules: [pacing](../../video-script
 | `timing.lastWord` | the last word ends ≥ 0.3 s before the end | fail |
 | `timing.boundaries` | a cut on a sentence boundary or a pause, never inside a word | fail inside a word; warn mid-clause |
 | `timing.minScene` | ≥ 1 s between cuts | warn |
-| `timing.hold` | a number stays ≥ 1.0 s before the next element, 1.5 s for the key number | warn |
+| `timing.hold` | every on-screen number or label stays ≥ 1.5 s before the next element (one value, 2026-12-14) | warn |
 | `sync.keyedEvents` | a keyed picture or sound within ±3 frames of its word | warn; fail beyond 6 or a word never said |
 | `sync.captions` | a caption line on screen no later than its first word | fail |
-| `timing.sfxDensity` | ≤ 4 one-shots in any second, none in a sensitive scene; about 5 per 10 s at most | fail; warn |
+| `timing.sfxDensity` | ≤ 4 one-shots in any second, none in a sensitive scene; per 10 s at most the film kind's number below | fail; warn |
 | `sync.transitionWhoosh` | a cut's whoosh starts 4 frames before it | warn |
 | `timing.total` | within 15% of the target | warn |
+| `sync.transcript` | ASR `words.json` says the spoken lines (pace.json `text`) word for word: 0 differences after normalising case, punctuation, hyphens, apostrophes, digits ("20%" = "twenty percent", "2014" = "twenty fourteen" when the script says it so) and lexicon words (the key, its `say`, or a `"heard": [...]` form) | fail, listing each difference |
+| `mix.musicGap` | voice stem minus music stem in the 50 ms windows inside spoken words: 10–12 dB | pass with a note at 8–10 / 12–14; warn outside 8–14; fail beyond 20 dB (inaudible: Moon tides v1 measured 46) or below 0 (music over the voice) |
+| `sound.keyWords` | no one-shot (beds excluded) starts inside a key spoken word ± 2 frames. Key words: the words qa-facts `keyed` events land on, qa-facts `key_words`, pace lines' `key`. A sound keyed to that same word (`cues.json` `word`) is its answer and exempt | fail |
+| `render.dead` | `blackdetect` (pix_th 0.10) / `freezedetect` (−60 dB) runs ≥ 0.5 s outside qa-facts `holds`; `silencedetect` (−50 dB) runs ≥ 1 s | fail; warn with no audio stream |
+| `frame0.alive` | frame 0 not black (mean luma ≥ 20) or near-uniform (luma std ≥ 5), and frame 6 differs (mean \|Δ\| ≥ 1.0 at 270 px wide; the accepted bars measure 3.3 and 7.0) | fail |
+| `render.flicker` | a frame-to-frame step in mean luma > 3.0 only within ± 1 frame of a qa-facts cut, or inside its wipe (cut … cut + `wipes.frames`). Calibrated on `library/bars/`: every step > 3 there was a cut, the largest other 2.6 | fail |
+| `rights.sfx` | no cue uses sfx-01…sfx-28 (unverified rights in video-edit's `catalog.json`), matched by id in `src`/`note` or by file name (a same-named file with another sha256 is not it) | fail; warn on a draft (`--draft`, qa-facts `draft: true`) |
+
+**One value each** (`render_checks.py` `HOLD_S`, `SFX_PER_S`, `SFX_DENSITY`; the rule audit found four density
+numbers and two holds). Labels and numbers: **1.5 s** on screen before the next element. One-shots, beds excluded:
+
+| Film kind (`kind`) | Any 1 s | Per 10 s, warn above |
+|---|---|---|
+| `explainer` (voice-led, music bed; the default) | 4 | 5 (Grand Canyon 01 ran 2.7) |
+| `app-reel` (UI or screen reel, the sound carries the taps) | 4 | 7 |
+
+real-sfx's critique scores weighted gestures (3–9 per 10 s) on its own scale; the table above is the studio's gate.
+Run `python3 .claude/skills/video-script/scripts/test_render_checks.py` after changing a render check (synthetic
+ffmpeg clips; no network).
 
 ## Motion
 

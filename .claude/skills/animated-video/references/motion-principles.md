@@ -117,8 +117,8 @@ Never an empty black slide (it reads as a presentation, and glass on black shows
 - Each wipe's whoosh **starts 4 frames before the cut** (`qa.py` `WHOOSH_LEAD`; the build writes it). Beds of a
   place (cabin hum, wind) start and stop on the cut with fades of a few hundredths of a second, not long fades across
   it.
-- Every sound has a visible cause; restraint (about 7 weighted events per 10 s in the lab's app
-  reel); vary repeats by pitch or file.
+- Every sound has a visible cause; restraint (one density per film kind: [review](review.md#measured-checks-qapy));
+  vary repeats by pitch or file.
 - With no music, a quiet ambience bed from the background's world.
 - Until a voiceover exists, deliver two versions: effects only, and effects over a ducked music bed.
 
