@@ -1,6 +1,23 @@
 [
  {
-  "t": 3.91,
+  "t": 0,
+  "src": "public/music/envision.mp3",
+  "note": "\"Envision\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption",
+  "bed": true,
+  "gain": -21,
+  "music": true
+ },
+ {
+  "t": 3.66,
+  "src": "glass-ting.flac",
+  "note": "the dashed $1 outline pulses (cstack-cc0, CC0)",
+  "word": "vanishes",
+  "after": 3.61,
+  "gain": -24,
+  "scene": "hook"
+ },
+ {
+  "t": 4.087,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into room",
   "gain": -6,
@@ -8,7 +25,7 @@
   "scene": "room"
  },
  {
-  "t": 7.36,
+  "t": 7.907,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into bellhop",
   "gain": -6,
@@ -16,7 +33,16 @@
   "scene": "bellhop"
  },
  {
-  "t": 11.284,
+  "t": 10.56,
+  "src": "card-riffle.flac",
+  "note": "three bills hop to the friends (CC0)",
+  "word": "gives",
+  "after": 10.51,
+  "gain": -20,
+  "scene": "bellhop"
+ },
+ {
+  "t": 11.907,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into sum",
   "gain": -6,
@@ -24,7 +50,16 @@
   "scene": "sum"
  },
  {
-  "t": 15.207,
+  "t": 15.78,
+  "src": "relay-click.flac",
+  "note": "the running total stops at $29 (CC0)",
+  "word": "29",
+  "after": 15.73,
+  "gain": -18,
+  "scene": "sum"
+ },
+ {
+  "t": 16.367,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into guess",
   "gain": -6,
@@ -32,7 +67,7 @@
   "scene": "guess"
  },
  {
-  "t": 19.797,
+  "t": 21.627,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into follow",
   "gain": -6,
@@ -40,7 +75,16 @@
   "scene": "follow"
  },
  {
-  "t": 25.977,
+  "t": 24.88,
+  "src": "tile-clicks.flac",
+  "note": "25 bills drop into the till (CC0)",
+  "word": "25",
+  "after": 24.83,
+  "gain": -20,
+  "scene": "follow"
+ },
+ {
+  "t": 29.527,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into ghost",
   "gain": -6,
@@ -48,7 +92,16 @@
   "scene": "ghost"
  },
  {
-  "t": 31.567,
+  "t": 34.52,
+  "src": "pop-soft.flac",
+  "note": "the ghost copies fade (CC0)",
+  "word": "twice",
+  "after": 34.47,
+  "gain": -18,
+  "scene": "ghost"
+ },
+ {
+  "t": 34.747,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into total",
   "gain": -6,
@@ -56,11 +109,29 @@
   "scene": "total"
  },
  {
-  "t": 37.194,
+  "t": 40.84,
+  "src": "glass-ting.flac",
+  "note": "the total lands on $30 (CC0)",
+  "word": "30",
+  "after": 40.79,
+  "gain": -18,
+  "scene": "total"
+ },
+ {
+  "t": 41.207,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into verdict",
   "gain": -6,
   "gen": "wipe",
+  "scene": "verdict"
+ },
+ {
+  "t": 44.5,
+  "src": "rubber-stamp.flac",
+  "note": "$29 is struck (CC0)",
+  "word": "never",
+  "after": 44.45,
+  "gain": -20,
   "scene": "verdict"
  }
 ]

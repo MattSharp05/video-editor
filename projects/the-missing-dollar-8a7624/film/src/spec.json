@@ -1,12 +1,12 @@
 {
  "version": 1,
- "title": "The missing dollar (stand-in words)",
+ "title": "The missing dollar",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "motion-graphics",
  "brand": null,
- "target_s": 45,
+ "target_s": 47,
  "tail_s": 1.5,
  "captions": [
   "Three friends pay $30 for a room.",
@@ -49,12 +49,22 @@
      "id": "vanish",
      "word": "vanishes",
      "what": "the dashed $1 outline on the counter pulses: the riddle's gap",
-     "at": 3.42
+     "at": 3.66
     }
    ],
    "window": [
     0,
-    4.043
+    4.22
+   ],
+   "sfx": [
+    {
+     "id": "sfx-vanish",
+     "src": "glass-ting.flac",
+     "word": "vanishes",
+     "gain": -24,
+     "note": "the dashed $1 outline pulses (cstack-cc0, CC0)",
+     "at": 3.66
+    }
    ]
   },
   {
@@ -71,7 +81,7 @@
      "value": 25,
      "claim": "F02",
      "word": "25",
-     "at": 5.123
+     "at": 5.56
     },
     "label": "room",
     "compare": {
@@ -81,13 +91,13 @@
       "value": 30,
       "claim": "F01",
       "word": "room",
-      "at": 4.457
+      "at": 5.02
      }
     }
    },
    "window": [
-    4.043,
-    7.493
+    4.22,
+    8.04
    ]
   },
   {
@@ -106,14 +116,14 @@
       "x": 0.25,
       "y": 0.92,
       "word": "bellhop",
-      "at": 7.907
+      "at": 8.52
      },
      {
       "text": "friends",
       "x": 0.72,
       "y": 0.92,
       "word": "friend",
-      "at": 10.127
+      "at": 11.18
      }
     ]
    },
@@ -122,18 +132,28 @@
      "id": "keep",
      "word": "keeps",
      "what": "two $1 bills slide into the bellhop's pocket",
-     "at": 8.24
+     "at": 9.02
     },
     {
      "id": "give",
      "word": "gives",
      "what": "three $1 bills hop one each to the friends",
-     "at": 9.46
+     "at": 10.56
     }
    ],
    "window": [
-    7.493,
-    11.417
+    8.04,
+    12.04
+   ],
+   "sfx": [
+    {
+     "id": "sfx-hop",
+     "src": "card-riffle.flac",
+     "word": "gives",
+     "gain": -20,
+     "note": "three bills hop to the friends (CC0)",
+     "at": 10.56
+    }
    ]
   },
   {
@@ -152,24 +172,34 @@
      "id": "paid",
      "word": "27",
      "what": "the three 'paid $9' rows merge into the $27 pile",
-     "at": 12.497
+     "at": 13.16
     },
     {
      "id": "plus",
      "word": "Plus",
      "what": "the bellhop's two $1 bills slide in beside the pile",
-     "at": 13.05
+     "at": 13.84
     },
     {
      "id": "total",
      "word": "29",
      "what": "the running total stops at $29, one dashed outline short",
-     "at": 14.717
+     "at": 15.78
     }
    ],
    "window": [
-    11.417,
-    15.34
+    12.04,
+    16.5
+   ],
+   "sfx": [
+    {
+     "id": "sfx-stop",
+     "src": "relay-click.flac",
+     "word": "29",
+     "gain": -18,
+     "note": "the running total stops at $29 (CC0)",
+     "at": 15.78
+    }
    ]
   },
   {
@@ -187,7 +217,7 @@
      "value": 29,
      "claim": "F04",
      "word": "guess",
-     "at": 16.087
+     "at": 17.88
     },
     "label": "the riddle's sum",
     "compare": {
@@ -197,13 +227,13 @@
       "value": 30,
       "claim": "F01",
       "word": "last",
-      "at": 17.64
+      "at": 19.6
      }
     }
    },
    "window": [
-    15.34,
-    19.93
+    16.5,
+    21.76
    ]
   },
   {
@@ -222,14 +252,14 @@
       "x": 0.23,
       "y": 0.93,
       "word": "hotel",
-      "at": 23.267
+      "at": 25.96
      },
      {
       "text": "bellhop",
       "x": 0.73,
       "y": 0.93,
       "word": "bellhop",
-      "at": 25.487
+      "at": 28.68
      }
     ]
    },
@@ -238,24 +268,34 @@
      "id": "lift",
      "word": "Follow",
      "what": "the $27 pile lifts and glows",
-     "at": 20.563
+     "at": 22.6
     },
     {
      "id": "till",
      "word": "25",
      "what": "25 bills fly into the hotel till",
-     "at": 21.933
+     "at": 24.88
     },
     {
      "id": "bell",
      "word": "2 are",
      "what": "the last two bills turn amber and fly into the bellhop's pocket; a $27 bracket draws over both",
-     "at": 24.153
+     "at": 27.38
     }
    ],
    "window": [
-    19.93,
-    26.11
+    21.76,
+    29.66
+   ],
+   "sfx": [
+    {
+     "id": "sfx-till",
+     "src": "tile-clicks.flac",
+     "word": "25",
+     "gain": -20,
+     "note": "25 bills drop into the till (CC0)",
+     "at": 24.88
+    }
    ]
   },
   {
@@ -274,7 +314,7 @@
       "x": 0.47,
       "y": 0.92,
       "word": "again",
-      "at": 30.077
+      "at": 33.38
      }
     ]
    },
@@ -283,24 +323,34 @@
      "id": "inside",
      "word": "already",
      "what": "the bellhop's two bills inside the $27 glow",
-     "at": 27.857
+     "at": 30.98
     },
     {
      "id": "link",
      "word": "Adding",
      "what": "the +2 bills of the wrong sum turn to ghosts; dotted lines link each to its original",
-     "at": 29.41
+     "at": 32.36
     },
     {
      "id": "twice",
      "word": "twice",
      "what": "the ghosts fade; the $29 dims",
-     "at": 31.077
+     "at": 34.52
     }
    ],
    "window": [
-    26.11,
-    31.7
+    29.66,
+    34.88
+   ],
+   "sfx": [
+    {
+     "id": "sfx-fade",
+     "src": "pop-soft.flac",
+     "word": "twice",
+     "gain": -18,
+     "note": "the ghost copies fade (CC0)",
+     "at": 34.52
+    }
    ]
   },
   {
@@ -319,7 +369,7 @@
       "x": 0.45,
       "y": 0.99,
       "word": "friends",
-      "at": 34
+      "at": 37.74
      }
     ]
    },
@@ -328,38 +378,48 @@
      "id": "friends",
      "word": "other",
      "what": "the friends' three $1 bills light up",
-     "at": 32.113
+     "at": 35.74
     },
     {
      "id": "a25",
      "word": "25",
      "what": "the $25 chip lights; the friends' bills fly up into the row",
-     "at": 34.703
+     "at": 38.86
     },
     {
      "id": "a2",
      "word": "plus",
      "nth": 1,
      "what": "the $2 chip lights",
-     "at": 35.037
+     "at": 39.36
     },
     {
      "id": "a3",
      "word": "plus",
      "nth": 2,
      "what": "the $3 chip lights",
-     "at": 35.703
+     "at": 39.98
     },
     {
      "id": "a30",
      "word": "30",
      "what": "the total lands on $30; the dashed outline dissolves with the $29 tag",
-     "at": 36.703
+     "at": 40.84
     }
    ],
    "window": [
-    31.7,
-    37.327
+    34.88,
+    41.34
+   ],
+   "sfx": [
+    {
+     "id": "sfx-thirty",
+     "src": "glass-ting.flac",
+     "word": "30",
+     "gain": -18,
+     "note": "the total lands on $30 (CC0)",
+     "at": 40.84
+    }
    ]
   },
   {
@@ -377,10 +437,10 @@
       "text": "$29",
       "claim": "F04",
       "word": "29",
-      "at": 38.627
+      "at": 43.14
      },
      "word": "29",
-     "at": 38.627
+     "at": 43.14
     },
     "right": {
      "label": "Where it is",
@@ -388,20 +448,40 @@
       "text": "$30",
       "claim": "F07",
       "word": "real",
-      "at": 39.96
+      "at": 45.1
      },
      "word": "real",
-     "at": 39.96
+     "at": 45.1
     },
     "verdict": {
      "word": "never",
-     "at": 39.293
+     "at": 44.5
     }
    },
    "window": [
-    37.327,
-    42.077
+    41.34,
+    47.22
+   ],
+   "sfx": [
+    {
+     "id": "sfx-strike",
+     "src": "rubber-stamp.flac",
+     "word": "never",
+     "gain": -20,
+     "note": "$29 is struck (CC0)",
+     "at": 44.5
+    }
    ]
+  }
+ ],
+ "draft": false,
+ "beds": [
+  {
+   "id": "music",
+   "src": "public/music/envision.mp3",
+   "music": true,
+   "gain": -21,
+   "note": "\"Envision\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption"
   }
  ]
 }
