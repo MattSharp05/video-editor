@@ -1,0 +1,1 @@
+{"why": "the highlight is not part of the headline", "expect": "is not part of the headline", "edit": [{"set": "scenes.0.props.highlight", "to": "big gear"}]}

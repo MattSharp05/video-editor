@@ -1,0 +1,1 @@
+{"why": "more than 60 characters of on-screen text in one scene, across its props", "expect": "characters of on-screen text, max 60", "edit": [{"set": "scenes.2.props.headline", "to": "Which gear makes the steep hill easier?"}]}
