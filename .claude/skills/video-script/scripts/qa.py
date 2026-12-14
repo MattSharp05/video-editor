@@ -88,7 +88,7 @@ def read_wps(arg):
             return float(m.group(1)), "profile"
     except OSError:
         pass
-    return 2.7, "default"
+    return script_checks.DEFAULT_WPS, "default"
 
 
 def load(path):

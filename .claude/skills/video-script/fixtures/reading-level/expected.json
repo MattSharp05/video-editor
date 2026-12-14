@@ -1,0 +1,7 @@
+{
+ "fail": [],
+ "warn": [
+  "script.readingLevel"
+ ],
+ "planted": "lines 3, 5, 6 and 7 rewritten in long words (whole script above grade 3): a warning, never a fail"
+}

@@ -26,7 +26,7 @@ It never ranks hooks: the fresh judge, the findings and the proof each hook can 
 --list-hooks prints every technique id (explainer set and creator formulas).
 
 Timings are word counts at a words-per-second pace: --wps, else the profile's "Draft at N",
-else 3.0. Exit status 1 when anything is flagged.
+else script_checks.DEFAULT_WPS (2.7). Exit status 1 when anything is flagged.
 
 Usage
   python3 check_script.py projects/x/script.md
@@ -45,6 +45,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import script_checks  # noqa: E402  (DEFAULT_WPS: the one fallback pace, shared with qa.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS_JSON = os.path.join(HERE, "..", "references", "hooks.json")
@@ -176,7 +179,7 @@ def read_pace(arg):
             return float(m.group(1)), "profile"
     except OSError:
         pass
-    return 3.0, "default (no profile pace)"
+    return script_checks.DEFAULT_WPS, "default (no profile pace)"
 
 
 def find_table(md):

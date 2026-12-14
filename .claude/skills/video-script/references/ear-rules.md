@@ -2,7 +2,7 @@
 
 From The Explainer Playbook ch 5 (5.6) and ch 6 (6.7 steps 1–2, 6.8); notes in `lab/playbook/notes-C.md`. Adopted
 with Matthew 2026-12-13: the rules live here, code checks what it can (`qa.py --stage script`: `ear.sentences`,
-`ear.pronouns`, `spoken.form`, `caption.match`), the fresh script reviewer judges the rest. The voice reads exactly what
+`ear.pronouns`, `spoken.form`, `caption.match`, `script.readingLevel`), the fresh script reviewer judges the rest. The voice reads exactly what
 it is given, and the viewer hears each sentence once.
 
 ## The eight rules
@@ -11,7 +11,9 @@ it is given, and the viewer hears each sentence once.
 2. **Subject first.** "Prices rise automatically, area by area…" before the detail, not after a clause.
 3. **12 words soft, 20 hard** per spoken sentence (a hyphenated word or a contraction counts as one: "twenty-six",
    "don't"). `ear.sentences` fails over 20 and warns over 12. Our own reading level (profile: about 10 words, 3rd
-   grade) is stricter; aim for it.
+   grade) is the **aim inside** those limits, not a third limit: `script.readingLevel` measures the Flesch-Kincaid
+   grade of all the spoken text (the moon-tides formula) and warns above 3, naming the three hardest lines; it never
+   fails. About 10 words a sentence and plain words usually land there.
 4. **Causal joins:** so, but, because, without. No "but" or "so" anywhere usually means the script is a list (the
    And-But-Therefore test: "it broke, but surge does two jobs, therefore without it…").
 5. **Numbers as people say them:** "one in four", not "twenty-five percent"; "about", with the range on screen, for an

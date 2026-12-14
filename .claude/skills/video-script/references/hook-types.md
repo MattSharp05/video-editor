@@ -35,7 +35,9 @@ Choose the technique from the facts you have:
 - an everyday experience → ask the specific question it raises (gap-question, everyday-explained, almost-know);
 - a wrong belief people really hold → name it once, then contradict it (refutation; Matthew's favourite shape,
   "Most people think... but actually..."). "Most" is itself a claim: keep it only when a poll in the facts supports
-  it; otherwise "Lots of people think..." or "You might think..." (both s1 myth-busters were reworded this way);
+  it; otherwise "Lots of people think..." or "You might think..." (both s1 myth-busters were reworded this way).
+  `script.absolutes` fails "most people think/believe" on a line without a claim id, and warns on any uncited only,
+  never, all, always, every or most in a spoken line or card (where simplifications turn false, [plan](plan.md));
 - none of these → there is no hook yet: go back to the research.
 
 ## Write three and three, then the matrix
@@ -64,7 +66,9 @@ Choose the technique from the facts you have:
 From `frame0_rules`: the subject is on screen and already moving at frame 0 (no logo, title card, black or fade-in);
 one point of change; at most one line of text, read in under a second; picture and words show the same thing at the same
 moment. The board judge and the `STEP=all` self-check score the frame-0 still against them. **No source line on
-screen** (Matthew, 2026-12-13): caveats go in the caption.
+screen** (Matthew, 2026-12-13): caveats and sources go in the post caption. `script.sourceOnScreen` fails a card or
+burned-in caption carrying `source:`, `via` + a name, handle or address, a URL, or a parenthetical year or citation
+("(Acme, 2024)", "(Smith et al.)"); a company's own study is named aloud instead ([research](research.md)).
 
 ## Variety
 
