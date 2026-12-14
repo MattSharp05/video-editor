@@ -12,7 +12,9 @@ Two stages:
                    lexicon.json). Formats: references/order.md, research.md, plan.md, ear-rules.md.
   --stage render   after the render: the real word timings (film/src/words.json), the sound cues
                    (film/sound/cues.json), the render (renders/final.mp4) and film/qa-facts.json
-                   (cuts, on-screen numbers, word-keyed animations, captions, sensitive spans).
+                   (cuts, on-screen numbers, word-keyed animations, captions, sensitive spans), then the checks in
+                   render_checks.py (transcript, music gap from the stems, effects off key words, dead air,
+                   frame 0, flicker, sfx rights; --draft, --kind, --stem-voice, --stem-music).
 pace.json is required. A missing qa-facts.json or cues.json is a warn record (inputs.qaFacts / inputs.cues; the
 film template writes both on build); other missing inputs are skipped with a note.
 
@@ -28,7 +30,9 @@ pace.json (written with the script; references/pacing.md):
 qa-facts.json (written by the film from its timeline; every key optional; times in seconds):
   {"fps": 30, "cuts": [12.3], "numbers": [{"text": "90%", "in": 12.4, "next": 13.9, "key": true}],
    "keyed": [{"at": 6.02, "word": "acid", "after": 5.0, "what": "acid tint"}],
-   "captions": [{"in": 1.2, "out": 3.0, "text": "This road looks solid"}], "sensitive": [[20.0, 25.0]]}
+   "captions": [{"in": 1.2, "out": 3.0, "text": "This road looks solid"}], "sensitive": [[20.0, 25.0]],
+   "labels": [{"text": "cold air", "in": 3.0, "next": 4.6}], "holds": [[30.0, 31.0]], "key_words": [{"word": "tides"}],
+   "kind": "explainer", "draft": false}   (labels, holds, key_words, kind, draft: optional, read by the render checks)
 cues.json rows: {"t", "src", "note"}; add "word" (and "after") to a sound keyed to a word, "bed": true
 to a bed (a note naming a bed, ambience or "whole film" counts too).
 
@@ -46,6 +50,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import script_checks  # noqa: E402  (the script-stage checks: order, spoken form, claims, plan)
+import render_checks  # noqa: E402  (the render-stage checks: transcript, mix, dead air, frame 0, flicker, rights)
 
 PROFILE = os.path.expanduser("~/.video-script/profile.md")
 
@@ -59,11 +64,11 @@ REST_EVERY = 15.0                              # s: a line of <= 1 idea unit in 
 LOOP_FAIL, LOOP_PASS = 0.60, 0.70              # payoff start as a share of the length
 HOOK_END = 3.0                                 # s: first sentence finished (a warning; Matthew 2026-12-13)
 LAST_WORD_GAP = 0.3                            # s after the last word
-HOLD, HOLD_KEY = 1.0, 1.5                      # s an on-screen number stays before the next element
+HOLD = render_checks.HOLD_S                    # s an on-screen label or number stays before the next element
 MIN_SCENE = 1.0                                # s between cuts
 KEY_WARN, KEY_FAIL = 3, 6                      # frames between a keyed event and its word
-SFX_PER_S = 4                                  # one-shots in any 1 s
-SFX_PER_10S = 5                                # one-shots per 10 s on average (studio-sound: ~2.7 under a voice)
+SFX_PER_S = render_checks.SFX_PER_S            # one-shots in any 1 s
+SFX_DENSITY = render_checks.SFX_DENSITY        # one-shots per 10 s on average, by film kind (--kind)
 WHOOSH_LEAD = 4                                # frames a transition whoosh starts before the cut
 TOTAL_SLACK = 0.15                             # share off the target length
 
@@ -354,17 +359,18 @@ def check_cuts(rep, W, cuts, fps, total, source):
             "; ".join(f"{fmt(a)}–{fmt(b)}" for a, b in short) or None)
 
 
-def check_holds(rep, numbers):
-    if not numbers:
+def check_holds(rep, numbers, labels=None):
+    items = list(numbers or []) + list(labels or [])
+    if not items:
         return
     bad = []
-    for n in numbers:
-        need = HOLD_KEY if n.get("key") else HOLD
+    for n in items:
         held = (n.get("next") or 0) - (n.get("in") or 0)
-        if held < need:
-            bad.append(f"\"{n.get('text')}\" at {fmt(n.get('in', 0))} held {held:.2f}s (needs {need})")
-    rep.add("timing.hold", "timing", "warn" if bad else "pass", f"{len(numbers)} on-screen numbers",
-            f"≥ {HOLD} s before the next element, {HOLD_KEY} s for the key number", "; ".join(bad) or None)
+        if held < HOLD - 1e-6:
+            bad.append(f"\"{n.get('text')}\" at {fmt(n.get('in', 0))} held {held:.2f}s")
+    rep.add("timing.hold", "timing", "warn" if bad else "pass",
+            f"{len(numbers or [])} on-screen numbers, {len(labels or [])} labels",
+            f"≥ {HOLD} s before the next element", "; ".join(bad) or None)
 
 
 def check_keyed(rep, W, keyed, cues, fps):
@@ -406,16 +412,17 @@ def is_bed(c):
     return bool(c.get("bed")) or bool(re.search(r"\bbed\b|whole film|ambien", c.get("note", ""), re.I))
 
 
-def check_sfx(rep, cues, sensitive, total, cuts, fps):
+def check_sfx(rep, cues, sensitive, total, cuts, fps, kind=render_checks.DEFAULT_KIND):
     if cues is None:
         return
+    per10_max = SFX_DENSITY[kind]
     shots = sorted(c["t"] for c in cues if not is_bed(c))
     peak = max((sum(1 for u in shots if t <= u < t + 1.0) for t in shots), default=0)
     per10 = len(shots) / total * 10 if total else 0
     in_sens = [t for t in shots for a, b in (sensitive or []) if a <= t <= b]
-    st = "fail" if peak > SFX_PER_S or in_sens else "warn" if per10 > SFX_PER_10S else "pass"
+    st = "fail" if peak > SFX_PER_S or in_sens else "warn" if per10 > per10_max else "pass"
     rep.add("timing.sfxDensity", "sound", st, f"{len(shots)} one-shots, peak {peak}/s, {per10:.1f} per 10 s",
-            f"≤ {SFX_PER_S}/s, about {SFX_PER_10S} per 10 s at most, none in sensitive scenes",
+            f"≤ {SFX_PER_S}/s, ≤ {per10_max:g} per 10 s ({kind}), none in sensitive scenes",
             f"in sensitive spans at {', '.join(fmt(t) for t in in_sens)}" if in_sens else None)
     whooshes = [c["t"] for c in cues if re.search(r"whoosh|swish|swoosh", c.get("src", "") + c.get("note", ""), re.I)]
     if cuts and whooshes:
@@ -517,10 +524,16 @@ def run(a):
         cuts, source = detect_cuts(video), "scene detection"
     if cuts is not None:
         check_cuts(rep, W, sorted(cuts), fps, total, source)
-    check_holds(rep, facts.get("numbers"))
+    check_holds(rep, facts.get("numbers"), facts.get("labels"))
     check_keyed(rep, W, facts.get("keyed"), cues, fps)
     check_captions(rep, W, facts.get("captions"))
-    check_sfx(rep, cues, facts.get("sensitive"), total, cuts, fps)
+    kind = render_checks.film_kind(a, facts, pace)
+    check_sfx(rep, cues, facts.get("sensitive"), total, cuts, fps, kind)
+    lexicon = script_checks.load_lexicon(script_checks.lexicon_paths(P, pace, a.lexicon))
+    render_checks.run_render_checks(rep, a, {
+        "project": P, "pace": pace, "lines": lines, "spans": spans, "W": W, "facts": facts, "cues": cues,
+        "fps": fps, "total": total, "video": video,
+        "lexicon": lexicon})
     return finish(rep, a)
 
 
@@ -556,6 +569,12 @@ def main():
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--wps", type=float, help="script stage: speaking pace, words per second")
     ap.add_argument("--report", help="where to write the report (default <project>/qa-<stage>.json)")
+    ap.add_argument("--draft", action="store_true", help="render stage: a draft (sfx-01…28 warn instead of fail)")
+    ap.add_argument("--kind", choices=sorted(render_checks.SFX_DENSITY),
+                    help="render stage: film kind for the one-shot density (default qa-facts/pace `kind`, else explainer)")
+    ap.add_argument("--stem-voice", dest="stem_voice", help="render stage: voice stem (default film/sound/work/stem_voice.wav)")
+    ap.add_argument("--stem-music", dest="stem_music", help="render stage: ducked music stem (default film/sound/work/stem_music.wav)")
+    ap.add_argument("--catalog", help="render stage: sfx catalog (default video-edit assets/sfx/catalog.json)")
     sys.exit(run(ap.parse_args()))
 
 
