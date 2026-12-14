@@ -147,12 +147,46 @@
   "selected": {
     "verbal": "H1",
     "visual": "V2",
-    "why": "Kept the slot's refutation hook: it survives the facts with 'mostly' in its second sentence and scores 12/12. With V2 the picture proves the words at frame 0: a chameleon blazing orange on a green branch is plainly not matching it, so sound-off viewers get the same story from the card. V1 shows the myth while denying it; H2 and H3 lose the routine's myth-buster arm.",
-    "judge": "self-judged in the script session, 2026-12-14 (no Agent tool in this subagent, so no fresh judge could be spawned): H1 x V2 (H1 12/12, H2 11/12, H3 12/12; V2 > V1 > V3). A fresh judge should confirm.",
+    "why": "H1 keeps the slot's refutation and names the belief the audience holds; V2 makes frame 0 prove it (a chameleon blazing orange on a green branch is visibly not matching it), so words, card and picture tell one story with sound on or off.",
+    "judge": "fresh agent (script reviewer r1), 2026-12-14",
+    "judge_scores": {
+      "H1": {
+        "specificity": 2,
+        "grounding": 1,
+        "promise": 2,
+        "honesty": 1,
+        "sound_off": 2,
+        "contiguity": 2,
+        "total": 10,
+        "note": "passes (>=9, no zero). Grounding and honesty 1: the first sentence alone denies any background matching, which F11 contradicts ('colour change clearly serves a camouflage function'); the 'Mostly' is in sentence 2 and 'or hide' only in line 9. F01 is one genus."
+      },
+      "H2": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 1,
+        "contiguity": 2,
+        "total": 11,
+        "note": "strong, but no myth: the misconception-correction-demo structure requires the myth line and the slot asks for a refutation; it would also spend the mechanism in the first 3 s."
+      },
+      "H3": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 1,
+        "honesty": 2,
+        "sound_off": 1,
+        "contiguity": 1,
+        "total": 9,
+        "note": "'What changed?' is answered by lines 6-7 (crystals), not by the listed promise line 10; the card needs the picture; with V1 the after lands late, with V2 the picture answers before the words ask."
+      },
+      "visual_rank": "V2 > V1 > V3 (V1 shows the myth while the words deny it; V3 has no branch for 'what they're sitting on')"
+    },
     "conditions": [
-      "Frame 0: the flare already under way (green at the tail, yellow-orange at the head), one point of change, no rival in frame yet",
-      "Card one line, upper third, clear of the caption band; no source line",
-      "Line 3 resets to the calm green state by the brand wipe, so the demo's flare (lines 5-7) is seen from its cause"
+      "Honesty: put the qualifier into the first sentence ('Chameleons mostly don't change color to match what they're sitting on.' then 'They're sending signals to each other.'). If the slot line must stay word for word, keep line 2's 'Mostly' with no wipe or pause over 0.3 s between lines 1 and 2, and keep 'or hide' in line 9.",
+      "Frame 0: the flare already under way (green at the tail, yellow-orange spreading from the head), one point of change, no rival in frame, no source line; card NOT MATCHING THE BRANCH one line in the upper third, clear of the caption band.",
+      "Line 3 resets to the same male calm and green after a brand wipe, so the demo's flare (lines 5-7) is seen from its cause, not as a repeat of frame 0.",
+      "The payoff card A MESSAGE, NOT A DISGUISE lands on line 10 over the face-off with the rival in frame."
     ]
   }
 }

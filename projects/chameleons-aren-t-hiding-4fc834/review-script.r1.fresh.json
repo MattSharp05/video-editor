@@ -1,0 +1,20 @@
+[
+  {"line": "1", "rule": "simplification", "severity": "major",
+   "problem": "Alone, 'Chameleons don't change color to match what they're sitting on.' denies all background matching. F11 says the opposite ('Colour change clearly serves a camouflage function in chameleons'; a dwarf chameleon matches its background more closely when a bird threatens), and F01 covers one genus and only 'striking changes'. The 'Mostly' comes in the next sentence and 'or hide' only in line 9, so line 9 sounds like it contradicts the hook.",
+   "fix": "Move the qualifier into the first sentence: L1 'Chameleons mostly don't change color to match what they're sitting on.' L2 'They're sending signals to each other.' (same word count). If the slot line must stay word for word, leave L2's 'Mostly' as it is, with no wipe or pause over 0.3 s between L1 and L2, and keep 'or hide' in L9."},
+  {"line": "8", "rule": "numbers", "severity": "major",
+   "problem": "F02's caveat is 'a comparison across species (an association), dwarf chameleons only; say across dwarf chameleon species'. 'Across dwarf chameleons, the best color changers...' drops 'species', so it sounds like a comparison between individuals. 'Best changers show the boldest displays' also sounds circular, and it doesn't link back to signals. It is also the first time dwarf chameleons come up after a panther chameleon demo.",
+   "fix": "'Across dwarf chameleon species, the biggest changers make the boldest displays.' (10 words). The picture has to show a different, smaller kind of chameleon (per plan: a row of dwarf chameleons on twigs)."},
+  {"line": "script", "rule": "length", "severity": "major",
+   "problem": "102 spoken words against a 101-word budget. qa-script.json estimates 42.1 s and the first sentence ends at 3.9 s. The target is 38 s or less, so about 9-10 words have to go.",
+   "fix": "Cut, in this order: L3 'This calm male panther chameleon already blends in.' (-3, the picture shows green). L4 'Under his skin sit tiny crystals in a grid.' (-2, see the L4 finding). L8 as rewritten above (-1). L7 'Wider gaps reflect redder light, so green flares yellow and orange.' (-1). L10 'So that flash isn't a disguise. It's a message to his rival.' (-1, update hooks.json promise to match). About 93 words, roughly 38 s. Don't cut L5, L6 or L9: they carry the chain and the fairness line."},
+  {"line": "4", "rule": "picture-first", "severity": "minor",
+   "problem": "'iridophores' is a hard new word that the script never uses again (the card says TINY CRYSTALS). It costs about 1 s and raises the reading level, and nothing depends on it.",
+   "fix": "'Under his skin sit tiny crystals in a grid.' Keep the cutaway and the TINY CRYSTALS card. The word 'iridophores' can go in the post caption."},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "problem": "'gets excited, and his crystals spread apart': 'and' is a list join where the line needs a causal one (excited state -> wider spacing, F06).",
+   "fix": "'The first male gets excited, so his crystals spread apart.'"},
+  {"line": "2", "rule": "promise", "severity": "minor",
+   "problem": "The hook's implied question is 'If not to match the branch, why do they change color?' Line 10 answers it ('So that bright flash isn't a disguise. It's a message to his rival.'), but line 2 already says 'signals' at about 4 s, so the payoff adds only 'to his rival'. The middle keeps going on the how question (lines 5-7). That's fine for a refutation, but the payoff lands soft.",
+   "fix": "No rewrite needed. Let L10 earn its weight in the picture: the two males face to face, the first fully flared, and the A MESSAGE, NOT A DISGUISE card timed to 'message'. Keep L2 as short as it is."}
+]
