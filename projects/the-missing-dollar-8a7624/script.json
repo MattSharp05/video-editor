@@ -27,8 +27,8 @@
   },
   {
    "id": "3",
-   "text": "The bellhop keeps two and gives each friend a dollar.",
-   "caption": "The bellhop keeps 2 and gives each friend a dollar.",
+   "text": "The bellhop keeps two. He gives each friend a dollar.",
+   "caption": "The bellhop keeps 2. He gives each friend a dollar.",
    "role": "hook",
    "claims": [
     "F03"
@@ -80,8 +80,8 @@
   },
   {
    "id": "9",
-   "text": "The other three are back with the friends.",
-   "caption": "The other 3 are back with the friends.",
+   "text": "The other three? Back with the friends.",
+   "caption": "The other 3? Back with the friends.",
    "role": "mechanism",
    "claims": [
     "F03",
