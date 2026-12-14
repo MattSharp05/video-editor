@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react"],
+  "categories": {"correctness": "off", "suspicious": "off", "pedantic": "off", "perf": "off", "style": "off", "restriction": "off", "nursery": "off"},
+  "rules": {
+    "react/no-unstable-nested-components": "error",
+    "no-restricted-properties": ["error",
+      {"object": "Math", "property": "random", "message": "draw from remotion's random(seed): an unseeded value differs between the stills and the render"},
+      {"object": "Date", "property": "now", "message": "time comes from useCurrentFrame(), never a clock"},
+      {"object": "performance", "property": "now", "message": "time comes from useCurrentFrame(), never a clock"},
+      {"object": "crypto", "property": "randomUUID", "message": "draw from remotion's random(seed)"},
+      {"object": "crypto", "property": "getRandomValues", "message": "draw from remotion's random(seed)"}]
+  }
+}

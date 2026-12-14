@@ -1,0 +1,1 @@
+{"why": "a digit in a headline instead of a number entry with a claim id", "expect": "has a digit outside a number", "edit": [{"set": "scenes.2.props.headline", "to": "Which of 2 gears is easier?"}]}
