@@ -133,7 +133,7 @@ The look-agnostic `chunk()` is in `lib.ts`; a ready look is `templates/parts/src
 - Hand-written sense units, checked word for word against `words.json` at load; captions follow
   what the voice said, not the script.
 - At the top, inside the caption band (y 250–470 in 9:16, tokens `bands.caption`; nothing else goes there), over a dark top scrim so the picture never
-  fights them; one line at a time, fading in 0.12 s before its first word.
+  fights them; one line at a time, entering 0.12 s before its first word with a short lift at full opacity and swapped out hard (no opacity fade: a half-faded line failed the 4.5:1 contrast check on a still, headphones 2026-12-14).
 - The whole line is readable muted; each word brightens as it is spoken.
 - Key words take the film's accent (the visual language's "found" look: colour, weight, lift,
   glow, never a box), one idea per line.

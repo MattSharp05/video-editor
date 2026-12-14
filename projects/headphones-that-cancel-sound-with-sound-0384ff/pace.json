@@ -66,7 +66,7 @@
   },
   {
    "id": "6",
-   "text": "So why do voices still get through?",
+   "text": "So... why do voices still get through?",
    "caption": "So why do voices still get through?",
    "ideas": 0,
    "role": "rest",
@@ -86,8 +86,8 @@
   },
   {
    "id": "8",
-   "text": "Voices often change too fast for the flipped copy to keep up.",
-   "caption": "Voices often change too fast for the flipped copy to keep up.",
+   "text": "Voices often change too fast. The flipped copy can't keep up.",
+   "caption": "Voices often change too fast. The flipped copy can't keep up.",
    "ideas": 1,
    "role": "limit",
    "claims": [

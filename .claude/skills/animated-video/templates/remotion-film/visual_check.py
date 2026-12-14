@@ -278,7 +278,7 @@ def main():
     print(f"wrote {out}")
     if a.merge:
         rep = json.load(open(a.merge)) if os.path.exists(a.merge) else {"stage": "render", "checks": []}
-        rep["checks"] = [r for r in rep.get("checks", []) if r.get("category") != "visual"] + checks
+        rep["checks"] = [r for r in rep.get("checks", []) if not str(r.get("id", "")).startswith("visual.")] + checks  # by id: qa.py's render.flicker, render.dead and frame0.alive are category visual too
         rep["summary"] = {s: sum(1 for r in rep["checks"] if r["status"] == s) for s in ("pass", "warn", "fail")}
         json.dump(rep, open(a.merge, "w"), indent=1, ensure_ascii=False)
         print(f"merged into {a.merge}")

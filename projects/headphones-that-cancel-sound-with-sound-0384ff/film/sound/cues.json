@@ -1,6 +1,14 @@
 [
  {
-  "t": 3.167,
+  "t": 0,
+  "src": "music/envision.mp3",
+  "note": "\"Envision\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "bed": true,
+  "gain": -19,
+  "music": true
+ },
+ {
+  "t": 3.187,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into parts",
   "gain": -6,
@@ -8,7 +16,7 @@
   "scene": "parts"
  },
  {
-  "t": 6.547,
+  "t": 6.607,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into catch",
   "gain": -6,
@@ -16,7 +24,7 @@
   "scene": "catch"
  },
  {
-  "t": 11.067,
+  "t": 11.087,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into flip",
   "gain": -6,
@@ -24,7 +32,7 @@
   "scene": "flip"
  },
  {
-  "t": 15.387,
+  "t": 15.427,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into cancel",
   "gain": -6,
@@ -32,7 +40,7 @@
   "scene": "cancel"
  },
  {
-  "t": 20.167,
+  "t": 20.207,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into voice",
   "gain": -6,
@@ -40,7 +48,7 @@
   "scene": "voice"
  },
  {
-  "t": 22.927,
+  "t": 23.487,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into steady",
   "gain": -6,
@@ -48,7 +56,7 @@
   "scene": "steady"
  },
  {
-  "t": 26.027,
+  "t": 27.567,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into lag",
   "gain": -6,
@@ -56,7 +64,7 @@
   "scene": "lag"
  },
  {
-  "t": 30.907,
+  "t": 31.947,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into payoff",
   "gain": -6,

@@ -20,15 +20,18 @@ export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = (
   const idx = chunks.findIndex((c, n) => t >= c.ws[0].s - 0.12 && (n === chunks.length - 1 || t < chunks[n + 1].ws[0].s - 0.12));
   if (idx < 0) return null;
   const c = chunks[idx], next = chunks[idx + 1];
-  const outAt = next ? next.ws[0].s - 0.12 : c.ws[c.ws.length - 1].e + 0.9;
-  const o = Math.min(interpolate(t, [c.ws[0].s - 0.12, c.ws[0].s], [0, 1], clamp), interpolate(t, [outAt - 0.1, outAt], [1, 0], clamp));
+  // No opacity fades: a half-faded line fails the 4.5:1 text contrast on any still that lands in it (headphones
+  // 2026-12-14: 3.5:1 at a line change). A line enters 0.12 s before its first word with a short lift at full
+  // opacity and is swapped out hard (by the next line, or 0.9 s after its last word).
+  const lift = interpolate(t, [c.ws[0].s - 0.12, c.ws[0].s], [space(2), 0], clamp);
+  if (!next && t >= c.ws[c.ws.length - 1].e + 0.9) return null;
   return (
     <>
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: layout.captionTop + layout.captionHeight + space(10),
         background: `linear-gradient(${alpha(color.ink, 0.72)}, ${alpha(color.ink, 0.45)} 70%, ${alpha(color.ink, 0)})`}} />
       <div style={{position: 'absolute', top: layout.captionTop, left: space(9), right: space(9), height: layout.captionHeight, display: 'flex',
         alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: font.headline, fontSize: type.h2, fontWeight: weight.strong,
-        lineHeight: 1.12, opacity: o}}>
+        lineHeight: 1.12, transform: `translateY(${lift}px)`}}>
         <span className="qa-text">{c.toks.map((tok, j) => {
           const w = c.ws[j];
           const lit = interpolate(t, [w.s - 0.04, w.s + 0.08], [0.62, 1], clamp);

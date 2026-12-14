@@ -31,6 +31,7 @@ None yet.
   hook-types.md + hook-types.json, explainers.md, order.md, ear-rules.md, pacing.md, script-review.md;
   lab/playbook/factory-notes-script.md; broadcast-factory SKILL.md §3 (script row) and §8 step 2; profiles/video-script.md.
 - 2026-12-14 style + visuals: broadcast-factory SKILL.md §3 (style, visuals rows) and §4 (the film is data); animated-video SKILL.md and references direct.md, motion-principles.md, look-pass.md, remotion-pipeline.md, families.md, three.md, sourcing.md, ai-voiceover.md (assemble, time, check); styles/README.md, styles/luminous-3d/README.md + tokens.json; templates/parts/README.md; lab/playbook/factory-notes-film.md.
+- 2026-12-14 render: broadcast-factory SKILL.md §4 (The render, Deliver a version) and §8 step 3; animated-video SKILL.md steps 3 and 6 and references ai-voiceover.md, remotion-pipeline.md (timing spine, captions, sound events), review.md (measured checks, review stills, visual checks, partial re-render, temporal checks, mute test); real-sfx references/studio-sound.md; lab/playbook/factory-notes-film.md; video-script references/hook-types.md (frame-0 rules).
 
 ## Script (2026-12-14)
 - H1 kept as the slot's counter-intuitive hook, reworded "make silence" → "cut noise" (Sony: noise "is not completely

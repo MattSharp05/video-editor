@@ -1,0 +1,11 @@
+{"scores": {"frame0": 2, "safe_area": 2, "contrast": 1, "tokens": 1, "highlight": 2, "script": 2, "facts": 2},
+ "total": 12, "passed": true,
+ "notes": [
+  "s01 0.00s: red wave already rolling and caption 'Your headphones cut noise' readable; the headline is mid-build ('Less noise', 'noise' still grey). Fine, but it is only at full weight by s02 1.5s",
+  "safe_area: captions and cards sit at about 15-33% height, labels are clear of the bottom band and the right rail; the card's left edge is ~30px in (s01/s10/s14), tight but OK",
+  "contrast s07 6.67s: the small white 'speaker' label sits on the lit speaker disc and is hard to read; the 'Noise-cancelling headphones' eyebrow (s01-s03) is tiny grey on dark; mic labels (s04-s07) are small at phone size",
+  "tokens: the noise/hum colour drifts. The hum is red in s01-s13 (script: amber) and becomes orange/amber in s14-s17 and s21-s22, so 'the hum' has two colours. Caption accents also switch between red 'noise'/'hum' and orange 'cancel'. Type and spacing are consistent",
+  "highlight: one caption accent word per line, keyed to meaning (red noise, blue flipped/sound, orange cancel); cards carry none. OK",
+  "script: stills follow the lines in order. Small drifts: s14-s15 21.8s the talking person is on the left (script: right); the s21-s22 payoff shows a clean flat orange line with no violet voice wiggle riding on top; the outer mic pulsing at 8-9s is not visible in stills",
+  "facts: no numbers on screen; the cards (Tiny mics and a speaker / A copy, flipped upside down / Peak + dip cancel out / Steady hum: cancels well / Voices: often too fast / The hum, mostly cancelled) match the spoken lines and the approved claims (F01-F05, F08-F09, F12, F17)"
+ ]}
