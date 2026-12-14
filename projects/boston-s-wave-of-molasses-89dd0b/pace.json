@@ -11,15 +11,15 @@
    "role": "hook",
    "claims": [
     "F01",
-    "F05"
+    "F47"
    ],
-   "card": "A WAVE OF MOLASSES"
+   "card": "MOLASSES FLOOD, BOSTON 1919"
   },
   {
    "id": "2",
-   "text": "The molasses sat in a giant tank, built too thin.",
-   "caption": "The molasses sat in a giant tank, built too thin.",
-   "ideas": 1,
+   "text": "The molasses sat in a giant tank. Engineers later found its walls too thin.",
+   "caption": "The molasses sat in a giant tank. Engineers later found its walls too thin.",
+   "ideas": 2,
    "role": "parts",
    "claims": [
     "F05",
@@ -28,29 +28,19 @@
   },
   {
    "id": "3",
-   "text": "On a mild day, the tank split open.",
-   "caption": "On a mild day, the tank split open.",
+   "text": "On a mild January day, the tank burst open.",
+   "caption": "On a mild January day, the tank burst open.",
    "ideas": 1,
    "role": "mechanism",
    "claims": [
     "F26",
+    "F01",
     "F24"
    ],
    "link": "L1"
   },
   {
    "id": "4",
-   "text": "Accounts put the wave at about twenty-five feet high.",
-   "caption": "Accounts put the wave at about 25 feet high.",
-   "ideas": 1,
-   "role": "evidence",
-   "claims": [
-    "F09",
-    "F48"
-   ]
-  },
-  {
-   "id": "5",
    "text": "The wave crushed buildings and caught people and horses.",
    "caption": "The wave crushed buildings and caught people and horses.",
    "ideas": 1,
@@ -63,7 +53,7 @@
    "link": "L2"
   },
   {
-   "id": "6",
+   "id": "5",
    "text": "Twenty-one people died.",
    "caption": "21 people died.",
    "ideas": 1,
@@ -74,41 +64,42 @@
    "card": "21 LIVES LOST"
   },
   {
-   "id": "7",
-   "text": "Rescuers rushed in. Why was it so hard?",
-   "caption": "Rescuers rushed in. Why was it so hard?",
+   "id": "6",
+   "text": "Rescuers rushed in. Why was the rescue so hard?",
+   "caption": "Rescuers rushed in. Why was the rescue so hard?",
    "ideas": 1,
    "role": "rest",
    "claims": [
-    "F12"
+    "F35",
+    "F37"
    ]
   },
   {
-   "id": "8",
-   "text": "As night fell, the cold made the molasses much thicker.",
-   "caption": "As night fell, the cold made the molasses much thicker.",
-   "ideas": 1,
+   "id": "7",
+   "text": "After dark, the air dropped below freezing. The molasses grew much thicker.",
+   "caption": "After dark, the air dropped below freezing. The molasses grew much thicker.",
+   "ideas": 2,
    "role": "mechanism",
    "claims": [
-    "F34",
-    "F36"
+    "F36",
+    "F34"
    ],
    "link": "L3"
   },
   {
-   "id": "9",
-   "text": "In Harvard lab tests, molasses cooled to freezing got three times thicker.",
-   "caption": "In Harvard lab tests, molasses cooled to freezing got 3 times thicker.",
+   "id": "8",
+   "text": "Harvard lab tests found chilled molasses can get three times thicker.",
+   "caption": "Harvard lab tests found chilled molasses can get 3 times thicker.",
    "ideas": 1,
    "role": "evidence",
    "claims": [
     "F31",
     "F32"
    ],
-   "card": "3× THICKER AT FREEZING"
+   "card": "3× THICKER"
   },
   {
-   "id": "10",
+   "id": "9",
    "text": "The thick molasses held people fast, so some rescues took hours.",
    "caption": "The thick molasses held people fast, so some rescues took hours.",
    "ideas": 2,
@@ -121,7 +112,7 @@
    "link": "L4"
   },
   {
-   "id": "11",
+   "id": "10",
    "text": "A weak tank let the molasses out. The cold made it a trap.",
    "caption": "A weak tank let the molasses out. The cold made it a trap.",
    "ideas": 1,
@@ -131,19 +122,19 @@
     "F34",
     "F35"
    ],
-   "card": "TOO THIN. TOO COLD."
+   "card": "A WEAK TANK. A COLD TRAP."
   }
  ],
  "loops": [
   {
    "kind": "big",
    "opens": "1",
-   "closes": "11"
+   "closes": "10"
   },
   {
    "kind": "mid",
-   "opens": "7",
-   "closes": "10",
+   "opens": "6",
+   "closes": "9",
    "question": "Why was the rescue so hard?"
   }
  ]

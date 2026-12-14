@@ -91,6 +91,7 @@ def numbers(text):
     """Every number in the text, digits or words, as floats ("forty" -> 40, "1.8 billion")."""
     toks = re.findall(r"\d[\d,]*(?:\.\d+)?|[A-Za-z]+", strip_md(text).lower())
     out, cur, seen, i = [], 0.0, False, 0
+    yearable = False
     while i < len(toks):
         t = toks[i]
         if t[0].isdigit():
@@ -103,11 +104,17 @@ def numbers(text):
                 i += 1
             out.append(v)
         elif t in UNITS or t in TENS:
-            cur += UNITS.get(t, TENS.get(t, 0))
+            v = UNITS.get(t, TENS.get(t, 0))
+            if seen and yearable and v >= 10:  # year style: "nineteen nineteen", "twenty fourteen"
+                cur = cur * 100 + v
+                yearable = False
+            else:
+                cur += v
+                yearable = (not seen or yearable) and cur >= 10 and cur < 100
             seen = True
         elif t in SCALES and seen and t not in ("k", "m", "b", "bn"):
             cur = (cur or 1) * SCALES[t] if t != "hundred" else (cur or 1) * 100
-            seen = True
+            seen, yearable = True, False
         elif t == "and" and seen:
             pass
         elif seen:

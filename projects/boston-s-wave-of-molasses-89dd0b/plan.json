@@ -7,7 +7,7 @@
  "chain": [
   {
    "id": "L1",
-   "link": "on a mild day the too-thin tank split open and let the molasses out as a wave",
+   "link": "on a mild January day the too-thin tank burst open and the molasses came out as a wave",
    "claims": [
     "F17",
     "F24",
@@ -25,18 +25,18 @@
   },
   {
    "id": "L3",
-   "link": "as evening came and the air cooled, the spilled molasses grew much thicker",
+   "link": "after dark the air dropped below freezing and the spilled molasses grew much thicker",
    "claims": [
-    "F34",
-    "F36"
+    "F36",
+    "F34"
    ]
   },
   {
    "id": "L4",
    "link": "the thick molasses held people fast, so some rescues took hours",
    "claims": [
-    "F37",
     "F49",
+    "F37",
     "F35"
    ]
   }
@@ -61,7 +61,7 @@
   {
    "claim": "F17",
    "outcome": "SAY",
-   "reason": "walls far too thin (parts, payoff)"
+   "reason": "'engineers later found its walls too thin' (parts, payoff): attributed aloud (r2 fairness)"
   },
   {
    "claim": "F20",
@@ -80,25 +80,23 @@
   },
   {
    "claim": "F09",
-   "outcome": "SAY",
-   "qualification": true,
-   "reason": "wave height said as 'accounts put it at about', not as a measurement"
+   "outcome": "POST CAPTION",
+   "reason": "wave height: accounts range from 15 to 50 feet and 25 ft is the 2016 study's estimate (r2 review); the range needs a caveat the voice can't spare, so it goes in the caption with 'reported'; the picture shows a wave about two storeys high"
   },
   {
    "claim": "F48",
-   "outcome": "SAY",
-   "qualification": true,
-   "reason": "contemporary heights vary; the voice says 'reported' and the range goes in the caption"
+   "outcome": "POST CAPTION",
+   "reason": "wave height: accounts range from 15 to 50 feet and 25 ft is the 2016 study's estimate (r2 review); the range needs a caveat the voice can't spare, so it goes in the caption with 'reported'; the picture shows a wave about two storeys high"
   },
   {
    "claim": "F07",
    "outcome": "POST CAPTION",
-   "reason": "reported 35 mph: cut from the voice for length; in the caption, worded as reported"
+   "reason": "reported 35 mph, in the caption"
   },
   {
    "claim": "F47",
-   "outcome": "POST CAPTION",
-   "reason": "reported 35 mph: cut from the voice for length; in the caption, worded as reported"
+   "outcome": "SAY",
+   "reason": "the wave swept (rushed) through the North End (hook); the 35 mph figure goes in the caption"
   },
   {
    "claim": "F28",
@@ -128,7 +126,7 @@
   {
    "claim": "F36",
    "outcome": "SAY",
-   "reason": "temperatures dipped below freezing that night (L3)"
+   "reason": "the air dropped below freezing that night (L3)"
   },
   {
    "claim": "F31",
@@ -139,7 +137,7 @@
    "claim": "F32",
    "outcome": "SAY",
    "qualification": true,
-   "reason": "'can make' three times thicker: 10 to 0 degrees C on modern molasses, said as 'can'"
+   "reason": "'can get three times thicker' in lab tests; the 10 to 0 degrees C condition goes in the caption"
   },
   {
    "claim": "F35",
@@ -318,15 +316,17 @@
   "F25",
   "F03",
   "F07",
-  "F47",
   "F20",
   "F04",
-  "F24"
+  "F24",
+  "F09",
+  "F48"
  ],
  "post_caption_caveats": [
-  "Wave height and speed are contemporary accounts and later estimates, not measurements: reports range from 15 to 50 feet; 25 feet is the figure the 2016 study used; the speed is reported as about 35 mph.",
-  "The 2016 Harvard work (Nicole Sharp, Jordan Kennedy, Shmuel Rubinstein) was a talk at the American Physical Society's fluid dynamics meeting, not a peer-reviewed paper; the 'three times thicker' is for cooling modern molasses from 10 to 0 degrees C.",
-  "The 1925 inquiry was a court-appointed auditor, Hugh Ogden, who found structural failure and negligence, not sabotage."
+  "Wave height and speed are contemporary accounts and later estimates, not measurements: 1919 reports range from 15 to 50 feet, the 2016 study used about 25 feet, and the speed is reported as about 35 mph.",
+  "The 2016 Harvard work (Nicole Sharp, Jordan Kennedy, Shmuel Rubinstein) was a talk at the American Physical Society's fluid dynamics meeting, not a peer-reviewed paper; 'three times thicker' is for cooling modern molasses from 10 to 0 degrees C, and how fast the spill cooled is their reconstruction.",
+  "The owners (U.S. Industrial Alcohol) blamed anarchists' bomb; in 1925 a court-appointed auditor, Hugh Ogden, found structural failure and negligence, not sabotage.",
+  "The day was mild; the cold did not burst the tank, it thickened the spill afterwards."
  ],
  "check_question": "Why did the cold evening make rescue so hard?"
 }

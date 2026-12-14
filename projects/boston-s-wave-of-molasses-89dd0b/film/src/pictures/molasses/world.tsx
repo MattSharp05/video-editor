@@ -27,7 +27,7 @@ export const after = (s: number, d: number) => smooth(s / d);
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 export const M = {
-  cobble: '#6f6a64', gap: '#2f2b28', snow: '#e8ecef', slush: '#9a9890', walk: '#8b857c', // lint-ok: physical materials
+  cobble: '#948d84', gap: '#4d4740', snow: '#e8ecef', slush: '#9a9890', walk: '#8b857c', // lint-ok: physical materials
   brick: '#7a4330', brick2: '#8a5a44', mortar: '#a09584', trim: '#cfc6b4', glass: '#2b333b', // lint-ok: physical materials
   clap: '#8d8a7e', clap2: '#6e6152', clapRed: '#7c3b2c', roof: '#3a3633', door: '#2a211b', // lint-ok: physical materials
   tank: '#4a3426', tankHi: '#5c4030', rivet: '#3c2a1f', steel: '#3a3f44', steelHi: '#5a6066', rail: '#6b6f73', // lint-ok: physical materials
@@ -36,7 +36,7 @@ export const M = {
   skin: '#d6a689', coat1: '#2b2a2c', coat2: '#3d342c', coat3: '#4b4337', coat4: '#2f3640', shawl: '#5a3a3a', // lint-ok: period clothes
   navy: '#1c2433', white: '#eef0f0', hat: '#1c1a18', boot: '#17130f', // lint-ok: sailors' blues and whites
   water: '#3e4b52', hull: '#2a2b2d', sky0: '#c9d1d6', sky1: '#9fadb8', skyLow: '#d8d8d2', // lint-ok: winter harbour and sky
-  sun: '#fff1dc', hemiSky: '#c8d4de', hemiGround: '#6a5f55', breath: '#f2f4f5', glassT: '#dfe8ec', mercury: '#c0281e', // lint-ok: light and props
+  sun: '#fff1dc', hemiSky: '#c8d4de', hemiGround: '#8a7f72', breath: '#f2f4f5', glassT: '#dfe8ec', mercury: '#c0281e', // lint-ok: light and props
 };
 
 // ───────── small helpers
@@ -76,7 +76,7 @@ const Limb: React.FC<{a: V3; b: V3; r: number; mat: THREE.Material}> = ({a, b, r
 export const DayLight: React.FC<{k?: number; cold?: number}> = ({k = 1, cold = 0}) => (
   <>
     <directionalLight position={[-9, 9, 7]} intensity={2.0 * k * (1 - 0.45 * cold)} color={cold > 0.5 ? M.hemiSky : M.sun} />
-    <hemisphereLight args={[M.hemiSky, M.hemiGround, 0.75 * k]} />
+    <hemisphereLight args={[M.hemiSky, M.hemiGround, 1.35 * k]} />
   </>
 );
 const skyCanvas = (g: CanvasRenderingContext2D, w: number, h: number, cold: number) => {
@@ -262,7 +262,7 @@ export const WoodHouse: React.FC<{p: V3; w?: number; h?: number; d?: number; ton
 };
 
 // ───────── the tank
-export const TANK = {p: [-30, 0, -50] as V3, r: 13.7, h: 15.2, rings: 7, plates: 20, burstA: Math.PI / 3};
+export const TANK = {p: [-30, 0, -50] as V3, r: 13.7, h: 15.2, rings: 7, plates: 20, burstA: Math.PI / 4};
 /** The storage tank: 7 courses of curved riveted plates, painted brown, leak streaks, a shallow roof cone.
  *  burst 0..1: plates in the sector facing the street (+x, toward the street) peel out and fly, the roof drops and
  *  tilts, rivets shoot out ballistically; ooze 0..1 (before the burst): drips running down the seams. */
@@ -459,8 +459,10 @@ export const MolassesWave: React.FC<WaveProps> = ({t, front, height, depth = 1.2
     const H = Math.max(depth + 0.05, height);
     for (let i = 0; i < NX; i++) {
       const u = i / (NX - 1), x = (u - 0.5) * width, ax = Math.abs(u - 0.5) * 2;
-      const fr = front + bow * (1 - ax * ax) + 1.2 * vnoise(x * 0.18 + seed, t * 0.4);
-      const hh = H * (0.82 + 0.25 * fbm(x * 0.12 + seed, t * 0.35)) * (1 + 0.25 * ax * ax);
+      // lobes: the front leads and lags across the street (surges), and the crest rises where it leads
+      const lobe = fbm(x * 0.16 + seed * 1.7, t * 0.45) + 0.5 * Math.sin(x * 0.55 + seed + t * 0.8);
+      const fr = front + bow * (1 - ax * ax) + 2.6 * lobe * (1 - 0.92 * thick);
+      const hh = H * (0.78 + 0.32 * lobe * (1 - thick) + 0.18 * fbm(x * 0.4 + seed, t * 0.6)) * (1 + 0.25 * ax * ax);
       const z0 = Math.min(0, fr - Wc - 1);
       for (let j = 0; j < NU; j++) {
         let y: number, z: number, thinK = 0;
@@ -492,7 +494,7 @@ export const MolassesWave: React.FC<WaveProps> = ({t, front, height, depth = 1.2
 };
 /** Spray and gobs flung off the crest: n glossy blobs, each on a short ballistic arc ahead of the front, cycling. */
 export const WaveSpray: React.FC<{t: number; front: number; height: number; width?: number; n?: number; p?: V3; ry?: number; seed?: string}> =
-  ({t, front, height, width = 16, n = 90, p = [0, 0, 0], ry = 0, seed = 'ws'}) => {
+  ({t, front, height, width = 16, n = 180, p = [0, 0, 0], ry = 0, seed = 'ws'}) => {
   const mat = useMolMat(0);
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -500,7 +502,8 @@ export const WaveSpray: React.FC<{t: number; front: number; height: number; widt
     for (let i = 0; i < n; i++) {
       const r = (k: string) => random(`${seed}${k}${i}`);
       const life = 0.7 + 0.6 * r('l'), tau = ((t + r('p') * 3) % life);
-      const x = (r('x') - 0.5) * width * 0.9, y0 = height * (0.6 + 0.4 * r('y')), z0 = front - 0.3 * height + 0.25 * height * r('z');
+      const x = (r('x') - 0.5) * width * 0.9, lobe = vnoise(x * 0.16, t * 0.45) + 0.5 * Math.sin(x * 0.55 + t * 0.8);
+      const y0 = height * (0.75 + 0.35 * r('y') + 0.25 * lobe), z0 = front + 2.2 * lobe - 0.3 * height + 0.25 * height * r('z');
       const vz = 3 + 6 * r('v'), vy = 2 + 4 * r('u');
       o.position.set(x + (r('s') - 0.5) * tau * 2, Math.max(0.1, y0 + vy * tau - 4.9 * tau * tau), z0 + vz * tau);
       const s = (0.05 + 0.16 * r('r')) * (1 - 0.5 * tau / life) * Math.max(0.3, height / 6);
@@ -512,7 +515,7 @@ export const WaveSpray: React.FC<{t: number; front: number; height: number; widt
 };
 /** Debris carried tumbling in the crest: planks, barrels, a cart wheel, paving. Rides at the front, rolling. */
 export const WaveDebris: React.FC<{t: number; front: number; height: number; width?: number; n?: number; p?: V3; ry?: number; seed?: string}> =
-  ({t, front, height, width = 16, n = 16, p = [0, 0, 0], ry = 0, seed = 'wd'}) => {
+  ({t, front, height, width = 16, n = 28, p = [0, 0, 0], ry = 0, seed = 'wd'}) => {
   const wood = useMemo(() => new THREE.MeshStandardMaterial({color: M.wood, roughness: 0.8}), []);
   const dark = useMemo(() => new THREE.MeshStandardMaterial({color: M.darkwood, roughness: 0.8}), []);
   return (
@@ -858,6 +861,8 @@ export const Set: React.FC<{t: number; burst?: number; ooze?: number; buckle?: {
   ({t, burst = 0, ooze = 0, buckle, flatten = 0, shove = 0, cold = 0, lite = false, sky = true, rowN = 10}) => (
   <group>
     {sky && <Sky cold={cold} />}
+    {/* an apron of wharf and yards around everything, so a high or far shot never sees the set's edge */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[56, 0.01, 0]} receiveShadow><planeGeometry args={[200, 400]} /><meshStandardMaterial color={M.walk} roughness={0.95} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} /></mesh>
     <Street />
     <BrickRow n={rowN} />
     <Elevated buckle={buckle} />

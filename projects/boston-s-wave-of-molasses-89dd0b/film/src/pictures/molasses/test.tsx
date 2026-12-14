@@ -16,7 +16,7 @@ const frontAt = (t: number, t0 = 0, v = 15.6) => Math.max(2, (t - t0) * v);
 const Hook: React.FC<{t: number}> = ({t}) => {
   // low in the street, the wave coming at the lens under the el; a man runs toward camera, a wagon horse bolts
   const F = W0 + 32 + frontAt(t, 0, 6);
-  const sh = frame({P: [-1.5, 4.5, F - 3], D: 18, s: 0.4, v: 0.47, pitch: -0.04});
+  const sh = frame({P: [-1.5, 4.5, F - 3], D: 18, s: 0.4, v: 0.47});
   const run = 4.2 * t;
   return (
     <>
@@ -24,7 +24,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
       <Shot {...sh}>
         <Set t={t} buckle={{z: F - 6, k: 0.5}} flatten={0.4} />
         <MolassesWave t={t} p={[0, 0, W0]} front={F - W0} height={7.5} depth={1.6} width={20} bow={3} />
-        <WaveSpray t={t} p={[0, 0, W0]} front={F - W0} height={7.5} width={18} n={110} />
+        <WaveSpray t={t} p={[0, 0, W0]} front={F - W0} height={7.5} width={18} n={200} />
         <WaveDebris t={t} p={[0, 0, W0]} front={F - W0} height={7.5} width={16} />
         <Person p={[-1.6, 0.03, F + 14 + run]} ry={-Math.PI / 2} look={LOOKS.worker} pose={{run: runPhase(run + t * 2), runK: 1, look: 0.6}} t={t} seed={3} breath={0.6} />
         <Person p={[-0.2, 0.03, F + 10 + run * 0.9]} ry={-Math.PI / 2} look={LOOKS.woman} pose={{run: runPhase(run * 0.9 + t), runK: 0.8}} t={t} seed={5} />
@@ -68,7 +68,7 @@ const Rivets: React.FC<{t: number}> = ({t}) => {
 const ElHit: React.FC<{t: number}> = ({t}) => {
   // medium under the el as the wave front reaches a bent and bends it
   const F = -22 + 3 * t;
-  const sh = frame({P: [3.7, 3.8, -22], D: 14, s: 0.42, u: 0.5, v: 0.5, yaw: 0.18, pitch: -0.05});
+  const sh = frame({P: [3.7, 3.8, -22], D: 14, s: 0.42, u: 0.5, v: 0.5, yaw: 0.18});
   return (
     <>
       <DayLight />
@@ -121,7 +121,29 @@ const Cold: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const SHOTS: Record<string, React.FC<{t: number}>> = {hook: Hook, wide: Wide, rivets: Rivets, el: ElHit, stuck: Stuck, cold: Cold};
+const Tele: React.FC<{t: number}> = ({t}) => {
+  // the wide: a telephoto from high above the far end of the street: the burst tank on the wharf (left), the wave
+  // pouring out of it and down Commercial Street under the el, the harbour and the ship beyond
+  const b = clamp01(0.45 + t / 4);
+  const sh = frame({P: [-14, 4, -40], D: 8.5, s: 0.05, v: 0.52, yaw: -0.22, pitch: 0.22, floor: 0.02});
+  const F = -30 + 4 * t;
+  return (
+    <>
+      <DayLight />
+      <Sky />
+      <Shot {...sh}>
+        <Set t={t} burst={b} sky={false} flatten={0.6} shove={0.5} buckle={{z: F - 4, k: 0.7}} />
+        <MolassesWave t={t} p={[TANK.p[0] + 8, 0, TANK.p[2] + 8]} ry={Math.PI / 4} front={8 + 18 * b} height={8 * (1.1 - b * 0.4)} depth={2.2} width={30} bow={6} seed={4} />
+        <MolassesWave t={t} p={[0, 0, W0]} front={F - W0} height={6.5} depth={1.6} width={20} bow={3} seed={9} />
+        <WaveSpray t={t} p={[0, 0, W0]} front={F - W0} height={6.5} width={18} n={140} />
+        <WaveSpray t={t} p={[TANK.p[0] + 8, 0, TANK.p[2] + 8]} ry={Math.PI / 4} front={8 + 18 * b} height={8} width={26} n={100} seed="wt" />
+        <WaveDebris t={t} p={[0, 0, W0]} front={F - W0} height={6.5} width={16} />
+      </Shot>
+    </>
+  );
+};
+
+const SHOTS: Record<string, React.FC<{t: number}>> = {tele: Tele, hook: Hook, wide: Wide, rivets: Rivets, el: ElHit, stuck: Stuck, cold: Cold};
 export const WorldTest: React.FC<{shot: string}> = ({shot}) => {
   const f = useCurrentFrame(), t = f / 30;
   const S = SHOTS[shot] ?? Hook;

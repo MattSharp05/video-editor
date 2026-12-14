@@ -281,3 +281,7 @@ List each change here (file, what, why) so an upstream sync keeps it.
   contrast and false-fail findings.
   Also: template `visual_check.py --merge` replaces only its own check ids (it dropped qa.py's render.dead,
   frame0.alive and render.flicker records); `partial.sh` strips ffprobe's trailing comma from frame counts.
+- 2026-12-14 (boston-s-wave-of-molasses script): video-script `scripts/check_script.py` `numbers()` reads spoken years
+  ("nineteen nineteen" -> 1919, "twenty fourteen" -> 2014), as script_checks.py already did; it summed them (38), so a
+  dated-number hook with a year false-flagged "the number isn't in this hook's facts". Still open: the hook check strips
+  a bare "one" before parsing, so "twenty-one" reads as 20. Why: a false flag on the slot's dated-number hook.

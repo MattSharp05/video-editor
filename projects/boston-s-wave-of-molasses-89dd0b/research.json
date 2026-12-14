@@ -525,12 +525,12 @@
   {
    "id": "F36",
    "claim": "Nicole Sharp: temperatures dipped just below freezing that night, possibly making the molasses four or more times thicker, a major factor for rescue work.",
-   "quote": "Based on our data, it's possible the viscosity of the molasses increased by a factor of four or more",
+   "quote": "Temperatures dipped just below freezing the night following the accident, ... Based on our data, it's possible the viscosity of the molasses increased by a factor of four or more",
    "source": "Nicole Sharp, quoted in Charles Q. Choi, Live Science, Nov 2016 (read via Fox News reprint), https://www.foxnews.com/science/great-molasses-flood-of-1919-why-this-deluge-of-goo-was-so-deadly.print",
    "source_type": "press",
    "accessed": "2026-12-14",
    "confidence": "medium",
-   "caveat": "her words, 'it's possible': an estimate; same article: 'Temperatures dipped just below freezing the night following the accident,' and 'the high viscosity of the molasses was a major factor for rescue work.'; the reporter gives the air at 'around 41 degrees Fahrenheit' and the molasses 'a balmy 50 to 68 degrees F when it was first delivered'",
+   "caveat": "her words, 'it's possible': an estimate; same article: 'Temperatures dipped just below freezing the night following the accident,' and 'the high viscosity of the molasses was a major factor for rescue work.'; the reporter gives the air at 'around 41 degrees Fahrenheit' and the molasses 'a balmy 50 to 68 degrees F when it was first delivered'; quote joins two passages of the same article (both found verbatim in the fact-check)",
    "verification": "secondary",
    "approved": true
   },

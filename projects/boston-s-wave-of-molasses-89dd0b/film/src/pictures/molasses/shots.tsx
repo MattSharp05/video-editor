@@ -41,8 +41,12 @@ export const frame = ({P, D, u = 0.5, v = 0.58, s = 1, yaw = 0, pitch = 0, floor
     const y = CAM_MID.y + lam * bottom.y; if (y >= floor) break;
     at.y += floor - y;
   }
+  // pitch < 0 (looking up) sinks the far ground under the stage ground (a dark band mid-street): street-level shots
+  // use pitch 0; get a heroic angle from a low P instead.
   return {position: [at.x, at.y, at.z], rotation: [pitch, yaw, 0], scale: s};
 };
+// A WIDE needs a tiny scale (s ~0.05): the stage camera sits 2.5 units up, so it can only look down on a set whose
+// whole height is a few units; at s 0.05 a 160 m view is 8 units deep and the haze stays light.
 /** Where a local point of a framed set lands in stage space (for clearance checks and guide marks). */
 export const toStage = (sh: ShotPose, P: V3): V3 => {
   const v = new THREE.Vector3(...P).multiplyScalar(sh.scale).applyEuler(new THREE.Euler(...sh.rotation, 'XYZ')).add(new THREE.Vector3(...sh.position));

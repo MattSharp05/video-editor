@@ -10,10 +10,10 @@
    "id": "H1",
    "technique": "dated-number",
    "spoken": "In nineteen nineteen, a wave of molasses swept through Boston.",
-   "card": "A WAVE OF MOLASSES",
+   "card": "MOLASSES FLOOD, BOSTON 1919",
    "facts": [
     "The tank burst shortly after 12:40 p.m. on 15 January 1919 in Boston's North End (F01)",
-    "The tank held 2,300,000 gallons of molasses (F05)",
+    "The wave of molasses rushed through the North End at about 35 miles per hour (F47)",
     "The flood killed 21 people and injured 150 (F12)"
    ],
    "promise": "A weak tank let the molasses out. The cold made it a trap.",
@@ -148,7 +148,8 @@
   "verbal": "H1",
   "visual": "V1",
   "why": "The spoken line, the card and frame 0 all show the same wave sweeping a 1919 Boston street at the same moment; every word is checked and the tone is respectful, so this pair alone scores full marks.",
-  "judge": "fresh agent (claude -p, read only hook-types.md/.json, hooks.json and the approved facts), 2026-12-14"
+  "judge": "fresh agent (claude -p, read only hook-types.md/.json, hooks.json and the approved facts), 2026-12-14",
+  "card_note": "card changed after the judge from 'A WAVE OF MOLASSES' (check_script.py: it repeated the spoken line) to 'MOLASSES FLOOD, BOSTON 1919', which names place and year for sound-off viewers"
  },
  "judge": {
   "scores": {
