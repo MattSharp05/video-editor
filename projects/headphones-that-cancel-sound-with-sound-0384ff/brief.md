@@ -22,7 +22,11 @@ into a flat line.
 - **Caption caveat (planner):** passive padding also blocks some high-frequency noise.
 
 ## Corrections outstanding
-None yet.
+v1 (render checkpoint 2026-12-14, review.passed false; measured fails left after 0 fix passes, out of time):
+- qa `frame0.alive`: frame 0 mean luma 17.7 (needs ≥ 20). Brighten the opening.
+- qa `render.flicker`: dark diagonal slab for 2–3 frames at 13.23, 17.77, ~21.2, 21.87, 29.70, 34.43 s (deterministic; suspect `film/src/pictures/hp/world.tsx`).
+- Visual review 12/14: hum colour red → orange after ~18 s; "speaker" label on the lit disc at 6.67 s.
+- Mute test not run. Line 8 spoken text changed after the script checkpoint ("Voices often change too fast. The flipped copy can't keep up.").
 
 ## Guidance read
 - 2026-12-14 idea: broadcast-factory SKILL.md, lab/playbook/factory-notes-script.md, factory-notes-film.md,
