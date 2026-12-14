@@ -1,11 +1,11 @@
-# Sugar doesn't make kids hyper: script (v1, script stage 2026-12-14)
+# Sugar doesn't make kids hyper: script (v2, after script review round 1, 2026-12-14)
 
 **Idea:** blind trials find no sugar high; parents see one because sugar comes with parties, and because being told
 "sugar" changes what a parent sees. **Goal:** reach (myth-buster, parents and general scrollers). **Format:** Instagram
-Reel 1080×1920, 30 fps, ~38 s of speech (102 words at 2.7 words/s), film ~39.5 s. **Voice:** r3-m02 (AI, Qwen3-TTS).
+Reel 1080×1920, 30 fps, ~38 s of speech (103 words at 2.7 words/s), film ~39.7 s. **Voice:** r3-m02 (AI, Qwen3-TTS).
 **Music:** "Half Mystery", Kevin MacLeod (CC BY 4.0). **Structure:** `misconception-correction-demo`
 (misconception = line 1; correction = lines 2–4; demonstration = lines 5–11, the 1994 mothers-and-sons study).
-**Hook (provisional, fresh judge pending):** H1 `refutation` × V1 `subject-alive` (`hooks.json`).
+**Hook (fresh judge's pick):** H1 `refutation` × V1 `subject-alive` (`hooks.json`).
 
 Files: `research.json` (claims F01–F15; F14 not approved, never cited) → `plan.json` → `hooks.json` → `pace.json`
 (spoken + caption forms, roles, claims) → `lexicon.json`. Timings below are starting values at 2.7 words/s; the
@@ -30,34 +30,34 @@ aligned VO replaces them.
 
 | Time | Spoken line | On-screen text | What the viewer sees |
 |---|---|---|---|
-| 0.0–3.8 | Parents swear sugar makes kids hyper. Blind trials say no. | SUGAR HIGH? NOT IN BLIND TESTS | **Frame 0:** one kid figure (centre x 540, y 760–1380) already mid-bounce, coral hyper scribbles around him, a coral sugar cube in his hand; the card is up at frame 0. A parent's head and pointing arm (left edge, x 0–260) points at him on "swear". On "Blind trials say no" a navy blindfold slides across the kid's eyes and the scribbles flatten into straight calm lines (one change). |
-| 3.8–8.0 | Some kids got sugar, others a sugar-free fake. Nobody knew which. | KIDS, PARENTS, RESEARCHERS: BLIND | Pull back: a row of four kids (y 900–1300), each with a white cup; two cups fill coral ("SUGAR"), two teal ("SUGAR-FREE"), labelled under the cups at 0.5 s. On "Nobody knew which" a navy blindfold drops onto every kid, then onto a parent figure and a researcher in a lab coat standing behind the row (three blindfolds land 0.3 s apart, changing the frame every ~1.4 s). |
-| 8.0–11.1 | The sugar kids acted just like the others. | 23 STUDIES: NO DIFFERENCE | Blindfolds lift; the cup colours stay. All four kids do the same small hop in sync; a flat "activity" line graph above them (y 700–860) draws one line per kid, and all four lines lie on top of each other. The card's 23 counts up from a stack of 23 paper sheets sliding in at the left. |
-| 11.1–13.8 | So why do parents see hyper kids? | — | Rest: the graph and kids fade back to 30%; a single parent's eye (big, x 540, y 1000) opens and looks at the calm row; coral hyper scribbles appear only inside the eye's reflection. Held picture, one slow blink. |
-| 13.8–18.0 | Sugar often comes with parties, and fun may wind kids up. | — | Brand wipe to a party table (y 900–1400): cake, balloons, a game of tag; the kids from the row run in. On "fun" amber glow pulses from the balloons and the game, and the kids bounce faster; the cake on the table stays still and un-glowed (the picture puts the energy on the fun, not the cake). |
-| 18.0–22.2 | In one study, some mums were told their boys had sugar. | 35 BOYS, AGES 5 TO 7 | Brand wipe to the demonstration (one study): two groups, left and right, each a mum and her son (mums x 270 and x 810, y 800–1300). Identical white cups slide to both boys. On "told" a coral SUGAR tag clips onto the left cup and a speech bubble from a researcher says "SUGAR" to the left mum; the right mum's bubble reads "NO SUGAR". |
-| 22.2–24.2 | No boy had any sugar. | ALL GOT SUGAR-FREE | Both cups flip to show their inside: both teal ("SUGAR-FREE"). The coral tag on the left cup stays on: the label now visibly lies. |
-| 24.2–27.3 | Yet those mums rated their sons more hyper. | TOLD SUGAR: SEEN AS HYPER | Each mum holds a clipboard ("MUM'S RATING", one HYPER bar, y 1350–1450). The two boys do the same hop. The right bar fills a little; the left bar climbs clearly past it, and coral scribbles appear around the left boy only inside the left mum's dashed sight-line cone. The bars show "more", not data: no numbers or scale marks. |
-| 27.3–30.4 | And they stayed closer, tending to criticise more. | — | The left mum slides from 220 px to 60 px from her son and leans in; a small coral "tsk" bubble pops twice. The right mum stays put. |
-| 30.4–34.6 | Still, sugar might have a small effect, or affect some kids. | — | Wipe back to the four-kid row with their graph lines; one line lifts a hair above the others and a dotted outline circles two of the kids, with a small "?" — fair, not alarming. No sound effect on this beat. |
-| 34.6–39.1 | So the sugar rush is mostly the party, and what adults expect. | THE PARTY. AND THE LABEL. | Split payoff, stacked (y 700–1500): top half the party table glowing amber, bottom half the coral SUGAR tag on the white cup; on "adults expect" the tag turns amber. Held 0.4 s after the last word to 39.5 s. |
+| 0.0–3.8 | Parents swear sugar makes kids hyper. Blind trials say no. | BLIND TESTS FOUND NO SUGAR HIGH | **Frame 0:** one kid figure (centre x 540, y 760–1380) already mid-bounce, coral hyper scribbles around him, a coral sugar cube in his hand; the card is up at frame 0. A parent's head and pointing arm (left edge, x 0–260) points at him on "swear". On "Blind trials say no" a navy blindfold slides across the kid's eyes and the scribbles flatten into straight calm lines (one change). |
+| 3.8–8.3 | Each kid had sugar one day, a fake another. Nobody knew which. | KIDS, PARENTS, RESEARCHERS: BLIND | Pull back: the same kid twice, stacked, under a two-page calendar ("DAY 1" y 760–1060, "DAY 2" y 1120–1420). Day 1 he gets a white cup that fills coral ("SUGAR"); on "another" Day 2's cup fills teal ("SUGAR-FREE"). On "Nobody knew which" navy blindfolds land on the kid, then a parent, then a researcher in a lab coat beside the calendar, 0.3 s apart. |
+| 8.3–11.0 | Kids acted the same on both days. | 23 STUDIES: NO DIFFERENCE | Blindfolds lift. One flat "activity" line per day draws across above each Day panel, coral for the sugar day, teal for the sugar-free day; then the coral line slides down onto the teal one and they match. A stack of 23 paper sheets slides in at the left as the card's 23 counts up (more kid pairs flicker past behind the stack: every kid compared with himself). |
+| 11.0–13.7 | So why do parents see hyper kids? | — | Rest: the calendar fades back to 30%; a single parent's eye (big, x 540, y 1000) opens and looks at the calm kid; coral hyper scribbles appear only inside the eye's reflection. Held picture, one slow blink. |
+| 13.7–17.9 | Sugar often comes with parties, and fun may wind kids up. | — | Brand wipe to a party table (y 900–1400): cake, balloons, a game of tag; kids run in. On "fun" amber glow pulses from the balloons and the game, and the kids bounce faster; the cake on the table stays still and un-glowed (the energy sits on the fun, not the cake). |
+| 17.9–21.7 | In one study, some mums were told sugar, others sugar-free. | 35 BOYS CALLED SUGAR-SENSITIVE | Brand wipe to the demonstration (one study): two groups, left and right, each a mum and her son (mums x 270 and x 810, y 800–1300); the card names the boys. Identical white cups slide to both boys. On "told sugar" a coral SUGAR tag clips onto the left cup and a researcher's speech bubble says "SUGAR" to the left mum; on "others sugar-free" the right mum's bubble says "SUGAR-FREE" and a teal tag clips onto her son's cup. |
+| 21.7–23.7 | No boy had any sugar. | ALL GOT SUGAR-FREE | Both cups flip to show their inside: both teal ("SUGAR-FREE"). The coral tag on the left cup stays on: the label now visibly lies. |
+| 23.7–27.5 | Yet the mums told sugar rated their sons more hyper. | TOLD SUGAR: SEEN AS HYPER | Each mum holds a clipboard ("MUM'S RATING", one HYPER bar, y 1350–1450). The two boys do the same hop. The right bar fills a little; the left bar climbs clearly past it, and coral scribbles appear around the left boy only inside the left mum's dashed sight-line cone. The bars show "more", not data: no numbers or scale marks. |
+| 27.5–30.6 | And they stayed closer than the other mums. | — | The left mum slides from 220 px to 60 px from her son and leans in; a dashed distance marker under each pair shows the left gap shrinking while the right mum's gap stays wide. |
+| 30.6–34.8 | Still, sugar might have a small effect, or affect some kids. | — | Wipe back to the calendar: a row of four small kids, each with a coral and a teal day-line; one kid's coral line lifts a hair above its teal line and a dotted outline circles two kids with a small "?": fair, not alarming. No sound effect on this beat. |
+| 34.8–39.3 | So the sugar rush is likely the party, and what adults expect. | THE PARTY. AND THE LABEL. | Split payoff, stacked (y 700–1500): top half the party table glowing amber, bottom half the coral SUGAR tag on the white cup; on "adults expect" the tag turns amber. Held 0.4 s after the last word to the end. |
 
-**Runtime:** ~37.8 s of speech (102 words at 2.7 words/s), film ~39.5 s with the end hold. **Every claim on screen:**
-23 (F01), 35 and 5 to 7 (F04); no other numbers. No source lines on screen; sources and caveats go in the caption.
+**Runtime:** ~38.1 s of speech (103 words at 2.7 words/s), film ~39.7 s with the end hold. **Every claim on screen:**
+23 (F01), 35 (F04); no other numbers. No source lines on screen; sources and caveats go in the caption.
 
 ## Claims used (research.json)
 
 | Line | Claims | Note |
 |---|---|---|
-| 1 | F02, F03 | "blind trials say no" = the review's conclusion; its caveat is line 10 |
-| 2 | F02 | kids, parents and researchers blinded (card); F08 shown by the blindfolds |
-| 3 | F01, F03 | 23 studies (from 16 reports) on the card; never "sixteen trials" |
+| 1 | F02, F03 | "blind trials say no" = the review's conclusion; card softened to "found no"; its caveat is line 10 |
+| 2 | F01, F02 | within-subject: each kid had both sugar and the fake; kids, parents and researchers blinded (card); F08 shown by the blindfolds |
+| 3 | F01, F03 | each kid compared with himself; 23 studies (from 16 reports) on the card; never "sixteen trials" |
 | 5 | F09, F10 | "may" kept |
-| 6–7 | F04, F05 | "some mums" (group sizes not printed); every boy got the placebo |
+| 6–7 | F04, F05 | both groups named (told sugar / told sugar-free; never "half"); boys their mothers called sugar-sensitive (card); every boy got the placebo |
 | 8 | F06 | |
-| 9 | F07 | closeness was a finding; criticising only a trend, so "tending to" |
+| 9 | F07 | closer than the other mums (a finding); the criticising/looking/talking trends are in the post caption |
 | 10 | F12 | the review's own caveat, said aloud |
-| 11 | F03, F06, F09 | expectancy + the event |
+| 11 | F03, F06, F09 | expectancy + the event, hedged "likely" (F03/F09 say "may") |
 
 ## Post caption (draft facts; POST CAPTION in plan.json)
 

@@ -13,24 +13,25 @@
     "F02",
     "F03"
    ],
-   "card": "SUGAR HIGH? NOT IN BLIND TESTS",
+   "card": "BLIND TESTS FOUND NO SUGAR HIGH",
    "ideas_note": "the myth is a belief the viewer already holds (0 new units); \"blind trials say no\" is 1"
   },
   {
    "id": "2",
-   "text": "Some kids got sugar, others a sugar-free fake. Nobody knew which.",
-   "caption": "Some kids got sugar, others a sugar-free fake. Nobody knew which.",
+   "text": "Each kid had sugar one day, a fake another. Nobody knew which.",
+   "caption": "Each kid had sugar one day, a fake another. Nobody knew which.",
    "ideas": 2,
    "role": "parts",
    "claims": [
+    "F01",
     "F02"
    ],
    "card": "KIDS, PARENTS, RESEARCHERS: BLIND"
   },
   {
    "id": "3",
-   "text": "The sugar kids acted just like the others.",
-   "caption": "The sugar kids acted just like the others.",
+   "text": "Kids acted the same on both days.",
+   "caption": "Kids acted the same on both days.",
    "ideas": 1,
    "role": "mechanism",
    "link": "L1",
@@ -61,8 +62,8 @@
   },
   {
    "id": "6",
-   "text": "In one study, some mums were told their boys had sugar.",
-   "caption": "In one study, some mums were told their boys had sugar.",
+   "text": "In one study, some mums were told sugar, others sugar-free.",
+   "caption": "In one study, some mums were told sugar, others sugar-free.",
    "ideas": 1,
    "role": "mechanism",
    "link": "L3",
@@ -70,7 +71,7 @@
     "F04",
     "F05"
    ],
-   "card": "35 BOYS, AGES 5 TO 7"
+   "card": "35 BOYS CALLED SUGAR-SENSITIVE"
   },
   {
    "id": "7",
@@ -86,8 +87,8 @@
   },
   {
    "id": "8",
-   "text": "Yet those mums rated their sons more hyper.",
-   "caption": "Yet those mums rated their sons more hyper.",
+   "text": "Yet the mums told sugar rated their sons more hyper.",
+   "caption": "Yet the mums told sugar rated their sons more hyper.",
    "ideas": 1,
    "role": "mechanism",
    "link": "L3",
@@ -98,8 +99,8 @@
   },
   {
    "id": "9",
-   "text": "And they stayed closer, tending to criticise more.",
-   "caption": "And they stayed closer, tending to criticise more.",
+   "text": "And they stayed closer than the other mums.",
+   "caption": "And they stayed closer than the other mums.",
    "ideas": 1,
    "role": "evidence",
    "claims": [
@@ -118,8 +119,8 @@
   },
   {
    "id": "11",
-   "text": "So the sugar rush is mostly the party, and what adults expect.",
-   "caption": "So the sugar rush is mostly the party, and what adults expect.",
+   "text": "So the sugar rush is likely the party, and what adults expect.",
+   "caption": "So the sugar rush is likely the party, and what adults expect.",
    "ideas": 1,
    "role": "payoff",
    "claims": [
@@ -140,7 +141,7 @@
    "kind": "mid",
    "opens": "6",
    "closes": "8",
-   "question": "If no boy had sugar, will the mums told 'sugar' still see hyper sons?"
+   "question": "If no boy had sugar, will the mums told sugar still see hyper sons?"
   }
  ]
 }

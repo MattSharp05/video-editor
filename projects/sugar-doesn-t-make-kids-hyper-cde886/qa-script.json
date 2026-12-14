@@ -31,14 +31,14 @@
    "id": "pace.rest",
    "category": "pacing",
    "status": "pass",
-   "measured": "longest stretch without a rest 5.4s (from 37.0s)",
+   "measured": "longest stretch without a rest 5.4s (from 37.4s)",
    "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
   },
   {
    "id": "pace.loop",
    "category": "pacing",
    "status": "pass",
-   "measured": "payoff (line 11) starts at 37.0s = 87%",
+   "measured": "payoff (line 11) starts at 37.4s = 87%",
    "threshold": "after 60%, ideally the final 30%"
   },
   {
@@ -52,7 +52,7 @@
    "id": "timing.total",
    "category": "timing",
    "status": "pass",
-   "measured": "estimated length 42.5s",
+   "measured": "estimated length 42.8s",
    "threshold": "40 s ± 15%"
   },
   {
@@ -129,7 +129,7 @@
    "id": "facts.claims",
    "category": "facts",
    "status": "pass",
-   "measured": "4 numbers, 0 problems",
+   "measured": "2 numbers, 0 problems",
    "threshold": "every spoken, caption and card number is in a cited, approved claim's claim or quote"
   },
   {
@@ -157,14 +157,14 @@
    "id": "plan.budget",
    "category": "script",
    "status": "pass",
-   "measured": "102 spoken words of 107 budgeted (95%)",
+   "measured": "103 spoken words of 107 budgeted (96%)",
    "threshold": "≤ 110% of the budget (fail over 130%)"
   },
   {
    "id": "script.readingLevel",
    "category": "script",
    "status": "pass",
-   "measured": "grade 2.9, 103 words, 7.9 words/sentence",
+   "measured": "grade 2.8, 104 words, 8.0 words/sentence",
    "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)"
   },
   {

@@ -32,3 +32,9 @@ approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. 
   lexicon.json, pace.json, script.md. qa.py --stage script 26 pass / 0 warn / 0 fail; check_script.py clean.
   research.json: F01/F04 claim wordings lost their years (not in the quotes; qa facts.research), F11 added to
   excluded (CUT in plan.json).
+- 2026-12-14 script review round 1 (review-script.r1.json): fixed 2 blocking (lines 2-3 now within-subject: each kid
+  had sugar one day, a fake another; "Kids acted the same on both days"), 2 major (line 6 names both groups, told
+  sugar / told sugar-free, never "half"; payoff hedged "likely"), minors (line 9 "closer than the other mums"; hook
+  card "BLIND TESTS FOUND NO SUGAR HIGH"; "sugar-sensitive" on the line 6 card). Fresh judge's pick H1 x V1 kept;
+  H2 rewritten ("rated", not "turn hyper"). 103 words, ~38 s speech. qa.py 26 pass / 0 warn / 0 fail;
+  check_script.py hooks + script 0 flags.
