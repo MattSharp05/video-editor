@@ -12,7 +12,7 @@ for r in "$@"; do f=out/part_$r.mp4; [ -s $f ] && continue
 python3 - "$master" "$out" "$@" <<'PY'
 import subprocess, sys
 master, out, ranges = sys.argv[1], sys.argv[2], [tuple(map(int, r.split('-'))) for r in sys.argv[3:]]
-cnt = lambda p: int(subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames','-of','csv=p=0',p],capture_output=True,text=True).stdout)
+cnt = lambda p: int(subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().strip(','))
 n = cnt(master); ins, fc, segs, cur = ['-i', master], [], [], 0
 for k, (a, b) in enumerate(sorted(ranges)):
     if a > cur: fc.append(f'[0:v]trim=start_frame={cur}:end_frame={a},setpts=PTS-STARTPTS[o{k}]'); segs.append(f'[o{k}]')

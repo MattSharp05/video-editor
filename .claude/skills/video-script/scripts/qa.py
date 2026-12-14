@@ -400,7 +400,9 @@ def check_captions(rep, W, caps):
         return
     late = []
     for c in caps:
-        first = (words(c.get("text", "")) or [""])[0]
+        # the line's first three words, not its first word alone: a common first word ("the", "Hans") said just
+        # before the line matched the earlier one and read as late (the-horse-that-did-math, 2026-12-14)
+        first = " ".join(words(c.get("text", ""))[:3])
         w = word_at(W, first, c["in"] - 1.5) if first else None
         if w is not None and c["in"] > w + 0.02:
             late.append(f"\"{c['text'][:30]}\" {c['in'] - w:+.2f}s late")
