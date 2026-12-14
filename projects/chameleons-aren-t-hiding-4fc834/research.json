@@ -1,0 +1,275 @@
+{
+ "topic": "Why chameleons change color: signals (and warmth), not background matching; how panther chameleons do it with crystals",
+ "researched": "script-stage subagent, 2026-12-14. No Agent tool in this subagent, so no separate researcher subagent could be spawned: the session researched itself and quote-checked every row at its source (WebFetch of PMC full texts and the press article; quotes copied verbatim, in fragments where the fetch tool capped quote length, joined with '...' where words were skipped). Nature's own page redirected to a login; the same article was read at PubMed Central.",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "Why did chameleons' color change evolve: camouflage or signaling?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "When does a panther chameleon change color, and who sees it?",
+   "answer": [
+    "F09",
+    "F05"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How does the skin change color (the cells and the crystals)?",
+   "answer": [
+    "F04",
+    "F06",
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Which way does the spacing change when the chameleon is excited, and which way does the color move? (block: 'crystals shrink' or 'pigment spreads' stories)",
+   "answer": [
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "Do chameleons use color for camouflage at all? (block: overclaiming 'never camouflage')",
+   "answer": [
+    "F11",
+    "F13",
+    "F14"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Does color change help with temperature?",
+   "answer": [
+    "F12",
+    "F10"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Can a chameleon match any background, as in films and viral videos?",
+   "answer": "not found (no source supports it; see misconceptions and excluded)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "In dwarf chameleons, the ability to change color evolved for social signaling, not, as popularly believed, camouflage.",
+   "quote": "Overall, our results suggest that the evolution of the ability to exhibit striking changes in colour evolved as a strategy to facilitate social signalling and not, as popularly believed, camouflage.",
+   "source": "Stuart-Fox D, Moussalli A. 'Selection for social signalling drives the evolution of chameleon colour change'. PLoS Biology 6(1): e25 (2008), Author Summary. https://pmc.ncbi.nlm.nih.gov/articles/PMC2214820/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "one genus (southern African dwarf chameleons, Bradypodion, 21 lineages); 'striking changes' only; the script generalizes with 'mostly' and says color also helps hide (F11)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Across dwarf chameleon species, a bigger capacity for color change goes with more conspicuous signals in male contests and courtship.",
+   "quote": "Here we show that evolutionary shifts in capacity for colour change in southern African dwarf chameleons (Bradypodion spp.) are associated with increasingly conspicuous signals used in male contests and courtship",
+   "source": "Stuart-Fox & Moussalli 2008, PLoS Biology 6(1): e25, abstract. https://pmc.ncbi.nlm.nih.gov/articles/PMC2214820/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "a comparison across species (an association), dwarf chameleons only; say 'across dwarf chameleon species'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "The study found no evidence that color change evolved for camouflage (crypsis).",
+   "quote": "We found no evidence for the crypsis hypothesis",
+   "source": "Stuart-Fox & Moussalli 2008, PLoS Biology 6(1): e25. https://pmc.ncbi.nlm.nih.gov/articles/PMC2214820/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "about the evolution of the capacity to change, in dwarf chameleons; not 'color never hides them' (F11)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Panther chameleons shift color by actively tuning a lattice of tiny guanine crystals inside skin cells called iridophores.",
+   "quote": "Here, combining microscopy, photometric videography and photonic band-gap modelling, we show that chameleons shift colour through active tuning of a lattice of guanine nanocrystals within a superficial thick layer of dermal iridophores.",
+   "source": "Teyssier J, Saenko SV, van der Marel D, Milinkovitch MC. 'Photonic crystals cause active colour change in chameleons'. Nature Communications 6: 6368 (2015), abstract. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/ (University of Geneva)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "panther chameleons (Furcifer pardalis); other dark pigment cells also play a part",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "That upper crystal layer is fully developed only in adult males.",
+   "quote": "The upper layer is fully developed only in the skin of adult males",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the flare shown is a male's; the script says 'male'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "In excited skin the guanine crystals sit farther apart: at rest the spacing is on average 30% smaller.",
+   "quote": "the distance among guanine crystals is on average 30% smaller in the resting than in the excited skin",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "30% smaller at rest is not 'grows by a third' in reverse (it grows ~43%); the script says 'spread apart' with no number",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "Wider spacing shifts the reflected light from short blue wavelengths toward long red ones, so green skin turns yellow or orange.",
+   "quote": "shift their selective reflectivity from short (blue) to long (red or infrared) wavelengths ... causing the corresponding shift from green to yellow/orange skin",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'redder light' = longer wavelengths; the skin goes yellow/orange, not red, in this transition",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "The green resting skin also holds yellow pigment cells (xanthophores).",
+   "quote": "As in other lizards, the green background skin of panther chameleons contains chromatophores with yellow pigments (xanthophores, Supplementary Fig. 1a).",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368, Results. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the paper doesn't spell out 'blue + yellow = green' in one sentence; don't say it aloud",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "The color change happens in social encounters: when a male meets a male rival or a possibly receptive female.",
+   "quote": "during social interactions such as male contests or courtship ... when encountering a male competitor or a potentially receptive female",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the rival case is one of two triggers named",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "A deeper layer of iridophores with larger crystals reflects much of the sunlight, especially near-infrared, which may help protect against heat.",
+   "quote": "In addition, we show that a deeper population of iridophores with larger crystals reflects a substantial proportion of sunlight especially in the near-infrared range ... potentially providing passive thermal protection",
+   "source": "Teyssier et al. 2015, Nature Communications 6: 6368, abstract. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'potentially': a proposed role, not measured",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "Color change also serves camouflage in chameleons: one dwarf chameleon matches its background more closely when a bird threatens than a snake.",
+   "quote": "Colour change clearly serves a camouflage function in chameleons ... closer background colour matching in response to a bird than snake predator",
+   "source": "Stuart-Fox D, Moussalli A. 'Camouflage, communication and thermoregulation: lessons from colour changing organisms'. Phil. Trans. R. Soc. B 364: 463-470 (2009). https://pmc.ncbi.nlm.nih.gov/articles/PMC2674084/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the qualification: say that color change can also help them hide",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "When it is cold and sunny, chameleons darken with melanin to warm up faster.",
+   "quote": "When it's cold and the sun is up, they wash themselves with melanin to darken and thus accelerate warming",
+   "source": "Benji Jones, 'Chameleons' Craziest Color Changes Aren't for Camouflage', National Geographic, 2 Aug 2018 (reporting Michel Milinkovitch and Devi Stuart-Fox). https://www.nationalgeographic.com/animals/article/chameleon-camouflage-color-change-myth-news; general mechanism in lizards: Stuart-Fox & Moussalli 2009 ('aids heat absorption and reflection, respectively')",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "press report; Stuart-Fox calls the thermal function poorly researched; say 'can help them warm up', not a number. The primary chameleon study (Walton & Bennett 1993, Physiological Zoology 66: 270-287) could not be opened",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "Much of the blending in chameleons do doesn't need color change: their resting colors already blend in.",
+   "quote": "Much of the “blending in” chameleons do doesn’t require color change at all, Milinkovitch says.",
+   "source": "Benji Jones, National Geographic, 2 Aug 2018, quoting Michel Milinkovitch (University of Geneva). https://www.nationalgeographic.com/animals/article/chameleon-camouflage-color-change-myth-news",
+   "source_type": "press",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "an expert's statement in the press; say 'already blends in', not 'all the hiding'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "Dwarf chameleons rely mainly on background matching for camouflage.",
+   "quote": "dwarf chameleons rely primarily on background matching",
+   "source": "Stuart-Fox & Moussalli 2008, PLoS Biology 6(1): e25, Introduction. https://pmc.ncbi.nlm.nih.gov/articles/PMC2214820/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "supports 'resting colors blend in' for dwarf chameleons",
+   "verification": "primary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Chameleons change color to match whatever they're sitting on.",
+   "where_seen": "widely held (National Geographic 2018: 'Contrary to a widely held belief... these enigmatic lizards cannot transform the color of their skin to match any background'); PLoS Biology 2008 Author Summary: 'as popularly believed, camouflage'",
+   "verdict": "mostly false: the striking changes are social signals (F01, F02, F09); color can still help hiding (F11) and the resting color already blends in (F13)"
+  },
+  {
+   "belief": "A chameleon can turn any color, like the plaid or the movie chameleon.",
+   "where_seen": "films (Tangled's Pascal) and fake viral videos ('completely fake', Milinkovitch in National Geographic 2018)",
+   "verdict": "false; not used in the video (one myth line only)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Chameleons never use color for camouflage",
+   "reason": "false: color change clearly serves camouflage too (F11); the script says 'mostly' and the limit line says it can help them hide"
+  },
+  {
+   "item": "Major et al. 2025: flap-necked chameleons change colour to match their background",
+   "reason": "seen only as a search-result summary; the paper could not be opened (access denied). Consistent with the caveat F11 already carries; not cited"
+  },
+  {
+   "item": "Walton & Bennett 1993: temperature-dependent color change in Kenyan chameleons",
+   "reason": "could not open the paper (404); only a forum excerpt seen. The warming line cites the press report (F12) instead"
+  },
+  {
+   "item": "The lattice parameter falls from 480 to 233 nm in the model",
+   "reason": "a simulation detail; too technical for the video and off the chain"
+  },
+  {
+   "item": "Pigment sacs expanding and contracting is how chameleons change color",
+   "reason": "the old textbook story; Teyssier et al. show the bright shifts come from the crystal lattice. Not said (one myth line only)"
+  },
+  {
+   "item": "Octopus or cuttlefish camouflage comparisons",
+   "reason": "planner note: avoid any repeat of the octopus-camouflage film's angle"
+  },
+  {
+   "item": "Females signal 'not receptive' by turning dark",
+   "reason": "an expert's remark in the press (National Geographic); off the chain"
+  }
+ ]
+}

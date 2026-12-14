@@ -1,0 +1,13 @@
+{
+ "round": 1,
+ "reviewer": "self-check by the script session, 2026-12-14 (NOT a fresh reviewer: no Agent tool in this subagent). The coordinator should run the fresh script reviewer (script-review.md, two rounds max) on research.json, plan.json, hooks.json and pace.json.",
+ "verdict": "pass (pending a fresh review)",
+ "promise": {"question": "If not to match the branch, why do chameleons change color?", "answer_line": "10", "quote": "So that bright flash isn't a disguise. It's a message to his rival."},
+ "chain": {"L1": "line 5 'Then a rival climbs onto his branch.'", "L2": "line 6 'The first male gets excited, and his crystals spread apart.'", "L3": "line 7 'Wider gaps reflect redder light, so his green flares yellow and orange.'"},
+ "counts": {"blocking": 0, "major": 0, "minor": 3},
+ "findings": [
+  {"line": "8", "rule": "ear", "severity": "minor", "fix": "'the best color changers' is a little vague (best at what?); acceptable at 11 words, the picture shows the brightest flashers. If a fresh reviewer flags it: 'In dwarf chameleons, big color changers have bold displays.'"},
+  {"line": "7", "rule": "picture-first", "severity": "minor", "fix": "'gaps' follows 'crystals spread apart' in line 6; the cutaway shows the gaps widening as line 6 is said, so the term has its picture first."},
+  {"line": "1", "rule": "simplification", "severity": "minor", "fix": "the slot hook alone overclaims (some chameleons do color-match, F11); kept only because line 2 says 'Mostly' at once and line 9 says color can also help them hide."}
+ ]
+}

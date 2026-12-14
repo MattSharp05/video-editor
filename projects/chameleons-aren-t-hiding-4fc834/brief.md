@@ -38,6 +38,14 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
 ## Guidance read
 - Idea step (2026-12-14, main session): `.claude/skills/broadcast-factory/SKILL.md` (all, from main); sibling
   routine project `factory/two-trains-and-a-fly-cf7f82` brief (process notes, known checker quirks).
+- Script step (2026-12-14, script subagent): `.claude/skills/broadcast-factory/SKILL.md` (s3 `script` row, s8 item 2),
+  `lab/playbook/factory-notes-script.md`, `lab/playbook/contracts.md`, `profiles/video-script.md`,
+  `.claude/skills/video-script/SKILL.md` (Script) and its references `ear-rules.md`, `hook-types.md`,
+  `hook-types.json`, `research.md`, `plan.md`, `order.md`, `structures.json`, `pacing.md`, `script-review.md`,
+  `picture-first.md`, `explainers.md`; `animated-video/styles/realistic-3d/README.md` (first part, for the visual
+  hooks); worked example `factory/two-trains-and-a-fly-cf7f82` (script-step files). No Agent tool in this subagent:
+  research (quote-checked at PMC and National Geographic), hook judge and the script review were done in the same
+  session, not by fresh subagents (`review-script.selfcheck.json`).
 
 ## Outstanding corrections
 None yet.

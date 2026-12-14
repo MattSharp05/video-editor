@@ -1,0 +1,158 @@
+{
+  "set": "explainer",
+  "slot_hook": "Chameleons don't change color to match what they're sitting on.",
+  "slot_hook_note": "H1 keeps the slot's refutation hook word for word as its first sentence. It survives the facts only with its qualification said at once: the second sentence 'Mostly, they're sending signals to each other.' (F01, F02) carries the 'mostly', and line 9 says color change can also help them hide (F11). No number in the hook.",
+  "verbal": [
+    {
+      "id": "H1",
+      "technique": "refutation",
+      "spoken": "Chameleons don't change color to match what they're sitting on. Mostly, they're sending signals to each other.",
+      "card": "NOT MATCHING THE BRANCH",
+      "facts": [
+        "In dwarf chameleons, the ability to change color evolved for social signaling, not, as popularly believed, camouflage (F01)",
+        "Across dwarf chameleon species, a bigger capacity for color change goes with more conspicuous signals in male contests and courtship (F02)"
+      ],
+      "promise": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 2,
+        "contiguity": 2
+      },
+      "note": "Honesty 2 only because the second sentence says 'mostly' right away; without it the first sentence overclaims (F11)."
+    },
+    {
+      "id": "H2",
+      "technique": "hidden-mechanism",
+      "spoken": "When a chameleon flares orange, tiny crystals in its skin spread apart.",
+      "card": "CRYSTALS IN ITS SKIN",
+      "facts": [
+        "Panther chameleons shift color by tuning a lattice of tiny guanine crystals inside iridophores (F04)",
+        "In excited skin the crystals sit farther apart (F06)",
+        "Wider spacing shifts reflection toward red, so green skin turns yellow or orange (F07)"
+      ],
+      "promise": "Wider gaps reflect redder light, so his green flares yellow and orange.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 1,
+        "contiguity": 2
+      },
+      "note": "Strong on mechanism but drops the slot's myth-buster angle (the refutation arm of the routine); the 'why' (signal) would have no hook."
+    },
+    {
+      "id": "H3",
+      "technique": "before-after",
+      "spoken": "A calm chameleon, green. A rival walks in: yellow and orange. What changed?",
+      "card": "SAME BRANCH. NEW COLORS.",
+      "facts": [
+        "The color change happens when a male meets a male rival (F09)",
+        "Green skin turns yellow or orange as the crystal spacing widens (F07)"
+      ],
+      "promise": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 2,
+        "contiguity": 2
+      },
+      "note": "Shows the demo in the hook, so lines 5-7 repeat it; names no wrong belief, so the misconception structure's myth line would need its own line."
+    }
+  ],
+  "visual": [
+    {
+      "id": "V1",
+      "approach": "subject-alive",
+      "frame0": "A calm green male panther chameleon mid-step on a mossy branch in a sunlit canopy, nearly lost against the leaves; one eye already swivelling toward camera.",
+      "moves": "Only the chameleon's slow rocking step and the eye turn; leaves still; camera push 1.05.",
+      "card_place": "upper third (y 520-700), left of the chameleon, clear of the caption band"
+    },
+    {
+      "id": "V2",
+      "approach": "visual-contradiction",
+      "frame0": "The same male on the same mossy branch, his flank already flaring from green to bright yellow and orange: the one thing in a green canopy that clearly doesn't match it.",
+      "moves": "The flare spreads head to tail along the flank over the first ~2 s; nothing else moves fast; camera push 1.05.",
+      "card_place": "upper third, centred over the branch"
+    },
+    {
+      "id": "V3",
+      "approach": "extreme-close-up",
+      "frame0": "Macro on the flank scales, a faint glinting grid under the surface, the color already sliding from green toward yellow.",
+      "moves": "The glint grid widens slightly as the color slides; pulls back to the whole animal by ~2.5 s.",
+      "card_place": "upper third"
+    }
+  ],
+  "matrix": [
+    {
+      "verbal": "H1",
+      "visual": "V1",
+      "fit": "The animal named is on screen and alive at frame 0.",
+      "risk": "A green chameleon blending into leaves seems to prove the myth while the words deny it; sound-off viewers read the opposite story."
+    },
+    {
+      "verbal": "H1",
+      "visual": "V2",
+      "fit": "Words say 'don't match what they're sitting on' while the picture shows a chameleon blazing orange on a green branch: same thing, same moment.",
+      "risk": "Shows a flare before its cause; the demo (lines 5-7) must show it again from calm, with the rival, so it reads as the explanation, not a repeat."
+    },
+    {
+      "verbal": "H1",
+      "visual": "V3",
+      "fit": "Color sliding on skin says 'change color'.",
+      "risk": "No branch and no background in frame: 'what they're sitting on' has no picture; macro unreadable for 2 s."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V1",
+      "fit": "Calm and alive.",
+      "risk": "Words say 'flares orange', picture stays green: mismatch."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V2",
+      "fit": "The flare is on screen as 'flares orange' is said.",
+      "risk": "Crystals are named but not seen; the picture stays outside the skin."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V3",
+      "fit": "The crystal grid and the color slide are the words, at the same moment.",
+      "risk": "Macro without context: the viewer may not know it is a chameleon until the pull-back."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V1",
+      "fit": "'A calm chameleon, green' is exactly frame 0.",
+      "risk": "The 'after' and the rival come 2 s later: the change lands late for a hook."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V2",
+      "fit": "The flare is the 'after'.",
+      "risk": "Picture is already 'after' while the words say 'calm, green': the picture answers before the words ask."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V3",
+      "fit": "Color sliding is the change.",
+      "risk": "No rival and no branch in frame; 'what changed' reads as a lighting trick."
+    }
+  ],
+  "selected": {
+    "verbal": "H1",
+    "visual": "V2",
+    "why": "Kept the slot's refutation hook: it survives the facts with 'mostly' in its second sentence and scores 12/12. With V2 the picture proves the words at frame 0: a chameleon blazing orange on a green branch is plainly not matching it, so sound-off viewers get the same story from the card. V1 shows the myth while denying it; H2 and H3 lose the routine's myth-buster arm.",
+    "judge": "self-judged in the script session, 2026-12-14 (no Agent tool in this subagent, so no fresh judge could be spawned): H1 x V2 (H1 12/12, H2 11/12, H3 12/12; V2 > V1 > V3). A fresh judge should confirm.",
+    "conditions": [
+      "Frame 0: the flare already under way (green at the tail, yellow-orange at the head), one point of change, no rival in frame yet",
+      "Card one line, upper third, clear of the caption band; no source line",
+      "Line 3 resets to the calm green state by the brand wipe, so the demo's flare (lines 5-7) is seen from its cause"
+    ]
+  }
+}

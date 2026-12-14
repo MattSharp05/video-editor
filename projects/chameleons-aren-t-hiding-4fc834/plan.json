@@ -1,0 +1,43 @@
+{
+ "structure": "misconception-correction-demo",
+ "structure_why": "the slot's structure, and the facts carry it: the viewer brings a specific wrong belief (color change = matching the background); the hook names it once and corrects it with 'mostly, they're signaling' (F01); the correction names the parts (a calm male, his iridophore crystals); the demonstration is the rival encounter: rival -> excitement -> crystals spread -> green flares yellow/orange, then the cross-species evidence, the fair limit (warming, hiding) and the payoff (the flash is a message, not a disguise).",
+ "objective": "After watching, the viewer can explain that a chameleon's bright color flash is mostly a signal to other chameleons, made when excitement spreads the tiny crystals in its skin apart so they reflect redder light, not a way of matching its background.",
+ "misconception": "Chameleons change color to match whatever they're sitting on.",
+ "chain": [
+  {"id": "L1", "link": "a rival male appears and the calm male gets excited (a social encounter is the trigger)", "claims": ["F09"]},
+  {"id": "L2", "link": "excited, the guanine crystals in his iridophores spread apart", "claims": ["F04", "F06"]},
+  {"id": "L3", "link": "wider spacing reflects longer, redder light, so green skin flares yellow and orange", "claims": ["F07"]}
+ ],
+ "counterfactual": [],
+ "budget": {"seconds": 38, "wpm": 160, "words": 101},
+ "facts": [
+  {"claim": "F01", "outcome": "SAY", "reason": "the correction (hook, line 2) and the payoff's general rule; caveat honoured with 'mostly'"},
+  {"claim": "F02", "outcome": "SAY", "reason": "the evidence line: across dwarf chameleon species, more color change goes with bolder displays"},
+  {"claim": "F03", "outcome": "POST CAPTION", "reason": "true, but 'no evidence for crypsis' needs its scope; the caption carries it"},
+  {"claim": "F04", "outcome": "SAY", "reason": "the parts (iridophores, tiny crystals in a grid) and link two"},
+  {"claim": "F05", "outcome": "SAY", "qualification": true, "reason": "the flare shown is a male's (the layer is fully developed only in adult males): line 3 says 'male'"},
+  {"claim": "F06", "outcome": "SAY", "reason": "link two: excited crystals sit farther apart (said without the 30% number)"},
+  {"claim": "F07", "outcome": "SAY", "reason": "link three: redder light, green to yellow/orange"},
+  {"claim": "F08", "outcome": "SHOW", "reason": "the skin cutaway shows a yellow pigment layer above the crystal grid; not said (density)"},
+  {"claim": "F09", "outcome": "SAY", "reason": "link one (the rival triggers it) and the payoff (a message to the rival)"},
+  {"claim": "F10", "outcome": "POST CAPTION", "reason": "a second, deeper crystal layer reflects near-infrared, possibly for heat: true and interesting, off the chain"},
+  {"claim": "F11", "outcome": "SAY", "qualification": true, "reason": "without it the video would imply color never helps hiding: line 9 'or hide'"},
+  {"claim": "F12", "outcome": "SAY", "qualification": true, "reason": "the brief's second function (temperature); line 9 'warm up'. Press source: worded softly ('can also help')"},
+  {"claim": "F13", "outcome": "SAY", "qualification": true, "reason": "fairness to the old belief: chameleons do blend in, by their resting color (line 3)"},
+  {"claim": "F14", "outcome": "SAY", "reason": "supports line 3 for dwarf chameleons; also in the post caption"}
+ ],
+ "show": [
+  "Frame 0 (hook, V2): a male panther chameleon on a mossy branch in a sunlit green canopy, flank already flaring green -> yellow/orange; the one thing in the frame that doesn't match the leaves. Card NOT MATCHING THE BRANCH.",
+  "Line 3 (brand wipe): the same male, calm and green, nearly lost against the leaves; slow push.",
+  "Line 4: cutaway into his skin (a new scene via the wipe): a yellow pigment layer on top (F08, shown), below it a neat grid of glinting crystals inside a cell; the word card TINY CRYSTALS beside the grid.",
+  "Line 5: back on the branch (wipe): a second male walks along the branch into frame.",
+  "Line 6-7: split by the wipe into the skin view: the crystal grid spreads apart; the light bouncing off it slides from blue toward orange; then the whole male flares yellow and orange on the branch.",
+  "Line 8: a row of small dwarf chameleons on twigs, the brightest displays on the biggest changers (one shared light, no numbers).",
+  "Line 9: the male cools to dark in a low morning sun (warming), then pales into the leaves (hiding).",
+  "Line 10 (payoff): the two males face off, the first fully flared; card A MESSAGE, NOT A DISGUISE."
+ ],
+ "analogies": [],
+ "post_caption": ["F03", "F10", "F14"],
+ "post_caption_note": "Caption carries: the dwarf-chameleon study (Stuart-Fox & Moussalli 2008: no evidence the ability evolved for camouflage; it tracks contest and courtship signals), the 2015 University of Geneva panther chameleon study (crystal spacing about 30% smaller at rest than when excited; a deeper crystal layer reflects near-infrared sunlight, maybe for heat), and the caveats: color change does still help some chameleons hide, the resting color does much of the blending in, the warming role is less studied, and the bright crystal layer is fully developed only in adult males.",
+ "check_question": "Why does a green chameleon turn yellow and orange when a rival shows up?"
+}

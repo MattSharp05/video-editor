@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "hook": "Chameleons don't change color to match what they're sitting on.",
+  "hook_technique": "refutation",
+  "structure": "misconception-correction-demo",
+  "visual_hook": "V2 visual-contradiction: a male panther chameleon on a mossy branch in a sunlit green canopy, its flank already flaring from green to bright yellow and orange, the one thing in frame that clearly doesn't match the leaves; the flare spreads along the body as the line is spoken. Card NOT MATCHING THE BRANCH from frame 0.",
+  "promise": "10",
+  "lines": [
+    {
+      "id": "1",
+      "text": "Chameleons don't change color to match what they're sitting on.",
+      "caption": "Chameleons don't change color to match what they're sitting on.",
+      "role": "hook",
+      "claims": [
+        "F01"
+      ]
+    },
+    {
+      "id": "2",
+      "text": "Mostly, they're sending signals to each other.",
+      "caption": "Mostly, they're sending signals to each other.",
+      "role": "hook",
+      "claims": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "3",
+      "text": "This calm male panther chameleon is green, and already blends in.",
+      "caption": "This calm male panther chameleon is green, and already blends in.",
+      "role": "parts",
+      "claims": [
+        "F05",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "4",
+      "text": "His skin cells, called iridophores, hold tiny crystals in a grid.",
+      "caption": "His skin cells, called iridophores, hold tiny crystals in a grid.",
+      "role": "parts",
+      "claims": [
+        "F04"
+      ]
+    },
+    {
+      "id": "5",
+      "text": "Then a rival climbs onto his branch.",
+      "caption": "Then a rival climbs onto his branch.",
+      "role": "mechanism",
+      "claims": [
+        "F09"
+      ]
+    },
+    {
+      "id": "6",
+      "text": "The first male gets excited, and his crystals spread apart.",
+      "caption": "The first male gets excited, and his crystals spread apart.",
+      "role": "mechanism",
+      "claims": [
+        "F06",
+        "F04"
+      ]
+    },
+    {
+      "id": "7",
+      "text": "Wider gaps reflect redder light, so his green flares yellow and orange.",
+      "caption": "Wider gaps reflect redder light, so his green flares yellow and orange.",
+      "role": "mechanism",
+      "claims": [
+        "F07"
+      ]
+    },
+    {
+      "id": "8",
+      "text": "Across dwarf chameleons, the best color changers show the boldest displays.",
+      "caption": "Across dwarf chameleons, the best color changers show the boldest displays.",
+      "role": "evidence",
+      "claims": [
+        "F02"
+      ]
+    },
+    {
+      "id": "9",
+      "text": "Changing color can also help chameleons warm up, or hide.",
+      "caption": "Changing color can also help chameleons warm up, or hide.",
+      "role": "limit",
+      "claims": [
+        "F12",
+        "F11"
+      ]
+    },
+    {
+      "id": "10",
+      "text": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "caption": "So that bright flash isn't a disguise. It's a message to his rival.",
+      "role": "payoff",
+      "claims": [
+        "F09",
+        "F01"
+      ]
+    }
+  ]
+}
