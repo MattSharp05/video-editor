@@ -1,0 +1,26 @@
+# Sugar doesn't make kids hyper
+
+Broadcast video cde886c2-1917-4f41-8ea2-c12282934349, routine "MonDec14" (slot 4, post_at 2026-12-14 09:50 UTC,
+approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. No avatar.
+
+- Genre: myth-buster. Structure: `misconception-correction-demo`. Hook technique: `refutation` (refutation arm).
+  Length target 20-45 s.
+- Idea: a 1995 JAMA meta-analysis of 16 double-blind trials (Wolraich, Wilson & White) found sugar did not change
+  children's behaviour or thinking. In a 1994 study (Hoover & Milich), mothers told their sons had sugar (they had a
+  placebo) rated them as more hyperactive and watched them more critically. The effect is in the expectation, plus
+  the parties and excitement where sugar usually shows up.
+- Hook (planner, H1): "Parents swear sugar makes kids hyper. Blind trials say no."
+- Planner's note: don't make health claims beyond behaviour (no "sugar is fine/healthy").
+- Audience: general scrollers, parents; grade-3 reading level.
+- Style: motion-graphics (flat infographic / kinetic type, SVG in Remotion). Hero assets: off (routine).
+- Voice: r3-m02 (curious explainer), credit "Voice: AI (Qwen3-TTS)".
+- Music: "Half Mystery" by Kevin MacLeod. Credit: Music: "Half Mystery" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+- References (style, graphics, animations, colours): three Instagram reels (DeW3kuNM2v5, DeZ-ddqMWFE, DgVWaOBBxmv).
+- Budget: $5 cap, nothing paid planned (no avatar).
+
+## Guidance read
+- idea: broadcast-factory SKILL.md (origin/main), lab/playbook/factory-notes-script.md, factory-notes-film.md,
+  styles/motion-graphics/README.md.
+
+## Steps
+- 2026-12-14 idea: brief written from the slot.
