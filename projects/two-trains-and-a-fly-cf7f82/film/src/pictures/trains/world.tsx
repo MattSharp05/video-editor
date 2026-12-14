@@ -16,8 +16,8 @@ import {STAGE_CAM} from '../../kit/move';
 
 export type V3 = [number, number, number];
 export const G = 0.6; // the plain's height (above the stage's own floor)
-const A: V3 = [-0.55, G, -3.6]; // u = 0: the left train's start nose
-const B: V3 = [2.45, G, -11.8]; // u = 1: the right train's start nose
+const A: V3 = [-1.3, G, 1.4]; // u = 0: the left train's start nose
+const B: V3 = [1.8, G, -7.0]; // u = 1: the right train's start nose
 export const L = Math.hypot(B[0] - A[0], B[2] - A[2]);
 const TH = Math.atan2(-(B[2] - A[2]), B[0] - A[0]); // track heading (rotation about y)
 const CT = Math.cos(TH), ST = Math.sin(TH);
@@ -98,12 +98,13 @@ const tagTexture = (text: string, px: number, ink: string, bold: boolean) => {
 };
 /** A white glass tag at a track-local point; anchor: 'above' (sits on the point), 'below' (hangs under it), 'center'. */
 export const Tag: React.FC<{text: string; at: V3; px?: number; role?: 'paper' | 'signal' | 'second'; o?: number;
-  anchor?: 'above' | 'below' | 'center'; lift?: number; scale?: number}> = ({text, at, px = 44, role = 'paper', o = 1, anchor = 'above', lift = 14, scale = 1}) => {
+  anchor?: 'above' | 'below' | 'center'; lift?: number; scale?: number; ax?: number}> = ({text, at, px = 44, role = 'paper', o = 1, anchor = 'above', lift = 14, scale = 1, ax = 0.5}) => {
   const tex = useMemo(() => tagTexture(text, px, color[role], px > 60), [text, px, role]);
   if (o <= 0.001) return null;
   const w = toWorld(...at), k = perPx(w);
   const h = tex.hpx * TAN * 2 / 1920 * scale; // sizeAttenuation off: scale is in view-height units
-  const center = anchor === 'above' ? new THREE.Vector2(0.5, -lift / tex.hpx) : anchor === 'below' ? new THREE.Vector2(0.5, 1 + lift / tex.hpx) : new THREE.Vector2(0.5, 0.5);
+  // ax: the tag's horizontal anchor (0.5 centred; 0.85 hangs it left of the point, for the ruler's far end near x 1020)
+  const center = anchor === 'above' ? new THREE.Vector2(ax, -lift / tex.hpx) : anchor === 'below' ? new THREE.Vector2(ax, 1 + lift / tex.hpx) : new THREE.Vector2(ax, 0.5);
   void k;
   return (
     <sprite position={w} scale={[h * tex.aspect, h, 1]} center={center} renderOrder={20}>

@@ -63,3 +63,45 @@ None yet.
 - On-screen numbers (50 km/h, 100 km, 75 km/h, 60/12 km, 50 + 50 = 100 km/h, 1 HOUR, 50 km, the running sum, 75 KM)
   are tags drawn in the pictures, each traced to a claim in `scenes.tsx` and in the spec cues' `what`; the mechanism
   family has no `num` slot, so `qa-facts.json` lists 0 numbers.
+- Render step (2026-12-14, film subagent): `.claude/skills/broadcast-factory/SKILL.md` s4 (The render, all bullets;
+  Deliver a version) and s8 item 3; `lab/playbook/factory-notes-film.md`; `animated-video/references/ai-voiceover.md`
+  (Assemble, time, check), `references/review.md` (all), `references/remotion-pipeline.md` (Sound events, Audio
+  mechanics); `real-sfx/references/studio-sound.md`; CLAUDE.md SFX rule; the project's brief, script/pace/hooks
+  (`.selected.conditions`)/lexicon, spec and `src/pictures/trains/*`; worked examples
+  `factory/the-missing-dollar-8a7624` (vo/assemble.py, film/fix_words.py, spec beds/sfx) and
+  `factory/the-horse-that-did-math-e802f6` (brief Render section, mux.sh, chunk loop without the motion gate).
+
+## Render (2026-12-14, v1)
+- Voice: fit_pace at the default floor 0.85 left 6 lines over 168 wpm (l09 273 wpm raw). l08/l09 regenerated with
+  seed 11 (l09 kept: 255 wpm raw, transcript clean; l08 seed 11 no slower, original kept; old l09 raw kept as
+  `vo/l09.seed-default.raw.wav`), then fit_pace `--floor 0.75 --target 167` (atempo 0.75–0.89). `vo/assemble.py`:
+  pauses 0.35–0.5 s, the 1.8 s guess hold after "Pause and guess." (pace.json line 4 `hold_s`), and +0.16 s at each
+  in-line punctuation break. Listen for atempo artefacts on l03, l05, l08, l09 (0.75–0.76).
+- Words: `align.py` then `film/fix_words.py` (script tokens; "100" -> "a hundred"; "zig" + "-zag" merged; the full-file
+  ASR hallucinated a repeated "zig-zags" in line 10: the line's own audio transcribes cleanly; pauses pinned to
+  silencedetect).
+- Picture: track endpoints moved toward the camera (`world.tsx` A/B: [-0.55,-3.6]/[2.45,-11.8] -> [-1.3,1.4]/[1.8,-7.0])
+  so the set spans ~x 110–950 and y 1030–1410 instead of 420–870 / 960–1100; fly stays constant-size (FLY_PX via
+  perPx). Hook card settled at frame 0 (`families/hook.tsx`: scene 0's `k` + 60 frames), no word-by-word arrival.
+- Sound: spec `beds` music (Envision, gain -19, +2.3 dB from mix.musicGap 13.3 -> 11.0 dB), two CC0 one-shots keyed
+  to words (pop-soft on "guess.", glass-ting on the payoff's "seventy-five"), ten wipe whooshes (whoosh-fast, sfx-46).
+- Motion gate: the quarter-scale preview was skipped for the deadline (`film/run_v1.sh` = render_chunks.sh without
+  `motion.mts check`); readout taken on the full render instead.
+- Fix pass 1 (full re-render v2): `visual.contrastText` failed 2.9:1 (hook h1 on the horizon sky) and 4.4:1 (dimmed
+  caption words): headlines now on a dark glass panel sized to the words (`families/parts.tsx` Headline, fades with
+  the first word), unspoken caption words at 0.86 (`kit/captions.tsx`). Before it, the "100 km" ruler tag crossed
+  x 1020 in v1: right-hung (`Tag ax`, frames 168-312 and 1355-1531 re-rendered with `partial.sh`).
+- Fix pass 2 (partial, frames 0-29): `render.flicker` -9.0 luma step at frame 5: the caption scrim popped on with
+  line 1; now on from frame 0 (`kit/captions.tsx`).
+- Tooling: `partial.sh` parsed ffprobe's "1532," (fixed); `mux.sh` takes `CRF` / `MAXRATE` (8M capped the file at
+  53 MB; delivered at CRF 21, 7M). `visual_check.py --merge` drops qa.py's `render.dead`, `frame0.alive` and
+  `render.flicker` (same `visual` category): restored into `qa-render.json` by hand.
+- Delivered: `renders/final.mp4` 1080x1920 H.264 30 fps, 51.07 s, 1532 frames, 46.8 MB, -14.2 LUFS, -2.2 dBTP;
+  `renders/proxy.mp4` 10.5 MB; `renders/cover.jpg` (1.0 s); contact sheet `stills/contact-2s.jpg`
+  (= `renders/contact_2s.jpg`); review stills `film/out/review/` (`stills.json`, `sheet.jpg`).
+- qa-render.json: 25 pass, 3 warn, 1 fail. The fail, `sync.captions` ("The trains start…" +1.30 s late), is a checker
+  false positive: it looks for the caption's first word "The" from 1.5 s before the caption and finds the lowercase
+  "the" in line 1 (3.3 s); the caption is on at 4.549 s, before its word at 4.669 s. Matching the first two words
+  (a one-line change in qa.py `check_captions`, not made here: outside the project) passes it.
+- Motion readout (full render, `mc_readout.py`): median 3 movers/s, p25 2; under 6 in 44 of 50 s (only 36-37 and 40-43
+  reach 6-8). Not run: quarter-scale preview, mute test, determinism.

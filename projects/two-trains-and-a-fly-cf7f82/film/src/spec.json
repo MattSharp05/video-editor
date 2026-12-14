@@ -1,6 +1,6 @@
 {
  "version": 1,
- "title": "Two trains and a fly (stand-in words)",
+ "title": "Two trains and a fly",
  "fps": 30,
  "width": 1080,
  "height": 1920,
@@ -9,7 +9,7 @@
  "target_s": 41,
  "tail_s": 1.2,
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "captions": [
   "Two trains, one [fly.]",
   "Guess how far the fly travels.",
@@ -47,7 +47,7 @@
    },
    "window": [
     0,
-    4.361
+    4.589
    ]
   },
   {
@@ -66,18 +66,18 @@
      "id": "hundred",
      "word": "hundred",
      "what": "ruler end tag lands: the start gap in km (F01)",
-     "at": 5.87
+     "at": 5.734
     },
     {
      "id": "fifty",
      "word": "fifty",
      "what": "a speed tag rides each train (F01)",
-     "at": 7.876
+     "at": 7.868
     }
    ],
    "window": [
-    4.361,
-    9.594
+    4.589,
+    9.887
    ]
   },
   {
@@ -96,18 +96,18 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the fly's speed tag rides beside it (F02)",
-     "at": 12.174
+     "at": 12.258
     },
     {
      "id": "meet",
      "word": "meet",
      "what": "the fly has turned at the right nose",
-     "at": 15.251
+     "at": 15.921
     }
    ],
    "window": [
-    9.594,
-    15.899
+    9.887,
+    16.729
    ]
   },
   {
@@ -126,13 +126,23 @@
      "id": "guess",
      "word": "guess",
      "what": "HOW FAR? pulses beside the fly",
-     "at": 17.984
+     "at": 18.786
     }
    ],
    "hold": true,
    "window": [
-    15.899,
-    18.631
+    16.729,
+    20.935
+   ],
+   "sfx": [
+    {
+     "id": "sfx-guess",
+     "src": "pop-soft.flac",
+     "word": "guess.",
+     "gain": -24,
+     "note": "the HOW FAR? tag settles for the guess (cstack-cc0, CC0)",
+     "at": 18.786
+    }
    ]
   },
   {
@@ -151,24 +161,24 @@
      "id": "sixty",
      "word": "sixty",
      "what": "leg one labelled in km (F05)",
-     "at": 20.854
+     "at": 23.381
     },
     {
      "id": "twelve",
      "word": "twelve",
      "what": "leg two labelled in km (F07)",
-     "at": 22.006
+     "at": 24.498
     },
     {
      "id": "less",
      "word": "less",
      "what": "tiny legs pile up",
-     "at": 22.8
+     "at": 25.374
     }
    ],
    "window": [
-    18.631,
-    23.447
+    20.935,
+    26.137
    ]
   },
   {
@@ -187,12 +197,12 @@
      "id": "never",
      "word": "never",
      "what": "legs shrink toward the meeting point (F07)",
-     "at": 25.393
+     "at": 27.749
     }
    ],
    "window": [
-    23.447,
-    26.247
+    26.137,
+    29.263
    ]
   },
   {
@@ -211,12 +221,12 @@
      "id": "gap",
      "word": "gap",
      "what": "the gap between the noses lights up",
-     "at": 28.113
+     "at": 31.227
     }
    ],
    "window": [
-    26.247,
-    28.76
+    29.263,
+    32.213
    ]
   },
   {
@@ -236,18 +246,18 @@
      "word": "fifty",
      "what": "speed tags on both trains (F01)",
      "nth": 1,
-     "at": 30.269
+     "at": 33.71
     },
     {
      "id": "hundred",
      "word": "hundred",
      "what": "closing speed tag (F03)",
-     "at": 31.697
+     "at": 35.293
     }
    ],
    "window": [
-    28.76,
-    33.416
+    32.213,
+    37.168
    ]
   },
   {
@@ -266,12 +276,12 @@
      "id": "hour",
      "word": "hour",
      "what": "the clock lands on one hour; trains meet at the halfway mark (F03, F09)",
-     "at": 35.996
+     "at": 39.71
     }
    ],
    "window": [
-    33.416,
-    36.643
+    37.168,
+    40.454
    ]
   },
   {
@@ -290,12 +300,12 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the fly's speed tag (F02)",
-     "at": 40.017
+     "at": 42.883
     }
    ],
    "window": [
-    36.643,
-    41.379
+    40.454,
+    45.318
    ]
   },
   {
@@ -314,13 +324,32 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the straightened trail ends at the answer (F04); running sum (F08)",
-     "at": 42.887
+     "at": 46.147
     }
    ],
    "window": [
-    41.379,
-    46.396
+    45.318,
+    51.08
+   ],
+   "sfx": [
+    {
+     "id": "sfx-answer",
+     "src": "glass-ting.flac",
+     "word": "seventy-five",
+     "gain": -24,
+     "note": "75 KM lands (cstack-cc0, CC0)",
+     "at": 46.147
+    }
    ]
+  }
+ ],
+ "beds": [
+  {
+   "id": "music",
+   "src": "public/music/envision.mp3",
+   "music": true,
+   "gain": -19,
+   "note": "\"Envision\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption"
   }
  ]
 }

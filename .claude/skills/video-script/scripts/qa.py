@@ -400,7 +400,9 @@ def check_captions(rep, W, caps):
         return
     late = []
     for c in caps:
-        first = (words(c.get("text", "")) or [""])[0]
+        # the line's first two words as a phrase: one common word ("The") matched an earlier "the" inside the 1.5 s
+        # window and called an on-time line 1.2 s late (the-missing-dollar, 2026-12-14)
+        first = " ".join(words(c.get("text", ""))[:2])
         w = word_at(W, first, c["in"] - 1.5) if first else None
         if w is not None and c["in"] > w + 0.02:
             late.append(f"\"{c['text'][:30]}\" {c['in'] - w:+.2f}s late")

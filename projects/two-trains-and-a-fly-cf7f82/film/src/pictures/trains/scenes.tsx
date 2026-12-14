@@ -52,7 +52,7 @@ const Setup: React.FC<PictureProps> = (pp) => {
     <group>
       <World tau={tau} fr={frameOf(pp)} ruler={r} />
       <Tag text="0" at={rulerAt(0)} anchor="below" o={r} px={38} />
-      <Tag text="100 km" at={rulerAt(1)} anchor="below" o={hu} px={40} />
+      <Tag text="100 km" at={rulerAt(1)} anchor="below" o={hu} px={40} ax={0.85} />
       <Tag text="50 km/h" at={[leftNose(tau) * L - 0.7, 0.5, 0]} o={fi} px={40} />
       <Tag text="50 km/h" at={[rightNose(tau) * L + 0.7, 0.5, 0]} o={fi} px={40} />
     </group>
@@ -169,7 +169,7 @@ const Payoff: React.FC<PictureProps> = (pp) => {
     <group>
       <World tau={1} fr={frameOf(pp)} ruler={1} flat={flat} showFly={false} />
       <Tag text="0" at={rulerAt(0)} anchor="below" px={38} />
-      <Tag text="100 km" at={rulerAt(1)} anchor="below" px={38} />
+      <Tag text="100 km" at={rulerAt(1)} anchor="below" px={38} ax={0.85} />
       {n > 0 && <Tag text={SUMS[n - 1]} at={[0.3 * L, 1.55, 0.3]} px={42} role="paper" />}
       <Tag text="75 KM" at={[0.42 * L, 0.9, 0.3]} anchor="above" lift={0} px={84} role="signal" o={after(0, 0.3, sv)} scale={1 + 0.1 * Math.sin(Math.PI * Math.min(1, Math.max(0, sv / 0.4)))} />
     </group>
