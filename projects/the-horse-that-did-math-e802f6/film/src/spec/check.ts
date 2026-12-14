@@ -279,7 +279,7 @@ export const buildFacts = (spec: Spec, words: Word[], opts: {whoosh: string; who
   const sensitive = tl.scenes.filter((s) => spec.scenes[s.i].sensitive).map((s) => [s.s, s.e]);
   const qaFacts = {
     _doc: 'Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).',
-    fps, total_s: r3(tl.total_s), cuts: tl.cuts.map(r3), numbers, labels, keyed, key_words, captions, sensitive, holds,
+    fps, total_s: r3(tl.total_s), cuts: [...tl.cuts, ...spec.scenes.flatMap((s) => (s.cues ?? []).filter((c) => c.cut).map((c) => c.at!))].sort((a, b) => a - b).map(r3), numbers, labels, keyed, key_words, captions, sensitive, holds,
     kind: spec.kind ?? 'explainer', draft: spec.draft ?? true,
     scenes: tl.scenes.map((s) => ({id: s.id, family: s.family, window: [s.s, s.e]})),
     wipes: tl.cuts.map((c) => ({at: r3(c), frames: WIPE_FRAMES})),

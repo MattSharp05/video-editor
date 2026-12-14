@@ -219,7 +219,7 @@ export const Horse: React.FC<{p: V3; ry?: number; tap: number; nod?: number; tur
       {glow > 0.01 && (
         <mesh position={[0.95, 0.04, 0.2]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.08, 0.08 + 0.3 * glow, 32]} />
-          <meshBasicMaterial color={glowColor ?? color.signal} transparent opacity={0.9 * (1 - glow * 0.7)} toneMapped={false} depthWrite={false} />
+          <meshBasicMaterial color={glowColor ?? color.signal} transparent opacity={0.9 * Math.min(1, glow * 5) * (1 - glow * 0.7)} toneMapped={false} depthWrite={false} />
         </mesh>
       )}
     </group>

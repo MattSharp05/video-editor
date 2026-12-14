@@ -191,12 +191,12 @@ const Lean: React.FC<PictureProps> = (pp) => {
 const Lift: React.FC<PictureProps> = (pp) => {
   const {t} = pp; const c = useCue(pp);
   const stopAt = c('stopped');
-  const tp = stopAt < -0.1 ? tapping(t, 0.55) : {lift: Math.max(0, tapping(t + stopAt, 0.55).lift * (1 - after(stopAt + 0.1, 0.3))), glow: 0, n: 0};
+  const tp = stopAt < -0.1 ? tapping(t, 0.55) : {lift: Math.max(0, tapping(t + stopAt, 0.55).lift * (1 - after(stopAt + 0.1, 0.3))), glow: tapping(t + stopAt, 0.55).glow * (1 - after(stopAt + 0.1, 0.3)), n: 0};
   const up = after(c('lifted'), 0.35);
   const trace = up * (1 - after(c('lifted') - 1.4, 1.2));
   const hoofShot = c('hans') >= 0;
   const eye = eyeOf(QP, R, 0.2, 0);
-  const at = hoofShot ? frameOn([-0.95 + FOOT + 0.1, 0.35, HOOF[2]], 2.5, 0.6)
+  const at = hoofShot ? frameOn([-0.95 + FOOT + 0.1, 0.45, HOOF[2]], 3.6, 0.6)
     : frameOn([eye[0] - 0.12, eye[1] + 0.02, eye[2]], 2.0 - 0.35 * smooth(t / 3), 0.6);
   near('head', at, hoofShot ? [-0.95 + HOOF[0], 0.3, HOOF[2]] : eye, 0.3);
   return (
@@ -242,9 +242,9 @@ const Blinders: React.FC<PictureProps> = (pp) => {
   const {t} = pp; const c = useCue(pp);
   const tp = tapping(t, 0.55);
   const strain = after(c('hid'), 0.5) * (0.3 + 0.22 * Math.sin(t * 2.6));
-  const hoofShot = c('failed') >= -0.15;
+  const hoofShot = c('failed') >= 0;
   const hp: V3 = [-0.3, 0, 0];
-  const at = hoofShot ? frameOn([hp[0] + FOOT + 0.1, 0.35, HOOF[2]], 2.5, 0.6)
+  const at = hoofShot ? frameOn([hp[0] + FOOT + 0.1, 0.45, HOOF[2]], 3.6, 0.6)
     : frameOn(add3(hp, HEAD), 3.8 - 0.5 * smooth(t / 2.6), 0.6, 0.45);
   near('head', at, hoofShot ? [hp[0] + HOOF[0], 0.3, HOOF[2]] : add3(hp, HEAD), 0.45);
   return (
@@ -267,7 +267,7 @@ const Reading: React.FC<PictureProps> = (pp) => {
   const {t} = pp; const c = useCue(pp);
   const lift = 0.14 * (0.5 + 0.5 * Math.sin(t * 2.6));
   const k = after(c('reading') - 0.1, 0.7);
-  const eyeShot = c('reading') >= -0.05;
+  const eyeShot = c('reading') >= 0;
   const hp: V3 = [-0.95, 0, 0];
   const qp: V3 = [1.45, 0, 0.35], eye = eyeOf(qp, R, 0.12, lift);
   const horseEye: V3 = [hp[0] + 1.5, 2.06, 0.14];

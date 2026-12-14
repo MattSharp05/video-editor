@@ -1,8 +1,8 @@
 {
  "stage": "render",
  "summary": {
-  "pass": 24,
-  "warn": 5,
+  "pass": 23,
+  "warn": 6,
   "fail": 0
  },
  "checks": [
@@ -81,22 +81,23 @@
   {
    "id": "timing.boundaries",
    "category": "timing",
-   "status": "pass",
-   "measured": "10 cuts (qa-facts.json)",
-   "threshold": "on a sentence boundary or a pause, never inside a word"
+   "status": "warn",
+   "measured": "15 cuts (qa-facts.json)",
+   "threshold": "on a sentence boundary or a pause, never inside a word",
+   "note": "40.7s mid-clause"
   },
   {
    "id": "timing.minScene",
    "category": "timing",
    "status": "pass",
-   "measured": "shortest shot 3.06s",
+   "measured": "shortest shot 1.30s",
    "threshold": "≥ 1.0 s"
   },
   {
    "id": "sync.keyedEvents",
    "category": "sync",
    "status": "pass",
-   "measured": "13 keyed events, worst +0 frames",
+   "measured": "16 keyed events, worst +0 frames",
    "threshold": "±3 frames of the word"
   },
   {
@@ -138,7 +139,7 @@
    "id": "sound.keyWords",
    "category": "sound",
    "status": "pass",
-   "measured": "10 one-shots vs 13 key words, 0 on a key word",
+   "measured": "10 one-shots vs 16 key words, 0 on a key word",
    "threshold": "no one-shot onset inside a key spoken word (± 2 frames)"
   },
   {
@@ -152,14 +153,14 @@
    "id": "frame0.alive",
    "category": "visual",
    "status": "pass",
-   "measured": "frame 0 luma mean 56.0, std 41.0; frame 0→6 Δ 1.36",
+   "measured": "frame 0 luma mean 50.0, std 39.5; frame 0→6 Δ 2.00",
    "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
   },
   {
    "id": "render.flicker",
    "category": "visual",
    "status": "pass",
-   "measured": "32 luma step(s) > 3.0 over 1459 frames, 0 away from a cut",
+   "measured": "38 luma step(s) > 3.0 over 1459 frames, 0 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)"
   },
   {
@@ -181,7 +182,7 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "23 stills, worst 5.9:1 at 19.67s",
+   "measured": "23 stills, worst 6.0:1 at 19.67s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
@@ -209,7 +210,7 @@
    "id": "visual.flashing",
    "category": "visual",
    "status": "pass",
-   "measured": "most 0 flash(es) in a second",
+   "measured": "most 1 flash(es) in a second at 13.8s",
    "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]

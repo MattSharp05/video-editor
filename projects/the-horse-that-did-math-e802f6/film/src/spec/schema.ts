@@ -84,7 +84,8 @@ const sceneBase = {
   camera: z.enum(CAMERA_MOVES).default('push'),
   sensitive: z.boolean().optional(), // injury, grief, a medical moment: no sound effects
   hold: z.boolean().optional(),      // the picture is meant to stand still here (qa-facts `holds`: render.dead skips it)
-  cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), ...anchor})).optional(),
+  // cut: the picture hard-cuts to another shot on this cue (the-horse-that-did-math redo, 2026-12-14): qa-facts lists it as a cut
+  cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), cut: z.boolean().optional(), ...anchor})).optional(),
   sfx: z.array(z.strictObject({id: z.string().min(1), src: z.string().min(1), note: z.string().optional(),
     gain: z.number().optional(), ...anchor})).optional(),
 };

@@ -137,13 +137,15 @@
      "id": "failed",
      "word": "failed",
      "what": "cut close to the hoof: the taps run on, red",
-     "at": 19.12
+     "at": 19.12,
+     "cut": true
     },
     {
      "id": "so",
      "word": "So",
      "what": "back out to the people",
-     "at": 20.42
+     "at": 20.42,
+     "cut": true
     },
     {
      "id": "person",
@@ -215,7 +217,8 @@
      "id": "hans",
      "word": "Hans",
      "what": "cut close to the hoof",
-     "at": 30
+     "at": 30,
+     "cut": true
     },
     {
      "id": "stopped",
@@ -267,7 +270,8 @@
      "id": "failed",
      "word": "failed",
      "what": "the taps run on, red",
-     "at": 37.24
+     "at": 37.24,
+     "cut": true
     }
    ],
    "window": [
@@ -291,7 +295,8 @@
      "id": "reading",
      "word": "reading",
      "what": "the cue line runs to his eye",
-     "at": 40.7
+     "at": 40.7,
+     "cut": true
     }
    ],
    "window": [
