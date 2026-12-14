@@ -126,7 +126,7 @@ const puffTexture = (seed: string) => {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 };
-export const Puffs: React.FC<{t: number; n?: number; o?: number}> = ({t, n = 10, o = 1}) => {
+export const Puffs: React.FC<{t: number; n?: number; o?: number; dir?: number}> = ({t, n = 10, o = 1, dir = 1}) => {
   const tex = useMemo(() => [0, 1, 2].map((i) => puffTexture(`puff${i}`)), []);
   const list = useMemo(() => Array.from({length: n}, (_, i) => ({
     x: (random(`px${i}`) - 0.5) * 9, z: 5 - random(`pz${i}`) * 20, y0: random(`py${i}`) * 7, s: 1.4 + random(`ps${i}`) * 2.6, k: i % 3,
@@ -134,7 +134,7 @@ export const Puffs: React.FC<{t: number; n?: number; o?: number}> = ({t, n = 10,
   return (
     <group>
       {list.map((q, i) => {
-        const y = ((q.y0 - t * 0.55) % 7 + 7) % 7 - 0.8; // falls ~0.55 units/s: the plane climbs past
+        const y = ((q.y0 - dir * t * 0.55) % 7 + 7) % 7 - 0.8; // falls ~0.55 units/s: the plane climbs past
         const fade = smooth(y / 1.2) * smooth((6.2 - y) / 1.2);
         return (
           <sprite key={i} position={[q.x - t * 0.12, y, q.z]} scale={[q.s * 1.6, q.s, 1]}>
@@ -475,8 +475,8 @@ export const Ossicles: React.FC<{bulge: number}> = ({bulge}) => {
 const TUBE = new THREE.CatmullRomCurve3(ANAT.tube.map(([x, y]) => new THREE.Vector3(...L3(x, y, -0.07))));
 const tubeNormal = (u: number) => { const t = TUBE.getTangentAt(u); return new THREE.Vector3(-t.y, t.x, 0).normalize(); };
 /** The Eustachian tube's soft walls: two lips that meet (closed, `open` 0) or part (open 1) to show a lumen. */
-export const TubeWalls: React.FC<{open: number; strain?: number}> = ({open, strain = 0}) => {
-  const hw = 34 * UPX, r = 0.55 * hw;
+export const TubeWalls: React.FC<{open: number; strain?: number; glow?: number; swollen?: number}> = ({open, strain = 0, glow = 0, swollen = 0}) => {
+  const hw = 34 * UPX, sw = Math.round(swollen * 30) / 30, r = 0.55 * hw * (1 + 0.35 * sw);
   const q = Math.round(open * 60) / 60;
   const geos = useMemo(() => [1, -1].map((side) => {
     const pts: THREE.Vector3[] = [];
@@ -489,8 +489,15 @@ export const TubeWalls: React.FC<{open: number; strain?: number}> = ({open, stra
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 12, false);
   }), [q, hw, r]);
   const m = useMemo(() => new THREE.MeshStandardMaterial({color: mix(color.muted, color.problem, 0.35), roughness: 0.4, metalness: 0, emissive: C(color.problem), emissiveIntensity: 0}), []);
-  m.emissiveIntensity = 0.25 * strain;
-  return <group>{geos.map((g, i) => <mesh key={i} geometry={g} material={m} />)}</group>;
+  // the tube as the lead: a warm-white glow along its walls (a light, not the amber air)
+  const lit = C(color.problem).lerp(C(color.paper), clamp01(glow / Math.max(1e-3, glow + strain + swollen)));
+  m.emissive.copy(lit); m.emissiveIntensity = 0.25 * Math.max(strain, swollen) + 0.55 * glow;
+  return (
+    <group>
+      {geos.map((g, i) => <mesh key={i} geometry={g} material={m} />)}
+      {glow > 0.01 && <pointLight position={tubePoint(0.5)} intensity={1.2 * glow} distance={0.8} decay={1.5} color={color.paper} />}
+    </group>
+  );
 };
 export const tubePoint = (u: number, jitter = 0): V3 => {
   const c = TUBE.getPointAt(clamp01(u)), n = tubeNormal(clamp01(u)).multiplyScalar(jitter);
@@ -524,7 +531,7 @@ const PTS = {cavity: sample(CAVITY, 70, 'cav'), canal: sample(CANAL, 34, 'can'),
  *  out 0..1: how dense the outside air is (cabin pressure); push 0..1: it crowds toward the drum
  *  flow -1..1: air streaming through the tube (+ down to the throat, - up into the ear), its phase from t
  */
-export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number}> = ({t, swell = 0, ear = 1, out = 0.6, push = 0, flow = 0, flowO = 0}) => {
+export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number; drift?: number; knock?: number; lit?: number}> = ({t, swell = 0, ear = 1, out = 0.6, push = 0, flow = 0, flowO = 0, drift = 0, knock = 0, lit = 0}) => {
   const geoA = useMemo(() => new THREE.BufferGeometry(), []), geoB = useMemo(() => new THREE.BufferGeometry(), []);
   const amber = C(color.signal), blue = C(color.second);
   const pa: number[] = [], ca: number[] = [], pb: number[] = [], cb: number[] = [];
@@ -536,6 +543,10 @@ export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: numbe
     let X = x + j * Math.sin(t * (2 + 3 * k) * sp + i), Y = y + j * Math.cos(t * (1.6 + 2.5 * k) * sp + i * 2.1);
     X -= swell * 14 * clamp01((600 - x) / 150); // crowd toward the drum as it swells
     X = Math.max(ANAT.drum.x + 10 - swell * 30, X);
+    if (drift > 0) { // drift toward the tube's mouth (each particle its own share; none enters the tube)
+      const [mx, my] = ANAT.tube[0], f = drift * (0.25 + 0.45 * k);
+      X += (mx - 14 - X) * f; Y += (my - 20 - Y) * f;
+    }
     add(pa, ca, amber, L3(X, Y, -0.04 - k * (D - 0.1)), a * (0.75 + 0.25 * swell));
     void cx; void cy;
   });
@@ -547,6 +558,12 @@ export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: numbe
     if (canal) X = Math.min(ANAT.drum.x - 8 + push * 30, X + push * 60 * clamp01(x / 430));
     add(pb, cb, blue, L3(X, Y, canal ? -0.05 - k * (D - 0.12) : 0.1 + k * 0.3), a * 0.8);
   });
+  // air from the throat bumping against the shut tube (it can't get back up)
+  if (knock > 0.01) for (let i = 0; i < 10; i++) {
+    const u = 1 - 0.16 * Math.abs(Math.sin(t * (1.6 + 0.2 * i) + i * 1.9));
+    const v = tubePoint(u, Math.sin(i * 2.1) * 10 * UPX);
+    add(pa, ca, amber, [v[0], v[1], -0.08 - (i % 3) * 0.05], knock * 0.9);
+  }
   // the stream through the tube
   if (flowO > 0.01 && flow !== 0) for (let i = 0; i < 22; i++) {
     const ph = ((t * 0.9 * Math.abs(flow) + i / 22) % 1);
@@ -556,7 +573,7 @@ export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: numbe
   }
   geoA.setAttribute('position', new THREE.Float32BufferAttribute(pa, 3)); geoA.setAttribute('color', new THREE.Float32BufferAttribute(ca, 3));
   geoB.setAttribute('position', new THREE.Float32BufferAttribute(pb, 3)); geoB.setAttribute('color', new THREE.Float32BufferAttribute(cb, 3));
-  const glow = 0.6 + 1.6 * swell;
+  const glow = 0.6 + 1.6 * swell + 1.2 * lit;
   return (
     <group>
       <points geometry={geoA}><pointsMaterial map={halo()} vertexColors size={(0.05 + 0.03 * swell)} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></points>

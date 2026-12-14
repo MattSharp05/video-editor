@@ -1,7 +1,8 @@
 // The pictures of "Why your ears pop on planes", one per beat. Two sets from world.tsx: the SKY (an airliner
 // climbing above a dusk cloud sea) and the EAR (a section through the side of the head). Each picture runs from its
 // own scene clock and its spec cues (words), so a new voice re-times it; a cue the spec doesn't give falls back to a
-// fraction of the scene. Colour meanings: amber = the air behind the eardrum; blue = outside / cabin air; red = strain.
+// fraction of the scene. Colour meanings: amber = the air behind the eardrum; blue = outside / cabin air; red = strain;
+// warm white on the tube = the tube as the lead (hook, parts).
 import React from 'react';
 import {STAGE_CAM, assertCameraClear} from '../../kit/move';
 import type {Picture, PictureProps} from '../index';
@@ -21,36 +22,38 @@ const clearSky = () => assertCameraClear('push', STAGE_CAM, [{name: 'airliner', 
 const clearEar = () => assertCameraClear('push', STAGE_CAM, [{name: 'head section', center: SLAB_POS, radius: 1.2}]);
 
 // ───────── SKY
-const Plane: React.FC<{t: number; at: V3; s: number; windows?: number}> = ({t, at, s, windows}) => (
+const Plane: React.FC<{t: number; at: V3; s: number; windows?: number; pitch?: number}> = ({t, at, s, windows, pitch = 0.27}) => (
   <group position={[at[0], at[1] + 0.04 * Math.sin(t * 1.3), at[2]]} rotation={[0, -0.3, 0]} scale={s}>
-    <group rotation={[0, 0, 0.27 + 0.015 * Math.sin(t * 0.9)]}>{/* climbing nose-up */}
+    <group rotation={[0, 0, pitch + 0.015 * Math.sin(t * 0.9)]}>{/* climbing nose-up (descending: negative) */}
       <group rotation={[0.42 + 0.03 * Math.sin(t * 0.7), 0, 0]}>{/* a slight bank */}
         <Airliner t={t} windows={windows} />
       </group>
     </group>
   </group>
 );
-const SkySet: React.FC<{t: number; sea: number; puffs?: number}> = ({t, sea, puffs = 1}) => (
+const SkySet: React.FC<{t: number; sea: number; puffs?: number; dir?: number}> = ({t, sea, puffs = 1, dir = 1}) => (
   <group>
     <Sky />
     <CloudSea t={t} y={sea} />
-    <Puffs t={t} o={puffs} />
+    <Puffs t={t} o={puffs} dir={dir} />
     <hemisphereLight args={['#6a6f9a', '#1a1426', 0.6]} />{/* lint-ok: dusk sky above, cloud bounce below */}
     <directionalLight position={[-6, 1.5, -8]} intensity={1.4} color="#c98a7a" />{/* lint-ok: low sunset key from behind-left: a rim on the plane */}
   </group>
 );
-// a · hook: the airliner already climbing through the dusk at frame 0; clouds fall past, its lights blink.
-const Hook: React.FC<PictureProps> = (pp) => {
+// sign-off · on the way down: the airliner descends nose-down, clouds rise past, the blue cabin air thickens again.
+const Land: React.FC<PictureProps> = (pp) => {
   clearSky();
-  const t = pp.t + 2; // the strobe and puffs are mid-cycle at frame 0
+  const t = pp.t + 3, k = smooth(pp.p * 1.4);
+  const at = pxAtZ(540, 960 + 16 * pp.t, 3.6);
   return (
     <group>
-      <SkySet t={t} sea={0.32 - 0.04 * pp.t} />
-      <Plane t={t} at={pxAtZ(540, 1040 - 18 * pp.t, 3.6)} s={0.8} />
+      <SkySet t={t} sea={0.12 + 0.1 * smooth(pp.p)} dir={-1} />
+      <AirMotes center={[at[0], at[1] + 0.1, at[2] - 0.4]} size={[3.4, 4.6, 2.4]} n={220} t={t} thin={1 - k} px={0.11} />
+      <Plane t={t} at={at} s={0.66} pitch={-0.12} />
     </group>
   );
 };
-// b · cabin pressure falls: the plane keeps climbing, the blue air around it thins out and spreads (on cue `thin`).
+// climb · cabin pressure falls: the plane keeps climbing, the blue air around it thins out and spreads (on cue `thin`).
 const Cabin: React.FC<PictureProps> = (pp) => {
   clearSky();
   const t = pp.t + 6, k = smooth(clamp01((since(pp, 'thin', 0.15) + 0.2) / Math.max(1, durS(pp) * 0.7)));
@@ -65,61 +68,93 @@ const Cabin: React.FC<PictureProps> = (pp) => {
 };
 
 // ───────── EAR
-type EarState = {swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number; bulge: number; strain?: number; open?: number; flash?: number; ring?: number};
+type EarState = {swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number; bulge: number; strain?: number;
+  open?: number; flash?: number; ring?: number; drift?: number; knock?: number; lit?: number; glow?: number; swollen?: number};
 const Ear: React.FC<{t: number; s: EarState}> = ({t, s}) => (
   <group>
     <EarSet />
     <OnSlab>
-      <TubeWalls open={s.open ?? 0} strain={s.strain} />
+      <TubeWalls open={s.open ?? 0} strain={s.strain} glow={s.glow} swollen={s.swollen} />
       <Ossicles bulge={s.bulge} />
-      <Air t={t} swell={s.swell} ear={s.ear} out={s.out} push={s.push} flow={s.flow} flowO={s.flowO} />
+      <Air t={t} swell={s.swell} ear={s.ear} out={s.out} push={s.push} flow={s.flow} flowO={s.flowO} drift={s.drift} knock={s.knock} lit={s.lit} />
       <Eardrum bulge={s.bulge} strain={s.strain} flash={s.flash} />
       <PopRing k={s.ring ?? 0} />
     </OnSlab>
   </group>
 );
-// c · trapped air swells: the amber air pocket grows brighter and busier and bows the eardrum out into the canal,
-//     while the blue cabin air in the canal thins (on cue `swell`).
+/** 0 -> 1 from a cue: starts `lead` s before it, takes `d` s */
+const on = (pp: PictureProps, id: string, frac: number, d: number, lead = 0.1) => after(-lead, d, since(pp, id, frac));
+
+// hook (hook-judge conditions): already moving at frame 0, the amber air drifting toward the tube's mouth; the tube,
+//     drawn shut, glows along its length on "tiny tube". No flow through it, no pulse, the eardrum never moves.
+const Hook: React.FC<PictureProps> = (pp) => {
+  clearEar();
+  const drift = 0.15 + 0.85 * smooth(pp.t / Math.max(1.5, durS(pp)));
+  return <Ear t={pp.t + 1.5} s={{bulge: 0, ear: 1, out: 0.6, drift, glow: on(pp, 'glow', 0.3, 0.45), open: 0.12}} />;
+};
+// parts: the air pocket lights on "pocket", the tube on "tube" (it leads down to the back of the nose).
+const Parts: React.FC<PictureProps> = (pp) => {
+  clearEar();
+  const lit = on(pp, 'pocket', 0.3, 0.4) * (1 - 0.6 * on(pp, 'tube', 0.65, 0.6)), glow = on(pp, 'tube', 0.65, 0.4);
+  return <Ear t={pp.t + 4} s={{bulge: 0, ear: 1, out: 0.6, lit, glow, open: 0.1}} />;
+};
+// swell: on "swells," the amber pocket swells and bows the eardrum out while the cabin air in the canal thins;
+//     on "slips" the tube parts, the air streams down it, and the drum eases back (the pop itself is the payoff's).
 const Swell: React.FC<PictureProps> = (pp) => {
   clearEar();
-  const k = smooth(clamp01((since(pp, 'swell', 0.2) + 0.3) / Math.max(1.2, durS(pp) * 0.6)));
-  return <Ear t={pp.t} s={{swell: k, ear: 1, out: 0.65 - 0.35 * k, bulge: -0.95 * k}} />;
+  const k = on(pp, 'swell', 0.2, 1.0, 0.3), o = since(pp, 'open', 0.6);
+  const open = after(-0.1, 0.35, o), rel = after(0.2, 1.2, o);
+  return <Ear t={pp.t} s={{swell: k * (1 - rel), ear: 1 - 0.4 * rel, out: 0.6 - 0.3 * k, bulge: -0.95 * k * (1 - rel),
+    open, flow: 1, flowO: open * (1 - after(1.6, 0.6, o))}} />;
 };
-// d · the pop: swollen at the start; on `open` the tube parts and amber air streams down it to the throat; on `pop`
-//     the eardrum snaps back flat with one ring of light.
-const Pop: React.FC<PictureProps> = (pp) => {
-  clearEar();
-  const o = since(pp, 'open', 0.3), pk = since(pp, 'pop', 0.5);
-  const open = after(0, 0.3, o) * (1 - after(1.6, 0.5, pk));
-  const flowO = after(0.1, 0.3, o) * (1 - after(0.9, 0.5, pk));
-  const snap = pk < 0 ? 0 : 1 - Math.exp(-pk * 14) * Math.cos(pk * 22); // fast, one small overshoot
-  const bulge = -0.95 * (1 - clamp01(snap)) + (snap > 1 ? (snap - 1) * 0.95 : 0);
-  return <Ear t={pp.t} s={{swell: 1 - after(0.1, 0.9, o), ear: 1 - 0.45 * after(0.1, 1.0, o), out: 0.3, bulge,
-    open, flow: 1, flowO, flash: pk >= 0 ? Math.exp(-pk * 5) : 0, ring: pk >= 0 ? pk / 0.7 : 0}} />;
-};
-// e · descent: the blue outside air thickens and crowds the canal, the eardrum is pushed in (red strain), and the
-//     tube stays pinched shut (on cue `push`).
+// descent: the blue outside air thickens and crowds the canal, the eardrum is pushed in (red strain), the tube shut.
 const Descent: React.FC<PictureProps> = (pp) => {
   clearEar();
-  const k = smooth(clamp01((since(pp, 'push', 0.15) + 0.2) / Math.max(1.2, durS(pp) * 0.6)));
-  return <Ear t={pp.t} s={{ear: 0.55, out: 0.3 + 0.7 * k, push: k, bulge: 0.9 * k, strain: k, open: 0}} />;
+  const k = on(pp, 'push', 0.5, Math.max(1.2, durS(pp) * 0.5), 0.8);
+  return <Ear t={pp.t} s={{ear: 0.6, out: 0.3 + 0.7 * k, push: k, bulge: 0.9 * k, strain: k, open: 0}} />;
 };
-// f · the tip: swallow or yawn (cue `swallow`) and the tube opens; amber air flows up into the ear, the eardrum
-//     settles flat and the strain fades. Calm to the end.
-const Tip: React.FC<PictureProps> = (pp) => {
+// stuck: air from the back of the nose bumps against the shut tube and can't get back up; the strain throbs on "hurt."
+const Stuck: React.FC<PictureProps> = (pp) => {
   clearEar();
-  const o = since(pp, 'swallow', 0.25);
-  const open = after(0, 0.35, o) * (1 - after(2.2, 0.6, o));
-  const k = after(0.2, 1.2, o);
-  return <Ear t={pp.t} s={{ear: 0.55 + 0.45 * k, out: 1 - 0.1 * k, push: 1 - k, bulge: 0.9 * (1 - k), strain: 1 - k,
-    open, flow: -1, flowO: after(0.1, 0.3, o) * (1 - after(1.6, 0.5, o))}} />;
+  const h = since(pp, 'hurt', 0.8), throb = h >= 0 ? 0.35 * Math.exp(-h * 2.2) * (0.5 + 0.5 * Math.cos(h * 9)) : 0;
+  return <Ear t={pp.t + 5} s={{ear: 0.6, out: 1, push: 1, bulge: 0.9 + 0.04 * Math.sin(pp.t * 3), strain: Math.min(1, 0.85 + throb),
+    open: 0, knock: after(0, 0.6, pp.t)}} />;
+};
+// open: a swallow or yawn pulls the tube open on "open,"; on "in." the air flows up into the ear and the drum eases flat.
+const Open: React.FC<PictureProps> = (pp) => {
+  clearEar();
+  const o = since(pp, 'swallow', 0.5), i = since(pp, 'in', 0.8);
+  const open = after(-0.1, 0.35, o), k = after(-0.2, 1.4, i);
+  return <Ear t={pp.t + 5} s={{ear: 0.6 + 0.4 * k, out: 1 - 0.3 * k, push: 1 - k, bulge: 0.9 * (1 - k), strain: 0.85 * (1 - k),
+    open, flow: -1, flowO: after(-0.4, 0.4, i) * (1 - after(1.6, 0.6, i)), knock: 1 - open}} />;
+};
+// cold: on "block" the tube's walls swell shut (red) and the air from below can't get through.
+const Cold: React.FC<PictureProps> = (pp) => {
+  clearEar();
+  const k = on(pp, 'block', 0.6, 0.6, 0.3);
+  return <Ear t={pp.t + 2} s={{ear: 0.9, out: 0.8, bulge: 0.25 * k, strain: 0.3 * k, open: 0, swollen: k, knock: 0.3 + 0.5 * k}} />;
+};
+// payoff: the pop is air moving through the tube. On "pop" the swollen drum snaps flat with one ring of light; on
+//     "moving" the tube opens and the air streams through it.
+const Pop: React.FC<PictureProps> = (pp) => {
+  clearEar();
+  const pk = since(pp, 'pop', 0.1), o = since(pp, 'open', 0.45);
+  const open = Math.max(after(-0.25, 0.25, pk), after(-0.1, 0.3, o)) * (1 - after(2.2, 0.5, o));
+  const snap = pk < 0 ? 0 : 1 - Math.exp(-pk * 14) * Math.cos(pk * 22);
+  const bulge = pk < 0 ? -0.8 : -0.8 * (1 - clamp01(snap)) + (snap > 1 ? (snap - 1) * 0.8 : 0);
+  return <Ear t={pp.t} s={{swell: pk < 0 ? 0.8 : 0.8 * (1 - after(0, 0.8, pk)), ear: 1 - 0.35 * after(0, 1.2, pk), out: 0.4, bulge, open,
+    flow: 1, flowO: open * (1 - after(1.8, 0.5, o)), flash: pk >= 0 ? Math.exp(-pk * 5) : 0, ring: pk >= 0 ? pk / 0.7 : 0}} />;
 };
 
 export const EAR_PICTURES: Record<string, Picture> = {
   'ear-hook': {d3: Hook},
+  'ear-parts': {d3: Parts},
   'ear-cabin': {d3: Cabin},
   'ear-swell': {d3: Swell},
-  'ear-pop': {d3: Pop},
   'ear-descent': {d3: Descent},
-  'ear-tip': {d3: Tip},
+  'ear-stuck': {d3: Stuck},
+  'ear-tip': {d3: Open},
+  'ear-cold': {d3: Cold},
+  'ear-pop': {d3: Pop},
+  'ear-land': {d3: Land},
 };

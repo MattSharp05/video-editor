@@ -1,146 +1,323 @@
 {
  "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
  "fps": 30,
- "total_s": 28.633,
+ "total_s": 45.767,
  "cuts": [
-  4.784,
-  9.308,
-  13.462,
-  18.947,
-  24.291
+  4.28,
+  10.58,
+  14.72,
+  19.66,
+  24,
+  29.82,
+  34.82,
+  37.2,
+  41.04
  ],
  "numbers": [],
- "labels": [],
+ "labels": [
+  {
+   "text": "air pocket",
+   "in": 4.84,
+   "next": 8.06,
+   "scene": "parts"
+  },
+  {
+   "text": "tube",
+   "in": 8.06,
+   "next": 10.58,
+   "scene": "parts"
+  }
+ ],
  "keyed": [
   {
-   "at": 8.277,
-   "word": "thins",
-   "after": 8.227,
-   "what": "cabin: blue air spreads out"
+   "at": 2.58,
+   "word": "tiny",
+   "after": 2.53,
+   "what": "hook: the tube glows along its length"
   },
   {
-   "at": 11.32,
-   "word": "swells",
-   "after": 11.27,
-   "what": "swell: amber air swells, drum bows out"
+   "at": 4.84,
+   "word": "pocket",
+   "after": 4.79,
+   "what": "parts: air pocket"
   },
   {
-   "at": 16.585,
-   "word": "opens.",
-   "after": 16.535,
-   "what": "pop: tube opens, air streams down"
+   "at": 8.06,
+   "word": "tube",
+   "after": 8.01,
+   "what": "parts: tube"
   },
   {
-   "at": 18.286,
-   "word": "pop.",
-   "after": 18.236,
-   "what": "pop: drum snaps flat"
+   "at": 4.84,
+   "word": "pocket",
+   "after": 4.79,
+   "what": "parts: the air pocket brightens"
   },
   {
-   "at": 20.588,
-   "word": "pushes",
-   "after": 20.538,
-   "what": "descent: drum pushed in, tube shut"
+   "at": 8.06,
+   "word": "tube",
+   "after": 8.01,
+   "what": "parts: the tube lights to the back of the nose"
   },
   {
-   "at": 24.742,
-   "word": "swallow",
-   "after": 24.692,
-   "what": "tip: tube opens, air flows up"
+   "at": 14.02,
+   "word": "less.",
+   "after": 13.97,
+   "what": "climb: blue cabin air spreads out and thins"
+  },
+  {
+   "at": 16.92,
+   "word": "swells,",
+   "after": 16.87,
+   "what": "swell: amber air swells, eardrum bows out"
+  },
+  {
+   "at": 17.92,
+   "word": "slips",
+   "after": 17.87,
+   "what": "swell: tube parts, air streams down"
+  },
+  {
+   "at": 22.14,
+   "word": "pushing",
+   "after": 22.09,
+   "what": "descent: blue air crowds in, eardrum pushed in"
+  },
+  {
+   "at": 29.34,
+   "word": "hurt.",
+   "after": 29.29,
+   "what": "stuck: strain glows on the eardrum"
+  },
+  {
+   "at": 32.96,
+   "word": "open,",
+   "after": 32.91,
+   "what": "open: tube pulled open"
+  },
+  {
+   "at": 34.38,
+   "word": "in.",
+   "after": 34.33,
+   "what": "open: air flows up into the ear"
+  },
+  {
+   "at": 36.12,
+   "word": "block",
+   "after": 36.07,
+   "what": "cold: tube walls swell shut"
+  },
+  {
+   "at": 37.94,
+   "word": "pop",
+   "after": 37.89,
+   "what": "payoff: ring of light at the eardrum"
+  },
+  {
+   "at": 38.98,
+   "word": "moving",
+   "after": 38.93,
+   "what": "payoff: air moves through the tube"
+  },
+  {
+   "at": 42.18,
+   "word": "down,",
+   "after": 42.13,
+   "what": "signoff: the plane descends"
   }
  ],
  "key_words": [
   {
-   "word": "thins",
-   "after": 8.227,
-   "what": "cabin: blue air spreads out"
+   "word": "tiny",
+   "after": 2.53,
+   "what": "hook: the tube glows along its length"
   },
   {
-   "word": "swells",
-   "after": 11.27,
-   "what": "swell: amber air swells, drum bows out"
+   "word": "pocket",
+   "after": 4.79,
+   "what": "parts: air pocket"
   },
   {
-   "word": "opens.",
-   "after": 16.535,
-   "what": "pop: tube opens, air streams down"
+   "word": "tube",
+   "after": 8.01,
+   "what": "parts: tube"
   },
   {
-   "word": "pop.",
-   "after": 18.236,
-   "what": "pop: drum snaps flat"
+   "word": "pocket",
+   "after": 4.79,
+   "what": "parts: the air pocket brightens"
   },
   {
-   "word": "pushes",
-   "after": 20.538,
-   "what": "descent: drum pushed in, tube shut"
+   "word": "tube",
+   "after": 8.01,
+   "what": "parts: the tube lights to the back of the nose"
   },
   {
-   "word": "swallow",
-   "after": 24.692,
-   "what": "tip: tube opens, air flows up"
+   "word": "less.",
+   "after": 13.97,
+   "what": "climb: blue cabin air spreads out and thins"
+  },
+  {
+   "word": "swells,",
+   "after": 16.87,
+   "what": "swell: amber air swells, eardrum bows out"
+  },
+  {
+   "word": "slips",
+   "after": 17.87,
+   "what": "swell: tube parts, air streams down"
+  },
+  {
+   "word": "pushing",
+   "after": 22.09,
+   "what": "descent: blue air crowds in, eardrum pushed in"
+  },
+  {
+   "word": "hurt.",
+   "after": 29.29,
+   "what": "stuck: strain glows on the eardrum"
+  },
+  {
+   "word": "open,",
+   "after": 32.91,
+   "what": "open: tube pulled open"
+  },
+  {
+   "word": "in.",
+   "after": 34.33,
+   "what": "open: air flows up into the ear"
+  },
+  {
+   "word": "block",
+   "after": 36.07,
+   "what": "cold: tube walls swell shut"
+  },
+  {
+   "word": "pop",
+   "after": 37.89,
+   "what": "payoff: ring of light at the eardrum"
+  },
+  {
+   "word": "moving",
+   "after": 38.93,
+   "what": "payoff: air moves through the tube"
+  },
+  {
+   "word": "down,",
+   "after": 42.13,
+   "what": "signoff: the plane descends"
   }
  ],
  "captions": [
   {
-   "in": 0.08,
-   "out": 2.152,
+   "in": 0,
+   "out": 1.74,
    "text": "Your ears pop on planes."
   },
   {
-   "in": 2.152,
-   "out": 4.744,
+   "in": 1.74,
+   "out": 4.16,
    "text": "A tiny tube is doing it."
   },
   {
-   "in": 4.744,
-   "out": 6.306,
+   "in": 4.16,
+   "out": 7.6,
+   "text": "There's a pocket of air behind your eardrum."
+  },
+  {
+   "in": 7.6,
+   "out": 9.24,
+   "text": "The tube links it to"
+  },
+  {
+   "in": 9.24,
+   "out": 10.46,
+   "text": "the back of your nose."
+  },
+  {
+   "in": 10.46,
+   "out": 12.54,
    "text": "As the plane climbs,"
   },
   {
-   "in": 6.306,
-   "out": 9.268,
-   "text": "the air in the cabin thins out."
+   "in": 12.54,
+   "out": 14.68,
+   "text": "the cabin air presses less."
   },
   {
-   "in": 9.268,
-   "out": 10.459,
-   "text": "Behind your eardrum,"
+   "in": 14.68,
+   "out": 17.36,
+   "text": "So the air behind your eardrum swells,"
   },
   {
-   "in": 10.459,
-   "out": 13.422,
-   "text": "trapped air swells and pushes it out."
+   "in": 17.36,
+   "out": 19.62,
+   "text": "and slips down the tube."
   },
   {
-   "in": 13.422,
-   "out": 17.055,
-   "text": "Swallow, and a thin tube to your throat opens."
+   "in": 19.62,
+   "out": 20.54,
+   "text": "Coming down,"
   },
   {
-   "in": 17.055,
-   "out": 18.907,
-   "text": "Air slips out: pop."
+   "in": 20.54,
+   "out": 22.02,
+   "text": "the cabin air presses harder,"
   },
   {
-   "in": 18.907,
-   "out": 22.03,
-   "text": "Coming down, outside air pushes the eardrum in,"
+   "in": 22.02,
+   "out": 23.88,
+   "text": "pushing your eardrum in."
   },
   {
-   "in": 22.03,
-   "out": 24.251,
-   "text": "and the tube stays shut."
+   "in": 23.88,
+   "out": 25.7,
+   "text": "But air doesn't always get"
   },
   {
-   "in": 24.251,
-   "out": 26.103,
-   "text": "So swallow or yawn often"
+   "in": 25.7,
+   "out": 27.46,
+   "text": "back up the tube by itself."
   },
   {
-   "in": 26.103,
-   "out": 28.549,
-   "text": "on the way down."
+   "in": 27.46,
+   "out": 29.7,
+   "text": "So landing can hurt."
+  },
+  {
+   "in": 29.7,
+   "out": 33.36,
+   "text": "A swallow or yawn can pull the tube open,"
+  },
+  {
+   "in": 33.36,
+   "out": 34.7,
+   "text": "letting air in."
+  },
+  {
+   "in": 34.7,
+   "out": 37.08,
+   "text": "A cold can block the tube."
+  },
+  {
+   "in": 37.08,
+   "out": 38.86,
+   "text": "The pop is air"
+  },
+  {
+   "in": 38.86,
+   "out": 40.92,
+   "text": "moving through that tiny tube."
+  },
+  {
+   "in": 40.92,
+   "out": 42.82,
+   "text": "On the way down,"
+  },
+  {
+   "in": 42.82,
+   "out": 45.46,
+   "text": "swallow or yawn often."
   }
  ],
  "sensitive": [],
@@ -153,101 +330,169 @@
    "family": "hook",
    "window": [
     0,
-    4.784
+    4.28
    ]
   },
   {
-   "id": "cabin",
+   "id": "parts",
    "family": "mechanism",
    "window": [
-    4.784,
-    9.308
+    4.28,
+    10.58
+   ]
+  },
+  {
+   "id": "climb",
+   "family": "mechanism",
+   "window": [
+    10.58,
+    14.72
    ]
   },
   {
    "id": "swell",
    "family": "mechanism",
    "window": [
-    9.308,
-    13.462
-   ]
-  },
-  {
-   "id": "pop",
-   "family": "mechanism",
-   "window": [
-    13.462,
-    18.947
+    14.72,
+    19.66
    ]
   },
   {
    "id": "descent",
    "family": "mechanism",
    "window": [
-    18.947,
-    24.291
+    19.66,
+    24
    ]
   },
   {
-   "id": "tip",
+   "id": "stuck",
    "family": "mechanism",
    "window": [
-    24.291,
-    28.649
+    24,
+    29.82
+   ]
+  },
+  {
+   "id": "open",
+   "family": "mechanism",
+   "window": [
+    29.82,
+    34.82
+   ]
+  },
+  {
+   "id": "cold",
+   "family": "mechanism",
+   "window": [
+    34.82,
+    37.2
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    37.2,
+    41.04
+   ]
+  },
+  {
+   "id": "signoff",
+   "family": "mechanism",
+   "window": [
+    41.04,
+    45.76
    ]
   }
  ],
  "wipes": [
   {
-   "at": 4.784,
+   "at": 4.28,
    "frames": 15
   },
   {
-   "at": 9.308,
+   "at": 10.58,
    "frames": 15
   },
   {
-   "at": 13.462,
+   "at": 14.72,
    "frames": 15
   },
   {
-   "at": 18.947,
+   "at": 19.66,
    "frames": 15
   },
   {
-   "at": 24.291,
+   "at": 24,
+   "frames": 15
+  },
+  {
+   "at": 29.82,
+   "frames": 15
+  },
+  {
+   "at": 34.82,
+   "frames": 15
+  },
+  {
+   "at": 37.2,
+   "frames": 15
+  },
+  {
+   "at": 41.04,
    "frames": 15
   }
  ],
  "text": [
   {
    "scene": "hook",
-   "chars": 19,
+   "chars": 13,
    "max": 60
   },
   {
-   "scene": "cabin",
-   "chars": 15,
+   "scene": "parts",
+   "chars": 38,
+   "max": 60
+  },
+  {
+   "scene": "climb",
+   "chars": 17,
    "max": 60
   },
   {
    "scene": "swell",
-   "chars": 18,
-   "max": 60
-  },
-  {
-   "scene": "pop",
-   "chars": 23,
+   "chars": 21,
    "max": 60
   },
   {
    "scene": "descent",
-   "chars": 18,
+   "chars": 22,
    "max": 60
   },
   {
-   "scene": "tip",
+   "scene": "stuck",
+   "chars": 21,
+   "max": 60
+  },
+  {
+   "scene": "open",
+   "chars": 25,
+   "max": 60
+  },
+  {
+   "scene": "cold",
+   "chars": 19,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
    "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "signoff",
+   "chars": 15,
    "max": 60
   }
  ]

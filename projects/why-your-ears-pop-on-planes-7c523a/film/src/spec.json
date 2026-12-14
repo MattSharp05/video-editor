@@ -1,28 +1,38 @@
 {
  "version": 1,
- "title": "Why your ears pop on planes (stand-in words, placeholder headlines)",
+ "title": "Why your ears pop on planes",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "luminous-3d",
  "brand": null,
- "target_s": 30,
- "tail_s": 1,
+ "target_s": 40,
+ "tail_s": 1.2,
  "kind": "explainer",
  "draft": true,
  "captions": [
   "Your ears pop on planes.",
-  "A tiny [tube] is doing it.",
+  "A [tiny tube] is doing it.",
+  "There's a pocket of [air] behind your eardrum.",
+  "The tube links it to",
+  "the back of your nose.",
   "As the plane climbs,",
-  "the air in the cabin thins out.",
-  "Behind your eardrum,",
-  "trapped [air] swells and pushes it out.",
-  "Swallow, and a thin tube to your throat opens.",
-  "Air slips out: [pop.]",
-  "Coming down, outside air pushes the eardrum in,",
-  "and the tube stays shut.",
-  "So swallow or yawn often",
-  "on the way down."
+  "the cabin air presses less.",
+  "So the air behind your eardrum swells,",
+  "and slips down the tube.",
+  "Coming down,",
+  "the cabin air presses harder,",
+  "pushing your eardrum in.",
+  "But air doesn't always get",
+  "back up the tube by itself.",
+  "So landing can hurt.",
+  "A swallow or yawn can pull the tube open,",
+  "letting air in.",
+  "A cold can block the tube.",
+  "The pop is [air]",
+  "moving through that tiny tube.",
+  "On the way down,",
+  "swallow or yawn often."
  ],
  "scenes": [
   {
@@ -30,21 +40,75 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "A tiny tube does it",
+    "headline": "The tiny tube",
     "picture": "ear-hook",
     "highlight": "tiny tube"
    },
+   "cues": [
+    {
+     "id": "glow",
+     "word": "tiny",
+     "what": "the tube glows along its length",
+     "at": 2.58
+    }
+   ],
    "window": [
     0,
-    4.784
+    4.28
    ]
   },
   {
-   "id": "cabin",
+   "id": "parts",
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Cabin air thins",
+    "headline": "An air pocket and a tube",
+    "picture": "ear-parts",
+    "labels": [
+     {
+      "text": "air pocket",
+      "x": 0.47,
+      "y": 0.46,
+      "word": "pocket",
+      "at": 4.84
+     },
+     {
+      "text": "tube",
+      "x": 0.6,
+      "y": 0.7,
+      "word": "tube",
+      "at": 8.06
+     }
+    ]
+   },
+   "from": {
+    "word": "There's"
+   },
+   "cues": [
+    {
+     "id": "pocket",
+     "word": "pocket",
+     "what": "the air pocket brightens",
+     "at": 4.84
+    },
+    {
+     "id": "tube",
+     "word": "tube",
+     "what": "the tube lights to the back of the nose",
+     "at": 8.06
+    }
+   ],
+   "window": [
+    4.28,
+    10.58
+   ]
+  },
+  {
+   "id": "climb",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Less air pressure",
     "picture": "ear-cabin"
    },
    "from": {
@@ -53,14 +117,14 @@
    "cues": [
     {
      "id": "thin",
-     "word": "thins",
-     "what": "blue air spreads out",
-     "at": 8.277
+     "word": "less.",
+     "what": "blue cabin air spreads out and thins",
+     "at": 14.02
     }
    ],
    "window": [
-    4.784,
-    9.308
+    10.58,
+    14.72
    ]
   },
   {
@@ -68,53 +132,29 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Trapped air swells",
+    "headline": "Air swells, slips out",
     "picture": "ear-swell"
    },
    "from": {
-    "word": "Behind"
+    "word": "So"
    },
    "cues": [
     {
      "id": "swell",
-     "word": "swells",
-     "what": "amber air swells, drum bows out",
-     "at": 11.32
-    }
-   ],
-   "window": [
-    9.308,
-    13.462
-   ]
-  },
-  {
-   "id": "pop",
-   "family": "mechanism",
-   "camera": "push",
-   "props": {
-    "headline": "Swallow: the tube opens",
-    "picture": "ear-pop"
-   },
-   "from": {
-    "word": "Swallow,"
-   },
-   "cues": [
-    {
-     "id": "open",
-     "word": "opens.",
-     "what": "tube opens, air streams down",
-     "at": 16.585
+     "word": "swells,",
+     "what": "amber air swells, eardrum bows out",
+     "at": 16.92
     },
     {
-     "id": "pop",
-     "word": "pop.",
-     "what": "drum snaps flat",
-     "at": 18.286
+     "id": "open",
+     "word": "slips",
+     "what": "tube parts, air streams down",
+     "at": 17.92
     }
    ],
    "window": [
-    13.462,
-    18.947
+    14.72,
+    19.66
    ]
   },
   {
@@ -122,7 +162,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Landing: pushed in",
+    "headline": "Coming down: pushed in",
     "picture": "ear-descent"
    },
    "from": {
@@ -131,39 +171,156 @@
    "cues": [
     {
      "id": "push",
-     "word": "pushes",
-     "what": "drum pushed in, tube shut",
-     "at": 20.588
+     "word": "pushing",
+     "what": "blue air crowds in, eardrum pushed in",
+     "at": 22.14
     }
    ],
    "window": [
-    18.947,
-    24.291
+    19.66,
+    24
    ]
   },
   {
-   "id": "tip",
+   "id": "stuck",
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Swallow on the way down",
+    "headline": "Air can't get back up",
+    "picture": "ear-stuck"
+   },
+   "from": {
+    "word": "But"
+   },
+   "cues": [
+    {
+     "id": "hurt",
+     "word": "hurt.",
+     "what": "strain glows on the eardrum",
+     "at": 29.34
+    }
+   ],
+   "window": [
+    24,
+    29.82
+   ]
+  },
+  {
+   "id": "open",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Swallow or yawn: it opens",
     "picture": "ear-tip"
    },
    "from": {
-    "word": "So"
+    "word": "A swallow"
    },
    "cues": [
     {
      "id": "swallow",
-     "word": "swallow",
-     "what": "tube opens, air flows up",
-     "at": 24.742
+     "word": "open,",
+     "what": "tube pulled open",
+     "at": 32.96
+    },
+    {
+     "id": "in",
+     "word": "in.",
+     "what": "air flows up into the ear",
+     "at": 34.38
     }
    ],
    "window": [
-    24.291,
-    28.649
+    29.82,
+    34.82
    ]
+  },
+  {
+   "id": "cold",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "A cold can block it",
+    "picture": "ear-cold"
+   },
+   "from": {
+    "word": "A cold"
+   },
+   "cues": [
+    {
+     "id": "block",
+     "word": "block",
+     "what": "tube walls swell shut",
+     "at": 36.12
+    }
+   ],
+   "window": [
+    34.82,
+    37.2
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Air through a tiny tube",
+    "picture": "ear-pop"
+   },
+   "from": {
+    "word": "The pop"
+   },
+   "cues": [
+    {
+     "id": "pop",
+     "word": "pop",
+     "what": "ring of light at the eardrum",
+     "at": 37.94
+    },
+    {
+     "id": "open",
+     "word": "moving",
+     "what": "air moves through the tube",
+     "at": 38.98
+    }
+   ],
+   "window": [
+    37.2,
+    41.04
+   ]
+  },
+  {
+   "id": "signoff",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Swallow or yawn",
+    "picture": "ear-land"
+   },
+   "from": {
+    "word": "On the way"
+   },
+   "cues": [
+    {
+     "id": "down",
+     "word": "down,",
+     "what": "the plane descends",
+     "at": 42.18
+    }
+   ],
+   "window": [
+    41.04,
+    45.76
+   ]
+  }
+ ],
+ "beds": [
+  {
+   "id": "music",
+   "src": "public/music/inspired.mp3",
+   "music": true,
+   "gain": -19,
+   "note": "\"Inspired\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption"
   }
  ]
 }

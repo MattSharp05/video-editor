@@ -1,14 +1,30 @@
 [
  {
-  "t": 4.651,
-  "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into cabin",
-  "gain": -6,
-  "gen": "wipe",
-  "scene": "cabin"
+  "t": 0,
+  "src": "public/music/inspired.mp3",
+  "note": "\"Inspired\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption",
+  "bed": true,
+  "gain": -19,
+  "music": true
  },
  {
-  "t": 9.175,
+  "t": 4.147,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into parts",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "parts"
+ },
+ {
+  "t": 10.447,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into climb",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "climb"
+ },
+ {
+  "t": 14.587,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into swell",
   "gain": -6,
@@ -16,15 +32,7 @@
   "scene": "swell"
  },
  {
-  "t": 13.329,
-  "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into pop",
-  "gain": -6,
-  "gen": "wipe",
-  "scene": "pop"
- },
- {
-  "t": 18.814,
+  "t": 19.527,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into descent",
   "gain": -6,
@@ -32,11 +40,43 @@
   "scene": "descent"
  },
  {
-  "t": 24.158,
+  "t": 23.867,
   "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into tip",
+  "note": "brand wipe whoosh into stuck",
   "gain": -6,
   "gen": "wipe",
-  "scene": "tip"
+  "scene": "stuck"
+ },
+ {
+  "t": 29.687,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into open",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "open"
+ },
+ {
+  "t": 34.687,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into cold",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "cold"
+ },
+ {
+  "t": 37.067,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ },
+ {
+  "t": 40.907,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into signoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "signoff"
  }
 ]
