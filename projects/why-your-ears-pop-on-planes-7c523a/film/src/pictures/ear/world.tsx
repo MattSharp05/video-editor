@@ -95,21 +95,21 @@ const SEA_F = `varying vec3 vW; uniform float uT; uniform vec3 lo; uniform vec3 
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
  return mix(mix(h(i), h(i + vec2(1, 0)), u.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), u.x), u.y); }
-float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * n(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a * n(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
 void main(){
- vec2 p = vW.xz * 0.18 + vec2(uT * 0.05, uT * 0.22);
+ vec2 p = vW.xz * 0.32 + vec2(uT * 0.06, uT * 0.3);
  float b = fbm(p), b2 = fbm(p + vec2(0.35, 0.2));
  float lit = clamp((b - b2) * 3.0 + 0.5, 0.0, 1.0);          // fake relief: bright on the sunset side of each billow
  vec3 c = mix(lo, hi, smoothstep(0.35, 0.75, b)) + rim * pow(lit, 3.0) * smoothstep(0.45, 0.7, b);
  float d = length(vW.xz - cam.xz);
- c = mix(c, hor, smoothstep(12.0, 90.0, d));
+ c = mix(c, hor, smoothstep(20.0, 110.0, d));
  gl_FragColor = vec4(c, 1.0);
  #include <colorspace_fragment>
 }`;
 export const CloudSea: React.FC<{t: number; y: number}> = ({t, y}) => {
   const m = useMemo(() => new THREE.ShaderMaterial({vertexShader: SEA_V, fragmentShader: SEA_F, fog: false,
     // lint-ok: cloud tops in dusk light (shadowed blue-grey, lit lilac-grey, rose rim from the sunset)
-    uniforms: {uT: {value: 0}, lo: {value: C('#0d1426')}, hi: {value: C('#2c3350')}, hor: {value: C(SKY.hor)}, rim: {value: C('#6d4a52')}, cam: {value: CAM.position.clone()}}}), []);
+    uniforms: {uT: {value: 0}, lo: {value: C('#121a33')}, hi: {value: C('#454a6e')}, hor: {value: C(SKY.hor)}, rim: {value: C('#9a6466')}, cam: {value: CAM.position.clone()}}}), []);
   m.uniforms.uT.value = t;
   return <mesh material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, -60]}><planeGeometry args={[400, 400]} /></mesh>;
 };
@@ -129,7 +129,7 @@ const puffTexture = (seed: string) => {
 export const Puffs: React.FC<{t: number; n?: number; o?: number}> = ({t, n = 10, o = 1}) => {
   const tex = useMemo(() => [0, 1, 2].map((i) => puffTexture(`puff${i}`)), []);
   const list = useMemo(() => Array.from({length: n}, (_, i) => ({
-    x: (random(`px${i}`) - 0.5) * 9, z: -2 - random(`pz${i}`) * 14, y0: random(`py${i}`) * 7, s: 1.4 + random(`ps${i}`) * 2.6, k: i % 3,
+    x: (random(`px${i}`) - 0.5) * 9, z: 5 - random(`pz${i}`) * 20, y0: random(`py${i}`) * 7, s: 1.4 + random(`ps${i}`) * 2.6, k: i % 3,
   })), [n]);
   return (
     <group>
@@ -139,7 +139,7 @@ export const Puffs: React.FC<{t: number; n?: number; o?: number}> = ({t, n = 10,
         return (
           <sprite key={i} position={[q.x - t * 0.12, y, q.z]} scale={[q.s * 1.6, q.s, 1]}>
             {/* lint-ok: dusk tint of the puffs (lilac-grey) */}
-            <spriteMaterial map={tex[q.k]} color="#5a5f80" transparent opacity={0.5 * fade * o} depthWrite={false} fog />
+            <spriteMaterial map={tex[q.k]} color="#7a7fa4" transparent opacity={0.65 * fade * o} depthWrite={false} fog />
           </sprite>
         );
       })}
@@ -286,6 +286,69 @@ const tissueTex = (seed: string) => {
   const c = noiseCanvas(seed, 256, [6, 14, 34, 70], [1, 0.6, 0.45, 0.35]);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.6, 1.6); return t;
 };
+/** The cut face, painted in canvas px (half resolution) so the zones line up with the layout: brain above, the
+ *  temporal bone around the ear (porous, with mastoid air cells and a pale cortical rim), the jaw joint under the
+ *  canal, muscle fibres below, a skin and fat layer along the outside; darker away from the middle ear. */
+const faceTexture = () => {
+  const S = 0.5, c = document.createElement('canvas'); c.width = 540; c.height = 960;
+  const g = c.getContext('2d')!; g.scale(S, S);
+  const hex = (k: THREE.Color) => `#${k.getHexString()}`;
+  const tissue = hex(mix(color.surface, color.problem, 0.2).multiplyScalar(0.9));
+  const brain = hex(mix(color.surface, color.muted, 0.18).lerp(C(color.problem), 0.08));
+  const bone = hex(mix(color.surface, color.muted, 0.55));
+  const boneHi = hex(mix(color.muted, color.paper, 0.25));
+  const pore = hex(mix(color.surface, color.ink, 0.5));
+  const skin = hex(mix(color.muted, color.problem, 0.35));
+  const fat = hex(mix(color.surface, color.signal, 0.12));
+  g.fillStyle = tissue; g.fillRect(0, 0, 1080, 1920);
+  // brain under its membrane (top)
+  g.fillStyle = brain; g.beginPath(); g.moveTo(140, -10); g.lineTo(1090, -10); g.lineTo(1090, 560);
+  g.bezierCurveTo(900, 640, 640, 560, 470, 600); g.bezierCurveTo(330, 630, 220, 560, 150, 520); g.closePath(); g.fill();
+  g.strokeStyle = boneHi; g.globalAlpha = 0.35; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1;
+  g.strokeStyle = hex(mix(color.surface, color.ink, 0.3)); g.lineWidth = 5; g.globalAlpha = 0.5;
+  for (let i = 0; i < 9; i++) { g.beginPath(); const x = 220 + i * 100, y = 140 + (i % 3) * 120; g.moveTo(x, y);
+    g.bezierCurveTo(x + 60, y - 70, x + 120, y + 80, x + 40, y + 190); g.stroke(); }
+  g.globalAlpha = 1;
+  // the temporal bone around the ear, down to the skull base
+  const boneBlob: P2[] = [[160, 560], [300, 600], [470, 620], [640, 590], [860, 640], [1090, 690], [1090, 1240], [960, 1240],
+    [880, 1180], [800, 1080], [700, 1050], [560, 1040], [430, 990], [300, 950], [160, 930]];
+  g.fillStyle = bone; g.beginPath(); boneBlob.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
+  g.strokeStyle = boneHi; g.lineWidth = 10; g.globalAlpha = 0.5; g.stroke(); g.globalAlpha = 1;
+  for (let i = 0; i < 900; i++) { // spongy bone: small dark pores
+    const x = 160 + random(`bp${i}`) * 930, y = 560 + random(`bq${i}`) * 680, r = 1.5 + random(`br${i}`) * 4;
+    g.fillStyle = pore; g.globalAlpha = 0.45; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+  for (let i = 0; i < 26; i++) { // mastoid air cells above the canal (dark, rimmed)
+    const x = 190 + random(`mx${i}`) * 220, y = 620 + random(`my${i}`) * 110, r = 9 + random(`mr${i}`) * 14;
+    g.fillStyle = pore; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = boneHi; g.globalAlpha = 0.55; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
+  }
+  // the jaw joint (mandible head) under the canal
+  g.fillStyle = bone; g.beginPath(); g.ellipse(300, 1010, 95, 62, -0.15, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = boneHi; g.lineWidth = 8; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1;
+  g.fillStyle = bone; g.beginPath(); g.moveTo(230, 1050); g.lineTo(370, 1050); g.lineTo(330, 1700); g.lineTo(200, 1700); g.closePath(); g.fill();
+  // muscle fibres below
+  g.strokeStyle = hex(mix(color.surface, color.problem, 0.38)); g.lineWidth = 3;
+  for (let i = 0; i < 140; i++) { const x = 380 + random(`fx${i}`) * 700, y = 1100 + random(`fy${i}`) * 820;
+    g.globalAlpha = 0.25 + random(`fa${i}`) * 0.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 90, y + 180); g.stroke(); }
+  g.globalAlpha = 1;
+  // skin and fat along the outside
+  g.lineCap = 'round';
+  const skinLine: P2[] = [[150, 400], [150, 760], [150, 890], [140, 980], [128, 1100], [110, 1240], [60, 1380], [-120, 1480]];
+  for (const [w, col] of [[70, fat], [26, skin]] as [number, string][]) {
+    g.strokeStyle = col; g.lineWidth = w; g.beginPath(); skinLine.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+  }
+  // value: darker away from the middle ear
+  const vg = g.createRadialGradient(600, 900, 120, 600, 900, 1100);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.72)'); // lint-ok: vignette alpha ramp
+  g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  // map slab-local (x, y) to the canvas: affine from three corners (the slab is nearly square to the camera)
+  const a = L(0, 0), b = L(1080, 0), d = L(0, 1920);
+  t.repeat.set(1 / (b.x - a.x), 1 / (a.y - d.y)); t.offset.set(-a.x / (b.x - a.x), -d.y / (a.y - d.y));
+  return t;
+};
 const extrude = (s: THREE.Shape, depth: number, bevel: number) => {
   const g = new THREE.ExtrudeGeometry(s, {depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: 3, curveSegments: 20});
   g.translate(0, 0, -depth); return g;
@@ -311,12 +374,18 @@ export const EarSet: React.FC = () => {
   const mats = useMemo(() => {
     const tx = tissueTex('cut');
     return {
-      bone: new THREE.MeshStandardMaterial({color: BONE(), map: tx, bumpMap: tx, bumpScale: 1.2, roughness: 0.72, metalness: 0.05}),
+      face: new THREE.MeshStandardMaterial({map: faceTexture(), bumpMap: tx, bumpScale: 0.8, roughness: 0.7, metalness: 0.05}),
+      wall: new THREE.MeshStandardMaterial({color: mix(color.muted, color.problem, 0.25), map: tx, roughness: 0.6, metalness: 0}),
       lining: new THREE.MeshStandardMaterial({color: LINING(), map: tissueTex('lin'), roughness: 0.55, metalness: 0}),
       skin: new THREE.MeshStandardMaterial({color: SOFT(), map: tx, bumpMap: tx, bumpScale: 0.6, roughness: 0.6}),
       inner: new THREE.MeshStandardMaterial({color: mix(color.muted, color.second, 0.18), roughness: 0.45, metalness: 0.1, emissive: C(color.second), emissiveIntensity: 0.04}),
       back: new THREE.MeshBasicMaterial({color: mix(color.ink, color.second, 0.1)}),
     };
+  }, []);
+  const lining = useMemo(() => {
+    const q = ([[150, -200], [1240, -200], [1240, 2150], [-120, 2150], [-120, 1480], [60, 1380], [110, 1240], [128, 1100], [140, 980], [150, 890]] as P2[]).map(([x, y]) => L(x, y));
+    const sh = new THREE.Shape(); sh.moveTo(q[0].x, q[0].y); q.slice(1).forEach((v) => sh.lineTo(v.x, v.y)); sh.lineTo(q[0].x, q[0].y);
+    return new THREE.ShapeGeometry(sh);
   }, []);
   const pinna = useMemo(() => {
     const s = new THREE.Shape(); const p = ([[150, 620], [95, 640], [42, 720], [26, 830], [44, 960], [92, 1060], [150, 1095], [150, 1010],
@@ -327,25 +396,25 @@ export const EarSet: React.FC = () => {
   const cochlea = useMemo(() => {
     const [cx, cy] = [800, 846], pts: THREE.Vector3[] = [];
     for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 5, r = 74 * (1 - (i / 120) * 0.72);
-      pts.push(new THREE.Vector3(...L3(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.86, -0.01 - (i / 120) * 0.02))); }
+      pts.push(new THREE.Vector3(...L3(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.86, 0.03 - (i / 120) * 0.02))); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, 15 * UPX, 10, false);
   }, []);
   const canals = useMemo(() => ([[748, 728, 34, 0], [790, 742, 30, 1.1], [770, 700, 26, 2.2]] as [number, number, number, number][]).map(([x, y, r, a]) => {
     const pts: THREE.Vector3[] = []; for (let i = 0; i <= 40; i++) { const u = (i / 40) * Math.PI * 1.7 + a;
-      pts.push(new THREE.Vector3(...L3(x + r * Math.cos(u), y + r * Math.sin(u), -0.02))); }
+      pts.push(new THREE.Vector3(...L3(x + r * Math.cos(u), y + r * Math.sin(u), 0.025))); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 7 * UPX, 8, false);
   }), []);
-  const canalSkin = useMemo(() => [pxTube([[150, 766], [300, 770], [428, 766]], 7, -0.005), pxTube([[150, 888], [300, 884], [436, 888]], 7, -0.005)], []);
+  const canalSkin = useMemo(() => [pxTube([[150, 768], [300, 772], [426, 768]], 8, 0.02), pxTube([[150, 886], [300, 882], [434, 886]], 8, 0.02)], []);
   // the backdrop: the cabin beyond the head (dark, a little blue), far enough to hide the stage floor
   const back = useMemo(() => { const a = pxAtZ(-200, -300, 1.0), b = pxAtZ(1300, 2200, 1.0); return {c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 1.0] as V3, w: b[0] - a[0], h: a[1] - b[1]}; }, []);
   return (
     <group>
       <mesh position={back.c} material={mats.back}><planeGeometry args={[back.w, back.h]} /></mesh>
       <group position={SLAB_POS} quaternion={SLAB_Q}>
-        <mesh geometry={geo.up} material={mats.bone} />
-        <mesh geometry={geo.lo} material={mats.bone} />
-        {/* the cavities' far wall, lined with soft tissue */}
-        <mesh position={[0, -0.2, -D + 0.004]} material={mats.lining}><planeGeometry args={[4, 4.6]} /></mesh>
+        <mesh geometry={geo.up} material={[mats.face, mats.wall]} />
+        <mesh geometry={geo.lo} material={[mats.face, mats.wall]} />
+        {/* the cavities' far wall, lined with soft tissue (inside the head only: the outside stays open air) */}
+        <mesh geometry={lining} position={[0, 0, -D + 0.004]} material={mats.lining} />
         <mesh geometry={pinna} material={mats.skin} position={[0, 0, 0.02]} />
         {canalSkin.map((g, i) => <mesh key={i} geometry={g} material={mats.skin} />)}
         <mesh geometry={cochlea} material={mats.inner} />
@@ -412,7 +481,7 @@ export const Ossicles: React.FC<{bulge: number}> = ({bulge}) => {
   );
 };
 /** Tube centre line (slab-local) at u 0 (middle ear) .. 1 (throat) */
-const TUBE = new THREE.CatmullRomCurve3(ANAT.tube.map(([x, y]) => new THREE.Vector3(...L3(x, y, -D * 0.5))));
+const TUBE = new THREE.CatmullRomCurve3(ANAT.tube.map(([x, y]) => new THREE.Vector3(...L3(x, y, -0.07))));
 const tubeNormal = (u: number) => { const t = TUBE.getTangentAt(u); return new THREE.Vector3(-t.y, t.x, 0).normalize(); };
 /** The Eustachian tube's soft walls: two lips that meet (closed, `open` 0) or part (open 1) to show a lumen. */
 export const TubeWalls: React.FC<{open: number; strain?: number}> = ({open, strain = 0}) => {
@@ -428,9 +497,9 @@ export const TubeWalls: React.FC<{open: number; strain?: number}> = ({open, stra
     }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 12, false);
   }), [q, hw, r]);
-  const m = useMemo(() => new THREE.MeshStandardMaterial({color: SOFT(), roughness: 0.45, metalness: 0, emissive: C(color.problem), emissiveIntensity: 0}), []);
+  const m = useMemo(() => new THREE.MeshStandardMaterial({color: mix(color.muted, color.problem, 0.35), roughness: 0.4, metalness: 0, emissive: C(color.problem), emissiveIntensity: 0}), []);
   m.emissiveIntensity = 0.25 * strain;
-  return <group>{geos.map((g, i) => <mesh key={i} geometry={g} material={m} scale={[1, 1, 2.2]} />)}</group>;
+  return <group>{geos.map((g, i) => <mesh key={i} geometry={g} material={m} />)}</group>;
 };
 export const tubePoint = (u: number, jitter = 0): V3 => {
   const c = TUBE.getPointAt(clamp01(u)), n = tubeNormal(clamp01(u)).multiplyScalar(jitter);
