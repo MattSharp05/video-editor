@@ -1,0 +1,12 @@
+{"scores": {"frame0": 2, "safe_area": 2, "contrast": 2, "tokens": 2, "highlight": 1, "script": 2, "facts": 1},
+ "total": 12, "passed": true,
+ "notes": [
+  "s01 (0.00s): frame 0 holds: three $10 bills already sliding onto the counter, the till at $0, the dashed $1 outline, and the card 'Where did one dollar go?' readable with 'one dollar' in amber. No title card, no fade.",
+  "s04-s05 (6.37s, 6.60s): the big 'room costs' number is still counting up and reads $20, then $24, while the voice says 'twenty-five' and the bar label beside it says room $25. The large number on screen doesn't match the claim for about half a second. Start the count at 25, or count down from 30 to 25. This is the facts deduction.",
+  "s26-s27 (43.47s, 44.63s): under 'No dollar vanished.' a red $29 sits between the till, the bellhop and the friends, so it reads as their total until it becomes $30 at s28 (46.27s). It is meant to be broken up, but over the payoff line it shows the claim that is false. Consider showing $30 the moment 'No dollar vanished' lands.",
+  "highlight: amber is doing two jobs. It marks the caption's key word ('Back', 'already', 'keeps', 'real') and it is also the colour of the bellhop's and friends' money. So s24-s25 (37.03s, 38.77s) have an amber caption word, amber $2 and $3 chips, glowing amber $1s and a red $29 all at once. s23 (34.63s) has the glowing $2 plus the red $29. In those scenes no single accent stands out.",
+  "contrast: everything is readable at phone size. The unspoken caption words are greyed (s05 6.60s, s23 34.63s 'twice.'), which looks softer but still passed measurement (worst 5.3:1). The small labels 'hotel till', 'bellhop', '$25 till' and 'ghost copy' are small but legible.",
+  "tokens: one consistent system across all 28 stills: dark navy background with faint bill outlines, teal for the hotel/paid, amber for the change, red only for the false $29, one sans typeface, and the same layout of caption band, lead and stage.",
+  "script: the stills follow lines 1-11 in order. Where a picture builds up (s24, 37.03s: '$25 + $2 = ... $29' before '+ $3 = $30' in the final render at 40s), it stays on its line.",
+  "housekeeping: out/review also contains s29-s31.jpg, which stills.json doesn't list (left over from an earlier run). They were not scored."
+ ]}
