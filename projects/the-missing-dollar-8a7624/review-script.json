@@ -1,0 +1,22 @@
+[
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "L3 is asserted, not explained: nothing says aloud that the friends now hold three dollars, so 'add the friends' three instead' arrives as an instruction (instead of what?). Say where the three is before using it, e.g. 'The other three are back with the friends.' (F03), so lines 7-9 account for all thirty, one place per line; then 'instead' can go"},
+  {"line": "10", "rule": "promise", "severity": "major",
+   "fix": "picture contradicts the payoff: the dashed outline 'fills with a real bill' shows a lost dollar being found, while line 11 says no dollar vanished. Let the outline dissolve or crumple with the $29 tag (it was never a bill) instead of filling. Same root: frame 0 puts a lone $1 beside three $10s, $31 on the desk; make the draining bill read as the riddle's gap (e.g. part of the card), not a 31st dollar"},
+  {"line": "5", "rule": "ear", "severity": "major",
+   "fix": "'Pause.' alone, read by the voice, sounds like a leaked stage direction. Make the instruction explicit and short: 'Pause and guess. Where did the last dollar go?'"},
+  {"line": "4", "rule": "myth-once", "severity": "minor",
+   "fix": "the sum is rejected three sentences later and its fault only in line 8 (the guess beat is deliberate, keep it). 'Nowhere.' in line 6 rejects the missing dollar, not the sum: consider 'Nowhere. That sum is the trick.' so the rejection points at line 4"},
+  {"line": "6", "rule": "picture-first", "severity": "minor",
+   "fix": "the parts line names only the twenty-seven; the three places the money sits (hotel till, bellhop, friends) are first named while they interact (7, 9), and 'hotel till' is heard first in line 7. Either name the three places here or relabel the role; 'Nowhere' could also be heard as 'it's gone': 'Nowhere. It never left.' removes that"},
+  {"line": "2", "rule": "ear", "severity": "minor",
+   "fix": "'the change' leaves the viewer to compute five before line 3 splits it two and three; 'so five dollars go back' (F02) costs one word and keeps the sound-on viewer level with the picture"},
+  {"line": "4", "rule": "ear", "severity": "minor",
+   "fix": "'So they paid' opens on a pronoun whose referent ('each friend') is a line away; 'So the friends paid twenty-seven.'"},
+  {"line": "4", "rule": "simplification", "severity": "minor",
+   "fix": "picture only: 'each friend's stack now reads $9' can read as each friend holding nine dollars; label it 'paid $9' (each actually holds $1)"},
+  {"line": "11", "rule": "promise", "severity": "minor",
+   "fix": "the payoff answers the hook ('No dollar vanished.') but says what's wrong rather than the rule; a closing rule that recaps the mechanism, e.g. 'Count where the money is, not paid plus kept.', lands it as a general rule (cite F09)"},
+  {"line": "1", "rule": "simplification", "severity": "minor",
+   "fix": "'One dollar vanishes' is stated as fact in the narrator's voice (hooks.json scores honesty 1); acceptable because line 11 reverses it word for word, but 'seems to vanish' is the safer wording if the slot hook may be loosened"}
+]

@@ -3,7 +3,7 @@
  "hook": "Three friends pay thirty dollars for a room. One dollar vanishes.",
  "hook_technique": "mystery",
  "structure": "mystery-explanation-payoff",
- "visual_hook": null,
+ "visual_hook": "V1 subject-alive: three $10 bills already sliding into the hotel till at frame 0; on 'vanishes' a dashed $1 outline pulses at the edge. Card WHERE DID $1 GO? from frame 0.",
  "promise": "11",
  "lines": [
   {
@@ -45,8 +45,8 @@
   },
   {
    "id": "5",
-   "text": "Pause. Where did the last dollar go?",
-   "caption": "Pause. Where did the last dollar go?",
+   "text": "Pause and guess. Where did the last dollar go?",
+   "caption": "Pause and guess. Where did the last dollar go?",
    "role": "rest",
    "claims": []
   },
@@ -80,12 +80,12 @@
   },
   {
    "id": "9",
-   "text": "To reach thirty, add the friends' three instead.",
-   "caption": "To reach 30, add the friends' 3 instead.",
+   "text": "The other three are back with the friends.",
+   "caption": "The other 3 are back with the friends.",
    "role": "mechanism",
    "claims": [
-    "F07",
-    "F03"
+    "F03",
+    "F07"
    ]
   },
   {
