@@ -1,0 +1,58 @@
+{
+  "step": "visuals",
+  "intent": "Ten scene stills on the luminous ear section and the airliner; amber = air behind the eardrum, blue = outside air, red = strain.",
+  "output": {
+    "stills": [
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/b240805e-ad62-4118-9150-9f5fa449d8f5.jpg",
+        "scene": "s1",
+        "caption": "Hook: the tube lights up on \"tiny tube\"."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/12bc11bc-52e7-4ef4-ad3a-168648eadae3.jpg",
+        "scene": "s2",
+        "caption": "Parts: the air pocket behind the eardrum and the tube to the back of the nose."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/f04257be-3f65-4c33-beb1-d24e49002e99.jpg",
+        "scene": "s3",
+        "caption": "Climb: the airliner rises over a dusk cloud sea as the cabin air thins."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/5a5e60d0-86c6-425f-91c4-5a778688e219.jpg",
+        "scene": "s4",
+        "caption": "Swell: the amber air bows the eardrum out and slips down the tube."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/f3e2b95c-4441-4fb7-9fff-5c0b953ed9f5.jpg",
+        "scene": "s5",
+        "caption": "Descent: outside air pushes the eardrum in; the tube is pinched shut."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/4aec62c0-cd24-4e95-81a5-bb554c7c1b7d.jpg",
+        "scene": "s6",
+        "caption": "Stuck: air can't get back up the shut tube; strain on the eardrum."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/47484e72-3ace-4cbb-b3b2-feca300d9a67.jpg",
+        "scene": "s7",
+        "caption": "Open: a swallow or yawn opens the tube and air flows up."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/db3ae018-f3a9-4203-9836-715321461b82.jpg",
+        "scene": "s8",
+        "caption": "Cold: the tube walls swell shut."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/12daf2ab-2725-4910-918d-354c892cbc03.jpg",
+        "scene": "s9",
+        "caption": "Payoff: air moves through the open tiny tube; the eardrum settles."
+      },
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/c4db0f78-a01b-4ed8-8d67-b7731d1e1d44.jpg",
+        "scene": "s10",
+        "caption": "Sign-off: the plane descends; swallow or yawn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "step": "style",
+  "intent": "Hook frame 0: luminous ear section, amber air drifting to the shut tube; card \"The tiny tube\" on one line (judge conditions).",
+  "output": {
+    "frames": [
+      {
+        "url": "storage:factory/00000000-0000-4000-8000-000000000001/7c523a2d-65b1-4b72-8b8b-c4a5a2efa65e/1c466d9e-09f6-4e57-9419-3f3e1084772b.jpg",
+        "caption": "Hook, frame 0: section through the head, amber air pocket behind a flat eardrum, the tube shut down to the back of the nose."
+      }
+    ]
+  }
+}
