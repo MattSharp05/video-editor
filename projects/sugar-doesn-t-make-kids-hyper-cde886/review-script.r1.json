@@ -1,0 +1,16 @@
+[
+  {"line": "2", "rule": "simplification", "severity": "blocking",
+   "fix": "Wrong study design. F01's caveat says the 23 studies were within-subject: each child had both sugar and the sugar-free sweetener. 'Some kids got sugar, others a sugar-free fake' describes two separate groups. Say that each kid had sugar on one day and a sugar-free fake on another, and that nobody (kids, parents, researchers) knew which day was which (F01 caveat, F02)."},
+  {"line": "3", "rule": "numbers", "severity": "blocking",
+   "fix": "This line cites F01 ('23 STUDIES' card) but drops its within-subject caveat. There were no separate 'sugar kids' and 'others'. Compare each kid with themselves: on sugar days, kids acted just as they did on sugar-free days (F01, F03)."},
+  {"line": "6", "rule": "picture-first", "severity": "major",
+   "fix": "The comparison group is never named: F05 says the control mothers were told their sons had a placebo. Line 8's 'more hyper' needs that group, or viewers may read it as 'more hyper than before'. Name both groups here: some mums were told 'sugar', the others were told 'sugar-free' (F05). Don't say 'half'; F05's caveat rules it out."},
+  {"line": "11", "rule": "simplification", "severity": "major",
+   "fix": "'Is mostly the party' drops the hedges in the claims this line cites. F09 says the excitement 'may be' the cause, and F03 says the belief 'may be due to expectancy'. Keep a hedge in the payoff, e.g. 'likely' or 'may be mostly'. Line 5 keeps its 'may', so the payoff states more than the chain showed."},
+  {"line": "6", "rule": "chain", "severity": "minor",
+   "fix": "The script drops what F04 and the plan say to set up: these were boys their mothers already called 'sugar sensitive'. That prior belief is why the label works on the mums (L3). Add 'sugar-sensitive' to the spoken line or to the card ('35 \"SUGAR-SENSITIVE\" BOYS, 5-7')."},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'Stayed closer' has no comparison: closer than whom? Make it 'stayed closer than the other mums', or rely on fixing line 6 so the other group has been named."},
+  {"line": "1", "rule": "simplification", "severity": "minor",
+   "fix": "'Blind trials say no' is absolute, and the F12 caveat (a small effect or some kids can't be ruled out) only arrives at line 10, 30 s later. hooks.json scores this honesty 1. That is acceptable because line 10 carries it. If cheap, soften the card to 'SUGAR HIGH? NOT FOUND IN BLIND TESTS'."}
+]
