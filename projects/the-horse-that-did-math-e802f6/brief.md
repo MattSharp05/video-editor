@@ -145,3 +145,8 @@ v1 (render 2026-12-14): see "Render" below for what was fixed. Still open:
   ai-voiceover.md, remotion-pipeline.md (template, timing spine, captions, sound events, audio, gotchas), review.md (in
   full); real-sfx references/studio-sound.md; video-script references/hook-types.md (frame-0 rules); precedent
   headphones-…-0384ff brief and scripts (mix.py, mux.sh, render_chunks.sh, flicker.sh identical here).
+
+## Render checkpoint (2026-12-14 13:37 UTC)
+Posted v1 (git f122b7b) with review.passed=false: motion low (median 3 movers/s, nearly every scene the same wide
+courtyard shot), frame 0 two text blocks, no eye close-up at 40 s, small blinders at 36 s, static lab ending, 48.6 s
+vs 42 s. qa 24 pass / 5 warn / 0 fail; visual 12/14. Broadcast redoes the render once with these notes as NOTE.
