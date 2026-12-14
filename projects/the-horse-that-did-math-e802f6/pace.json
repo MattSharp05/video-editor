@@ -1,0 +1,166 @@
+{
+ "target_s": 40,
+ "structure": "mystery-explanation-payoff",
+ "avatar": false,
+ "lines": [
+  {
+   "id": "1",
+   "text": "A horse kept getting the math right without knowing any math.",
+   "caption": "A horse kept getting the math right without knowing any math.",
+   "ideas": 2,
+   "role": "hook",
+   "claims": [
+    "F10",
+    "F08"
+   ],
+   "card": "RIGHT ANSWERS. NO MATH.",
+   "start": 0.0,
+   "end": 4.3
+  },
+  {
+   "id": "2",
+   "text": "In Berlin, Clever Hans tapped out sums with his hoof.",
+   "caption": "In Berlin, Clever Hans tapped out sums with his hoof.",
+   "ideas": 1,
+   "role": "hook",
+   "claims": [
+    "F21"
+   ],
+   "start": 4.3,
+   "end": 8.2
+  },
+  {
+   "id": "3",
+   "text": "Was his owner secretly signaling him? A panel found no cheating.",
+   "caption": "Was his owner secretly signaling him? A panel found no cheating.",
+   "ideas": 1,
+   "role": "misconception",
+   "claims": [
+    "F06",
+    "F07"
+   ],
+   "start": 8.2,
+   "end": 12.5
+  },
+  {
+   "id": "4",
+   "text": "Then a scientist, Oskar Pfungst, tested Hans.",
+   "caption": "Then a scientist, Oskar Pfungst, tested Hans.",
+   "ideas": 1,
+   "role": "parts",
+   "claims": [
+    "F21"
+   ],
+   "start": 12.5,
+   "end": 15.3
+  },
+  {
+   "id": "5",
+   "text": "If nobody there knew the answer, Hans failed. So the answer came from a person.",
+   "caption": "If nobody there knew the answer, Hans failed. So the answer came from a person.",
+   "ideas": 2,
+   "role": "mechanism",
+   "claims": [
+    "F08"
+   ],
+   "link": "L1",
+   "card": "NOBODY KNEW? HE FAILED.",
+   "start": 15.3,
+   "end": 21.0
+  },
+  {
+   "id": "6",
+   "text": "The questioner leaned in to watch the hoof, so Hans tapped.",
+   "caption": "The questioner leaned in to watch the hoof, so Hans tapped.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F12",
+    "F25"
+   ],
+   "link": "L2",
+   "start": 21.0,
+   "end": 25.3
+  },
+  {
+   "id": "7",
+   "text": "At the right number, the questioner's head lifted slightly. Hans stopped.",
+   "caption": "At the right number, the questioner's head lifted slightly. Hans stopped.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F12"
+   ],
+   "link": "L3",
+   "start": 25.3,
+   "end": 29.6
+  },
+  {
+   "id": "8",
+   "text": "The questioners gave these cues without knowing it.",
+   "caption": "The questioners gave these cues without knowing it.",
+   "ideas": 1,
+   "role": "mechanism",
+   "claims": [
+    "F19",
+    "F21"
+   ],
+   "link": "L4",
+   "start": 29.6,
+   "end": 32.8
+  },
+  {
+   "id": "9",
+   "text": "When blinders hid the questioner from him, Hans failed.",
+   "caption": "When blinders hid the questioner from him, Hans failed.",
+   "ideas": 1,
+   "role": "evidence",
+   "claims": [
+    "F11"
+   ],
+   "start": 32.8,
+   "end": 36.4
+  },
+  {
+   "id": "10",
+   "text": "Hans wasn't doing math. He was reading people.",
+   "caption": "Hans wasn't doing math. He was reading people.",
+   "ideas": 1,
+   "role": "payoff",
+   "claims": [
+    "F08",
+    "F12"
+   ],
+   "card": "NO MATH. JUST PEOPLE.",
+   "start": 36.4,
+   "end": 39.6
+  },
+  {
+   "id": "11",
+   "text": "Hans is part of why experiments are now run blind. The tester doesn't know the answer.",
+   "caption": "Hans is part of why experiments are now run blind. The tester doesn't know the answer.",
+   "ideas": 1,
+   "role": "payoff",
+   "claims": [
+    "F17",
+    "F18",
+    "F22"
+   ],
+   "start": 39.6,
+   "end": 45.3
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "10"
+  },
+  {
+   "kind": "mid",
+   "opens": "5",
+   "closes": "7",
+   "question": "If the answer came from a person, how did it reach the horse?"
+  }
+ ]
+}

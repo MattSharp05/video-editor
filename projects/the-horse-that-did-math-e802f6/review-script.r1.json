@@ -1,0 +1,18 @@
+[
+  {"line": "5", "rule": "chain", "severity": "major",
+   "fix": "L1 is only half spoken: line 5 gives the failure but never draws the link's conclusion ('so the answer comes from a person, not from Hans'), and line 4 ('watched the person asking') sets up the lean in line 6, not the knowledge test in line 5. Say the inference aloud in line 5 or straight after it (e.g. 'so the answer came from a person'), and make line 4 lead into the test (F08)."},
+  {"line": "12", "rule": "simplification", "severity": "major",
+   "fix": "'So today, many tests are run blind' makes Hans the cause of blind testing. F17's caveat says 'one reason, never the reason', and F17 is POST CAPTION, so the voice can't carry that causal claim. Word it as one reason (plan.json objective: 'one reason experiments are run blind'), e.g. 'Cases like Hans are one reason…'."},
+  {"line": "10", "rule": "picture-first", "severity": "major",
+   "fix": "'His owner' first appears in line 10. Nothing earlier says the owner asked the questions or shows him as 'the asker', so a viewer can't tie him to the cues in lines 6-8. Introduce the owner as the usual questioner on screen and in voice where the asker first appears (line 4 or 6; F21: 'involuntary movements on the part of its owner')."},
+  {"line": "10", "rule": "myth-once", "severity": "major",
+   "fix": "The myth gets rejected twice. Line 3 names a vague 'trick' and rejects it, then line 10 rejects the owner-faking version again, after the mechanism. Name the plan's misconception once, early, in line 3 (the owner secretly signalling the horse), reject it there, and fold 'he believed in Hans' (F02/F24) into line 8's 'nobody on purpose' so the rejection isn't repeated."},
+  {"line": "3", "rule": "numbers", "severity": "minor",
+   "fix": "'Experts' is looser than F06's 'commission of thirteen men' (a circus manager, zoo directors and a psychologist). Use 'a commission' or 'a panel' so the line stays inside F06/F07: they ruled out deliberate tricks only."},
+  {"line": "9", "rule": "simplification", "severity": "minor",
+   "fix": "Blinders didn't always hide the asker. In F11, Hans could see around them in 56 of 102 tests, and 11 were undecided. Say 'When blinders hid the asker, Hans failed' so the line stays incomplete but not wrong. Blinders must be on screen as the word is said."},
+  {"line": "7", "rule": "check-question", "severity": "minor",
+   "fix": "The check question ('Why did Hans fail when nobody knew?') can be answered, but only by inference: nothing says the asker's head lifts because they know the answer. Make that explicit, e.g. 'When the count hit the answer they knew…'."},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "fix": "'The asker' is a written word, and line 4 called them 'the person asking'. Keep one plain spoken term throughout lines 4, 6, 7 and 9 (e.g. 'the questioner' or 'the person asking')."}
+]

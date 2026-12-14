@@ -1,0 +1,16 @@
+[
+  {"line": "4", "rule": "chain", "severity": "minor",
+   "fix": "'watched the questioner' comes before line 5 gives the reason to look at a person (L1). Have Pfungst test Hans here ('tested Hans') and point at the questioner only after line 5's 'So the answer came from a person.'"},
+  {"line": "6", "rule": "simplification", "severity": "minor",
+   "fix": "'to watch the hoof' is the motive from F03, which plan.json cuts. F12 says only that the questioner bent forward involuntarily. Either drop the motive ('The questioner leaned in slightly, so Hans tapped') or cite F03 and keep it."},
+  {"line": "7", "rule": "ear", "severity": "minor",
+   "fix": "'At the answer' is vague when heard. Say 'At the right number' (F12: 'as soon as the desired number of taps was given')."},
+  {"line": "8", "rule": "chain", "severity": "minor",
+   "fix": "L4 is 'without meaning to or knowing it', but the line gives only 'on purpose', and the surprising half (they didn't know) is lost. 'Nobody' is also too broad: F15 shows that Pfungst could give the cues at will once he had found them. Name the askers and both halves, e.g. the questioners gave the cues without meaning to and without noticing (F19)."},
+  {"line": "9", "rule": "order", "severity": "minor",
+   "fix": "The blinders evidence proves the cues were visual (L2/L3), but it comes after L4 and before the payoff, so it reads as a step back. Move it straight after line 7, or cut it to keep the time budget."},
+  {"line": "9", "rule": "simplification", "severity": "minor",
+   "fix": "The blinders didn't hide the questioner. They blocked Hans's view, and F11 notes that he strained to see around them. Say 'When blinders blocked his view of the questioner, Hans failed.'"},
+  {"line": "11", "rule": "ear", "severity": "minor",
+   "fix": "'tests' can be heard as school tests. Say 'experiments' (F18/F22 wording) so the blind-design payoff lands as research method."}
+]

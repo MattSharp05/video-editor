@@ -1,0 +1,192 @@
+{
+ "set": "explainer",
+ "slot": {
+  "hook": "A horse kept getting the math right without knowing any math.",
+  "hook_technique": "contradiction",
+  "note": "routine planner's H1, kept as H1"
+ },
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "A horse kept getting the math right without knowing any math.",
+   "card": "RIGHT ANSWERS. NO MATH.",
+   "facts": [
+    "When the questioner knew the answer, 90 to 100% of Hans's responses were correct (F10)",
+    "Hans failed whenever nobody present knew the answer (F08: 'he can neither count, nor read, nor solve problems in arithmetic')"
+   ],
+   "promise": "Hans wasn't doing math. He was reading people.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "hidden-mechanism",
+   "spoken": "This horse got his sums right. The person asking was giving him the answers, without knowing it.",
+   "card": "HE WAS BEING TOLD",
+   "facts": [
+    "The questioner leaned slightly forward to start the tapping and gave a slight upward jerk of the head at the right number (F12)",
+    "The cues were not given intentionally; strangers gave them without being conscious of it (F19)"
+   ],
+   "promise": "Hans wasn't doing math. He was reading people.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "dated-number",
+   "spoken": "In Berlin, thirteen experts checked this horse for tricks. They found none.",
+   "card": "13 EXPERTS. NO TRICKS.",
+   "facts": [
+    "In Berlin on 12 September 1904, a 13-man commission found no trickery (F06)",
+    "The commission ruled out intentional signs only and asked for further investigation (F07)"
+   ],
+   "promise": "Hans wasn't doing math. He was reading people.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 1,
+    "sound_off": 2,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Low 3D shot in a cobbled Berlin courtyard, about 1904: Hans's right forefoot already mid-tap, a puff of dust; a chalkboard reading 3 + 2 soft behind him; the crowd still.",
+   "moves": "The hoof taps on the beat of the words; nothing else moves.",
+   "card_place": "upper third, above the horse's head, inside the safe area"
+  },
+  {
+   "id": "V2",
+   "approach": "unusual-framing",
+   "frame0": "Over Hans's ears, from the horse's eye line: the questioner in a hat faces camera, the crowd behind him, the hoof tapping at the bottom edge.",
+   "moves": "The questioner leans in a hair as the tapping starts.",
+   "card_place": "upper third, left, clear of the questioner's face"
+  },
+  {
+   "id": "V3",
+   "approach": "extreme-close-up",
+   "frame0": "Macro on Hans's dark eye; reflected in it, a man's head and hat against the sky.",
+   "moves": "The reflected head lifts slightly; the tapping sound stops; pull back to the courtyard by 2 s.",
+   "card_place": "upper third, centred"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The tapping hoof and the sum on the board show 'getting the math right' at the moment it is said.",
+   "risk": "The courtyard must read in one glance; keep the crowd quiet."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Puts the hidden answer (the questioner) in frame from the start, a fair clue.",
+   "risk": "The horse itself is barely visible, so 'a horse' lands weaker."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Striking, and the reflection plants the payoff.",
+   "risk": "An eye isn't 'math': words and picture diverge for the first second."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The hoof shows the sums.",
+   "risk": "'The person asking' is not on screen when it is said."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Words and picture both point at the person asking.",
+   "risk": "Gives the answer away before any mystery is built."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The reflected head is literally 'giving him the answers'.",
+   "risk": "Hard to read on a phone at frame 0."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "A crowd and a horse mid-performance fit 'experts checked this horse'.",
+   "risk": "The experts aren't visible; the number has no picture."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The faces behind the questioner can be the experts.",
+   "risk": "Thirteen faces on a phone are noise; the hook needs the horse."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Mysterious.",
+   "risk": "Words about experts, picture of an eye: no contiguity."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The hoof is mid-tap under '3 + 2' just as the voice says 'getting the math right', and the card 'RIGHT ANSWERS. NO MATH.' carries the contradiction with the sound off; the gap stays open until 'He was reading people' pays it off.",
+  "judge": "fresh agent (claude -p, read only hook-types.md/.json, hooks.json and the approved facts), 2026-12-14"
+ },
+ "judge": {
+  "scores": {
+   "H1": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2,
+    "total": 11,
+    "note": "Both claims hold. 'Kept getting the math right' is backed by F10 (90 to 100% right when the questioner knew), and 'without knowing any math' by F08 (he failed whenever nobody present knew the answer). One problem with the facts line: the hook's F08 entry quotes 'he can neither count, nor read, nor solve problems in arithmetic', and F08 in the facts file does not contain those words. Re-word that line to F08's text (or cite F21) before the check. The spoken line and the card need no change."
+   },
+   "H2": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1,
+    "total": 9,
+    "note": "Facts check out: F12 is the cue, and F19 and F03 show it was unintentional. But the second sentence gives away the payoff ('reading people') in the first 3 s, so there is little gap left. 'HE WAS BEING TOLD' is unclear with the sound off. Under V1 and V3 the person asking is not clearly on screen when the line names them. It passes at 9, but only just."
+   },
+   "H3": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 1,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 1,
+    "total": 7,
+    "note": "The facts file calls them a commission of 13 men (a circus manager, zoo directors, a psychologist), not 'experts'. Per F06 and F07, 'found none' means they ruled out intentional tricks only and asked for more investigation. The hook leaves out that caveat. It is meant to be a dated-number hook but gives no date. Nothing on screen shows the number. The promise is only implied."
+   }
+  },
+  "rejected": [
+   {
+    "id": "H3",
+    "why": "7/12, under the pass mark of 9. 'They found none' leaves out F06/F07's caveat: the commission ruled out intentional tricks only. And unintentional cueing is exactly what the payoff reveals, so the hook builds suspense on a half-truth. 'Experts' is also looser than the facts ('13 men'), and the visuals can't show the number."
+   }
+  ]
+ }
+}

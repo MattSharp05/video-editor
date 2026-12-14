@@ -1,0 +1,7 @@
+{
+  "Pfungst": {"say": "Pfoongst", "note": "German name, Oskar PFOONGST; an English listener accepts 'Foongst'. Check the ASR read-back; never 'P-fungst' as two syllables"},
+  "Oskar Pfungst": {"say": "Oskar Pfoongst", "note": "as above"},
+  "Hans": {"say": "Hahns", "note": "decided: the German 'Hahns' (as English documentaries say 'Clever Hans'), not 'Hanz' or the Danish 'Hance'"},
+  "von Osten": {"say": "fon OSS-ten", "note": "German v = f; short o"},
+  "Wilhelm": {"say": "VIL-helm", "note": "German W = V; English 'WILL-helm' is acceptable if the voice can't do it"}
+}

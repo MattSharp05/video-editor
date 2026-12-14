@@ -1,0 +1,191 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "structure_why": "the routine slot's structure, kept: the viewer has heard of (or now sees) a counting horse but never the cause; the mystery is real (a 13-man commission found no trick, F06)",
+ "objective": "After watching, the viewer can explain how Clever Hans got sums right without doing math (he read the asker's tiny, unintended lean and head lift) and why that is one reason experiments are run blind.",
+ "misconception": "It must have been a trick: the owner was secretly signalling the horse.",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "Hans only succeeds when someone present knows the answer, so the answer comes from a person, not from Hans",
+   "claims": [
+    "F08"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "after asking, the questioner leans slightly forward to watch the hoof, and Hans starts tapping",
+   "claims": [
+    "F12",
+    "F25"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "at the right number the questioner's head gives a slight upward jerk, and Hans stops",
+   "claims": [
+    "F12"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the questioners give these cues without meaning to or knowing it",
+   "claims": [
+    "F19",
+    "F21"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 40,
+  "wpm": 160,
+  "words": 107
+ },
+ "facts": [
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "link one: Hans failed whenever nobody knew the answer; also 'can neither count' behind the hook"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "the hook's first half: right when the questioner knew"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "links two and three: the lean and the head jerk"
+  },
+  {
+   "claim": "F19",
+   "outcome": "SAY",
+   "reason": "link four: cues need not be intentional"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "Berlin, foot-tapping, Pfungst a psychologist, involuntary movements"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SHOW",
+   "reason": "right forefoot tapping: the picture carries it"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SHOW",
+   "reason": "sums on the chalkboard (arithmetic, fractions) carried by the picture"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "the myth's rejection: experts found no cheating (intentional tricks)"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "the commission only ruled out deliberate tricks; the script says 'no cheating', never 'proved he could think'"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "the evidence that the cues were visual: blinders, Hans was at a loss"
+  },
+  {
+   "claim": "F02",
+   "outcome": "POST CAPTION",
+   "reason": "fairness to von Osten is carried in the voice by line 3 ('no cheating') and line 8 ('nobody on purpose'); his sincere belief and Pfungst's 'self-deception' go in the caption (round-1 review: myth rejected twice)"
+  },
+  {
+   "claim": "F24",
+   "outcome": "POST CAPTION",
+   "reason": "fairness to von Osten is carried in the voice by line 3 ('no cheating') and line 8 ('nobody on purpose'); his sincere belief and Pfungst's 'self-deception' go in the caption (round-1 review: myth rejected twice)"
+  },
+  {
+   "claim": "F23",
+   "outcome": "POST CAPTION",
+   "reason": "the owner's full name, Wilhelm von Osten, a maths teacher"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SAY",
+   "reason": "what 'run blind' means: the tester doesn't know"
+  },
+  {
+   "claim": "F18",
+   "outcome": "SAY",
+   "reason": "blind/double-blind design is how the effect is avoided"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "'part of why' experiments are run blind (secondary source; worded as 'part of why', never the reason); the name 'Clever Hans effect' goes in the caption"
+  },
+  {
+   "claim": "F09",
+   "outcome": "POST CAPTION",
+   "reason": "98% vs 8% in the number-card test: true and striking, but one series needs a caveat the voice can't spare"
+  },
+  {
+   "claim": "F14",
+   "outcome": "POST CAPTION",
+   "reason": "Pfungst played the horse with 25 people: nearly all gave the same head jerk"
+  },
+  {
+   "claim": "F15",
+   "outcome": "POST CAPTION",
+   "reason": "Pfungst kept giving the cue even after he found it"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "he still found his own cues hard to suppress"
+  },
+  {
+   "claim": "F01",
+   "outcome": "POST CAPTION",
+   "reason": "former maths teacher, showed Hans in a Berlin courtyard and never charged a fee"
+  },
+  {
+   "claim": "F03",
+   "outcome": "CUT",
+   "reason": "Pfungst's reconstruction of training, not an observation; L4 uses F19 instead"
+  },
+  {
+   "claim": "F13",
+   "outcome": "CUT",
+   "reason": "lab subject, not Hans's questioners (excluded)"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "secondary, off the chain (excluded)"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "why the questioner leaned in: to watch the hoof (link two)"
+  }
+ ],
+ "analogies": [],
+ "analogy_note": "no analogy: the real mechanism (a lean and a head lift) is itself visual and is animated directly",
+ "post_caption": [
+  "F09",
+  "F14",
+  "F15",
+  "F16",
+  "F01",
+  "F23",
+  "F02",
+  "F24"
+ ],
+ "post_caption_caveats": [
+  "The name 'Clever Hans effect' (an encyclopedia's summary) and its tie to the observer-expectancy effect.",
+  "The key finding was reported by Carl Stumpf's team in December 1904; Pfungst's book came out in German in 1907 (English 1911).",
+  "The 1904 commission only ruled out deliberate tricks; it never said Hans could think.",
+  "The 98% vs 8% figures come from one series of number-card tests; across all series Pfungst reports 90-100% right with knowledge and at most 10% without."
+ ],
+ "check_question": "Why did Hans fail when nobody in the room knew the answer?"
+}

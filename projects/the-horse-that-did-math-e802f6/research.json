@@ -1,0 +1,458 @@
+{
+ "topic": "Clever Hans: the 'counting' horse of Berlin and how Oskar Pfungst found out how he did it (the Clever Hans effect)",
+ "researched": "fresh researcher subagent (claude -p, brief per research.md) + fact-check pass in the main session, 2026-12-14: every Pfungst/Stumpf quote found verbatim in the Gutenberg #33936 text; F21-F24 added by the fact-check (APA Dictionary, Samhita & Gross 2013, Pfungst). researcher subagent, 2026-12-14 (primary: Pfungst, Clever Hans (The horse of Mr. von Osten), tr. C. L. Rahn, Henry Holt 1911, Project Gutenberg #33936, which reprints the Sept 12 1904 commission report and Stumpf's Dec 9 1904 report; secondary: Wikipedia 'Clever Hans', revision of 9 Nov 2026). Britannica refused the automated fetch.",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "Who owned and trained Hans, where and when, and what did the owner believe? (Was the owner a fraud or sincere?)",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F23",
+    "F24"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What could Hans apparently do, and how did he answer (hoof taps)? What kinds of questions?",
+   "answer": [
+    "F04",
+    "F05",
+    "F21"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "Who investigated, when (the 1904 commission; Pfungst's 1907 study), and what did the 1904 commission conclude?",
+   "answer": [
+    "F06",
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Pfungst's key tests and results: questioner who doesn't know the answer; questioner out of sight / blinkers; accuracy numbers",
+   "answer": [
+    "F09",
+    "F10",
+    "F11"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "What exact cues did Hans read, and were the questioners aware of them?",
+   "answer": [
+    "F12",
+    "F13",
+    "F14",
+    "F25"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Did Hans keep reacting to cues even when Pfungst knew about them?",
+   "answer": [
+    "F15",
+    "F16"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "What is the 'Clever Hans effect' and how is it linked to blind / double-blind design today?",
+   "answer": [
+    "F17",
+    "F18",
+    "F22"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Was Hans a hoax / von Osten a con man / Hans unable to do math? What happened to Hans and von Osten afterwards?",
+   "answer": [
+    "F03",
+    "F09",
+    "F19",
+    "F20"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Hans's owner, von Osten, was a former maths teacher who showed the horse in a courtyard in northern Berlin and never charged a fee.",
+   "quote": "A former instructor of mathematics in a German gymnasium, a passionate horseman and hunter ... No fee was ever taken. ... apartment houses in the northern part of Berlin.",
+   "source": "Oskar Pfungst, Clever Hans (The horse of Mr. von Osten), tr. C. L. Rahn, Henry Holt, 1911 (German original 1907), Project Gutenberg #33936, https://www.gutenberg.org/ebooks/33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "first name 'Wilhelm' is from F23 (Samhita & Gross 2013), not this quote; the quote joins three passages of the book",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Von Osten truly believed in his horse: Pfungst calls him 'fanatic in his conviction'.",
+   "quote": "He is fanatic in his conviction, he has an eccentric mind which is crammed full of theories from the phrenology of Gall to the belief that the horse is capable of inner speech",
+   "source": "Pfungst 1911, Gutenberg #33936 (as F01)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "Von Osten gave the cues without knowing it: when he was training Hans, he straightened up at the right tap 'without being conscious of it'.",
+   "quote": "The instructor, who had bent forward in order to watch the horse tapping, would involuntarily straighten up again at the third tap, without being conscious of it and quite unaware that he was thus giving a signal.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Pfungst's reconstruction of how the habit formed in training, not an observation; use for 'unintentional', not as a scene witnessed",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Hans, a Russian trotting horse, answered mostly by tapping his right forefoot, and he nodded or shook his head for yes and no.",
+   "quote": "the stately animal, a Russian trotting horse ... His chief mode of expression was tapping with his right forefoot. ... Thus \"yes\" was expressed by a nod, \"no\" by a deliberate movement from side to side",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "Hans seemed to do arithmetic, even fractions: asked 'How much is 2/5 plus 1/2?', he tapped 9, then 10.",
+   "quote": "The four fundamental processes were entirely familiar to him. Common fractions he changed to decimals, and vice versa ... \"How much is 2/5 plus 1/2?\" Answer: 9/10. (In the case of all fractions Hans would first tap the numerator, then the denominator; in this case, therefore, first 9, then 10).",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "this is how the act appeared to visitors, not what Hans could really do",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "On 12 September 1904 a commission of thirteen men, including a circus manager, zoo directors and psychologist Carl Stumpf, found no intentional tricks.",
+   "quote": "After a careful investigation they are unanimously agreed that such signs are out of the question under the conditions which were maintained during this investigation. ... BERLIN, September 12, 1904. ... a scientific commission composed of thirteen men",
+   "source": "Report of September 12, 1904, reprinted as Supplement II in Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "ruled out intentional tricks only, under its own conditions (see F07); say 'no cheating', never 'proved he could think'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "The commission didn't declare that Hans could think. It called the case worth 'a serious and incisive investigation'.",
+   "quote": "This is a case which appears in principle to differ from any hitherto discovered, and has nothing in common with training, in the usual sense of that word, and therefore is worthy of a serious and incisive investigation.",
+   "source": "Report of September 12, 1904, in Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Pfungst notes that the public misread the report as saying 'Hans was able to think'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "Stumpf's December report (with Pfungst's tests) found Hans failed whenever nobody present knew the answer, so he could neither count, read nor do arithmetic.",
+   "quote": "The horse failed in his responses whenever the solution of the problem that was given him was unknown to any of those present. ... Therefore he can neither count, nor read, nor solve problems in arithmetic.",
+   "source": "C. Stumpf, Report of December 9th, 1904, reprinted in Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "the finding dates from Stumpf's report of Dec 1904; Pfungst's book came out in German in 1907 (English 1911): don't say 'in 1907 Pfungst showed'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "When nobody present knew which number card Hans was shown, he got 8% right. When the questioner knew, he got 98% right.",
+   "quote": "in all there were 49 tests in which procedure was without knowledge, and 42 in which procedure was with knowledge. In the case of the former there were 8% correct responses, whereas in the case of the latter 98% of the answers were right.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "one series (reading numerals on cards); say 'in one test' if the numbers are used",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "Across all of Pfungst's test series, Hans got 90 to 100% right when the questioner knew the answer and at most 10% when no one did.",
+   "quote": "in the case of procedure with knowledge, 90 to 100% of the responses of the various series were correct, whereas, in those series of procedure without knowledge 10%, at most, of the responses were correct.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "With large blinders on, Hans got 6% right when he couldn't see the questioner and 89% when he could; Pfungst: 'the horse was at a loss the moment he was prevented from seeing the questioner'.",
+   "quote": "A total of 102 tests were made in which large blinders were used. In 35 of these, the experimenter certainly was \"not seen\" in 56 cases he was \"seen\" and the remaining 11 are \"undecided\". Under the first of these categories 6% of Hans's answers were correct (i. e. only two), under the second head 89% were correct ... In other words, the horse was at a loss the moment he was prevented from seeing the questioner",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "Hans strained to look around the blinders, so 11 tests were 'undecided'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "The cue: once the problem was asked, the questioner leaned slightly forward and Hans started tapping. At the right number, the questioner gave a tiny upward jerk of the head and Hans stopped.",
+   "quote": "As soon as the experimenter had given a problem to the horse, he, involuntarily, bent his head and trunk slightly forward and the horse would then put the right foot forward and begin to tap ... As soon as the desired number of taps was given, the questioner would make a slight upward jerk of the head.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "Pfungst measured the head jerk in the lab: it averaged about 1 millimetre.",
+   "quote": "where in 75 tests the average height of the jerk is 1 millimeter",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "a lab measurement of one human subject (von Allesch) playing the questioner, not Hans's questioners; not approved for the script",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F14",
+   "claim": "Pfungst stood in for Hans with 25 people. He tapped until he saw their 'stop' cue, and nearly all gave the same unconscious head jerk.",
+   "quote": "I thus tested, all in all, twenty-five persons, of every age and sex (including children of five and six years) ... Only in a few isolated instances did they report that they were conscious of any movements on their part. With the exception of two persons, they all made the same involuntary movements ... the most important of which was the sudden slight upward jerk of the head when the final number was reached.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "Even after he had found the cue, Pfungst kept giving it without meaning to.",
+   "quote": "I myself for some time made these involuntary movements quite unwittingly and even after I had discovered the nature of these movements and had thus become enabled to call forth at will all the various responses on the part of the horse, I still succeeded in giving the signs in the earlier naive involuntary manner.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "'succeeded' here means he could still give the signs unwittingly, which he presents as something he managed, not as a failure to stop",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F16",
+   "claim": "Pfungst wrote that he still found his own cues as hard to suppress as when he was working with the horse.",
+   "quote": "My own expressive movements, on the other hand, are as pronounced as ever. I still find the attempt to suppress them as difficult now as when I was working with the horse",
+   "source": "Pfungst 1911, Gutenberg #33936 (footnote Q)",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "This kind of error in research is now called the Clever Hans effect, and it is tied to the observer-expectancy effect.",
+   "quote": "this type of artifact in research methodology has since been referred to as the Clever Hans effect ... has continued to be important to the observer-expectancy effect and later studies in animal cognition.",
+   "source": "Wikipedia, 'Clever Hans', https://en.wikipedia.org/wiki/Clever_Hans (rev. 9 Nov 2026)",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "secondary (Wikipedia, uncited sentence); the term and the link to blind design are textbook-standard; worded as 'one reason', never 'the reason'",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "To stop it, experiments are run double-blind: neither the experimenter nor the subject knows which condition the subject is in.",
+   "quote": "make experiments double-blind, meaning that neither the experimenter nor the subject knows what condition the subject is in",
+   "source": "Wikipedia, 'Clever Hans', https://en.wikipedia.org/wiki/Clever_Hans (rev. 9 Nov 2026)",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "secondary (Wikipedia); the definition of a blind procedure is confirmed by F22 (APA Dictionary); Pfungst's 'procedure without knowledge' (F09) is the early form",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F19",
+   "claim": "Stumpf's report said the cues 'need not be given intentionally': Hans also answered strangers correctly, and they had no idea they were signalling.",
+   "quote": "These aids need not, however,--and this is the peculiarly interesting feature in the case,--be given intentionally. The proof for this is found in the fact that in the absence of Mr. von Osten the horse gave correct replies to a large number of persons ... without their being in any way conscious of having given any kind of signal.",
+   "source": "C. Stumpf, Report of December 9th, 1904, in Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F20",
+   "claim": "Von Osten died in 1909.",
+   "quote": "After von Osten died in 1909, Hans was acquired by several owners.",
+   "source": "Wikipedia, 'Clever Hans', https://en.wikipedia.org/wiki/Clever_Hans (rev. 9 Nov 2026)",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "secondary only; off the chain; not approved",
+   "verification": "secondary",
+   "approved": false
+  },
+  {
+   "id": "F21",
+   "claim": "Clever Hans was a 'thinking horse' that became famous in Berlin around 1900 and signalled answers by tapping his foot; psychologist Oskar Pfungst showed he was responding to minimal cues, involuntary movements by his owner.",
+   "quote": "the “thinking horse,” reputed to be able to solve mathematical problems, spell words, distinguish colors, and identify coins, that became famous in Berlin around 1900. It signaled its answers by tapping its foot. However, German psychologist Oskar Pfungst (1874–1932), using experimental methods, demonstrated that the horse was responding to minimal cues in the form of involuntary movements on the part of its owner.",
+   "source": "APA Dictionary of Psychology, 'Clever Hans', https://dictionary.apa.org/clever-hans",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F22",
+   "claim": "In a blind procedure, the people running the test don't know the condition (a double blind: neither participants nor experimenters know).",
+   "quote": "a double blind is a procedure in which both the participants and the experimenters interacting with them are unaware of the particular experimental conditions",
+   "source": "APA Dictionary of Psychology, 'blind', https://dictionary.apa.org/blind",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F23",
+   "claim": "Hans's owner and teacher was Wilhelm von Osten, a mathematics teacher; Pfungst explained the case in 1907.",
+   "quote": "After 4 y of training by his master Wilhelm von Osten, a mathematics teacher, the horse was presented to the public. ... Finally in 1907, the phenomenon was explained by the meticulous examination of Professor Oscar Pfungst",
+   "source": "Samhita L, Gross HJ. The 'Clever Hans Phenomenon' revisited. Communicative & Integrative Biology 6(6):e27122, 2013, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3921203/",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "the year 1907 is the book's; the key finding was reported in Dec 1904 (F08); use the name, keep the year out of the voice",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F24",
+   "claim": "Pfungst concluded von Osten was not deceiving anyone: it was 'pure self-deception'.",
+   "quote": "everything would indicate that we have here not an intention to deceive the public, but a case of pure self-deception.",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F25",
+   "claim": "As soon as the questioner gave the problem, he bent forward slightly to watch the horse's foot more closely.",
+   "quote": "as soon as the questioner gave the problem he bent forward--be it ever so slightly--in order to observe the horse's foot the more closely, for the foot was the horse's organ of speech",
+   "source": "Pfungst 1911, Gutenberg #33936",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Hans was a hoax and von Osten was a con man who signalled him on purpose.",
+   "where_seen": "the 1904 public cry of 'fraud' (Pfungst 1911); popular retellings",
+   "verdict": "false: the cues were unintentional (F03, F19); he took no fee (F01); strangers got answers without him (F19)"
+  },
+  {
+   "belief": "The 1904 expert commission confirmed that Hans could think or count.",
+   "where_seen": "1904 press, as described by Pfungst",
+   "verdict": "false: it ruled out deliberate tricks only and asked for further investigation (F06, F07)"
+  },
+  {
+   "belief": "Hans could really do maths.",
+   "where_seen": "1904 exhibitions and newspapers",
+   "verdict": "false: 8% vs 98% (F09), 'he can neither count, nor read, nor solve problems in arithmetic' (F08)"
+  },
+  {
+   "belief": "Hans was just a dumb horse and the story is only about being fooled.",
+   "where_seen": "casual retellings",
+   "verdict": "misleading: Stumpf calls Hans's perception of minimal movements 'astounding in the highest degree' (Dec 1904 report). Usable only as a new claim after a fact-check"
+  },
+  {
+   "belief": "Hans listened for sounds or words from the questioner.",
+   "where_seen": "common guess",
+   "verdict": "false per Pfungst: 'it was certain that auditory sensations did not enter it'; the cues were visual (F11)"
+  },
+  {
+   "belief": "Pfungst solved the case in 1907.",
+   "where_seen": "many summaries, Wikipedia lead",
+   "verdict": "partly: the finding was reported on December 9, 1904 (F08); the book came out in German in 1907 and in English in 1911"
+  },
+  {
+   "belief": "Once you know about the cue you can simply stop giving it.",
+   "where_seen": "implied in retellings",
+   "verdict": "false per Pfungst himself (F15, F16)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Hans was drafted in World War I and 'killed in action in 1916 or was consumed by hungry soldiers'",
+   "reason": "seen only in Wikipedia, citing Samhita & Gross 2013 (Commun. Integr. Biol. 6(6) e27122); the wording is a hedged guess, and it is off the explainer's chain"
+  },
+  {
+   "item": "Hans was sold to Karl Krall (Elberfeld horses)",
+   "reason": "not in the fetched sources; unverified"
+  },
+  {
+   "item": "Von Osten died bitter or heartbroken because of the findings",
+   "reason": "no source found"
+  },
+  {
+   "item": "'Hans couldn't do anything at all'",
+   "reason": "overstated: he really did learn to read minute head movements; use F08/F09 wording instead"
+  },
+  {
+   "item": "Britannica wording on the Clever Hans effect",
+   "reason": "Britannica refused the automated fetch; not read"
+  },
+  {
+   "item": "'In 1907 Pfungst showed...' (the idea's dating)",
+   "reason": "the finding was reported 9 Dec 1904 (F08); 1907 is the German book (F23). The voice gives no year; the caption may say the book came out in 1907"
+  },
+  {
+   "item": "The 1 millimetre head jerk (F13)",
+   "reason": "measured on a lab subject, not Hans's questioners; needs a caveat longer than the line"
+  },
+  {
+   "item": "Von Osten died in 1909 (F20)",
+   "reason": "secondary only and off the chain"
+  },
+  {
+   "item": "Von Osten was a fraud / con man",
+   "reason": "contradicted by F02, F19, F24 (planner note: he believed it)"
+  }
+ ]
+}
