@@ -142,3 +142,16 @@ None yet.
 - Sign-off split: `signoff` (41.04-42.86, card "On the way down", plane diving nose-down, pitch -0.5, 95 px/s) and a
   new `gulp` scene (42.86-45.76, card "Swallow or yawn often": the tube opens on "swallow" and on "yawn", air streaming
   up each time). Mix re-run for the extra wipe (`mix.py`, CC0 sfx-46).
+- Render v4: chunks CONC 4 (~18 min; the last chunk needed TOTAL=1373: run_v1.sh's default TOTAL uses +2.2 s while
+  the spec tail is 1.2 s), `mux.sh v4`. 1080x1920, 45.77 s, 35.3 MB, -14.2 LUFS, -2.3 dBTP. Cover 3.0 s.
+- qa-render: 26 pass, 4 warn (hook.firstSentence artefact, pace 149 wpm, timing.boundaries mid-clause, tokenLint), 0 fail.
+- `stills/contact-2s.jpg` now built from exact frames (select every 60th): the old `fps=0.5` sheet showed each tile
+  ~1 s later than its label, which is where v3's "40.0 s" caption note came from.
+- Fresh visual score v4: 12/14, passed (frame0 2, safe_area 1, contrast 2, tokens 2, highlight 1, script 2, facts 2).
+  Open: the lower tube/nose sits under the Reels right rail; the descent's pink strain arrives with "harder," (two
+  accents); no swallow/yawn drawn, only the tube opening.
+- Mute test (fresh judge, full render): recovered climb, swell and air out, drum pushed in, tube shut, tube opening,
+  cold block, plane descending, tube opening on swallow. Missed: spark direction (up vs down) from stills; the payoff
+  read as a repeat of the swell beat; the 24-29.5 s stuck beat is a long near-static hold.
+- Motion readout (full render, mc_readout.py): median 1.25 movers/s, <6 in 36 of 44 s: still low. Not run: quarter-scale
+  preview, determinism.
