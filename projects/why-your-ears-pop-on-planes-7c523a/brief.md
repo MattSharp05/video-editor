@@ -155,3 +155,6 @@ None yet.
   read as a repeat of the swell beat; the 24-29.5 s stuck beat is a long near-static hold.
 - Motion readout (full render, mc_readout.py): median 1.25 movers/s, <6 in 36 of 44 s: still low. Not run: quarter-scale
   preview, determinism.
+
+## Delivered v4 (2026-12-14)
+- Render checkpoint posted (review passed; Broadcast: approved, next_step null). git dc0daaa.
