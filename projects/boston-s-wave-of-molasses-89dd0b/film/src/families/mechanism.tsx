@@ -20,7 +20,7 @@ export const Mechanism: React.FC = () => {
   return (
     <>
       <Backdrop three={D3 ? <D3 {...pp} /> : null} flat={!D3 && D2 ? <D2 {...pp} /> : null} />
-      <Headline text={pr.headline} k={k} fps={s.fps} />
+      {pr.headline && <Headline text={pr.headline} k={k} fps={s.fps} />}
       {(pr.labels ?? []).map((l, i) => {
         const lk = s.since(l.at);
         return lk < 0 ? null : (

@@ -62,8 +62,8 @@ const Obj = z.discriminatedUnion('kind', [
 const Props = {
   hook: z.strictObject({headline: txt, highlight: z.string().optional(), kicker: txt.optional(), num: Num.optional(),
     picture: z.string().optional(), object: Obj.optional()}),
-  mechanism: z.strictObject({headline: txt, picture: z.string().min(1), labels: z.array(label).max(4).optional(), source: txt.optional()}),
-  number: z.strictObject({headline: txt, num: Num, label: txt.optional(), compare: z.strictObject({label: txt, num: Num}).optional(),
+  mechanism: z.strictObject({headline: txt.optional(), picture: z.string().min(1), labels: z.array(label).max(4).optional(), source: txt.optional()}),
+  number: z.strictObject({headline: txt.optional(), picture: z.string().optional(), num: Num, label: txt.optional(), compare: z.strictObject({label: txt, num: Num}).optional(),
     source: txt.optional()}),
   comparison: z.strictObject({headline: txt.optional(),
     left: z.strictObject({label: txt, num: Num.optional(), ...anchor}),
@@ -84,7 +84,8 @@ const sceneBase = {
   camera: z.enum(CAMERA_MOVES).default('push'),
   sensitive: z.boolean().optional(), // injury, grief, a medical moment: no sound effects
   hold: z.boolean().optional(),      // the picture is meant to stand still here (qa-facts `holds`: render.dead skips it)
-  cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), ...anchor})).optional(),
+  // cut: the picture hard-cuts to another shot on this cue (the-horse-that-did-math redo): qa-facts lists it as a cut
+  cues: z.array(z.strictObject({id: z.string().min(1), what: z.string().min(1), cut: z.boolean().optional(), ...anchor})).optional(),
   sfx: z.array(z.strictObject({id: z.string().min(1), src: z.string().min(1), note: z.string().optional(),
     gain: z.number().optional(), ...anchor})).optional(),
 };

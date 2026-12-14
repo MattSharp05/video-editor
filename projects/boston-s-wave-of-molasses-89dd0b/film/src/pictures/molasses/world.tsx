@@ -36,7 +36,7 @@ export const M = {
   skin: '#d6a689', coat1: '#2b2a2c', coat2: '#3d342c', coat3: '#4b4337', coat4: '#2f3640', shawl: '#5a3a3a', // lint-ok: period clothes
   navy: '#1c2433', white: '#eef0f0', hat: '#1c1a18', boot: '#17130f', // lint-ok: sailors' blues and whites
   water: '#3e4b52', hull: '#2a2b2d', sky0: '#c9d1d6', sky1: '#9fadb8', skyLow: '#d8d8d2', // lint-ok: winter harbour and sky
-  sun: '#fff1dc', hemiSky: '#c8d4de', hemiGround: '#8a7f72', breath: '#f2f4f5', glassT: '#dfe8ec', mercury: '#c0281e', // lint-ok: light and props
+  sun: '#fff1dc', hemiSky: '#c8d4de', hemiGround: '#8a7f72', breath: '#f2f4f5', glassT: '#dfe8ec', mercury: '#c0281e', lamp: '#ffc77a', // lint-ok: light and props
 };
 
 // ───────── small helpers
@@ -286,6 +286,12 @@ export const Tank: React.FC<{p?: V3; burst?: number; t: number; ooze?: number}> 
       const out = (6 + 22 * r('o')) * k * (0.6 + ring / TANK.rings), up = (5 * r('u') - 2) * k + -9 * k * k * (ring / TANK.rings);
       pos = [Math.sin(mid) * out, Math.max(rh / 2, pos[1] + up), Math.cos(mid) * out];
       rot = [(r('a') - 0.5) * 2.2 * k, a0 + (r('b') - 0.5) * 1.2 * k, (r('c') - 0.5) * 1.6 * k];
+      // burst 1..2: the wreck settles: every thrown plate comes to rest flat in the molasses
+      if (burst > 1) {
+        const q = smooth(burst - 1), out = (6 + 22 * r('o')) * (0.6 + ring / TANK.rings);
+        pos = [lerp(pos[0], Math.sin(mid) * out, q), lerp(pos[1], 0.6 + 0.4 * r('u'), q), lerp(pos[2], Math.cos(mid) * out, q)];
+        rot = [lerp(rot[0], (r('a') > 0.5 ? 1 : -1) * 1.45, q), rot[1], lerp(rot[2], (r('c') - 0.5) * 0.4, q)];
+      }
     }
     plates.push(<mesh key={`${ring}-${i}`} geometry={plateGeo} material={plateMat} position={pos} rotation={rot} castShadow receiveShadow />);
   }
@@ -302,7 +308,7 @@ export const Tank: React.FC<{p?: V3; burst?: number; t: number; ooze?: number}> 
         {[-0.25, 0.25].map((z) => <mesh key={z} position={[0, TANK.h / 2, z]}><boxGeometry args={[0.06, TANK.h, 0.06]} /><meshStandardMaterial color={M.steel} /></mesh>)}
       </group>}
       {ooze > 0 && <Drips t={t} n={18} r={TANK.r + 0.05} h={TANK.h} k={ooze} />}
-      {b > 0 && <FlyingRivets t={t} b={b} />}
+      {b > 0 && burst <= 1 && <FlyingRivets t={t} b={b} />}
     </group>
   );
 };
@@ -404,7 +410,8 @@ export const useMolMat = (thick = 0, vc = false) => {
     color: vc ? '#ffffff' : M.mol, vertexColors: vc, side: vc ? THREE.DoubleSide : THREE.FrontSide, // lint-ok: vertex colours carry the colour
     metalness: 0, clearcoat: 1, envMap: env, specularIntensity: 1, sheen: 0.12, sheenColor: new THREE.Color(M.molThin), sheenRoughness: 0.5,
   }), [env, vc]);
-  m.roughness = 0.2 + 0.16 * thick; m.clearcoatRoughness = 0.03 + 0.12 * thick; m.envMapIntensity = 0.55 - 0.3 * thick;
+  // clear-coat Fresnel mirrors the grey sky at grazing angles (flat sheets read as grey water): keep both low
+  m.roughness = 0.2 + 0.16 * thick; m.clearcoat = 0.55 - 0.3 * thick; m.clearcoatRoughness = 0.05 + 0.15 * thick; m.envMapIntensity = 0.32 - 0.17 * thick;
   return m;
 };
 // The crest profile in units (dz / Wc, y / H): back slope up, a lip curling forward over a hollow, then the face to
@@ -877,5 +884,58 @@ export const Set: React.FC<{t: number; burst?: number; ooze?: number; buckle?: {
     <Gulls t={t} p={[-30, 22, -40]} r={14} />
     <Smoke t={t} p={[16, 15, -20]} s={0.7} seed="c1" />
     <Smoke t={t} p={[15, 16, 4]} s={0.6} seed="c2" />
+  </group>
+);
+
+// ───────── night and the lab (phase 2)
+/** A hand lantern: a warm glass box and a short-range light (a physical light colour, not the accent). flicker by t. */
+export const Lantern: React.FC<{p: V3; t: number; k?: number; seed?: number}> = ({p, t, k = 1, seed = 0}) => {
+  const f = k * (0.85 + 0.15 * Math.sin(t * 11 + seed * 3) * Math.sin(t * 7.3 + seed));
+  return (
+    <group position={p}>
+      <mesh><boxGeometry args={[0.16, 0.24, 0.16]} /><meshStandardMaterial color={M.lamp} emissive={M.lamp} emissiveIntensity={2.2 * f} transparent opacity={0.9} /></mesh>
+      <mesh position={[0, 0.16, 0]}><coneGeometry args={[0.12, 0.08, 4]} /><meshStandardMaterial color={M.hat} /></mesh>
+      <pointLight color={M.lamp} intensity={6 * f} distance={7} decay={1.6} />
+    </group>
+  );
+};
+/** A lab beaker of molasses with a spoon lifting out of it. warm: it runs off the spoon in a thin quick stream and
+ *  drops; chilled (cold 1): frost on the glass and the molasses hangs from the spoon in a thick rope. lift 0..1. */
+export const Beaker: React.FC<{p: V3; t: number; cold: number; lift: number}> = ({p, t, cold, lift}) => {
+  const mol = useMolMat(cold);
+  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({color: M.glassT, roughness: 0.08, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false}), []);
+  const frost = useMemo(() => new THREE.MeshStandardMaterial({color: M.snow, roughness: 1, transparent: true, opacity: 0.45, depthWrite: false}), []);
+  const steel = useMemo(() => new THREE.MeshStandardMaterial({color: M.rail, roughness: 0.25, metalness: 0.9}), []);
+  const R = 0.11, H = 0.26, level = 0.17;
+  const sy = level + 0.02 + 0.22 * lift, sx = 0.02;
+  // the strand: warm thins to a thread that breaks into drops; chilled stays a thick rope sagging to the surface
+  const strandR = cold > 0.5 ? 0.022 : 0.004, n = 5;
+  return (
+    <group position={p}>
+      <mesh material={glass} position={[0, H / 2, 0]}><cylinderGeometry args={[R, R, H, 32, 1, true]} /></mesh>
+      <mesh material={mol} position={[0, level / 2, 0]}><cylinderGeometry args={[R - 0.004, R - 0.004, level, 32]} /></mesh>
+      {cold > 0.5 && <mesh material={frost} position={[0, H / 2, 0]} scale={1.01}><cylinderGeometry args={[R, R, H, 32, 1, true]} /></mesh>}
+      {/* spoon: bowl and handle */}
+      <group position={[sx, sy, 0]} rotation={[0, 0, 0.25]}>
+        <mesh material={steel} scale={[1, 0.4, 0.7]}><sphereGeometry args={[0.035, 14, 8]} /></mesh>
+        <Beam a={[0.02, 0.01, 0]} b={[0.06, 0.24, 0]} w={0.01} h={0.004} mat={steel} />
+        {cold > 0.5 && <mesh material={mol} position={[0, -0.02, 0]} scale={[1.1, 0.6, 0.8]}><sphereGeometry args={[0.04, 12, 8]} /></mesh>}
+      </group>
+      {lift > 0.05 && <Limb a={[sx, sy - 0.02, 0]} b={[sx - 0.005, level + 0.005, 0]} r={strandR * (cold > 0.5 ? 1 + 0.2 * Math.sin(t * 1.5) : 1)} mat={mol} />}
+      {lift > 0.05 && cold <= 0.5 && Array.from({length: n}, (_, i) => {
+        const k = ((t * 1.6 + i / n) % 1);
+        return <mesh key={i} material={mol} position={[sx, sy - 0.03 - k * (sy - level - 0.03), 0]} scale={[1, 1.4, 1]}><sphereGeometry args={[0.009, 8, 6]} /></mesh>;
+      })}
+      {cold > 0.5 && lift > 0.05 && <mesh material={mol} position={[sx, level + 0.012, 0]} scale={[1.6, 0.5, 1.6]}><sphereGeometry args={[0.03, 12, 8]} /></mesh>}
+    </group>
+  );
+};
+/** The lab bench and wall behind the beakers: plain, pale, out of the way. */
+export const Bench: React.FC = () => (
+  <group>
+    <mesh position={[0, 0.45, 0]} receiveShadow castShadow><boxGeometry args={[2.4, 0.06, 1.0]} /><meshStandardMaterial color={M.darkwood} roughness={0.5} /></mesh>
+    <mesh position={[0, 0.2, 0]}><boxGeometry args={[2.3, 0.4, 0.9]} /><meshStandardMaterial color={M.door} roughness={0.8} /></mesh>
+    <mesh position={[0, 1.5, -0.6]} receiveShadow><boxGeometry args={[4, 3, 0.05]} /><meshStandardMaterial color={M.trim} roughness={0.9} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow><planeGeometry args={[6, 6]} /><meshStandardMaterial color={M.walk} roughness={0.9} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} /></mesh>
   </group>
 );

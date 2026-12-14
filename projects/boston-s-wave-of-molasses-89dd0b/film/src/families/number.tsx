@@ -8,6 +8,7 @@ import type {NumSpec, PropsOf} from '../spec/schema';
 import {G, Headline, Panel, Source, T, pop, ramp, stage, textIn, useScene} from './parts';
 import {Backdrop, is3d} from './backdrop';
 import {useMat} from './stage3d';
+import {PICTURES} from '../pictures';
 
 const count = (n: NumSpec, k: number) => {
   if (n.value === undefined) return n.text;
@@ -28,7 +29,12 @@ export const NumberScene: React.FC = () => {
   const max = Math.max(pr.num.value ?? 1, pr.compare?.num.value ?? 0) || 1;
   const bars = pr.compare && pr.num.value !== undefined && pr.compare.num.value !== undefined;
   const grow = (kk: number, v: number) => (v / max) * ramp(kk, motion.slow);
-  const three = is3d && (bars || pr.num.value !== undefined) ? (
+  // a film picture behind the number (molasses 2026-12-14): the number lands over the film's own world, not pillars
+  const pic = pr.picture ? PICTURES[pr.picture] : undefined;
+  if (pr.picture && !pic) throw new Error(`picture "${pr.picture}" is not registered in src/pictures/index.ts`);
+  const anchors = Object.fromEntries((s.scene.cues ?? []).map((c) => [c.id, c.at]));
+  const PD3 = is3d ? pic?.d3 : undefined;
+  const three = PD3 ? <PD3 t={s.lf / s.fps} dur={s.dur} p={s.p} fps={s.fps} since={s.since} stage={stage} anchors={anchors} /> : is3d && (bars || pr.num.value !== undefined) ? (
     <group position={[0, 0, 0]}>
       <Pillar x={bars ? 1 : 0} h={2.2 * grow(nk, pr.num.value ?? max)} role="signal" />
       {bars && <Pillar x={-1} h={2.2 * grow(ck, pr.compare!.num.value!)} role="second" />}
@@ -51,7 +57,7 @@ export const NumberScene: React.FC = () => {
   return (
     <>
       <Backdrop flat={flat} three={three} />
-      <Headline text={pr.headline} k={k} fps={s.fps} />
+      {pr.headline && <Headline text={pr.headline} k={k} fps={s.fps} />}
       {nk >= 0 && (
         <div style={{position: 'absolute', top: numTop, left: stage.left, width: stage.width, textAlign: 'center',
           transform: `scale(${interpolate(pop(nk, s.fps), [0, 1], [0.7, 1])})`}}>

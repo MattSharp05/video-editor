@@ -1,0 +1,459 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 41.733,
+ "cuts": [
+  4.141,
+  8.37,
+  9.731,
+  12.391,
+  12.749,
+  13.396,
+  15.619,
+  16.98,
+  18.421,
+  19.793,
+  22.226,
+  24.529,
+  26.534,
+  27.181,
+  31.48,
+  35.859
+ ],
+ "numbers": [
+  {
+   "text": "21",
+   "in": 17.06,
+   "next": 18.421,
+   "key": true,
+   "scene": "toll"
+  },
+  {
+   "text": "3×",
+   "in": 30.119,
+   "next": 31.48,
+   "key": false,
+   "scene": "lab"
+  }
+ ],
+ "labels": [],
+ "keyed": [
+  {
+   "at": 8.37,
+   "word": "walls",
+   "after": 8.32,
+   "what": "tank: cut to the riveted seam weeping molasses"
+  },
+  {
+   "at": 12.391,
+   "word": "burst",
+   "after": 12.341,
+   "what": "burst: cut close: rivets shear out of the seam"
+  },
+  {
+   "at": 12.749,
+   "word": "open",
+   "after": 12.699,
+   "what": "burst: cut to the tank: plates peel, the molasses pours out"
+  },
+  {
+   "at": 15.619,
+   "word": "people",
+   "after": 15.569,
+   "what": "wave: cut to the wagon and people as the wave takes them"
+  },
+  {
+   "at": 17.06,
+   "word": "Twenty-one",
+   "after": 17.01,
+   "what": "toll: 21"
+  },
+  {
+   "at": 19.793,
+   "word": "Why",
+   "after": 19.743,
+   "what": "rescue: cut closer: a sailor's legs drag through the molasses"
+  },
+  {
+   "at": 24.529,
+   "word": "freezing",
+   "after": 24.479,
+   "what": "cold: cut to the thermometer: the column sinks"
+  },
+  {
+   "at": 26.534,
+   "word": "thicker",
+   "after": 26.484,
+   "what": "cold: cut to the surface: ripples stop and wrinkle"
+  },
+  {
+   "at": 30.119,
+   "word": "three",
+   "after": 30.069,
+   "what": "lab: 3×"
+  },
+  {
+   "at": 28.69,
+   "word": "chilled",
+   "after": 28.64,
+   "what": "lab: the chilled spoon lifts: the molasses hangs in a rope"
+  },
+  {
+   "at": 35.211,
+   "word": "hours",
+   "after": 35.161,
+   "what": "held: the lantern burns lower; still pulling"
+  },
+  {
+   "at": 39.016,
+   "word": "cold",
+   "after": 38.966,
+   "what": "payoff: the night frost spreads over the flooded street"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "walls",
+   "after": 8.32,
+   "what": "tank: cut to the riveted seam weeping molasses"
+  },
+  {
+   "word": "burst",
+   "after": 12.341,
+   "what": "burst: cut close: rivets shear out of the seam"
+  },
+  {
+   "word": "open",
+   "after": 12.699,
+   "what": "burst: cut to the tank: plates peel, the molasses pours out"
+  },
+  {
+   "word": "people",
+   "after": 15.569,
+   "what": "wave: cut to the wagon and people as the wave takes them"
+  },
+  {
+   "word": "Twenty-one",
+   "after": 17.01,
+   "what": "toll: 21"
+  },
+  {
+   "word": "Why",
+   "after": 19.743,
+   "what": "rescue: cut closer: a sailor's legs drag through the molasses"
+  },
+  {
+   "word": "freezing",
+   "after": 24.479,
+   "what": "cold: cut to the thermometer: the column sinks"
+  },
+  {
+   "word": "thicker",
+   "after": 26.484,
+   "what": "cold: cut to the surface: ripples stop and wrinkle"
+  },
+  {
+   "word": "three",
+   "after": 30.069,
+   "what": "lab: 3×"
+  },
+  {
+   "word": "chilled",
+   "after": 28.64,
+   "what": "lab: the chilled spoon lifts: the molasses hangs in a rope"
+  },
+  {
+   "word": "hours",
+   "after": 35.161,
+   "what": "held: the lantern burns lower; still pulling"
+  },
+  {
+   "word": "cold",
+   "after": 38.966,
+   "what": "payoff: the night frost spreads over the flooded street"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.08,
+   "out": 2.66,
+   "text": "In nineteen nineteen, a wave of molasses"
+  },
+  {
+   "in": 2.66,
+   "out": 4.101,
+   "text": "swept through Boston."
+  },
+  {
+   "in": 4.101,
+   "out": 6.821,
+   "text": "The molasses sat in a giant tank."
+  },
+  {
+   "in": 6.821,
+   "out": 9.691,
+   "text": "Engineers later found its walls too thin."
+  },
+  {
+   "in": 9.691,
+   "out": 11.557,
+   "text": "On a mild January day,"
+  },
+  {
+   "in": 11.557,
+   "out": 13.356,
+   "text": "the tank burst open."
+  },
+  {
+   "in": 13.356,
+   "out": 14.784,
+   "text": "The wave crushed buildings"
+  },
+  {
+   "in": 14.784,
+   "out": 16.94,
+   "text": "and caught people and horses."
+  },
+  {
+   "in": 16.94,
+   "out": 18.381,
+   "text": "Twenty-one people died."
+  },
+  {
+   "in": 18.381,
+   "out": 19.673,
+   "text": "Rescuers rushed in."
+  },
+  {
+   "in": 19.673,
+   "out": 22.186,
+   "text": "Why was the rescue so hard?"
+  },
+  {
+   "in": 22.186,
+   "out": 24.986,
+   "text": "After dark, the air dropped below freezing."
+  },
+  {
+   "in": 24.986,
+   "out": 27.141,
+   "text": "The molasses grew much thicker."
+  },
+  {
+   "in": 27.141,
+   "out": 29.284,
+   "text": "Harvard lab tests found chilled molasses"
+  },
+  {
+   "in": 29.284,
+   "out": 31.44,
+   "text": "can get three times thicker."
+  },
+  {
+   "in": 31.44,
+   "out": 33.663,
+   "text": "The thick molasses held people fast,"
+  },
+  {
+   "in": 33.663,
+   "out": 35.819,
+   "text": "so some rescues took hours."
+  },
+  {
+   "in": 35.819,
+   "out": 38.539,
+   "text": "A weak tank let the molasses out."
+  },
+  {
+   "in": 38.539,
+   "out": 41.648,
+   "text": "The cold made it a trap."
+  }
+ ],
+ "sensitive": [
+  [
+   16.98,
+   18.421
+  ]
+ ],
+ "holds": [
+  [
+   16.98,
+   18.421
+  ]
+ ],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    4.141
+   ]
+  },
+  {
+   "id": "tank",
+   "family": "mechanism",
+   "window": [
+    4.141,
+    9.731
+   ]
+  },
+  {
+   "id": "burst",
+   "family": "mechanism",
+   "window": [
+    9.731,
+    13.396
+   ]
+  },
+  {
+   "id": "wave",
+   "family": "mechanism",
+   "window": [
+    13.396,
+    16.98
+   ]
+  },
+  {
+   "id": "toll",
+   "family": "number",
+   "window": [
+    16.98,
+    18.421
+   ]
+  },
+  {
+   "id": "rescue",
+   "family": "mechanism",
+   "window": [
+    18.421,
+    22.226
+   ]
+  },
+  {
+   "id": "cold",
+   "family": "mechanism",
+   "window": [
+    22.226,
+    27.181
+   ]
+  },
+  {
+   "id": "lab",
+   "family": "number",
+   "window": [
+    27.181,
+    31.48
+   ]
+  },
+  {
+   "id": "held",
+   "family": "mechanism",
+   "window": [
+    31.48,
+    35.859
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    35.859,
+    41.748
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 4.141,
+   "frames": 15
+  },
+  {
+   "at": 9.731,
+   "frames": 15
+  },
+  {
+   "at": 13.396,
+   "frames": 15
+  },
+  {
+   "at": 16.98,
+   "frames": 15
+  },
+  {
+   "at": 18.421,
+   "frames": 15
+  },
+  {
+   "at": 22.226,
+   "frames": 15
+  },
+  {
+   "at": 27.181,
+   "frames": 15
+  },
+  {
+   "at": 31.48,
+   "frames": 15
+  },
+  {
+   "at": 35.859,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 22,
+   "max": 60
+  },
+  {
+   "scene": "tank",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "burst",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "wave",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "toll",
+   "chars": 12,
+   "max": 60
+  },
+  {
+   "scene": "rescue",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "cold",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "lab",
+   "chars": 9,
+   "max": 60
+  },
+  {
+   "scene": "held",
+   "chars": 0,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
+   "chars": 25,
+   "max": 60
+  }
+ ]
+}

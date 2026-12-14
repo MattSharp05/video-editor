@@ -34,7 +34,9 @@ export const settle = (k: number, fps: number) => spring({frame: k, fps, config:
 // The hook's card is already settled at frame 0 (read in under a second); arriving words read as a half card on the
 // cover (the-horse-that-did-math visual review, 2026-12-14). lf + 20: the last word is still landing, so frame 6 differs
 // (lf + 40 measured frame0.alive Δ 0.95 < 1.0 with a slow subject).
-export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? 20 : -4);
+// molasses 2026-12-14 (the-horse-that-did-math v2 lesson: two text blocks on frame 0): the hook card starts arriving at
+// 0.5 s, so frame 0 carries the caption alone.
+export const textIn = (lf: number, sceneIndex: number) => lf + (sceneIndex === 0 ? -15 : -4);
 
 // ───────── text
 export type Size = keyof typeof type;

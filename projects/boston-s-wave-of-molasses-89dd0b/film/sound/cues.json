@@ -1,0 +1,82 @@
+[
+ {
+  "t": 0,
+  "src": "music/stay-the-course.mp3",
+  "note": "\"Stay the Course\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "bed": true,
+  "gain": -12,
+  "music": true
+ },
+ {
+  "t": 4.008,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into tank",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "tank"
+ },
+ {
+  "t": 9.598,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into burst",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "burst"
+ },
+ {
+  "t": 13.263,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into wave",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "wave"
+ },
+ {
+  "t": 16.847,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into toll",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "toll"
+ },
+ {
+  "t": 18.288,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into rescue",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "rescue"
+ },
+ {
+  "t": 22.093,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into cold",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "cold"
+ },
+ {
+  "t": 27.048,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into lab",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "lab"
+ },
+ {
+  "t": 31.347,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into held",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "held"
+ },
+ {
+  "t": 35.726,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ }
+]

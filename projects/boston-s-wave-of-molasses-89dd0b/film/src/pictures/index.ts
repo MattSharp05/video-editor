@@ -3,7 +3,7 @@
 // only tokens and its props. Register each as {d2, d3}: d3 (three.js objects) renders inside the 3D stage in 3D packs,
 // d2 (HTML/SVG in stage coordinates) everywhere else. A picture never sets the camera or changes scenes.
 import type React from 'react';
-import {Flow} from './flow';
+import {MOLASSES_PICTURES} from './molasses/scenes';
 
 export type PictureProps = {
   t: number; dur: number; p: number; fps: number;
@@ -14,6 +14,5 @@ export type PictureProps = {
   anchors: Record<string, number | undefined>; // the scene's cues by id -> absolute seconds
 };
 export type Picture = {d2?: React.FC<PictureProps>; d3?: React.FC<PictureProps>};
-export const PICTURES: Record<string, Picture> = {
-  flow: Flow, // example: a cause sends a stream of particles that fills the effect (replace with the film's own)
-};
+// Boston's wave of molasses: the street, the tank, the wave, the cold and the rescue (src/pictures/molasses/).
+export const PICTURES: Record<string, Picture> = {...MOLASSES_PICTURES};

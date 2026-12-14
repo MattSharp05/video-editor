@@ -1,32 +1,43 @@
 {
  "version": 1,
- "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "title": "Boston's wave of molasses",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "realistic-3d",
  "brand": null,
- "target_s": 25,
+ "target_s": 40,
  "tail_s": 1,
+ "kind": "explainer",
+ "draft": true,
  "captions": [
-  "Why does a [tiny] gear",
-  "make a steep hill feel easy?",
-  "Every push on the pedals",
-  "pulls the [chain] around the teeth of a gear.",
-  "Most people think the bigger gear is easier.",
-  "It's the [opposite:]",
-  "the small gear is easier.",
-  "With half the teeth,",
-  "each push needs about [half] the force.",
-  "You just spin your legs faster,",
-  "and the hill gets [softer.]"
+  "In nineteen nineteen, a wave of [molasses]",
+  "swept through Boston.",
+  "The molasses sat in a giant tank.",
+  "Engineers later found its walls [too thin.]",
+  "On a mild January day,",
+  "the tank [burst] open.",
+  "The wave crushed buildings",
+  "and caught people and horses.",
+  "Twenty-one people died.",
+  "Rescuers rushed in.",
+  "Why was the rescue so hard?",
+  "After dark, the air dropped below freezing.",
+  "The molasses grew much [thicker.]",
+  "Harvard lab tests found chilled molasses",
+  "can get three times [thicker.]",
+  "The thick molasses held people fast,",
+  "so some rescues took hours.",
+  "A weak tank let the molasses out.",
+  "The cold made it a [trap.]"
  ],
  "beds": [
   {
-   "id": "room",
-   "src": "syn:pink",
-   "note": "quiet room tone bed (whole film)",
-   "gain": -30
+   "id": "music",
+   "src": "music/stay-the-course.mp3",
+   "music": true,
+   "gain": -12,
+   "note": "\"Stay the Course\" by Kevin MacLeod (incompetech.com), CC BY 4.0"
   }
  ],
  "scenes": [
@@ -35,146 +46,249 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why tiny gears make hills easy",
-    "highlight": "tiny gears",
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "signal"
-    }
+    "headline": "MOLASSES FLOOD, BOSTON",
+    "picture": "mol-hook"
    },
-   "sfx": [
-    {
-     "id": "tick",
-     "src": "pop-soft.flac",
-     "word": "tiny",
-     "note": "the gear lands",
-     "at": 1.354
-    }
-   ],
    "window": [
     0,
-    4.721
+    4.141
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
-   "from": {
-    "word": "Every push"
-   },
-   "camera": "pan-left",
-   "props": {
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "paper"
-    },
-    "spin": 30,
-    "labels": [
-     {
-      "text": "chain",
-      "point": [
-       0.9,
-       0,
-       0.1
-      ],
-      "word": "chain",
-      "at": 7.493
-     },
-     {
-      "text": "teeth",
-      "point": [
-       -0.6,
-       0.6,
-       0.1
-      ],
-      "word": "teeth",
-      "at": 8.647
-     }
-    ]
-   },
-   "window": [
-    4.721,
-    10.475
-   ]
-  },
-  {
-   "id": "myth",
-   "family": "comparison",
-   "from": {
-    "word": "Most people"
-   },
+   "id": "tank",
+   "family": "mechanism",
    "camera": "push",
-   "props": {
-    "headline": "Which gear is easier?",
-    "left": {
-     "label": "Bigger gear",
-     "word": "bigger",
-     "at": 12.094
-    },
-    "right": {
-     "label": "Smaller gear",
-     "word": "small",
-     "at": 15.391
-    },
-    "verdict": {
-     "word": "opposite",
-     "at": 14.622
-    }
+   "from": {
+    "word": "The molasses"
    },
-   "sfx": [
+   "props": {
+    "picture": "mol-tank"
+   },
+   "cues": [
     {
-     "id": "stamp",
-     "src": "rubber-stamp.flac",
-     "word": "opposite",
-     "note": "the myth is struck",
-     "at": 14.622
+     "id": "thin",
+     "word": "walls",
+     "what": "cut to the riveted seam weeping molasses",
+     "cut": true,
+     "at": 8.37
     }
    ],
    "window": [
-    10.475,
-    17.219
+    4.141,
+    9.731
    ]
   },
   {
-   "id": "force",
-   "family": "number",
-   "from": {
-    "word": "With half"
-   },
+   "id": "burst",
+   "family": "mechanism",
    "camera": "push",
-   "props": {
-    "headline": "Half the teeth, half the force",
-    "num": {
-     "text": "50%",
-     "value": 50,
-     "claim": "C01",
-     "key": true,
-     "word": "half",
-     "nth": 2,
-     "at": 20.456
-    },
-    "label": "force per push"
+   "from": {
+    "word": "On a"
    },
+   "props": {
+    "picture": "mol-burst"
+   },
+   "cues": [
+    {
+     "id": "burst",
+     "word": "burst",
+     "what": "cut close: rivets shear out of the seam",
+     "cut": true,
+     "at": 12.391
+    },
+    {
+     "id": "open",
+     "word": "open",
+     "what": "cut to the tank: plates peel, the molasses pours out",
+     "cut": true,
+     "at": 12.749
+    }
+   ],
    "window": [
-    17.219,
-    21.9
+    9.731,
+    13.396
    ]
   },
   {
-   "id": "end",
-   "family": "signoff",
+   "id": "wave",
+   "family": "mechanism",
+   "camera": "push",
    "from": {
-    "word": "You just"
+    "word": "The wave"
    },
-   "camera": "still",
    "props": {
-    "line": "Spin faster, push softer"
+    "picture": "mol-wave"
+   },
+   "cues": [
+    {
+     "id": "people",
+     "word": "people",
+     "what": "cut to the wagon and people as the wave takes them",
+     "cut": true,
+     "at": 15.619
+    }
+   ],
+   "window": [
+    13.396,
+    16.98
+   ]
+  },
+  {
+   "id": "toll",
+   "family": "number",
+   "camera": "push",
+   "from": {
+    "word": "Twenty-one"
+   },
+   "sensitive": true,
+   "hold": true,
+   "props": {
+    "picture": "mol-toll",
+    "num": {
+     "text": "21",
+     "claim": "F12",
+     "word": "Twenty-one",
+     "key": true,
+     "at": 17.06
+    },
+    "label": "lives lost"
    },
    "window": [
-    21.9,
-    27.233
+    16.98,
+    18.421
+   ]
+  },
+  {
+   "id": "rescue",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "Rescuers"
+   },
+   "props": {
+    "picture": "mol-rescue"
+   },
+   "cues": [
+    {
+     "id": "why",
+     "word": "Why",
+     "what": "cut closer: a sailor's legs drag through the molasses",
+     "cut": true,
+     "at": 19.793
+    }
+   ],
+   "window": [
+    18.421,
+    22.226
+   ]
+  },
+  {
+   "id": "cold",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "After dark"
+   },
+   "props": {
+    "picture": "mol-cold"
+   },
+   "cues": [
+    {
+     "id": "freezing",
+     "word": "freezing",
+     "what": "cut to the thermometer: the column sinks",
+     "cut": true,
+     "at": 24.529
+    },
+    {
+     "id": "thicker",
+     "word": "thicker",
+     "what": "cut to the surface: ripples stop and wrinkle",
+     "cut": true,
+     "at": 26.534
+    }
+   ],
+   "window": [
+    22.226,
+    27.181
+   ]
+  },
+  {
+   "id": "lab",
+   "family": "number",
+   "camera": "push",
+   "from": {
+    "word": "Harvard"
+   },
+   "props": {
+    "picture": "mol-lab",
+    "num": {
+     "text": "3×",
+     "claim": "F32",
+     "word": "three",
+     "at": 30.119
+    },
+    "label": "thicker"
+   },
+   "cues": [
+    {
+     "id": "chilled",
+     "word": "chilled",
+     "what": "the chilled spoon lifts: the molasses hangs in a rope",
+     "at": 28.69
+    }
+   ],
+   "window": [
+    27.181,
+    31.48
+   ]
+  },
+  {
+   "id": "held",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "The thick"
+   },
+   "props": {
+    "picture": "mol-held"
+   },
+   "cues": [
+    {
+     "id": "hours",
+     "word": "hours",
+     "what": "the lantern burns lower; still pulling",
+     "at": 35.211
+    }
+   ],
+   "window": [
+    31.48,
+    35.859
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "camera": "push",
+   "from": {
+    "word": "A weak"
+   },
+   "props": {
+    "headline": "A WEAK TANK. A COLD TRAP.",
+    "picture": "mol-payoff"
+   },
+   "cues": [
+    {
+     "id": "cold",
+     "word": "cold",
+     "what": "the night frost spreads over the flooded street",
+     "cut": false,
+     "at": 39.016
+    }
+   ],
+   "window": [
+    35.859,
+    41.748
    ]
   }
  ]
