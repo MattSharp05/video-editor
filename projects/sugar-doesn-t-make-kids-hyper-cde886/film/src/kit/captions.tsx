@@ -21,7 +21,9 @@ export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = (
   if (idx < 0) return null;
   const c = chunks[idx], next = chunks[idx + 1];
   const outAt = next ? next.ws[0].s - 0.12 : c.ws[c.ws.length - 1].e + 0.9;
-  const o = Math.min(interpolate(t, [c.ws[0].s - 0.12, c.ws[0].s], [0, 1], clamp), interpolate(t, [outAt - 0.1, outAt], [1, 0], clamp));
+  // Local change (sugar film, 2026-12-14): lines switch on a hard cut, no fade in or out, so no frame shows a caption
+  // below 4.5:1 (visual.contrastText failed a still caught 2 frames into the 0.12 s fade-in at 17.77 s).
+  const o = t < outAt ? 1 : 0;
   return (
     <>
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: layout.captionTop + layout.captionHeight + space(10),

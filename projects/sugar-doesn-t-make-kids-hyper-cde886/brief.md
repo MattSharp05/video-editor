@@ -50,3 +50,38 @@ approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. 
   rounds (calendar/adult overlap, empty number frames -> 23 lands on "sugar", scribbles into the headline, mums
   scaled up, payoff balloons under the headline, told labels vs bubbles, closer overlap, sight cone). Exports:
   stills/style.jpg (hook, 1.5 s), stills/s1-s11.jpg.
+
+## Guidance read (render, 2026-12-14)
+animated-video references/review.md (in full), references/remotion-pipeline.md (a video is data, platform facts, sound
+events, audio mechanics, gotchas, checking without watching), references/handoffs.md; real-sfx
+references/studio-sound.md; lab/playbook/factory-notes-film.md; broadcast-factory SKILL.md §4 (render, deliver a version)
+and §8 (3: self-check, 4: cover); video-script references/hook-types.md#the-frame-0-rules.
+
+## Steps (render)
+- 2026-12-14 render: music bed -> `sound/half-mystery-48s.mp3` (Kevin MacLeod "Half Mystery", CC BY 4.0); every cue
+  resolves to library/sfx/cstack-cc0 (sfx-40 card-riffle, 41 glass-ting, 44 relay-click, 46 whoosh-fast, 53 tile-clicks,
+  54 pop-soft: all CC0). spec `draft: false`, title without "(stand-in words)".
+- Frame 0: whole hook card readable at frame 0 — this film's `src/families/hook.tsx` starts scene 1's headline
+  `HOOK_LEAD` = 26 frames into its stagger (no prop could do it; local template change, small): every word opaque at
+  f0, the highlight still landing. The parent moved inside the frame (`trial.tsx` HyperKid: x stage.left+80, kid at
+  0.6 of the stage); kid bouncing at f0.
+- Fix (visual.contrastText 3.0:1 at 17.77 s, a caption caught in its 0.12 s fade-in): this film's `src/kit/captions.tsx`
+  switches caption lines hard (no fade in/out). Visual checks 6/6 pass.
+- Fix (motion sparse/hold s24-28, the `told` scene between the tags and the tip): boys fidget on their own phase, mums
+  sway, the "told" bubbles bob, the teal cubes float after the tip (`study.tsx`). Motion readout PASS (median 7 movers).
+- Render 1 (1339 f, 44.6 s), qa.py: 4 fails. Fix pass 1:
+  - pace.segmentWpm (lines 2/4/11 at 182/184/204; measuring the ASR boundaries also showed line 9 at 220): new
+    `film/pace_vo.py` paces the delivered voice (raw kept: vo/vo.raw.wav, src/words.raw.json, vo/line_starts.raw.json)
+    with measured pauses/rubberband stretches and maps word times through the same edits (no re-alignment, no word
+    changed): +0.2 s pause before "Nobody"; line 4 0.95x; line 9 0.90x + 0.35 s beat after "closer"; line 11 0.93x +
+    0.5 s beat at "party,". All lines now <= 178 wpm (warn band). Seams measured click-free.
+  - sound.keyWords (wipe whoosh 32.49 s on "hyper"): ASR folded the pause into "and"; measured boundaries (hyper.e
+    32.75, and.s 33.16, plus Still/kids/So/once/Nobody/party/and) in pace_vo.py; the cut now sits in the pause.
+  - mix.musicGap 25.4 dB (music inaudible): spec bed gain -20 -> -6 (from the measurement); now 11.3 dB.
+  - render.dead frozen 12.37-13.13 (the "23 studies" number holding on "no difference showed up"): scene
+    `no-difference` marked `hold: true` (a still number on purpose; frames differ only by the slow push).
+- Render 2 (1390 f, 46.33 s, 30 fps): qa 18 pass / 6 warn / 0 fail (warns: hook.firstSentence 3.9 s, overallWpm 146,
+  segmentWpm <= 178, timing.total 46.3 s vs 40 ±15%, boundaries 28.9 s mid-clause, timing.hold 4 labels 1.16-1.30 s);
+  visual_check 6/6 pass (merged into qa-render.json). Final -14.2 LUFS, -2.3 dBTP, 24.8 MB; proxy 9.7 MB.
+  Cover 3.0 s (blindfold on, full hook card). Contact sheet film/out/final-sheet.jpg read: order, text, no black or
+  frozen frames. Mute sheets in film/out/mute/ (fresh judge not run here). Fact-check: 23 studies = F01, 35 boys = F04.

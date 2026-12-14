@@ -13,7 +13,7 @@ const HyperKid: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
   const point = ramp(since(anchors.swear), motion.base);
   const blind = ramp(since(anchors.blind), motion.base);
   const calm = ramp(since(anchors.calm), motion.slow);
-  const cx = stage.left + stage.width * 0.56, feet = (stage.top + stage.height) - 10;
+  const cx = stage.left + stage.width * 0.6, feet = (stage.top + stage.height) - 10;
   const hop = bounce(t, 2.4, 70) * (1 - calm);
   const arms = (0.6 + 0.4 * Math.sin(t * 15)) * (1 - calm);
   const s = 1.55;
@@ -22,8 +22,8 @@ const HyperKid: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
       <Scribbles cx={cx} cy={feet - hop - 180 * s} r={215} amp={1 - calm} fr={fr} seed="hk" n={7} />
       <Kid x={cx} y={feet} s={s} hop={hop} arms={arms} blind={blind}
         hand={<Cube x={0} y={-8} size={56} fill={color.problem} rot={t * 90 * (1 - calm)} />} />
-      {/* the parent: head and pointing arm from the left edge */}
-      <g transform={`translate(${stage.left - 30},${stage.top + 330})`}>
+      {/* the parent: head and pointing arm, whole inside the frame (frame 0) */}
+      <g transform={`translate(${stage.left + 80},${stage.top + 330})`}>
         <path d={`M 40 120 L ${40 + 60 + point * 140} ${110 - point * 40}`} stroke={color.paper} strokeWidth={22} strokeLinecap="round" />
         <circle cx={40 + 60 + point * 150} cy={108 - point * 42} r={16} fill={color.paper} />
         <rect x={-80} y={80} width={150} height={260} rx={50} fill={color.surface} stroke={color.muted} strokeWidth={line.connector} />

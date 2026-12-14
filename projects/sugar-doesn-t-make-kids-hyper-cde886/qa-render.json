@@ -1,0 +1,203 @@
+{
+ "stage": "render",
+ "summary": {
+  "pass": 21,
+  "warn": 6,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "pace.units",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "11 lines, 11 tagged",
+   "threshold": "every line tags its idea units"
+  },
+  {
+   "id": "hook.firstSentence",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "ends at 3.9s",
+   "threshold": "by 3 s",
+   "note": "\"Parents swear sugar makes kids hyper blind trials, say no.\""
+  },
+  {
+   "id": "pace.overallWpm",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "146 wpm (110 words in 45.3s)",
+   "threshold": "150–165 wpm"
+  },
+  {
+   "id": "pace.segmentWpm",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "146–178 wpm across 11 lines",
+   "threshold": "130–170, fail above 180 (questions, payoff, sign-off ≥ 120)",
+   "note": "line 2 174 wpm; line 4 175 wpm; line 5 178 wpm; line 9 173 wpm; line 10 175 wpm; line 11 172 wpm"
+  },
+  {
+   "id": "pace.density",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "peak 3.2/10 s at 3.0s–13.0s, average 2.4",
+   "threshold": "≤ 5 per 10 s (aim ~3)"
+  },
+  {
+   "id": "pace.rest",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "longest stretch without a rest 6.2s (from 20.9s)",
+   "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+  },
+  {
+   "id": "pace.loop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "payoff (line 11) starts at 41.1s = 89%",
+   "threshold": "after 60%, ideally the final 30%"
+  },
+  {
+   "id": "pace.midLoop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "1 smaller loop(s)",
+   "threshold": "a smaller question opens in the middle third"
+  },
+  {
+   "id": "timing.total",
+   "category": "timing",
+   "status": "warn",
+   "measured": "length 46.3s",
+   "threshold": "40 s ± 15%"
+  },
+  {
+   "id": "timing.lastWord",
+   "category": "timing",
+   "status": "pass",
+   "measured": "\"expect\" ends 45.3s, 1.01s before the end",
+   "threshold": "≥ 0.3 s"
+  },
+  {
+   "id": "timing.boundaries",
+   "category": "timing",
+   "status": "warn",
+   "measured": "10 cuts (qa-facts.json)",
+   "threshold": "on a sentence boundary or a pause, never inside a word",
+   "note": "28.9s mid-clause"
+  },
+  {
+   "id": "timing.minScene",
+   "category": "timing",
+   "status": "pass",
+   "measured": "shortest shot 1.38s",
+   "threshold": "≥ 1.0 s"
+  },
+  {
+   "id": "timing.hold",
+   "category": "timing",
+   "status": "warn",
+   "measured": "2 on-screen numbers, 5 labels",
+   "threshold": "≥ 1.5 s before the next element",
+   "note": "\"35 boys\" at 20.9s held 1.30s; \"Sugar-free\" at 7.0s held 1.27s; \"Told sugar\" at 23.9s held 1.16s; \"Mum's rating\" at 30.8s held 1.24s"
+  },
+  {
+   "id": "sync.keyedEvents",
+   "category": "sync",
+   "status": "pass",
+   "measured": "36 keyed events, worst +0 frames",
+   "threshold": "±3 frames of the word"
+  },
+  {
+   "id": "sync.captions",
+   "category": "sync",
+   "status": "pass",
+   "measured": "21 caption lines",
+   "threshold": "each line on screen no later than its first word"
+  },
+  {
+   "id": "timing.sfxDensity",
+   "category": "sound",
+   "status": "pass",
+   "measured": "18 one-shots, peak 2/s, 3.9 per 10 s",
+   "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
+  },
+  {
+   "id": "sync.transitionWhoosh",
+   "category": "sound",
+   "status": "pass",
+   "measured": "10 cut whooshes, leads 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 frames",
+   "threshold": "starts 4 frames before the cut"
+  },
+  {
+   "id": "sync.transcript",
+   "category": "sync",
+   "status": "pass",
+   "measured": "0 difference(s) in 110 script words",
+   "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
+  },
+  {
+   "id": "mix.musicGap",
+   "category": "sound",
+   "status": "pass",
+   "measured": "11.3 dB (voice -27.1, music -38.4 dBFS while speaking; music in pauses -37.1)",
+   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)"
+  },
+  {
+   "id": "sound.keyWords",
+   "category": "sound",
+   "status": "pass",
+   "measured": "18 one-shots vs 23 key words, 0 on a key word",
+   "threshold": "no one-shot onset inside a key spoken word (± 2 frames)"
+  },
+  {
+   "id": "rights.sfx",
+   "category": "sound",
+   "status": "pass",
+   "measured": "19 cues, none with unverified rights",
+   "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
+  },
+  {
+   "id": "visual.tokenLint",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 literal value(s) outside src/brand/",
+   "threshold": "none: colours, sizes and durations come from src/brand/tokens.ts"
+  },
+  {
+   "id": "visual.contrastText",
+   "category": "visual",
+   "status": "pass",
+   "measured": "29 stills, worst 5.8:1 at 24.73s",
+   "threshold": ">= 4.5:1 against what is behind it"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "pass",
+   "measured": "29 stills, 0 with text outside",
+   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+  },
+  {
+   "id": "visual.contrastGraphics",
+   "category": "visual",
+   "status": "pass",
+   "measured": "29 stills, worst 9.5:1 at 22.30s",
+   "threshold": ">= 3.0:1 against what is behind it"
+  },
+  {
+   "id": "visual.textLength",
+   "category": "visual",
+   "status": "pass",
+   "measured": "longest scene 60 characters",
+   "threshold": "<= 60 per scene"
+  },
+  {
+   "id": "visual.flashing",
+   "category": "visual",
+   "status": "pass",
+   "measured": "most 0 flash(es) in a second",
+   "threshold": "<= 3 in any second (WCAG 2.3.1)"
+  }
+ ]
+}

@@ -78,19 +78,19 @@ const Mums = (mode: Mode): React.FC<PictureProps> => {
           const bub = i === 0 ? tagL : tagR;
           return (
             <g key={i}>
-              <Adult x={mumX[i]} y={floor} s={SM} lean={i === 0 ? closer * 8 : 0}
+              <Adult x={mumX[i]} y={floor} s={SM} lean={i === 0 ? closer * 8 : told ? Math.sin(t * 1.9 + i * 1.3) * 4 : 0}
                 arm={mode === 'rating' ? 0.15 : 0}
                 hand={mode === 'rating' ? <Clipboard x={10} y={40} s={0.95} fill={(i === 0 ? 0.88 : 0.3) * rated} /> : undefined} />
-              <Kid x={boys[i]} y={floor} s={0.8} hop={hop} look={i === 0 ? -0.6 : -0.6} />
+              <Kid x={boys[i]} y={floor} s={0.8} hop={told ? bounce(t + i * 0.37, 1.1 + i * 0.2, 14) : hop} look={i === 0 ? -0.6 : -0.6} />
               {/* the same white cup, with the tag the mum was told */}
               <g>
                 <Cup x={cx} y={cupY} s={0.8} tip={flip} />
-                {flip > 0 && <Cube x={cx - 30 * flip} y={cupY - 90 - 80 * flip} size={36} fill={color.second} glow={flip} />}
+                {flip > 0 && <Cube x={cx - 30 * flip} y={cupY - 90 - 80 * flip + Math.sin(t * 3 + i) * 10 * flip} size={36} fill={color.second} glow={flip} />}
                 <Tag x={cx + 22} y={cupY - 66} fill={fill} k={tag} />
               </g>
               {/* what the researcher told the mum: a bubble with the cube colour (no words in the picture) */}
               {told && bub > 0 && (
-                <g transform={`translate(${mumX[i] + 80},${floor - 560}) scale(${bub})`}>
+                <g transform={`translate(${mumX[i] + 80},${floor - 560 + Math.sin(t * 2.3 + i * 2) * 8}) scale(${bub})`}>
                   <path d="M -60 -50 L 60 -50 Q 80 -50 80 -30 L 80 20 Q 80 40 60 40 L -10 40 L -40 70 L -30 40 L -60 40 Q -80 40 -80 20 L -80 -30 Q -80 -50 -60 -50 Z"
                     fill={color.paper} stroke={color.shade} strokeWidth={line.rule} />
                   <Cube x={0} y={-5} size={46} fill={fill} />

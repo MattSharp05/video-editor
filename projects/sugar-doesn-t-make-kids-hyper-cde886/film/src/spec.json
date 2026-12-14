@@ -1,6 +1,6 @@
 {
  "version": 1,
- "title": "Sugar doesn't make kids hyper (stand-in words)",
+ "title": "Sugar doesn't make kids hyper",
  "fps": 30,
  "width": 1080,
  "height": 1920,
@@ -9,7 +9,7 @@
  "target_s": 40,
  "tail_s": 1,
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "captions": [
   "Parents swear [sugar|problem] makes kids hyper.",
   "Blind trials say [no.]",
@@ -36,9 +36,9 @@
  "beds": [
   {
    "id": "music",
-   "src": "half-mystery.mp3",
+   "src": "half-mystery-48s.mp3",
    "note": "\"Half Mystery\", Kevin MacLeod (CC BY 4.0), ducked under the voice",
-   "gain": -20,
+   "gain": -6,
    "music": true
   }
  ],
@@ -131,7 +131,7 @@
      "id": "nobody",
      "word": "Nobody",
      "what": "blindfolds land on the kid, the parent, the researcher",
-     "at": 7.78
+     "at": 8.23
     }
    ],
    "sfx": [
@@ -154,7 +154,7 @@
    ],
    "window": [
     4.52,
-    9.52
+    9.72
    ]
   },
   {
@@ -172,14 +172,15 @@
      "claim": "F01",
      "key": true,
      "word": "sugar",
-     "at": 9.72
+     "at": 9.92
     },
     "label": "same kids, both days"
    },
    "window": [
-    9.52,
-    13.14
-   ]
+    9.72,
+    13.347
+   ],
+   "hold": true
   },
   {
    "id": "why",
@@ -197,18 +198,18 @@
      "id": "see",
      "word": "see",
      "what": "the parent's eye opens wide",
-     "at": 14.14
+     "at": 14.396
     },
     {
      "id": "hyper",
      "word": "hyper",
      "what": "coral scribbles appear in the eye's reflection only",
-     "at": 14.5
+     "at": 14.775
     }
    ],
    "window": [
-    13.14,
-    16.28
+    13.347,
+    16.613
    ]
   },
   {
@@ -227,13 +228,13 @@
      "id": "parties",
      "word": "parties",
      "what": "balloons and party hats pop up, kids run in",
-     "at": 17.36
+     "at": 17.693
     },
     {
      "id": "fun",
      "word": "fun",
      "what": "amber glow pulses from the game, kids bounce faster; the cake stays dark",
-     "at": 18.42
+     "at": 18.753
     }
    ],
    "sfx": [
@@ -243,12 +244,12 @@
      "word": "parties",
      "note": "balloons pop up",
      "gain": -10,
-     "at": 17.36
+     "at": 17.693
     }
    ],
    "window": [
-    16.28,
-    20.48
+    16.613,
+    20.813
    ]
   },
   {
@@ -265,13 +266,13 @@
      "value": 35,
      "claim": "F04",
      "word": "Belief",
-     "at": 20.56
+     "at": 20.893
     },
     "label": "called sugar-sensitive"
    },
    "window": [
-    20.48,
-    21.86
+    20.813,
+    22.193
    ]
   },
   {
@@ -291,14 +292,14 @@
       "nth": 1,
       "x": 0.25,
       "y": 0.01,
-      "at": 23.6
+      "at": 23.933
      },
      {
       "text": "Told sugar-free",
       "word": "others",
       "x": 0.75,
       "y": 0.01,
-      "at": 24.76
+      "at": 25.093
      }
     ]
    },
@@ -307,26 +308,26 @@
      "id": "told",
      "word": "told",
      "what": "identical white cups slide to both boys",
-     "at": 22.64
+     "at": 22.973
     },
     {
      "id": "sugar",
      "word": "sugar",
      "nth": 1,
      "what": "a coral SUGAR tag clips onto the left cup",
-     "at": 23.6
+     "at": 23.933
     },
     {
      "id": "free",
      "word": "others",
      "what": "a teal tag clips onto the right cup",
-     "at": 24.76
+     "at": 25.093
     },
     {
      "id": "flip",
      "word": "No boy",
      "what": "both cups tip: both hold the teal sugar-free cube; the coral tag still on the left one",
-     "at": 26.74
+     "at": 27.073
     }
    ],
    "sfx": [
@@ -337,7 +338,7 @@
      "nth": 1,
      "note": "coral tag clips on",
      "gain": -12,
-     "at": 23.6
+     "at": 23.933
     },
     {
      "id": "clip2",
@@ -345,7 +346,7 @@
      "word": "others",
      "note": "teal tag clips on",
      "gain": -12,
-     "at": 24.76
+     "at": 25.093
     },
     {
      "id": "tip",
@@ -353,12 +354,12 @@
      "word": "No boy",
      "note": "cups tip",
      "gain": -12,
-     "at": 26.74
+     "at": 27.073
     }
    ],
    "window": [
-    21.86,
-    28.52
+    22.193,
+    28.853
    ]
   },
   {
@@ -377,7 +378,7 @@
       "word": "rated",
       "x": 0.5,
       "y": 0.97,
-      "at": 30.48
+      "at": 30.813
      }
     ]
    },
@@ -386,18 +387,18 @@
      "id": "rated",
      "word": "rated",
      "what": "both clipboards' HYPER bars fill: right a little, left far more",
-     "at": 30.48
+     "at": 30.813
     },
     {
      "id": "hyper",
      "word": "hyper",
      "what": "coral scribbles appear around the left boy inside his mum's sight cone",
-     "at": 31.72
+     "at": 32.053
     }
    ],
    "window": [
-    28.52,
-    32.62
+    28.853,
+    33.413
    ]
   },
   {
@@ -416,12 +417,12 @@
      "id": "closer",
      "word": "closer",
      "what": "the left mum slides in beside her son; the right gap stays wide",
-     "at": 33.68
+     "at": 34.071
     }
    ],
    "window": [
-    32.62,
-    35.34
+    33.413,
+    36.715
    ]
   },
   {
@@ -440,18 +441,18 @@
      "id": "small",
      "word": "small",
      "what": "one kid's coral line lifts a hair above its teal line",
-     "at": 37.54
+     "at": 38.465
     },
     {
      "id": "some",
      "word": "some",
      "what": "a dotted ring with a question mark circles two kids",
-     "at": 38.88
+     "at": 39.805
     }
    ],
    "window": [
-    35.34,
-    39.48
+    36.715,
+    41.065
    ]
   },
   {
@@ -470,13 +471,13 @@
      "id": "party",
      "word": "party",
      "what": "the party table glows amber",
-     "at": 41.74
+     "at": 42.78
     },
     {
      "id": "expect",
      "word": "expect",
      "what": "the coral SUGAR tag on the white cup turns amber",
-     "at": 43.18
+     "at": 44.828
     }
    ],
    "sfx": [
@@ -486,12 +487,12 @@
      "word": "expect",
      "note": "the tag turns amber",
      "gain": -12,
-     "at": 43.18
+     "at": 44.828
     }
    ],
    "window": [
-    39.48,
-    44.64
+    41.065,
+    46.323
    ]
   }
  ]
