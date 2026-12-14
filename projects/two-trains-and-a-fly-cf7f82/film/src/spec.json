@@ -11,14 +11,13 @@
  "kind": "explainer",
  "draft": false,
  "captions": [
-  "Two trains, one [fly.]",
+  "Two trains, one fly.",
   "Guess how far the fly travels.",
   "The trains start a hundred kilometers apart.",
   "Each goes fifty kilometers an hour.",
   "The fly zips back and forth",
   "at seventy-five an hour.",
   "It stops when the trains meet.",
-  "A classic puzzle.",
   "Pause and [guess.]",
   "You could add up every zig-zag:",
   "sixty kilometers, then twelve, then less.",
@@ -47,7 +46,7 @@
    },
    "window": [
     0,
-    4.589
+    3.872
    ]
   },
   {
@@ -66,18 +65,18 @@
      "id": "hundred",
      "word": "hundred",
      "what": "ruler end tag lands: the start gap in km (F01)",
-     "at": 5.734
+     "at": 4.775
     },
     {
      "id": "fifty",
      "word": "fifty",
      "what": "a speed tag rides each train (F01)",
-     "at": 7.868
+     "at": 7.049
     }
    ],
    "window": [
-    4.589,
-    9.887
+    3.872,
+    8.672
    ]
   },
   {
@@ -96,18 +95,18 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the fly's speed tag rides beside it (F02)",
-     "at": 12.258
+     "at": 10.812
     },
     {
      "id": "meet",
      "word": "meet",
      "what": "the fly has turned at the right nose",
-     "at": 15.921
+     "at": 14.012
     }
    ],
    "window": [
-    9.887,
-    16.729
+    8.672,
+    14.719
    ]
   },
   {
@@ -119,20 +118,20 @@
     "picture": "trains-guess"
    },
    "from": {
-    "word": "A classic"
+    "word": "Pause and"
    },
    "cues": [
     {
      "id": "guess",
      "word": "guess",
      "what": "HOW FAR? pulses beside the fly",
-     "at": 18.786
+     "at": 15.356
     }
    ],
    "hold": true,
    "window": [
-    16.729,
-    20.935
+    14.719,
+    16.796
    ],
    "sfx": [
     {
@@ -141,7 +140,7 @@
      "word": "guess.",
      "gain": -24,
      "note": "the HOW FAR? tag settles for the guess (cstack-cc0, CC0)",
-     "at": 18.786
+     "at": 15.356
     }
    ]
   },
@@ -161,24 +160,24 @@
      "id": "sixty",
      "word": "sixty",
      "what": "leg one labelled in km (F05)",
-     "at": 23.381
+     "at": 18.757
     },
     {
      "id": "twelve",
      "word": "twelve",
      "what": "leg two labelled in km (F07)",
-     "at": 24.498
+     "at": 19.922
     },
     {
      "id": "less",
      "word": "less",
      "what": "tiny legs pile up",
-     "at": 25.374
+     "at": 20.761
     }
    ],
    "window": [
-    20.935,
-    26.137
+    16.796,
+    21.406
    ]
   },
   {
@@ -197,12 +196,12 @@
      "id": "never",
      "word": "never",
      "what": "legs shrink toward the meeting point (F07)",
-     "at": 27.749
+     "at": 22.862
     }
    ],
    "window": [
-    26.137,
-    29.263
+    21.406,
+    24.149
    ]
   },
   {
@@ -221,12 +220,12 @@
      "id": "gap",
      "word": "gap",
      "what": "the gap between the noses lights up",
-     "at": 31.227
+     "at": 25.846
     }
    ],
    "window": [
-    29.263,
-    32.213
+    24.149,
+    26.616
    ]
   },
   {
@@ -246,18 +245,18 @@
      "word": "fifty",
      "what": "speed tags on both trains (F01)",
      "nth": 1,
-     "at": 33.71
+     "at": 27.992
     },
     {
      "id": "hundred",
      "word": "hundred",
      "what": "closing speed tag (F03)",
-     "at": 35.293
+     "at": 29.357
     }
    ],
    "window": [
-    32.213,
-    37.168
+    26.616,
+    30.922
    ]
   },
   {
@@ -273,15 +272,21 @@
    },
    "cues": [
     {
+     "id": "exactly",
+     "word": "exactly",
+     "what": "the clock reaches 1:00 as the voice says exactly one hour (F03)",
+     "at": 32.438
+    },
+    {
      "id": "hour",
      "word": "hour",
      "what": "the clock lands on one hour; trains meet at the halfway mark (F03, F09)",
-     "at": 39.71
+     "at": 33.423
     }
    ],
    "window": [
-    37.168,
-    40.454
+    30.922,
+    34.002
    ]
   },
   {
@@ -300,12 +305,12 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the fly's speed tag (F02)",
-     "at": 42.883
+     "at": 36.916
     }
    ],
    "window": [
-    40.454,
-    45.318
+    34.002,
+    38.74
    ]
   },
   {
@@ -324,12 +329,12 @@
      "id": "seventy",
      "word": "seventy-five",
      "what": "the straightened trail ends at the answer (F04); running sum (F08)",
-     "at": 46.147
+     "at": 39.837
     }
    ],
    "window": [
-    45.318,
-    51.08
+    38.74,
+    43.947
    ],
    "sfx": [
     {
@@ -338,7 +343,7 @@
      "word": "seventy-five",
      "gain": -24,
      "note": "75 KM lands (cstack-cc0, CC0)",
-     "at": 46.147
+     "at": 39.837
     }
    ]
   }

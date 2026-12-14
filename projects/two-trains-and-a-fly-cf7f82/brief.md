@@ -114,9 +114,34 @@ None yet.
 - Fresh visual score 11/14, not passed (safe_area 1, highlight 1, script 1). Cover 1.0 s. Caption: caption.txt;
   hashtags brainteaser, mathpuzzle, riddle, logic.
 
-## Outstanding corrections (for the render redo)
+## Outstanding corrections (for the render redo, from the v1 review; status after the redo below)
 - 30.7 s "watch the gap": frame both trains and the gap together (red train is off the left edge).
 - "100 km" ruler label at 6.1–7.3 s and 46.8–50.1 s: move ~80 px left/up, clear of the Reels right rail.
 - 1.5 s: one orange accent only (card "far" or caption "fly", not both).
 - Length 51 s over the 20–45 s aim; lines 3, 5, 8, 9 slowed to 0.75× (needs a listen). Low motion (median 3/s);
   payoff 47–50 s nearly still. Clock reads 0:47–0:49 at "exactly one hour" (38.7 s).
+
+## Render redo (2026-12-14, attempt 2, NOTE = the v1 review notes)
+- Guidance read: `.claude/skills/broadcast-factory/SKILL.md` (from main: s1-4, s7, s8), `animated-video/references/review.md`
+  (Motion), this brief's Render section, `film/render_chunks.sh`, `vo/assemble.py`, `lab/voice-picker/library/fit_pace.py`.
+- Length: `fit_pace.py --target 186 --ceiling 190 --floor 0.74` from the raw takes (atempo 0.74 on l09 only, 0.82-0.96
+  elsewhere; l04 and l10 kept), "A classic puzzle." cut from l04 (the take's own audio, sliced at its 0.22 s pause;
+  whole take kept as `vo/l04.full.raw.wav`; script.json, pace.json, lines.json, spec captions updated), guess hold
+  1.8 -> 1.1 s, gaps 0.3-0.4 s, WIDEN 0.16 -> 0.08. vo.wav 43.8 s; film 43.9 s (1318 frames). Re-aligned: 109/109 words.
+- 1.5 s accent: caption "Two trains, one [fly.]" -> no highlight; the card's "far" is the one accent.
+- "100 km" ruler tag: `ax` 0.85 -> 1.2, `lift` 2 (setup and payoff): right edge ~930 px instead of ~990.
+- Gap scene: tau starts at 0.26 (both trains and the gap in frame); close picks up at 0.28 -> 0.5.
+- Clock: reaches 1:00 on "exactly" (new spec cue `exactly` in the hour scene); "1 HOUR" on "hour".
+- Motion: hook trains 0.045 -> 0.06 tau/s; payoff: the fly runs the straightened 75 km line on a 1.4 s loop from 0.6 s.
+  First preview (before these two) flagged holds 1-3 s and sparse 40-42 s.
+- Render: chunks at CONC 3 (~4.3 min / 300 frames; TOTAL=1318 needed: the default words-based TOTAL overshot the
+  composition). Motion preview 2 flagged only hook 1-3 s sparse: accepted with a reason (motion-readout.json).
+- Fix pass 1 (qa pace.segmentWpm fail: l02 181, l08 183 wpm; sync.captions false positive "The gap" matched line 6):
+  l02 atempo 0.912, l08 0.773, their gaps trimmed so l03/l09 keep their starts; words.json updated only for l02/l08;
+  partial re-render frames 0-263 and 795-1022. qa.py check_captions now matches three words (UPSTREAM.md).
+- Fix pass 2 (visual.contrastText 1.8:1 at frame 1240): the payoff midpoint still sat one frame before a caption swap
+  (mid-crossfade); re-shot at frame 1250 on the settled caption: pass.
+- Delivered v2: 43.93 s, 1318 frames, 45.8 MB, -14.2 LUFS, -2.3 dBTP. qa-render 27 pass, 2 warn (segmentWpm l07 180,
+  tokenLint), 0 fail. Fresh visual score 12/14, passed (safe_area 1: right 50 km/h chip in close and the 100 km chip
+  end ~x 940; facts 1: reviewer read the sum/never trains as touching at leg 1's end; the code holds them 20 km apart
+  (u 0.4/0.6), foreshortened by the track running into depth).

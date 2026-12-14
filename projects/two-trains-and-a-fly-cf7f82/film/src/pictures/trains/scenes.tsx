@@ -41,18 +41,18 @@ const rulerAt = (u: number): V3 => [u * L, 0.02, RULER_Z];
 // 1 · hook: both trains already rolling in, the fly already leaving the left nose; only the fly and trail move fast.
 const Hook: React.FC<PictureProps> = (pp) => {
   clear();
-  const tau = 0.08 + 0.045 * pp.t;
+  const tau = 0.06 + 0.06 * pp.t; // render redo: faster than v1 (0.045/s), the motion preview flagged 1-3 s as a hold
   return <World tau={tau} fr={frameOf(pp)} />;
 };
 // 2 · the setup: the ruler fades in under the track (0 .. 100 km on "hundred"), a 50 km/h tag rides each train.
 const Setup: React.FC<PictureProps> = (pp) => {
   const c = useCue(pp);
-  const tau = 0.28 + 0.04 * pp.t, r = after(-0.2, 0.6, pp.t), hu = after(0, 0.35, c('hundred')), fi = after(0, 0.3, c('fifty'));
+  const tau = 0.3 + 0.04 * pp.t, r = after(-0.2, 0.6, pp.t), hu = after(0, 0.35, c('hundred')), fi = after(0, 0.3, c('fifty'));
   return (
     <group>
       <World tau={tau} fr={frameOf(pp)} ruler={r} />
       <Tag text="0" at={rulerAt(0)} anchor="below" o={r} px={38} />
-      <Tag text="100 km" at={rulerAt(1)} anchor="below" o={hu} px={40} ax={0.85} />
+      <Tag text="100 km" at={rulerAt(1)} anchor="below" o={hu} px={40} ax={1.2} lift={2} />
       <Tag text="50 km/h" at={[leftNose(tau) * L - 0.7, 0.5, 0]} o={fi} px={40} />
       <Tag text="50 km/h" at={[rightNose(tau) * L + 0.7, 0.5, 0]} o={fi} px={40} />
     </group>
@@ -101,10 +101,11 @@ const Never: React.FC<PictureProps> = (pp) => {
   const tau = 1 - 0.02 * Math.pow(0.2, pp.t / 1.2);
   return <World tau={tau} fr={frameOf(pp)} ruler={0.5} />;
 };
-// 7 · watch the gap: back to the start (after the wipe); the fly and trail dim; the gap between the noses lights.
+// 7 · watch the gap: back near the start (after the wipe), both whole trains in frame (render redo: tau 0 put the red
+//     train off the left edge); the fly and trail dim; the gap between the noses lights.
 const Gap: React.FC<PictureProps> = (pp) => {
   const c = useCue(pp);
-  const tau = 0.004 * pp.t, g = after(0, 0.35, c('gap'));
+  const tau = 0.26 + 0.01 * pp.t, g = after(0, 0.35, c('gap'));
   return (
     <group>
       <World tau={tau} fr={frameOf(pp)} ruler={0.7} fly={0.35} trail={0.3} />
@@ -116,7 +117,7 @@ const Gap: React.FC<PictureProps> = (pp) => {
 // 8 · the gap shrinks from both ends at once: 50 + 50 = 100 km/h.
 const Close: React.FC<PictureProps> = (pp) => {
   const c = useCue(pp);
-  const tau = 0.3 * smooth(pp.p) + 0.2 * pp.p;
+  const tau = 0.28 + 0.22 * (0.6 * smooth(pp.p) + 0.4 * pp.p); // picks up where the gap scene left the trains
   const h = after(0, 0.35, c('hundred')), fi = after(0, 0.3, c('fifty'));
   return (
     <group>
@@ -129,10 +130,10 @@ const Close: React.FC<PictureProps> = (pp) => {
   );
 };
 // 9 · one hour: a clock above the gap runs 0:00 -> 1:00 as the bar closes; the trains meet at the 50 km mark.
-const clock = (tau: number) => `0:${String(Math.min(59, Math.floor(tau * 60))).padStart(2, '0')}`;
+const clock = (tau: number) => (tau >= 0.999 ? '1:00' : `0:${String(Math.min(59, Math.floor(tau * 60))).padStart(2, '0')}`);
 const Hour: React.FC<PictureProps> = (pp) => {
   const c = useCue(pp);
-  const hourAt = Math.max(0.6, pp.t - c('hour')); // seconds from the scene start to "hour"
+  const hourAt = Math.max(0.6, pp.t - c('exactly')); // seconds from the scene start to "exactly": 1:00 as it is said
   const tau = 0.5 + 0.5 * Math.min(1, pp.t / hourAt);
   const done = c('hour') >= 0;
   return (
@@ -152,12 +153,13 @@ const Replay: React.FC<PictureProps> = (pp) => {
     <group>
       <World tau={tau} fr={frameOf(pp)} ruler={0.5} />
       <Tag text="75 km/h" at={flyTip(tau)} lift={40} o={after(0, 0.3, c('seventy'))} role="signal" px={42} />
-      <Tag text={tau >= 0.999 ? '1:00' : clock(tau)} at={[0.5 * L, 1.75, 0]} px={48} />
+      <Tag text={clock(tau)} at={[0.5 * L, 1.75, 0]} px={48} />
     </group>
   );
 };
 // 11 · payoff: the trail's legs lay down straight along the ruler one after another, end to end; a running sum ticks
-//     60 -> 72 -> 74.4 -> 75 as they land; 75 KM on "seventy-five".
+//     60 -> 72 -> 74.4 -> 75 as they land; 75 KM on "seventy-five". From 0.6 s the fly runs the straightened 75 km
+//     line again and again (render redo: the motion preview flagged 40-42 s as sparse).
 const SUMS = ['60 km', '60 + 12 = 72 km', '60 + 12 + 2.4 = 74.4 km', '60 + 12 + 2.4 + … = 75 km'];
 const Payoff: React.FC<PictureProps> = (pp) => {
   const c = useCue(pp);
@@ -168,8 +170,10 @@ const Payoff: React.FC<PictureProps> = (pp) => {
   return (
     <group>
       <World tau={1} fr={frameOf(pp)} ruler={1} flat={flat} showFly={false} />
+      {pp.t > 0.6 && (() => { const ph = ((pp.t - 0.6) % 1.4) / 1.4; return (
+        <TrackFrame><Fly at={[0.75 * L * smooth(ph), 0.11 + 0.05 * Math.sin(Math.PI * ph), RULER_Z - 0.14]} dir={1} fr={frameOf(pp)} o={after(0.6, 0.3, pp.t) * (1 - after(0.85, 0.15, ph))} /></TrackFrame>); })()}
       <Tag text="0" at={rulerAt(0)} anchor="below" px={38} />
-      <Tag text="100 km" at={rulerAt(1)} anchor="below" px={38} ax={0.85} />
+      <Tag text="100 km" at={rulerAt(1)} anchor="below" px={38} ax={1.2} lift={2} />
       {n > 0 && <Tag text={SUMS[n - 1]} at={[0.3 * L, 1.55, 0.3]} px={42} role="paper" />}
       <Tag text="75 KM" at={[0.42 * L, 0.9, 0.3]} anchor="above" lift={0} px={84} role="signal" o={after(0, 0.3, sv)} scale={1 + 0.1 * Math.sin(Math.PI * Math.min(1, Math.max(0, sv / 0.4)))} />
     </group>

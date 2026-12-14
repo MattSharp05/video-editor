@@ -8,7 +8,7 @@
   "music": true
  },
  {
-  "t": 4.456,
+  "t": 3.739,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into setup",
   "gain": -6,
@@ -16,7 +16,7 @@
   "scene": "setup"
  },
  {
-  "t": 9.754,
+  "t": 8.539,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into zips",
   "gain": -6,
@@ -24,7 +24,7 @@
   "scene": "zips"
  },
  {
-  "t": 16.596,
+  "t": 14.586,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into guess",
   "gain": -6,
@@ -32,16 +32,16 @@
   "scene": "guess"
  },
  {
-  "t": 18.786,
+  "t": 15.356,
   "src": "pop-soft.flac",
   "note": "the HOW FAR? tag settles for the guess (cstack-cc0, CC0)",
   "word": "guess.",
-  "after": 18.736,
+  "after": 15.306,
   "gain": -24,
   "scene": "guess"
  },
  {
-  "t": 20.802,
+  "t": 16.663,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into sum",
   "gain": -6,
@@ -49,7 +49,7 @@
   "scene": "sum"
  },
  {
-  "t": 26.004,
+  "t": 21.273,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into never",
   "gain": -6,
@@ -57,7 +57,7 @@
   "scene": "never"
  },
  {
-  "t": 29.13,
+  "t": 24.016,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into gap",
   "gain": -6,
@@ -65,7 +65,7 @@
   "scene": "gap"
  },
  {
-  "t": 32.08,
+  "t": 26.483,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into close",
   "gain": -6,
@@ -73,7 +73,7 @@
   "scene": "close"
  },
  {
-  "t": 37.035,
+  "t": 30.789,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into hour",
   "gain": -6,
@@ -81,7 +81,7 @@
   "scene": "hour"
  },
  {
-  "t": 40.321,
+  "t": 33.869,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into replay",
   "gain": -6,
@@ -89,7 +89,7 @@
   "scene": "replay"
  },
  {
-  "t": 45.185,
+  "t": 38.607,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into payoff",
   "gain": -6,
@@ -97,11 +97,11 @@
   "scene": "payoff"
  },
  {
-  "t": 46.147,
+  "t": 39.837,
   "src": "glass-ting.flac",
   "note": "75 KM lands (cstack-cc0, CC0)",
   "word": "seventy-five",
-  "after": 46.097,
+  "after": 39.787,
   "gain": -24,
   "scene": "payoff"
  }

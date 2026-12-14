@@ -18,7 +18,7 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "22 stills, worst 4.8:1 at 7.27s",
+   "measured": "22 stills, worst 5.1:1 at 1.93s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
@@ -46,7 +46,7 @@
    "id": "visual.flashing",
    "category": "visual",
    "status": "pass",
-   "measured": "most 1 flash(es) in a second at 4.7s",
+   "measured": "most 1 flash(es) in a second at 4.0s",
    "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]

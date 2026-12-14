@@ -5,10 +5,10 @@ import json, numpy as np, soundfile as sf
 IDS = [f'l{i:02d}' for i in range(1, 11)]
 # pause before each line: l02-l03 setup, l04 "Pause and guess." then the 1.8 s guess hold (pace.json line 4 hold_s),
 # turns before l06 (the shortcut) and l10 (payoff)
-GAP = [0, 0.4, 0.35, 0.45, 1.8, 0.4, 0.45, 0.35, 0.35, 0.5]
+GAP = [0, 0.19, 0.195, 0.35, 1.1, 0.3, 0.35, 0.22, 0.22, 0.4]  # fix pass 1: l02 and l08 slowed (qa pace.segmentWpm 181/183), their gaps trimmed so l03 and l09 keep their starts
 # widen in-line pauses (sentence breaks, commas, colons) to slow the cloned voice's in-line rate (qa pace.segmentWpm):
 # the longest internal gaps (>= 0.07 s) get +WIDEN s, one per punctuation break in the line's text
-WIDEN = 0.16
+WIDEN = 0.08
 import re
 LINES = {l['id']: l['text'] for l in json.load(open('lines.json'))}
 out, starts, t, SR = [], [], 0.25, None

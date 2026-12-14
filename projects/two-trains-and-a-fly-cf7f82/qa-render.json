@@ -1,7 +1,7 @@
 {
  "stage": "render",
  "summary": {
-  "pass": 21,
+  "pass": 24,
   "warn": 2,
   "fail": 0
  },
@@ -17,42 +17,43 @@
    "id": "hook.firstSentence",
    "category": "pacing",
    "status": "pass",
-   "measured": "ends at 1.8s",
+   "measured": "ends at 1.7s",
    "threshold": "by 3 s"
   },
   {
    "id": "pace.overallWpm",
    "category": "pacing",
-   "status": "warn",
-   "measured": "135 wpm (112 words in 49.6s)",
+   "status": "pass",
+   "measured": "154 wpm (109 words in 42.5s)",
    "threshold": "150\u2013165 wpm"
   },
   {
    "id": "pace.segmentWpm",
    "category": "pacing",
-   "status": "pass",
-   "measured": "134\u2013169 wpm across 10 lines",
-   "threshold": "130\u2013170, fail above 180 (questions, payoff, sign-off \u2265 120)"
+   "status": "warn",
+   "measured": "153\u2013180 wpm across 9 lines",
+   "threshold": "130\u2013170, fail above 180 (questions, payoff, sign-off \u2265 120)",
+   "note": "line 1 178 wpm; line 2 172 wpm; line 3 171 wpm; line 5 171 wpm; line 7 180 wpm; line 8 172 wpm; line 9 170 wpm"
   },
   {
    "id": "pace.density",
    "category": "pacing",
    "status": "pass",
-   "measured": "peak 3.5/10 s at 5.0s\u201315.0s, average 2.3",
+   "measured": "peak 3.9/10 s at 4.0s\u201314.0s, average 2.7",
    "threshold": "\u2264 5 per 10 s (aim ~3)"
   },
   {
    "id": "pace.rest",
    "category": "pacing",
    "status": "pass",
-   "measured": "longest stretch without a rest 12.6s (from 4.2s)",
+   "measured": "longest stretch without a rest 11.1s (from 3.7s)",
    "threshold": "a line of \u2264 1 idea unit every 15 s after the hook"
   },
   {
    "id": "pace.loop",
    "category": "pacing",
    "status": "pass",
-   "measured": "payoff (line 10) starts at 45.4s = 89%",
+   "measured": "payoff (line 10) starts at 38.8s = 88%",
    "threshold": "after 60%, ideally the final 30%"
   },
   {
@@ -65,15 +66,15 @@
   {
    "id": "timing.total",
    "category": "timing",
-   "status": "warn",
-   "measured": "length 51.1s",
+   "status": "pass",
+   "measured": "length 43.9s",
    "threshold": "40 s \u00b1 15%"
   },
   {
    "id": "timing.lastWord",
    "category": "timing",
    "status": "pass",
-   "measured": "\"needed.\" ends 49.9s, 1.19s before the end",
+   "measured": "\"needed.\" ends 42.7s, 1.19s before the end",
    "threshold": "\u2265 0.3 s"
   },
   {
@@ -87,28 +88,28 @@
    "id": "timing.minScene",
    "category": "timing",
    "status": "pass",
-   "measured": "shortest shot 2.95s",
+   "measured": "shortest shot 2.08s",
    "threshold": "\u2265 1.0 s"
   },
   {
    "id": "sync.keyedEvents",
    "category": "sync",
    "status": "pass",
-   "measured": "17 keyed events, worst +0 frames",
+   "measured": "18 keyed events, worst +0 frames",
    "threshold": "\u00b13 frames of the word"
   },
   {
    "id": "sync.captions",
    "category": "sync",
    "status": "pass",
-   "measured": "23 caption lines",
+   "measured": "22 caption lines",
    "threshold": "each line on screen no later than its first word"
   },
   {
    "id": "timing.sfxDensity",
    "category": "sound",
    "status": "pass",
-   "measured": "12 one-shots, peak 2/s, 2.3 per 10 s",
+   "measured": "12 one-shots, peak 2/s, 2.7 per 10 s",
    "threshold": "\u2264 4/s, \u2264 5 per 10 s (explainer), none in sensitive scenes"
   },
   {
@@ -122,43 +123,23 @@
    "id": "sync.transcript",
    "category": "sync",
    "status": "pass",
-   "measured": "0 difference(s) in 111 script words",
+   "measured": "0 difference(s) in 108 script words",
    "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
   },
   {
    "id": "mix.musicGap",
    "category": "sound",
    "status": "pass",
-   "measured": "11.0 dB (voice -26.6, music -37.6 dBFS while speaking; music in pauses -35.3)",
-   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)"
+   "measured": "13.8 dB (voice -26.3, music -40.1 dBFS while speaking; music in pauses -37.7)",
+   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)",
+   "note": "music inaudible under the voice: raise it (set the gain from this measurement; aim 11 dB)"
   },
   {
    "id": "sound.keyWords",
    "category": "sound",
    "status": "pass",
-   "measured": "12 one-shots vs 15 key words, 0 on a key word",
+   "measured": "12 one-shots vs 16 key words, 0 on a key word",
    "threshold": "no one-shot onset inside a key spoken word (\u00b1 2 frames)"
-  },
-  {
-   "id": "render.dead",
-   "category": "visual",
-   "status": "pass",
-   "measured": "0 black, 0 frozen, 0 silent run(s); 1 planned hold(s)",
-   "threshold": "no black or frozen picture \u2265 0.5 s outside qa-facts holds, no silence \u2265 1 s (below -50 dB)"
-  },
-  {
-   "id": "frame0.alive",
-   "category": "visual",
-   "status": "pass",
-   "measured": "frame 0 luma mean 89.8, std 35.7; frame 0\u21926 \u0394 1.30",
-   "threshold": "frame 0 not black (mean luma \u2265 20) or uniform (std \u2265 5); frame 6 differs (mean |\u0394| \u2265 1.0)"
-  },
-  {
-   "id": "render.flicker",
-   "category": "visual",
-   "status": "pass",
-   "measured": "50 luma step(s) > 3.0 over 1532 frames, 0 away from a cut",
-   "threshold": "mean-luma steps > 3.0 only within \u00b1 1 frame of a cut (or inside its wipe)"
   },
   {
    "id": "rights.sfx",
@@ -179,8 +160,9 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "22 stills, worst 4.8:1 at 7.27s",
-   "threshold": ">= 4.5:1 against what is behind it"
+   "measured": "22 stills, worst 5.1:1 at 1.93s",
+   "threshold": ">= 4.5:1 against what is behind it",
+   "note": "Payoff still moved from frame 1240 (one frame before a caption swap, mid-crossfade: 1.8:1) to 1250 on the settled caption."
   },
   {
    "id": "visual.safeArea",
@@ -207,8 +189,29 @@
    "id": "visual.flashing",
    "category": "visual",
    "status": "pass",
-   "measured": "most 1 flash(es) in a second at 4.7s",
+   "measured": "most 1 flash(es) in a second at 4.0s",
    "threshold": "<= 3 in any second (WCAG 2.3.1)"
+  },
+  {
+   "id": "render.dead",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s); 1 planned hold(s)",
+   "threshold": "no black or frozen picture \u2265 0.5 s outside qa-facts holds, no silence \u2265 1 s (below -50 dB)"
+  },
+  {
+   "id": "frame0.alive",
+   "category": "visual",
+   "status": "pass",
+   "measured": "frame 0 luma mean 89.8, std 35.6; frame 0\u21926 \u0394 1.36",
+   "threshold": "frame 0 not black (mean luma \u2265 20) or uniform (std \u2265 5); frame 6 differs (mean |\u0394| \u2265 1.0)"
+  },
+  {
+   "id": "render.flicker",
+   "category": "visual",
+   "status": "pass",
+   "measured": "50 luma step(s) > 3.0 over 1318 frames, 0 away from a cut",
+   "threshold": "mean-luma steps > 3.0 only within \u00b1 1 frame of a cut (or inside its wipe)"
   }
  ]
 }

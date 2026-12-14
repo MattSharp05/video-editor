@@ -1,134 +1,134 @@
 {
- "target_s": 40,
- "structure": "question-investigation-mechanism",
- "avatar": false,
- "explainer": true,
- "lines": [
-  {
-   "id": "1",
-   "text": "Two trains, one fly. Guess how far the fly travels.",
-   "caption": "Two trains, one fly. Guess how far the fly travels.",
-   "ideas": 1,
-   "role": "hook",
-   "claims": [
-    "F01",
-    "F02"
-   ],
-   "card": "HOW FAR DOES THE FLY GO?"
-  },
-  {
-   "id": "2",
-   "text": "The trains start a hundred kilometers apart. Each goes fifty kilometers an hour.",
-   "caption": "The trains start 100 kilometers apart. Each goes 50 kilometers an hour.",
-   "ideas": 2,
-   "role": "hook",
-   "claims": [
-    "F01"
-   ],
-   "card": "50 km/h · 50 km/h"
-  },
-  {
-   "id": "3",
-   "text": "The fly zips back and forth at seventy-five an hour. It stops when the trains meet.",
-   "caption": "The fly zips back and forth at 75 an hour. It stops when the trains meet.",
-   "ideas": 2,
-   "role": "hook",
-   "claims": [
-    "F02"
-   ],
-   "card": "75 km/h"
-  },
-  {
-   "id": "4",
-   "text": "A classic puzzle. Pause and guess.",
-   "caption": "A classic puzzle. Pause and guess.",
-   "ideas": 0,
-   "role": "rest",
-   "claims": [],
-   "card": "HOW FAR?",
-   "hold_s": 1.8
-  },
-  {
-   "id": "5",
-   "text": "You could add up every zig-zag: sixty kilometers, then twelve, then less.",
-   "caption": "You could add up every zig-zag: 60 kilometers, then 12, then less.",
-   "ideas": 2,
-   "role": "candidate",
-   "claims": [
-    "F05",
-    "F07"
-   ]
-  },
-  {
-   "id": "6",
-   "text": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
-   "caption": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
-   "ideas": 1,
-   "role": "parts",
-   "claims": [
-    "F07"
-   ]
-  },
-  {
-   "id": "7",
-   "text": "The gap shrinks by fifty plus fifty: a hundred kilometers an hour.",
-   "caption": "The gap shrinks by 50 plus 50: 100 kilometers an hour.",
-   "ideas": 1,
-   "role": "mechanism",
-   "claims": [
-    "F01",
-    "F03"
-   ],
-   "link": "L1",
-   "card": "50 + 50 = 100 km/h"
-  },
-  {
-   "id": "8",
-   "text": "So the gap closes in exactly one hour.",
-   "caption": "So the gap closes in exactly one hour.",
-   "ideas": 1,
-   "role": "mechanism",
-   "claims": [
-    "F03",
-    "F01"
-   ],
-   "link": "L2"
-  },
-  {
-   "id": "9",
-   "text": "And the fly keeps going that whole hour, at seventy-five an hour.",
-   "caption": "And the fly keeps going that whole hour, at 75 an hour.",
-   "ideas": 1,
-   "role": "mechanism",
-   "claims": [
-    "F02",
-    "F04"
-   ],
-   "link": "L3"
-  },
-  {
-   "id": "10",
-   "text": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
-   "caption": "So the fly travels 75 kilometers. No adding zig-zags needed.",
-   "ideas": 1,
-   "role": "payoff",
-   "claims": [
-    "F04"
-   ],
-   "card": "75 KM"
-  }
- ],
- "loops": [
-  {
-   "kind": "big",
-   "opens": "1",
-   "closes": "10"
-  },
-  {
-   "kind": "mid",
-   "opens": "6",
-   "closes": "8",
-   "question": "Why watch the gap instead of the fly?"
-  }
- ]
+  "target_s": 40,
+  "structure": "question-investigation-mechanism",
+  "avatar": false,
+  "explainer": true,
+  "lines": [
+    {
+      "id": "1",
+      "text": "Two trains, one fly. Guess how far the fly travels.",
+      "caption": "Two trains, one fly. Guess how far the fly travels.",
+      "ideas": 1,
+      "role": "hook",
+      "claims": [
+        "F01",
+        "F02"
+      ],
+      "card": "HOW FAR DOES THE FLY GO?"
+    },
+    {
+      "id": "2",
+      "text": "The trains start a hundred kilometers apart. Each goes fifty kilometers an hour.",
+      "caption": "The trains start 100 kilometers apart. Each goes 50 kilometers an hour.",
+      "ideas": 2,
+      "role": "hook",
+      "claims": [
+        "F01"
+      ],
+      "card": "50 km/h · 50 km/h"
+    },
+    {
+      "id": "3",
+      "text": "The fly zips back and forth at seventy-five an hour. It stops when the trains meet.",
+      "caption": "The fly zips back and forth at 75 an hour. It stops when the trains meet.",
+      "ideas": 2,
+      "role": "hook",
+      "claims": [
+        "F02"
+      ],
+      "card": "75 km/h"
+    },
+    {
+      "id": "4",
+      "text": "Pause and guess.",
+      "caption": "Pause and guess.",
+      "ideas": 0,
+      "role": "rest",
+      "claims": [],
+      "card": "HOW FAR?",
+      "hold_s": 1.1
+    },
+    {
+      "id": "5",
+      "text": "You could add up every zig-zag: sixty kilometers, then twelve, then less.",
+      "caption": "You could add up every zig-zag: 60 kilometers, then 12, then less.",
+      "ideas": 2,
+      "role": "candidate",
+      "claims": [
+        "F05",
+        "F07"
+      ]
+    },
+    {
+      "id": "6",
+      "text": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
+      "caption": "In the puzzle, the zig-zags never end. There's a shortcut: watch the gap.",
+      "ideas": 1,
+      "role": "parts",
+      "claims": [
+        "F07"
+      ]
+    },
+    {
+      "id": "7",
+      "text": "The gap shrinks by fifty plus fifty: a hundred kilometers an hour.",
+      "caption": "The gap shrinks by 50 plus 50: 100 kilometers an hour.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F01",
+        "F03"
+      ],
+      "link": "L1",
+      "card": "50 + 50 = 100 km/h"
+    },
+    {
+      "id": "8",
+      "text": "So the gap closes in exactly one hour.",
+      "caption": "So the gap closes in exactly one hour.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F03",
+        "F01"
+      ],
+      "link": "L2"
+    },
+    {
+      "id": "9",
+      "text": "And the fly keeps going that whole hour, at seventy-five an hour.",
+      "caption": "And the fly keeps going that whole hour, at 75 an hour.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F02",
+        "F04"
+      ],
+      "link": "L3"
+    },
+    {
+      "id": "10",
+      "text": "So the fly travels seventy-five kilometers. No adding zig-zags needed.",
+      "caption": "So the fly travels 75 kilometers. No adding zig-zags needed.",
+      "ideas": 1,
+      "role": "payoff",
+      "claims": [
+        "F04"
+      ],
+      "card": "75 KM"
+    }
+  ],
+  "loops": [
+    {
+      "kind": "big",
+      "opens": "1",
+      "closes": "10"
+    },
+    {
+      "kind": "mid",
+      "opens": "6",
+      "closes": "8",
+      "question": "Why watch the gap instead of the fly?"
+    }
+  ]
 }
