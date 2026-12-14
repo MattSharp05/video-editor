@@ -1,0 +1,10 @@
+Three friends pay $30 for a room. One dollar seems to vanish. Did you find it?
+
+The trick is in the sum, not the money: the $27 the friends paid already includes the bellhop's $2, so adding his $2 again counts it twice.
+
+Two honest ways to check it: $27 − $2 = $25 (the room), or $27 + $3 = $30 (what they handed over). Every dollar is in the till, the bellhop's pocket or back with the friends.
+
+Send this to the friend who'll swear the dollar is gone.
+
+Music: "Envision" by Kevin MacLeod (incompetech.com), CC BY 4.0
+Voice: AI (Qwen3-TTS)
