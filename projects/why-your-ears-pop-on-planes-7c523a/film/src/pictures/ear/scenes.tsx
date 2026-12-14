@@ -134,16 +134,16 @@ const Cold: React.FC<PictureProps> = (pp) => {
   const k = on(pp, 'block', 0.6, 0.6, 0.3);
   return <Ear t={pp.t + 2} s={{ear: 0.9, out: 0.8, bulge: 0.25 * k, strain: 0.3 * k, open: 0, swollen: k, knock: 0.3 + 0.5 * k}} />;
 };
-// payoff: the pop is air moving through the tube. On "pop" the swollen drum snaps flat with one ring of light; on
-//     "moving" the tube opens and the air streams through it.
+// payoff: the pop is air moving through the tube (research: the eardrum does not "snap back"). On "pop" the tube parts
+//     and the amber air streams down through it; the swollen pocket shrinks and the drum eases flat over ~1 s as a
+//     consequence. No ring or flash at the eardrum: the event is the air in the tube.
 const Pop: React.FC<PictureProps> = (pp) => {
   clearEar();
   const pk = since(pp, 'pop', 0.1), o = since(pp, 'open', 0.45);
-  const open = Math.max(after(-0.25, 0.25, pk), after(-0.1, 0.3, o)) * (1 - after(2.2, 0.5, o));
-  const snap = pk < 0 ? 0 : 1 - Math.exp(-pk * 14) * Math.cos(pk * 22);
-  const bulge = pk < 0 ? -0.8 : -0.8 * (1 - clamp01(snap)) + (snap > 1 ? (snap - 1) * 0.8 : 0);
-  return <Ear t={pp.t} s={{swell: pk < 0 ? 0.8 : 0.8 * (1 - after(0, 0.8, pk)), ear: 1 - 0.35 * after(0, 1.2, pk), out: 0.4, bulge, open,
-    flow: 1, flowO: open * (1 - after(1.8, 0.5, o)), flash: pk >= 0 ? Math.exp(-pk * 5) : 0, ring: pk >= 0 ? pk / 0.7 : 0}} />;
+  const open = Math.max(after(-0.25, 0.3, pk), after(-0.1, 0.3, o)) * (1 - after(2.2, 0.5, o));
+  const ease = pk < 0 ? 0 : after(0.15, 1.1, pk);
+  return <Ear t={pp.t} s={{swell: 0.8 * (1 - ease), ear: 1 - 0.35 * after(0, 1.2, pk), out: 0.4, bulge: -0.8 * (1 - ease), open,
+    flow: 1, flowO: open * (1 - after(1.8, 0.5, o))}} />;
 };
 
 export const EAR_PICTURES: Record<string, Picture> = {

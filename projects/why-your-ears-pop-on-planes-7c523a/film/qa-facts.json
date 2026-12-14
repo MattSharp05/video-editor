@@ -111,7 +111,7 @@
    "at": 37.94,
    "word": "pop",
    "after": 37.89,
-   "what": "payoff: ring of light at the eardrum"
+   "what": "payoff: the tube parts and the air starts through it"
   },
   {
    "at": 38.98,
@@ -195,7 +195,7 @@
   {
    "word": "pop",
    "after": 37.89,
-   "what": "payoff: ring of light at the eardrum"
+   "what": "payoff: the tube parts and the air starts through it"
   },
   {
    "word": "moving",
@@ -323,7 +323,7 @@
  "sensitive": [],
  "holds": [],
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "scenes": [
   {
    "id": "hook",

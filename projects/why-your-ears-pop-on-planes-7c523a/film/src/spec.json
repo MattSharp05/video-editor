@@ -9,10 +9,10 @@
  "target_s": 40,
  "tail_s": 1.2,
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "captions": [
   "Your ears pop on planes.",
-  "A [tiny tube] is doing it.",
+  "A tiny tube is doing it.",
   "There's a pocket of [air] behind your eardrum.",
   "The tube links it to",
   "the back of your nose.",
@@ -41,8 +41,7 @@
    "camera": "push",
    "props": {
     "headline": "The tiny tube",
-    "picture": "ear-hook",
-    "highlight": "tiny tube"
+    "picture": "ear-hook"
    },
    "cues": [
     {
@@ -274,7 +273,7 @@
     {
      "id": "pop",
      "word": "pop",
-     "what": "ring of light at the eardrum",
+     "what": "the tube parts and the air starts through it",
      "at": 37.94
     },
     {
