@@ -1,0 +1,1 @@
+{"why": "the film ends on the last word", "expect": "never cut the voice", "after_retime": true, "edit": [{"set": "scenes.4.window.1", "to": "LAST_WORD_END"}]}

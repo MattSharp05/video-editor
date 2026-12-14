@@ -1,0 +1,3 @@
+{"why": "an on-screen card is read in a glance: six words or fewer (video-script check_script.py CARD_WORDS)",
+ "expect": "words, max 6",
+ "edit": [{"set": "scenes.2.props.headline", "to": "Which of these two gears is easier?"}]}

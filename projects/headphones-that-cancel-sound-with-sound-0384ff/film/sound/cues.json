@@ -1,0 +1,66 @@
+[
+ {
+  "t": 3.167,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into parts",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "parts"
+ },
+ {
+  "t": 6.547,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into catch",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "catch"
+ },
+ {
+  "t": 11.067,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into flip",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "flip"
+ },
+ {
+  "t": 15.387,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into cancel",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "cancel"
+ },
+ {
+  "t": 20.167,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into voice",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "voice"
+ },
+ {
+  "t": 22.927,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into steady",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "steady"
+ },
+ {
+  "t": 26.027,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into lag",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "lag"
+ },
+ {
+  "t": 30.907,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ }
+]

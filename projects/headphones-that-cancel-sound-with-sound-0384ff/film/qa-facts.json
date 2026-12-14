@@ -1,0 +1,500 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 36.233,
+ "cuts": [
+  3.3,
+  6.68,
+  11.2,
+  15.52,
+  20.3,
+  23.06,
+  26.16,
+  31.04
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "outside mic",
+   "in": 4.72,
+   "next": 5.86,
+   "scene": "parts"
+  },
+  {
+   "text": "inside mic",
+   "in": 4.72,
+   "next": 5.86,
+   "scene": "parts"
+  },
+  {
+   "text": "speaker",
+   "in": 5.86,
+   "next": 6.68,
+   "scene": "parts"
+  }
+ ],
+ "keyed": [
+  {
+   "at": 1.74,
+   "word": "playing",
+   "after": 1.69,
+   "what": "hook: the speaker answers with a cyan twin"
+  },
+  {
+   "at": 4.72,
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: outside mic"
+  },
+  {
+   "at": 4.72,
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: inside mic"
+  },
+  {
+   "at": 5.86,
+   "word": "speaker",
+   "after": 5.81,
+   "what": "parts: speaker"
+  },
+  {
+   "at": 4.72,
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: both microphones light"
+  },
+  {
+   "at": 5.86,
+   "word": "speaker",
+   "after": 5.81,
+   "what": "parts: the speaker lights and moves"
+  },
+  {
+   "at": 7.46,
+   "word": "catch",
+   "after": 7.41,
+   "what": "catch: the hum reaches the outside mic, which pulses with each crest"
+  },
+  {
+   "at": 10.56,
+   "word": "hum",
+   "after": 10.51,
+   "what": "catch: the whole cabin hums"
+  },
+  {
+   "at": 12.28,
+   "word": "copy",
+   "after": 12.23,
+   "what": "flip: a cyan copy peels off the hum"
+  },
+  {
+   "at": 13.64,
+   "word": "flipped",
+   "after": 13.59,
+   "what": "flip: the copy turns over its own axis"
+  },
+  {
+   "at": 16.06,
+   "word": "peak",
+   "after": 16.01,
+   "what": "cancel: the two waves slide together"
+  },
+  {
+   "at": 17.02,
+   "word": "dip",
+   "after": 16.97,
+   "what": "cancel: each peak touches a dip: sparks"
+  },
+  {
+   "at": 18.72,
+   "word": "cancel",
+   "after": 18.67,
+   "what": "cancel: both collapse into one flat amber line"
+  },
+  {
+   "at": 20.98,
+   "word": "voices",
+   "after": 20.93,
+   "what": "voice: a passenger talks; a jagged violet wave leaves his mouth"
+  },
+  {
+   "at": 24.54,
+   "word": "steady",
+   "after": 24.49,
+   "what": "steady: the copy is in step; the amber line goes flat"
+  },
+  {
+   "at": 28.52,
+   "word": "fast",
+   "after": 28.47,
+   "what": "lag: the copy falls behind the changing voice"
+  },
+  {
+   "at": 30.06,
+   "word": "keep up",
+   "after": 30.01,
+   "what": "lag: the violet voice gets through"
+  },
+  {
+   "at": 33.14,
+   "word": "cancelled",
+   "after": 33.09,
+   "what": "payoff: hum and copy slide together into the flat amber line"
+  },
+  {
+   "at": 34.72,
+   "word": "copy",
+   "after": 34.67,
+   "what": "payoff: a small violet wiggle still rides on it"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "playing",
+   "after": 1.69,
+   "what": "hook: the speaker answers with a cyan twin"
+  },
+  {
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: outside mic"
+  },
+  {
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: inside mic"
+  },
+  {
+   "word": "speaker",
+   "after": 5.81,
+   "what": "parts: speaker"
+  },
+  {
+   "word": "microphones",
+   "after": 4.67,
+   "what": "parts: both microphones light"
+  },
+  {
+   "word": "speaker",
+   "after": 5.81,
+   "what": "parts: the speaker lights and moves"
+  },
+  {
+   "word": "catch",
+   "after": 7.41,
+   "what": "catch: the hum reaches the outside mic, which pulses with each crest"
+  },
+  {
+   "word": "hum",
+   "after": 10.51,
+   "what": "catch: the whole cabin hums"
+  },
+  {
+   "word": "copy",
+   "after": 12.23,
+   "what": "flip: a cyan copy peels off the hum"
+  },
+  {
+   "word": "flipped",
+   "after": 13.59,
+   "what": "flip: the copy turns over its own axis"
+  },
+  {
+   "word": "peak",
+   "after": 16.01,
+   "what": "cancel: the two waves slide together"
+  },
+  {
+   "word": "dip",
+   "after": 16.97,
+   "what": "cancel: each peak touches a dip: sparks"
+  },
+  {
+   "word": "cancel",
+   "after": 18.67,
+   "what": "cancel: both collapse into one flat amber line"
+  },
+  {
+   "word": "voices",
+   "after": 20.93,
+   "what": "voice: a passenger talks; a jagged violet wave leaves his mouth"
+  },
+  {
+   "word": "steady",
+   "after": 24.49,
+   "what": "steady: the copy is in step; the amber line goes flat"
+  },
+  {
+   "word": "fast",
+   "after": 28.47,
+   "what": "lag: the copy falls behind the changing voice"
+  },
+  {
+   "word": "keep up",
+   "after": 30.01,
+   "what": "lag: the violet voice gets through"
+  },
+  {
+   "word": "cancelled",
+   "after": 33.09,
+   "what": "payoff: hum and copy slide together into the flat amber line"
+  },
+  {
+   "word": "copy",
+   "after": 34.67,
+   "what": "payoff: a small violet wiggle still rides on it"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0,
+   "out": 1.36,
+   "text": "Your headphones cut noise"
+  },
+  {
+   "in": 1.36,
+   "out": 3.26,
+   "text": "by playing more sound."
+  },
+  {
+   "in": 3.26,
+   "out": 5.22,
+   "text": "Each side has tiny microphones"
+  },
+  {
+   "in": 5.22,
+   "out": 6.64,
+   "text": "and a speaker."
+  },
+  {
+   "in": 6.64,
+   "out": 8.46,
+   "text": "The microphones catch the noise wave"
+  },
+  {
+   "in": 8.46,
+   "out": 11.16,
+   "text": "coming in, like a plane's hum."
+  },
+  {
+   "in": 11.16,
+   "out": 12.38,
+   "text": "The speaker plays a copy"
+  },
+  {
+   "in": 12.38,
+   "out": 15.48,
+   "text": "of that wave, flipped upside down."
+  },
+  {
+   "in": 15.48,
+   "out": 17.72,
+   "text": "When each peak meets a dip,"
+  },
+  {
+   "in": 17.72,
+   "out": 20.26,
+   "text": "the two waves cancel out."
+  },
+  {
+   "in": 20.26,
+   "out": 21.28,
+   "text": "So why do voices"
+  },
+  {
+   "in": 21.28,
+   "out": 23.02,
+   "text": "still get through?"
+  },
+  {
+   "in": 23.02,
+   "out": 24.1,
+   "text": "Cancelling works best"
+  },
+  {
+   "in": 24.1,
+   "out": 26.04,
+   "text": "on steady sounds like that hum."
+  },
+  {
+   "in": 26.04,
+   "out": 28.72,
+   "text": "Voices often change too fast"
+  },
+  {
+   "in": 28.72,
+   "out": 31,
+   "text": "for the flipped copy to keep up."
+  },
+  {
+   "in": 31,
+   "out": 33.54,
+   "text": "But the steady hum is mostly cancelled"
+  },
+  {
+   "in": 33.54,
+   "out": 36.12,
+   "text": "by its own flipped copy."
+  }
+ ],
+ "sensitive": [],
+ "holds": [],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    3.3
+   ]
+  },
+  {
+   "id": "parts",
+   "family": "mechanism",
+   "window": [
+    3.3,
+    6.68
+   ]
+  },
+  {
+   "id": "catch",
+   "family": "mechanism",
+   "window": [
+    6.68,
+    11.2
+   ]
+  },
+  {
+   "id": "flip",
+   "family": "mechanism",
+   "window": [
+    11.2,
+    15.52
+   ]
+  },
+  {
+   "id": "cancel",
+   "family": "mechanism",
+   "window": [
+    15.52,
+    20.3
+   ]
+  },
+  {
+   "id": "voice",
+   "family": "mechanism",
+   "window": [
+    20.3,
+    23.06
+   ]
+  },
+  {
+   "id": "steady",
+   "family": "mechanism",
+   "window": [
+    23.06,
+    26.16
+   ]
+  },
+  {
+   "id": "lag",
+   "family": "mechanism",
+   "window": [
+    26.16,
+    31.04
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    31.04,
+    36.22
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 3.3,
+   "frames": 15
+  },
+  {
+   "at": 6.68,
+   "frames": 15
+  },
+  {
+   "at": 11.2,
+   "frames": 15
+  },
+  {
+   "at": 15.52,
+   "frames": 15
+  },
+  {
+   "at": 20.3,
+   "frames": 15
+  },
+  {
+   "at": 23.06,
+   "frames": 15
+  },
+  {
+   "at": 26.16,
+   "frames": 15
+  },
+  {
+   "at": 31.04,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 53,
+   "max": 60
+  },
+  {
+   "scene": "parts",
+   "chars": 51,
+   "max": 60
+  },
+  {
+   "scene": "catch",
+   "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "flip",
+   "chars": 27,
+   "max": 60
+  },
+  {
+   "scene": "cancel",
+   "chars": 21,
+   "max": 60
+  },
+  {
+   "scene": "voice",
+   "chars": 26,
+   "max": 60
+  },
+  {
+   "scene": "steady",
+   "chars": 24,
+   "max": 60
+  },
+  {
+   "scene": "lag",
+   "chars": 22,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
+   "chars": 25,
+   "max": 60
+  }
+ ]
+}
