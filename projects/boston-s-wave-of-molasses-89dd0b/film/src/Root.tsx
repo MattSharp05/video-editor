@@ -10,6 +10,7 @@ import type {Word} from './spec/words';
 import specJson from './spec.json';
 import words from './words.json';
 import {canvas} from './brand/tokens';
+import {WorldTest} from './pictures/molasses/test'; // phase-1 world test (throwaway)
 
 const calculateMetadata: CalculateMetadataFunction<FilmProps> = ({props}) => {
   const r = checkSpec(props.spec, {words: words as Word[]});
@@ -18,6 +19,9 @@ const calculateMetadata: CalculateMetadataFunction<FilmProps> = ({props}) => {
 };
 
 export const Root: React.FC = () => (
+  <>
+  <Composition id="WorldTest" component={WorldTest} width={canvas.width} height={canvas.height} fps={canvas.fps} durationInFrames={300} defaultProps={{shot: 'hook'}} />
   <Composition id="Film" component={Film} width={canvas.width} height={canvas.height} fps={canvas.fps} durationInFrames={1}
     defaultProps={{spec: specJson as unknown as Spec, captions: true, qaHide: null}} calculateMetadata={calculateMetadata} />
+  </>
 );
