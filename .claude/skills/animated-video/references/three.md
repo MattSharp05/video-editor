@@ -16,7 +16,12 @@ in a render.
   finished picture), a vignette and fine grain; tune or drop each layer per style. Grain also
   stops dark gradients banding after the platform recompresses the video.
 - Budget: measure the heaviest frame with `npx remotion still` and keep it to a few seconds at
-  full size; keep instance counts in the low hundreds of thousands.
+  full size; keep instance counts in the low hundreds of thousands. Each object is at most **300k triangles**
+  (Matthew, 2026-12-14; sourcing.md and `HeroModel.tsx` agree): a spec `.glb` declares `triangles`, the validator
+  reads the real count from the file (`node scripts/glb.mts FILE.glb`) and refuses a mismatch or anything over.
+- The camera never comes within a prop's bounding radius + the near plane (`NEAR` 0.1 in `src/kit/move.ts`): the
+  validator tests the spec's objects at 21 points of every scene's move; a picture with its own 3D props calls
+  `assertCameraClear(move, CAM, props)` once (it throws in stills).
 - Framing: with a vertical field of view F, a camera at distance d frames a height of
   2·d·tan(F/2). Set distances from the size the subject must fill, before modelling detail.
 - The template has no depth-of-field pass: draw background props as soft sprites or blurred

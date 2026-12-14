@@ -23,8 +23,9 @@ Libraries: three-mesh-bvh (MIT), trimesh (MIT), fogleman/sdf (MIT), manifold-3d 
 - **One surface where you can.** Organic shapes (a body, a limb on a torso, a neck into shoulders) are one lofted
   surface along a spine, or a smooth-union SDF meshed once at load. A body made of separate spheres and cylinders
   is the failure case.
-- **Sink, never butt.** Where parts stay separate, push each child at least half its own radius (and 10-15 % more
-  for any later scaling) into the parent. Two surfaces placed to just meet leave a seam or a gap at some angle.
+- **Sink, never butt.** Where parts stay separate, push each child at least half its own radius (and 15 % more
+  for any later scaling) into the parent: `sinkDepth(r)` / `anchorFromEnd(...).sunk(r)` in `kit/joints.ts`
+  (0.575 × r); `check_joints.py` applies the same minimum to a joint that gives the child's `radius`. Two surfaces placed to just meet leave a seam or a gap at some angle.
 - **Anchor on the real surface, never on a bounding box.** Take the attachment point and direction from the
   parent's geometry: the centroid and mean normal of the cut end's vertices, a raycast hit, or a
   `MeshSurfaceSampler` point. `anchorFromEnd()` in `templates/remotion-film/src/kit/joints.ts` does the cut-end

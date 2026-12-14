@@ -9,6 +9,7 @@ import {PICTURES} from '../pictures';
 import {Headline, T, pop, ramp, stage, textIn, useScene} from './parts';
 import {Backdrop, is3d} from './backdrop';
 import {Object3D, useGlb} from './objects';
+import {KICKER_TOP, OBJECT_PLACE, headlineTop, objectTurn} from '../spec/layout';
 
 export const Hook: React.FC = () => {
   const s = useScene();
@@ -22,15 +23,14 @@ export const Hook: React.FC = () => {
   const n = pr.num, nk = n ? s.since(n.at) : -1;
   const shown = n?.value !== undefined ? Math.round(n.value * ramp(nk, motion.slow)) : null;
   const numText = n ? (shown !== null ? n.text.replace(/[\d,.]+/, shown.toLocaleString('en-US')) : n.text) : '';
-  const spin = (pr.object ? 25 : 0) * s.p - 12;
   const D3 = is3d ? pic?.d3 : undefined, D2 = pic?.d2;
-  const three = pr.object ? <Object3D spec={pr.object} glb={glb} rotY={(spin * Math.PI) / 180} /> : D3 ? <D3 {...pp} /> : null;
+  const three = pr.object ? <Object3D spec={pr.object} glb={glb} rotY={objectTurn('hook', s.p)} place={OBJECT_PLACE.hook} /> : D3 ? <D3 {...pp} /> : null;
   const flat = !D3 && D2 ? <D2 {...pp} /> : null;
   return (
     <>
       <Backdrop flat={flat} three={three} />
-      {pr.kicker && <div style={{position: 'absolute', top: stage.top - 260, left: stage.left, opacity: ramp(k)}}><T size="label" role="muted" face="body">{pr.kicker}</T></div>}
-      <Headline text={pr.headline} highlight={pr.highlight} k={k} fps={s.fps} size="h1" />
+      {pr.kicker && <div style={{position: 'absolute', top: KICKER_TOP, left: stage.left, opacity: ramp(k)}}><T size="label" role="muted" face="body">{pr.kicker}</T></div>}
+      <Headline text={pr.headline} highlight={pr.highlight} k={k} fps={s.fps} size="h1" top={headlineTop(Boolean(pr.kicker))} />
       {n && nk >= 0 && (
         <div style={{position: 'absolute', top: stage.top + stage.height * 0.3, left: stage.left, right: 1080 - stage.right, textAlign: 'center',
           transform: `scale(${interpolate(pop(nk, s.fps), [0, 1], [0.6, 1])})`, opacity: ramp(nk, motion.fast)}}>

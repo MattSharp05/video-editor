@@ -89,8 +89,10 @@ Run `gen_mesh.py` from the film folder (`python3 <skill>/scripts/gen_mesh.py ...
    - **Materials:** unlit becomes standard. glTF's default `metallicFactor` 1 without a metalness map becomes 0 (it
      rendered as a black mirror). Roughness is clamped to ≥ 0.35. The scene's environment is assigned explicitly so
      `envMapIntensity` works (look pass: environment light on hero objects only). Shadows are on.
-   - **Budget:** over ~300k triangles it warns. Hunyuan Pro defaults to 500k faces: ask for the 150k option, or
-     decimate.
+   - **Budget:** 300k triangles per object (Matthew, 2026-12-14: one number with sourcing.md and the film template).
+     `fit()` warns above it, and a spec film refuses it: the object's `triangles` in `spec.json` must match the file
+     (`node scripts/glb.mts public/models/x.glb`) and stay ≤ 300k. Hunyuan Pro defaults to 500k faces: ask for the
+     150k option, or decimate.
    Then render the **same stills** at the same frames.
 7. **Compare:** `gen_mesh.py propose --id <id> --stage comparison --stills <three.js stills> <generated stills>`. Show
    them side by side at the same size, with what each costs to keep (seconds per frame measured, file size). He picks

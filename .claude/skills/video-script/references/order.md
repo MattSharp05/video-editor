@@ -76,6 +76,11 @@ pace.json also records `"structure"` (and `"brand"` for the brand lexicon). Full
 | `plan.facts` | an unknown outcome; a qualification not SAY; a SAY fact no line cites; a CUT fact a line cites; LABEL without `via` | an unsorted claim; a POST CAPTION fact a line cites |
 | `plan.analogies` | a card with under two rows, no row where it breaks, or no decision | |
 | `plan.budget` | spoken words over 130% of the budget | over 110% |
+| `script.wordBudget` | a line over its seconds × 160 ÷ 60 words by more than 10% (seconds from the line or `budget.lines`; [pacing](pacing.md)) | a line up to 10% over |
+| `script.readingLevel` | | spoken text above Flesch-Kincaid grade 3 ([ear rules](ear-rules.md)) |
+| `script.absolutes` | "most people think/believe" on a line with no claim id | an uncited only / never / all / always / every / most in a spoken line or card ([hook-types](hook-types.md)) |
+| `script.sourceOnScreen` | a card or caption with `source:`, `via` + a name, a URL, or a parenthetical year or citation ([hook-types](hook-types.md#the-frame-0-rules)) | |
+| `avatar.faceLine` | a first-person use claim ("I tried", "I use", "I've been using", "I bought") in an avatar video | a FACE line (`slot`) over 12 words ([disclosure](../../avatar-cutins/references/disclosure.md)) |
 
 A lone "one" spelled as a word is an article ("one test"), not a quantity; "one in four" is a ratio and is traced to
 "25%" in a claim as well as to "one in four". Planted-error tests for every check: `fixtures/`, run with

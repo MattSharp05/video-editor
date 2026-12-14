@@ -33,7 +33,8 @@ the post caption. The plan and the sentences come from the same session: a plan 
    misleading (the video would imply total silence without "voices still get through"), the fact is said.
 7. **Simplify the level, not the logic.** Every simplification must pass the expert test: an expert would call it
    incomplete, never wrong. Dropping a condition or a quantity can pass; adding a mechanism fails ("the app raises
-   prices because it knows you're desperate" adds intent). "Only", "never", "all" are where simplifications turn false.
+   prices because it knows you're desperate" adds intent). "Only", "never", "all" are where simplifications turn false
+   (`script.absolutes` warns on them in a line that cites no claim).
 8. **Analogies:** animating the real mechanism stays the default. An analogy gets a **mapping card** before it enters
    the script: one row per relationship (familiar part → real thing), at least one row where it breaks, and a decision:
    `narration`, `on screen only`, `post caption only` or `drop`. It must map relationships, not looks, and cost fewer

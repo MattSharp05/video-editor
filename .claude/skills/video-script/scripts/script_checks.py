@@ -21,6 +21,17 @@ Checks (ids as they appear in qa-script.json):
   plan.facts       every claim sorted; qualifications SAY; SAY cited by a line; CUT never cited; LABEL via say|show
   plan.analogies   each analogy has a mapping card with a row where it breaks, and a decision
   plan.budget      spoken words against the plan's word budget (seconds × 160 ÷ 60)
+  script.readingLevel  Flesch-Kincaid grade of the spoken text (warn above 3; the profile's grade-3 aim)
+  script.wordBudget    words per line ≤ its seconds × 160 ÷ 60 (+10 % warn, more fails), seconds from the line
+                       (`seconds`, `start`/`end`) or the plan's split (`budget.lines`)
+  script.absolutes     only / never / all / always / every / most in a spoken line or card without a claim id
+                       (warn); "most people think/believe" without one (fail)
+  script.sourceOnScreen  a card or caption carrying a source line (`source:`, `via …`, a parenthetical year or
+                       citation, a URL) fails: sources go in the post caption
+  avatar.faceLine      FACE lines (`slot`, `"face": true` or `"shot": "FACE"`) ≤ 12 words (warn); no first-person
+                       use claim ("I tried", "I use", "I've been using", "I bought") in an avatar video (fail)
+
+DEFAULT_WPS is the one fallback speaking pace for qa.py and check_script.py when the profile names none.
 """
 
 import json
@@ -36,6 +47,11 @@ CHAIN_MIN, CHAIN_MAX = 3, 6            # links in the cause chain
 BUDGET_WPM = 160                       # words = seconds × 160 ÷ 60
 BUDGET_WARN, BUDGET_FAIL = 1.10, 1.30  # spoken words over the budget
 MYTH_BY = 1 / 3                        # the myth line starts in the first third
+DEFAULT_WPS = 2.7                      # words/s when neither --wps nor the profile's "Draft at N" gives one
+                                       # (profile: measured on trip-social-01; qa.py and check_script.py share it)
+GRADE_WARN = 3.0                       # Flesch-Kincaid grade of the spoken text (profile: 3rd-grade aim)
+LINE_SLACK = 1.10                      # a line's words over its budget: warn up to +10 %, fail beyond
+FACE_WORDS = 12                        # words in an avatar FACE line (avatar-cutins: under ~12)
 
 SOURCE_TYPES = {"academic", "company-authored", "company page", "press", "other"}
 CONFIDENCE = {"high", "medium", "low"}
@@ -758,6 +774,168 @@ def check_plan(rep, plan, lines, claims, catalogue):
                 "cut a SAY fact to SHOW or POST CAPTION; never speed the voice up" if st != "pass" else None)
 
 
+# ───────────────────────────── reading level, word budget, wording ─────────────────────────────
+
+def syllables(w):
+    """Vowel groups with a silent-e rule (projects/moon-tides-01/readability.py)."""
+    w = re.sub(r"[^a-z]", "", w.lower())
+    if not w:
+        return 0
+    if len(w) <= 3:
+        return 1
+    w = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", w)
+    w = re.sub(r"^y", "", w)
+    return max(1, len(re.findall(r"[aeiouy]{1,2}", w)))
+
+
+def fk_grade(text):
+    """Flesch-Kincaid grade, (grade, words, words per sentence), or None for no words."""
+    sents = [x for x in re.split(r"[.!?]+", text or "") if re.search(r"[A-Za-z]", x)]
+    ws = re.findall(r"[A-Za-z']+", text or "")
+    if not ws or not sents:
+        return None
+    sy = sum(syllables(w) for w in ws)
+    return 0.39 * len(ws) / len(sents) + 11.8 * sy / len(ws) - 15.59, len(ws), len(ws) / len(sents)
+
+
+def check_reading_level(rep, lines):
+    whole = fk_grade(" ".join((ln.get("text") or "").strip() for ln in lines))
+    if whole is None:
+        return
+    g, n, wps = whole
+    hard = sorted(((fk_grade(ln.get("text")) or (0,))[0], lid(ln)) for ln in lines)[::-1]
+    hard = [f"line {i} grade {x:.1f}" for x, i in hard[:3] if x > GRADE_WARN]
+    st = "warn" if g > GRADE_WARN + 1e-9 else "pass"
+    rep.add("script.readingLevel", "script", st,
+            f"grade {g:.1f}, {n} words, {wps:.1f} words/sentence",
+            f"Flesch-Kincaid ≤ {GRADE_WARN:g} (aim ~10 words/sentence inside the 12/20 ear rules)",
+            ("hardest: " + "; ".join(hard) + ". Shorter sentences, plainer words") if st == "warn" and hard
+            else "shorter sentences, plainer words" if st == "warn" else None)
+
+
+def line_seconds(ln, plan):
+    """A line's planned seconds: `seconds`, `end` − `start` (or `out` − `in`), or plan.json budget.lines[id]."""
+    s = ln.get("seconds")
+    if isinstance(s, (int, float)) and s > 0:
+        return float(s)
+    for a, b in (("start", "end"), ("in", "out")):
+        if isinstance(ln.get(a), (int, float)) and isinstance(ln.get(b), (int, float)) and ln[b] > ln[a]:
+            return float(ln[b] - ln[a])
+    per = ((plan or {}).get("budget") or {}).get("lines")
+    if isinstance(per, dict) and isinstance(per.get(lid(ln)), (int, float)):
+        return float(per[lid(ln)])
+    return None
+
+
+def check_word_budget(rep, lines, plan):
+    """Per line: words ≤ the line's seconds × wpm ÷ 60. Seconds come from the line (`seconds`, `start`/`end`) or the
+    plan's budget split (`budget.lines`: {line id: seconds}). Lines with neither aren't checked one by one: the
+    estimated time would just be the words again; plan.budget checks the whole script."""
+    budget = (plan or {}).get("budget") or {}
+    wpm = budget.get("wpm") if isinstance(budget.get("wpm"), (int, float)) else BUDGET_WPM
+    fails, warns, n_timed = [], [], 0
+    for ln in lines:
+        sec = line_seconds(ln, plan)
+        if sec is None:
+            continue
+        n_timed += 1
+        n = len(spoken_words(ln.get("text")))
+        cap = sec * wpm / 60
+        if n > cap * LINE_SLACK + 1e-9:
+            fails.append(f"line {lid(ln)} {n} words in {sec:g} s (budget {cap:.0f})")
+        elif n > cap + 1e-9:
+            warns.append(f"line {lid(ln)} {n} words in {sec:g} s (budget {cap:.0f}, within 10 %)")
+    untimed = len(lines) - n_timed
+    rep.add("script.wordBudget", "script", "fail" if fails else "warn" if warns else "pass",
+            f"{n_timed} of {len(lines)} lines timed" + (f", {len(fails)} over, {len(warns)} within 10 % over"
+                                                        if fails or warns else ""),
+            f"words ≤ seconds × {wpm:g} ÷ 60 per line (+10 % warn, more fails)",
+            ("; ".join(fails + warns) + ". Cut words or give the line more time; never speed the voice")
+            if fails or warns else
+            (f"{untimed} line(s) without `seconds` or plan.json budget.lines: only the total is checked (plan.budget)"
+             if untimed else None))
+
+
+ABSOLUTE_RE = re.compile(r"\b(only|never|all|always|every|most)\b", re.I)
+MOST_PEOPLE_RE = re.compile(r"\bmost (?:people|of us|folks|everyone|viewers)\s+(?:think|thinks|believe|believes|"
+                            r"assume|assumes|say|says)\b", re.I)
+
+
+def check_absolutes(rep, lines):
+    fails, warns = [], []
+    for ln in lines:
+        cited = bool(ln.get("claims"))
+        for field in ("text", "card"):
+            t = ln.get(field) or ""
+            where = "spoken" if field == "text" else "card"
+            m = MOST_PEOPLE_RE.search(t)
+            if m and not cited:
+                fails.append(f"line {lid(ln)} {where} \"{m.group(0)}\" with no claim id (a poll must back \"most\")")
+                continue
+            words_found = list(dict.fromkeys(w.lower() for w in ABSOLUTE_RE.findall(t)))
+            if words_found and not cited:
+                warns.append(f"line {lid(ln)} {where} \"{', '.join(words_found)}\"")
+    rep.add("script.absolutes", "script", "fail" if fails else "warn" if warns else "pass",
+            f"{len(fails) + len(warns)} uncited absolutes",
+            "only / never / all / always / every / most cite a claim id; \"most people think\" needs one",
+            ("; ".join(fails + warns) + ". Cite the claim, or soften it (\"lots of people\", \"usually\"): "
+             "absolutes are where simplifications turn false") if fails or warns else None)
+
+
+SOURCE_CARD_RE = re.compile(
+    r"\bsources?\s*:|\bvia\s+\S|https?://|\bwww\.|\.(?:com|org|gov|edu)\b"
+    r"|\([^)]*\b(?:1[6-9]\d{2}|20\d{2})\b[^)]*\)|\([^)]*\bet al\b[^)]*\)", re.I)
+# in a caption (the spoken words), "via" is only a source line before a name, handle or address
+SOURCE_CAPTION_RE = re.compile(
+    r"\bsources?\s*:|\bvia\s+(?:@|[A-Z]|https?://|www\.)|https?://|\bwww\."
+    r"|\([^)]*\b(?:1[6-9]\d{2}|20\d{2})\b[^)]*\)|\([^)]*\bet al\b[^)]*\)")
+
+
+def check_source_on_screen(rep, lines):
+    bad = []
+    for ln in lines:
+        for field, rx in (("card", SOURCE_CARD_RE), ("caption", SOURCE_CAPTION_RE)):
+            m = rx.search(ln.get(field) or "")
+            if m:
+                bad.append(f"line {lid(ln)} {field} \"{m.group(0).strip()}\"")
+    rep.add("script.sourceOnScreen", "script", "fail" if bad else "pass",
+            f"{len(bad)} source lines on screen",
+            "no source or citation on screen (`source:`, `via …`, a parenthetical year or citation, a URL)",
+            ("; ".join(bad) + ". Sources and caveats go in the post caption; name a company's study aloud instead")
+            if bad else None)
+
+
+USE_CLAIM_RE = re.compile(
+    r"\bI(?:'ve|’ve| have)?\s+(?:been\s+)?(?:tried|try|use|used|using|bought|buy|tested|switched to|own)\b"
+    r"|\bI'm\s+using\b|\bI\s+(?:can't|couldn't)\s+stop\s+using\b", re.I)
+
+
+def is_face(ln):
+    return bool(ln.get("slot")) or ln.get("face") is True or str(ln.get("shot", "")).upper() == "FACE"
+
+
+def check_face_lines(rep, pace, lines):
+    face = [ln for ln in lines if is_face(ln)]
+    if not face and not (pace or {}).get("avatar"):
+        return
+    fails, warns = [], []
+    for ln in lines:  # the whole VO is in the avatar's voice: no line claims first-hand use
+        for field in ("text", "card"):
+            m = USE_CLAIM_RE.search(ln.get(field) or "")
+            if m:
+                fails.append(f"line {lid(ln)} {'spoken' if field == 'text' else field} \"{m.group(0)}\"")
+    for ln in face:
+        n = len(spoken_words(ln.get("text")))
+        if n > FACE_WORDS:
+            warns.append(f"FACE line {lid(ln)} {n} words")
+    rep.add("avatar.faceLine", "script", "fail" if fails else "warn" if warns else "pass",
+            f"{len(face)} FACE lines, {len(fails)} use claims",
+            f"FACE lines ≤ {FACE_WORDS} words (warn); no first-person use claim (fail)",
+            ("; ".join(fails + warns) + (". The avatar explains, reacts and presents; it never claims to have used "
+             "a product (avatar-cutins disclosure)" if fails else ". Keep a face burst short: move the rest to ANIM"))
+            if fails or warns else None)
+
+
 def run_script_checks(rep, a, pace, lines, spans, length):
     """Called by qa.py --stage script after the pacing checks."""
     P = a.project
@@ -773,3 +951,8 @@ def run_script_checks(rep, a, pace, lines, spans, length):
     claims = check_research(rep, research)
     check_claims(rep, lines, claims)
     check_plan(rep, plan, lines, claims, catalogue)
+    check_reading_level(rep, lines)
+    check_word_budget(rep, lines, plan)
+    check_absolutes(rep, lines)
+    check_source_on_screen(rep, lines)
+    check_face_lines(rep, pace, lines)

@@ -62,6 +62,9 @@ An empty list means no findings. `line` is a pace.json line id, or `"script"` fo
 1. Round 1: the reviewer writes `review-script.json`. The writer fixes every blocking and major finding (minor when
    cheap), reruns `qa.py --stage script` until it has no fail, and keeps round 1 as `review-script.r1.json`.
 2. Round 2: a **new** fresh reviewer (not the first one resumed) reviews the fixed files the same way.
-3. After round 2, stop. Anything still blocking is **reported**: in the delivery (by hand) or in the script
-   checkpoint's `intent` (factory), with the finding text. No third round: endless writer–reviewer loops
-   burn usage without improving the judgement.
+3. After round 2, stop. No third round: endless writer–reviewer loops burn usage without improving the judgement.
+   Anything still blocking means the script failed (Matthew, 2026-12-14: "just start on a new video script"): throw
+   it away and write a **new script** from the research and the plan, from the hooks on, with a different structure
+   or angle where the blocker came from it, then two fresh review rounds again. Keep the old one as `script.v1.md`
+   and say why in the checkpoint's `intent` (factory). If the new script also has a blocker after its two rounds,
+   report it (by hand: in the delivery; factory: in `intent`) and go on; there is no third script.

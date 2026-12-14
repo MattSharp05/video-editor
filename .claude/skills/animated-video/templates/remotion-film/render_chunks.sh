@@ -16,6 +16,8 @@ set -eo pipefail; cd "$(dirname "$0")"; n=${1:-v1}; mkdir -p out/chunks_$n
 TOTAL=${TOTAL:-$(python3 -c "import json;w=json.load(open('src/words.json'));print(round((w[-1]['e']+2.2)*30))")}
 others=$(ps -A -o args= | awk '$1 ~ /(^|\/)(node|python[0-9.]*)$/ && /remotion.* render|say\.py|qwen/' || true)
 [ -z "$others" ] || [ "${FORCE:-}" = 1 ] || { echo "another render/TTS is running (FORCE=1 to override):"; echo "$others"; exit 1; }
+# A full render needs a fresh motion readout (npm run motion: quarter-scale preview + motion_check.py; review.md#motion).
+node scripts/motion.mts check || exit 1
 [ -n "${PROBE:-}" ] || { echo "set PROBE=a-b (a few frames of the heaviest shot) or PROBE=skip" >&2; exit 1; }
 npx tsc -p .
 B=out/bundle_$n; [ -d $B ] || npx remotion bundle src/index.ts --out-dir $B --log=error >/dev/null

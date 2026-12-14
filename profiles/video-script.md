@@ -23,7 +23,7 @@
   (`projects/grand-canyon-01/vo/ref_design-m2_hook.wav`): never design per line (it drifts).
 - design-m2 ran about 2.8 words/s in full sentences (77 s VO): draft scripts for it at that pace.
 - Reading level (Matthew, 2026-11-06, moon tides): keep explainer scripts at about a 3rd-grade reading level: short
-  sentences (~10 words), plain words. Measure with `projects/moon-tides-01/readability.py` (Flesch-Kincaid). This is
+  sentences (~10 words), plain words. `qa.py --stage script` measures it (`script.readingLevel`, Flesch-Kincaid, warns above 3). This is
   the aim; the checked limits are the ear rules (12 words soft, 20 hard: `references/ear-rules.md`).
 - Hooks (Matthew, 2026-11-06): he likes the curiosity format "Most people think... but actually...". "Most" is a
   claim: keep it only with a poll in the facts, else "Lots of people think..." (`references/hook-types.md`).

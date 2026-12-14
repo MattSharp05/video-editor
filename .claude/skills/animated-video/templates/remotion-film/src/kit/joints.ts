@@ -1,12 +1,18 @@
-// Joints: anchor a child part on its parent's real surface, and check that declared joints touch.
+// Joints: anchor a child part on its parent's real surface, sink it to the house depth, and check that declared
+// joints touch.
 // Rules and why: references/assembly.md. Needs `npm i three-mesh-bvh@0.8.3` (three r169).
 //
 //   const end = anchorFromEnd(stemGeo, new THREE.Vector3(0, -1, 0));          // cut end: centroid + outward normal
-//   const cord = tube([end.at(-0.06), end.at(0.3), ...], end.radius * 0.85);  // starts INSIDE the stem
+//   const cord = tube([end.at(-sinkDepth(end.radius * 0.85)), end.at(0.3), ...], end.radius * 0.85);  // starts INSIDE the stem
 //   useJointCheck([{name: 'stem-cord', a: stemGeo, b: cord, maxGap: 0.004}]); // throws in stills if they part
 import * as THREE from 'three';
 import {useMemo} from 'react';
 import {MeshBVH} from 'three-mesh-bvh';
+
+/** Default sink (assembly.md "sink, never butt"; rule audit 2026-12-14): a child goes half its own radius into the
+ *  parent, plus 15 % for any later scaling. check_joints.py uses the same number for a joint given a `radius`. */
+export const SINK = 0.5 * 1.15;
+export const sinkDepth = (childRadius: number, extra = 0.15) => childRadius * 0.5 * (1 + extra);
 
 // The end of a part along `dir` (world space): centroid and mean normal of the vertices within `frac` of that end,
 // plus a radius estimate. at(s) walks s units out of the end along its own direction (negative = into the part).
@@ -20,7 +26,9 @@ export const anchorFromEnd = (geo: THREE.BufferGeometry, dir: THREE.Vector3, fra
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (v.dot(d) >= cut) { c.add(v); nn.add(new THREE.Vector3().fromBufferAttribute(n, i)); pts.push(v.clone()); } }
   c.divideScalar(pts.length); nn.normalize(); if (nn.dot(d) < 0) nn.negate();
   const radius = pts.reduce((a, q) => a + q.clone().sub(c).projectOnPlane(nn).length(), 0) / pts.length;
-  return {point: c, normal: nn, radius, at: (s: number) => c.clone().addScaledVector(nn, s)};
+  return {point: c, normal: nn, radius, at: (s: number) => c.clone().addScaledVector(nn, s),
+    /** where a child of radius r starts: sinkDepth(r) inside this end, along its own direction */
+    sunk: (r: number) => c.clone().addScaledVector(nn, -sinkDepth(r))};
 };
 
 const asGeo = (x: THREE.BufferGeometry | THREE.Object3D) => {

@@ -4,10 +4,12 @@ import React from 'react';
 import {style} from '../brand/tokens';
 import {Ground, Picture, useScene} from './parts';
 import {Stage3D, type Cam} from './stage3d';
+import {STAGE_CAM} from '../kit/move';
 
 export const is3d = style.dimension === '3d';
-// The object sits at y 1.2, framed in the lower two thirds so the headline above stays clear.
-export const CAM: Cam = {pos: [0, 2.6, 10.5], look: [0, 1.75, 0], fov: style.stage?.fov ?? 35};
+// The object sits at y 1.2, framed in the lower two thirds so the headline above stays clear (src/kit/move.ts STAGE_CAM,
+// the camera the validator checks against the bands and the props' bounding spheres).
+export const CAM: Cam = STAGE_CAM;
 
 export const Backdrop: React.FC<{flat?: React.ReactNode; three?: React.ReactNode; cam?: Cam}> = ({flat, three, cam = CAM}) => {
   const {scene, p, lf, fps} = useScene();

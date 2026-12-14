@@ -94,8 +94,9 @@ Settings the example settled, with the reason:
 Measured on the example (1280×720, 24 fps, 2× supersampled, about 60k near grass tufts, 150k far
 tufts, 150k leaf cards, one 4096 shadow map, an Apple-silicon laptop shared with other renders):
 60 frames in 17–24 s at concurrency 1 including browser start and scene build; re-rendered frames
-bit-identical, also between two installs. `examples/realistic-3d/check.sh` reproduces this and
-fails if a re-rendered frame differs.
+bit-identical, also between two installs. The template's `npm run determinism` (three frames rendered twice in two
+browsers, compared by framemd5) fails if a re-rendered frame differs; run it on a realistic-3D film too (the
+`examples/realistic-3d/check.sh` this line used to name is not in the repo).
 
 ### What the kit does not do
 Sub-frame motion blur, depth of field, ambient occlusion or bounce beyond the environment map,

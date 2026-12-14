@@ -20,6 +20,7 @@ const Rig: React.FC<{view: number; a: QAAsset}> = ({view, a}) => {
   useLayoutEffect(() => {
     const h = delayRender('qa: asset'); let done = false;
     const tick = () => { if (done) return; let has = false; g.current?.traverse((o) => { if ((o as THREE.Mesh).isMesh) has = true; });
+      // eslint-disable-next-line no-restricted-properties -- r3f's render tick needs a timestamp; no scene reads the r3f clock (frames come from useCurrentFrame)
       if (!has) { requestAnimationFrame(tick); return; } done = true; setup(); advance(performance.now()); continueRender(h); };
     tick(); return () => { done = true; continueRender(h); };
   }, [view]);

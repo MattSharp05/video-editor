@@ -7,26 +7,27 @@ import type {PropsOf} from '../spec/schema';
 import {G, Headline, T, ramp, textIn, useScene} from './parts';
 import {Backdrop, CAM} from './backdrop';
 import {Object3D, useGlb} from './objects';
-import {cameraAt, project} from './stage3d';
+import {move3d, screenOf} from '../kit/move';
+import {LABEL_GAP, OBJECT_PLACE, objectPoint, objectTurn} from '../spec/layout';
 
 export const ObjectShowcase: React.FC = () => {
   const s = useScene();
   const pr = s.scene.props as PropsOf<'object'>;
   const k = textIn(s.lf, s.time.i);
   const glb = useGlb(pr.object.kind === 'glb' ? pr.object.src : undefined);
-  const rot = (((pr.spin ?? 20) * (s.p - 0.5)) * Math.PI) / 180;
-  const cam = cameraAt(s.scene.camera, s.p, CAM);
-  const y0 = 1.2, sc = 1.3;
+  const rot = objectTurn('object', s.p, pr.spin);
+  const cam = move3d(s.scene.camera, s.p, CAM);
+  const place = OBJECT_PLACE.object;
   return (
     <>
-      <Backdrop three={<Object3D spec={pr.object} glb={glb} rotY={rot} y={y0} scale={sc} />} />
+      <Backdrop three={<Object3D spec={pr.object} glb={glb} rotY={rot} place={place} />} />
       {pr.headline && <Headline text={pr.headline} k={k} fps={s.fps} />}
       {(pr.labels ?? []).map((l, i) => {
         const lk = s.since(l.at);
         if (lk < 0) return null;
-        const [x, y, z] = l.point, c = Math.cos(rot), sn = Math.sin(rot);
-        const p = project(cam, [(x * c + z * sn) * sc, y * sc + y0, (-x * sn + z * c) * sc]);
-        const right = p.x < 540, o = ramp(lk, motion.fast), lx = right ? p.x + space(10) : p.x - space(10);
+        // the same projection and placement the validator checks against the lead band (src/spec/layout.ts)
+        const p = screenOf(cam, objectPoint(l.point, rot, place));
+        const right = p.x < 540, o = ramp(lk, motion.fast), lx = right ? p.x + LABEL_GAP : p.x - LABEL_GAP;
         return (
           <div key={i} style={{position: 'absolute', inset: 0, opacity: o}}>
             <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}} className="qa-graphic">

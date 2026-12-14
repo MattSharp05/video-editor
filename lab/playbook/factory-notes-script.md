@@ -81,7 +81,7 @@ draft the script step may rewrite under the facts; the same holds for the struct
 
 ## Open for Matthew / the coordinator
 
-- A reviewer blocker left after two rounds in a routine video: skip the slot (like a failed measured check) or post
+- A reviewer blocker left after two rounds in a routine video: skip the slot (like a failed measured check) or post **Decided (Matthew, 2026-12-14): start a new script, once.**
   the checkpoint and carry on? This note assumes **skip** is safer (never post a script with a blocking factual
   finding), but Matthew decided only "two rounds at most".
 - Where the brand lexicon lives: Broadcast's brand kit (Ch 4) has no lexicon field yet; locally it is

@@ -23,7 +23,7 @@ does. The numbers below are the book's house values, untested on short-form. The
 | What | Rule | Check |
 |---|---|---|
 | Speaking rate | 150–165 wpm overall; slower for a question, the payoff, the sign-off (≥ 120); never above ~170 in a line. Our cloned voices read 180–245 inside a line, so the voice step slows them (`fit_pace.py`, ai-voiceover). | `pace.overallWpm`, `pace.segmentWpm` (render; fail above 180 per line until calibrated) |
-| Word budget | Words for a segment = seconds × 160 ÷ 60 (7.4 s → 20 words). Write to the budget before writing the words. | — |
+| Word budget | Words for a segment = seconds × 160 ÷ 60 (7.4 s → 20 words). Write to the budget before writing the words. | `script.wordBudget` per line where a line has seconds (warn up to +10 %, fail beyond); `plan.budget` for the whole script |
 | Density | Aim for about 3 idea units per 10 s, never more than 5. When a stretch is over, split the line, move a unit into the picture, or cut it. The densest stretch gets the simplest, most familiar picture. | `pace.density` (fail > 5) |
 | Rest | After the hook, a rest at least every 15 s; put one just before the heaviest stretch. | `pace.rest` (warn) |
 | Big loop | Opens in the hook, before any explanation; the payoff starts after 60% of the length, ideally in the final 30%, and is one idea. Answering at 0:12 leaves the rest without a reason; never answering cheats. | `pace.loop` (fail < 60%) |
@@ -65,7 +65,10 @@ will say them. Tag every line's units honestly: the code adds them up, the judge
 
 Each line: `text` (the spoken form, [ear rules](ear-rules.md)), `caption` (the same words, digits allowed), `ideas`,
 `role`, `claims` (research ids, [research](research.md)), `card` (on-screen text, if any) and, for mechanism lines,
-`link` (a plan.json chain link). Roles follow the explanation order: `hook`, `misconception`, `parts`, `mechanism`,
+`link` (a plan.json chain link), and optionally `seconds` (the line's planned slot, or `start`/`end`; plan.json may
+instead carry the split as `budget.lines`, `{"9": 7.4}`), which `script.wordBudget` holds to seconds × 160 ÷ 60 words;
+without either, only the total is checked. FACE lines on avatar accounts carry `slot` ([avatar-cutins](../../avatar-cutins/SKILL.md)).
+Roles follow the explanation order: `hook`, `misconception`, `parts`, `mechanism`,
 `evidence`, `limit`, `payoff`, `signoff`, with `rest` anywhere ([order](order.md)); a rest, payoff or sign-off may
 be slower. `structure` is the structures.json id; `brand` loads the brand lexicon. The big loop's `closes` line is
 the payoff and must deliver the chosen hook's `promise` (hooks.json). A video that isn't an explainer sets

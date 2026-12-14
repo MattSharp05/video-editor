@@ -14,6 +14,7 @@ import words from './words.json';
 import {FAMILY_COMPONENTS} from './families';
 import {Ctx} from './families/parts';
 import {wipeClip, WipeBar} from './kit/wipe';
+import {layersAt} from './kit/cut';
 import {Captions} from './kit/captions';
 import {Finish} from './kit/finish';
 
@@ -25,20 +26,20 @@ export const Film: React.FC<FilmProps> = ({spec, captions = true, qaHide = null}
   const tl = timeline(spec);
   const WF = motion.wipe.frames;
   const layers: React.ReactNode[] = [];
-  tl.scenes.forEach((st, i) => {
-    const last = i === tl.scenes.length - 1;
-    if (fr < st.from || fr >= st.to + (last ? 0 : WF)) return;
+  // which scenes are on screen and where the wipe is: src/kit/cut.ts (tested around every cut by npm run test:cuts)
+  for (const layer of layersAt(tl.scenes, fr, WF, style.twos)) {
+    const i = layer.i, st = tl.scenes[i];
     const Comp = FAMILY_COMPONENTS[st.family as keyof typeof FAMILY_COMPONENTS];
     if (!Comp) throw new Error(`family "${st.family}" has no component`);
-    const inWipe = i > 0 && fr < st.from + WF;
-    const {edge, p} = wipeClip(fr - st.from);
+    const inWipe = layer.wipe !== null;
+    const {edge, p} = wipeClip(layer.wipe ?? WF);
     layers.push(
       <AbsoluteFill key={st.id} style={{clipPath: inWipe ? `inset(${edge}% 0 0 0)` : undefined, background: color.ink, overflow: 'hidden'}}>
-        <Ctx.Provider value={{scene: spec.scenes[i], time: st, fr, fps: spec.fps, total: tl.total}}><Comp /></Ctx.Provider>
+        <Ctx.Provider value={{scene: spec.scenes[i], time: st, fr: layer.frame, fps: spec.fps, total: tl.total}}><Comp /></Ctx.Provider>
       </AbsoluteFill>,
     );
     if (inWipe) layers.push(<WipeBar key={`${st.id}-wipe`} edge={edge} p={p} />);
-  });
+  }
   return (
     <AbsoluteFill style={{background: color.ink}}>
       {qaHide && <style>{`.qa-${qaHide}, .qa-${qaHide} * { visibility: hidden !important; }`}</style>}

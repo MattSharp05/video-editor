@@ -119,6 +119,14 @@ book's studio files (skills, schemas, qa.ts) are UNTESTED in the book itself.
 - Where the book conflicts with an established rule of ours (music bed, auto-posting, 3D), ours stands unless Matthew
   changes it. One-shot motion was changed in Ch 4.
 
+### After the build (Matthew, 2026-12-14)
+
+- **3D series:** leave the old projects as they are; the brand wipe and push/pan rules apply to new films.
+- **Script reviewer still blocking after two rounds:** start a new script (once); a second failed script is reported.
+- **3D triangle budget:** 300k per object (sourcing.md and `HeroModel.tsx` agree).
+- **Fonts:** committed with each project film (`public/fonts/`).
+- **The rule audit's move list:** every computable rule becomes an automatic check.
+
 ## Progress
 
 | Chapter | Status | Where it landed |
