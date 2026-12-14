@@ -1,0 +1,8 @@
+{
+  "mums": {"say": "mums", "note": "British 'mums' (rhymes with 'thumbs'); check the American voice doesn't read 'moms' or 'mooms'"},
+  "hyper": {"say": "HY-per", "note": "short for hyperactive; never 'hipper'"},
+  "criticise": {"say": "criticize", "note": "British spelling; the voice should read 'CRIT-ih-size'"},
+  "sugar-free": {"say": "sugar free", "note": "two words, no pause"},
+  "sweetener": {"say": "sweetener", "note": "SWEET-ner, three syllables at most"},
+  "JAMA": {"say": "the medical journal JAMA", "note": "not spoken in this script; if a revision adds it, say 'a big medical review' instead of the abbreviation"}
+}

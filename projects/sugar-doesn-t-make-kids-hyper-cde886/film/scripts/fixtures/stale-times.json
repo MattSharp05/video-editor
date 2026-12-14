@@ -1,0 +1,1 @@
+{"why": "windows edited by hand instead of retimed from the voice", "expect": "stale times", "after_retime": true, "edit": [{"add": "scenes.1.window.1", "by": 0.2}, {"add": "scenes.2.window.0", "by": 0.2}]}

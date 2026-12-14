@@ -1,0 +1,303 @@
+{
+  "topic": "Does sugar make children hyperactive?",
+  "researched": "researcher subagent + fact-check (main session re-read the PubMed abstracts for F01-F07, F12 and the AAP/eatright quotes for F09-F10), 2026-12-14",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "What did the 1995 JAMA meta-analysis (Wolraich, Wilson & White) find: how many studies, what design, what outcome?",
+      "answer": [
+        "F01",
+        "F02",
+        "F03"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What did Hoover & Milich 1994 do and find (pairs, what mothers were told, what boys got, ratings and behaviour)?",
+      "answer": [
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "What is a double-blind trial, in plain language?",
+      "answer": [
+        "F08"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Do experts attribute the perceived sugar high to settings and expectation?",
+      "answer": [
+        "F09",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "Caveats: ADHD children in the meta-analysis? Any subgroup effect? Anything contradicting the conclusion?",
+      "answer": [
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "A review in the medical journal JAMA (Wolraich, Wilson & White) pooled 23 studies from 16 reports.",
+      "quote": "Sixteen reports met the inclusion criteria for a total of 23 within-subject design studies.",
+      "source": "Wolraich ML, Wilson DB, White JW. The effect of sugar on behavior or cognition in children. A meta-analysis. JAMA. 1995;274(20):1617-21. PubMed abstract (PMID 7474248), read via NCBI E-utilities: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7474248&rettype=abstract&retmode=text (record: https://pubmed.ncbi.nlm.nih.gov/7474248/)",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "studies to 1995; within-subject design (each child had both sugar and placebo)",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F02",
+      "claim": "Every study in that review was blind: the kids, the parents and the researchers did not know who got sugar and who got a sugar-free sweetener.",
+      "quote": "Studies were required to (1) intervene by having the subjects consume a known quantity of sugar, (2) use a placebo (artificial sweetener) condition (3) blind the subjects, parents, and research staff to the conditions; and (4) report statistics that could be used to compute the dependent measures effect sizes.",
+      "source": "Wolraich, Wilson & White, JAMA 1995;274(20):1617-21, abstract (Study selection), https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7474248&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "inclusion criterion as stated in the abstract",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F03",
+      "claim": "The review found that sugar does not affect children's behaviour or thinking, and said parents' strong belief may come from expectation and common association.",
+      "quote": "The meta-analytic synthesis of the studies to date found that sugar does not affect the behavior or cognitive performance of children. The strong belief of parents may be due to expectancy and common association. However, a small effect of sugar or effects on subsets of children cannot be ruled out.",
+      "source": "Wolraich, Wilson & White, JAMA 1995;274(20):1617-21, abstract (Conclusion), https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7474248&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "the same sentence block says a small effect or effects on subsets cannot be ruled out (see F12); 14 outcome measures, all 95% CIs included 0",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F04",
+      "claim": "In one study (Hoover & Milich), 35 boys aged 5 to 7, whose mothers called them 'sugar sensitive', came in with their mothers.",
+      "quote": "A challenge study design was employed, in which thirty-five 5- to 7-year-old boys reported by their mothers to be behaviorally \"sugar sensitive,\" and their mothers, were randomly assigned to experimental and control groups.",
+      "source": "Hoover DW, Milich R. Effects of sugar ingestion expectancies on mother-child interactions. J Abnorm Child Psychol. 1994;22(4):501-15. PubMed abstract (PMID 7963081), read via NCBI E-utilities: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7963081&rettype=abstract&retmode=text (record: https://pubmed.ncbi.nlm.nih.gov/7963081/)",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "number printed as words ('thirty-five'); boys only; small study; journal is J Abnorm Child Psychol (not NEJM, as some articles say)",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F05",
+      "claim": "Half the mothers were told their son had a big dose of sugar; every boy actually got a sugar-free placebo (aspartame).",
+      "quote": "In the experimental group, mothers were told their children had received a large dose of sugar, whereas in the control condition mothers were told their sons received a placebo; all children actually received the placebo (aspartame).",
+      "source": "Hoover & Milich, J Abnorm Child Psychol 1994;22(4):501-15, abstract, https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7963081&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "'half' is not printed; the abstract says randomly assigned to two groups, group sizes not given",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F06",
+      "claim": "Mothers who thought their son had sugar rated him as more hyperactive.",
+      "quote": "Mothers in the sugar expectancy condition rated their children as significantly more hyperactive.",
+      "source": "Hoover & Milich, J Abnorm Child Psychol 1994;22(4):501-15, abstract, https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7963081&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F07",
+      "claim": "Those mothers also stayed closer to their sons, and tended to criticise, watch and talk to them more.",
+      "quote": "Behavioral observations revealed these mothers exercised more control by maintaining physical closeness, as well as showing trends to criticize, look at, and talk to their sons more than did control mothers. For several variables, the expectancy effect was stronger for cognitively rigid mothers.",
+      "source": "Hoover & Milich, J Abnorm Child Psychol 1994;22(4):501-15, abstract, https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7963081&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "medium",
+      "caveat": "closeness was a finding; criticising, looking and talking were only 'trends' (not significant), so say 'tended to'",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F08",
+      "claim": "In a double-blind trial, neither the people taking part nor the researcher knows who got what until the trial is over.",
+      "quote": "A type of clinical trial in which neither the participants nor the researcher knows which treatment or intervention participants are receiving until the clinical trial is over. This makes results of the study less likely to be biased.",
+      "source": "NCI Dictionary of Cancer Terms, 'double-blind study', National Cancer Institute (NIH), https://www.cancer.gov/publications/dictionaries/cancer-terms/def/double-blind-study (text read via NCI glossary API https://webapis.cancer.gov/glossary/v1/Terms/Cancer.gov/Patient/en/double-blind-study)",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "a dictionary definition; in the sugar studies the parents were blinded too (F02)",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F09",
+      "claim": "Paediatricians say kids' wild behaviour after a birthday party or Halloween may come more from the excitement of the event than from the sugar.",
+      "quote": "The overactivity children show after a birthday party or Halloween may be due more to the stimulation of the event than the sugar.",
+      "source": "American Academy of Pediatrics, HealthyChildren.org, 'Allergies and Hyperactivity' (source: Nutrition: What Every Parent Needs to Know, AAP 2011; last updated 12/17/2025), https://www.healthychildren.org/english/health-issues/conditions/adhd/pages/allergies-and-hyperactivity.aspx",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "'may be'; expert guidance, not a study",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F10",
+      "claim": "Nutrition experts say a child at a party may be wired by games and friends, not by the sweets.",
+      "quote": "You may think your child is acting out during their birthday party because of the sweet snacks being eaten, but your child may be wired because of the excitement of playing games and being with friends. Experts say you should take stock of your child's environment before blaming sweets for hyperactivity or bad behavior.",
+      "source": "Karen Ansel, MS, RDN, 'Sugar: Does it Really Cause Hyperactivity?', Academy of Nutrition and Dietetics (eatright.org), published 2022-06-29, reviewed 2025-09-03, https://www.eatright.org/health/wellness/healthful-habits/sugar-does-it-really-cause-hyperactivity",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "medium",
+      "caveat": "consumer health page; same page also says some studies suggest kids with ADHD may be more sensitive (F14)",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F11",
+      "claim": "Parents are more likely to call their kids overactive when they think the kids had sugar.",
+      "quote": "Interestingly enough, researchers have found that parents are more likely to say that their kids are overly active when they think they've consumed sugar. Some studies have asked parents to rate their child's hyperactivity after drinking a beverage with sugar. Unknown to the parents, the drink was sugar-free, but the parents still rated their child as more hyperactive.",
+      "source": "Karen Ansel, 'Sugar: Does it Really Cause Hyperactivity?', Academy of Nutrition and Dietetics, https://www.eatright.org/health/wellness/healthful-habits/sugar-does-it-really-cause-hyperactivity",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "medium",
+      "caveat": "a summary of studies like Hoover & Milich; prefer the primary F05-F06 for the script",
+      "verification": "secondary",
+      "approved": true
+    },
+    {
+      "id": "F12",
+      "claim": "The review's authors said a small effect of sugar, or an effect in some children, could not be ruled out.",
+      "quote": "However, a small effect of sugar or effects on subsets of children cannot be ruled out.",
+      "source": "Wolraich, Wilson & White, JAMA 1995;274(20):1617-21, abstract (Conclusion), https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7474248&rettype=abstract&retmode=text; JAMA page checked: https://jamanetwork.com/journals/jama/fullarticle/391812",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "the abstract and the JAMA page read do not say how many children had ADHD or report any subgroup result; the search terms included 'attention deficit disorder' and 'subject type' was an extracted variable",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F13",
+      "claim": "A double-blind trial of children whose parents called them sugar-sensitive found no difference between a high-sugar diet and sugar-free diets on any of 39 behaviour and thinking measures.",
+      "quote": "For the children described as sugar-sensitive, there were no significant differences among the three diets in any of 39 behavioral and cognitive variables. For the preschool children, only 4 of the 31 measures differed significantly among the three diets, and there was no consistent pattern in the differences that were observed.",
+      "source": "Wolraich ML et al. Effects of diets high in sucrose or aspartame on the behavior and cognitive performance of children. N Engl J Med. 1994;330(5):301-7. PubMed abstract (PMID 8277950), https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8277950&rettype=abstract&retmode=text",
+      "source_type": "academic",
+      "accessed": "2026-12-14",
+      "confidence": "high",
+      "caveat": "23 sugar-sensitive school-age children and 25 preschoolers; three 3-week diets; 4 of 31 preschool measures differed with no consistent pattern",
+      "verification": "primary",
+      "approved": true
+    },
+    {
+      "id": "F14",
+      "claim": "Some studies suggest children with ADHD may be more sensitive to sugar, though there is no proof sugar causes hyperactivity.",
+      "quote": "However, some studies indicate that children who have attention-deficient hyperactivity disorder (ADHD) may be more sensitive to sugar.",
+      "source": "Karen Ansel, 'Sugar: Does it Really Cause Hyperactivity?', Academy of Nutrition and Dietetics, https://www.eatright.org/health/wellness/healthful-habits/sugar-does-it-really-cause-hyperactivity",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "low",
+      "caveat": "the page names no study; 'attention-deficient' is the page's own typo; contrasts with AAP F15",
+      "verification": "secondary",
+      "approved": false
+    },
+    {
+      "id": "F15",
+      "claim": "The American Academy of Pediatrics says there is no scientific basis for claims that sugar causes ADHD or changes behaviour.",
+      "quote": "Finally, several studies comparing blood glucose levels have found that children with attention-deficit/hyperactivity disorder (ADHD) have exactly the same response to sugar consumption as do children without ADHD. There is no scientific basis for claims that sugar and other sweeteners influence behavior or cause ADHD , even at levels many times higher than in a normal diet.",
+      "source": "American Academy of Pediatrics, HealthyChildren.org, 'Allergies and Hyperactivity', https://www.healthychildren.org/english/health-issues/conditions/adhd/pages/allergies-and-hyperactivity.aspx",
+      "source_type": "other",
+      "accessed": "2026-12-14",
+      "confidence": "medium",
+      "caveat": "page text from a 2011 AAP book; the studies are not named on the page; the stray space before the comma is in the page",
+      "verification": "secondary",
+      "approved": true
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "Sugar makes kids hyperactive (the 'sugar high' / 'sugar rush').",
+      "where_seen": "widespread parental belief (eatright.org: 'many parents swear that sugar makes their kids hyperactive')",
+      "verdict": "false: blind trials found no effect (F01-F03, F13); a small effect or effects in some children cannot be ruled out (F12)"
+    },
+    {
+      "belief": "Kids go wild at parties because of the cake and candy.",
+      "where_seen": "parents at birthday parties, Halloween",
+      "verdict": "not supported: the excitement of the event is the likelier cause (F09, F10)"
+    },
+    {
+      "belief": "Parents can see the difference when their child has had sugar.",
+      "where_seen": "common parental report",
+      "verdict": "false in a test: mothers told 'sugar' rated placebo-fed boys more hyperactive (F05, F06)"
+    },
+    {
+      "belief": "Some kids are 'sugar sensitive'.",
+      "where_seen": "parents' reports in the study samples",
+      "verdict": "not supported in blind tests of parent-identified sugar-sensitive kids (F13); cannot be fully ruled out for subsets (F12)"
+    },
+    {
+      "belief": "Sugar causes ADHD.",
+      "where_seen": "popular belief",
+      "verdict": "not supported (F15); some sources say kids with ADHD may be more sensitive, without naming a study (F14, low)"
+    },
+    {
+      "belief": "The Hoover & Milich mother-son study was published in the New England Journal of Medicine.",
+      "where_seen": "Live Science article (search snippet only)",
+      "verdict": "false: it was in the Journal of Abnormal Child Psychology (F04)"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Sugar causes ADHD",
+      "reason": "no source supports it; AAP says no scientific basis (F15)"
+    },
+    {
+      "item": "A study where boys given a large dose of sugar were less active than before (AAP page)",
+      "reason": "the AAP page names no study and the original was not traced; off the chain"
+    },
+    {
+      "item": "Yale 2015 study linking sugary/energy drinks to hyperactivity and inattention in middle schoolers",
+      "reason": "seen only as a search snippet, not read; observational and driven by energy drinks (caffeine), not a test of sugar's short-term effect; needs a caveat longer than the video"
+    },
+    {
+      "item": "Harvard Health blog line that high sugar intake has been 'implicated in hyperactivity and inattention'",
+      "reason": "seen only as a search snippet, not read; about long-term diet, not the sugar-high claim"
+    },
+    {
+      "item": "McGill University 'holiday sugar high' quotes",
+      "reason": "page did not load; covered by AAP F09 instead"
+    },
+    {
+      "item": "Number of children with ADHD in the 1995 meta-analysis",
+      "reason": "not found: the abstract and JAMA page read give no count or subgroup result; full text not read"
+    },
+    {
+      "item": "F14: children with ADHD may be more sensitive to sugar",
+      "reason": "low confidence: the page names no study; contradicted by the AAP (F15). Not approved."
+    },
+    {
+      "item": "F11: parents more likely to call kids overactive when they think the kids had sugar (eatright summary)",
+      "reason": "script stage, plan.json CUT: a secondary summary of the same experiment; the primary F05-F06 carry it"
+    },
+    {
+      "item": "The idea line \"16 double-blind trials\"",
+      "reason": "the abstract says 16 reports holding 23 within-subject studies; say \"twenty-three\" studies or avoid the count, never \"sixteen trials\""
+    }
+  ]
+}

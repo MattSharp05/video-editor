@@ -1,0 +1,38 @@
+{
+  "structure": "misconception-correction-demo",
+  "objective": "After watching, the viewer can explain why parents see a 'sugar high' that blind trials don't find: the party around the sugar, and what the adults expect.",
+  "misconception": "Sugar makes my kid hyper. I can see it.",
+  "chain": [
+    {"id": "L1", "link": "when nobody knows who got sugar, the sugar kids act just like the others", "claims": ["F01", "F02", "F03"]},
+    {"id": "L2", "link": "sugar usually arrives with exciting events, and the excitement may be what winds kids up", "claims": ["F09", "F10"]},
+    {"id": "L3", "link": "being told 'sugar' changes what the parent sees: same sugar-free dose, rated more hyper", "claims": ["F04", "F05", "F06"]}
+  ],
+  "counterfactual": [],
+  "budget": {"seconds": 40, "wpm": 160, "words": 107},
+  "facts": [
+    {"claim": "F01", "outcome": "SAY", "reason": "the size of the evidence for L1; the number (23 studies) goes on the card, never 'sixteen trials'; '16 reports' and 'JAMA 1995' go in the post caption"},
+    {"claim": "F02", "outcome": "SAY", "reason": "what 'blind' means here: kids, parents and researchers did not know (the parts line)"},
+    {"claim": "F03", "outcome": "SAY", "reason": "the correction (L1) and the payoff's 'what adults expect' (expectancy)"},
+    {"claim": "F04", "outcome": "SAY", "reason": "sets up the demonstration: boys their mothers called sugar sensitive; 35 boys aged 5-7 on the card"},
+    {"claim": "F05", "outcome": "SAY", "reason": "the trick of the demonstration: some mums told sugar, every boy got the sugar-free placebo; 'half' is not in the source, so 'some'"},
+    {"claim": "F06", "outcome": "SAY", "reason": "the demonstration's result (L3)"},
+    {"claim": "F07", "outcome": "SAY", "reason": "evidence that the expectation changes what the mums do, not only what they report; criticising is a trend, so 'tending to'"},
+    {"claim": "F08", "outcome": "SHOW", "reason": "the blindfold device on kids, parents and researchers shows 'double-blind' without the term"},
+    {"claim": "F09", "outcome": "SAY", "reason": "L2: the party, with its 'may'"},
+    {"claim": "F10", "outcome": "SAY", "reason": "L2: games and friends at a party (picture)"},
+    {"claim": "F11", "outcome": "CUT", "reason": "secondary summary of the same experiment; the primary F05-F06 carry it"},
+    {"claim": "F12", "outcome": "SAY", "qualification": true, "reason": "without it the video would imply sugar has no effect on any child; said as 'sugar might have a small effect, or affect some kids'"},
+    {"claim": "F13", "outcome": "POST CAPTION", "reason": "true and on topic (blind test of parent-identified sugar-sensitive kids, 39 measures), but over the word budget"},
+    {"claim": "F14", "outcome": "CUT", "reason": "not approved (low confidence, names no study); already in research.json excluded"},
+    {"claim": "F15", "outcome": "POST CAPTION", "reason": "the AAP's line on behaviour only, as extra support; the ADHD part stays out (planner: no health claims beyond behaviour)"}
+  ],
+  "analogies": [],
+  "post_caption": ["F01", "F04", "F07", "F12", "F13", "F15"],
+  "check_question": "In the experiment, every boy had the same sugar-free dose. Why did some mums still see hyper sons?",
+  "notes": [
+    "No health claims beyond behaviour: nothing in the script says or implies sugar is fine or healthy.",
+    "The demonstration (the 1994 mothers-and-sons study) is the visual heart and sits in the last 60% (L3, evidence, limit, payoff).",
+    "The vehicle of the placebo (drink or not) is not stated in F05: the film shows a neutral cup icon and the voice says 'sugar' / 'sugar-free', never 'drink'.",
+    "Spoken: no 'JAMA' (the card and caption carry the numbers; the post caption names the journal)."
+  ]
+}

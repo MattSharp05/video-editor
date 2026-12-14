@@ -1,0 +1,88 @@
+{
+  "set": "explainer",
+  "verbal": [
+    {
+      "id": "H1",
+      "technique": "refutation",
+      "spoken": "Parents swear sugar makes kids hyper. Blind trials say no.",
+      "card": "SUGAR HIGH? NOT IN BLIND TESTS",
+      "facts": [
+        "Every study in that review was blind: the kids, the parents and the researchers did not know who got sugar and who got a sugar-free sweetener (F02)",
+        "The review found that sugar does not affect children's behaviour or thinking, and said parents' strong belief may come from expectation and common association (F03)",
+        "Belief: 'many parents swear that sugar makes their kids hyperactive' (research.json misconceptions, eatright.org)"
+      ],
+      "promise": "So the sugar rush is mostly the party, and what adults expect.",
+      "promise_line": "11",
+      "scores": {"specificity": 2, "grounding": 2, "promise": 2, "honesty": 1, "sound_off": 2, "contiguity": 2},
+      "score_notes": "honesty 1: 'say no' is the review's conclusion, but its caveat (F12) only arrives in line 10, not in the hook"
+    },
+    {
+      "id": "H2",
+      "technique": "contradiction",
+      "spoken": "Mums watched their sons turn hyper. Not one boy had sugar.",
+      "card": "HYPER BOYS. NO SUGAR.",
+      "facts": [
+        "Half the mothers were told their son had a big dose of sugar; every boy actually got a sugar-free placebo (aspartame) (F05)",
+        "Mothers who thought their son had sugar rated him as more hyperactive (F06)"
+      ],
+      "promise": "So the sugar rush is mostly the party, and what adults expect.",
+      "promise_line": "11",
+      "scores": {"specificity": 2, "grounding": 1, "promise": 2, "honesty": 1, "sound_off": 2, "contiguity": 2},
+      "score_notes": "grounding 1 and honesty 1: 'watched their sons turn hyper' paraphrases 'rated as more hyperactive'; only the mums told 'sugar' did, which the hook leaves out"
+    },
+    {
+      "id": "H3",
+      "technique": "everyday-explained",
+      "spoken": "Why do kids go wild after birthday cake? It may not be the cake.",
+      "card": "WILD AFTER CAKE. WHY?",
+      "facts": [
+        "Paediatricians say kids' wild behaviour after a birthday party or Halloween may come more from the excitement of the event than from the sugar (F09)",
+        "Nutrition experts say a child at a party may be wired by games and friends, not by the sweets (F10)"
+      ],
+      "promise": "So the sugar rush is mostly the party, and what adults expect.",
+      "promise_line": "11",
+      "scores": {"specificity": 2, "grounding": 2, "promise": 2, "honesty": 2, "sound_off": 1, "contiguity": 2},
+      "score_notes": "sound_off 1: the card asks the question but a muted viewer needs the picture of cake + bouncing kid to get the topic; honesty 2: carries the 'may'"
+    }
+  ],
+  "visual": [
+    {
+      "id": "V1",
+      "approach": "subject-alive",
+      "frame0": "Flat infographic: one kid figure (centre, y 700-1400) mid-bounce, zig-zag 'hyper' scribbles around him, a sugar cube in his hand; cream background, everything else still.",
+      "moves": "The kid is already bouncing at frame 0; on 'Blind trials say no' a blindfold band slides across his eyes and the zig-zags flatten into calm straight lines.",
+      "card_place": "upper third, y 520-640, centred, clear of the caption band"
+    },
+    {
+      "id": "V2",
+      "approach": "moving-comparison",
+      "frame0": "Two identical kid figures side by side (x 270 and x 810), each with an identical white cup; the left cup already carries a coral 'SUGAR' tag sliding on.",
+      "moves": "The tag slides onto the left cup at frame 0; a 'hyper' meter above each kid starts level, then the left one climbs while both kids keep moving the same way.",
+      "card_place": "upper third, y 520-640, spanning both kids"
+    },
+    {
+      "id": "V3",
+      "approach": "counter-intuitive-data",
+      "frame0": "A big 'HYPER' gauge (centre, y 760-1160) with its needle already swinging up, beside a cup whose 'SUGAR' level bar sits at empty.",
+      "moves": "The needle rises while the sugar bar stays flat at zero; a mum's eye icon glows on the gauge as the needle peaks.",
+      "card_place": "upper third, y 520-640, above the gauge"
+    }
+  ],
+  "matrix": [
+    {"verbal": "H1", "visual": "V1", "fit": "The kid is hyper while 'parents swear' is said, then calms exactly on 'blind trials say no': the words and picture flip together.", "risk": "A calming kid on 'no' may read as 'sugar wears off' unless the blindfold reads first."},
+    {"verbal": "H1", "visual": "V2", "fit": "Two kids and a SUGAR tag set up the blind trial the next line explains.", "risk": "The diverging meter answers the 'why' (labels) before the hook asks anything: it gives away the demonstration at 0:01."},
+    {"verbal": "H1", "visual": "V3", "fit": "A hyper needle rising with an empty sugar bar shows 'no' as data.", "risk": "The empty sugar bar is about the 1994 placebo, not the blind trials the line names: words and picture tell different stories."},
+    {"verbal": "H2", "visual": "V1", "fit": "A hyper kid holding a sugar cube matches 'turn hyper'.", "risk": "The sugar cube in his hand contradicts 'not one boy had sugar' on screen."},
+    {"verbal": "H2", "visual": "V2", "fit": "Same cup, one labelled SUGAR, and the labelled side's meter climbs: the contradiction drawn as it is said.", "risk": "Splits a phone screen in two and resolves the contradiction (it's the label) before the voice gets there."},
+    {"verbal": "H2", "visual": "V3", "fit": "Needle up, sugar bar at zero: the two halves of the contradiction in one frame, in step with the two sentences.", "risk": "A gauge is abstract; the mum's eye has to read by 2 s or the 'who rated it' is lost."},
+    {"verbal": "H3", "visual": "V1", "fit": "A bouncing kid is the 'go wild' the question names.", "risk": "No cake on screen, and the sugar cube suggests the cake is the answer."},
+    {"verbal": "H3", "visual": "V2", "fit": "Two kids with cups can become two kids at a party table.", "risk": "Cups and a meter say nothing about birthday cake; the question and picture drift apart."},
+    {"verbal": "H3", "visual": "V3", "fit": "A hyper gauge rising is the 'wild' in the question.", "risk": "An empty sugar bar answers 'it's not the cake' before the voice says 'may', and overstates it."}
+  ],
+  "selected": {
+    "verbal": "H1",
+    "visual": "V1",
+    "why": "Provisional (script stage): the slot's refutation hook names the real belief and contradicts it while the same kid calms on screen; a fresh judge confirms or replaces this pair.",
+    "judge": "provisional, script-stage writer 2026-12-14 (fresh judge pending)"
+  }
+}

@@ -21,6 +21,14 @@ approval auto, autonomous, STEP=all, one session). Account @storytimescroll.ai. 
 ## Guidance read
 - idea: broadcast-factory SKILL.md (origin/main), lab/playbook/factory-notes-script.md, factory-notes-film.md,
   styles/motion-graphics/README.md.
+- script: video-script SKILL.md (Script, Checklist), references/plan.md, structures.json
+  (misconception-correction-demo), order.md, ear-rules.md, pacing.md, hook-types.md, hook-types.json (in full),
+  research.md, picture-first.md; lab/playbook/factory-notes-script.md; profiles/video-script.md; fixtures/clean
+  (file shapes).
 
 ## Steps
 - 2026-12-14 idea: brief written from the slot.
+- 2026-12-14 script: plan.json, hooks.json (H1 refutation x V1 subject-alive, provisional; fresh judge pending),
+  lexicon.json, pace.json, script.md. qa.py --stage script 26 pass / 0 warn / 0 fail; check_script.py clean.
+  research.json: F01/F04 claim wordings lost their years (not in the quotes; qa facts.research), F11 added to
+  excluded (CUT in plan.json).
