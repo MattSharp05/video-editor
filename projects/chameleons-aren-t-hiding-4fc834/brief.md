@@ -87,3 +87,43 @@ worked examples `factory/the-horse-that-did-math-e802f6` (film copied from it) a
   sheet from `node scripts/stills.mts --masks` (21 stills in `film/out/review/`, git-ignored). `visual_check.py` on the
   stills: contrast worst 10.5:1, safe area 0 outside, text <= 34 chars/scene, token lint 0 (flashing needs a render).
 - Not done here: motion preview (`npm run motion`), determinism, mute test, fresh visual score: render step.
+
+## Guidance read (render, 2026-12-14, render subagent)
+`.claude/skills/broadcast-factory/SKILL.md` s4 (The render, all bullets; Deliver a version, upload part skipped: no
+token in this stage) and s8 item 3; `lab/playbook/factory-notes-film.md`; animated-video `references/ai-voiceover.md`
+(Assemble, time, check), `references/review.md` (all), `references/remotion-pipeline.md` (Sound events, Audio
+mechanics); `real-sfx/references/studio-sound.md`; CLAUDE.md SFX rule; this brief, script/pace/hooks
+(`selected.conditions`)/lexicon/lines/spec; worked example `factory/two-trains-and-a-fly-cf7f82` (brief "Render" and
+"Render redo"; reused `vo/assemble.py`, `film/fix_words.py`, `film/mix.py`, its `mux.sh`/`partial.sh`, and its qa.py
+`sync.captions` three-word fix, which main did not have yet: ported here with its UPSTREAM.md line).
+
+## Render (2026-12-14, v1)
+- Voice `r3-m02` via `say.py` with the lexicon. Per-line ASR: l01 heard "Mealyuns don't…" (the "kuh-MEEL-yunz"
+  respelling at the start of a line dropped or split its first syllable: seed 11 gave "KUH, chameleons…"); l01 seed 23
+  **without** the lexicon respelling reads clean ("chameleons don't change color…"): used (listen: check it isn't
+  "sha-"). l07 seeds default/11 heard "whiter gaps… red or light"; seed 23 clean: used. l09 seed default "QI millions";
+  seed 11 clean: used. l02/l08/l10 were re-rendered with seed 11 by mistake (`--only` is 0-based) and are clean: kept.
+  Rejected takes in `vo/takes/`.
+- `fit_pace.py --target 170 --ceiling 174 --floor 0.78` (atempo 0.78 on l01, l02, l10; 0.81-0.97 l04-l07; l03, l08,
+  l09 kept); l02 stays 176 wpm raw (qa reads 174 on the real times). `vo/assemble.py`: voice starts 0.27 s, l01->l02
+  gap 0.10 s (measured silence 0.16 s: the honesty condition's <= 0.3 s), turns 0.38-0.42 s. vo.wav 40.6 s.
+- Words: `align.py` + `fix_words.py` ("red or" -> "redder"); 95/95 script tokens, 12 pauses pinned. `npm run build` ✓,
+  10 scenes, 1216 frames (40.53 s). Spec `draft: false`.
+- Sound: spec `beds` "Immersed" (Kevin MacLeod, `public/music/immersed.mp3`), two CC0 one-shots keyed to words
+  (`whoosh-deep` on "flares" 23.97 s, `glass-ting` on "message" 38.45 s), nine wipe whooshes (whoosh-fast, sfx-46).
+  Mix: `python3 mix.py --music-db 14` (spec gain -19 measured mix.musicGap 25.1 dB = fail; +14 -> 11.1 dB). Re-run it
+  with `--music-db 14` after any rebuild (spec gain left at -19 so the motion readout's source hash stays valid).
+- Motion preview (`npm run motion`): holds 1-2 s, sparse 8-10 s and 36-39 s; accepted with a reason (deadline; calm
+  blend-in beat and payoff face-off are still on purpose; camera push throughout). Chunk render `CONC=3 TOTAL=1216
+  PROBE=skip ./render_chunks.sh v1` (~2.1 min / 300 frames), `CRF=21 MAXRATE=7M ./mux.sh v1`.
+- qa-render (after `visual_check.py --merge`; qa.py's render.dead / frame0.alive / render.flicker kept): 25 pass,
+  5 warn, 0 fail. Warns: hook.firstSentence 3.8 s; pace.overallWpm 145; pace.segmentWpm (l03 127 slow, l02 174);
+  timing.boundaries 23.4 s mid-clause (the flare wipe at "so green flares…"); timing.hold "Redder light" label 0.85 s.
+  No fix passes needed.
+- Self-check (contact sheet every 2 s, `stills/contact-2s.jpg`): frame 0 = card alone over the flaring male (caption
+  arrives at frame ~8); scenes in script order; no black/frozen frames, no silence (silencedetect -50 dB: none);
+  captions one or two lines, nothing cut off. Notes: the "Redder light" label (22.5-23.4 s) is small and short;
+  the warming beat (33-34 s) darkens only moderately; 8-10 s and 36-39 s are near-still.
+- Delivered: `renders/final.mp4` 1080x1920 H.264 30 fps, 40.53 s, 1216 frames, 29.2 MB, -14.1 LUFS, -1.7 dBTP;
+  `renders/proxy.mp4` 8.3 MB; `renders/cover.jpg` (1.0 s); review stills `film/out/review/` (22, `stills.json`,
+  `sheet.jpg`). Not run: determinism, mute test, fresh visual score (left to the main session's judges).

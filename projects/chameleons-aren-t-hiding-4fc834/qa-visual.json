@@ -1,8 +1,8 @@
 {
  "stage": "visual",
  "summary": {
-  "pass": 5,
-  "warn": 1,
+  "pass": 6,
+  "warn": 0,
   "fail": 0
  },
  "checks": [
@@ -17,21 +17,21 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "21 stills, worst 10.5:1 at 15.27s",
+   "measured": "22 stills, worst 10.5:1 at 16.03s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
    "id": "visual.safeArea",
    "category": "visual",
    "status": "pass",
-   "measured": "21 stills, 0 with text outside",
+   "measured": "22 stills, 0 with text outside",
    "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
   },
   {
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "21 stills, no graphic found",
+   "measured": "22 stills, no graphic found",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {
@@ -44,10 +44,9 @@
   {
    "id": "visual.flashing",
    "category": "visual",
-   "status": "warn",
-   "measured": "not measured",
-   "threshold": "<= 3 flashes in any second",
-   "note": "no render at None"
+   "status": "pass",
+   "measured": "most 0 flash(es) in a second",
+   "threshold": "<= 3 in any second (WCAG 2.3.1)"
   }
  ]
 }

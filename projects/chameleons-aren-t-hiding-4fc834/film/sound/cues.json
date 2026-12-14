@@ -1,6 +1,14 @@
 [
  {
-  "t": 6.878,
+  "t": 0,
+  "src": "public/music/immersed.mp3",
+  "note": "\"Immersed\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption",
+  "bed": true,
+  "gain": -19,
+  "music": true
+ },
+ {
+  "t": 6.612,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into calm",
   "gain": -6,
@@ -8,7 +16,7 @@
   "scene": "calm"
  },
  {
-  "t": 10.106,
+  "t": 10.804,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into crystals",
   "gain": -6,
@@ -16,7 +24,7 @@
   "scene": "crystals"
  },
  {
-  "t": 13.69,
+  "t": 14.465,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into rival",
   "gain": -6,
@@ -24,7 +32,7 @@
   "scene": "rival"
  },
  {
-  "t": 16.56,
+  "t": 17.325,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into excited",
   "gain": -6,
@@ -32,7 +40,7 @@
   "scene": "excited"
  },
  {
-  "t": 18.426,
+  "t": 19.441,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into spread",
   "gain": -6,
@@ -40,7 +48,7 @@
   "scene": "spread"
  },
  {
-  "t": 22.447,
+  "t": 23.251,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into flare",
   "gain": -6,
@@ -48,7 +56,16 @@
   "scene": "flare"
  },
  {
-  "t": 24.96,
+  "t": 23.971,
+  "src": "whoosh-deep.flac",
+  "note": "his flank flares yellow-orange (cstack-cc0, CC0)",
+  "word": "flares",
+  "after": 23.921,
+  "gain": -24,
+  "scene": "flare"
+ },
+ {
+  "t": 25.794,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into dwarfs",
   "gain": -6,
@@ -56,7 +73,7 @@
   "scene": "dwarfs"
  },
  {
-  "t": 29.338,
+  "t": 30.692,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into warm",
   "gain": -6,
@@ -64,11 +81,20 @@
   "scene": "warm"
  },
  {
-  "t": 33.36,
+  "t": 34.96,
   "src": "whoosh-fast.flac",
   "note": "brand wipe whoosh into payoff",
   "gain": -6,
   "gen": "wipe",
+  "scene": "payoff"
+ },
+ {
+  "t": 38.452,
+  "src": "glass-ting.flac",
+  "note": "the payoff card's message lands (cstack-cc0, CC0)",
+  "word": "message",
+  "after": 38.402,
+  "gain": -24,
   "scene": "payoff"
  }
 ]

@@ -9,7 +9,7 @@
  "target_s": 38,
  "tail_s": 1,
  "kind": "explainer",
- "draft": true,
+ "draft": false,
  "captions": [
   "Chameleons don't change color",
   "to match what they're sitting on.",
@@ -32,6 +32,15 @@
   "So that flash isn't a disguise.",
   "It's a [message] to his rival."
  ],
+ "beds": [
+  {
+   "id": "music",
+   "src": "public/music/immersed.mp3",
+   "music": true,
+   "gain": -19,
+   "note": "\"Immersed\" by Kevin MacLeod (incompetech.com), CC BY 4.0: credit in the post caption"
+  }
+ ],
  "scenes": [
   {
    "id": "hook",
@@ -46,18 +55,18 @@
      "id": "sending",
      "word": "sending",
      "what": "a second male steps in at the far end of the branch",
-     "at": 4.936
+     "at": 4.775
     },
     {
      "id": "other",
      "word": "other",
      "what": "the second male's head turns toward him",
-     "at": 6.364
+     "at": 6.001
     }
    ],
    "window": [
     0,
-    7.011
+    6.745
    ]
   },
   {
@@ -76,12 +85,12 @@
      "id": "blends",
      "word": "blends",
      "what": "his eye swivels; he is nearly lost against the leaves",
-     "at": 9.234
+     "at": 9.772
     }
    ],
    "window": [
-    7.011,
-    10.239
+    6.745,
+    10.937
    ]
   },
   {
@@ -100,18 +109,18 @@
      "id": "crystals",
      "word": "crystals",
      "what": "the crystal grid glints inside the cell",
-     "at": 12.104
+     "at": 12.891
     },
     {
      "id": "grid",
      "word": "grid",
      "what": "a ray of light bounces off the grid, blue-green",
-     "at": 13.176
+     "at": 13.87
     }
    ],
    "window": [
-    10.239,
-    13.823
+    10.937,
+    14.598
    ]
   },
   {
@@ -130,12 +139,12 @@
      "id": "climbs",
      "word": "climbs",
      "what": "the blue-green rival steps onto the branch from the right",
-     "at": 14.974
+     "at": 15.64
     }
    ],
    "window": [
-    13.823,
-    16.693
+    14.598,
+    17.458
    ]
   },
   {
@@ -154,12 +163,12 @@
      "id": "excited",
      "word": "gets",
      "what": "his casque lifts and his body flattens sideways",
-     "at": 17.844
+     "at": 18.251
     }
    ],
    "window": [
-    16.693,
-    18.559
+    17.458,
+    19.574
    ]
   },
   {
@@ -178,7 +187,7 @@
       "word": "redder",
       "x": 0.86,
       "y": 0.1,
-      "at": 21.866
+      "at": 22.535
      }
     ]
    },
@@ -187,18 +196,18 @@
      "id": "spread",
      "word": "spread",
      "what": "the crystal grid widens, the plates drift apart",
-     "at": 19.71
+     "at": 20.475
     },
     {
      "id": "redder",
      "word": "redder",
      "what": "the reflected ray slides from blue-green to orange",
-     "at": 21.866
+     "at": 22.535
     }
    ],
    "window": [
-    18.559,
-    22.58
+    19.574,
+    23.384
    ]
   },
   {
@@ -217,12 +226,22 @@
      "id": "flares",
      "word": "flares",
      "what": "his whole flank flares yellow and orange, facing the rival",
-     "at": 23.374
+     "at": 23.971
     }
    ],
    "window": [
-    22.58,
-    25.093
+    23.384,
+    25.927
+   ],
+   "sfx": [
+    {
+     "id": "sfx-flare",
+     "src": "whoosh-deep.flac",
+     "word": "flares",
+     "gain": -24,
+     "note": "his flank flares yellow-orange (cstack-cc0, CC0)",
+     "at": 23.971
+    }
    ]
   },
   {
@@ -241,18 +260,18 @@
      "id": "biggest",
      "word": "biggest",
      "what": "three dwarf chameleons flash their displays, weakest to strongest",
-     "at": 27.039
+     "at": 28.252
     },
     {
      "id": "boldest",
      "word": "boldest",
      "what": "the biggest changer flares brightest",
-     "at": 28.467
+     "at": 29.395
     }
    ],
    "window": [
-    25.093,
-    29.471
+    25.927,
+    30.825
    ]
   },
   {
@@ -271,18 +290,18 @@
      "id": "warm",
      "word": "warm",
      "what": "the sun reaches him and he turns dark",
-     "at": 31.694
+     "at": 32.97
     },
     {
      "id": "hide",
      "word": "hide",
      "what": "he pales back to leaf-green among the leaves",
-     "at": 32.846
+     "at": 34.462
     }
    ],
    "window": [
-    29.471,
-    33.493
+    30.825,
+    35.093
    ]
   },
   {
@@ -301,18 +320,28 @@
      "id": "flash",
      "word": "flash",
      "what": "the two males face off, the first fully flared",
-     "at": 34.287
+     "at": 35.777
     },
     {
      "id": "rival",
      "word": "rival",
      "what": "the rival backs off along the branch",
-     "at": 37.721
+     "at": 39.163
     }
    ],
    "window": [
-    33.493,
-    39.025
+    35.093,
+    40.549
+   ],
+   "sfx": [
+    {
+     "id": "sfx-message",
+     "src": "glass-ting.flac",
+     "word": "message",
+     "gain": -24,
+     "note": "the payoff card's message lands (cstack-cc0, CC0)",
+     "at": 38.452
+    }
    ]
   }
  ]
