@@ -16,8 +16,8 @@ import {STAGE_CAM} from '../../kit/move';
 
 export type V3 = [number, number, number];
 export const G = 0.6; // the plain's height (above the stage's own floor)
-const A: V3 = [-1.22, G, -1.5]; // u = 0: the left train's start nose
-const B: V3 = [2.24, G, -11.5]; // u = 1: the right train's start nose
+const A: V3 = [-0.55, G, -3.6]; // u = 0: the left train's start nose
+const B: V3 = [2.45, G, -11.8]; // u = 1: the right train's start nose
 export const L = Math.hypot(B[0] - A[0], B[2] - A[2]);
 const TH = Math.atan2(-(B[2] - A[2]), B[0] - A[0]); // track heading (rotation about y)
 const CT = Math.cos(TH), ST = Math.sin(TH);
@@ -115,18 +115,20 @@ export const Tag: React.FC<{text: string; at: V3; px?: number; role?: 'paper' | 
 // ───────── the set
 const SKY_V = `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const SKY_F = `varying vec3 vD; uniform vec3 top; uniform vec3 mid; uniform vec3 hor;
-void main(){ float y = vD.y; vec3 c = mix(hor, mid, smoothstep(-0.005, 0.05, y)); c = mix(c, top, smoothstep(0.05, 0.4, y));
- gl_FragColor = vec4(c, 1.0); }`;
+void main(){ float y = vD.y; vec3 c = mix(hor, mid, smoothstep(-0.004, 0.03, y)); c = mix(c, top, smoothstep(0.03, 0.45, y));
+ gl_FragColor = vec4(c, 1.0);
+ #include <colorspace_fragment>
+}`;
 const Sky: React.FC = () => {
   const m = useMemo(() => new THREE.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, side: THREE.BackSide, depthWrite: false, fog: false,
     // lint-ok: sky colours sampled for a clear late-morning sky (deep blue overhead, hazy pale band at the horizon)
-    uniforms: {top: {value: new THREE.Color('#123a6e')}, mid: {value: new THREE.Color('#2a5f9a')}, hor: {value: new THREE.Color('#b9d3e6')}}}), []);
+    uniforms: {top: {value: new THREE.Color('#1f5596')}, mid: {value: new THREE.Color('#3a72b0')}, hor: {value: new THREE.Color('#c7dcec')}}}), []);
   return <mesh material={m} position={[0, 0, 0]} renderOrder={-10}><sphereGeometry args={[300, 32, 16]} /></mesh>;
 };
 const grassTexture = () => {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#4f7a2c'; g.fillRect(0, 0, 512, 512); // lint-ok: sunlit meadow green
+  g.fillStyle = '#5f8436'; g.fillRect(0, 0, 512, 512); // lint-ok: sunlit meadow green
   for (let i = 0; i < 9000; i++) {
     const x = random(`gx${i}`) * 512, y = random(`gy${i}`) * 512, r = random(`gr${i}`);
     g.fillStyle = r < 0.33 ? 'rgba(120,150,60,0.55)' : r < 0.66 ? 'rgba(52,88,30,0.55)' : 'rgba(150,160,80,0.35)'; // lint-ok: grass speckle
@@ -146,10 +148,10 @@ const Plain: React.FC = () => {
 };
 const Hills: React.FC = () => (
   <group>
-    {[[-60, -150, 70, 5], [10, -170, 90, 7], [80, -150, 60, 4.5], [-130, -140, 50, 4], [140, -160, 70, 6]].map(([x, z, r, h], i) => (
+    {[[-60, -150, 70, 3.2], [10, -170, 90, 4.2], [80, -150, 60, 3], [-130, -140, 50, 2.6], [140, -160, 70, 3.8]].map(([x, z, r, h], i) => (
       <mesh key={i} position={[x, G - 1, z]} scale={[r, h, r * 0.4]}>
         <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshBasicMaterial color={i % 2 ? '#7f9e98' : '#8aa8a4'} fog={false} /> {/* lint-ok: hazy far hills (aerial perspective) */}
+        <meshBasicMaterial color={i % 2 ? '#6f8f6c' : '#7d9a7a'} fog={false} /> {/* lint-ok: hazy far hills (aerial perspective) */}
       </mesh>
     ))}
   </group>
@@ -185,7 +187,7 @@ const Track: React.FC = () => {
         <mesh key={z} position={[L * 0.5, 0.075, z]} castShadow><boxGeometry args={[L + 40, 0.03, 0.025]} /><meshStandardMaterial color="#b8bcc2" metalness={0.8} roughness={0.35} fog={false} /></mesh> /* lint-ok: rail steel */
       ))}
       {Array.from({length: 9}, (_, i) => (
-        <mesh key={i} position={[-4 + i * 3.4, 0.55, -0.55]} castShadow><cylinderGeometry args={[0.025, 0.03, 1.1, 6]} /><meshStandardMaterial color="#5b4636" fog={false} /></mesh> /* lint-ok: wooden poles */
+        <mesh key={i} position={[-4 + i * 3.4, 0.38, -0.6]} castShadow><cylinderGeometry args={[0.02, 0.025, 0.76, 6]} /><meshStandardMaterial color="#5b4636" fog={false} /></mesh> /* lint-ok: wooden poles */
       ))}
     </group>
   );
@@ -232,9 +234,9 @@ export const Train: React.FC<{u: number; facing: 1 | -1; livery: string}> = ({u,
 export const LIVERY = {left: '#b8402c', right: '#2c5f8f'} as const; // lint-ok: quiet liveries (no meaning)
 
 // ───────── the fly (a device: constant 54 px across, dark body, warm rim, flickering wings)
-export const FLY_PX = 54;
+export const FLY_PX = 66;
 export const Fly: React.FC<{at: V3; dir: number; fr: number; o?: number}> = ({at, dir, fr, o = 1}) => {
-  const w = toWorld(...at), s = (FLY_PX * perPx(w)) / 1.35;
+  const w = toWorld(...at), s = (FLY_PX * perPx(w)) / 1.1;
   const flap = fr % 2 === 0 ? 0.9 : -0.35; // wings alternate frame to frame: reads as a buzz at 30 fps
   return (
     <group position={at} scale={s} rotation={[0, dir > 0 ? 0 : Math.PI, 0]}>
@@ -254,7 +256,7 @@ export const Fly: React.FC<{at: V3; dir: number; fr: number; o?: number}> = ({at
 };
 
 // ───────── the trail: a ribbon of constant screen width, facing the camera
-export const Trail: React.FC<{pts: V3[]; o?: number; px?: number}> = ({pts, o = 1, px = 7}) => {
+export const Trail: React.FC<{pts: V3[]; o?: number; px?: number}> = ({pts, o = 1, px = 9}) => {
   const core = useMemo(() => new THREE.BufferGeometry(), []);
   const glow = useMemo(() => new THREE.BufferGeometry(), []);
   const build = (g: THREE.BufferGeometry, wpx: number) => {

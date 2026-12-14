@@ -1,33 +1,39 @@
 {
  "version": 1,
- "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "title": "Two trains and a fly (stand-in words)",
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "style": "motion-graphics",
+ "style": "realistic-3d",
  "brand": null,
- "target_s": 25,
- "tail_s": 1,
+ "target_s": 41,
+ "tail_s": 1.2,
+ "kind": "explainer",
+ "draft": true,
  "captions": [
-  "Why does a [tiny] gear",
-  "make a steep hill feel easy?",
-  "Every push on the pedals",
-  "pulls the [chain] around the teeth of a gear.",
-  "Most people think the bigger gear is easier.",
-  "It's the [opposite:]",
-  "the small gear is easier.",
-  "With half the teeth,",
-  "each push needs about [half] the force.",
-  "You just spin your legs faster,",
-  "and the hill gets [softer.]"
- ],
- "beds": [
-  {
-   "id": "room",
-   "src": "syn:pink",
-   "note": "quiet room tone bed (whole film)",
-   "gain": -30
-  }
+  "Two trains, one [fly.]",
+  "Guess how far the fly travels.",
+  "The trains start a hundred kilometers apart.",
+  "Each goes fifty kilometers an hour.",
+  "The fly zips back and forth",
+  "at seventy-five an hour.",
+  "It stops when the trains meet.",
+  "A classic puzzle.",
+  "Pause and [guess.]",
+  "You could add up every zig-zag:",
+  "sixty kilometers, then twelve, then less.",
+  "In the puzzle, the zig-zags never end.",
+  "There's a shortcut:",
+  "watch the [gap.|second]",
+  "The gap shrinks by fifty plus fifty:",
+  "a hundred kilometers an hour.",
+  "So the gap closes",
+  "in exactly one [hour.|second]",
+  "And the fly keeps going that whole hour,",
+  "at seventy-five an hour.",
+  "So the fly travels",
+  "[seventy-five] kilometers.",
+  "No adding zig-zags needed."
  ],
  "scenes": [
   {
@@ -35,146 +41,285 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why tiny gears make hills easy",
-    "highlight": "tiny gears",
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "signal"
-    }
+    "headline": "How far does it go?",
+    "picture": "trains-hook",
+    "highlight": "far"
    },
-   "sfx": [
-    {
-     "id": "tick",
-     "src": "pop-soft.flac",
-     "word": "tiny",
-     "note": "the gear lands",
-     "at": 1.354
-    }
-   ],
    "window": [
     0,
-    4.721
+    4.361
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
-   "from": {
-    "word": "Every push"
-   },
-   "camera": "pan-left",
-   "props": {
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "paper"
-    },
-    "spin": 30,
-    "labels": [
-     {
-      "text": "chain",
-      "point": [
-       0.9,
-       0,
-       0.1
-      ],
-      "word": "chain",
-      "at": 7.493
-     },
-     {
-      "text": "teeth",
-      "point": [
-       -0.6,
-       0.6,
-       0.1
-      ],
-      "word": "teeth",
-      "at": 8.647
-     }
-    ]
-   },
-   "window": [
-    4.721,
-    10.475
-   ]
-  },
-  {
-   "id": "myth",
-   "family": "comparison",
-   "from": {
-    "word": "Most people"
-   },
+   "id": "setup",
+   "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Which gear is easier?",
-    "left": {
-     "label": "Bigger gear",
-     "word": "bigger",
-     "at": 12.094
-    },
-    "right": {
-     "label": "Smaller gear",
-     "word": "small",
-     "at": 15.391
-    },
-    "verdict": {
-     "word": "opposite",
-     "at": 14.622
-    }
+    "headline": "Two trains, head-on",
+    "picture": "trains-setup"
    },
-   "sfx": [
+   "from": {
+    "word": "The trains start"
+   },
+   "cues": [
     {
-     "id": "stamp",
-     "src": "rubber-stamp.flac",
-     "word": "opposite",
-     "note": "the myth is struck",
-     "at": 14.622
+     "id": "hundred",
+     "word": "hundred",
+     "what": "ruler end tag lands: the start gap in km (F01)",
+     "at": 5.87
+    },
+    {
+     "id": "fifty",
+     "word": "fifty",
+     "what": "a speed tag rides each train (F01)",
+     "at": 7.876
     }
    ],
    "window": [
-    10.475,
-    17.219
+    4.361,
+    9.594
    ]
   },
   {
-   "id": "force",
-   "family": "number",
-   "from": {
-    "word": "With half"
-   },
+   "id": "zips",
+   "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Half the teeth, half the force",
-    "num": {
-     "text": "50%",
-     "value": 50,
-     "claim": "C01",
-     "key": true,
-     "word": "half",
-     "nth": 2,
-     "at": 20.456
-    },
-    "label": "force per push"
+    "headline": "The fly zips back and forth",
+    "picture": "trains-zips"
    },
+   "from": {
+    "word": "The fly zips"
+   },
+   "cues": [
+    {
+     "id": "seventy",
+     "word": "seventy-five",
+     "what": "the fly's speed tag rides beside it (F02)",
+     "at": 12.174
+    },
+    {
+     "id": "meet",
+     "word": "meet",
+     "what": "the fly has turned at the right nose",
+     "at": 15.251
+    }
+   ],
    "window": [
-    17.219,
-    21.9
+    9.594,
+    15.899
    ]
   },
   {
-   "id": "end",
-   "family": "signoff",
-   "from": {
-    "word": "You just"
-   },
-   "camera": "still",
+   "id": "guess",
+   "family": "mechanism",
+   "camera": "push",
    "props": {
-    "line": "Spin faster, push softer"
+    "headline": "Pause and guess",
+    "picture": "trains-guess"
    },
+   "from": {
+    "word": "A classic"
+   },
+   "cues": [
+    {
+     "id": "guess",
+     "word": "guess",
+     "what": "HOW FAR? pulses beside the fly",
+     "at": 17.984
+    }
+   ],
+   "hold": true,
    "window": [
-    21.9,
-    27.233
+    15.899,
+    18.631
+   ]
+  },
+  {
+   "id": "sum",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Add up every zig-zag?",
+    "picture": "trains-sum"
+   },
+   "from": {
+    "word": "You could"
+   },
+   "cues": [
+    {
+     "id": "sixty",
+     "word": "sixty",
+     "what": "leg one labelled in km (F05)",
+     "at": 20.854
+    },
+    {
+     "id": "twelve",
+     "word": "twelve",
+     "what": "leg two labelled in km (F07)",
+     "at": 22.006
+    },
+    {
+     "id": "less",
+     "word": "less",
+     "what": "tiny legs pile up",
+     "at": 22.8
+    }
+   ],
+   "window": [
+    18.631,
+    23.447
+   ]
+  },
+  {
+   "id": "never",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "The zig-zags never end",
+    "picture": "trains-never"
+   },
+   "from": {
+    "word": "In the puzzle"
+   },
+   "cues": [
+    {
+     "id": "never",
+     "word": "never",
+     "what": "legs shrink toward the meeting point (F07)",
+     "at": 25.393
+    }
+   ],
+   "window": [
+    23.447,
+    26.247
+   ]
+  },
+  {
+   "id": "gap",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Shortcut: watch the gap",
+    "picture": "trains-gap"
+   },
+   "from": {
+    "word": "There's a"
+   },
+   "cues": [
+    {
+     "id": "gap",
+     "word": "gap",
+     "what": "the gap between the noses lights up",
+     "at": 28.113
+    }
+   ],
+   "window": [
+    26.247,
+    28.76
+   ]
+  },
+  {
+   "id": "close",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Closing from both ends",
+    "picture": "trains-close"
+   },
+   "from": {
+    "word": "The gap shrinks"
+   },
+   "cues": [
+    {
+     "id": "fifty",
+     "word": "fifty",
+     "what": "speed tags on both trains (F01)",
+     "nth": 1,
+     "at": 30.269
+    },
+    {
+     "id": "hundred",
+     "word": "hundred",
+     "what": "closing speed tag (F03)",
+     "at": 31.697
+    }
+   ],
+   "window": [
+    28.76,
+    33.416
+   ]
+  },
+  {
+   "id": "hour",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Closed in one hour",
+    "picture": "trains-hour"
+   },
+   "from": {
+    "word": "So the gap"
+   },
+   "cues": [
+    {
+     "id": "hour",
+     "word": "hour",
+     "what": "the clock lands on one hour; trains meet at the halfway mark (F03, F09)",
+     "at": 35.996
+    }
+   ],
+   "window": [
+    33.416,
+    36.643
+   ]
+  },
+  {
+   "id": "replay",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "The fly flies the whole hour",
+    "picture": "trains-replay"
+   },
+   "from": {
+    "word": "And the fly"
+   },
+   "cues": [
+    {
+     "id": "seventy",
+     "word": "seventy-five",
+     "what": "the fly's speed tag (F02)",
+     "at": 40.017
+    }
+   ],
+   "window": [
+    36.643,
+    41.379
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "No adding zig-zags needed",
+    "picture": "trains-payoff"
+   },
+   "from": {
+    "word": "So the fly"
+   },
+   "cues": [
+    {
+     "id": "seventy",
+     "word": "seventy-five",
+     "what": "the straightened trail ends at the answer (F04); running sum (F08)",
+     "at": 42.887
+    }
+   ],
+   "window": [
+    41.379,
+    46.396
    ]
   }
  ]

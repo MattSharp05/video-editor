@@ -1,0 +1,59 @@
+{
+ "stills": [
+  {
+   "path": "stills/s1.jpg",
+   "scene": "s1",
+   "caption": "Hook (3.1 s): the fly mid-climb on its first leg, amber trail behind it, trains creeping in; no turn yet."
+  },
+  {
+   "path": "stills/s2.jpg",
+   "scene": "s2",
+   "caption": "Setup: ruler 0 to 100 km beside the track, a 50 km/h tag over each train."
+  },
+  {
+   "path": "stills/s3.jpg",
+   "scene": "s3",
+   "caption": "The fly reaches the blue train's nose with its 75 km/h tag: the trail's first long hop."
+  },
+  {
+   "path": "stills/s4.jpg",
+   "scene": "s4",
+   "caption": "Guess hold: everything crawls; HOW FAR? beside the fly, card 'Pause and guess'."
+  },
+  {
+   "path": "stills/s5.jpg",
+   "scene": "s5",
+   "caption": "Adding zig-zags: leg one labelled 60 km, leg two 12 km, smaller hops piling up between the trains."
+  },
+  {
+   "path": "stills/s6.jpg",
+   "scene": "s6",
+   "caption": "The zig-zags never end: hops shrinking toward the point where the trains meet."
+  },
+  {
+   "path": "stills/s7.jpg",
+   "scene": "s7",
+   "caption": "Shortcut, back at the start: fly and trail dimmed, the gap between the noses lit blue and labelled 'gap'."
+  },
+  {
+   "path": "stills/s8.jpg",
+   "scene": "s8",
+   "caption": "The gap closes from both ends: 50 km/h under each train, '50 + 50 = 100 km/h' above the blue gap bar."
+  },
+  {
+   "path": "stills/s9.jpg",
+   "scene": "s9",
+   "caption": "One hour: the clock lands on 1 HOUR as the trains meet at the 50 km mark."
+  },
+  {
+   "path": "stills/s10.jpg",
+   "scene": "s10",
+   "caption": "Replay of the hour: the fly zig-zagging with its 75 km/h tag, clock at 0:54."
+  },
+  {
+   "path": "stills/s11.jpg",
+   "scene": "s11",
+   "caption": "Payoff: the trail's legs laid straight along the ruler, ending at 75 KM; running sum 60 + 12 + 2.4 + ... = 75 km."
+  }
+ ]
+}

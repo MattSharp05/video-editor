@@ -1,0 +1,503 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 46.4,
+ "cuts": [
+  4.361,
+  9.594,
+  15.899,
+  18.631,
+  23.447,
+  26.247,
+  28.76,
+  33.416,
+  36.643,
+  41.379
+ ],
+ "numbers": [],
+ "labels": [],
+ "keyed": [
+  {
+   "at": 5.87,
+   "word": "hundred",
+   "after": 5.82,
+   "what": "setup: ruler end tag lands: the start gap in km (F01)"
+  },
+  {
+   "at": 7.876,
+   "word": "fifty",
+   "after": 7.826,
+   "what": "setup: a speed tag rides each train (F01)"
+  },
+  {
+   "at": 12.174,
+   "word": "seventy-five",
+   "after": 12.124,
+   "what": "zips: the fly's speed tag rides beside it (F02)"
+  },
+  {
+   "at": 15.251,
+   "word": "meet",
+   "after": 15.201,
+   "what": "zips: the fly has turned at the right nose"
+  },
+  {
+   "at": 17.984,
+   "word": "guess",
+   "after": 17.934,
+   "what": "guess: HOW FAR? pulses beside the fly"
+  },
+  {
+   "at": 20.854,
+   "word": "sixty",
+   "after": 20.804,
+   "what": "sum: leg one labelled in km (F05)"
+  },
+  {
+   "at": 22.006,
+   "word": "twelve",
+   "after": 21.956,
+   "what": "sum: leg two labelled in km (F07)"
+  },
+  {
+   "at": 22.8,
+   "word": "less",
+   "after": 22.75,
+   "what": "sum: tiny legs pile up"
+  },
+  {
+   "at": 25.393,
+   "word": "never",
+   "after": 25.343,
+   "what": "never: legs shrink toward the meeting point (F07)"
+  },
+  {
+   "at": 28.113,
+   "word": "gap",
+   "after": 28.063,
+   "what": "gap: the gap between the noses lights up"
+  },
+  {
+   "at": 30.269,
+   "word": "fifty",
+   "after": 30.219,
+   "what": "close: speed tags on both trains (F01)"
+  },
+  {
+   "at": 31.697,
+   "word": "hundred",
+   "after": 31.647,
+   "what": "close: closing speed tag (F03)"
+  },
+  {
+   "at": 35.996,
+   "word": "hour",
+   "after": 35.946,
+   "what": "hour: the clock lands on one hour; trains meet at the halfway mark (F03, F09)"
+  },
+  {
+   "at": 40.017,
+   "word": "seventy-five",
+   "after": 39.967,
+   "what": "replay: the fly's speed tag (F02)"
+  },
+  {
+   "at": 42.887,
+   "word": "seventy-five",
+   "after": 42.837,
+   "what": "payoff: the straightened trail ends at the answer (F04); running sum (F08)"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "hundred",
+   "after": 5.82,
+   "what": "setup: ruler end tag lands: the start gap in km (F01)"
+  },
+  {
+   "word": "fifty",
+   "after": 7.826,
+   "what": "setup: a speed tag rides each train (F01)"
+  },
+  {
+   "word": "seventy-five",
+   "after": 12.124,
+   "what": "zips: the fly's speed tag rides beside it (F02)"
+  },
+  {
+   "word": "meet",
+   "after": 15.201,
+   "what": "zips: the fly has turned at the right nose"
+  },
+  {
+   "word": "guess",
+   "after": 17.934,
+   "what": "guess: HOW FAR? pulses beside the fly"
+  },
+  {
+   "word": "sixty",
+   "after": 20.804,
+   "what": "sum: leg one labelled in km (F05)"
+  },
+  {
+   "word": "twelve",
+   "after": 21.956,
+   "what": "sum: leg two labelled in km (F07)"
+  },
+  {
+   "word": "less",
+   "after": 22.75,
+   "what": "sum: tiny legs pile up"
+  },
+  {
+   "word": "never",
+   "after": 25.343,
+   "what": "never: legs shrink toward the meeting point (F07)"
+  },
+  {
+   "word": "gap",
+   "after": 28.063,
+   "what": "gap: the gap between the noses lights up"
+  },
+  {
+   "word": "fifty",
+   "after": 30.219,
+   "what": "close: speed tags on both trains (F01)"
+  },
+  {
+   "word": "hundred",
+   "after": 31.647,
+   "what": "close: closing speed tag (F03)"
+  },
+  {
+   "word": "hour",
+   "after": 35.946,
+   "what": "hour: the clock lands on one hour; trains meet at the halfway mark (F03, F09)"
+  },
+  {
+   "word": "seventy-five",
+   "after": 39.967,
+   "what": "replay: the fly's speed tag (F02)"
+  },
+  {
+   "word": "seventy-five",
+   "after": 42.837,
+   "what": "payoff: the straightened trail ends at the answer (F04); running sum (F08)"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.08,
+   "out": 1.809,
+   "text": "Two trains, one fly."
+  },
+  {
+   "in": 1.809,
+   "out": 4.321,
+   "text": "Guess how far the fly travels."
+  },
+  {
+   "in": 4.321,
+   "out": 7.041,
+   "text": "The trains start a hundred kilometers apart."
+  },
+  {
+   "in": 7.041,
+   "out": 9.554,
+   "text": "Each goes fifty kilometers an hour."
+  },
+  {
+   "in": 9.554,
+   "out": 11.697,
+   "text": "The fly zips back and forth"
+  },
+  {
+   "in": 11.697,
+   "out": 13.346,
+   "text": "at seventy-five an hour."
+  },
+  {
+   "in": 13.346,
+   "out": 15.859,
+   "text": "It stops when the trains meet."
+  },
+  {
+   "in": 15.859,
+   "out": 17.15,
+   "text": "A classic puzzle."
+  },
+  {
+   "in": 17.15,
+   "out": 18.591,
+   "text": "Pause and guess."
+  },
+  {
+   "in": 18.591,
+   "out": 20.734,
+   "text": "You could add up every zig-zag:"
+  },
+  {
+   "in": 20.734,
+   "out": 23.407,
+   "text": "sixty kilometers, then twelve, then less."
+  },
+  {
+   "in": 23.407,
+   "out": 26.207,
+   "text": "In the puzzle, the zig-zags never end."
+  },
+  {
+   "in": 26.207,
+   "out": 27.279,
+   "text": "There's a shortcut:"
+  },
+  {
+   "in": 27.279,
+   "out": 28.72,
+   "text": "watch the gap."
+  },
+  {
+   "in": 28.72,
+   "out": 31.22,
+   "text": "The gap shrinks by fifty plus fifty:"
+  },
+  {
+   "in": 31.22,
+   "out": 33.376,
+   "text": "a hundred kilometers an hour."
+  },
+  {
+   "in": 33.376,
+   "out": 34.804,
+   "text": "So the gap closes"
+  },
+  {
+   "in": 34.804,
+   "out": 36.603,
+   "text": "in exactly one hour."
+  },
+  {
+   "in": 36.603,
+   "out": 39.54,
+   "text": "And the fly keeps going that whole hour,"
+  },
+  {
+   "in": 39.54,
+   "out": 41.339,
+   "text": "at seventy-five an hour."
+  },
+  {
+   "in": 41.339,
+   "out": 42.767,
+   "text": "So the fly travels"
+  },
+  {
+   "in": 42.767,
+   "out": 43.701,
+   "text": "seventy-five kilometers."
+  },
+  {
+   "in": 43.701,
+   "out": 46.096,
+   "text": "No adding zig-zags needed."
+  }
+ ],
+ "sensitive": [],
+ "holds": [
+  [
+   15.899,
+   18.631
+  ]
+ ],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    4.361
+   ]
+  },
+  {
+   "id": "setup",
+   "family": "mechanism",
+   "window": [
+    4.361,
+    9.594
+   ]
+  },
+  {
+   "id": "zips",
+   "family": "mechanism",
+   "window": [
+    9.594,
+    15.899
+   ]
+  },
+  {
+   "id": "guess",
+   "family": "mechanism",
+   "window": [
+    15.899,
+    18.631
+   ]
+  },
+  {
+   "id": "sum",
+   "family": "mechanism",
+   "window": [
+    18.631,
+    23.447
+   ]
+  },
+  {
+   "id": "never",
+   "family": "mechanism",
+   "window": [
+    23.447,
+    26.247
+   ]
+  },
+  {
+   "id": "gap",
+   "family": "mechanism",
+   "window": [
+    26.247,
+    28.76
+   ]
+  },
+  {
+   "id": "close",
+   "family": "mechanism",
+   "window": [
+    28.76,
+    33.416
+   ]
+  },
+  {
+   "id": "hour",
+   "family": "mechanism",
+   "window": [
+    33.416,
+    36.643
+   ]
+  },
+  {
+   "id": "replay",
+   "family": "mechanism",
+   "window": [
+    36.643,
+    41.379
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    41.379,
+    46.396
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 4.361,
+   "frames": 15
+  },
+  {
+   "at": 9.594,
+   "frames": 15
+  },
+  {
+   "at": 15.899,
+   "frames": 15
+  },
+  {
+   "at": 18.631,
+   "frames": 15
+  },
+  {
+   "at": 23.447,
+   "frames": 15
+  },
+  {
+   "at": 26.247,
+   "frames": 15
+  },
+  {
+   "at": 28.76,
+   "frames": 15
+  },
+  {
+   "at": 33.416,
+   "frames": 15
+  },
+  {
+   "at": 36.643,
+   "frames": 15
+  },
+  {
+   "at": 41.379,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 19,
+   "max": 60
+  },
+  {
+   "scene": "setup",
+   "chars": 19,
+   "max": 60
+  },
+  {
+   "scene": "zips",
+   "chars": 27,
+   "max": 60
+  },
+  {
+   "scene": "guess",
+   "chars": 15,
+   "max": 60
+  },
+  {
+   "scene": "sum",
+   "chars": 21,
+   "max": 60
+  },
+  {
+   "scene": "never",
+   "chars": 22,
+   "max": 60
+  },
+  {
+   "scene": "gap",
+   "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "close",
+   "chars": 22,
+   "max": 60
+  },
+  {
+   "scene": "hour",
+   "chars": 18,
+   "max": 60
+  },
+  {
+   "scene": "replay",
+   "chars": 28,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
+   "chars": 25,
+   "max": 60
+  }
+ ]
+}

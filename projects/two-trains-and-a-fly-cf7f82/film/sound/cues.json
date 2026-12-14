@@ -1,0 +1,82 @@
+[
+ {
+  "t": 4.228,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into setup",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "setup"
+ },
+ {
+  "t": 9.461,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into zips",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "zips"
+ },
+ {
+  "t": 15.766,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into guess",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "guess"
+ },
+ {
+  "t": 18.498,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into sum",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "sum"
+ },
+ {
+  "t": 23.314,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into never",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "never"
+ },
+ {
+  "t": 26.114,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into gap",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "gap"
+ },
+ {
+  "t": 28.627,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into close",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "close"
+ },
+ {
+  "t": 33.283,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into hour",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "hour"
+ },
+ {
+  "t": 36.51,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into replay",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "replay"
+ },
+ {
+  "t": 41.246,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ }
+]
