@@ -31,6 +31,12 @@ Never queue or post. Hero assets off. Published SFX: CC0 sfx-29–61 or synthesi
 ## Guidance read
 - `.claude/skills/broadcast-factory/SKILL.md` (from main)
 - `lab/playbook/factory-notes-film.md`
+- Script step (2026-12-14): `.claude/skills/broadcast-factory/SKILL.md` (s3 `script` row, s8 item 2),
+  `lab/playbook/factory-notes-script.md`, `lab/playbook/contracts.md`, `profiles/video-script.md`,
+  `.claude/skills/video-script/SKILL.md` (Script) and its references `ear-rules.md`, `hook-types.md`,
+  `hook-types.json`, `research.md`, `plan.md`, `order.md`, `structures.json`, `pacing.md`, `script-review.md`,
+  `picture-first.md`, `explainers.md`; `animated-video/styles/motion-graphics/README.md` (first part, for the
+  visual hooks)
 
 ## Outstanding corrections
 None yet.

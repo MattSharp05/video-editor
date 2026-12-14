@@ -1,0 +1,101 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "structure_why": "the slot's structure, and the facts carry it: the mystery is the riddle (thirty paid, twenty-nine counted), the explanation follows the twenty-seven dollars, the payoff says no dollar vanished",
+ "objective": "After watching, the viewer can explain why no dollar is missing in the missing dollar riddle: the bellhop's two dollars are already inside the friends' twenty-seven, and the real thirty is twenty-five plus two plus three.",
+ "misconception": "They paid twenty-seven, plus the bellhop's two, that's twenty-nine, so a dollar is missing.",
+ "misconception_note": "the riddle's own trap (research.json misconceptions[0]); named once as the riddle's sum (line 4), then the guess beat (line 5), then rejected at once ('Nowhere.', line 6) and replaced by the mechanism (lines 7-9); the payoff (line 11) says why the sum was never a total",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "the friends' twenty-seven dollars split: twenty-five to the hotel, two to the bellhop",
+   "claims": [
+    "F05"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "so the bellhop's two is already inside the twenty-seven; adding it again counts it twice",
+   "claims": [
+    "F06"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the thirty is reached by adding the three dollars the friends hold, not the bellhop's two",
+   "claims": [
+    "F07",
+    "F03"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 40,
+  "wpm": 160,
+  "words": 107
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "the riddle's first premise: the hook"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "premise: the room costs twenty-five (said); the five dollars of change are shown as bills, the voice says 'the change'"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "premise: the bellhop keeps two, a dollar each goes back; the friends' three is link three"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "the riddle's wrong sum: the misconception line, said once. Each friend's nine dollars is shown on the bills, not said"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "link one: where the twenty-seven went"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "link two, and the qualification that makes the riddle's sum wrong: without it the video just asserts the answer"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "reason": "link three and the evidence line: the sum that reaches thirty"
+  },
+  {
+   "claim": "F08",
+   "outcome": "POST CAPTION",
+   "reason": "two other checks (27 - 2 = 25, 27 + 3 = 30): true, but a second and third sum would crowd the voice"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "the payoff: no dollar vanished; twenty-nine isn't a total of anything"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "the hook's gap: twenty-nine is one short of thirty"
+  }
+ ],
+ "show": [
+  "Bills as objects throughout (planner note): three $10 bills on the desk; five $1 bills going back; two into the bellhop's pocket, one to each friend.",
+  "Line 4 (before the guess, nothing given away): a '$27 paid' pile (three stacks of $9) and the bellhop's two $1 bills slide together under a running total that stops at $29, one empty bill outline beside it (F04, F10).",
+  "Lines 7-8 (the reveal): the '$27 paid' pile opens up: $25 in the hotel till and two $1 bills in the bellhop's pocket. The two '+2' bills from line 4 turn out to be ghost copies of those same two bills and fade: the double count is visible (F05, F06).",
+  "Lines 9-10: the ghosts gone, the friends' three $1 bills join the till's $25 and the bellhop's $2; the total counts up to $30 and the empty outline fills (F07)."
+ ],
+ "analogies": [],
+ "post_caption": [
+  "F08"
+ ],
+ "check_question": "Why is it wrong to add the bellhop's two dollars to the friends' twenty-seven?"
+}

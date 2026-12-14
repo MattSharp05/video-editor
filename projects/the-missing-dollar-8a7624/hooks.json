@@ -1,0 +1,80 @@
+{
+ "set": "explainer",
+ "slot_hook": "Three friends pay $30 for a room. One dollar vanishes.",
+ "slot_hook_note": "H1 keeps the slot's mystery hook word for word (dollar amounts spelled as spoken); the facts carry it: thirty paid (F01), the riddle's sum falls one short (F10). 'Vanishes' is the riddle's apparent loss, paid off by 'No dollar vanished' (line 11).",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "mystery",
+   "spoken": "Three friends pay thirty dollars for a room. One dollar vanishes.",
+   "card": "WHERE DID $1 GO?",
+   "facts": [
+    "In the riddle, three friends pay thirty dollars for a hotel room (F01)",
+    "The riddle's twenty-nine falls one dollar short of the thirty first paid (F10)"
+   ],
+   "promise": "No dollar vanished. Twenty-nine was never a real total.",
+   "scores": {"specificity": 2, "grounding": 2, "promise": 2, "honesty": 1, "sound_off": 2, "contiguity": 2}
+  },
+  {
+   "id": "H2",
+   "technique": "contradiction",
+   "spoken": "Three friends paid twenty-seven dollars. The bellhop kept two. That makes twenty-nine, not thirty.",
+   "card": "$27 + $2 = $29?",
+   "facts": [
+    "After the refund each friend has paid nine dollars, twenty-seven in all, and the riddle adds the bellhop's two to get twenty-nine (F04)",
+    "The bellhop keeps two dollars and gives each of the three friends one dollar back (F03)",
+    "In the riddle, three friends pay thirty dollars for a hotel room (F01)"
+   ],
+   "promise": "So the bellhop's two is already in the twenty-seven. Adding it again counts it twice.",
+   "scores": {"specificity": 2, "grounding": 2, "promise": 2, "honesty": 1, "sound_off": 2, "contiguity": 2},
+   "note": "Opens on the riddle's wrong sum before its setup: if picked, lines 2-4 become a quick rewind ('They paid thirty. The room cost twenty-five...') and line 4 (the sum) is dropped so the myth is named once, in the hook (myth: true)."
+  },
+  {
+   "id": "H3",
+   "technique": "gap-question",
+   "spoken": "Three friends pay thirty dollars. The riddle can only find twenty-nine. Where's the last one?",
+   "card": "$30 PAID. $29 FOUND.",
+   "facts": [
+    "In the riddle, three friends pay thirty dollars for a hotel room (F01)",
+    "The riddle's twenty-nine falls one dollar short of the thirty first paid (F10)"
+   ],
+   "promise": "Twenty-five plus two plus three is thirty.",
+   "scores": {"specificity": 2, "grounding": 2, "promise": 2, "honesty": 2, "sound_off": 2, "contiguity": 1}
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Flat motion-graphics hotel desk seen from above: three green $10 bills already mid-slide across the desk toward the clerk's till; a single $1 bill sits at the right edge.",
+   "moves": "The three bills slide into the till as 'thirty dollars' is said; on 'vanishes' the $1 bill at the edge drains to a dashed outline. Nothing else moves.",
+   "card_place": "upper third (y 520-700), centred above the desk, clear of the caption band"
+  },
+  {
+   "id": "V2",
+   "approach": "kinetic-type",
+   "frame0": "A huge '$30' in the pack's display face, already settling into place mid-frame as the voice says 'thirty dollars'.",
+   "moves": "On 'vanishes' a '$1' chips off the '$30' like a torn corner, drifts up and fades; the number left behind flickers between 30 and 29.",
+   "card_place": "the moving type is the card; no second line"
+  },
+  {
+   "id": "V3",
+   "approach": "apparent-impossibility",
+   "frame0": "A ledger strip: a '$27 paid' stack of bills and a '$2' pair already sliding together under a running total that is ticking up; a '$30' receipt hangs above.",
+   "moves": "The total stops at $29 one bill short of the receipt; an empty dashed bill outline pulses in the gap.",
+   "card_place": "upper third, the running total is the card"
+  }
+ ],
+ "matrix": [
+  {"verbal": "H1", "visual": "V1", "fit": "The bills are the subject the words name, and the $1 drains to an outline exactly on 'vanishes'.", "risk": "A quiet frame: the card must be up at frame 0 or sound-off viewers see only money sliding."},
+  {"verbal": "H1", "visual": "V2", "fit": "'$30' lands with 'thirty dollars' and the '$1' chips off on 'vanishes': words and type move together.", "risk": "Type alone shows no friends, room or bellhop; the next beat must cut to the bills as objects."},
+  {"verbal": "H1", "visual": "V3", "fit": "The empty outline is the vanished dollar.", "risk": "Shows $27 and $2 before the voice has said them: sound-off and sound-on viewers get different stories, and the wrong sum is told twice."},
+  {"verbal": "H2", "visual": "V1", "fit": "The bills on the desk make the sum concrete.", "risk": "The desk scene is the setup, not the sum the voice is saying: picture and words diverge."},
+  {"verbal": "H2", "visual": "V2", "fit": "Type can carry a sum as it is said.", "risk": "Three numbers in three seconds as type is dense; the chip-off-$1 move belongs to the mystery, not the contradiction."},
+  {"verbal": "H2", "visual": "V3", "fit": "Same thing, same moment: the stacks slide together as the voice adds them and stop at $29.", "risk": "Opens on the wrong sum, so the myth is the first thing heard and the setup has to come after as a rewind."},
+  {"verbal": "H3", "visual": "V1", "fit": "Thirty dollars of bills on the desk matches 'pay thirty dollars'.", "risk": "'Can only find twenty-nine' has no picture in the desk scene until later."},
+  {"verbal": "H3", "visual": "V2", "fit": "'$30' flickering to '29' is the gap the question asks about.", "risk": "Abstract: no bills as objects, which the planner asked for."},
+  {"verbal": "H3", "visual": "V3", "fit": "The receipt says $30, the total stops at $29: the gap is visible while it is asked.", "risk": "The picture states the riddle's numbers before the story that produces them."}
+ ],
+ "selected": {"verbal": null, "visual": null, "why": "", "judge": ""}
+}

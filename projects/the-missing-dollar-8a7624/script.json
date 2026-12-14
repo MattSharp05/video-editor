@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "hook": "Three friends pay thirty dollars for a room. One dollar vanishes.",
+ "hook_technique": "mystery",
+ "structure": "mystery-explanation-payoff",
+ "visual_hook": null,
+ "promise": "11",
+ "lines": [
+  {
+   "id": "1",
+   "text": "Three friends pay thirty dollars for a room. One dollar vanishes.",
+   "caption": "Three friends pay $30 for a room. One dollar vanishes.",
+   "role": "hook",
+   "claims": [
+    "F01",
+    "F10"
+   ]
+  },
+  {
+   "id": "2",
+   "text": "The room costs twenty-five, so the change goes back.",
+   "caption": "The room costs 25, so the change goes back.",
+   "role": "hook",
+   "claims": [
+    "F02"
+   ]
+  },
+  {
+   "id": "3",
+   "text": "The bellhop keeps two and gives each friend a dollar.",
+   "caption": "The bellhop keeps 2 and gives each friend a dollar.",
+   "role": "hook",
+   "claims": [
+    "F03"
+   ]
+  },
+  {
+   "id": "4",
+   "text": "So they paid twenty-seven. Plus the bellhop's two makes twenty-nine.",
+   "caption": "So they paid 27. Plus the bellhop's 2 makes 29.",
+   "role": "misconception",
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "5",
+   "text": "Pause. Where did the last dollar go?",
+   "caption": "Pause. Where did the last dollar go?",
+   "role": "rest",
+   "claims": []
+  },
+  {
+   "id": "6",
+   "text": "Nowhere. Follow the twenty-seven dollars.",
+   "caption": "Nowhere. Follow the $27.",
+   "role": "parts",
+   "claims": [
+    "F04",
+    "F09"
+   ]
+  },
+  {
+   "id": "7",
+   "text": "Twenty-five is in the hotel till. Two are with the bellhop.",
+   "caption": "25 is in the hotel till. 2 are with the bellhop.",
+   "role": "mechanism",
+   "claims": [
+    "F05"
+   ]
+  },
+  {
+   "id": "8",
+   "text": "So the bellhop's two is already in the twenty-seven. Adding it again counts it twice.",
+   "caption": "So the bellhop's 2 is already in the 27. Adding it again counts it twice.",
+   "role": "mechanism",
+   "claims": [
+    "F06"
+   ]
+  },
+  {
+   "id": "9",
+   "text": "To reach thirty, add the friends' three instead.",
+   "caption": "To reach 30, add the friends' 3 instead.",
+   "role": "mechanism",
+   "claims": [
+    "F07",
+    "F03"
+   ]
+  },
+  {
+   "id": "10",
+   "text": "Twenty-five plus two plus three is thirty.",
+   "caption": "25 plus 2 plus 3 is 30.",
+   "role": "evidence",
+   "claims": [
+    "F07"
+   ]
+  },
+  {
+   "id": "11",
+   "text": "No dollar vanished. Twenty-nine was never a real total.",
+   "caption": "No dollar vanished. 29 was never a real total.",
+   "role": "payoff",
+   "claims": [
+    "F09"
+   ]
+  }
+ ]
+}
