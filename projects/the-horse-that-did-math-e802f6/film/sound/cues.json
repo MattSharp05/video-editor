@@ -1,0 +1,82 @@
+[
+ {
+  "t": 4.367,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into berlin",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "berlin"
+ },
+ {
+  "t": 8.307,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into owner",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "owner"
+ },
+ {
+  "t": 12.827,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into pfungst",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "pfungst"
+ },
+ {
+  "t": 16.647,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into nobody",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "nobody"
+ },
+ {
+  "t": 22.387,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into lean",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "lean"
+ },
+ {
+  "t": 26.807,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into lift",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "lift"
+ },
+ {
+  "t": 31.447,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into cues",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "cues"
+ },
+ {
+  "t": 34.507,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into blinders",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "blinders"
+ },
+ {
+  "t": 38.467,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into reading",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "reading"
+ },
+ {
+  "t": 41.907,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into lab",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "lab"
+ }
+]

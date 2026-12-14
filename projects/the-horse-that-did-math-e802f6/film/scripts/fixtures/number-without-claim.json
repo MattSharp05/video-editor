@@ -1,0 +1,1 @@
+{"why": "an on-screen number with no claim id", "expect": "claim", "edit": [{"del": "scenes.3.props.num.claim"}]}

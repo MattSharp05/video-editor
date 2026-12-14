@@ -5,8 +5,8 @@
  "lines": [
   {
    "id": "1",
-   "text": "A horse kept getting the math right without knowing any math.",
-   "caption": "A horse kept getting the math right without knowing any math.",
+   "text": "A horse kept getting the math right, without knowing any math.",
+   "caption": "A horse kept getting the math right, without knowing any math.",
    "ideas": 2,
    "role": "hook",
    "claims": [

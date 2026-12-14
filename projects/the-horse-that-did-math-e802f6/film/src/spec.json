@@ -1,0 +1,309 @@
+{
+ "version": 1,
+ "title": "The horse that did math",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "realistic-3d",
+ "brand": null,
+ "target_s": 42,
+ "tail_s": 1,
+ "kind": "explainer",
+ "draft": true,
+ "captions": [
+  "A horse kept getting the math [right]",
+  "without knowing any [math.]",
+  "In Berlin, Clever Hans",
+  "tapped out sums with his [hoof.]",
+  "Was his owner secretly signaling him?",
+  "A panel found no [cheating.]",
+  "Then a scientist, Oskar [Pfungst,]",
+  "tested Hans.",
+  "If [nobody] there knew the answer,",
+  "Hans [failed.|problem]",
+  "So the answer came from a [person.]",
+  "The questioner [leaned] in",
+  "to watch the hoof, so Hans tapped.",
+  "At the right number,",
+  "the questioner's head [lifted] slightly.",
+  "Hans [stopped.]",
+  "The questioners gave these [cues]",
+  "without knowing it.",
+  "When [blinders] hid the questioner from him,",
+  "Hans [failed.|problem]",
+  "Hans wasn't doing math.",
+  "He was [reading] people.",
+  "Hans is part of why experiments",
+  "are now run [blind.]",
+  "The tester doesn't [know] the answer."
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "camera": "push",
+   "props": {
+    "headline": "Right answers. No math.",
+    "picture": "hans-hook"
+   },
+   "window": [
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "berlin",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Clever Hans, Berlin",
+    "picture": "hans-berlin"
+   },
+   "from": {
+    "word": "In Berlin"
+   },
+   "window": [
+    4.5,
+    8.44
+   ]
+  },
+  {
+   "id": "owner",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "A trick? None found.",
+    "picture": "hans-owner"
+   },
+   "from": {
+    "word": "Was his"
+   },
+   "cues": [
+    {
+     "id": "panel",
+     "word": "panel",
+     "what": "the commission files in",
+     "at": 11.18
+    },
+    {
+     "id": "cheating",
+     "word": "cheating",
+     "what": "notebooks lowered: no trick found",
+     "at": 12.16
+    }
+   ],
+   "window": [
+    8.44,
+    12.96
+   ]
+  },
+  {
+   "id": "pfungst",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Enter a scientist",
+    "picture": "hans-pfungst"
+   },
+   "from": {
+    "word": "Then a"
+   },
+   "cues": [
+    {
+     "id": "scientist",
+     "word": "scientist",
+     "what": "Pfungst walks in and faces Hans",
+     "at": 13.5
+    }
+   ],
+   "window": [
+    12.96,
+    16.78
+   ]
+  },
+  {
+   "id": "nobody",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Nobody knew? He failed.",
+    "picture": "hans-nobody"
+   },
+   "from": {
+    "word": "If nobody"
+   },
+   "cues": [
+    {
+     "id": "person",
+     "word": "person",
+     "what": "the people in front shift",
+     "at": 21.76
+    }
+   ],
+   "window": [
+    16.78,
+    22.52
+   ]
+  },
+  {
+   "id": "lean",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "He leans in",
+    "picture": "hans-lean"
+   },
+   "from": {
+    "word": "The questioner"
+   },
+   "cues": [
+    {
+     "id": "leaned",
+     "word": "leaned",
+     "what": "the questioner tips forward",
+     "at": 23.38
+    },
+    {
+     "id": "watch",
+     "word": "watch",
+     "what": "gaze line to the hoof",
+     "at": 24.06
+    },
+    {
+     "id": "tapped",
+     "word": "tapped",
+     "what": "the hoof starts tapping",
+     "at": 26.08
+    }
+   ],
+   "window": [
+    22.52,
+    26.94
+   ]
+  },
+  {
+   "id": "lift",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "His head lifts",
+    "picture": "hans-lift"
+   },
+   "from": {
+    "word": "At the"
+   },
+   "cues": [
+    {
+     "id": "lifted",
+     "word": "lifted",
+     "what": "the head lifts a hair",
+     "at": 28.88
+    },
+    {
+     "id": "stopped",
+     "word": "stopped",
+     "what": "the hoof stops",
+     "at": 30.58
+    }
+   ],
+   "window": [
+    26.94,
+    31.58
+   ]
+  },
+  {
+   "id": "cues",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Nobody meant to",
+    "picture": "hans-cues"
+   },
+   "from": {
+    "word": "The questioners"
+   },
+   "window": [
+    31.58,
+    34.64
+   ]
+  },
+  {
+   "id": "blinders",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Blinders on",
+    "picture": "hans-blinders"
+   },
+   "from": {
+    "word": "When blinders"
+   },
+   "cues": [
+    {
+     "id": "hid",
+     "word": "hid",
+     "what": "Hans strains to see",
+     "at": 35.4
+    },
+    {
+     "id": "failed",
+     "word": "failed",
+     "what": "the taps run on, red",
+     "at": 37.24
+    }
+   ],
+   "window": [
+    34.64,
+    38.6
+   ]
+  },
+  {
+   "id": "reading",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "No math. Just people.",
+    "picture": "hans-reading"
+   },
+   "from": {
+    "word": "Hans wasn't"
+   },
+   "cues": [
+    {
+     "id": "reading",
+     "word": "reading",
+     "what": "the cue line runs to his eye",
+     "at": 40.7
+    }
+   ],
+   "window": [
+    38.6,
+    42.04
+   ]
+  },
+  {
+   "id": "lab",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Now tests run blind",
+    "picture": "hans-lab"
+   },
+   "from": {
+    "word": "Hans is"
+   },
+   "cues": [
+    {
+     "id": "know",
+     "word": "know",
+     "what": "the sealed envelope glows",
+     "at": 46.68
+    }
+   ],
+   "window": [
+    42.04,
+    48.32
+   ]
+  }
+ ]
+}

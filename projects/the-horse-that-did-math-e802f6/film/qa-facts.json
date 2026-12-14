@@ -1,0 +1,486 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 48.333,
+ "cuts": [
+  4.5,
+  8.44,
+  12.96,
+  16.78,
+  22.52,
+  26.94,
+  31.58,
+  34.64,
+  38.6,
+  42.04
+ ],
+ "numbers": [],
+ "labels": [],
+ "keyed": [
+  {
+   "at": 11.18,
+   "word": "panel",
+   "after": 11.13,
+   "what": "owner: the commission files in"
+  },
+  {
+   "at": 12.16,
+   "word": "cheating",
+   "after": 12.11,
+   "what": "owner: notebooks lowered: no trick found"
+  },
+  {
+   "at": 13.5,
+   "word": "scientist",
+   "after": 13.45,
+   "what": "pfungst: Pfungst walks in and faces Hans"
+  },
+  {
+   "at": 21.76,
+   "word": "person",
+   "after": 21.71,
+   "what": "nobody: the people in front shift"
+  },
+  {
+   "at": 23.38,
+   "word": "leaned",
+   "after": 23.33,
+   "what": "lean: the questioner tips forward"
+  },
+  {
+   "at": 24.06,
+   "word": "watch",
+   "after": 24.01,
+   "what": "lean: gaze line to the hoof"
+  },
+  {
+   "at": 26.08,
+   "word": "tapped",
+   "after": 26.03,
+   "what": "lean: the hoof starts tapping"
+  },
+  {
+   "at": 28.88,
+   "word": "lifted",
+   "after": 28.83,
+   "what": "lift: the head lifts a hair"
+  },
+  {
+   "at": 30.58,
+   "word": "stopped",
+   "after": 30.53,
+   "what": "lift: the hoof stops"
+  },
+  {
+   "at": 35.4,
+   "word": "hid",
+   "after": 35.35,
+   "what": "blinders: Hans strains to see"
+  },
+  {
+   "at": 37.24,
+   "word": "failed",
+   "after": 37.19,
+   "what": "blinders: the taps run on, red"
+  },
+  {
+   "at": 40.7,
+   "word": "reading",
+   "after": 40.65,
+   "what": "reading: the cue line runs to his eye"
+  },
+  {
+   "at": 46.68,
+   "word": "know",
+   "after": 46.63,
+   "what": "lab: the sealed envelope glows"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "panel",
+   "after": 11.13,
+   "what": "owner: the commission files in"
+  },
+  {
+   "word": "cheating",
+   "after": 12.11,
+   "what": "owner: notebooks lowered: no trick found"
+  },
+  {
+   "word": "scientist",
+   "after": 13.45,
+   "what": "pfungst: Pfungst walks in and faces Hans"
+  },
+  {
+   "word": "person",
+   "after": 21.71,
+   "what": "nobody: the people in front shift"
+  },
+  {
+   "word": "leaned",
+   "after": 23.33,
+   "what": "lean: the questioner tips forward"
+  },
+  {
+   "word": "watch",
+   "after": 24.01,
+   "what": "lean: gaze line to the hoof"
+  },
+  {
+   "word": "tapped",
+   "after": 26.03,
+   "what": "lean: the hoof starts tapping"
+  },
+  {
+   "word": "lifted",
+   "after": 28.83,
+   "what": "lift: the head lifts a hair"
+  },
+  {
+   "word": "stopped",
+   "after": 30.53,
+   "what": "lift: the hoof stops"
+  },
+  {
+   "word": "hid",
+   "after": 35.35,
+   "what": "blinders: Hans strains to see"
+  },
+  {
+   "word": "failed",
+   "after": 37.19,
+   "what": "blinders: the taps run on, red"
+  },
+  {
+   "word": "reading",
+   "after": 40.65,
+   "what": "reading: the cue line runs to his eye"
+  },
+  {
+   "word": "know",
+   "after": 46.63,
+   "what": "lab: the sealed envelope glows"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0,
+   "out": 2.66,
+   "text": "A horse kept getting the math right"
+  },
+  {
+   "in": 2.66,
+   "out": 4.46,
+   "text": "without knowing any math."
+  },
+  {
+   "in": 4.46,
+   "out": 6.18,
+   "text": "In Berlin, Clever Hans"
+  },
+  {
+   "in": 6.18,
+   "out": 8.4,
+   "text": "tapped out sums with his hoof."
+  },
+  {
+   "in": 8.4,
+   "out": 10.82,
+   "text": "Was his owner secretly signaling him?"
+  },
+  {
+   "in": 10.82,
+   "out": 12.92,
+   "text": "A panel found no cheating."
+  },
+  {
+   "in": 12.92,
+   "out": 15.3,
+   "text": "Then a scientist, Oskar Pfungst,"
+  },
+  {
+   "in": 15.3,
+   "out": 16.74,
+   "text": "tested Hans."
+  },
+  {
+   "in": 16.74,
+   "out": 18.76,
+   "text": "If nobody there knew the answer,"
+  },
+  {
+   "in": 18.76,
+   "out": 20.3,
+   "text": "Hans failed."
+  },
+  {
+   "in": 20.3,
+   "out": 22.48,
+   "text": "So the answer came from a person."
+  },
+  {
+   "in": 22.48,
+   "out": 23.78,
+   "text": "The questioner leaned in"
+  },
+  {
+   "in": 23.78,
+   "out": 26.9,
+   "text": "to watch the hoof, so Hans tapped."
+  },
+  {
+   "in": 26.9,
+   "out": 27.82,
+   "text": "At the right number,"
+  },
+  {
+   "in": 27.82,
+   "out": 29.88,
+   "text": "the questioner's head lifted slightly."
+  },
+  {
+   "in": 29.88,
+   "out": 31.54,
+   "text": "Hans stopped."
+  },
+  {
+   "in": 31.54,
+   "out": 33.06,
+   "text": "The questioners gave these cues"
+  },
+  {
+   "in": 33.06,
+   "out": 34.6,
+   "text": "without knowing it."
+  },
+  {
+   "in": 34.6,
+   "out": 36.96,
+   "text": "When blinders hid the questioner from him,"
+  },
+  {
+   "in": 36.96,
+   "out": 38.56,
+   "text": "Hans failed."
+  },
+  {
+   "in": 38.56,
+   "out": 40.34,
+   "text": "Hans wasn't doing math."
+  },
+  {
+   "in": 40.34,
+   "out": 42,
+   "text": "He was reading people."
+  },
+  {
+   "in": 42,
+   "out": 43.76,
+   "text": "Hans is part of why experiments"
+  },
+  {
+   "in": 43.76,
+   "out": 45.62,
+   "text": "are now run blind."
+  },
+  {
+   "in": 45.62,
+   "out": 48.22,
+   "text": "The tester doesn't know the answer."
+  }
+ ],
+ "sensitive": [],
+ "holds": [],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "berlin",
+   "family": "mechanism",
+   "window": [
+    4.5,
+    8.44
+   ]
+  },
+  {
+   "id": "owner",
+   "family": "mechanism",
+   "window": [
+    8.44,
+    12.96
+   ]
+  },
+  {
+   "id": "pfungst",
+   "family": "mechanism",
+   "window": [
+    12.96,
+    16.78
+   ]
+  },
+  {
+   "id": "nobody",
+   "family": "mechanism",
+   "window": [
+    16.78,
+    22.52
+   ]
+  },
+  {
+   "id": "lean",
+   "family": "mechanism",
+   "window": [
+    22.52,
+    26.94
+   ]
+  },
+  {
+   "id": "lift",
+   "family": "mechanism",
+   "window": [
+    26.94,
+    31.58
+   ]
+  },
+  {
+   "id": "cues",
+   "family": "mechanism",
+   "window": [
+    31.58,
+    34.64
+   ]
+  },
+  {
+   "id": "blinders",
+   "family": "mechanism",
+   "window": [
+    34.64,
+    38.6
+   ]
+  },
+  {
+   "id": "reading",
+   "family": "mechanism",
+   "window": [
+    38.6,
+    42.04
+   ]
+  },
+  {
+   "id": "lab",
+   "family": "mechanism",
+   "window": [
+    42.04,
+    48.32
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 4.5,
+   "frames": 15
+  },
+  {
+   "at": 8.44,
+   "frames": 15
+  },
+  {
+   "at": 12.96,
+   "frames": 15
+  },
+  {
+   "at": 16.78,
+   "frames": 15
+  },
+  {
+   "at": 22.52,
+   "frames": 15
+  },
+  {
+   "at": 26.94,
+   "frames": 15
+  },
+  {
+   "at": 31.58,
+   "frames": 15
+  },
+  {
+   "at": 34.64,
+   "frames": 15
+  },
+  {
+   "at": 38.6,
+   "frames": 15
+  },
+  {
+   "at": 42.04,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "berlin",
+   "chars": 19,
+   "max": 60
+  },
+  {
+   "scene": "owner",
+   "chars": 20,
+   "max": 60
+  },
+  {
+   "scene": "pfungst",
+   "chars": 17,
+   "max": 60
+  },
+  {
+   "scene": "nobody",
+   "chars": 23,
+   "max": 60
+  },
+  {
+   "scene": "lean",
+   "chars": 11,
+   "max": 60
+  },
+  {
+   "scene": "lift",
+   "chars": 14,
+   "max": 60
+  },
+  {
+   "scene": "cues",
+   "chars": 15,
+   "max": 60
+  },
+  {
+   "scene": "blinders",
+   "chars": 11,
+   "max": 60
+  },
+  {
+   "scene": "reading",
+   "chars": 21,
+   "max": 60
+  },
+  {
+   "scene": "lab",
+   "chars": 19,
+   "max": 60
+  }
+ ]
+}
