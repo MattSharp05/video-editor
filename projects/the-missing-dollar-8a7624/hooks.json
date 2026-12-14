@@ -76,5 +76,5 @@
   {"verbal": "H3", "visual": "V2", "fit": "'$30' flickering to '29' is the gap the question asks about.", "risk": "Abstract: no bills as objects, which the planner asked for."},
   {"verbal": "H3", "visual": "V3", "fit": "The receipt says $30, the total stops at $29: the gap is visible while it is asked.", "risk": "The picture states the riddle's numbers before the story that produces them."}
  ],
- "selected": {"verbal": null, "visual": null, "why": "", "judge": ""}
+ "selected": {"verbal": "H1", "visual": "V1", "why": "Kept the slot's mystery hook: it survives the facts (F01, F10; 'vanishes' is the riddle's apparent loss, flatly reversed by line 11 'No dollar vanished') and re-scores 11/12 (honesty 1: the claim stands until the payoff). With V1 the words and picture match: bills slide in on 'thirty dollars' and the $1 drains to an outline on 'vanishes', one change at a time. No alternative is clearly better. H2 opens on the wrong sum and forces a rewind, so the myth is heard first. H3's card puts $29 on screen before the story produces it (contiguity 1). V2 shows no bills as objects, and V3 shows $27 and $2 before they are said. Condition: the card 'WHERE DID $1 GO?' must be up from frame 0, because otherwise sound-off viewers see only money sliding.", "judge": "fresh judge subagent, 2026-12-14"}
 }
