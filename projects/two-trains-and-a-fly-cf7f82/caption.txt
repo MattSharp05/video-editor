@@ -1,0 +1,10 @@
+Two trains, one fly: how far does the fly travel before the trains meet?
+
+The trains start 100 km apart, each at 50 km/h. The fly zips between them at 75 km/h.
+
+Answer: 75 km. The gap closes at 100 km/h, so the trains meet in exactly 1 hour, and the fly flies that whole hour. Adding up every zig-zag works too: each leg is a fifth of the one before (60 km, then 12, then 2.4...), and the endless sum is also exactly 75 km. After the first leg the trains are 20 km apart, and they meet halfway. It's an idealised puzzle: the fly turns around instantly and never slows.
+
+Did you guess it? Tell us your first answer in the comments.
+
+Music: "Envision" by Kevin MacLeod (incompetech.com), CC BY 4.0
+Voice: AI (Qwen3-TTS)
