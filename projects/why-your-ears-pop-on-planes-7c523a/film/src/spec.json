@@ -17,18 +17,18 @@
   "The tube links it to",
   "the back of your nose.",
   "As the plane climbs,",
-  "the cabin air presses less.",
-  "So the air behind your eardrum swells,",
+  "the cabin air presses [less.|second]",
+  "So the [air] behind your eardrum swells,",
   "and slips down the tube.",
   "Coming down,",
-  "the cabin air presses harder,",
+  "the cabin air presses [harder,|second]",
   "pushing your eardrum in.",
   "But air doesn't always get",
   "back up the tube by itself.",
-  "So landing can hurt.",
+  "So landing can [hurt.|problem]",
   "A swallow or yawn can pull the tube open,",
-  "letting air in.",
-  "A cold can block the tube.",
+  "letting [air] in.",
+  "A cold can [block|problem] the tube.",
   "The pop is [air]",
   "moving through that tiny tube.",
   "On the way down,",
@@ -40,7 +40,7 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "The tiny tube",
+    "headline": "Your ears pop on planes.",
     "picture": "ear-hook"
    },
    "cues": [
@@ -73,8 +73,8 @@
      },
      {
       "text": "tube",
-      "x": 0.6,
-      "y": 0.7,
+      "x": 0.72,
+      "y": 0.62,
       "word": "tube",
       "at": 8.06
      }
@@ -185,7 +185,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Air can't get back up",
+    "headline": "Air may not get back up",
     "picture": "ear-stuck"
    },
    "from": {
@@ -209,7 +209,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Swallow or yawn: it opens",
+    "headline": "Swallow or yawn can open it",
     "picture": "ear-tip"
    },
    "from": {
@@ -218,9 +218,9 @@
    "cues": [
     {
      "id": "swallow",
-     "word": "open,",
+     "word": "pull",
      "what": "tube pulled open",
-     "at": 32.96
+     "at": 32.18
     },
     {
      "id": "in",

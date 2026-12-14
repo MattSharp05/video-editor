@@ -44,12 +44,12 @@ const SkySet: React.FC<{t: number; sea: number; puffs?: number; dir?: number}> =
 const Land: React.FC<PictureProps> = (pp) => {
   clearSky();
   const t = pp.t + 3, k = smooth(pp.p * 1.4);
-  const at = pxAtZ(540, 960 + 16 * pp.t, 3.6);
+  const at = pxAtZ(540, 900 + 45 * pp.t, 3.6); // visibly descending
   return (
     <group>
       <SkySet t={t} sea={0.12 + 0.1 * smooth(pp.p)} dir={-1} />
       <AirMotes center={[at[0], at[1] + 0.1, at[2] - 0.4]} size={[3.4, 4.6, 2.4]} n={220} t={t} thin={1 - k} px={0.11} />
-      <Plane t={t} at={at} s={0.66} pitch={-0.12} />
+      <Plane t={t} at={at} s={0.66} pitch={-0.3} />
     </group>
   );
 };
@@ -91,7 +91,7 @@ const Hook: React.FC<PictureProps> = (pp) => {
   clearEar();
   // frame0.alive (qa, v1 measured Δ 0.56 at frame 6): the drift eases OUT (fastest at frame 0) and the whole ear set
   // glides toward the lens from frame 0 (the camera push eases in, so alone it barely moves in the first frames).
-  const x = Math.min(1, pp.t / Math.max(1.5, durS(pp))), drift = 0.15 + 0.85 * (1 - (1 - x) * (1 - x));
+  const x = Math.min(1, pp.t / 2.2), drift = 1 - (1 - x) * (1 - x); // visibly drifting toward the tube mouth from 0 s
   return (
     <group position={[0, 0, GLIDE * pp.t]}>
       <Ear t={pp.t + 1.5} s={{bulge: 0, ear: 1, out: 0.6, drift, glow: on(pp, 'glow', 0.3, 0.45), open: 0.12}} />
@@ -131,8 +131,8 @@ const Stuck: React.FC<PictureProps> = (pp) => {
 const Open: React.FC<PictureProps> = (pp) => {
   clearEar();
   const o = since(pp, 'swallow', 0.5), i = since(pp, 'in', 0.8);
-  const open = after(-0.1, 0.35, o), k = after(-0.2, 1.4, i);
-  return <Ear t={pp.t + 5} s={{ear: 0.6 + 0.4 * k, out: 1 - 0.3 * k, push: 1 - k, bulge: 0.9 * (1 - k), strain: 0.85 * (1 - k),
+  const open = after(-0.1, 0.5, o), k = after(-0.2, 1.4, i);
+  return <Ear t={pp.t + 5} s={{ear: 0.6 + 0.4 * k, out: 1 - 0.3 * k, push: 1 - k, bulge: 0.9 * (1 - k), strain: 0.85 * (1 - k) * (1 - 0.8 * open),
     open, flow: -1, flowO: after(-0.4, 0.4, i) * (1 - after(1.6, 0.6, i)), knock: 1 - open}} />;
 };
 // cold: on "block" the tube's walls swell shut (red) and the air from below can't get through.

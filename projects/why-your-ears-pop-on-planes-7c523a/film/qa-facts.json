@@ -90,9 +90,9 @@
    "what": "stuck: strain throbs on the eardrum"
   },
   {
-   "at": 32.96,
-   "word": "open,",
-   "after": 32.91,
+   "at": 32.18,
+   "word": "pull",
+   "after": 32.13,
    "what": "open: tube pulled open"
   },
   {
@@ -178,8 +178,8 @@
    "what": "stuck: strain throbs on the eardrum"
   },
   {
-   "word": "open,",
-   "after": 32.91,
+   "word": "pull",
+   "after": 32.13,
    "what": "open: tube pulled open"
   },
   {
@@ -447,7 +447,7 @@
  "text": [
   {
    "scene": "hook",
-   "chars": 13,
+   "chars": 24,
    "max": 60
   },
   {
@@ -472,12 +472,12 @@
   },
   {
    "scene": "stuck",
-   "chars": 21,
+   "chars": 23,
    "max": 60
   },
   {
    "scene": "open",
-   "chars": 25,
+   "chars": 27,
    "max": 60
   },
   {

@@ -16,6 +16,7 @@ import {Ctx} from './families/parts';
 import {wipeClip, WipeBar} from './kit/wipe';
 import {layersAt} from './kit/cut';
 import {Captions} from './kit/captions';
+const norm1 = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
 import {Finish} from './kit/finish';
 
 const W = words as Word[];
@@ -44,7 +45,8 @@ export const Film: React.FC<FilmProps> = ({spec, captions = true, qaHide = null}
     <AbsoluteFill style={{background: color.ink}}>
       {qaHide && <style>{`.qa-${qaHide}, .qa-${qaHide} * { visibility: hidden !important; }`}</style>}
       <Finish fr={fr} bloom={style.finish.bloom}>{layers}</Finish>
-      {captions && <Captions t={fr / spec.fps} words={W} lines={spec.captions} />}
+      {captions && <Captions t={fr / spec.fps} words={W} lines={spec.captions}
+        hideFirst={norm1(spec.captions[0]) === norm1(String((spec.scenes[0].props as {headline?: string}).headline ?? ''))} />}
     </AbsoluteFill>
   );
 };

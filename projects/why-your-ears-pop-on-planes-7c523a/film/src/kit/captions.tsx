@@ -8,7 +8,9 @@ import {alpha, color, font, layout, space, type, weight, type ColorRole} from '.
 import {captionSpans, type Word} from '../spec/words';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = ({t, words, lines}) => {
+// `hideFirst`: the hook card already shows line 1 word for word, so its caption stays off (frame-0 rule: one line of
+// text at frame 0; visual review 2026-12-14, why-your-ears-pop-on-planes).
+export const Captions: React.FC<{t: number; words: Word[]; lines: string[]; hideFirst?: boolean}> = ({t, words, lines, hideFirst = false}) => {
   const chunks = useMemo(() => {
     const {spans} = captionSpans(words, lines);
     return spans.map(([a, b], j) => {
@@ -24,7 +26,7 @@ export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = (
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: layout.captionTop + layout.captionHeight + space(10),
         background: `linear-gradient(${alpha(color.ink, 0.72)}, ${alpha(color.ink, 0.45)} 70%, ${alpha(color.ink, 0)})`}} />
   );
-  if (idx < 0) return scrim;
+  if (idx < 0 || (idx === 0 && hideFirst)) return scrim;
   const c = chunks[idx], next = chunks[idx + 1];
   const outAt = next ? next.ws[0].s - 0.12 : c.ws[c.ws.length - 1].e + 0.9;
   const o = Math.min(interpolate(t, [c.ws[0].s - 0.12, c.ws[0].s], [0, 1], clamp), interpolate(t, [outAt - 0.1, outAt], [1, 0], clamp));

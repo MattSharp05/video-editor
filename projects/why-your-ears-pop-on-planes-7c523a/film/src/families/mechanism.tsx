@@ -2,7 +2,7 @@
 // (src/pictures, registered by id); the family keeps the headline, the labels (each on its word, in stage fractions),
 // the source line, the camera and the timing.
 import React from 'react';
-import {motion} from '../brand/tokens';
+import {alpha, color, motion, space} from '../brand/tokens';
 import type {PropsOf} from '../spec/schema';
 import {PICTURES} from '../pictures';
 import {Headline, Source, T, ramp, stage, textIn, useScene} from './parts';
@@ -26,7 +26,9 @@ export const Mechanism: React.FC = () => {
         return lk < 0 ? null : (
           <div key={i} style={{position: 'absolute', left: stage.left + stage.width * (l.x ?? 0.5), top: stage.top + stage.height * (l.y ?? 0.85),
             transform: `translate(-50%, -50%) translateY(${(1 - ramp(lk, motion.fast)) * 12}px)`, opacity: ramp(lk, motion.fast), whiteSpace: 'nowrap'}}>
-            <T size="label" role="paper" face="body">{l.text}</T>
+            <div style={{background: alpha(color.ink, 0.72), padding: `${space(1)}px ${space(2)}px`, borderRadius: space(2)}}>{/* plate: the bare 36 px label was the one hard spot at phone size (visual review 2026-12-14) */}
+              <T size="body" role="paper" face="body">{l.text}</T>
+            </div>
           </div>
         );
       })}

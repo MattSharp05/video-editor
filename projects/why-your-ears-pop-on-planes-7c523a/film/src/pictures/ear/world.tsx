@@ -476,7 +476,7 @@ const TUBE = new THREE.CatmullRomCurve3(ANAT.tube.map(([x, y]) => new THREE.Vect
 const tubeNormal = (u: number) => { const t = TUBE.getTangentAt(u); return new THREE.Vector3(-t.y, t.x, 0).normalize(); };
 /** The Eustachian tube's soft walls: two lips that meet (closed, `open` 0) or part (open 1) to show a lumen. */
 export const TubeWalls: React.FC<{open: number; strain?: number; glow?: number; swollen?: number}> = ({open, strain = 0, glow = 0, swollen = 0}) => {
-  const hw = 34 * UPX, sw = Math.round(swollen * 30) / 30, r = 0.55 * hw * (1 + 0.35 * sw);
+  const hw = 34 * UPX, sw = Math.round(swollen * 30) / 30, r = 0.55 * hw * (1 + 0.9 * sw); // swollen walls close the tube, readable at phone size
   const q = Math.round(open * 60) / 60;
   const geos = useMemo(() => [1, -1].map((side) => {
     const pts: THREE.Vector3[] = [];
@@ -491,7 +491,8 @@ export const TubeWalls: React.FC<{open: number; strain?: number; glow?: number; 
   const m = useMemo(() => new THREE.MeshStandardMaterial({color: mix(color.muted, color.problem, 0.35), roughness: 0.4, metalness: 0, emissive: C(color.problem), emissiveIntensity: 0}), []);
   // the tube as the lead: a warm-white glow along its walls (a light, not the amber air)
   const lit = C(color.problem).lerp(C(color.paper), clamp01(glow / Math.max(1e-3, glow + strain + swollen)));
-  m.emissive.copy(lit); m.emissiveIntensity = 0.25 * Math.max(strain, swollen) + 0.55 * glow;
+  m.color.copy(mix(color.muted, color.problem, 0.35 + 0.55 * swollen));
+  m.emissive.copy(lit); m.emissiveIntensity = 0.25 * strain + 0.8 * swollen + 0.55 * glow;
   return (
     <group>
       {geos.map((g, i) => <mesh key={i} geometry={g} material={m} />)}

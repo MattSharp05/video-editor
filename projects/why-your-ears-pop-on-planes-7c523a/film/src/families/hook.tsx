@@ -32,7 +32,7 @@ export const Hook: React.FC = () => {
     <>
       <Backdrop flat={flat} three={three} />
       {pr.kicker && <div style={{position: 'absolute', top: KICKER_TOP, left: stage.left, opacity: ramp(k)}}><T size="label" role="muted" face="body">{pr.kicker}</T></div>}
-      <Headline text={pr.headline} highlight={pr.highlight} k={k} fps={s.fps} size="h1" top={headlineTop(Boolean(pr.kicker))} />
+      <Headline text={pr.headline} highlight={pr.highlight} k={k} fps={s.fps} size={pr.headline.length > 16 ? "h2" : "h1"} top={headlineTop(Boolean(pr.kicker))} />{/* a long card (the spoken line) at h2 so it stays one line at frame 0 */}
       {n && nk >= 0 && (
         <div style={{position: 'absolute', top: stage.top + stage.height * 0.3, left: stage.left, right: 1080 - stage.right, textAlign: 'center',
           transform: `scale(${interpolate(pop(nk, s.fps), [0, 1], [0.6, 1])})`, opacity: ramp(nk, motion.fast)}}>

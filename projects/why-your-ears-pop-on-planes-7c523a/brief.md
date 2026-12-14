@@ -85,3 +85,21 @@ None yet.
   (only 10, 13, 16-17, 36, 40-43 reach 6+). The ear scenes are a slow push with particle air; low against the
   accepted bars (11-24).
 - Not run: quarter-scale preview, mute test, determinism, a fresh visual score (the coordinator's judge).
+- Fix pass 2 (full re-render v3), from the fresh visual score 9/14 (`film/visual-score.json`: frame0 1, contrast 1,
+  highlight 1, script 1, facts 1). Timing, words.json, voice and mix unchanged.
+  - facts: cards hedged: stuck "Air may not get back up" (F11), open "Swallow or yawn can open it" (F07).
+  - frame0: the hook card is now the spoken line, "Your ears pop on planes." (h2 so it stays one line; `families/hook.tsx`
+    picks h2 for a card over 16 characters), and line 1's caption stays off while the card shows the same words
+    (`kit/captions.tsx` `hideFirst`, set in `Film.tsx` when caption 1 = the hook headline): one line of text at frame 0.
+    The amber air drifts toward the tube mouth at full speed from 0 s (ease-out over 2.2 s, was 0.15 at frame 0).
+  - script: open scene: the tube starts opening on "pull" (32.18 s, was "open," 32.96) and its red strain drains as it
+    opens; amber air flows up from "letting". Cold scene: swollen walls 1.9x thicker (were 1.35x) and saturated red
+    (`TubeWalls` colour + emissive by `swollen`), closing the tube. Swell scene unchanged (air already in the tube
+    from "slips" 17.92 s; the 16.2 s still is before the word).
+  - contrast: "air pocket"/"tube" labels at body size (48 px) on an ink plate (`families/mechanism.tsx`); "tube" moved
+    onto the tube (x 0.72, y 0.62).
+  - highlight: caption accents with one meaning per colour: amber = air ("air" in parts, swell, open, payoff), blue =
+    cabin air ("less.", "harder,"), red = strain/blockage ("hurt.", "block"). The cards stay unaccented (mechanism has no
+    highlight prop; amber on "open"/"block" would break amber = air).
+  - signoff: the plane descends (900 + 45 px/s, was 16) nose-down (pitch -0.3, was -0.12).
+  - Not done: the empty bottom third of the ear scenes (reframing needs layout/camera work, no time).
