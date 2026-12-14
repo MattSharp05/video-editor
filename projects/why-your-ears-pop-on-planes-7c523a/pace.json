@@ -1,0 +1,127 @@
+{
+  "target_s": 40,
+  "structure": "before-mechanism-after",
+  "avatar": false,
+  "explainer": true,
+  "lines": [
+    {
+      "id": "1",
+      "text": "Your ears pop on planes. A tiny tube is doing it.",
+      "caption": "Your ears pop on planes. A tiny tube is doing it.",
+      "ideas": 1,
+      "role": "hook",
+      "claims": [
+        "F04",
+        "F09"
+      ],
+      "card": "THE TINY TUBE BEHIND THE POP"
+    },
+    {
+      "id": "2",
+      "text": "Behind your eardrum is air. The tube links it to the back of your nose.",
+      "caption": "Behind your eardrum is air. The tube links it to the back of your nose.",
+      "ideas": 2,
+      "role": "parts",
+      "claims": [
+        "F04"
+      ]
+    },
+    {
+      "id": "3",
+      "text": "As the plane climbs, the cabin air presses less.",
+      "caption": "As the plane climbs, the cabin air presses less.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F01",
+        "F03"
+      ],
+      "card": "LESS AIR PRESSURE",
+      "link": "L1"
+    },
+    {
+      "id": "4",
+      "text": "So that air swells and slips out down the tube. You may feel a pop.",
+      "caption": "So that air swells and slips out down the tube. You may feel a pop.",
+      "ideas": 2,
+      "role": "mechanism",
+      "claims": [
+        "F08",
+        "F09"
+      ],
+      "link": "L2"
+    },
+    {
+      "id": "5",
+      "text": "Coming down, the cabin air presses harder and pushes your eardrum in.",
+      "caption": "Coming down, the cabin air presses harder and pushes your eardrum in.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F10"
+      ],
+      "link": "L3"
+    },
+    {
+      "id": "6",
+      "text": "But air doesn't always get back in by itself. So landing can hurt.",
+      "caption": "But air doesn't always get back in by itself. So landing can hurt.",
+      "ideas": 2,
+      "role": "mechanism",
+      "claims": [
+        "F11",
+        "F13"
+      ],
+      "link": "L4"
+    },
+    {
+      "id": "7",
+      "text": "A swallow or a yawn can pull the tube open. Air gets back in.",
+      "caption": "A swallow or a yawn can pull the tube open. Air gets back in.",
+      "ideas": 1,
+      "role": "mechanism",
+      "claims": [
+        "F07",
+        "F15"
+      ],
+      "link": "L5"
+    },
+    {
+      "id": "8",
+      "text": "Up or down, the pop is air moving through that tiny tube.",
+      "caption": "Up or down, the pop is air moving through that tiny tube.",
+      "ideas": 1,
+      "role": "payoff",
+      "claims": [
+        "F09",
+        "F14"
+      ],
+      "card": "AIR THROUGH A TINY TUBE"
+    },
+    {
+      "id": "9",
+      "text": "On the way down, swallow or yawn often, and stay awake.",
+      "caption": "On the way down, swallow or yawn often, and stay awake.",
+      "ideas": 1,
+      "role": "signoff",
+      "claims": [
+        "F15",
+        "F16"
+      ],
+      "card": "SWALLOW OR YAWN ON DESCENT"
+    }
+  ],
+  "loops": [
+    {
+      "kind": "big",
+      "opens": "1",
+      "closes": "8"
+    },
+    {
+      "kind": "mid",
+      "opens": "6",
+      "closes": "7",
+      "question": "If air won't get back in by itself, how does it get in?"
+    }
+  ]
+}

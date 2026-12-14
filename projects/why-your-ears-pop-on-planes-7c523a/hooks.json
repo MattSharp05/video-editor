@@ -1,0 +1,152 @@
+{
+  "set": "explainer",
+  "slot_hook": "Your ears pop on planes. A tiny tube is doing it.",
+  "slot_hook_note": "H1 keeps the slot's everyday-explained hook word for word. It survives the facts: 'a tiny channel called the Eustachian tube' (F04) and the popping felt as air escapes from the tube (F09); paid off by line 8.",
+  "verbal": [
+    {
+      "id": "H1",
+      "technique": "everyday-explained",
+      "spoken": "Your ears pop on planes. A tiny tube is doing it.",
+      "card": "THE TINY TUBE BEHIND THE POP",
+      "facts": [
+        "The air space behind the eardrum is connected to the back of the nose by a tiny tube (F04)",
+        "You may feel a pop as air escapes along the tube (F09)"
+      ],
+      "promise": "Up or down, the pop is air moving through that tiny tube.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 2,
+        "contiguity": 2
+      }
+    },
+    {
+      "id": "H2",
+      "technique": "hidden-mechanism",
+      "spoken": "Your ear pop on a plane is air slipping through a hidden tube.",
+      "card": "AIR SLIPS THROUGH A HIDDEN TUBE",
+      "facts": [
+        "As the plane climbs, the air behind your eardrum expands and slips out through the tube (F08)",
+        "You may feel a pop as air escapes along the tube (F09)"
+      ],
+      "promise": "Up or down, the pop is air moving through that tiny tube.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 1,
+        "honesty": 2,
+        "sound_off": 2,
+        "contiguity": 2
+      },
+      "note": "Gives the answer in the hook, so the payoff (line 8) only restates it: promise 1."
+    },
+    {
+      "id": "H3",
+      "technique": "counter-intuitive",
+      "spoken": "Your ears clear easily on the way up. Coming down, they can hurt.",
+      "card": "UP: EASY. DOWN: CAN HURT.",
+      "facts": [
+        "On the way up, air gets out easily through the tube (F09)",
+        "On the way down, the tube doesn't always let air back in by itself (F11)",
+        "Ear pain usually happens as the plane comes down to land (F13)"
+      ],
+      "promise": "But air doesn't always get back in by itself. So landing can hurt.",
+      "scores": {
+        "specificity": 2,
+        "grounding": 2,
+        "promise": 2,
+        "honesty": 2,
+        "sound_off": 1,
+        "contiguity": 1
+      },
+      "note": "Its question (why does landing hurt?) is answered by line 6, a mechanism line, before the payoff; 'clear easily' is F09's 'escape easily'. The card needs the ear on screen to mean anything; with V1 the words are about up/down while the picture is the ear."
+    }
+  ],
+  "visual": [
+    {
+      "id": "V1",
+      "approach": "familiar-seen-differently",
+      "frame0": "Dark luminous-3d void: a stylised glowing ear cross-section filling the lead band (y 560-1450): ear canal from the right, the eardrum a thin lit membrane, the small air pocket behind it, and the tiny tube running down-left to a soft outline of the back of the nose. Accent air particles inside the pocket.",
+      "moves": "The particles already drift toward the tube's mouth and the tube glows along its length on 'tiny tube'; camera on its slow 1.05-1.10 push. Nothing else moves.",
+      "card_place": "upper third (y 520-700), left, clear of the caption band"
+    },
+    {
+      "id": "V2",
+      "approach": "dramatic-zoom",
+      "frame0": "Already mid-push from a small glowing plane climbing through dark cloud layers toward a passenger's head silhouette at a window, which turns semi-transparent to reveal the lit ear and tube.",
+      "moves": "The push settles on the ear and tube by about 1.5 s; particles begin to stream down the tube as it settles.",
+      "card_place": "upper third, appears with the settle"
+    },
+    {
+      "id": "V3",
+      "approach": "extreme-close-up",
+      "frame0": "Macro inside the tube: a narrow glowing passage, accent particles squeezing through its closed slit toward camera.",
+      "moves": "A pulse ring as a burst of particles gets through; pulls back to the whole ear by about 2.5 s.",
+      "card_place": "upper third, centred"
+    }
+  ],
+  "matrix": [
+    {
+      "verbal": "H1",
+      "visual": "V1",
+      "fit": "'A tiny tube' is said while that exact tube glows and the air drifts toward it: words and picture on one thing.",
+      "risk": "A cross-section reads as anatomy class; it must be clean, stylised and moving at frame 0."
+    },
+    {
+      "verbal": "H1",
+      "visual": "V2",
+      "fit": "'On planes' gets its plane, then the push lands on the tube for 'tiny tube'.",
+      "risk": "Two places in 3 s: the plane and head take the first second, so the tube arrives late and frame 0 has more than one change."
+    },
+    {
+      "verbal": "H1",
+      "visual": "V3",
+      "fit": "Particles squeezing through the tube is the pop, in close-up.",
+      "risk": "Unreadable macro at frame 0: no ear, no plane, until the pull-back."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V1",
+      "fit": "The air slipping into the tube is exactly what the words say.",
+      "risk": "Words and picture both give the answer in the first second; little gap left."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V2",
+      "fit": "Plane, then hidden tube revealed through the head: 'hidden' is shown.",
+      "risk": "The reveal is the hook; the rest of the film starts from an answer."
+    },
+    {
+      "verbal": "H2",
+      "visual": "V3",
+      "fit": "Macro of air slipping through: same thing, same moment.",
+      "risk": "Nobody knows it's an ear until the pull-back."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V1",
+      "fit": "The tube on screen gives 'clear' and 'hurt' a place.",
+      "risk": "'Up' and 'down' are said with no plane on screen."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V2",
+      "fit": "The climbing plane gives 'on the way up' its picture, then the ear.",
+      "risk": "The up/down contrast can't be seen in 3 s; the card carries it alone."
+    },
+    {
+      "verbal": "H3",
+      "visual": "V3",
+      "fit": "Air squeezing out of a narrow passage reads as 'clear'.",
+      "risk": "Shows one direction only; 'coming down' has no picture."
+    }
+  ],
+  "selected": {
+    "verbal": "H1",
+    "visual": "V1",
+    "why": "PROVISIONAL (writer's ranking, not the judge's): the slot's hook survives the facts and the tube it names is on screen and lit as it is said. To be replaced by the fresh judge's pick.",
+    "judge": "pending: fresh agent"
+  }
+}

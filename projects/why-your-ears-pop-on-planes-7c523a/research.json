@@ -1,120 +1,353 @@
 {
-  "topic": "Why your ears pop on planes",
-  "researched": "researcher subagent, 2026-12-14 (fact-check pass pending)",
-  "questions": [
-    {"id": "Q1", "question": "What cabin pressure / cabin altitude do airliners keep in cruise, and how much lower is it than at the ground?", "answer": ["F01", "F02", "F03"]},
-    {"id": "Q2", "question": "What is the Eustachian tube: what it connects, adult length, normally closed, opens when swallowing/yawning, which muscle opens it?", "answer": ["F04", "F05", "F06", "F07"]},
-    {"id": "Q3", "question": "On climb: what happens to middle-ear air and the eardrum, and how does it equalise?", "answer": ["F08", "F09"]},
-    {"id": "Q4", "question": "On descent: what happens to the eardrum, why is the tube harder to open, and is pain more common on descent?", "answer": ["F10", "F11", "F12", "F13"]},
-    {"id": "Q5", "question": "What is the 'pop'?", "answer": ["F09", "F14"]},
-    {"id": "Q6", "question": "What do reputable bodies advise (swallow, yawn, gum, Valsalva, stay awake on descent) and what are the caveats (colds, see a doctor)?", "answer": ["F14", "F15", "F16", "F17", "F18"]}
-  ],
-  "claims": [
-    {"id": "F01", "claim": "US rules say a passenger plane's cabin must feel no higher than 8,000 feet up in normal flight.",
-     "quote": "pressurized cabins and compartments to be occupied must be equipped to provide a cabin pressure altitude of not more than 8,000 feet under normal operating conditions.",
-     "source": "14 CFR § 25.841 Pressurized cabins (US Federal Aviation Regulations), via Cornell LII, https://www.law.cornell.edu/cfr/text/14/25.841",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "a US certification limit (maximum), not what every flight holds; Europe's rule is the same per F03's source", "verification": "primary"},
-    {"id": "F02", "claim": "Airline cabins are usually kept at a pressure like being about 6,000 to 8,000 feet up a mountain.",
-     "quote": "Cabin pressures are typically maintained at an equivalent of 1,830–2,440 m (approximately 6,000–8,000 ft) above sea level",
-     "source": "CDC Yellow Book, 'Air Travel', https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "medium",
-     "caveat": "cdc.gov blocked direct download; quote returned by the web-fetch tool, re-open the page to confirm wording", "verification": "primary"},
-    {"id": "F03", "claim": "At 8,000 feet the air pressure is about 75 kPa, compared with about 101 kPa at sea level: roughly a quarter less.",
-     "quote": "While the barometric pressure at sea level is 760 mmHg (101 kPa), which corresponds to a P aO 2 of 96–98 mmHg (13 kPa), the barometric pressure at 8000 ft is about 565 mmHg (75 kPa)",
-     "source": "Ergan B, Akgun M, Pacilli AMG, Nava S. 'Should I stay or should I go? COPD and air travel', Eur Respir Rev 2018, doi:10.1183/16000617.0030-2018, https://europepmc.org/article/PMC/PMC9489124",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "'roughly a quarter less' is our arithmetic (75/101 ≈ 0.74), not in the quote; the same paper says most cabins sit at 5000–8000 ft", "verification": "primary"},
-    {"id": "F04", "claim": "A tiny tube, the Eustachian tube, connects the air space behind your eardrum to the back of your nose.",
-     "quote": "The small space in the middle ear behind the eardrum is normally filled with air. This air space is connected to the back of the nose by a tiny channel called the Eustachian tube.",
-     "source": "Patient.info, 'Ears and flying' (reviewed by NHS GPs), https://patient.info/ears-and-flying",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "none", "verification": "primary"},
-    {"id": "F05", "claim": "In adults the Eustachian tube is about 36 mm long (31 to 40 mm).",
-     "quote": "The ET in adults has a total length of 31-40 mm, with an average of 36 mm.",
-     "source": "Goulioumis A, Gkorpa M, Athanasopoulos M, et al. 'The Eustachian Tube Dysfunction in Children: Anatomical Considerations and Current Trends in Invasive Therapeutic Approaches', Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "an average; a review citing anatomy studies. AAO-HNS describes the width as 'about the width of a pencil lead' (F15 source)", "verification": "primary"},
-    {"id": "F06", "claim": "The Eustachian tube stays closed most of the time.",
-     "quote": "The ET prevents pathogens from ascending to the ear by remaining mostly closed",
-     "source": "Goulioumis A et al., Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "none", "verification": "primary"},
-    {"id": "F07", "claim": "When you swallow or yawn, a small muscle (the tensor veli palatini) pulls the tube open for about half a second.",
-     "quote": "Every time the TVP muscle contracts during swallowing and yawning, the eustachian tube opens for approximately 500 ms, letting a bolus of air enter or exit.",
-     "source": "Goulioumis A et al., Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "Na et al. 2026 (J Audiol Otol, doi:10.7874/jao.2026.00262) gives 200 to 600 ms and 'every 1 to 2 minutes'; not every swallow opens it", "verification": "primary"},
-    {"id": "F08", "claim": "As the plane climbs, the air behind your eardrum expands and slips out through the tube to the back of your nose.",
-     "quote": "During ascent to altitude, the gas in the middle ear cavity expands and escapes along the eustachian tube into the nasopharynx, equalizing the pressure across the tympanic membrane.",
-     "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', in Keystone JS et al. (eds) Travel Medicine, 2nd ed., Elsevier 2008, pp. 447–461, doi:10.1016/B978-0-323-03453-1.10046-X, https://europepmc.org/article/PMC/PMC7152217",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "a textbook chapter by aviation-medicine authors, not a study", "verification": "primary"},
-    {"id": "F09", "claim": "The tube works like a one-way valve: air gets out easily on the way up, and you may feel a pop as it escapes.",
-     "quote": "The pharyngeal portion of the eustachian tube acts as a one-way valve, thus allowing expanding air to escape easily to the atmosphere. This can be sometimes felt as a ‘popping’ sensation as air escapes from the tube during ascent.",
-     "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', Travel Medicine, Elsevier 2008, https://europepmc.org/article/PMC/PMC7152217",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "'one-way valve' is the authors' simplification; Goulioumis 2022 notes a pressure difference can passively open the tube either way", "verification": "primary"},
-    {"id": "F10", "claim": "On the way down, cabin pressure rises and pushes your eardrum inward, which can hurt; air has to travel up the tube to fix it.",
-     "quote": "Air pressure is highest nearer the ground. So as a plane descends, the air pressure becomes higher. This pushes the eardrum inwards which can be painful. To relieve this, the pressure in the middle ear has to rise quickly too. Air needs to travel up the Eustachian tube into the middle ear to equalise the pressure.",
-     "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "none", "verification": "primary"},
-    {"id": "F11", "claim": "On the way down, the tube's one-way valve can stop air from flowing back in by itself, so you get fullness, muffled hearing and pain.",
-     "quote": "In some individuals, the one-way valve mechanism of the eustachian tube can prevent passive flow of air back into the middle ear cavity. This causes a relative increase of pressure on the outside of the tympanic membrane, pushing it into the middle ear cavity and causing a sensation of fullness, a decrease in hearing acuity and eventually pain.",
-     "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', Travel Medicine, Elsevier 2008, https://europepmc.org/article/PMC/PMC7152217",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "'in some individuals'; don't say it happens to everyone", "verification": "primary"},
-    {"id": "F12", "claim": "If the pressure difference gets big enough, the tube can 'lock' shut and even a nose-pinch blow won't open it.",
-     "quote": "At a pressure differential of >90 mmHg (12 kPa), however, the Eustachian tube will ‘lock’ closed, preventing a successful Valsalva",
-     "source": "Savioli G, Alfano C, Zanza C, et al. 'Dysbarism: An Overview of an Unusual Medical Emergency', Medicina (Kaunas) 2022, doi:10.3390/medicina58010104, https://europepmc.org/article/PMC/PMC8778177",
-     "source_type": "academic", "accessed": "2026-12-14", "confidence": "medium",
-     "caveat": "stated in a diving (descent underwater) context, not air travel; the 90 mmHg threshold is far beyond a normal cabin descent. Use only as 'waiting too long makes it harder', or not at all", "verification": "primary"},
-    {"id": "F13", "claim": "Ear pain from flying usually happens as the plane comes down to land, and usually goes away soon after landing.",
-     "quote": "This happens as the plane descends to land. The pain may get worse the lower the plane gets and can be quite severe on landing. The pain usually goes away soon after landing.",
-     "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "a patient leaflet, not incidence data; CDC Yellow Book also places barotrauma 'during descent, when cabin pressure quickly rises'", "verification": "primary"},
-    {"id": "F14", "claim": "Pinch your nose, close your mouth and breathe out gently: you may feel your ears pop as air is pushed in behind the eardrum.",
-     "quote": "Try doing the following: take a breath in. Then, try to breathe out gently with your mouth closed and whilst pinching your nostrils shut (the Valsalva manoeuvre). In this way, no air is blown out but you are gently pushing air into the Eustachian tube. If you do this you may feel your ears go 'pop' as air is pushed into the middle ear.",
-     "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "say 'gently': MSD Manuals warns blowing too hard can harm the ear", "verification": "primary"},
-    {"id": "F15", "claim": "Swallowing is the simplest way to clear your ears; yawning, chewing gum or sucking a hard candy help too, especially before take-off and during descent.",
-     "quote": "The simplest way to help clear your ears—particularly when flying—is to swallow. Yawning, chewing gum, or sucking on hard candy can help, especially just before take-off and during descent.",
-     "source": "American Academy of Otolaryngology–Head and Neck Surgery Foundation, 'Ears and Altitude (Barotrauma)', reproduced with permission by UTHealth Houston ORL, https://med.uth.edu/orl/2020/01/09/ears-and-altitude/",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "AAO-HNS text read on a licensed reproduction (enthealth.org original not reachable)", "verification": "primary"},
-    {"id": "F16", "claim": "Don't sleep while the plane is coming down: you swallow less when asleep.",
-     "quote": "You and your children should avoid sleeping during descent because swallowing may not occur often enough to keep up with changes in air pressure.",
-     "source": "AAO-HNS Foundation, 'Ears and Altitude (Barotrauma)', via UTHealth Houston ORL, https://med.uth.edu/orl/2020/01/09/ears-and-altitude/",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "Patient.info gives the same advice ('Stay awake when the plane is descending to land')", "verification": "primary"},
-    {"id": "F17", "claim": "A cold or allergies can block the tube, so flying with a stuffy nose makes ear pain more likely.",
-     "quote": "If the eustachian tube is partly or completely blocked because of scarring, a tumor, an infection, the common cold, or an allergy, air cannot move in and out of the middle ear. The resulting pressure difference causes pain and often hearing loss",
-     "source": "MSD Manual Consumer Version, 'Barotrauma of the Ear', https://www.msdmanuals.com/home/ear-nose-and-throat-disorders/middle-ear-disorders/barotrauma-of-the-ear",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "none", "verification": "primary"},
-    {"id": "F18", "claim": "If ear pain or muffled hearing doesn't clear within a few days, see a doctor.",
-     "quote": "You should see a doctor if your ear pain or dulled hearing does not clear within a few days.",
-     "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
-     "source_type": "other", "accessed": "2026-12-14", "confidence": "high",
-     "caveat": "AAO-HNS: 'if you are experiencing persistent pain in your ears, seek the help of an ENT'", "verification": "primary"}
-  ],
-  "misconceptions": [
-    {"belief": "Plane cabins are pressurised to sea level.", "where_seen": "common assumption", "verdict": "false: cabins sit at up to 8,000 ft equivalent (F01, F02, F03)"},
-    {"belief": "The 'pop' is your eardrum popping or bursting.", "where_seen": "common phrasing", "verdict": "false: the pop is air moving through the Eustachian tube (F09, F14); the eardrum is not damaged by a normal pop"},
-    {"belief": "Ears hurt most on take-off.", "where_seen": "common assumption", "verdict": "mostly false: pain is typical on descent (F10, F11, F13); on climb air escapes easily (F09)"},
-    {"belief": "Sleeping through landing avoids the discomfort.", "where_seen": "common traveller habit", "verdict": "false: advice is to stay awake on descent so you keep swallowing (F16)"},
-    {"belief": "Blow as hard as you can with your nose pinched.", "where_seen": "common advice", "verdict": "false: sources say blow gently (F14, F15 source); MSD warns hard blowing can tear the eardrum"}
-  ],
-  "excluded": [
-    {"item": "The pop is the eardrum 'snapping back' into place", "reason": "no authoritative source found that words it this way; sources describe the pop as air moving through the tube (F09, F14)"},
-    {"item": "Mayo Clinic 'Airplane ear' pages", "reason": "mayoclinic.org returned 403 to both fetch methods; quotes could not be read, so nothing cited from them"},
-    {"item": "NHS (nhs.uk) flying-ear advice", "reason": "no nhs.uk condition page found for flying ears; only local NHS trust leaflets and a practice-site mirror. Patient.info (NHS-GP reviewed) used instead"},
-    {"item": "StatPearls 'Eustachian Tube' / 'Middle Ear' chapters (36 mm, tensor veli palatini as principal dilator)", "reason": "NCBI and statpearls.com blocked the fetch; the same facts are cited from Goulioumis 2022 and Na 2026 instead"},
-    {"item": "Ear barotrauma is more common on descent than ascent (as a measured rate)", "reason": "no incidence data found; F13 supports 'usually on descent' as clinical description only"},
-    {"item": "Decongestant sprays 30–60 minutes before descent", "reason": "medication advice with caveats (pregnancy, heart disease, rebound congestion) longer than the video; MSD Manuals and AAO-HNS cover it if needed"},
-    {"item": "Ear can detect a pressure change equal to 250 ft of cabin altitude", "reason": "off the main chain; available in Bagshaw & Nicolls 2008 ('threshold for detection being 0.132 PSI (0.910 kPa)... equivalent to a change in cabin altitude of 250 ft') if wanted"}
-  ]
+ "topic": "Why your ears pop on planes",
+ "researched": "researcher subagent + fact-check pass (script session), 2026-12-14",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "What cabin pressure / cabin altitude do airliners keep in cruise, and how much lower is it than at the ground?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What is the Eustachian tube: what it connects, adult length, normally closed, opens when swallowing/yawning, which muscle opens it?",
+   "answer": [
+    "F04",
+    "F05",
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "On climb: what happens to middle-ear air and the eardrum, and how does it equalise?",
+   "answer": [
+    "F08",
+    "F09"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "On descent: what happens to the eardrum, why is the tube harder to open, and is pain more common on descent?",
+   "answer": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "What is the 'pop'?",
+   "answer": [
+    "F09",
+    "F14"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "What do reputable bodies advise (swallow, yawn, gum, Valsalva, stay awake on descent) and what are the caveats (colds, see a doctor)?",
+   "answer": [
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "US rules say a passenger plane's cabin must feel no higher than 8,000 feet up in normal flight.",
+   "quote": "pressurized cabins and compartments to be occupied must be equipped to provide a cabin pressure altitude of not more than 8,000 feet under normal operating conditions.",
+   "source": "14 CFR § 25.841 Pressurized cabins (US Federal Aviation Regulations), via Cornell LII, https://www.law.cornell.edu/cfr/text/14/25.841",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read at Cornell LII 2026-12-14: matches. A US certification limit (maximum 'under normal operating conditions'), not what every flight holds; say 'presses less', not a number",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Airline cabins are usually kept at a pressure like being about 6,000 to 8,000 feet up a mountain.",
+   "quote": "Cabin pressures are typically maintained at an equivalent of 1,830–2,440 m (approximately 6,000–8,000 ft) above sea level",
+   "source": "CDC Yellow Book, 'Air Travel', https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "NOT VERIFIED: cdc.gov returned 'Access Denied' to the fact-check fetch as well; wording came only via a web-fetch summary. Not approved; F01 + F03 carry the cabin-pressure link instead",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F03",
+   "claim": "At 8,000 feet the air pressure is about 75 kPa, compared with about 101 kPa at sea level: roughly a quarter less.",
+   "quote": "While the barometric pressure at sea level is 760 mmHg (101 kPa), which corresponds to a P aO 2 of 96–98 mmHg (13 kPa), the barometric pressure at 8000 ft is about 565 mmHg (75 kPa)",
+   "source": "Ergan B, Akgun M, Pacilli AMG, Nava S. 'Should I stay or should I go? COPD and air travel', Eur Respir Rev 2018, doi:10.1183/16000617.0030-2018, https://europepmc.org/article/PMC/PMC9489124",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read at Europe PMC 2026-12-14: matches. 'Roughly a quarter less' is our arithmetic (75/101 = 0.74), not in the quote. The paper says agencies require cabins to simulate 8000 ft and that cabin altitude > 8000 ft was seen in up to 10% of flights; it does not say 'most cabins sit at 5000-8000 ft' (not found on re-read), so don't use that",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "A tiny tube, the Eustachian tube, connects the air space behind your eardrum to the back of your nose.",
+   "quote": "The small space in the middle ear behind the eardrum is normally filled with air. This air space is connected to the back of the nose by a tiny channel called the Eustachian tube.",
+   "source": "Patient.info, 'Ears and flying' (reviewed by NHS GPs), https://patient.info/ears-and-flying",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on patient.info 2026-12-14: matches",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "In adults the Eustachian tube is about 36 mm long (31 to 40 mm).",
+   "quote": "The ET in adults has a total length of 31-40 mm, with an average of 36 mm.",
+   "source": "Goulioumis A, Gkorpa M, Athanasopoulos M, et al. 'The Eustachian Tube Dysfunction in Children: Anatomical Considerations and Current Trends in Invasive Therapeutic Approaches', Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read 2026-12-14: matches. An average from a review; post caption only (the film's anatomy is stylised, not to scale)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "The Eustachian tube stays closed most of the time.",
+   "quote": "The ET prevents pathogens from ascending to the ear by remaining mostly closed",
+   "source": "Goulioumis A et al., Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read 2026-12-14: matches; 'mostly closed', so never 'always shut'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "When you swallow or yawn, a small muscle (the tensor veli palatini) pulls the tube open for about half a second.",
+   "quote": "Every time the TVP muscle contracts during swallowing and yawning, the eustachian tube opens for approximately 500 ms, letting a bolus of air enter or exit.",
+   "source": "Goulioumis A et al., Cureus 2022, doi:10.7759/cureus.27193, https://europepmc.org/article/PMC/PMC9395912",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read 2026-12-14: matches. The same paper adds 'not every swallow maneuver achieves opening the tube': say 'can pull the tube open', never that every swallow opens it. Na et al. 2026 gives 200-600 ms (not re-read)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "As the plane climbs, the air behind your eardrum expands and slips out through the tube to the back of your nose.",
+   "quote": "During ascent to altitude, the gas in the middle ear cavity expands and escapes along the eustachian tube into the nasopharynx, equalizing the pressure across the tympanic membrane.",
+   "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', in Keystone JS et al. (eds) Travel Medicine, 2nd ed., Elsevier 2008, pp. 447–461, doi:10.1016/B978-0-323-03453-1.10046-X, https://europepmc.org/article/PMC/PMC7152217",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read at Europe PMC 2026-12-14: matches. A textbook chapter by aviation-medicine authors",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "The tube works like a one-way valve: air gets out easily on the way up, and you may feel a pop as it escapes.",
+   "quote": "The pharyngeal portion of the eustachian tube acts as a one-way valve, thus allowing expanding air to escape easily to the atmosphere. This can be sometimes felt as a ‘popping’ sensation as air escapes from the tube during ascent.",
+   "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', Travel Medicine, Elsevier 2008, https://europepmc.org/article/PMC/PMC7152217",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read 2026-12-14: matches. 'Sometimes felt': say 'you may feel a pop'. 'One-way valve' is the authors' simplification; don't say 'one-way valve' aloud. The sources describe the pop as air moving through the tube; never say the eardrum 'snaps back' or 'pops'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "On the way down, cabin pressure rises and pushes your eardrum inward, which can hurt; air has to travel up the tube to fix it.",
+   "quote": "Air pressure is highest nearer the ground. So as a plane descends, the air pressure becomes higher. This pushes the eardrum inwards which can be painful. To relieve this, the pressure in the middle ear has to rise quickly too. Air needs to travel up the Eustachian tube into the middle ear to equalise the pressure.",
+   "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on patient.info 2026-12-14: matches",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "On the way down, the tube's one-way valve can stop air from flowing back in by itself, so you get fullness, muffled hearing and pain.",
+   "quote": "In some individuals, the one-way valve mechanism of the eustachian tube can prevent passive flow of air back into the middle ear cavity. This causes a relative increase of pressure on the outside of the tympanic membrane, pushing it into the middle ear cavity and causing a sensation of fullness, a decrease in hearing acuity and eventually pain.",
+   "source": "Bagshaw M, Nicolls DJ. 'Aircraft Cabin Environment', Travel Medicine, Elsevier 2008, https://europepmc.org/article/PMC/PMC7152217",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read 2026-12-14: matches. 'In some individuals' / 'can prevent': say 'doesn't always', never that it happens to everyone",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "If the pressure difference gets big enough, the tube can 'lock' shut and even a nose-pinch blow won't open it.",
+   "quote": "At a pressure differential of >90 mmHg (12 kPa), however, the Eustachian tube will ‘lock’ closed, preventing a successful Valsalva",
+   "source": "Savioli G, Alfano C, Zanza C, et al. 'Dysbarism: An Overview of an Unusual Medical Emergency', Medicina (Kaunas) 2022, doi:10.3390/medicina58010104, https://europepmc.org/article/PMC/PMC8778177",
+   "source_type": "academic",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "diving (underwater descent) context; the >90 mmHg threshold is far beyond a normal cabin descent. Not approved for this video (moved to excluded)",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F13",
+   "claim": "Ear pain from flying usually happens as the plane comes down to land, and usually goes away soon after landing.",
+   "quote": "This happens as the plane descends to land. The pain may get worse the lower the plane gets and can be quite severe on landing. The pain usually goes away soon after landing.",
+   "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on patient.info 2026-12-14: matches. A patient leaflet, not incidence data: say 'landing can hurt', never 'landing hurts more' as a rate",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "Pinch your nose, close your mouth and breathe out gently: you may feel your ears pop as air is pushed in behind the eardrum.",
+   "quote": "Try doing the following: take a breath in. Then, try to breathe out gently with your mouth closed and whilst pinching your nostrils shut (the Valsalva manoeuvre). In this way, no air is blown out but you are gently pushing air into the Eustachian tube. If you do this you may feel your ears go 'pop' as air is pushed into the middle ear.",
+   "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on patient.info 2026-12-14: matches. Valsalva goes to the post caption only, with 'gently' (MSD warns hard blowing can harm the ear); used in the script only for 'air pushed in can pop too'",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "Swallowing is the simplest way to clear your ears; yawning, chewing gum or sucking a hard candy help too, especially before take-off and during descent.",
+   "quote": "The simplest way to help clear your ears—particularly when flying—is to swallow. Yawning, chewing gum, or sucking on hard candy can help, especially just before take-off and during descent.",
+   "source": "American Academy of Otolaryngology–Head and Neck Surgery Foundation, 'Ears and Altitude (Barotrauma)', reproduced with permission by UTHealth Houston ORL, https://med.uth.edu/orl/2020/01/09/ears-and-altitude/",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on the UTHealth reproduction 2026-12-14: matches (AAO-HNS text; enthealth.org original not reached)",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F16",
+   "claim": "Don't sleep while the plane is coming down: you swallow less when asleep.",
+   "quote": "You and your children should avoid sleeping during descent because swallowing may not occur often enough to keep up with changes in air pressure.",
+   "source": "AAO-HNS Foundation, 'Ears and Altitude (Barotrauma)', via UTHealth Houston ORL, https://med.uth.edu/orl/2020/01/09/ears-and-altitude/",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "high",
+   "caveat": "quote re-read on the UTHealth reproduction 2026-12-14: matches; Patient.info says the same ('Stay awake when the plane is descending to land')",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "A cold or allergies can block the tube, so flying with a stuffy nose makes ear pain more likely.",
+   "quote": "If the eustachian tube is partly or completely blocked because of scarring, a tumor, an infection, the common cold, or an allergy, air cannot move in and out of the middle ear. The resulting pressure difference causes pain and often hearing loss",
+   "source": "MSD Manual Consumer Version, 'Barotrauma of the Ear', https://www.msdmanuals.com/home/ear-nose-and-throat-disorders/middle-ear-disorders/barotrauma-of-the-ear",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "not re-opened in the fact-check pass (msdmanuals.com not fetched); MSD Manual consumer page; post caption only",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "If ear pain or muffled hearing doesn't clear within a few days, see a doctor.",
+   "quote": "You should see a doctor if your ear pain or dulled hearing does not clear within a few days.",
+   "source": "Patient.info, 'Ears and flying', https://patient.info/ears-and-flying",
+   "source_type": "other",
+   "accessed": "2026-12-14",
+   "confidence": "medium",
+   "caveat": "the exact sentence was found on patient.info 2026-12-14 inside a block marked 'automatically generated from the article content' (a summary, not the reviewed text); post caption only, as general advice",
+   "verification": "primary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Plane cabins are pressurised to sea level.",
+   "where_seen": "common assumption",
+   "verdict": "false: cabins sit at up to 8,000 ft equivalent (F01, F02, F03)"
+  },
+  {
+   "belief": "The 'pop' is your eardrum popping or bursting.",
+   "where_seen": "common phrasing",
+   "verdict": "false: the pop is air moving through the Eustachian tube (F09, F14); the eardrum is not damaged by a normal pop"
+  },
+  {
+   "belief": "Ears hurt most on take-off.",
+   "where_seen": "common assumption",
+   "verdict": "mostly false: pain is typical on descent (F10, F11, F13); on climb air escapes easily (F09)"
+  },
+  {
+   "belief": "Sleeping through landing avoids the discomfort.",
+   "where_seen": "common traveller habit",
+   "verdict": "false: advice is to stay awake on descent so you keep swallowing (F16)"
+  },
+  {
+   "belief": "Blow as hard as you can with your nose pinched.",
+   "where_seen": "common advice",
+   "verdict": "false: sources say blow gently (F14, F15 source); MSD warns hard blowing can tear the eardrum"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "The pop is the eardrum 'snapping back' into place",
+   "reason": "no authoritative source found that words it this way; sources describe the pop as air moving through the tube (F09, F14)"
+  },
+  {
+   "item": "Mayo Clinic 'Airplane ear' pages",
+   "reason": "mayoclinic.org returned 403 to both fetch methods; quotes could not be read, so nothing cited from them"
+  },
+  {
+   "item": "NHS (nhs.uk) flying-ear advice",
+   "reason": "no nhs.uk condition page found for flying ears; only local NHS trust leaflets and a practice-site mirror. Patient.info (NHS-GP reviewed) used instead"
+  },
+  {
+   "item": "StatPearls 'Eustachian Tube' / 'Middle Ear' chapters (36 mm, tensor veli palatini as principal dilator)",
+   "reason": "NCBI and statpearls.com blocked the fetch; the same facts are cited from Goulioumis 2022 and Na 2026 instead"
+  },
+  {
+   "item": "Ear barotrauma is more common on descent than ascent (as a measured rate)",
+   "reason": "no incidence data found; F13 supports 'usually on descent' as clinical description only"
+  },
+  {
+   "item": "Decongestant sprays 30–60 minutes before descent",
+   "reason": "medication advice with caveats (pregnancy, heart disease, rebound congestion) longer than the video; MSD Manuals and AAO-HNS cover it if needed"
+  },
+  {
+   "item": "Ear can detect a pressure change equal to 250 ft of cabin altitude",
+   "reason": "off the main chain; available in Bagshaw & Nicolls 2008 ('threshold for detection being 0.132 PSI (0.910 kPa)... equivalent to a change in cabin altitude of 250 ft') if wanted"
+  },
+  {
+   "item": "F02: cabins 'typically' at 6,000-8,000 ft (CDC Yellow Book)",
+   "reason": "cdc.gov blocked both the researcher and the fact-check fetch; the quote could not be confirmed at source. Not approved; F01 (the 8,000 ft limit) and F03 carry the link"
+  },
+  {
+   "item": "F12: the tube 'locks' shut above a 90 mmHg difference",
+   "reason": "diving context, far beyond a normal cabin descent; would need a caveat longer than the video. Not approved"
+  },
+  {
+   "item": "Landing hurts MORE than take-off (as a comparison)",
+   "reason": "no incidence data (see above); the script says only that landing can hurt and that air gets out easily on the way up (F09, F11, F13)"
+  },
+  {
+   "item": "The word 'Eustachian' in the voice",
+   "reason": "not needed at a grade-3 reading level: 'a tiny tube' carries it (F04); the name goes in the post caption"
+  }
+ ]
 }

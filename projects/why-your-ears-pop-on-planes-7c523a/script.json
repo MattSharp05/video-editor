@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "hook": "Your ears pop on planes. A tiny tube is doing it.",
+  "hook_technique": "everyday-explained",
+  "structure": "before-mechanism-after",
+  "visual_hook": "V1 familiar-seen-differently: dark luminous-3d void, a stylised glowing ear cross-section (canal, eardrum, air pocket, tiny tube to the back of the nose); accent air particles already drifting toward the tube, which glows on 'tiny tube'. Card THE TINY TUBE BEHIND THE POP from frame 0.",
+  "promise": "8",
+  "lines": [
+    {
+      "id": "1",
+      "text": "Your ears pop on planes. A tiny tube is doing it.",
+      "caption": "Your ears pop on planes. A tiny tube is doing it.",
+      "role": "hook",
+      "claims": [
+        "F04",
+        "F09"
+      ]
+    },
+    {
+      "id": "2",
+      "text": "Behind your eardrum is air. The tube links it to the back of your nose.",
+      "caption": "Behind your eardrum is air. The tube links it to the back of your nose.",
+      "role": "parts",
+      "claims": [
+        "F04"
+      ]
+    },
+    {
+      "id": "3",
+      "text": "As the plane climbs, the cabin air presses less.",
+      "caption": "As the plane climbs, the cabin air presses less.",
+      "role": "mechanism",
+      "claims": [
+        "F01",
+        "F03"
+      ]
+    },
+    {
+      "id": "4",
+      "text": "So that air swells and slips out down the tube. You may feel a pop.",
+      "caption": "So that air swells and slips out down the tube. You may feel a pop.",
+      "role": "mechanism",
+      "claims": [
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "id": "5",
+      "text": "Coming down, the cabin air presses harder and pushes your eardrum in.",
+      "caption": "Coming down, the cabin air presses harder and pushes your eardrum in.",
+      "role": "mechanism",
+      "claims": [
+        "F10"
+      ]
+    },
+    {
+      "id": "6",
+      "text": "But air doesn't always get back in by itself. So landing can hurt.",
+      "caption": "But air doesn't always get back in by itself. So landing can hurt.",
+      "role": "mechanism",
+      "claims": [
+        "F11",
+        "F13"
+      ]
+    },
+    {
+      "id": "7",
+      "text": "A swallow or a yawn can pull the tube open. Air gets back in.",
+      "caption": "A swallow or a yawn can pull the tube open. Air gets back in.",
+      "role": "mechanism",
+      "claims": [
+        "F07",
+        "F15"
+      ]
+    },
+    {
+      "id": "8",
+      "text": "Up or down, the pop is air moving through that tiny tube.",
+      "caption": "Up or down, the pop is air moving through that tiny tube.",
+      "role": "payoff",
+      "claims": [
+        "F09",
+        "F14"
+      ]
+    },
+    {
+      "id": "9",
+      "text": "On the way down, swallow or yawn often, and stay awake.",
+      "caption": "On the way down, swallow or yawn often, and stay awake.",
+      "role": "signoff",
+      "claims": [
+        "F15",
+        "F16"
+      ]
+    }
+  ]
+}

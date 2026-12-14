@@ -1,57 +1,42 @@
 [
  {
-  "t": 0,
-  "src": "syn:pink",
-  "note": "quiet room tone bed (whole film)",
-  "bed": true,
-  "gain": -30
- },
- {
-  "t": 1.354,
-  "src": "pop-soft.flac",
-  "note": "the gear lands",
-  "word": "tiny",
-  "after": 1.304,
-  "scene": "hook"
- },
- {
-  "t": 4.588,
+  "t": 4.651,
   "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into chain",
+  "note": "brand wipe whoosh into cabin",
   "gain": -6,
   "gen": "wipe",
-  "scene": "chain"
+  "scene": "cabin"
  },
  {
-  "t": 10.342,
+  "t": 9.175,
   "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into myth",
+  "note": "brand wipe whoosh into swell",
   "gain": -6,
   "gen": "wipe",
-  "scene": "myth"
+  "scene": "swell"
  },
  {
-  "t": 14.622,
-  "src": "rubber-stamp.flac",
-  "note": "the myth is struck",
-  "word": "opposite",
-  "after": 14.572,
-  "scene": "myth"
- },
- {
-  "t": 17.086,
+  "t": 13.329,
   "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into force",
+  "note": "brand wipe whoosh into pop",
   "gain": -6,
   "gen": "wipe",
-  "scene": "force"
+  "scene": "pop"
  },
  {
-  "t": 21.767,
+  "t": 18.814,
   "src": "whoosh-fast.flac",
-  "note": "brand wipe whoosh into end",
+  "note": "brand wipe whoosh into descent",
   "gain": -6,
   "gen": "wipe",
-  "scene": "end"
+  "scene": "descent"
+ },
+ {
+  "t": 24.158,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into tip",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "tip"
  }
 ]

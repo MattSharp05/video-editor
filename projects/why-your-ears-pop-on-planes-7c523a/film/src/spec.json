@@ -1,33 +1,28 @@
 {
  "version": 1,
- "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "title": "Why your ears pop on planes (stand-in words, placeholder headlines)",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "luminous-3d",
  "brand": null,
- "target_s": 25,
+ "target_s": 30,
  "tail_s": 1,
+ "kind": "explainer",
+ "draft": true,
  "captions": [
-  "Why does a [tiny] gear",
-  "make a steep hill feel easy?",
-  "Every push on the pedals",
-  "pulls the [chain] around the teeth of a gear.",
-  "Most people think the bigger gear is easier.",
-  "It's the [opposite:]",
-  "the small gear is easier.",
-  "With half the teeth,",
-  "each push needs about [half] the force.",
-  "You just spin your legs faster,",
-  "and the hill gets [softer.]"
- ],
- "beds": [
-  {
-   "id": "room",
-   "src": "syn:pink",
-   "note": "quiet room tone bed (whole film)",
-   "gain": -30
-  }
+  "Your ears pop on planes.",
+  "A tiny [tube] is doing it.",
+  "As the plane climbs,",
+  "the air in the cabin thins out.",
+  "Behind your eardrum,",
+  "trapped [air] swells and pushes it out.",
+  "Swallow, and a thin tube to your throat opens.",
+  "Air slips out: [pop.]",
+  "Coming down, outside air pushes the eardrum in,",
+  "and the tube stays shut.",
+  "So swallow or yawn often",
+  "on the way down."
  ],
  "scenes": [
   {
@@ -35,146 +30,139 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why tiny gears make hills easy",
-    "highlight": "tiny gears",
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "signal"
-    }
+    "headline": "A tiny tube does it",
+    "picture": "ear-hook",
+    "highlight": "tiny tube"
    },
-   "sfx": [
-    {
-     "id": "tick",
-     "src": "pop-soft.flac",
-     "word": "tiny",
-     "note": "the gear lands",
-     "at": 1.354
-    }
-   ],
    "window": [
     0,
-    4.721
+    4.784
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
-   "from": {
-    "word": "Every push"
-   },
-   "camera": "pan-left",
-   "props": {
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "paper"
-    },
-    "spin": 30,
-    "labels": [
-     {
-      "text": "chain",
-      "point": [
-       0.9,
-       0,
-       0.1
-      ],
-      "word": "chain",
-      "at": 7.493
-     },
-     {
-      "text": "teeth",
-      "point": [
-       -0.6,
-       0.6,
-       0.1
-      ],
-      "word": "teeth",
-      "at": 8.647
-     }
-    ]
-   },
-   "window": [
-    4.721,
-    10.475
-   ]
-  },
-  {
-   "id": "myth",
-   "family": "comparison",
-   "from": {
-    "word": "Most people"
-   },
+   "id": "cabin",
+   "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Which gear is easier?",
-    "left": {
-     "label": "Bigger gear",
-     "word": "bigger",
-     "at": 12.094
-    },
-    "right": {
-     "label": "Smaller gear",
-     "word": "small",
-     "at": 15.391
-    },
-    "verdict": {
-     "word": "opposite",
-     "at": 14.622
-    }
+    "headline": "Cabin air thins",
+    "picture": "ear-cabin"
    },
-   "sfx": [
+   "from": {
+    "word": "As"
+   },
+   "cues": [
     {
-     "id": "stamp",
-     "src": "rubber-stamp.flac",
-     "word": "opposite",
-     "note": "the myth is struck",
-     "at": 14.622
+     "id": "thin",
+     "word": "thins",
+     "what": "blue air spreads out",
+     "at": 8.277
     }
    ],
    "window": [
-    10.475,
-    17.219
+    4.784,
+    9.308
    ]
   },
   {
-   "id": "force",
-   "family": "number",
-   "from": {
-    "word": "With half"
-   },
+   "id": "swell",
+   "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Half the teeth, half the force",
-    "num": {
-     "text": "50%",
-     "value": 50,
-     "claim": "C01",
-     "key": true,
-     "word": "half",
-     "nth": 2,
-     "at": 20.456
-    },
-    "label": "force per push"
+    "headline": "Trapped air swells",
+    "picture": "ear-swell"
    },
+   "from": {
+    "word": "Behind"
+   },
+   "cues": [
+    {
+     "id": "swell",
+     "word": "swells",
+     "what": "amber air swells, drum bows out",
+     "at": 11.32
+    }
+   ],
    "window": [
-    17.219,
-    21.9
+    9.308,
+    13.462
    ]
   },
   {
-   "id": "end",
-   "family": "signoff",
-   "from": {
-    "word": "You just"
-   },
-   "camera": "still",
+   "id": "pop",
+   "family": "mechanism",
+   "camera": "push",
    "props": {
-    "line": "Spin faster, push softer"
+    "headline": "Swallow: the tube opens",
+    "picture": "ear-pop"
    },
+   "from": {
+    "word": "Swallow,"
+   },
+   "cues": [
+    {
+     "id": "open",
+     "word": "opens.",
+     "what": "tube opens, air streams down",
+     "at": 16.585
+    },
+    {
+     "id": "pop",
+     "word": "pop.",
+     "what": "drum snaps flat",
+     "at": 18.286
+    }
+   ],
    "window": [
-    21.9,
-    27.233
+    13.462,
+    18.947
+   ]
+  },
+  {
+   "id": "descent",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Landing: pushed in",
+    "picture": "ear-descent"
+   },
+   "from": {
+    "word": "Coming"
+   },
+   "cues": [
+    {
+     "id": "push",
+     "word": "pushes",
+     "what": "drum pushed in, tube shut",
+     "at": 20.588
+    }
+   ],
+   "window": [
+    18.947,
+    24.291
+   ]
+  },
+  {
+   "id": "tip",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Swallow on the way down",
+    "picture": "ear-tip"
+   },
+   "from": {
+    "word": "So"
+   },
+   "cues": [
+    {
+     "id": "swallow",
+     "word": "swallow",
+     "what": "tube opens, air flows up",
+     "at": 24.742
+    }
+   ],
+   "window": [
+    24.291,
+    28.649
    ]
   }
  ]

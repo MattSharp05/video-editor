@@ -1,173 +1,146 @@
 {
  "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
  "fps": 30,
- "total_s": 27.233,
+ "total_s": 28.633,
  "cuts": [
-  4.721,
-  10.475,
-  17.219,
-  21.9
+  4.784,
+  9.308,
+  13.462,
+  18.947,
+  24.291
  ],
- "numbers": [
-  {
-   "text": "50%",
-   "in": 20.456,
-   "next": 21.9,
-   "key": true,
-   "scene": "force"
-  }
- ],
- "labels": [
-  {
-   "text": "chain",
-   "in": 7.493,
-   "next": 8.647,
-   "scene": "chain"
-  },
-  {
-   "text": "teeth",
-   "in": 8.647,
-   "next": 10.475,
-   "scene": "chain"
-  },
-  {
-   "text": "Bigger gear",
-   "in": 12.094,
-   "next": 14.622,
-   "scene": "myth"
-  },
-  {
-   "text": "Smaller gear",
-   "in": 15.391,
-   "next": 17.219,
-   "scene": "myth"
-  }
- ],
+ "numbers": [],
+ "labels": [],
  "keyed": [
   {
-   "at": 7.493,
-   "word": "chain",
-   "after": 7.443,
-   "what": "chain: chain"
+   "at": 8.277,
+   "word": "thins",
+   "after": 8.227,
+   "what": "cabin: blue air spreads out"
   },
   {
-   "at": 8.647,
-   "word": "teeth",
-   "after": 8.597,
-   "what": "chain: teeth"
+   "at": 11.32,
+   "word": "swells",
+   "after": 11.27,
+   "what": "swell: amber air swells, drum bows out"
   },
   {
-   "at": 12.094,
-   "word": "bigger",
-   "after": 12.044,
-   "what": "myth: Bigger gear"
+   "at": 16.585,
+   "word": "opens.",
+   "after": 16.535,
+   "what": "pop: tube opens, air streams down"
   },
   {
-   "at": 15.391,
-   "word": "small",
-   "after": 15.341,
-   "what": "myth: Smaller gear"
+   "at": 18.286,
+   "word": "pop.",
+   "after": 18.236,
+   "what": "pop: drum snaps flat"
   },
   {
-   "at": 14.622,
-   "word": "opposite",
-   "after": 14.572,
-   "what": "myth: verdict"
+   "at": 20.588,
+   "word": "pushes",
+   "after": 20.538,
+   "what": "descent: drum pushed in, tube shut"
   },
   {
-   "at": 20.456,
-   "word": "half",
-   "after": 20.406,
-   "what": "force: 50%"
+   "at": 24.742,
+   "word": "swallow",
+   "after": 24.692,
+   "what": "tip: tube opens, air flows up"
   }
  ],
  "key_words": [
   {
-   "word": "chain",
-   "after": 7.443,
-   "what": "chain: chain"
+   "word": "thins",
+   "after": 8.227,
+   "what": "cabin: blue air spreads out"
   },
   {
-   "word": "teeth",
-   "after": 8.597,
-   "what": "chain: teeth"
+   "word": "swells",
+   "after": 11.27,
+   "what": "swell: amber air swells, drum bows out"
   },
   {
-   "word": "bigger",
-   "after": 12.044,
-   "what": "myth: Bigger gear"
+   "word": "opens.",
+   "after": 16.535,
+   "what": "pop: tube opens, air streams down"
   },
   {
-   "word": "small",
-   "after": 15.341,
-   "what": "myth: Smaller gear"
+   "word": "pop.",
+   "after": 18.236,
+   "what": "pop: drum snaps flat"
   },
   {
-   "word": "opposite",
-   "after": 14.572,
-   "what": "myth: verdict"
+   "word": "pushes",
+   "after": 20.538,
+   "what": "descent: drum pushed in, tube shut"
   },
   {
-   "word": "half",
-   "after": 20.406,
-   "what": "force: 50%"
+   "word": "swallow",
+   "after": 24.692,
+   "what": "tip: tube opens, air flows up"
   }
  ],
  "captions": [
   {
    "in": 0.08,
-   "out": 2.003,
-   "text": "Why does a tiny gear"
+   "out": 2.152,
+   "text": "Your ears pop on planes."
   },
   {
-   "in": 2.003,
-   "out": 4.681,
-   "text": "make a steep hill feel easy?"
+   "in": 2.152,
+   "out": 4.744,
+   "text": "A tiny tube is doing it."
   },
   {
-   "in": 4.681,
-   "out": 6.604,
-   "text": "Every push on the pedals"
+   "in": 4.744,
+   "out": 6.306,
+   "text": "As the plane climbs,"
   },
   {
-   "in": 6.604,
-   "out": 10.435,
-   "text": "pulls the chain around the teeth of a gear."
+   "in": 6.306,
+   "out": 9.268,
+   "text": "the air in the cabin thins out."
   },
   {
-   "in": 10.435,
-   "out": 13.732,
-   "text": "Most people think the bigger gear is easier."
+   "in": 9.268,
+   "out": 10.459,
+   "text": "Behind your eardrum,"
   },
   {
-   "in": 13.732,
-   "out": 14.886,
-   "text": "It's the opposite:"
+   "in": 10.459,
+   "out": 13.422,
+   "text": "trapped air swells and pushes it out."
   },
   {
-   "in": 14.886,
-   "out": 17.179,
-   "text": "the small gear is easier."
+   "in": 13.422,
+   "out": 17.055,
+   "text": "Swallow, and a thin tube to your throat opens."
   },
   {
-   "in": 17.179,
-   "out": 18.798,
-   "text": "With half the teeth,"
+   "in": 17.055,
+   "out": 18.907,
+   "text": "Air slips out: pop."
   },
   {
-   "in": 18.798,
-   "out": 21.86,
-   "text": "each push needs about half the force."
+   "in": 18.907,
+   "out": 22.03,
+   "text": "Coming down, outside air pushes the eardrum in,"
   },
   {
-   "in": 21.86,
-   "out": 24.248,
-   "text": "You just spin your legs faster,"
+   "in": 22.03,
+   "out": 24.251,
+   "text": "and the tube stays shut."
   },
   {
-   "in": 24.248,
-   "out": 27.133,
-   "text": "and the hill gets softer."
+   "in": 24.251,
+   "out": 26.103,
+   "text": "So swallow or yawn often"
+  },
+  {
+   "in": 26.103,
+   "out": 28.549,
+   "text": "on the way down."
   }
  ],
  "sensitive": [],
@@ -180,84 +153,101 @@
    "family": "hook",
    "window": [
     0,
-    4.721
+    4.784
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
+   "id": "cabin",
+   "family": "mechanism",
    "window": [
-    4.721,
-    10.475
+    4.784,
+    9.308
    ]
   },
   {
-   "id": "myth",
-   "family": "comparison",
+   "id": "swell",
+   "family": "mechanism",
    "window": [
-    10.475,
-    17.219
+    9.308,
+    13.462
    ]
   },
   {
-   "id": "force",
-   "family": "number",
+   "id": "pop",
+   "family": "mechanism",
    "window": [
-    17.219,
-    21.9
+    13.462,
+    18.947
    ]
   },
   {
-   "id": "end",
-   "family": "signoff",
+   "id": "descent",
+   "family": "mechanism",
    "window": [
-    21.9,
-    27.233
+    18.947,
+    24.291
+   ]
+  },
+  {
+   "id": "tip",
+   "family": "mechanism",
+   "window": [
+    24.291,
+    28.649
    ]
   }
  ],
  "wipes": [
   {
-   "at": 4.721,
+   "at": 4.784,
    "frames": 15
   },
   {
-   "at": 10.475,
+   "at": 9.308,
    "frames": 15
   },
   {
-   "at": 17.219,
+   "at": 13.462,
    "frames": 15
   },
   {
-   "at": 21.9,
+   "at": 18.947,
+   "frames": 15
+  },
+  {
+   "at": 24.291,
    "frames": 15
   }
  ],
  "text": [
   {
    "scene": "hook",
-   "chars": 30,
+   "chars": 19,
    "max": 60
   },
   {
-   "scene": "chain",
-   "chars": 10,
+   "scene": "cabin",
+   "chars": 15,
    "max": 60
   },
   {
-   "scene": "myth",
-   "chars": 44,
+   "scene": "swell",
+   "chars": 18,
    "max": 60
   },
   {
-   "scene": "force",
-   "chars": 47,
+   "scene": "pop",
+   "chars": 23,
    "max": 60
   },
   {
-   "scene": "end",
-   "chars": 24,
+   "scene": "descent",
+   "chars": 18,
+   "max": 60
+  },
+  {
+   "scene": "tip",
+   "chars": 23,
    "max": 60
   }
  ]

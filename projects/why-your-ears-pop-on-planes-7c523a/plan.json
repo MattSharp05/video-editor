@@ -1,0 +1,172 @@
+{
+ "structure": "before-mechanism-after",
+ "structure_why": "the slot's structure, and the facts carry it: before = the pop everyone feels and the parts (air behind the eardrum, the tiny tube to the nose); mechanism = climb (air out, pop) then descent (pressure in, air doesn't always get back in, a swallow opens the tube); after = the payoff (the pop is air moving through the tube) and the tip",
+ "objective": "After watching, the viewer can explain that the pop is air moving through a tiny tube between the ear and the nose, why landing can hurt, and that swallowing or yawning on the way down helps.",
+ "misconception": "none",
+ "misconception_note": "the structure makes the myth line optional. The research's myths are left unsaid: 'the eardrum pops' has no source saying what the sensation is not (the payoff states what it is instead); 'ears hurt most on take-off' needs incidence data that was excluded; 'sleep through landing' is answered in the tip ('stay awake', F16).",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "as the plane climbs, the cabin air pressure drops",
+   "claims": [
+    "F01",
+    "F03"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "so the air behind the eardrum expands and escapes down the tube: you may feel a pop",
+   "claims": [
+    "F08",
+    "F09"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "coming down, cabin pressure rises and pushes the eardrum in",
+   "claims": [
+    "F10"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "air doesn't always flow back up the tube by itself, so landing can hurt",
+   "claims": [
+    "F11",
+    "F13"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "a swallow or a yawn can pull the tube open, letting air back in",
+   "claims": [
+    "F07",
+    "F15"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 40,
+  "wpm": 160,
+  "words": 107
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "link one: cabin air presses less up high (the 8,000 ft limit is in the post caption, not said)"
+  },
+  {
+   "claim": "F02",
+   "outcome": "CUT",
+   "reason": "not verified at source (cdc.gov blocked); excluded"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "link one: lower pressure at cabin altitude (75 vs 101 kPa goes to the post caption)"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "the hook's 'tiny tube' and the parts line: air behind the eardrum, tube to the back of the nose"
+  },
+  {
+   "claim": "F05",
+   "outcome": "POST CAPTION",
+   "reason": "true and concrete (about 3.6 cm), but the anatomy is stylised, not to scale"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SHOW",
+   "reason": "the tube is drawn as a closed slit until something opens it; not said (length)"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "link five; 'can pull' honours 'not every swallow opens it'; the half second goes to the post caption"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "link two"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "link two and the payoff; 'you may feel a pop' honours 'sometimes felt'"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "link three"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "link four; 'doesn't always' honours 'in some individuals'"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "diving context; excluded"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "link four: 'landing can hurt' (no 'more than take-off' rate)"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "the payoff: air pushed in can pop too, so 'up or down'; the Valsalva manoeuvre itself (gently) goes to the post caption"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "link five and the tip: swallow, yawn, especially during descent"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "the tip: stay awake on descent"
+  },
+  {
+   "claim": "F17",
+   "outcome": "POST CAPTION",
+   "reason": "a cold or allergy can block the tube: clinical, so the caption (brief rule)"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "see a doctor if pain or muffled hearing lasts a few days: clinical caveat, caption"
+  }
+ ],
+ "show": [
+  "Frame 0: dark luminous-3d world, a stylised glowing ear cross-section (ear canal, eardrum as a thin lit membrane, the small air pocket behind it) with the tiny tube running down-left toward a softly lit nose-and-throat outline; accent air particles inside the pocket already drifting toward the tube's mouth. Card THE TINY TUBE BEHIND THE POP.",
+  "Line 2: the pocket of particles glows (word 'air'); the tube lights along its length to the back of the nose (word 'nose'); the tube is a closed slit (F06, shown).",
+  "Line 3: pull back to a small plane silhouette climbing past cloud layers; a gauge or the particles outside the ear spread apart (less pressure). Card LESS AIR PRESSURE.",
+  "Line 4: back in the ear: the pocket's particles spread, the eardrum bows outward slightly, a stream of particles squeezes out down the tube; a soft ring pulse on 'pop'.",
+  "Line 5: plane descending; outside particles crowd in, the eardrum bows inward.",
+  "Line 6: particles at the bottom of the tube bump against the closed slit and don't get through; a red-ish strain glow on the eardrum on 'hurt' (pack's warning colour, not gore).",
+  "Line 7: a simple stylised jaw/throat outline moves (swallow); the tube flicks open for a beat and particles flow up into the pocket; eardrum relaxes flat.",
+  "Line 8: both flows replayed side by side in the tube (out on the climb, in on the descent), each with a ring pulse. Card AIR THROUGH A TINY TUBE.",
+  "Line 9: a simple icon pair (swallow, yawn) over the descending plane. Card SWALLOW OR YAWN ON DESCENT."
+ ],
+ "analogies": [],
+ "post_caption": [
+  "F01",
+  "F03",
+  "F05",
+  "F07",
+  "F14",
+  "F17",
+  "F18"
+ ],
+ "post_caption_note": "F01/F03 (cabins can be kept no higher than 8,000 ft equivalent; there the air pressure is about 75 kPa vs 101 at sea level, roughly a quarter less), F05 (the Eustachian tube, about 3.6 cm long in adults), F07 (a swallow or yawn opens it for about half a second, not every time), F14 (pinch the nose and blow GENTLY), F17 (a cold or allergies can block the tube), F18 (see a doctor if pain or muffled hearing lasts more than a few days); not medical advice.",
+ "check_question": "Why can your ears hurt when the plane comes down, and what helps?"
+}
