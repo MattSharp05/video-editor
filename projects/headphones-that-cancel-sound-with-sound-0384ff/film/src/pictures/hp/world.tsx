@@ -122,7 +122,7 @@ export const Wave: React.FC<{pts: V3[]; c: string; r?: number; o?: number; light
 /** A small bright point (a spark where a peak meets a dip). */
 export const Spark: React.FC<{p: V3; c: string; s: number}> = ({p, c, s}) => s <= 0.01 ? null : (
   <group position={p}>
-    <mesh scale={0.05 * s}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color={mixHex(c, '#ffffff', 0.6)} toneMapped={false} /></mesh>
+    <mesh scale={0.05 * s}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color={mixHex(c, '#ffffff', 0.6)} toneMapped={false} /></mesh>{/* lint-ok: white-hot core of a spark */}
     <mesh scale={0.16 * s}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color={c} toneMapped={false} transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>
   </group>
 );

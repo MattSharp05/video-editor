@@ -38,3 +38,17 @@ None yet.
 - qa.py --stage script: 26 pass · 1 warn (hook first sentence ~3.2 s at 2.7 w/s, ~3.0 s at r3-m02's 2.8) · 0 fail.
 - Fresh reviewers: r1 0 blocking / 2 major / 3 minor; r2 0 blocking / 2 major / 4 minor; all majors and minors fixed.
 - Subagents (researcher, judge, reviewers) ran as separate `claude -p` sessions: this run had no subagent tool.
+
+## Style + visuals (2026-12-14)
+- luminous-3d, no brand kit (pack tokens). World: a dark airliner cabin at night (rows of seats with dim seat-back
+  screens, windows, satin aisle runner and guide strips into the fog) with a giant cut-away headphone in the aisle.
+  Colours, one meaning each: red-coral (problem) = the hum/noise, cyan (second) = the flipped copy, amber (signal) =
+  the flat line left after cancelling (first appears on "cancel"), violet (own literal, lint-ok) = a voice, paper white
+  = a headphone part being shown. Hook: no highlight (a highlighted first word is held back past frame 0 by the hook
+  family) plus a kicker, so frame 0 shows the card arriving over the moving hum.
+- Headphone built in three.js (half-lathe shell with section faces, cushion, speaker, two mics, headband): free
+  sources searched first (find_asset "headphones": Sketchfab CC BY static models, e.g. "Headphones" 8k tris), not used
+  because the cup must open into a cutaway with glowing mics and speaker.
+- VO: fit_pace.py slowed every line to the 0.85 floor; lines 1, 3, 4, 6, 8, 9 are still above 168 wpm (173-202):
+  shorten or regenerate before the render. Assembled vo/vo.wav 36.17 s (vo/assemble.py), aligned to src/words.json
+  (transcript matches the script word for word).

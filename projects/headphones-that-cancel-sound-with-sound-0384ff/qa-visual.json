@@ -1,0 +1,54 @@
+{
+ "stage": "visual",
+ "summary": {
+  "pass": 4,
+  "warn": 1,
+  "fail": 1
+ },
+ "checks": [
+  {
+   "id": "visual.tokenLint",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 literal value(s) outside src/brand/",
+   "threshold": "none: colours, sizes and durations come from src/brand/tokens.ts"
+  },
+  {
+   "id": "visual.contrastText",
+   "category": "visual",
+   "status": "fail",
+   "measured": "20 stills, worst 3.5:1 at 6.60s",
+   "threshold": ">= 4.5:1 against what is behind it",
+   "note": "6.60s (parts: speaker landed) 3.52:1 at (306, 336, 424, 396); 6.60s (parts: speaker landed) 3.57:1 at (446, 336, 478, 396); 6.60s (parts: speaker landed) 3.52:1 at (500, 336, 774, 396)"
+  },
+  {
+   "id": "visual.safeArea",
+   "category": "visual",
+   "status": "pass",
+   "measured": "20 stills, 0 with text outside",
+   "threshold": "text inside y 224-1496, x 64-1016, clear of the right rail (x > 930 below y 1100)"
+  },
+  {
+   "id": "visual.contrastGraphics",
+   "category": "visual",
+   "status": "pass",
+   "measured": "20 stills, no graphic found",
+   "threshold": ">= 3.0:1 against what is behind it"
+  },
+  {
+   "id": "visual.textLength",
+   "category": "visual",
+   "status": "pass",
+   "measured": "longest scene 53 characters",
+   "threshold": "<= 60 per scene"
+  },
+  {
+   "id": "visual.flashing",
+   "category": "visual",
+   "status": "warn",
+   "measured": "not measured",
+   "threshold": "<= 3 flashes in any second",
+   "note": "no render at None"
+  }
+ ]
+}
