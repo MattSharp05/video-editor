@@ -128,7 +128,7 @@ read from the accessors' min/max are 100x the model's. Measure the loaded scene'
 
 - **Fit and finish** in the test render, at the size it will be on screen.
 - **Motion:** does the beat need it to move or change? If so, controllable beats static (see above).
-- **Weight:** about 200k triangles per object or less for CPU rendering; decimate heavier scans (two
+- **Weight:** about 300k triangles per object or less (Matthew, 2026-12-14: one budget, the same as `HeroModel.tsx`) for CPU rendering; decimate heavier scans (two
   test octopuses were 431k and 706k). Each object costs render time.
 - **Stray parts:** scans can include scale cubes or labels (the CC0 octopus scan did). Delete them
   before framing.

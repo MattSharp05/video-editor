@@ -43,7 +43,7 @@ The spec says what the film shows; the template decides how it looks. Steps, in 
    scene). Numbers only as `{text, value, claim, word}` with a claim id from `../research.json`. Never write times:
    retime does.
 3. **Build.** `npm run build` = tokens → retime → validate → facts:
-   - `tokens` writes `src/brand/tokens.ts` and fetches the two typefaces into `public/fonts/` (below);
+   - `tokens` writes `src/brand/tokens.ts` and fetches the two typefaces into `public/fonts/` (below), which are **committed** with the film (Matthew, 2026-12-14) so an old film renders the same later;
    - `retime` writes every scene `window` and anchor `at` from the words: a scene starts in the pause before its
      `from` word (never inside a word), the last ends `tail_s` (default 1 s) after the last word, so the film's
      length comes from the voice and never cuts it;
