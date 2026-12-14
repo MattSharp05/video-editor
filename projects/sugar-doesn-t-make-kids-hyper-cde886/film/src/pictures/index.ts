@@ -3,7 +3,8 @@
 // only tokens and its props. Register each as {d2, d3}: d3 (three.js objects) renders inside the 3D stage in 3D packs,
 // d2 (HTML/SVG in stage coordinates) everywhere else. A picture never sets the camera or changes scenes.
 import type React from 'react';
-import {Flow} from './flow';
+import {CALENDAR, EYE, HYPER_KID} from './trial';
+import {CAVEAT, MUMS_CLOSER, MUMS_RATING, MUMS_TOLD, PARTY, PAYOFF} from './study';
 
 export type PictureProps = {
   t: number; dur: number; p: number; fps: number;
@@ -15,5 +16,13 @@ export type PictureProps = {
 };
 export type Picture = {d2?: React.FC<PictureProps>; d3?: React.FC<PictureProps>};
 export const PICTURES: Record<string, Picture> = {
-  flow: Flow, // example: a cause sends a stream of particles that fills the effect (replace with the film's own)
+  'hyper-kid': HYPER_KID,     // hook: the bouncing kid with coral scribbles; blindfold on "Blind", calm on "no"
+  calendar: CALENDAR,         // the blind trial: day one (coral cube) and day two (teal cube), blindfolds on "Nobody"
+  eye: EYE,                   // the parent's eye: hyper only in the reflection, the real kid calm
+  party: PARTY,               // the party table: the fun glows amber, the cake doesn't
+  'mums-told': MUMS_TOLD,     // two mums, the same white cup, a coral vs teal tag; both cups hold teal
+  'mums-rating': MUMS_RATING, // clipboards: the told-sugar mum's bar climbs; scribbles only in her sight cone
+  'mums-closer': MUMS_CLOSER, // the told-sugar mum moves in; the other gap stays wide
+  caveat: CAVEAT,             // four kids' day lines; one lifts a hair; a dotted ring and a question mark
+  payoff: PAYOFF,             // the party (amber) above, the SUGAR tag turning amber below
 };

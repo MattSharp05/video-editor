@@ -1,0 +1,677 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 44.633,
+ "cuts": [
+  4.52,
+  9.52,
+  13.14,
+  16.28,
+  20.48,
+  21.86,
+  28.52,
+  32.62,
+  35.34,
+  39.48
+ ],
+ "numbers": [
+  {
+   "text": "23 studies",
+   "in": 11.64,
+   "next": 13.14,
+   "key": true,
+   "scene": "no-difference"
+  },
+  {
+   "text": "35 boys",
+   "in": 20.56,
+   "next": 21.86,
+   "key": false,
+   "scene": "belief"
+  }
+ ],
+ "labels": [
+  {
+   "text": "Sugar",
+   "in": 5.24,
+   "next": 6.96,
+   "scene": "trial"
+  },
+  {
+   "text": "Sugar-free",
+   "in": 6.96,
+   "next": 7.78,
+   "scene": "trial"
+  },
+  {
+   "text": "Told sugar",
+   "in": 23.6,
+   "next": 24.76,
+   "scene": "told"
+  },
+  {
+   "text": "Told sugar-free",
+   "in": 24.76,
+   "next": 26.74,
+   "scene": "told"
+  },
+  {
+   "text": "Mum's rating",
+   "in": 30.48,
+   "next": 31.72,
+   "scene": "rating"
+  }
+ ],
+ "keyed": [
+  {
+   "at": 0.46,
+   "word": "swear",
+   "after": 0.41,
+   "what": "hook: a parent's arm points at the bouncing kid"
+  },
+  {
+   "at": 2.58,
+   "word": "Blind",
+   "after": 2.53,
+   "what": "hook: a navy blindfold slides across the kid's eyes"
+  },
+  {
+   "at": 3.62,
+   "word": "no",
+   "after": 3.57,
+   "what": "hook: the hyper scribbles flatten into calm lines, the bounce stops"
+  },
+  {
+   "at": 5.24,
+   "word": "sugar",
+   "after": 5.19,
+   "what": "trial: Sugar"
+  },
+  {
+   "at": 6.96,
+   "word": "fake",
+   "after": 6.91,
+   "what": "trial: Sugar-free"
+  },
+  {
+   "at": 5.24,
+   "word": "sugar",
+   "after": 5.19,
+   "what": "trial: day one's cup gets the coral sugar cube"
+  },
+  {
+   "at": 6.96,
+   "word": "fake",
+   "after": 6.91,
+   "what": "trial: day two's cup gets the teal sugar-free cube"
+  },
+  {
+   "at": 7.78,
+   "word": "Nobody",
+   "after": 7.73,
+   "what": "trial: blindfolds land on the kid, the parent, the researcher"
+  },
+  {
+   "at": 11.64,
+   "word": "difference",
+   "after": 11.59,
+   "what": "no-difference: 23 studies"
+  },
+  {
+   "at": 14.14,
+   "word": "see",
+   "after": 14.09,
+   "what": "why: the parent's eye opens wide"
+  },
+  {
+   "at": 14.5,
+   "word": "hyper",
+   "after": 14.45,
+   "what": "why: coral scribbles appear in the eye's reflection only"
+  },
+  {
+   "at": 17.36,
+   "word": "parties",
+   "after": 17.31,
+   "what": "party: balloons and party hats pop up, kids run in"
+  },
+  {
+   "at": 18.42,
+   "word": "fun",
+   "after": 18.37,
+   "what": "party: amber glow pulses from the game, kids bounce faster; the cake stays dark"
+  },
+  {
+   "at": 20.56,
+   "word": "Belief",
+   "after": 20.51,
+   "what": "belief: 35 boys"
+  },
+  {
+   "at": 23.6,
+   "word": "sugar",
+   "after": 23.55,
+   "what": "told: Told sugar"
+  },
+  {
+   "at": 24.76,
+   "word": "others",
+   "after": 24.71,
+   "what": "told: Told sugar-free"
+  },
+  {
+   "at": 22.64,
+   "word": "told",
+   "after": 22.59,
+   "what": "told: identical white cups slide to both boys"
+  },
+  {
+   "at": 23.6,
+   "word": "sugar",
+   "after": 23.55,
+   "what": "told: a coral SUGAR tag clips onto the left cup"
+  },
+  {
+   "at": 24.76,
+   "word": "others",
+   "after": 24.71,
+   "what": "told: a teal tag clips onto the right cup"
+  },
+  {
+   "at": 26.74,
+   "word": "No boy",
+   "after": 26.69,
+   "what": "told: both cups tip: both hold the teal sugar-free cube; the coral tag still on the left one"
+  },
+  {
+   "at": 30.48,
+   "word": "rated",
+   "after": 30.43,
+   "what": "rating: Mum's rating"
+  },
+  {
+   "at": 30.48,
+   "word": "rated",
+   "after": 30.43,
+   "what": "rating: both clipboards' HYPER bars fill: right a little, left far more"
+  },
+  {
+   "at": 31.72,
+   "word": "hyper",
+   "after": 31.67,
+   "what": "rating: coral scribbles appear around the left boy inside his mum's sight cone"
+  },
+  {
+   "at": 33.68,
+   "word": "closer",
+   "after": 33.63,
+   "what": "closer: the left mum slides in beside her son; the right gap stays wide"
+  },
+  {
+   "at": 37.54,
+   "word": "small",
+   "after": 37.49,
+   "what": "caveat: one kid's coral line lifts a hair above its teal line"
+  },
+  {
+   "at": 38.88,
+   "word": "some",
+   "after": 38.83,
+   "what": "caveat: a dotted ring with a question mark circles two kids"
+  },
+  {
+   "at": 41.74,
+   "word": "party",
+   "after": 41.69,
+   "what": "payoff: the party table glows amber"
+  },
+  {
+   "at": 43.18,
+   "word": "expect",
+   "after": 43.13,
+   "what": "payoff: the coral SUGAR tag on the white cup turns amber"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "swear",
+   "after": 0.41,
+   "what": "hook: a parent's arm points at the bouncing kid"
+  },
+  {
+   "word": "Blind",
+   "after": 2.53,
+   "what": "hook: a navy blindfold slides across the kid's eyes"
+  },
+  {
+   "word": "no",
+   "after": 3.57,
+   "what": "hook: the hyper scribbles flatten into calm lines, the bounce stops"
+  },
+  {
+   "word": "sugar",
+   "after": 5.19,
+   "what": "trial: Sugar"
+  },
+  {
+   "word": "fake",
+   "after": 6.91,
+   "what": "trial: Sugar-free"
+  },
+  {
+   "word": "sugar",
+   "after": 5.19,
+   "what": "trial: day one's cup gets the coral sugar cube"
+  },
+  {
+   "word": "fake",
+   "after": 6.91,
+   "what": "trial: day two's cup gets the teal sugar-free cube"
+  },
+  {
+   "word": "Nobody",
+   "after": 7.73,
+   "what": "trial: blindfolds land on the kid, the parent, the researcher"
+  },
+  {
+   "word": "difference",
+   "after": 11.59,
+   "what": "no-difference: 23 studies"
+  },
+  {
+   "word": "see",
+   "after": 14.09,
+   "what": "why: the parent's eye opens wide"
+  },
+  {
+   "word": "hyper",
+   "after": 14.45,
+   "what": "why: coral scribbles appear in the eye's reflection only"
+  },
+  {
+   "word": "parties",
+   "after": 17.31,
+   "what": "party: balloons and party hats pop up, kids run in"
+  },
+  {
+   "word": "fun",
+   "after": 18.37,
+   "what": "party: amber glow pulses from the game, kids bounce faster; the cake stays dark"
+  },
+  {
+   "word": "Belief",
+   "after": 20.51,
+   "what": "belief: 35 boys"
+  },
+  {
+   "word": "sugar",
+   "after": 23.55,
+   "what": "told: Told sugar"
+  },
+  {
+   "word": "others",
+   "after": 24.71,
+   "what": "told: Told sugar-free"
+  },
+  {
+   "word": "told",
+   "after": 22.59,
+   "what": "told: identical white cups slide to both boys"
+  },
+  {
+   "word": "sugar",
+   "after": 23.55,
+   "what": "told: a coral SUGAR tag clips onto the left cup"
+  },
+  {
+   "word": "others",
+   "after": 24.71,
+   "what": "told: a teal tag clips onto the right cup"
+  },
+  {
+   "word": "No boy",
+   "after": 26.69,
+   "what": "told: both cups tip: both hold the teal sugar-free cube; the coral tag still on the left one"
+  },
+  {
+   "word": "rated",
+   "after": 30.43,
+   "what": "rating: Mum's rating"
+  },
+  {
+   "word": "rated",
+   "after": 30.43,
+   "what": "rating: both clipboards' HYPER bars fill: right a little, left far more"
+  },
+  {
+   "word": "hyper",
+   "after": 31.67,
+   "what": "rating: coral scribbles appear around the left boy inside his mum's sight cone"
+  },
+  {
+   "word": "closer",
+   "after": 33.63,
+   "what": "closer: the left mum slides in beside her son; the right gap stays wide"
+  },
+  {
+   "word": "small",
+   "after": 37.49,
+   "what": "caveat: one kid's coral line lifts a hair above its teal line"
+  },
+  {
+   "word": "some",
+   "after": 38.83,
+   "what": "caveat: a dotted ring with a question mark circles two kids"
+  },
+  {
+   "word": "party",
+   "after": 41.69,
+   "what": "payoff: the party table glows amber"
+  },
+  {
+   "word": "expect",
+   "after": 43.13,
+   "what": "payoff: the coral SUGAR tag on the white cup turns amber"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0,
+   "out": 2.46,
+   "text": "Parents swear sugar makes kids hyper."
+  },
+  {
+   "in": 2.46,
+   "out": 4.48,
+   "text": "Blind trials say no."
+  },
+  {
+   "in": 4.48,
+   "out": 5.78,
+   "text": "Each kid had sugar once,"
+  },
+  {
+   "in": 5.78,
+   "out": 7.66,
+   "text": "and a sugar-free fake once."
+  },
+  {
+   "in": 7.66,
+   "out": 9.48,
+   "text": "Nobody knew which."
+  },
+  {
+   "in": 9.48,
+   "out": 11.14,
+   "text": "With sugar or without,"
+  },
+  {
+   "in": 11.14,
+   "out": 13.1,
+   "text": "no difference showed up."
+  },
+  {
+   "in": 13.1,
+   "out": 16.24,
+   "text": "So why do parents see hyper kids?"
+  },
+  {
+   "in": 16.24,
+   "out": 17.7,
+   "text": "Sugar often comes with parties,"
+  },
+  {
+   "in": 17.7,
+   "out": 20.44,
+   "text": "and fun may wind kids up."
+  },
+  {
+   "in": 20.44,
+   "out": 21.82,
+   "text": "Belief plays a part too."
+  },
+  {
+   "in": 21.82,
+   "out": 24.64,
+   "text": "Some mums were told their son had sugar,"
+  },
+  {
+   "in": 24.64,
+   "out": 26.62,
+   "text": "others sugar-free."
+  },
+  {
+   "in": 26.62,
+   "out": 28.4,
+   "text": "No boy had any sugar."
+  },
+  {
+   "in": 28.4,
+   "out": 30.36,
+   "text": "Yet the mums told sugar"
+  },
+  {
+   "in": 30.36,
+   "out": 32.5,
+   "text": "rated their sons more hyper."
+  },
+  {
+   "in": 32.5,
+   "out": 35.22,
+   "text": "And they stayed closer than the other mums."
+  },
+  {
+   "in": 35.22,
+   "out": 38.08,
+   "text": "Still, sugar might have a small effect,"
+  },
+  {
+   "in": 38.08,
+   "out": 39.36,
+   "text": "or affect some kids."
+  },
+  {
+   "in": 39.36,
+   "out": 41.96,
+   "text": "So the sugar rush may be the party,"
+  },
+  {
+   "in": 41.96,
+   "out": 44.54,
+   "text": "and what adults expect."
+  }
+ ],
+ "sensitive": [],
+ "holds": [],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    4.52
+   ]
+  },
+  {
+   "id": "trial",
+   "family": "mechanism",
+   "window": [
+    4.52,
+    9.52
+   ]
+  },
+  {
+   "id": "no-difference",
+   "family": "number",
+   "window": [
+    9.52,
+    13.14
+   ]
+  },
+  {
+   "id": "why",
+   "family": "mechanism",
+   "window": [
+    13.14,
+    16.28
+   ]
+  },
+  {
+   "id": "party",
+   "family": "mechanism",
+   "window": [
+    16.28,
+    20.48
+   ]
+  },
+  {
+   "id": "belief",
+   "family": "number",
+   "window": [
+    20.48,
+    21.86
+   ]
+  },
+  {
+   "id": "told",
+   "family": "mechanism",
+   "window": [
+    21.86,
+    28.52
+   ]
+  },
+  {
+   "id": "rating",
+   "family": "mechanism",
+   "window": [
+    28.52,
+    32.62
+   ]
+  },
+  {
+   "id": "closer",
+   "family": "mechanism",
+   "window": [
+    32.62,
+    35.34
+   ]
+  },
+  {
+   "id": "caveat",
+   "family": "mechanism",
+   "window": [
+    35.34,
+    39.48
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "window": [
+    39.48,
+    44.64
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 4.52,
+   "frames": 15
+  },
+  {
+   "at": 9.52,
+   "frames": 15
+  },
+  {
+   "at": 13.14,
+   "frames": 15
+  },
+  {
+   "at": 16.28,
+   "frames": 15
+  },
+  {
+   "at": 20.48,
+   "frames": 15
+  },
+  {
+   "at": 21.86,
+   "frames": 15
+  },
+  {
+   "at": 28.52,
+   "frames": 15
+  },
+  {
+   "at": 32.62,
+   "frames": 15
+  },
+  {
+   "at": 35.34,
+   "frames": 15
+  },
+  {
+   "at": 39.48,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 31,
+   "max": 60
+  },
+  {
+   "scene": "trial",
+   "chars": 48,
+   "max": 60
+  },
+  {
+   "scene": "no-difference",
+   "chars": 60,
+   "max": 60
+  },
+  {
+   "scene": "why",
+   "chars": 25,
+   "max": 60
+  },
+  {
+   "scene": "party",
+   "chars": 24,
+   "max": 60
+  },
+  {
+   "scene": "belief",
+   "chars": 52,
+   "max": 60
+  },
+  {
+   "scene": "told",
+   "chars": 55,
+   "max": 60
+  },
+  {
+   "scene": "rating",
+   "chars": 37,
+   "max": 60
+  },
+  {
+   "scene": "closer",
+   "chars": 18,
+   "max": 60
+  },
+  {
+   "scene": "caveat",
+   "chars": 30,
+   "max": 60
+  },
+  {
+   "scene": "payoff",
+   "chars": 25,
+   "max": 60
+  }
+ ]
+}

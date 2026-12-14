@@ -1,0 +1,162 @@
+[
+ {
+  "t": 0,
+  "src": "half-mystery.mp3",
+  "note": "\"Half Mystery\", Kevin MacLeod (CC BY 4.0), ducked under the voice",
+  "bed": true,
+  "gain": -20,
+  "music": true
+ },
+ {
+  "t": 2.58,
+  "src": "card-riffle.flac",
+  "note": "the blindfold slides on",
+  "word": "Blind",
+  "after": 2.53,
+  "gain": -10,
+  "scene": "hook"
+ },
+ {
+  "t": 4.387,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into trial",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "trial"
+ },
+ {
+  "t": 5.24,
+  "src": "pop-soft.flac",
+  "note": "coral cube drops in",
+  "word": "sugar",
+  "after": 5.19,
+  "gain": -12,
+  "scene": "trial"
+ },
+ {
+  "t": 6.96,
+  "src": "pop-soft.flac",
+  "note": "teal cube drops in",
+  "word": "fake",
+  "after": 6.91,
+  "gain": -12,
+  "scene": "trial"
+ },
+ {
+  "t": 9.387,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into no-difference",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "no-difference"
+ },
+ {
+  "t": 13.007,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into why",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "why"
+ },
+ {
+  "t": 16.147,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into party",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "party"
+ },
+ {
+  "t": 17.36,
+  "src": "pop-soft.flac",
+  "note": "balloons pop up",
+  "word": "parties",
+  "after": 17.31,
+  "gain": -10,
+  "scene": "party"
+ },
+ {
+  "t": 20.347,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into belief",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "belief"
+ },
+ {
+  "t": 21.727,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into told",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "told"
+ },
+ {
+  "t": 23.6,
+  "src": "relay-click.flac",
+  "note": "coral tag clips on",
+  "word": "sugar",
+  "after": 23.55,
+  "gain": -12,
+  "scene": "told"
+ },
+ {
+  "t": 24.76,
+  "src": "relay-click.flac",
+  "note": "teal tag clips on",
+  "word": "others",
+  "after": 24.71,
+  "gain": -12,
+  "scene": "told"
+ },
+ {
+  "t": 26.74,
+  "src": "tile-clicks.flac",
+  "note": "cups tip",
+  "word": "No boy",
+  "after": 26.69,
+  "gain": -12,
+  "scene": "told"
+ },
+ {
+  "t": 28.387,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into rating",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "rating"
+ },
+ {
+  "t": 32.487,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into closer",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "closer"
+ },
+ {
+  "t": 35.207,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into caveat",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "caveat"
+ },
+ {
+  "t": 39.347,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into payoff",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "payoff"
+ },
+ {
+  "t": 43.18,
+  "src": "glass-ting.flac",
+  "note": "the tag turns amber",
+  "word": "expect",
+  "after": 43.13,
+  "gain": -12,
+  "scene": "payoff"
+ }
+]

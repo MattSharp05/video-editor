@@ -1,32 +1,45 @@
 {
  "version": 1,
- "title": "Example: why a tiny gear makes hills easy (stand-in words)",
+ "title": "Sugar doesn't make kids hyper (stand-in words)",
  "fps": 30,
  "width": 1080,
  "height": 1920,
  "style": "motion-graphics",
  "brand": null,
- "target_s": 25,
+ "target_s": 40,
  "tail_s": 1,
+ "kind": "explainer",
+ "draft": true,
  "captions": [
-  "Why does a [tiny] gear",
-  "make a steep hill feel easy?",
-  "Every push on the pedals",
-  "pulls the [chain] around the teeth of a gear.",
-  "Most people think the bigger gear is easier.",
-  "It's the [opposite:]",
-  "the small gear is easier.",
-  "With half the teeth,",
-  "each push needs about [half] the force.",
-  "You just spin your legs faster,",
-  "and the hill gets [softer.]"
+  "Parents swear [sugar|problem] makes kids hyper.",
+  "Blind trials say [no.]",
+  "Each kid had [sugar|problem] once,",
+  "and a [sugar-free|second] fake once.",
+  "Nobody knew which.",
+  "With sugar or without,",
+  "no [difference] showed up.",
+  "So why do parents see hyper kids?",
+  "Sugar often comes with [parties,]",
+  "and fun may wind kids up.",
+  "Belief plays a part too.",
+  "Some mums were told their son had [sugar,|problem]",
+  "others [sugar-free.|second]",
+  "No boy had [any] sugar.",
+  "Yet the mums told sugar",
+  "rated their sons more [hyper.|problem]",
+  "And they stayed [closer] than the other mums.",
+  "Still, sugar might have a small effect,",
+  "or affect some kids.",
+  "So the sugar rush may be the [party,]",
+  "and what adults [expect.]"
  ],
  "beds": [
   {
-   "id": "room",
-   "src": "syn:pink",
-   "note": "quiet room tone bed (whole film)",
-   "gain": -30
+   "id": "music",
+   "src": "half-mystery.mp3",
+   "note": "\"Half Mystery\", Kevin MacLeod (CC BY 4.0), ducked under the voice",
+   "gain": -20,
+   "music": true
   }
  ],
  "scenes": [
@@ -35,146 +48,450 @@
    "family": "hook",
    "camera": "push",
    "props": {
-    "headline": "Why tiny gears make hills easy",
-    "highlight": "tiny gears",
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "signal"
-    }
+    "headline": "Blind tests found no sugar high",
+    "highlight": "no sugar high",
+    "picture": "hyper-kid"
    },
+   "cues": [
+    {
+     "id": "swear",
+     "word": "swear",
+     "what": "a parent's arm points at the bouncing kid",
+     "at": 0.46
+    },
+    {
+     "id": "blind",
+     "word": "Blind",
+     "what": "a navy blindfold slides across the kid's eyes",
+     "at": 2.58
+    },
+    {
+     "id": "calm",
+     "word": "no",
+     "what": "the hyper scribbles flatten into calm lines, the bounce stops",
+     "at": 3.62
+    }
+   ],
    "sfx": [
     {
-     "id": "tick",
-     "src": "pop-soft.flac",
-     "word": "tiny",
-     "note": "the gear lands",
-     "at": 1.354
+     "id": "band",
+     "src": "card-riffle.flac",
+     "word": "Blind",
+     "note": "the blindfold slides on",
+     "gain": -10,
+     "at": 2.58
     }
    ],
    "window": [
     0,
-    4.721
+    4.52
    ]
   },
   {
-   "id": "chain",
-   "family": "object",
+   "id": "trial",
+   "family": "mechanism",
    "from": {
-    "word": "Every push"
+    "word": "Each kid"
    },
-   "camera": "pan-left",
+   "camera": "push",
    "props": {
-    "object": {
-     "kind": "shape",
-     "shape": "gear",
-     "role": "paper"
-    },
-    "spin": 30,
+    "headline": "Kids, parents, researchers: blind",
+    "picture": "calendar",
     "labels": [
      {
-      "text": "chain",
-      "point": [
-       0.9,
-       0,
-       0.1
-      ],
-      "word": "chain",
-      "at": 7.493
+      "text": "Sugar",
+      "word": "sugar",
+      "x": 0.25,
+      "y": 0.06,
+      "at": 5.24
      },
      {
-      "text": "teeth",
-      "point": [
-       -0.6,
-       0.6,
-       0.1
-      ],
-      "word": "teeth",
-      "at": 8.647
+      "text": "Sugar-free",
+      "word": "fake",
+      "x": 0.75,
+      "y": 0.06,
+      "at": 6.96
      }
     ]
    },
-   "window": [
-    4.721,
-    10.475
-   ]
-  },
-  {
-   "id": "myth",
-   "family": "comparison",
-   "from": {
-    "word": "Most people"
-   },
-   "camera": "push",
-   "props": {
-    "headline": "Which gear is easier?",
-    "left": {
-     "label": "Bigger gear",
-     "word": "bigger",
-     "at": 12.094
+   "cues": [
+    {
+     "id": "sugar",
+     "word": "sugar",
+     "what": "day one's cup gets the coral sugar cube",
+     "at": 5.24
     },
-    "right": {
-     "label": "Smaller gear",
-     "word": "small",
-     "at": 15.391
+    {
+     "id": "fake",
+     "word": "fake",
+     "what": "day two's cup gets the teal sugar-free cube",
+     "at": 6.96
     },
-    "verdict": {
-     "word": "opposite",
-     "at": 14.622
+    {
+     "id": "nobody",
+     "word": "Nobody",
+     "what": "blindfolds land on the kid, the parent, the researcher",
+     "at": 7.78
     }
-   },
+   ],
    "sfx": [
     {
-     "id": "stamp",
-     "src": "rubber-stamp.flac",
-     "word": "opposite",
-     "note": "the myth is struck",
-     "at": 14.622
+     "id": "drop1",
+     "src": "pop-soft.flac",
+     "word": "sugar",
+     "note": "coral cube drops in",
+     "gain": -12,
+     "at": 5.24
+    },
+    {
+     "id": "drop2",
+     "src": "pop-soft.flac",
+     "word": "fake",
+     "note": "teal cube drops in",
+     "gain": -12,
+     "at": 6.96
     }
    ],
    "window": [
-    10.475,
-    17.219
+    4.52,
+    9.52
    ]
   },
   {
-   "id": "force",
+   "id": "no-difference",
    "family": "number",
    "from": {
-    "word": "With half"
+    "word": "With sugar"
    },
    "camera": "push",
    "props": {
-    "headline": "Half the teeth, half the force",
+    "headline": "No difference, with or without",
     "num": {
-     "text": "50%",
-     "value": 50,
-     "claim": "C01",
+     "text": "23 studies",
+     "value": 23,
+     "claim": "F01",
      "key": true,
-     "word": "half",
-     "nth": 2,
-     "at": 20.456
+     "word": "difference",
+     "at": 11.64
     },
-    "label": "force per push"
+    "label": "same kids, both days"
    },
    "window": [
-    17.219,
-    21.9
+    9.52,
+    13.14
    ]
   },
   {
-   "id": "end",
-   "family": "signoff",
+   "id": "why",
+   "family": "mechanism",
    "from": {
-    "word": "You just"
+    "word": "So why"
    },
-   "camera": "still",
+   "camera": "push",
    "props": {
-    "line": "Spin faster, push softer"
+    "headline": "So why do parents see it?",
+    "picture": "eye"
+   },
+   "cues": [
+    {
+     "id": "see",
+     "word": "see",
+     "what": "the parent's eye opens wide",
+     "at": 14.14
+    },
+    {
+     "id": "hyper",
+     "word": "hyper",
+     "what": "coral scribbles appear in the eye's reflection only",
+     "at": 14.5
+    }
+   ],
+   "window": [
+    13.14,
+    16.28
+   ]
+  },
+  {
+   "id": "party",
+   "family": "mechanism",
+   "from": {
+    "word": "Sugar often"
+   },
+   "camera": "pan-right",
+   "props": {
+    "headline": "Parties may wind kids up",
+    "picture": "party"
+   },
+   "cues": [
+    {
+     "id": "parties",
+     "word": "parties",
+     "what": "balloons and party hats pop up, kids run in",
+     "at": 17.36
+    },
+    {
+     "id": "fun",
+     "word": "fun",
+     "what": "amber glow pulses from the game, kids bounce faster; the cake stays dark",
+     "at": 18.42
+    }
+   ],
+   "sfx": [
+    {
+     "id": "pop",
+     "src": "pop-soft.flac",
+     "word": "parties",
+     "note": "balloons pop up",
+     "gain": -10,
+     "at": 17.36
+    }
+   ],
+   "window": [
+    16.28,
+    20.48
+   ]
+  },
+  {
+   "id": "belief",
+   "family": "number",
+   "from": {
+    "word": "Belief"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Belief plays a part too",
+    "num": {
+     "text": "35 boys",
+     "value": 35,
+     "claim": "F04",
+     "word": "Belief",
+     "at": 20.56
+    },
+    "label": "called sugar-sensitive"
    },
    "window": [
-    21.9,
-    27.233
+    20.48,
+    21.86
+   ]
+  },
+  {
+   "id": "told",
+   "family": "mechanism",
+   "from": {
+    "word": "Some mums"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Same cup, two different labels",
+    "picture": "mums-told",
+    "labels": [
+     {
+      "text": "Told sugar",
+      "word": "sugar",
+      "nth": 1,
+      "x": 0.25,
+      "y": 0.04,
+      "at": 23.6
+     },
+     {
+      "text": "Told sugar-free",
+      "word": "others",
+      "x": 0.75,
+      "y": 0.04,
+      "at": 24.76
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "told",
+     "word": "told",
+     "what": "identical white cups slide to both boys",
+     "at": 22.64
+    },
+    {
+     "id": "sugar",
+     "word": "sugar",
+     "nth": 1,
+     "what": "a coral SUGAR tag clips onto the left cup",
+     "at": 23.6
+    },
+    {
+     "id": "free",
+     "word": "others",
+     "what": "a teal tag clips onto the right cup",
+     "at": 24.76
+    },
+    {
+     "id": "flip",
+     "word": "No boy",
+     "what": "both cups tip: both hold the teal sugar-free cube; the coral tag still on the left one",
+     "at": 26.74
+    }
+   ],
+   "sfx": [
+    {
+     "id": "clip1",
+     "src": "relay-click.flac",
+     "word": "sugar",
+     "nth": 1,
+     "note": "coral tag clips on",
+     "gain": -12,
+     "at": 23.6
+    },
+    {
+     "id": "clip2",
+     "src": "relay-click.flac",
+     "word": "others",
+     "note": "teal tag clips on",
+     "gain": -12,
+     "at": 24.76
+    },
+    {
+     "id": "tip",
+     "src": "tile-clicks.flac",
+     "word": "No boy",
+     "note": "cups tip",
+     "gain": -12,
+     "at": 26.74
+    }
+   ],
+   "window": [
+    21.86,
+    28.52
+   ]
+  },
+  {
+   "id": "rating",
+   "family": "mechanism",
+   "from": {
+    "word": "Yet"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "Told sugar: seen as hyper",
+    "picture": "mums-rating",
+    "labels": [
+     {
+      "text": "Mum's rating",
+      "word": "rated",
+      "x": 0.5,
+      "y": 0.97,
+      "at": 30.48
+     }
+    ]
+   },
+   "cues": [
+    {
+     "id": "rated",
+     "word": "rated",
+     "what": "both clipboards' HYPER bars fill: right a little, left far more",
+     "at": 30.48
+    },
+    {
+     "id": "hyper",
+     "word": "hyper",
+     "what": "coral scribbles appear around the left boy inside his mum's sight cone",
+     "at": 31.72
+    }
+   ],
+   "window": [
+    28.52,
+    32.62
+   ]
+  },
+  {
+   "id": "closer",
+   "family": "mechanism",
+   "from": {
+    "word": "And they"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "They stayed closer",
+    "picture": "mums-closer"
+   },
+   "cues": [
+    {
+     "id": "closer",
+     "word": "closer",
+     "what": "the left mum slides in beside her son; the right gap stays wide",
+     "at": 33.68
+    }
+   ],
+   "window": [
+    32.62,
+    35.34
+   ]
+  },
+  {
+   "id": "caveat",
+   "family": "mechanism",
+   "from": {
+    "word": "Still"
+   },
+   "camera": "pan-left",
+   "props": {
+    "headline": "A small effect isn't ruled out",
+    "picture": "caveat"
+   },
+   "cues": [
+    {
+     "id": "small",
+     "word": "small",
+     "what": "one kid's coral line lifts a hair above its teal line",
+     "at": 37.54
+    },
+    {
+     "id": "some",
+     "word": "some",
+     "what": "a dotted ring with a question mark circles two kids",
+     "at": 38.88
+    }
+   ],
+   "window": [
+    35.34,
+    39.48
+   ]
+  },
+  {
+   "id": "payoff",
+   "family": "mechanism",
+   "from": {
+    "word": "So the"
+   },
+   "camera": "push",
+   "props": {
+    "headline": "The party. And the label.",
+    "picture": "payoff"
+   },
+   "cues": [
+    {
+     "id": "party",
+     "word": "party",
+     "what": "the party table glows amber",
+     "at": 41.74
+    },
+    {
+     "id": "expect",
+     "word": "expect",
+     "what": "the coral SUGAR tag on the white cup turns amber",
+     "at": 43.18
+    }
+   ],
+   "sfx": [
+    {
+     "id": "ting",
+     "src": "glass-ting.flac",
+     "word": "expect",
+     "note": "the tag turns amber",
+     "gain": -12,
+     "at": 43.18
+    }
+   ],
+   "window": [
+    39.48,
+    44.64
    ]
   }
  ]
