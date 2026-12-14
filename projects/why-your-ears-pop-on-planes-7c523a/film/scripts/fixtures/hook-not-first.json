@@ -1,0 +1,3 @@
+{"why": "scene 1 is a hook: its headline is the hook card on screen at t = 0 (frame-0 rules)",
+ "expect": "scene 1 must be a hook",
+ "edit": [{"set": "scenes.0.family", "to": "signoff"}, {"set": "scenes.0.props", "to": {"line": "Spin faster"}}]}

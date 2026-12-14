@@ -1,0 +1,57 @@
+[
+ {
+  "t": 0,
+  "src": "syn:pink",
+  "note": "quiet room tone bed (whole film)",
+  "bed": true,
+  "gain": -30
+ },
+ {
+  "t": 1.354,
+  "src": "pop-soft.flac",
+  "note": "the gear lands",
+  "word": "tiny",
+  "after": 1.304,
+  "scene": "hook"
+ },
+ {
+  "t": 4.588,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into chain",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "chain"
+ },
+ {
+  "t": 10.342,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into myth",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "myth"
+ },
+ {
+  "t": 14.622,
+  "src": "rubber-stamp.flac",
+  "note": "the myth is struck",
+  "word": "opposite",
+  "after": 14.572,
+  "scene": "myth"
+ },
+ {
+  "t": 17.086,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into force",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "force"
+ },
+ {
+  "t": 21.767,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into end",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "end"
+ }
+]

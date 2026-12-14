@@ -1,0 +1,264 @@
+{
+ "_doc": "Written by scripts/facts.mts from src/spec.json + src/words.json on every build; do not edit (qa.py --stage render reads it).",
+ "fps": 30,
+ "total_s": 27.233,
+ "cuts": [
+  4.721,
+  10.475,
+  17.219,
+  21.9
+ ],
+ "numbers": [
+  {
+   "text": "50%",
+   "in": 20.456,
+   "next": 21.9,
+   "key": true,
+   "scene": "force"
+  }
+ ],
+ "labels": [
+  {
+   "text": "chain",
+   "in": 7.493,
+   "next": 8.647,
+   "scene": "chain"
+  },
+  {
+   "text": "teeth",
+   "in": 8.647,
+   "next": 10.475,
+   "scene": "chain"
+  },
+  {
+   "text": "Bigger gear",
+   "in": 12.094,
+   "next": 14.622,
+   "scene": "myth"
+  },
+  {
+   "text": "Smaller gear",
+   "in": 15.391,
+   "next": 17.219,
+   "scene": "myth"
+  }
+ ],
+ "keyed": [
+  {
+   "at": 7.493,
+   "word": "chain",
+   "after": 7.443,
+   "what": "chain: chain"
+  },
+  {
+   "at": 8.647,
+   "word": "teeth",
+   "after": 8.597,
+   "what": "chain: teeth"
+  },
+  {
+   "at": 12.094,
+   "word": "bigger",
+   "after": 12.044,
+   "what": "myth: Bigger gear"
+  },
+  {
+   "at": 15.391,
+   "word": "small",
+   "after": 15.341,
+   "what": "myth: Smaller gear"
+  },
+  {
+   "at": 14.622,
+   "word": "opposite",
+   "after": 14.572,
+   "what": "myth: verdict"
+  },
+  {
+   "at": 20.456,
+   "word": "half",
+   "after": 20.406,
+   "what": "force: 50%"
+  }
+ ],
+ "key_words": [
+  {
+   "word": "chain",
+   "after": 7.443,
+   "what": "chain: chain"
+  },
+  {
+   "word": "teeth",
+   "after": 8.597,
+   "what": "chain: teeth"
+  },
+  {
+   "word": "bigger",
+   "after": 12.044,
+   "what": "myth: Bigger gear"
+  },
+  {
+   "word": "small",
+   "after": 15.341,
+   "what": "myth: Smaller gear"
+  },
+  {
+   "word": "opposite",
+   "after": 14.572,
+   "what": "myth: verdict"
+  },
+  {
+   "word": "half",
+   "after": 20.406,
+   "what": "force: 50%"
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.08,
+   "out": 2.003,
+   "text": "Why does a tiny gear"
+  },
+  {
+   "in": 2.003,
+   "out": 4.681,
+   "text": "make a steep hill feel easy?"
+  },
+  {
+   "in": 4.681,
+   "out": 6.604,
+   "text": "Every push on the pedals"
+  },
+  {
+   "in": 6.604,
+   "out": 10.435,
+   "text": "pulls the chain around the teeth of a gear."
+  },
+  {
+   "in": 10.435,
+   "out": 13.732,
+   "text": "Most people think the bigger gear is easier."
+  },
+  {
+   "in": 13.732,
+   "out": 14.886,
+   "text": "It's the opposite:"
+  },
+  {
+   "in": 14.886,
+   "out": 17.179,
+   "text": "the small gear is easier."
+  },
+  {
+   "in": 17.179,
+   "out": 18.798,
+   "text": "With half the teeth,"
+  },
+  {
+   "in": 18.798,
+   "out": 21.86,
+   "text": "each push needs about half the force."
+  },
+  {
+   "in": 21.86,
+   "out": 24.248,
+   "text": "You just spin your legs faster,"
+  },
+  {
+   "in": 24.248,
+   "out": 27.133,
+   "text": "and the hill gets softer."
+  }
+ ],
+ "sensitive": [],
+ "holds": [],
+ "kind": "explainer",
+ "draft": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "family": "hook",
+   "window": [
+    0,
+    4.721
+   ]
+  },
+  {
+   "id": "chain",
+   "family": "object",
+   "window": [
+    4.721,
+    10.475
+   ]
+  },
+  {
+   "id": "myth",
+   "family": "comparison",
+   "window": [
+    10.475,
+    17.219
+   ]
+  },
+  {
+   "id": "force",
+   "family": "number",
+   "window": [
+    17.219,
+    21.9
+   ]
+  },
+  {
+   "id": "end",
+   "family": "signoff",
+   "window": [
+    21.9,
+    27.233
+   ]
+  }
+ ],
+ "wipes": [
+  {
+   "at": 4.721,
+   "frames": 15
+  },
+  {
+   "at": 10.475,
+   "frames": 15
+  },
+  {
+   "at": 17.219,
+   "frames": 15
+  },
+  {
+   "at": 21.9,
+   "frames": 15
+  }
+ ],
+ "text": [
+  {
+   "scene": "hook",
+   "chars": 30,
+   "max": 60
+  },
+  {
+   "scene": "chain",
+   "chars": 10,
+   "max": 60
+  },
+  {
+   "scene": "myth",
+   "chars": 44,
+   "max": 60
+  },
+  {
+   "scene": "force",
+   "chars": 47,
+   "max": 60
+  },
+  {
+   "scene": "end",
+   "chars": 24,
+   "max": 60
+  }
+ ]
+}

@@ -14,7 +14,9 @@ import {KICKER_TOP, OBJECT_PLACE, headlineTop, objectTurn} from '../spec/layout'
 export const Hook: React.FC = () => {
   const s = useScene();
   const pr = s.scene.props as PropsOf<'hook'>;
-  const k = textIn(s.lf, s.time.i);
+  // Frame-0 rule (one card read in under a second): the film's opening card is already settled at frame 0, not
+  // arriving word by word (render 2026-12-14, two-trains: +60 frames covers 4 words' stagger and the spring).
+  const k = textIn(s.lf, s.time.i) + (s.time.i === 0 ? 60 : 0);
   const glb = useGlb(pr.object?.kind === 'glb' ? pr.object.src : undefined);
   const pic = pr.picture ? PICTURES[pr.picture] : undefined;
   if (pr.picture && !pic) throw new Error(`picture "${pr.picture}" is not registered in src/pictures/index.ts`);

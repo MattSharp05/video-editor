@@ -49,7 +49,9 @@ export const Headline: React.FC<{text: string; highlight?: string; k: number; fp
   const hl = highlight ? highlight.split(/\s+/) : [];
   const hlStart = hl.length ? words.findIndex((_, i) => hl.every((h, j) => words[i + j] === h)) : -1;
   return (
-    <div style={{position: 'absolute', top, left: safe.left, right: safe.right, display: 'flex', flexWrap: 'wrap', gap: `0 ${space(2)}px`}}>
+    <div style={{position: 'absolute', top: top - space(2), left: safe.left - space(3), maxWidth: 1080 - safe.left - safe.right + space(6), display: 'flex', flexWrap: 'wrap',
+      gap: `0 ${space(2)}px`, padding: `${space(2)}px ${space(3)}px`, borderRadius: space(3),
+      background: alpha(color.ink, 0.62 * Math.min(1, settle(k, fps) * 1.4))}}>{/* dark glass sized to the words: the h1 measured 2.9:1 on the horizon sky (render 2026-12-14) */}
       {words.map((w, i) => {
         const hot = hlStart >= 0 && i >= hlStart && i < hlStart + hl.length;
         const s = (hot ? pop : settle)(k - i * motion.stagger - (hot ? motion.fast : 0), fps);
