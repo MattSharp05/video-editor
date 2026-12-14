@@ -14,3 +14,5 @@ Tag a parent who still blames the cake.
 
 Music: "Half Mystery" by Kevin MacLeod (incompetech.com), CC BY 4.0
 Voice: AI (Qwen3-TTS)
+
+Hashtags: #mythbusting #sciencefacts #momlife #nutrition
