@@ -269,3 +269,4 @@ List each change here (file, what, why) so an upstream sync keeps it.
   `animated-video.md` (wipe for every film, face share 20–30 %, no A/B), `video-script.md` (reading level is an aim
   inside the ear rules; "most" needs a poll; one voiceover line). real-sfx: its own `UPSTREAM.md`. Why: the Ch 7 rule
   audit.
+- 2026-12-14 `video-script`: script_checks.py adds script.readingLevel, script.wordBudget, script.absolutes, script.sourceOnScreen, avatar.faceLine (rule audit move list); DEFAULT_WPS 2.7 shared by qa.py and check_script.py; five planted-error fixtures; documented in ear-rules, pacing, hook-types, plan, order; avatar-cutins SKILL + disclosure mention avatar.faceLine. Why: Matthew, 2026-12-14: every computable rule becomes a check. Keep on sync.
