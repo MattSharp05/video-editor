@@ -1,0 +1,12 @@
+{"scores": {"frame0": 2, "safe_area": 2, "contrast": 2, "tokens": 2, "highlight": 1, "script": 2, "facts": 2},
+ "total": 13, "passed": true,
+ "notes": [
+  "0.00s (s01): frame 0 has the male on the branch, flare already under way (green tail, yellow-orange bands from the head) and spreading by 0.4s; one card 'Not matching the branch' in the upper third, readable in under 1 s; no rival, no source line. Meets the hooks.json V2 condition.",
+  "0.00-40.5s: captions sit in the top band, cards just under it, nothing in the bottom third or under the right-hand Reels buttons; the 'Not matching the branch' card's pill runs close to the left edge (about x 50 of 1080) but its text is inside. The rival enters cut off at the right edge (16.0-24.9s), on purpose.",
+  "23.33s (s13): the 'Redder light' diagram label is the smallest text in the film (about 26 px tall at 1080 wide). It reads, but it is close to the limit at phone size.",
+  "21.07-23.33s (s11-s13, spread scene): two caption accents in one scene, orange 'spread' and then orange 'redder', alongside the orange reflected ray. Hook (0-7s), calm, excited and warm scenes have no caption accent, so the accent is uneven from scene to scene.",
+  "27.4-30.5s (s16-s17): three dwarf chameleons with increasing colour change show line 8. The card 'Biggest changers, boldest displays' drops the 'dwarf' qualifier, but the caption and voice keep it.",
+  "32.3-36.3s: in the warm scene the male darkens to olive (warming), then turns pale green (hiding). This reads in the video, but the midpoint still s19 (32.97s) shows only a plain green chameleon.",
+  "36.6-40.5s (s20-s22): the payoff card 'A message, not a disguise' is over the face-off with the orange male and the blue rival in frame, as hooks.json requires.",
+  "Whole film: no numbers on screen. Crystals are visibly wider apart and the reflection shifts from cyan to orange (12.4s vs 21-23s), matching F06/F07; the flare is shown on a male (F05)."
+ ]}
