@@ -17,7 +17,7 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "29 stills, worst 5.8:1 at 24.73s",
+   "measured": "29 stills, worst 6.7:1 at 42.57s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
@@ -31,14 +31,14 @@
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "29 stills, worst 9.5:1 at 22.30s",
+   "measured": "29 stills, no graphic found",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {
    "id": "visual.textLength",
    "category": "visual",
    "status": "pass",
-   "measured": "longest scene 60 characters",
+   "measured": "longest scene 57 characters",
    "threshold": "<= 60 per scene"
   },
   {

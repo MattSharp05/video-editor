@@ -19,6 +19,9 @@ export const Captions: React.FC<{t: number; words: Word[]; lines: string[]}> = (
   }, [words, lines]);
   const idx = chunks.findIndex((c, n) => t >= c.ws[0].s - 0.12 && (n === chunks.length - 1 || t < chunks[n + 1].ws[0].s - 0.12));
   if (idx < 0) return null;
+  // Local change (sugar film, 2026-12-14): a line written "~..." is spoken under scene 1's hook card and not drawn, so
+  // frame 0 carries one block of text (frame-0 rules). validate allows it only inside scene 1; qa-facts leaves it out.
+  if (lines[idx].startsWith('~')) return null;
   const c = chunks[idx], next = chunks[idx + 1];
   const outAt = next ? next.ws[0].s - 0.12 : c.ws[c.ws.length - 1].e + 0.9;
   // Local change (sugar film, 2026-12-14): lines switch on a hard cut, no fade in or out, so no frame shows a caption

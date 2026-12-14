@@ -8,7 +8,7 @@
   13.347,
   16.613,
   20.813,
-  22.193,
+  23.413,
   28.853,
   33.413,
   36.715,
@@ -25,7 +25,7 @@
   {
    "text": "35 boys",
    "in": 20.893,
-   "next": 22.193,
+   "next": 23.413,
    "key": false,
    "scene": "belief"
   }
@@ -160,9 +160,9 @@
    "what": "told: Told sugar-free"
   },
   {
-   "at": 22.973,
-   "word": "told",
-   "after": 22.923,
+   "at": 23.413,
+   "word": "son",
+   "after": 23.363,
    "what": "told: identical white cups slide to both boys"
   },
   {
@@ -314,8 +314,8 @@
    "what": "told: Told sugar-free"
   },
   {
-   "word": "told",
-   "after": 22.923,
+   "word": "son",
+   "after": 23.363,
    "what": "told: identical white cups slide to both boys"
   },
   {
@@ -375,11 +375,6 @@
   }
  ],
  "captions": [
-  {
-   "in": 0,
-   "out": 2.46,
-   "text": "Parents swear sugar makes kids hyper."
-  },
   {
    "in": 2.46,
    "out": 4.48,
@@ -536,14 +531,14 @@
    "family": "number",
    "window": [
     20.813,
-    22.193
+    23.413
    ]
   },
   {
    "id": "told",
    "family": "mechanism",
    "window": [
-    22.193,
+    23.413,
     28.853
    ]
   },
@@ -602,7 +597,7 @@
    "frames": 15
   },
   {
-   "at": 22.193,
+   "at": 23.413,
    "frames": 15
   },
   {
@@ -635,7 +630,7 @@
   },
   {
    "scene": "no-difference",
-   "chars": 60,
+   "chars": 57,
    "max": 60
   },
   {
@@ -655,7 +650,7 @@
   },
   {
    "scene": "told",
-   "chars": 55,
+   "chars": 45,
    "max": 60
   },
   {

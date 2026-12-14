@@ -90,7 +90,7 @@ const Mums = (mode: Mode): React.FC<PictureProps> => {
               </g>
               {/* what the researcher told the mum: a bubble with the cube colour (no words in the picture) */}
               {told && bub > 0 && (
-                <g transform={`translate(${mumX[i] + 80},${floor - 560 + Math.sin(t * 2.3 + i * 2) * 8}) scale(${bub})`}>
+                <g transform={`translate(${mumX[i] + 80},${floor - 530 + Math.sin(t * 2.3 + i * 2) * 8}) scale(${bub})`}>
                   <path d="M -60 -50 L 60 -50 Q 80 -50 80 -30 L 80 20 Q 80 40 60 40 L -10 40 L -40 70 L -30 40 L -60 40 Q -80 40 -80 20 L -80 -30 Q -80 -50 -60 -50 Z"
                     fill={color.paper} stroke={color.shade} strokeWidth={line.rule} />
                   <Cube x={0} y={-5} size={46} fill={fill} />
@@ -147,7 +147,7 @@ const Caveat: React.FC<PictureProps> = ({t, since, stage, anchors}) => {
   const draw = ramp(since(anchors.small) + 40, motion.slow * 2);
   const lift = ramp(since(anchors.small), motion.slow);
   const ring = ramp(since(anchors.some), motion.slow);
-  const xs = [0.12, 0.37, 0.63, 0.88].map((u) => stage.left + stage.width * u);
+  const xs = [-1.5, -0.5, 0.5, 1.5].map((u) => 540 + u * 185);   // centred on the frame (scorer: off-centre, 24 px from the left)
   const floor = (stage.top + stage.height) - 20, lineY = stage.top + 150;
   return (
     <Svg>
@@ -155,9 +155,9 @@ const Caveat: React.FC<PictureProps> = ({t, since, stage, anchors}) => {
         const up = i === 1 ? lift * 22 : 0, wob = (k: number) => Math.sin(t * 2 + i + k) * 3;
         return (
           <g key={i}>
-            <rect x={x - 90} y={lineY - 70} width={180} height={140} rx={16} fill={color.surface} stroke={color.edge} strokeWidth={line.hair} />
-            <line x1={x - 70} y1={lineY + 12 + wob(1)} x2={x - 70 + 140 * draw} y2={lineY + 12 + wob(2)} stroke={color.second} strokeWidth={line.connector * 1.4} strokeLinecap="round" />
-            <line x1={x - 70} y1={lineY + 4 - up + wob(3)} x2={x - 70 + 140 * draw} y2={lineY + 4 - up + wob(4)} stroke={color.problem} strokeWidth={line.connector * 1.4} strokeLinecap="round" />
+            <rect x={x - 82} y={lineY - 70} width={164} height={140} rx={16} fill={color.surface} stroke={color.edge} strokeWidth={line.hair} />
+            <line x1={x - 62} y1={lineY + 12 + wob(1)} x2={x - 62 + 124 * draw} y2={lineY + 12 + wob(2)} stroke={color.second} strokeWidth={line.connector * 1.4} strokeLinecap="round" />
+            <line x1={x - 62} y1={lineY + 4 - up + wob(3)} x2={x - 62 + 124 * draw} y2={lineY + 4 - up + wob(4)} stroke={color.problem} strokeWidth={line.connector * 1.4} strokeLinecap="round" />
             <Kid x={x} y={floor} s={0.78} hop={bounce(t, 0.9, 8, i * 0.4)} look={0} />
           </g>
         );

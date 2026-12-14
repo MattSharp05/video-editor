@@ -84,13 +84,13 @@
    "status": "warn",
    "measured": "10 cuts (qa-facts.json)",
    "threshold": "on a sentence boundary or a pause, never inside a word",
-   "note": "28.9s mid-clause"
+   "note": "23.4s mid-clause; 28.9s mid-clause"
   },
   {
    "id": "timing.minScene",
    "category": "timing",
    "status": "pass",
-   "measured": "shortest shot 1.38s",
+   "measured": "shortest shot 2.60s",
    "threshold": "≥ 1.0 s"
   },
   {
@@ -99,7 +99,7 @@
    "status": "warn",
    "measured": "2 on-screen numbers, 5 labels",
    "threshold": "≥ 1.5 s before the next element",
-   "note": "\"35 boys\" at 20.9s held 1.30s; \"Sugar-free\" at 7.0s held 1.27s; \"Told sugar\" at 23.9s held 1.16s; \"Mum's rating\" at 30.8s held 1.24s"
+   "note": "\"Sugar-free\" at 7.0s held 1.27s; \"Told sugar\" at 23.9s held 1.16s; \"Mum's rating\" at 30.8s held 1.24s"
   },
   {
    "id": "sync.keyedEvents",
@@ -112,7 +112,7 @@
    "id": "sync.captions",
    "category": "sync",
    "status": "pass",
-   "measured": "21 caption lines",
+   "measured": "20 caption lines",
    "threshold": "each line on screen no later than its first word"
   },
   {
@@ -168,7 +168,7 @@
    "id": "visual.contrastText",
    "category": "visual",
    "status": "pass",
-   "measured": "29 stills, worst 5.8:1 at 24.73s",
+   "measured": "29 stills, worst 6.7:1 at 42.57s",
    "threshold": ">= 4.5:1 against what is behind it"
   },
   {
@@ -182,14 +182,14 @@
    "id": "visual.contrastGraphics",
    "category": "visual",
    "status": "pass",
-   "measured": "29 stills, worst 9.5:1 at 22.30s",
+   "measured": "29 stills, no graphic found",
    "threshold": ">= 3.0:1 against what is behind it"
   },
   {
    "id": "visual.textLength",
    "category": "visual",
    "status": "pass",
-   "measured": "longest scene 60 characters",
+   "measured": "longest scene 57 characters",
    "threshold": "<= 60 per scene"
   },
   {

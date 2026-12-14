@@ -11,27 +11,27 @@
  "kind": "explainer",
  "draft": false,
  "captions": [
-  "Parents swear [sugar|problem] makes kids hyper.",
-  "Blind trials say [no.]",
-  "Each kid had [sugar|problem] once,",
-  "and a [sugar-free|second] fake once.",
+  "~Parents swear sugar makes kids hyper.",
+  "Blind trials say no.",
+  "Each kid had sugar once,",
+  "and a sugar-free fake once.",
   "Nobody knew which.",
   "With sugar or without,",
-  "no [difference] showed up.",
+  "no difference showed up.",
   "So why do parents see hyper kids?",
-  "Sugar often comes with [parties,]",
+  "Sugar often comes with parties,",
   "and fun may wind kids up.",
   "Belief plays a part too.",
-  "Some mums were told their son had [sugar,|problem]",
-  "others [sugar-free.|second]",
-  "No boy had [any] sugar.",
+  "Some mums were told their son had sugar,",
+  "others sugar-free.",
+  "No boy had any sugar.",
   "Yet the mums told sugar",
-  "rated their sons more [hyper.|problem]",
-  "And they stayed [closer] than the other mums.",
+  "rated their sons more hyper.",
+  "And they stayed closer than the other mums.",
   "Still, sugar might have a small effect,",
   "or affect some kids.",
-  "So the sugar rush may be the [party,]",
-  "and what adults [expect.]"
+  "So the sugar rush may be the party,",
+  "and what adults expect."
  ],
  "beds": [
   {
@@ -101,14 +101,14 @@
      {
       "text": "Sugar",
       "word": "sugar",
-      "x": 0.25,
+      "x": 0.336,
       "y": 0.03,
       "at": 5.24
      },
      {
       "text": "Sugar-free",
       "word": "fake",
-      "x": 0.75,
+      "x": 0.763,
       "y": 0.03,
       "at": 6.96
      }
@@ -168,13 +168,12 @@
     "headline": "No difference, with or without",
     "num": {
      "text": "23 studies",
-     "value": 23,
      "claim": "F01",
      "key": true,
      "word": "sugar",
      "at": 9.92
     },
-    "label": "same kids, both days"
+    "label": "each kid had both"
    },
    "window": [
     9.72,
@@ -263,7 +262,6 @@
     "headline": "Belief plays a part too",
     "num": {
      "text": "35 boys",
-     "value": 35,
      "claim": "F04",
      "word": "Belief",
      "at": 20.893
@@ -272,18 +270,18 @@
    },
    "window": [
     20.813,
-    22.193
+    23.413
    ]
   },
   {
    "id": "told",
    "family": "mechanism",
    "from": {
-    "word": "Some mums"
+    "word": "son"
    },
    "camera": "push",
    "props": {
-    "headline": "Same cup, two different labels",
+    "headline": "Same cup, two labels",
     "picture": "mums-told",
     "labels": [
      {
@@ -306,9 +304,9 @@
    "cues": [
     {
      "id": "told",
-     "word": "told",
+     "word": "son",
      "what": "identical white cups slide to both boys",
-     "at": 22.973
+     "at": 23.413
     },
     {
      "id": "sugar",
@@ -358,7 +356,7 @@
     }
    ],
    "window": [
-    22.193,
+    23.413,
     28.853
    ]
   },
@@ -377,7 +375,7 @@
       "text": "Mum's rating",
       "word": "rated",
       "x": 0.5,
-      "y": 0.97,
+      "y": 0.12,
       "at": 30.813
      }
     ]

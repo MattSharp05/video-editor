@@ -40,8 +40,9 @@ const HyperKid: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
  *  one into day two's on "fake"; on "Nobody" blindfolds land on the kid(s), the parent, then the researcher. */
 const Calendar: React.FC<PictureProps> = ({t, fps, since, stage, anchors}) => {
   const ks = since(anchors.sugar), kf = since(anchors.fake), kn = since(anchors.nobody);
-  const pageW = 390, gap = stage.width - pageW * 2, top = stage.top + 80, pageH = 330;
-  const pages = [stage.left, stage.left + pageW + gap];
+  // centred on the frame (x 195-885), not the stage: the camera push spreads the edges (scorer: 24 px from the left)
+  const pageW = 320, gap = 50, top = stage.top + 80, pageH = 330;
+  const pages = [540 - gap / 2 - pageW, 540 + gap / 2];
   const fall = (k: number) => interpolate(k, [0, 12], [-260, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const blindK = (d: number) => ramp(kn - d, motion.fast + 4);
   const second = ramp(kf + 10, motion.base); // day two's page turns in just before "fake"

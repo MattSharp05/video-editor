@@ -85,3 +85,21 @@ and §8 (3: self-check, 4: cover); video-script references/hook-types.md#the-fra
   visual_check 6/6 pass (merged into qa-render.json). Final -14.2 LUFS, -2.3 dBTP, 24.8 MB; proxy 9.7 MB.
   Cover 3.0 s (blindfold on, full hook card). Contact sheet film/out/final-sheet.jpg read: order, text, no black or
   frozen frames. Mute sheets in film/out/mute/ (fresh judge not run here). Fact-check: 23 studies = F01, 35 boys = F04.
+- Fix pass 2 (fresh visual scorer 8/14, film/visual-score.json):
+  - F04 count-up through 3/34: `value` dropped from both numbers (23 studies, 35 boys): each shows its final value
+    from its first frame. Scene `told` now starts on "son" (cue `told` keyed to "son"): belief 20.81-23.41 (2.6 s),
+    "35 boys / called sugar-sensitive" holds through "Some mums were told their"; no stale headline under the told
+    caption. (timing.boundaries now warns 23.4 s mid-clause: expected.)
+  - Frame 0, two text blocks: caption line 1 written "~Parents swear sugar makes kids hyper." = spoken under the hook
+    card, not drawn. Local change in this film's copy: `kit/captions.tsx` skips "~" lines, `spec/check.ts` validates
+    a "~" line only inside scene 1 and leaves it out of qa-facts captions (sync.captions stays honest). Frame 0 = the
+    hook card only.
+  - "same kids, both days" -> "each kid had both" (F01: within-subject; nothing about days).
+  - Labels on a dark ink plate (this film's `families/mechanism.tsx`); "Mum's rating" moved to the top centre
+    (y 0.12), clear of the dashed sight lines.
+  - Calendar pages centred on the frame (x 195-885, pageW 320) and labels re-placed; caveat row centred (x 540 ±
+    277, boxes 164 wide).
+  - "Told sugar-free" vs bubble: bubbles 30 px lower; told headline shortened to "Same cup, two labels" (one line).
+  - Caption keyword colours removed (one accent per scene: the picture's/headline's).
+- Render 3 (1390 f, 46.33 s): qa 18 pass / 6 warn / 0 fail; visual_check 6/6; -14.2 LUFS, -2.2 dBTP, 24.4 MB; proxy
+  9.7 MB (-14.2 LUFS, -1.7 dBTP). Cover 3.0 s. Stills, final-sheet, mute sheets remade.

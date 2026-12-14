@@ -212,6 +212,11 @@ export const checkSpec = (json: unknown, opts: {words?: Word[]; research?: Resea
     }
     const cap = captionSpans(W, spec.captions);
     if (cap.error) problems.push(`captions: ${cap.error}`);
+    // a "~" caption (not drawn: the hook card carries it) must be spoken inside scene 1 (local change, sugar film)
+    else cap.spans.forEach(([, b], j) => {
+      if (spec.captions[j].startsWith('~') && W[b].e > (spec.scenes[0].window?.[1] ?? 0) + 1e-6)
+        problems.push(`captions.${j}: "~" (hidden under the hook card) only for lines spoken inside scene 1`);
+    });
     const end = spec.scenes[spec.scenes.length - 1].window?.[1];
     if (end !== undefined && W.length && end - W[W.length - 1].e < 0.3) problems.push(`the film ends ${(end - W[W.length - 1].e).toFixed(2)}s after the last word; needs >= 0.3s (never cut the voice)`);
   } else warnings.push('no words.json: windows and captions not checked against the voice');
@@ -271,10 +276,11 @@ export const buildFacts = (spec: Spec, words: Word[], opts: {whoosh: string; who
   const key_words = visible.map((a) => ({word: a.obj.word, after: r3(Math.max(0, a.obj.at! - (a.obj.offset ?? 0) - 0.05)), what: a.what}));
   const holds = tl.scenes.filter((s) => spec.scenes[s.i].hold).map((s) => [s.s, s.e]);
   const cap = captionSpans(words, spec.captions);
-  const captions = cap.spans.map(([a, b], j) => {
+  const captions = cap.spans.flatMap(([a, b], j) => {
+    if (spec.captions[j].startsWith('~')) return [];   // not drawn (hook card carries it)
     const next = cap.spans[j + 1];
-    return {in: r3(Math.max(0, words[a].s - CAPTION_LEAD)), out: r3(next ? words[next[0]].s - CAPTION_LEAD : Math.min(tl.total_s, words[b].e + 0.9)),
-      text: spec.captions[j].replace(/\|[a-z]+\]/g, ']').replace(/[[\]]/g, '')};
+    return [{in: r3(Math.max(0, words[a].s - CAPTION_LEAD)), out: r3(next ? words[next[0]].s - CAPTION_LEAD : Math.min(tl.total_s, words[b].e + 0.9)),
+      text: spec.captions[j].replace(/\|[a-z]+\]/g, ']').replace(/[[\]]/g, '')}];
   });
   const sensitive = tl.scenes.filter((s) => spec.scenes[s.i].sensitive).map((s) => [s.s, s.e]);
   const qaFacts = {
