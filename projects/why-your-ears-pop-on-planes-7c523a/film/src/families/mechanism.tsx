@@ -20,7 +20,9 @@ export const Mechanism: React.FC = () => {
   return (
     <>
       <Backdrop three={D3 ? <D3 {...pp} /> : null} flat={!D3 && D2 ? <D2 {...pp} /> : null} />
-      <Headline text={pr.headline} k={k} fps={s.fps} />
+      {/* the card leaves just before the cut, as the next line's caption comes in, so a caption never sits over the
+          previous scene's card through the wipe (visual review 2026-12-14, ears-pop v3: 34.0 s and 40-42 s) */}
+      <div style={{opacity: 1 - ramp(s.lf - (s.dur - 6), 6)}}><Headline text={pr.headline} k={k} fps={s.fps} /></div>
       {(pr.labels ?? []).map((l, i) => {
         const lk = s.since(l.at);
         return lk < 0 ? null : (

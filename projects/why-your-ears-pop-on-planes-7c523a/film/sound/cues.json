@@ -78,5 +78,13 @@
   "gain": -6,
   "gen": "wipe",
   "scene": "signoff"
+ },
+ {
+  "t": 42.727,
+  "src": "whoosh-fast.flac",
+  "note": "brand wipe whoosh into gulp",
+  "gain": -6,
+  "gen": "wipe",
+  "scene": "gulp"
  }
 ]

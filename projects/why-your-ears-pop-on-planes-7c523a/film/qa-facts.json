@@ -11,7 +11,8 @@
   29.82,
   34.82,
   37.2,
-  41.04
+  41.04,
+  42.86
  ],
  "numbers": [],
  "labels": [
@@ -90,10 +91,16 @@
    "what": "stuck: strain throbs on the eardrum"
   },
   {
+   "at": 30.5,
+   "word": "swallow",
+   "after": 30.45,
+   "what": "open: the tube gulps open and shut once"
+  },
+  {
    "at": 32.18,
    "word": "pull",
    "after": 32.13,
-   "what": "open: tube pulled open"
+   "what": "open: tube pulled wide open, air streams up at once"
   },
   {
    "at": 33.48,
@@ -123,7 +130,19 @@
    "at": 42.18,
    "word": "down,",
    "after": 42.13,
-   "what": "signoff: the plane descends"
+   "what": "signoff: the plane dives nose-down, clouds rush up"
+  },
+  {
+   "at": 42.94,
+   "word": "swallow",
+   "after": 42.89,
+   "what": "gulp: the tube opens, air streams up"
+  },
+  {
+   "at": 43.64,
+   "word": "yawn",
+   "after": 43.59,
+   "what": "gulp: the tube opens again, air streams up"
   }
  ],
  "key_words": [
@@ -178,9 +197,14 @@
    "what": "stuck: strain throbs on the eardrum"
   },
   {
+   "word": "swallow",
+   "after": 30.45,
+   "what": "open: the tube gulps open and shut once"
+  },
+  {
    "word": "pull",
    "after": 32.13,
-   "what": "open: tube pulled open"
+   "what": "open: tube pulled wide open, air streams up at once"
   },
   {
    "word": "letting",
@@ -205,7 +229,17 @@
   {
    "word": "down,",
    "after": 42.13,
-   "what": "signoff: the plane descends"
+   "what": "signoff: the plane dives nose-down, clouds rush up"
+  },
+  {
+   "word": "swallow",
+   "after": 42.89,
+   "what": "gulp: the tube opens, air streams up"
+  },
+  {
+   "word": "yawn",
+   "after": 43.59,
+   "what": "gulp: the tube opens again, air streams up"
   }
  ],
  "captions": [
@@ -402,6 +436,14 @@
    "family": "mechanism",
    "window": [
     41.04,
+    42.86
+   ]
+  },
+  {
+   "id": "gulp",
+   "family": "mechanism",
+   "window": [
+    42.86,
     45.76
    ]
   }
@@ -442,6 +484,10 @@
   {
    "at": 41.04,
    "frames": 15
+  },
+  {
+   "at": 42.86,
+   "frames": 15
   }
  ],
  "text": [
@@ -477,7 +523,7 @@
   },
   {
    "scene": "open",
-   "chars": 27,
+   "chars": 22,
    "max": 60
   },
   {
@@ -493,6 +539,11 @@
   {
    "scene": "signoff",
    "chars": 15,
+   "max": 60
+  },
+  {
+   "scene": "gulp",
+   "chars": 21,
    "max": 60
   }
  ]

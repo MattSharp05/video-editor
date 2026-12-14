@@ -420,24 +420,26 @@ export const EarSet: React.FC = () => {
 // ───────── the moving parts
 /** The eardrum: a half-disc membrane in the cavity (its cut edge drawn as a bright line), bulging by `bulge`
  *  (-1 = bowed fully out into the canal, +1 = pushed fully in). `strain` 0..1 tints it toward problem red. */
+/** full eardrum bow in canvas px: 38 read as flat at phone size (visual review v3, 20-24 s), so 66 */
+export const DRUM_PX = 66;
 export const Eardrum: React.FC<{bulge: number; strain?: number; flash?: number}> = ({bulge, strain = 0, flash = 0}) => {
   const a = L(ANAT.drum.x, ANAT.drum.top), b = L(ANAT.drum.x, ANAT.drum.bottom);
   const R = a.distanceTo(b) / 2, my = (a.y + b.y) / 2, mx = (a.x + b.x) / 2;
-  const B = bulge * 38 * UPX; // full bulge ~38 px
+  const B = bulge * DRUM_PX * UPX; // full bulge DRUM_PX px
   const q = Math.round(bulge * 200) / 200;
   const mem = useMemo(() => {
     const rings = 10, segs = 24, pos: number[] = [], idx: number[] = [];
     for (let i = 0; i <= rings; i++) for (let j = 0; j <= segs; j++) {
       const r = (i / rings) * R, ph = (j / segs) * Math.PI;
       const dy = r * Math.cos(ph), dz = -r * Math.sin(ph);
-      pos.push(mx + q * 38 * UPX * (1 - (r / R) ** 2), my + dy, dz);
+      pos.push(mx + q * DRUM_PX * UPX * (1 - (r / R) ** 2), my + dy, dz);
     }
     for (let i = 0; i < rings; i++) for (let j = 0; j < segs; j++) { const k = i * (segs + 1) + j; idx.push(k, k + segs + 1, k + 1, k + 1, k + segs + 1, k + segs + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
     return g;
   }, [q, R, mx, my]);
   const edge = useMemo(() => {
-    const pts: THREE.Vector3[] = []; for (let i = 0; i <= 24; i++) { const u = -1 + (i / 24) * 2; pts.push(new THREE.Vector3(mx + q * 38 * UPX * (1 - u * u), my + u * R, 0.012)); }
+    const pts: THREE.Vector3[] = []; for (let i = 0; i <= 24; i++) { const u = -1 + (i / 24) * 2; pts.push(new THREE.Vector3(mx + q * DRUM_PX * UPX * (1 - u * u), my + u * R, 0.012)); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 4.5 * UPX, 8, false);
   }, [q, R, mx, my]);
   const pearl = C(color.paper).lerp(C(color.problem), strain * 0.8);
@@ -452,7 +454,7 @@ export const Eardrum: React.FC<{bulge: number; strain?: number; flash?: number}>
 /** the three little bones from the eardrum's centre to the inner ear; the hammer follows the drum */
 export const Ossicles: React.FC<{bulge: number}> = ({bulge}) => {
   const m = useMemo(() => new THREE.MeshStandardMaterial({color: mix(color.paper, color.muted, 0.45), roughness: 0.5, metalness: 0.05}), []);
-  const z = -0.1, dx = bulge * 38 * 0.7;
+  const z = -0.1, dx = bulge * DRUM_PX * 0.7;
   const bone = (a: P2, b: P2, r: number, k: string) => {
     const A = new THREE.Vector3(...L3(a[0], a[1], z)), Bv = new THREE.Vector3(...L3(b[0], b[1], z));
     const mid = A.clone().add(Bv).multiplyScalar(0.5), len = A.distanceTo(Bv);
@@ -477,7 +479,7 @@ const tubeNormal = (u: number) => { const t = TUBE.getTangentAt(u); return new T
 /** The Eustachian tube's soft walls: two lips that meet (closed, `open` 0) or part (open 1) to show a lumen. */
 export const TubeWalls: React.FC<{open: number; strain?: number; glow?: number; swollen?: number}> = ({open, strain = 0, glow = 0, swollen = 0}) => {
   const hw = 34 * UPX, sw = Math.round(swollen * 30) / 30, r = 0.55 * hw * (1 + 0.9 * sw); // swollen walls close the tube, readable at phone size
-  const q = Math.round(open * 60) / 60;
+  const q = Math.round(open * 60) / 60; // open > 1 parts the walls wider than the drawn lumen (open scenes, review v3)
   const geos = useMemo(() => [1, -1].map((side) => {
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i <= 30; i++) {
@@ -532,7 +534,7 @@ const PTS = {cavity: sample(CAVITY, 70, 'cav'), canal: sample(CANAL, 34, 'can'),
  *  out 0..1: how dense the outside air is (cabin pressure); push 0..1: it crowds toward the drum
  *  flow -1..1: air streaming through the tube (+ down to the throat, - up into the ear), its phase from t
  */
-export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number; drift?: number; knock?: number; lit?: number}> = ({t, swell = 0, ear = 1, out = 0.6, push = 0, flow = 0, flowO = 0, drift = 0, knock = 0, lit = 0}) => {
+export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: number; push?: number; flow?: number; flowO?: number; drift?: number; knock?: number; lit?: number; reach?: number}> = ({t, swell = 0, ear = 1, out = 0.6, push = 0, flow = 0, flowO = 0, drift = 0, knock = 0, lit = 0, reach = 1}) => {
   const geoA = useMemo(() => new THREE.BufferGeometry(), []), geoB = useMemo(() => new THREE.BufferGeometry(), []);
   const amber = C(color.signal), blue = C(color.second);
   const pa: number[] = [], ca: number[] = [], pb: number[] = [], cb: number[] = [];
@@ -568,7 +570,7 @@ export const Air: React.FC<{t: number; swell?: number; ear?: number; out?: numbe
   // the stream through the tube
   if (flowO > 0.01 && flow !== 0) for (let i = 0; i < 22; i++) {
     const ph = ((t * 0.9 * Math.abs(flow) + i / 22) % 1);
-    const u = flow > 0 ? ph : 1 - ph;
+    const u = (flow > 0 ? ph : 1 - ph) * reach; // reach < 1: only the tube's upper part (the mouth)
     const v = tubePoint(u, Math.sin(i * 2.3 + t * 4) * 8 * UPX);
     add(pa, ca, amber, [v[0], v[1], -0.08 - (i % 3) * 0.06], flowO * smooth(Math.min(ph, 1 - ph) * 8));
   }

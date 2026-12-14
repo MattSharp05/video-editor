@@ -209,7 +209,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Swallow or yawn can open it",
+    "headline": "Swallowing can open it",
     "picture": "ear-tip"
    },
    "from": {
@@ -217,9 +217,15 @@
    },
    "cues": [
     {
+     "id": "gulp",
+     "word": "swallow",
+     "what": "the tube gulps open and shut once",
+     "at": 30.5
+    },
+    {
      "id": "swallow",
      "word": "pull",
-     "what": "tube pulled open",
+     "what": "tube pulled wide open, air streams up at once",
      "at": 32.18
     },
     {
@@ -293,7 +299,7 @@
    "family": "mechanism",
    "camera": "push",
    "props": {
-    "headline": "Swallow or yawn",
+    "headline": "On the way down",
     "picture": "ear-land"
    },
    "from": {
@@ -303,12 +309,42 @@
     {
      "id": "down",
      "word": "down,",
-     "what": "the plane descends",
+     "what": "the plane dives nose-down, clouds rush up",
      "at": 42.18
     }
    ],
    "window": [
     41.04,
+    42.86
+   ]
+  },
+  {
+   "id": "gulp",
+   "family": "mechanism",
+   "camera": "push",
+   "props": {
+    "headline": "Swallow or yawn often",
+    "picture": "ear-gulp"
+   },
+   "from": {
+    "word": "swallow"
+   },
+   "cues": [
+    {
+     "id": "swallow",
+     "word": "swallow",
+     "what": "the tube opens, air streams up",
+     "at": 42.94
+    },
+    {
+     "id": "yawn",
+     "word": "yawn",
+     "what": "the tube opens again, air streams up",
+     "at": 43.64
+    }
+   ],
+   "window": [
+    42.86,
     45.76
    ]
   }

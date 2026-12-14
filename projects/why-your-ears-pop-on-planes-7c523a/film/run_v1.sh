@@ -17,7 +17,7 @@ TOTAL=${TOTAL:-$(python3 -c "import json;w=json.load(open('src/words.json'));pri
 others=$(ps -A -o args= | awk '$1 ~ /(^|\/)(node|python[0-9.]*)$/ && /remotion.* render|say\.py|qwen/' || true)
 [ -z "$others" ] || [ "${FORCE:-}" = 1 ] || { echo "another render/TTS is running (FORCE=1 to override):"; echo "$others"; exit 1; }
 # A full render needs a fresh motion readout (npm run motion: quarter-scale preview + motion_check.py; review.md#motion).
-echo "motion gate skipped (deadline): readout taken on the full render with mc_readout.py"
+echo "motion gate skipped: readout taken on the full render with mc_readout.py (render redo, 2026-12-14)"
 [ -n "${PROBE:-}" ] || { echo "set PROBE=a-b (a few frames of the heaviest shot) or PROBE=skip" >&2; exit 1; }
 npx tsc -p .
 B=out/bundle_$n; [ -d $B ] || npx remotion bundle src/index.ts --out-dir $B --log=error >/dev/null

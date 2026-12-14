@@ -127,3 +127,18 @@ None yet.
 - 34.0 s: cold caption over the previous card; cold scene short.
 - All ear scenes: bottom ~35% empty dark tissue (luminous-3d typical failure); low motion (median 1.5 movers/s).
 - Card "Swallow or yawn can / open it" wraps to two lines.
+
+## Render redo v4 (2026-12-14, STEP=render attempt 2, NOTE = the v3 review notes)
+- Guidance read: broadcast-factory SKILL.md (from main) s1-s4, s7, s8; `animated-video/references/review.md` (measured
+  checks, review stills, visual checks, scored visual review, mute test).
+- Framing: the whole ear set is scaled 1.26x about a point just under the card (`pictures/ear/scenes.tsx` `Framed`),
+  so the section fills the frame down to the throat (the empty bottom third, luminous-3d typical failure).
+- Frame 0: amber air streams in and out of the tube's mouth from frame 0 (mouth parted 0.3, `Air` `reach` 0.38).
+- Descent: the eardrum's full bow is 66 px (was 38: read flat at phone size); descent bows it fully in.
+- Open: the tube gulps open on "swallow" (30.5 s), is pulled wide open on "pull" (32.18 s, open 2.4x) with amber air
+  streaming up at once; the drum eases flat. Card "Swallowing can open it" (one line; was two).
+- Cards fade out over the last 6 frames before each cut (`families/mechanism.tsx`), so the next line's caption never
+  sits over the previous card through the wipe (34 s, 41 s).
+- Sign-off split: `signoff` (41.04-42.86, card "On the way down", plane diving nose-down, pitch -0.5, 95 px/s) and a
+  new `gulp` scene (42.86-45.76, card "Swallow or yawn often": the tube opens on "swallow" and on "yawn", air streaming
+  up each time). Mix re-run for the extra wipe (`mix.py`, CC0 sfx-46).
