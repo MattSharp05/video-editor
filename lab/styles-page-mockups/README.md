@@ -17,3 +17,9 @@ versions (test brief slot plus history from past work), open issues, lessons and
 from our briefs, analytics, TASTE.md and the skill pages (`build/data_inuse.py`); candidates are parsed from the
 explainer-video STYLE.md and style.json (`build/cand.py`, needs a clone at /home/user/doorlessai/explainer-video).
 Rebuild with `cd build && python3 build.py`.
+
+## Kits as candidates (2026-12-15)
+Kits Matthew supplies are vendored in `lab/kits/` and added as candidates with frames we render ourselves:
+`build/kit_sci.py` (3D science shorts) and `build/kit_fern.py` (Faceless 3D documentary, the Fern-style kit;
+frames from its Antwerp demo shotlist, silent, headless Chromium + SwiftShader). Without the explainer-video clone,
+`build.py` reuses the last `library.json` entry for those candidates.

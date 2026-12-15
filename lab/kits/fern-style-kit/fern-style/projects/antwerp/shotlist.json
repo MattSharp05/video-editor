@@ -1,0 +1,231 @@
+{
+ "title": "The $100M Antwerp Vault Heist",
+ "fps": 30,
+ "audio": "vo.mp3",
+ "shots": [
+  {
+   "scene": "city",
+   "dur": 5.527,
+   "fadeIn": 0.6,
+   "vo": "February 2003. Antwerp. The diamond capital of the world.",
+   "stamp": [
+    "ANTWERP, BELGIUM",
+    "FEBRUARY 2003"
+   ],
+   "voStart": 0,
+   "voEndPad": 0.363
+  },
+  {
+   "scene": "vault",
+   "dur": 6.859,
+   "man": false,
+   "cam0": [
+    0.4,
+    1.5,
+    2
+   ],
+   "cam1": [
+    0,
+    1.45,
+    -16
+   ],
+   "vo": "Two floors under the Diamond Centre sits a vault. A three-ton steel door. A magnetic lock.",
+   "tags": [
+    {
+     "text": "2 FLOORS DOWN",
+     "at": [
+      -1.2,
+      2.6,
+      -6
+     ],
+     "t": 0.6
+    },
+    {
+     "text": "3-TON STEEL DOOR",
+     "at": [
+      0,
+      3,
+      -29.8
+     ],
+     "t": 2.6
+    }
+   ],
+   "voStart": 0.364,
+   "voEndPad": 0.247
+  },
+  {
+   "scene": "boxes",
+   "dur": 4.229,
+   "open": 0,
+   "counter": "total",
+   "vo": "And behind it, 160 safe deposit boxes.",
+   "cam0": [
+    0,
+    1.45,
+    5.6
+   ],
+   "cam1": [
+    0.3,
+    1.5,
+    4.3
+   ],
+   "voStart": 0.247,
+   "voEndPad": 0.479
+  },
+  {
+   "scene": "vault",
+   "dur": 7.111,
+   "guards": true,
+   "hat": true,
+   "manZ": 1,
+   "cam0": [
+    0.7,
+    1.7,
+    4.5
+   ],
+   "cam1": [
+    0.2,
+    1.5,
+    -1.5
+   ],
+   "vo": "One man rented an office in that building. For over two years, he walked past the guards like any other dealer.",
+   "voStart": 0.479,
+   "voEndPad": 0.332
+  },
+  {
+   "scene": "pen",
+   "dur": 4.067,
+   "vo": "And in his pen, a hidden camera was filming the vault.",
+   "voStart": 0.332,
+   "voEndPad": 0.48
+  },
+  {
+   "scene": "suspects",
+   "dur": 4.029,
+   "vo": "On the weekend of February 15th, his crew walked in.",
+   "tags": [
+    {
+     "text": "NOTARBARTOLO",
+     "at": [
+      0,
+      2.1,
+      1.2
+     ],
+     "t": 0.5
+    },
+    {
+     "text": "SPEEDY",
+     "at": [
+      -0.75,
+      2.05,
+      0
+     ],
+     "t": 0.8
+    },
+    {
+     "text": "THE MONSTER",
+     "at": [
+      0.75,
+      2.05,
+      0
+     ],
+     "t": 1
+    },
+    {
+     "text": "THE GENIUS",
+     "at": [
+      -1.4,
+      2,
+      -1.6
+     ],
+     "t": 1.2,
+     "dx": 120
+    },
+    {
+     "text": "KING OF KEYS",
+     "at": [
+      1.4,
+      2,
+      -1.6
+     ],
+     "t": 1.4,
+     "dx": -120
+    }
+   ],
+   "voStart": 0.48,
+   "voEndPad": 0.448
+  },
+  {
+   "scene": "boxes",
+   "dur": 4.34,
+   "open": 123,
+   "counter": "open",
+   "vo": "By Monday morning, 123 boxes were empty.",
+   "voStart": 0.447,
+   "voEndPad": 0.298
+  },
+  {
+   "scene": "diamonds",
+   "dur": 4.888,
+   "counter": true,
+   "vo": "Around 100 million dollars in diamonds, gold and cash. Gone.",
+   "voStart": 0.298,
+   "voEndPad": 0.332
+  },
+  {
+   "scene": "diamonds",
+   "dur": 1.894,
+   "variant": "single",
+   "vo": "Most of it was never found.",
+   "voStart": 0.332,
+   "voEndPad": 0.331
+  },
+  {
+   "scene": "map",
+   "dur": 5.147,
+   "tag": "TRASH BAG FOUND",
+   "vo": "But the crew made one mistake. A bag of trash, dumped by the motorway to Brussels.",
+   "voStart": 0.332,
+   "voEndPad": 0.255
+  },
+  {
+   "scene": "board",
+   "dur": 4.771,
+   "vo": "Inside it, a half-eaten salami sandwich. With his DNA on it.",
+   "tags": [
+    {
+     "text": "EXHIBIT: SANDWICH",
+     "at": [
+      1,
+      0.35,
+      0.05
+     ],
+     "t": 0.4
+    },
+    {
+     "text": "DNA MATCH",
+     "at": [
+      -0.9,
+      -1.35,
+      0.05
+     ],
+     "t": 2.8
+    }
+   ],
+   "voStart": 0.254,
+   "voEndPad": 0.28
+  },
+  {
+   "scene": "cell",
+   "dur": 5.437,
+   "fadeOut": 1,
+   "vo": "The man with the office got ten years. He still claims it was an insurance scam.",
+   "stamp": [
+    "SENTENCED",
+    "10 YEARS"
+   ],
+   "voStart": 0.28,
+   "voEndPad": 1.085
+  }
+ ]
+}
