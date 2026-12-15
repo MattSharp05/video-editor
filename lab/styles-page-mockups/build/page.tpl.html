@@ -199,8 +199,8 @@ const renderDetail=i=>{
 
   <section id="sec-refs"><h2>References</h2>
    ${s.refs.length?`<div class="refs">${s.refs.map(r=>`<div class="panel ref">${r.img?`<img src="${esc(r.img)}" alt="">`:''}<b style="font-weight:500">${r.url?`<a href="${esc(r.url)}">${esc(r.title)}</a>`:esc(r.title)}</b><p>${esc(r.note)}</p></div>`).join('')}</div>`:`<div class="none" style="margin-bottom:16px"><span>No reference videos saved for this style yet.</span><button class="btn" type="button" data-mock="Add a reference">Add a reference</button></div>`}
-   <div class="brief"><div class="row"><h3 style="margin:0">${s.status=='Candidate'?'Demo brief (from STYLE.md)':'Style brief (what a Factory session receives)'}</h3><button class="btn" type="button" id="copy">Copy</button></div><p id="briefText">${esc(s.brief)}</p></div>
-   ${s.shotplan?.length?`<h3 style="margin-top:20px">Shot plan of the demo</h3><div class="scroll panel" style="padding:0"><table><thead><tr>${s.shotplan[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.shotplan.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+   <div class="brief"><div class="row"><h3 style="margin:0">${esc(s.brief_title||(s.status=='Candidate'?'Demo brief (from STYLE.md)':'Style brief (what a Factory session receives)'))}</h3><button class="btn" type="button" id="copy">Copy</button></div><p id="briefText">${esc(s.brief)}</p></div>
+   ${s.shotplan?.length?`<h3 style="margin-top:20px">${esc(s.shotplan_title||'Shot plan of the demo')}</h3><div class="scroll panel" style="padding:0"><table><thead><tr>${s.shotplan[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.shotplan.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
    ${s.rules?.length?`<h3 style="margin-top:20px">Production rules</h3><ul class="les">${s.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   </section>
 
