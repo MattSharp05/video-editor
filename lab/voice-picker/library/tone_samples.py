@@ -61,6 +61,7 @@ if a.stage == 'gen-cb':
     import torch, torchaudio as ta
     from chatterbox.tts import ChatterboxTTS
     m = ChatterboxTTS.from_pretrained(device='cpu')
+    builtin = m.conds  # generate() keeps the last reference it was given; restore this for the built-in voice
     for k in keys:
         v = lib['voices'][k]
         if v.get('engine') == 'kokoro': continue
@@ -72,6 +73,7 @@ if a.stage == 'gen-cb':
             for l in todo:
                 cb = tones[l['tone']]['chatterbox'] if take == 'directed' else {'exaggeration': 0.5, 'cfg_weight': 0.5}
                 torch.manual_seed(a.seed); t = time.time()
+                if prompt is None: m.conds = builtin
                 wav = m.generate(l['text'], audio_prompt_path=prompt, **cb)
                 ta.save(raw(k, l['id'], take), wav, m.sr)
                 json.dump({'seed': a.seed, **cb}, open(raw(k, l['id'], take) + '.json', 'w'))
