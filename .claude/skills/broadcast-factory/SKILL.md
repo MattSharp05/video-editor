@@ -99,8 +99,10 @@ section 8, where this session goes on with `next_step`).
   the library: fail the step and say which voice is missing. Credit: `voice.credit`. Pass the lexicons
   (`--lexicon projects/<slug>/lexicon.json`, plus the brand's when there is one) so names and abbreviations are
   read as respelled; captions use each line's `caption`. Then pace every line
-  with `fit_pace.py` before assembling ([AI voiceover](../animated-video/references/ai-voiceover.md#assemble-time-check)):
-  a line still too fast at the floor gets shortened (keep the meaning; update `pace.json`) or regenerated.
+  with `fit_pace.py --lines pace.json` before assembling ([AI voiceover](../animated-video/references/ai-voiceover.md#assemble-time-check)):
+  each line is paced to the tone its role picks (tones.json) and `vo/tone_pauses.json` gives the gaps to assemble
+  with; a line still too fast at the floor gets shortened (keep the meaning; update `pace.json`) or regenerated.
+  The brief's voice is never swapped for a Chatterbox "directed" take unless Matthew asked for one.
 - **Music:** the brief's track, baked into the mix (Instagram's library can't be used through the API),
   ducked under speech. Keep its exact credit for the caption.
 - **Avatar clips** (`video.use_avatar`): `avatar-cutins` with `FACE_VIA=broadcast` so every paid call
