@@ -4,6 +4,8 @@ An explainer shows how something works. Two things decide whether it plays as a 
 
 ## The chain
 
+The chain's links are planned in `plan.json` before any line is written, and the lines follow the explanation order (hook → misconception → parts → mechanism → evidence → limit → payoff): [plan](plan.md), [order](order.md).
+
 - Each part answers a problem that the previous part created. Open the part by saying that problem out loud, as a turn the viewer can hear ("But that creates a new problem"), and follow it with the question the viewer would now ask.
 - State the problem in full, including why the obvious fix fails, before giving the answer. An answer that arrives before its problem reads as a fact dropped in.
 - Where the process carries, transforms or selects something, follow one concrete example of it through the stages, and say how each stage acts on it.
@@ -25,7 +27,7 @@ The narration and the picture tell the story together. Draft the picture beside 
 
 Every simplification, an analogy or a plain sentence, may leave details out, but what it states must still be true. Check each one by asking whether an expert would correct the sentence as said, not whether it is complete. Words like "only", "never" and "all" are where simplifications usually turn false.
 
-An analogy is a claim about how the thing works. Choose one whose steps correspond to the real process, check that correspondence against a primary source, and close it with one line that maps it back to the real thing. A simpler analogy for a different mechanism teaches the viewer something false. Name the property the real mechanism depends on, in the analogy's terms.
+An analogy is a claim about how the thing works. Choose one whose steps correspond to the real process, check that correspondence against a primary source, and close it with one line that maps it back to the real thing. A simpler analogy for a different mechanism teaches the viewer something false. Name the property the real mechanism depends on, in the analogy's terms. Every analogy gets a mapping card in `plan.json` (part → real thing → where it breaks, and a decision) before it enters the script: [plan](plan.md).
 
 ## Tone and sources
 

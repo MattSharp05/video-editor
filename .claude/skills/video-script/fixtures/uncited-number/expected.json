@@ -1,0 +1,6 @@
+{
+ "fail": [
+  "facts.claims"
+ ],
+ "planted": "line 3 says 'two microphones' (caption '2') with no claim id"
+}

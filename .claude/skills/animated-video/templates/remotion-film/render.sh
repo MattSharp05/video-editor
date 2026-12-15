@@ -2,6 +2,8 @@
 # Full render + two-pass loudness-normalize to -14 LUFS / -1.5 dBTP (Instagram). usage: [CONCURRENCY=n] ./render.sh <name>
 # Video is capped at 6 Mbit/s so a 60 s Reel lands near 40 MB, under the 50 MB limit (Matthew's rule for every Reel).
 set -e; cd "$(dirname "$0")"; n=${1:-reel}
+# A full render needs a fresh motion readout (npm run motion: quarter-scale preview + motion_check.py; review.md#motion).
+node scripts/motion.mts check
 npx tsc -p .
 npx remotion render src/index.ts Film out/$n.raw.mp4 --codec h264 --crf 18 --encoding-max-rate=6M --encoding-buffer-size=12M --concurrency=${CONCURRENCY:-2} --log=error
 # Pass 1 measures; pass 2 applies one linear gain (no pumping). linear=true alone can overshoot

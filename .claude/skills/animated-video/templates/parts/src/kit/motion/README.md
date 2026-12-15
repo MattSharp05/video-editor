@@ -5,6 +5,11 @@ own timing, machine-like secondary motion, ballistic sparks and debris, impacts 
 surroundings, a camera that ramps, whips, orbits and shakes, and a shutter with real motion blur.
 Writing this per shot is what gets cut under time pressure; calling it is cheap.
 
+**Camera since 2026-12-13:** new films move the camera only with the slow 1.05→1.10 push or pan and join scenes
+with the brand wipe ([motion principles](../../../../../references/motion-principles.md)). Use the parts, sparks,
+debris, light and shutter inside a scene's picture; the camera rig's orbits, whips, shake and `shots()` cuts are kept
+for films made before then.
+
 Everything is a pure function of a (float) frame number and seeds: no clocks, no `Math.random`, no
 state carried between frames. A still is the render, and the shutter can pose the scene at any
 sub-frame time.
@@ -96,7 +101,8 @@ instanced debris posed from bursts (`keep(p, i, age)` drops or nudges pieces).
 through positions and look points, focal length interpolated in log space; an `ease` that
 overshoots carries the camera past its key and back). `orbit(center, r, h, deg)` writes orbit keys.
 `shake(fr, hits[{at, amp, len, freq}])` trauma² noise, mostly rotation, starting a frame after the
-hit; `aim(camera, pose, shake)`; `pixelSpeed(rig, fr)` for choosing blur samples.
+hit; `aim(camera, pose, shake)`; `pixelSpeed(rig, fr)` for choosing blur samples. `shots([{at, keys}, ...])` strings rigs
+together with hard cuts (no spline across a cut; see the comment in `camera.ts`).
 
 **`shutter.tsx`** — `<Shutter fr pose samples shutter soft bloom ripple msaa>`: renders `samples`
 sub-frame times across a centred shutter with sub-pixel jitter (motion blur plus supersampling),
@@ -138,9 +144,8 @@ Particles, light, camera
   stays.
 - Interactive light is real light (a point light on the burst, intensity following the particles,
   3–6 frame decay), not an overlay.
-- Shoot low; let the subject pass over the lens; keep foreground parallax. Smooth arcs when the hero
-  is in control, whips when it isn't (a whip is ~7–10 frames). Shake is trauma², mostly rotation,
-  ~0.15–0.5 s; longer turns into motion sickness.
+- Keep foreground parallax inside the picture; let the subject pass close to the lens. (Older films: whips ~7–10
+  frames, shake trauma² ~0.15–0.5 s; new films don't whip or shake the camera.)
 - Motion blur: film-standard 180° smears dense small parts; action work used 90° or less, 45° for
   explosions. The kit defaults to ~108° (`shutter: 0.3`).
 

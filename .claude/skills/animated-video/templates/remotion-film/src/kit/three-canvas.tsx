@@ -12,8 +12,10 @@ const Drawn = ({handle}: {handle: number}) => {
   const advance = useThree((s) => s.advance);
   // Redraw after every commit, so a texture or image that arrives after the canvas mounted is on
   // screen before the frame is released.
+  // eslint-disable-next-line no-restricted-properties -- r3f's render tick needs a timestamp; no scene reads the r3f clock (frames come from useCurrentFrame)
   useEffect(() => { advance(performance.now()); });
   useEffect(() => {
+    // eslint-disable-next-line no-restricted-properties -- r3f's render tick needs a timestamp; no scene reads the r3f clock (frames come from useCurrentFrame)
     advance(performance.now());
     continueRender(handle);
   }, [advance, handle]);

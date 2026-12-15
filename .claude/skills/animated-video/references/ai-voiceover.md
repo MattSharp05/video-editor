@@ -19,8 +19,9 @@ Setup (one venv per model family; `uv` with the CPU torch index):
 `uv venv -p 3.12 .venv-qw && VIRTUAL_ENV=.venv-qw uv pip install qwen-tts soundfile --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match`.
 Chatterbox and Kokoro install lines and their gotchas are in the lab README.
 
-- Cost: 20–30 s per line for any Qwen 1.7B model with the CPU to itself (4 cores); sharing the CPU
-  between models made it ten times slower. Run one model at a time.
+- Cost: 20–30 s per line for any Qwen 1.7B model with the CPU to itself (4 cores). Run one CPU job at a time: never
+  beside a render or another model (s3-jet-engine: 30–450 s a line and one run killed; s2-monty-hall: 140–500 s).
+  Generate the next film's voice before starting a render, or between renders.
 - Disk is tight in the cloud container: drop each Qwen model from the Hugging Face cache after use
   (`lab/voice-picker/run_r2.sh` has the `drop` helper).
 
@@ -34,16 +35,40 @@ the user heard it ("the explainers sound different"). So:
 2. Build the clone prompt once with the `Base` model
    (`create_voice_clone_prompt(ref_audio, ref_text)`) and clone every line from it with a fixed
    seed (`projects/grand-canyon-01/vo/gen_vo.py`). Re-generate a bad line alone with another seed.
+3. Voices the user has already picked live in `lab/voice-picker/library/` (reference clip + its text
+   per voice, `voices.json`); `library/say.py --voice <key>` does steps 1-2 for them. A newly picked
+   voice gets its reference clip added there.
+
+## Spoken text and the lexicon
+
+The voice reads the **spoken form**: pace.json's `text` (numbers in words, no symbols or abbreviations; `qa.py
+--stage script` fails digits there), never the caption form with digits (video-script
+[ear rules](../../video-script/references/ear-rules.md)). Feed `say.py` the pace.json itself (`--lines
+projects/<slug>/pace.json` reads its `lines`). Names, abbreviations and heteronyms go in a pronunciation lexicon,
+brand first, then the video's (later files win):
+`python say.py --voice <key> --lines projects/<slug>/pace.json --out projects/<slug>/vo/ --lexicon profiles/lexicons/<brand>.json --lexicon projects/<slug>/lexicon.json`.
+Each lexicon word (`{"Uber": {"say": "OO-ber"}}`) is swapped for its `say` in the text sent to the voice only; the
+lines keep the original for the captions, the ASR check and `fit_pace.py`, and `vo/tts_text.json` records what was
+sent. When a word comes out wrong, fix its lexicon entry and regenerate the whole line.
 
 ## Assemble, time, check
+
+**Pace each line before assembling** (Explainer Playbook ch 2: never above ~170 wpm in a line). Inside a line our
+cloned voices read 180–245 wpm (15 films measured 2026-12-13); the pauses between lines hid it in the overall
+rate. After `say.py`, run
+`uv run --with numpy --with soundfile python lab/voice-picker/library/fit_pace.py --lines lines.json --dir projects/<slug>/vo/`:
+it slows each line above 168 wpm toward 162 with a pitch-keeping `atempo`, never more than 15% (keeping the
+original as `<id>.raw.wav`), and lists any line still too fast: shorten it or regenerate it with another seed. Then
+assemble. Listen for stretch artefacts on the first film that uses it (Matthew's ear decides the floor).
 
 1. Trim each line's silence (RMS envelope, threshold about -42 dB, small pre-roll and tail) and
    join with pauses: about 0.25–0.55 s, longer at the turns of the argument; keep each line's
    start in `line_starts.json` (`projects/grand-canyon-01/vo/assemble.py`).
 2. Word timings with faster-whisper (`small.en`, int8, `word_timestamps=True`, audio at 16 kHz)
    into `words.json`; the template's `align.py` does it for a recording.
-3. Check the transcript against the script word for word. A generated line that drops or changes
-   words gets regenerated. ASR also mishears (Smart Add → "smart at", travel → "treble"): when
+3. Check the transcript against the script (the spoken `text`) word for word. A generated line that drops or changes
+   words gets regenerated; a mispronounced name gets a lexicon entry first. ASR also mishears (Smart Add → "smart at", travel → "treble") and writes numbers as digits ("twenty" → "20",
+   "two hundred" → one word "200", which must be split back into two timed words for the captions): when
    only the transcript is off, fix `words.json` with a kept script; when the audio might be,
    list the line for the user to listen to.
 4. Measure the pace (AI voices ran 2.8 words/s in full sentences, slower than in short test

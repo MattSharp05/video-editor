@@ -18,7 +18,10 @@
 ## Never
 - Present the avatar as a real person.
 - Use a real person's likeness or voice.
-- Have the avatar claim first-hand use of a product. The FTC treats that as a fake testimonial.
+- Have the avatar claim first-hand use of a product. The FTC treats that as a fake testimonial. Checked in the script:
+  `qa.py --stage script` (`avatar.faceLine`) fails "I tried", "I use", "I've been using", "I bought" and the like in any
+  line of an avatar video (FACE lines carry `slot` in pace.json; the whole VO is the avatar's voice), and warns on a
+  FACE line over 12 words.
 - Run several "independent" personas pushing the same product or the same video. That breaks Meta's Inauthentic Behavior
   policy, triggers duplicate matching and runs into the FTC's insider-testimonial rule.
 

@@ -5,22 +5,40 @@ into the Grand Canyon explainer; the evidence, verdicts and studies are in `lab/
 `lab/TASTE.md` (the user's words) and `lab/round-0*/`. Principles are a vocabulary for inventing
 shots, never shots to copy.
 
-## One shot, one thread
+## Scenes, the brand wipe and the camera (Matthew, 2026-12-13; supersedes the older rules where they differ)
+
+Every new film, every style (3D included), moves like this ([families](families.md)). Films made before 2026-12-13
+are not migrated.
+- **Between scenes: one brand wipe, nothing else.** The incoming scene is revealed by a bar in the brand's accent
+  (`signal`) crossing the frame over 15 frames, starting on the cut; the outgoing scene keeps playing underneath. Its
+  whoosh starts 4 frames before the cut and is written into `sound/cues.json` by the build. No other transitions: no
+  one continuous shot, fly-throughs, morphs, dips, flashes or hard cuts between scenes, and no carriers to design.
+- **The cut lands in the pause before a scene's first word** (retime puts it there), never inside a word.
+- **Camera: a slow push from 1.05 to 1.10 over the scene, a slow pan, or still.** No orbit, dolly, crane, drone,
+  zoom, whip, shake or handheld drift; the film applies the move, scenes never move the camera.
+- **Inside a scene the rest of this page still holds:** one lead with the one accent, the mechanism acting rather
+  than a diagram, several things moving at once at different scales, the state of the world changing on the words.
+  Those moves live in the scene's picture (`src/pictures/`), never in the camera.
+
+## Inside a scene: one lead
 
 - At every moment exactly one thing is **the lead**: it carries the accent and is the brightest,
   sharpest, most-moving thing in frame. Everything else supports it or waits.
-- The next frame grows from this one. A new scene is born from the lead by a named move:
-  **transform** (it becomes something else), **travel** (it moves, the camera rides with it),
-  **open** (it opens onto the next world), **pass through** (the camera flies into it and out the
-  other side), **pull back** (it turns out to be part of something bigger), **split / merge**.
-- Every hand-off names its **carrier**: the thing that takes focus from the old lead to the new
-  one at a touch point. A transition with no carrier is a cut; cut it or find one.
-- The new lead starts in the direction and at the speed the old one was going.
-- Swapping a 3D scene for a flat overlay mid-move is a hidden cut: it reads as one.
-- Pace comes from changes of scale, speed and state landing on the words, not from cuts.
-- The camera keeps the lead inside the safe area; a zoom never crops the thing being shown.
-- Before building, write the **thread**: one row per hand-off, lead → move → next lead → carrier
-  (example: `lab/round-02/THREAD.md`).
+- Inside a picture a thing changes by a named move: **transform** (it becomes something else), **travel** (it
+  moves), **open** (it opens onto more of the world), **pull back** (it turns out to be part of something bigger,
+  shown by the world rescaling, not by the camera), **split / merge**.
+- Swapping a 3D scene for a flat overlay mid-scene is a hidden cut: it reads as one.
+- Pace comes from changes of scale, speed and state landing on the words.
+- A different world (inside a hull, the room behind a window) is its own scene after the wipe; the camera never
+  flies through a solid to reach it.
+- At the wipe, each scene is clean on its own (`src/kit/cut.ts` draws the wipe; `npm run test:cuts` checks every
+  frame around every cut):
+  - states switch on the cut frame (`t < CUT ? 1 : 0`): a ramp ending on the cut leaves a frame of the next state;
+  - a scene that returns to an earlier picture (a loop to the cover) resets what grew: s3-taipei-damper's loop showed
+    the tower 29 m off its base, still at typhoon sway;
+  - no value is computed from neighbouring times across the cut (a speed by finite difference, a trail of past
+    positions): s3-taipei-damper's pistons flashed white-hot for one frame.
+- The push keeps the lead inside the safe area and never crops the thing being shown.
 
 ## A movie, not a presentation (Matthew, 2026-11-06)
 
@@ -32,17 +50,25 @@ more like a presentation rather than a movie." (Moon tides 01, 16-29 s; motion_c
   visibly moves the thing it acts on. Tides: water streams across the ocean toward the bulges while the pull grows,
   the ocean swells as you watch, the moon travels its orbit, Earth keeps turning. Arrows and labels are accents on a
   moving picture, never the event themselves.
-- **The camera never parks.** Through every explanation it orbits, dollies or cranes slowly, so there is always
-  parallax (near things against far ones). A drift alone is not enough if nothing in the world changes.
+- **Life comes from the world, not the camera.** The camera only pushes (1.05→1.10) or pans slowly; the parallax and
+  life come from the world moving inside the picture (2026-12-13). A push alone is not enough if nothing in the world
+  changes.
 - **Several things move at once, at different scales:** the subject, the medium around it (water, air, particles), the
-  background (stars, clouds), the camera. One mover at a time reads as slides.
+  background (stars, clouds). One mover at a time reads as slides.
 - **No more than ~3 s where only overlays change.** If a line needs longer, the world must keep doing something
   that the line is about.
 - **Each step changes the state of the world** (the ocean is a different shape after "two bumps" than before), so the
   picture at the end of a line is not the picture at its start with arrows added.
-- **Check it, don't trust it:** before the full render, render a quarter-scale preview and run
-  `templates/remotion-film/motion_check.py film PREVIEW.mp4 --bar BAR.mp4` (bar: an accepted film of the same kind).
-  Every flagged second gets redesigned with the rules above, not patched with camera drift; re-run until it passes.
+- **Check it, don't trust it:** before the full render, `npm run motion` renders a quarter-scale preview, runs
+  `motion_check.py` on it and writes `motion-readout.json`; `npm run render`, `render.sh` and `render_chunks.sh` refuse
+  without a fresh one (made from the current source) that passed or was accepted with a reason
+  (`node scripts/motion.mts accept "why"`, only for a still that is on purpose). Every flagged second gets redesigned
+  with the rules above, not patched with camera drift. Recalibrated 2026-12-14 for the push/pan camera: the readout
+  first removes the push or pan from each frame pair, so only the world counts (camera-only clips of template stills
+  read 16-39 movers/s raw when panning and 0 compensated; a push or pan raised the 2 s change to 0.06-0.83, enough to
+  hide a hold). Bars: a hold is >= 2 s with <= 1 mover and the picture barely changing; sparse is >= 3 s with <= 2
+  movers (the ~3 s rule above). Accepted bars, compensated: s3-jet-engine median 54 movers/s, s3-taipei-damper 19;
+  neither has a sparse second. The numbers and how they were measured: `motion_check.py`'s header.
 
 ## One visual language per film
 
@@ -73,8 +99,9 @@ more like a presentation rather than a movie." (Moon tides 01, 16-29 s; motion_c
 ## Panes never intersect
 
 Glass cutting into what's behind it reads as broken. Keep each pane's gap to its neighbours larger
-than its thickness plus half its width × sin(tilt); folded panes rest a few px apart, never on one
-plane; moving pieces pass in front of panes, never through them.
+than its thickness plus half its width × sin(tilt) (`src/kit/panes.ts`: declare the panes and call `checkPanes`,
+which throws so the still fails); folded panes rest a few px apart, never on one plane; moving pieces pass in front
+of panes, never through them.
 
 ## The background is the film's world
 
@@ -85,17 +112,20 @@ Never an empty black slide (it reads as a presentation, and glass on black shows
 - It never competes: darker, blurred, lower contrast; the accent appears there only as a dim echo
   of what the lead does.
 - About a fifth of the foreground's speed; drifts with the camera for depth.
-- Continuous: it never cuts, and changes on the thread's beats.
+- Continuous within a scene (it changes only at a wipe), and changes on the words.
 
 ## Sound follows the visual language
 
 - Each state in the language table gets one sound, used every time it happens (found = a soft pop
-  rising in pitch item by item; placed = a soft drop rising the same way); a camera move gets a
-  whoosh sized to the move, or silence.
-- Times come from the code's own numbers (beats or exported events), never from the picture. A
-  one-shot film has no cuts, so frame-analysis "sync" warnings there are false alarms.
-- Every sound has a visible cause; restraint (about 7 weighted events per 10 s in the lab's app
-  reel); vary repeats by pitch or file.
+  rising in pitch item by item; placed = a soft drop rising the same way); the wipe gets its whoosh, the push and
+  pan stay silent.
+- Times come from the code's own numbers (beats or exported events), never from the picture. A film's
+  only cuts are its wipes (`qa-facts.json` `wipes`), so frame-analysis "sync" warnings anywhere else are false alarms.
+- Each wipe's whoosh **starts 4 frames before the cut** (`qa.py` `WHOOSH_LEAD`; the build writes it). Beds of a
+  place (cabin hum, wind) start and stop on the cut with fades of a few hundredths of a second, not long fades across
+  it.
+- Every sound has a visible cause; restraint (one density per film kind: [review](review.md#measured-checks-qapy));
+  vary repeats by pitch or file.
 - With no music, a quiet ambience bed from the background's world.
 - Until a voiceover exists, deliver two versions: effects only, and effects over a ducked music bed.
 
