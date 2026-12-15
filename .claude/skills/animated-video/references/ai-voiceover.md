@@ -39,6 +39,28 @@ the user heard it ("the explainers sound different"). So:
    per voice, `voices.json`); `library/say.py --voice <key>` does steps 1-2 for them. A newly picked
    voice gets its reference clip added there.
 
+## Direction: every line has a tone (Matthew, 2026-12-15: "this needs to be standard for every voice")
+
+Every library voice reads in five tones, defined once in `lab/voice-picker/library/tones.json`: **hook**,
+**explain** (misconception, parts, mechanism, evidence, limit), **question** (rest), **payoff** and **sign-off**. A
+line's tone comes from its pace.json `role`, so a film is directed by writing its roles honestly; nothing else to
+fill in. Each tone carries a direction in words, a target pace, the pauses around the line, and the settings the
+directed engine (Chatterbox) receives. Hear every voice in every tone on Broadcast's **Voices** tab.
+
+- **Pace per tone, always.** `fit_pace.py` reads tones.json by default: each line is paced to its tone's target
+  (hook 165, explain 160, question 140, payoff 135, sign-off 150 wpm; ceiling +6) instead of one 162 for all, and
+  writes `vo/tone_pauses.json`. Use those gaps when assembling (a line's `pause_after_s` plus the next line's
+  `pause_before_s`, at least 0.15 s) instead of one fixed gap. Lines it lists as still fast at the 0.85 floor get
+  shortened or a new seed: our Qwen clones read hooks and questions at 230-320 wpm (m5 on the sample script,
+  2026-12-15), which is what sounds rushed and robotic.
+- **Emotion is the open question.** Qwen3-TTS Base, the clone engine of our picked voices, takes no instruction: it
+  copies the delivery of its reference clip. The only engine here with an emotion control is Chatterbox
+  (`exaggeration`, `cfg_weight` per tone). The Voices tab plays both takes of every line ("Today's method" and
+  "Directed"); until Matthew has compared them, films stay on Qwen with tone pacing, and a directed take is used
+  only when he asks for it.
+- **New voices and new tones** are added in the library (voices.json, tones.json), then
+  `tone_samples.py` regenerates the takes and Broadcast's `scripts/sync-voices-library.mjs` mirrors them.
+
 ## Spoken text and the lexicon
 
 The voice reads the **spoken form**: pace.json's `text` (numbers in words, no symbols or abbreviations; `qa.py
@@ -56,13 +78,14 @@ sent. When a word comes out wrong, fix its lexicon entry and regenerate the whol
 **Pace each line before assembling** (Explainer Playbook ch 2: never above ~170 wpm in a line). Inside a line our
 cloned voices read 180–245 wpm (15 films measured 2026-12-13); the pauses between lines hid it in the overall
 rate. After `say.py`, run
-`uv run --with numpy --with soundfile python lab/voice-picker/library/fit_pace.py --lines lines.json --dir projects/<slug>/vo/`:
-it slows each line above 168 wpm toward 162 with a pitch-keeping `atempo`, never more than 15% (keeping the
+`uv run --with numpy --with soundfile python lab/voice-picker/library/fit_pace.py --lines projects/<slug>/pace.json --dir projects/<slug>/vo/`:
+it slows each line above its tone's ceiling toward the tone's target ([Direction](#direction-every-line-has-a-tone-matthew-2026-12-15-this-needs-to-be-standard-for-every-voice); a line
+with no role: above 168 toward 162) with a pitch-keeping `atempo`, never more than 15% (keeping the
 original as `<id>.raw.wav`), and lists any line still too fast: shorten it or regenerate it with another seed. Then
 assemble. Listen for stretch artefacts on the first film that uses it (Matthew's ear decides the floor).
 
 1. Trim each line's silence (RMS envelope, threshold about -42 dB, small pre-roll and tail) and
-   join with pauses: about 0.25–0.55 s, longer at the turns of the argument; keep each line's
+   join with the tone pauses from `vo/tone_pauses.json` (without roles: about 0.25–0.55 s, longer at the turns of the argument); keep each line's
    start in `line_starts.json` (`projects/grand-canyon-01/vo/assemble.py`).
 2. Word timings with faster-whisper (`small.en`, int8, `word_timestamps=True`, audio at 16 kHz)
    into `words.json`; the template's `align.py` does it for a recording.

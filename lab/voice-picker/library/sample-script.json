@@ -1,0 +1,26 @@
+{
+  "_note": "The sample script every library voice reads, one line per tone, so voices compare like for like on the Voices tab. Spoken form (ear rules). 'stress' lists the words the direction leans on (shown in gold); 'direction' is this line's note on top of its tone.",
+  "title": "How your phone finds you",
+  "lines": [
+    {"id": "1", "tone": "hook", "role": "hook",
+     "text": "Your phone can find you anywhere on Earth, and it never sends a thing.",
+     "stress": ["never sends"],
+     "direction": "Quick and bright, a tiny lift on \"anywhere\", hard stop on \"never sends a thing\"."},
+    {"id": "2", "tone": "explain", "role": "mechanism",
+     "text": "About thirty satellites circle above you, each one shouting the exact time, over and over.",
+     "stress": ["exact time"],
+     "direction": "Steady and warm; \"over and over\" a touch lighter, like a shrug."},
+    {"id": "3", "tone": "question", "role": "rest",
+     "text": "So how does a clock tell you where you are?",
+     "stress": ["clock"],
+     "direction": "Slow down, lift on \"where you are\", leave it hanging."},
+    {"id": "4", "tone": "payoff", "role": "payoff",
+     "text": "The tiny delays between those clocks are your location.",
+     "stress": ["delays", "location"],
+     "direction": "A beat before it, slower, drop the pitch on \"your location\"."},
+    {"id": "5", "tone": "signoff", "role": "signoff",
+     "text": "Follow for one more thing your phone does without telling you.",
+     "stress": ["without telling you"],
+     "direction": "Bright and short, a smile on \"without telling you\"."}
+  ]
+}

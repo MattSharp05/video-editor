@@ -40,6 +40,8 @@ def main():
     if a.voice not in lib['voices']:
         raise SystemExit(f"Unknown voice {a.voice}. Library voices: {', '.join(lib['voices'])}")
     v = lib['voices'][a.voice]
+    if v.get('engine', 'qwen') != 'qwen' or 'ref' not in v:
+        raise SystemExit(f"{a.voice} is a {v.get('engine')} voice with no Qwen reference clip; say.py clones Qwen voices only.")
     lines = json.load(open(a.lines))
     lines = lines.get('lines', lines) if isinstance(lines, dict) else lines
     lines = [l if isinstance(l, dict) else {'id': f'line_{i:02d}', 'text': l} for i, l in enumerate(lines)]

@@ -12,7 +12,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--lines', required=True); ap.add_argument('--dir', required=True)
 ap.add_argument('--target', type=float, default=162); ap.add_argument('--ceiling', type=float, default=168)
 ap.add_argument('--floor', type=float, default=0.85)
+ap.add_argument('--tones', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tones.json'),
+                help="tones.json: a line with a pace.json role is paced to its tone's target_wpm (ceiling +6) instead")
+ap.add_argument('--no-tones', action='store_true', help='one target and ceiling for every line, as before tones')
 a = ap.parse_args()
+TONES = [] if a.no_tones or not os.path.exists(a.tones) else json.load(open(a.tones))['tones']
+def tone_of(role):
+    if not role or not TONES: return None
+    return next((t for t in TONES if role in t['roles']), next((t for t in TONES if t['id'] == 'explain'), None))
+pauses = {}
 lines = json.load(open(a.lines))
 lines = lines.get('lines', lines) if isinstance(lines, dict) else lines
 lines = [l if isinstance(l, dict) else {'id': f'line_{i:02d}', 'text': l} for i, l in enumerate(lines)]
@@ -37,12 +45,19 @@ for i, l in enumerate(lines):
     if not os.path.exists(raw): shutil.copyfile(wav, raw)
     n = len(re.findall(r"[A-Za-z0-9%$']+", l['text']))
     wpm = n / speech_s(raw) * 60
-    if wpm <= a.ceiling:
-        shutil.copyfile(raw, wav); print(f'{name}  {wpm:5.0f} wpm  kept'); continue
-    tempo = max(a.floor, a.target / wpm)
+    tone = tone_of(l.get('role'))
+    target, ceiling = (tone['target_wpm'], tone['target_wpm'] + 6) if tone else (a.target, a.ceiling)
+    if tone: pauses[name] = {'tone': tone['id'], 'pause_before_s': tone['pause_before_s'], 'pause_after_s': tone['pause_after_s']}
+    if wpm <= ceiling:
+        shutil.copyfile(raw, wav); print(f'{name}  {wpm:5.0f} wpm  kept' + (f"  ({tone['id']})" if tone else '')); continue
+    tempo = max(a.floor, target / wpm)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-filter:a', f'atempo={tempo:.4f}', wav], check=True)
     after = n / speech_s(wav) * 60
     print(f'{name}  {wpm:5.0f} wpm  -> {after:5.0f} wpm  (atempo {tempo:.3f})')
-    if after > a.ceiling + 2: left.append(f'{name} ({after:.0f} wpm)')
+    if after > ceiling + 2: left.append(f'{name} ({after:.0f} wpm)')
+if pauses:
+    # assemble.py reads this for the gap after each line (its pause_after plus the next line's pause_before).
+    json.dump(pauses, open(os.path.join(a.dir, 'tone_pauses.json'), 'w'), indent=1)
+    print('tone pauses written to', os.path.join(a.dir, 'tone_pauses.json'))
 if left:
     print('still fast at the floor, shorten or regenerate:', ', '.join(left)); sys.exit(1)
