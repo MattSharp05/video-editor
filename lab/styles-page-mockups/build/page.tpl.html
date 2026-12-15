@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Styles library mockup</title>
+<meta name="claude:search" content="A clickable mockup of a Styles library page for a video studio dashboard. Each style is a card with its name above and a carousel of example frames; clicking a card opens the style's page with its example videos, how it is made, references, the style brief, versions, open issues, lessons and a scorecard. Filter buttons narrow the grid to 3D, 2D, in-use or candidate styles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f4ee,#0b1a1c);--surface:light-dark(#fff,#11262a);--surface-2:light-dark(#faf9f5,#152d31);--hover:light-dark(#f0efe7,#1a3539);--line:light-dark(#e2e0d6,#223c40);--line-2:light-dark(#cdcabd,#2f4c51);
+--ink:light-dark(#10292d,#eef2ec);--ink-2:light-dark(#3f5457,#b6c5c1);--ink-3:light-dark(#66726f,#8ea19d);--accent:light-dark(#0f3238,#d9ebe5);--on-accent:light-dark(#fff,#0c2f35);--accent-soft:light-dark(#e3ebe8,#1d3a3e);--accent-ink:light-dark(#1d5560,#a6d6ca);
+--gold:light-dark(#8c7b33,#d2bf6e);--gold-soft:light-dark(#f3eedb,#2e2a17);--warn:light-dark(#9a5b12,#e3b35e);--warn-soft:light-dark(#fbf1df,#30240f);--good:light-dark(#2f7d57,#6cc79a);--good-soft:light-dark(#e6f2eb,#15301f);
+--rail:light-dark(#eeede5,#0e2124);--rail-2:light-dark(#fff,#183236);--rail-ink:light-dark(#4d5f5f,#a9bab6);--rail-line:light-dark(#e0ded3,#1d3639);
+--shadow:0 1px 2px rgba(16,41,45,.06),0 1px 3px rgba(16,41,45,.04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.app{display:flex;min-height:100vh}
+aside{width:232px;flex:none;background:var(--rail);border-right:1px solid var(--rail-line);padding:22px 14px}
+.brand{font-weight:500;font-size:17px;padding:4px 10px 22px;display:flex;gap:9px;align-items:center}.brand i{width:22px;height:22px;border-radius:7px;background:var(--accent)}
+nav a{display:block;padding:8px 12px;border-radius:9px;color:var(--rail-ink);font-size:14px;margin-bottom:2px;text-decoration:none}
+nav a[aria-current]{background:var(--rail-2);color:var(--ink);font-weight:500;box-shadow:var(--shadow)}
+main{flex:1;padding:34px clamp(16px,3vw,40px) 60px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-size:32px;font-weight:500;line-height:1.05;margin:0}.sub{color:var(--ink-3);font-size:14px;margin-top:6px}
+h2{font-size:20px;font-weight:500;margin:0 0 14px}h3{font-size:14px;font-weight:500;margin:0 0 6px;color:var(--ink-2)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;background:var(--surface);min-height:40px}
+.btn.pri{border:0;background:var(--accent);color:var(--on-accent)}
+.btn:focus-visible,.pills button:focus-visible,.track:focus-visible,.close:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pills button{border-radius:999px;padding:8px 15px;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);min-height:36px}
+.pills button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 24px}
+.title{font-size:15px;font-weight:500;margin:0 0 9px 2px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+.tag.use{background:var(--good-soft);color:var(--good)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:box-shadow .15s,translate .15s}
+.card:hover{box-shadow:0 24px 48px -20px rgba(16,41,45,.3),0 2px 6px rgba(16,41,45,.06);translate:0 -2px}
+.media{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:9/16;background:#000;outline:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#10292d;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s}
+.arrow svg{width:14px;height:14px}.prev{left:10px}.next{right:10px}
+.media:hover .arrow:not([hidden]),.card:hover .arrow:not([hidden]),.card:focus-within .arrow:not([hidden]){opacity:1;pointer-events:auto}
+.arrow[hidden]{display:grid;opacity:0!important;pointer-events:none!important}
+.count{position:absolute;top:10px;right:10px;background:rgba(16,41,45,.7);color:#fff;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;opacity:0;transition:opacity .15s}
+.card:hover .count,.media:hover .count{opacity:1}
+.dots{display:flex;justify-content:center;gap:5px;padding:11px 0 2px;min-height:22px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background .15s,transform .15s}
+.dots i.on{background:var(--accent);transform:scale(1.15)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3);padding:4px 12px 12px;white-space:nowrap}
+.meta span:first-child{overflow:hidden;text-overflow:ellipsis}
+.empty{aspect-ratio:9/16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--surface-2);color:var(--ink-3);font-size:13px;text-align:center;border-bottom:1px dashed var(--line-2);padding:12px}
+.note{color:var(--ink-3);font-size:13px;margin-top:40px;max-width:70ch}
+/* detail */
+#detail[hidden],#list[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink-3);font-size:14px;padding:6px 0;margin-bottom:14px;min-height:44px}
+.back:hover{color:var(--ink)}.back svg{width:14px;height:14px}.back{white-space:nowrap}
+.dhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.dhead h1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dhead p{color:var(--ink-2);margin:10px 0 0;max-width:68ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.jump{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 26px;position:sticky;top:0;background:var(--bg);z-index:3;padding-top:6px}
+.jump a{flex:none;padding:9px 12px;font-size:14px;color:var(--ink-3);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.jump a:hover{color:var(--ink)}.jump a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+section{scroll-margin-top:60px;margin-bottom:44px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ov{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.ov .card{cursor:default}.ov .card:hover{translate:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.facts ul{margin:0;padding-left:18px;color:var(--ink-2)}
+.fail{display:flex;gap:14px;align-items:flex-start;background:var(--warn-soft);border-radius:12px;padding:14px}
+.fail img{width:88px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;flex:none}
+.fail b{color:var(--warn);font-weight:500;display:block;margin-bottom:2px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.exi{display:flex;gap:14px}.exi img{width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.exi .k{font-size:13px;color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}
+.stats div{background:var(--surface-2);border-radius:8px;padding:6px 8px}.stats b{display:block;font-weight:500;font-size:16px}.stats span{font-size:12px;color:var(--ink-3)}
+.made{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.made ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px}.made code{font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}dt{color:var(--ink-3)}dd{margin:0;color:var(--ink-2)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.sw i{width:26px;height:26px;border-radius:6px;border:1px solid var(--line)}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:16px}
+.ref img{width:100%;border-radius:8px;display:block;margin-bottom:10px;max-height:300px;object-fit:cover}
+.ref p{margin:4px 0 0;color:var(--ink-2);font-size:14px}.ref a{color:var(--accent-ink)}
+.brief{background:var(--accent-soft);border-radius:12px;padding:16px 18px}
+.brief .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.brief p{margin:0;max-width:80ch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink-3);font-weight:500;background:var(--surface-2)}
+.scroll{overflow-x:auto}
+.vers{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}
+.ver{flex:0 0 190px}.ver img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;background:#000}
+.ver b{display:block;font-weight:500;margin-top:8px}.ver span{font-size:13px;color:var(--ink-3)}.ver p{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+.ver .arrowto{align-self:center}
+.none{border:1.5px dashed var(--line-2);border-radius:12px;padding:20px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.iss{display:grid;gap:10px}
+.is{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.is img{width:54px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;flex:none}
+.is .ph{width:54px;aspect-ratio:9/16;border-radius:6px;flex:none;background:var(--surface-2);border:1px dashed var(--line-2)}
+.is div{flex:1}.is small{color:var(--ink-3);font-size:13px}
+.st{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+input[type=text]{flex:1 1 260px;font:inherit;font-size:16px;border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;background:var(--surface);color:var(--ink);min-height:44px}
+.les{margin:0;padding-left:20px;color:var(--ink-2)}.les li{margin-bottom:6px}
+.stars{display:flex;gap:2px}.stars button{border:0;background:none;font-size:20px;line-height:1;padding:4px;color:var(--line-2);min-width:32px;min-height:32px}.stars button.on{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.muted{color:var(--ink-3);font-size:13px}
+@media(max-width:760px){aside{display:none}.top{align-items:flex-start;flex-direction:column}.arrow{display:none}.ov{grid-template-columns:1fr}.ov>div:first-child{max-width:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="app">
+<aside><div class="brand"><i></i>Broadcast</div><nav>
+<a href="#">Workflow</a><a href="#">Tracking</a><a href="#">Insights</a><a href="#">Accounts</a><a href="#">Content Factory</a><a href="#">Posts</a><a href="#">Routines</a><a href="#" aria-current="page" id="navStyles">Styles</a></nav></aside>
+<main>
+<div id="list">
+<div class="top"><div><h1>Styles</h1><div class="sub" id="sub"></div></div><button class="btn pri" type="button" data-mock="Add style">Add style</button></div>
+<div class="pills" id="pills"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Mockup. Click a card to open its style page. Slides are stills standing in for example videos; the label under the dots names the video each came from. Details for styles in use come from our project briefs, skill pages and reviews; candidate details come from the explainer-video demos. Buttons are not wired up.</p>
+</div>
+<div id="detail" hidden></div>
+</main></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const S=__DATA__;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chev=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const F=[['All','all'],['3D','3D'],['2D','2D'],['In use','In use'],['Candidates','Candidate']];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let filter='all';
+const tag=s=>s.status=='Candidate'?'<span class="tag">Candidate</span>':'<span class="tag use">In use</span>';
+const carousel=(s,i)=>{
+  const n=s.slides.length;
+  return n?`<div class="media">
+    <div class="track" tabindex="0" aria-label="${esc(s.name)} examples">${s.slides.map((x,j)=>`<img src="${esc(x.img)}" alt="${esc(s.name)}, example ${j+1} of ${n}" loading="lazy">`).join('')}</div>
+    ${n>1?`<button class="arrow prev" type="button" aria-label="Previous example" hidden>${chev('M10 3 5 8l5 5')}</button><button class="arrow next" type="button" aria-label="Next example">${chev('M6 3l5 5-5 5')}</button><span class="count">1/${n}</span>`:''}
+  </div><div class="dots">${n>1?s.slides.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):''}</div>`
+  :`<div class="empty"><span>No examples yet</span><span>Render the test brief</span></div><div class="dots"></div>`;
+};
+const meta=s=>`<div class="meta"><span class="from">${esc(s.slides.length?s.slides[0].from:'Not used yet')}</span><span>${s.slides.length} example${s.slides.length==1?'':'s'}</span></div>`;
+const card=(s,i)=>`<div class="item" data-i="${i}"><div class="title">${esc(s.name)}${s.status=='Candidate'?'<span class="tag">Candidate</span>':''}</div>
+  <div class="card" role="link" tabindex="0" aria-label="Open ${esc(s.name)}">${carousel(s,i)}${meta(s)}</div></div>`;
+const grid=document.getElementById('grid'),pills=document.getElementById('pills'),list=document.getElementById('list'),detail=document.getElementById('detail');
+const renderList=()=>{
+  const l=S.map((s,i)=>[s,i]).filter(([s])=>filter=='all'||s.dim==filter||s.status==filter);
+  grid.innerHTML=l.map(([s,i])=>card(s,i)).join('');
+  pills.innerHTML=F.map(([t,v])=>`<button type="button" data-f="${v}" aria-pressed="${v==filter}">${t}${v=='all'?' '+S.length:''}</button>`).join('');
+  const use=S.filter(s=>s.status=='In use').length;
+  document.getElementById('sub').textContent=`${S.length} styles · ${use} in use, ${S.length-use} candidates`;
+};
+const sync=item=>{
+  const s=S[item.dataset.i],t=item.querySelector('.track');if(!t)return;
+  const k=t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0,n=s.slides.length;
+  item.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j==k));
+  const f=item.querySelector('.from');if(f)f.textContent=s.slides[k]?.from||'';
+  const p=item.querySelector('.prev'),x=item.querySelector('.next'),c=item.querySelector('.count');
+  if(p){p.hidden=k==0;x.hidden=k==n-1;c.textContent=`${k+1}/${n}`}
+};
+const go=(item,d)=>{const t=item.querySelector('.track');t.scrollTo({left:(Math.round(t.scrollLeft/t.clientWidth)+d)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+const SECS=[['overview','Overview'],['examples','Examples'],['made','How it’s made'],['refs','References'],['versions','Versions'],['issues','Open issues'],['lessons','Lessons'],['score','Scorecard']];
+const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="muted">Not recorded yet</span>';
+const dd=v=>v&&v!='—'?esc(v):'<span class="muted">Not recorded yet</span>';
+const renderDetail=i=>{
+  const s=S[i],m=s.made,key='issues-'+s.id,mine=store.get(key,[]),rate=store.get('rate-'+s.id,{});
+  const issues=[...s.issues.map(x=>({...x,local:false})),...mine.map(x=>({...x,local:true}))];
+  const vrows=s.versions.length?s.versions:[];
+  detail.innerHTML=`
+  <button class="back" type="button" id="back">${chev('M10 3 5 8l5 5')} All styles</button>
+  <div class="dhead"><div><h1>${esc(s.name)} ${tag(s)}</h1><p>${esc(s.summary)}</p></div>
+   <div class="acts"><button class="btn pri" type="button" data-mock="Render the test brief">Render test brief</button><button class="btn" type="button" data-mock="Use for next video">Use for next video</button><button class="btn" type="button" data-mock="${s.status=='Candidate'?'Promote':'Retire'}">${s.status=='Candidate'?'Promote':'Retire'}</button></div></div>
+  <nav class="jump" aria-label="Sections">${SECS.map(([id,t],k)=>`<a href="#${s.id}" data-sec="${id}" class="${k?'':'on'}">${t}</a>`).join('')}</nav>
+
+  <section id="sec-overview"><div class="ov"><div class="item" data-i="${i}"><div class="card">${carousel(s,i)}${meta(s)}</div></div>
+   <div><div class="facts">
+    <div class="panel"><h3>Suits</h3>${li(s.suits)}</div>
+    <div class="panel"><h3>Avoid for</h3>${li(s.avoid)}</div>
+    ${s.signature?`<div class="panel"><h3>Signature</h3><div style="color:var(--ink-2)">${esc(s.signature)}</div></div>`:''}
+   </div>
+   ${s.failure?`<div class="fail" style="margin-top:14px">${s.failure_img?`<img src="${esc(s.failure_img)}" alt="">`:''}<div><b>Typical failure</b>${esc(s.failure)}${s.failure_note?`<div class="muted" style="margin-top:6px">${esc(s.failure_note)}</div>`:''}</div></div>`:''}
+   </div></div></section>
+
+  <section id="sec-examples"><h2>Examples</h2>${s.examples.length?`<div class="ex">${s.examples.map(e=>`<div class="panel exi"><img src="${esc(e.img)}" alt="">
+   <div><b style="font-weight:500">${esc(e.title)}</b><div class="k">${esc(e.date)} · ${esc(e.length)} · ${esc(e.format)}</div><div style="color:var(--ink-2);font-size:14px;margin-top:6px">${esc(e.note)}</div>
+   <div class="stats"><div><b>—</b><span>Views at 72 h</span></div><div><b>—</b><span>Retention</span></div><div><b>—</b><span>Saves</span></div></div>
+   <div class="k">Not in Insights yet · ${esc(e.cost)}</div></div></div>`).join('')}</div>`
+   :`<div class="none"><span>No videos made in this style yet.</span><button class="btn" type="button" data-mock="Use for next video">Use for next video</button></div>`}</section>
+
+  <section id="sec-made"><h2>How it’s made</h2><div class="made">
+   <div class="panel"><h3>Skill and pages to read first</h3><div style="margin-bottom:6px">${esc(m.skill)}</div>${li(m.pages)}</div>
+   <div class="panel"><h3>Kit parts</h3>${li(m.kit)}<h3 style="margin-top:12px">Tools</h3>${li(m.tools)}</div>
+   <div class="panel"><h3>Look</h3><dl><dt>Palette</dt><dd>${m.palette.length?`<div class="sw">${m.palette.map(c=>`<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('')}</div>`:dd('')}</dd>
+    <dt>Type</dt><dd>${dd(m.type)}</dd><dt>Light</dt><dd>${dd(m.light)}</dd><dt>Camera</dt><dd>${dd(m.camera)}</dd><dt>Frame rate</dt><dd>${dd(m.fps)}</dd></dl></div>
+   <div class="panel"><h3>Sound</h3><div style="color:var(--ink-2);font-size:14px">${dd(m.sound)}</div><h3 style="margin-top:12px">Render cost</h3><div style="color:var(--ink-2);font-size:14px">${dd(m.cost)}</div></div>
+  </div></section>
+
+  <section id="sec-refs"><h2>References</h2>
+   ${s.refs.length?`<div class="refs">${s.refs.map(r=>`<div class="panel ref">${r.img?`<img src="${esc(r.img)}" alt="">`:''}<b style="font-weight:500">${r.url?`<a href="${esc(r.url)}">${esc(r.title)}</a>`:esc(r.title)}</b><p>${esc(r.note)}</p></div>`).join('')}</div>`:`<div class="none" style="margin-bottom:16px"><span>No reference videos saved for this style yet.</span><button class="btn" type="button" data-mock="Add a reference">Add a reference</button></div>`}
+   <div class="brief"><div class="row"><h3 style="margin:0">${s.status=='Candidate'?'Demo brief (from STYLE.md)':'Style brief (what a Factory session receives)'}</h3><button class="btn" type="button" id="copy">Copy</button></div><p id="briefText">${esc(s.brief)}</p></div>
+   ${s.shotplan?.length?`<h3 style="margin-top:20px">Shot plan of the demo</h3><div class="scroll panel" style="padding:0"><table><thead><tr>${s.shotplan[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.shotplan.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+   ${s.rules?.length?`<h3 style="margin-top:20px">Production rules</h3><ul class="les">${s.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  </section>
+
+  <section id="sec-versions"><h2>Versions</h2>
+   <div class="none" style="margin-bottom:16px"><span>Test brief: not rendered in this style yet. Each change to the style renders the same brief again, so versions compare like for like.</span><button class="btn pri" type="button" data-mock="Render the test brief">Render test brief</button></div>
+   ${vrows.length?`<h3>History from past work</h3><div class="vers">${vrows.map(v=>`<div class="ver">${v.img?`<img src="${esc(v.img)}" alt="">`:''}<b>${esc(v.label)}</b><span>${esc(v.date||'Date not recorded')}</span><p>${esc(v.change)}</p></div>`).join('')}</div>`:''}
+  </section>
+
+  <section id="sec-issues"><h2>Open issues <span class="muted" style="font-size:15px">${issues.length}</span></h2>
+   <div class="iss">${issues.length?issues.map(x=>`<div class="is">${x.img?`<img src="${esc(x.img)}" alt="">`:'<span class="ph"></span>'}<div><div>${esc(x.text)}</div><small>${esc(x.who)} · ${esc(x.date)}${x.local?' · added here':''}</small></div><span class="st">Open</span></div>`).join(''):'<div class="muted">No open issues.</div>'}</div>
+   <form id="addIssue"><input type="text" id="issueText" placeholder="Describe what to fix in this style" aria-label="New issue"><button class="btn pri" type="submit">Add issue</button></form>
+   <div class="muted" style="margin-top:6px">An issue stays open until a new version shows it fixed. In this mockup, added issues are kept in your browser only.</div>
+  </section>
+
+  <section id="sec-lessons"><h2>Lessons</h2><ul class="les">${s.lessons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+
+  <section id="sec-score"><h2>Scorecard</h2>${vrows.length?`<div class="scroll panel" style="padding:0"><table><thead><tr><th>Version</th><th>Your rating</th><th>Render cost</th><th>Posted results</th></tr></thead><tbody>
+   ${vrows.map((v,k)=>`<tr><td>${esc(v.label)}</td><td><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button type="button" aria-label="${n} of 5" class="${(rate[k]||0)>=n?'on':''}" data-n="${n}">★</button>`).join('')}</div></td><td>${k==vrows.length-1?esc(m.cost):'<span class="muted">—</span>'}</td><td><span class="muted">Not in Insights yet</span></td></tr>`).join('')}
+   </tbody></table></div>`:'<div class="muted">The scorecard fills in once the style has a version.</div>'}</section>`;
+};
+const show=()=>{
+  const id=location.hash.slice(1),i=S.findIndex(s=>s.id==id);
+  if(i<0){detail.hidden=true;list.hidden=false;return}
+  renderDetail(i);list.hidden=true;detail.hidden=false;sync(detail.querySelector('.item'));window.scrollTo(0,0);
+};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.arrow');if(a){e.stopPropagation();go(a.closest('.item'),a.classList.contains('next')?1:-1);return}
+  const mk=e.target.closest('[data-mock]');if(mk){toast(`Mockup: “${mk.dataset.mock}” isn’t wired up yet`);return}
+  const p=e.target.closest('#pills button');if(p){filter=p.dataset.f;renderList();return}
+  if(e.target.closest('#back')){location.hash='';return}
+  if(e.target.closest('#navStyles')){e.preventDefault();location.hash='';return}
+  const j=e.target.closest('.jump a');if(j){e.preventDefault();document.getElementById('sec-'+j.dataset.sec).scrollIntoView({behavior:'smooth'});return}
+  if(e.target.closest('#copy')){navigator.clipboard?.writeText(document.getElementById('briefText').textContent).then(()=>toast('Brief copied'),()=>toast('Copy was blocked'));return}
+  const st=e.target.closest('.stars button');if(st){const id=S[detail.querySelector('.item').dataset.i].id,r=store.get('rate-'+id,{});r[st.parentElement.dataset.k]=+st.dataset.n;store.set('rate-'+id,r);st.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=+st.dataset.n));return}
+  const c=e.target.closest('#grid .card');if(c){location.hash=S[c.closest('.item').dataset.i].id}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.classList?.contains('track')){if(e.key=='ArrowRight'){e.preventDefault();go(e.target.closest('.item'),1)}if(e.key=='ArrowLeft'){e.preventDefault();go(e.target.closest('.item'),-1)}return}
+  if(e.target.matches?.('#grid .card')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();location.hash=S[e.target.closest('.item').dataset.i].id}
+});
+document.addEventListener('scroll',e=>{if(e.target.classList?.contains('track'))sync(e.target.closest('.item'))},true);
+document.addEventListener('submit',e=>{if(e.target.id!='addIssue')return;e.preventDefault();const v=document.getElementById('issueText').value.trim();if(!v)return;
+  const i=+detail.querySelector('.item').dataset.i,key='issues-'+S[i].id,l=store.get(key,[]);const d=new Date();
+  l.push({text:v,who:'You',date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,img:null});store.set(key,l);renderDetail(i);sync(detail.querySelector('.item'));document.getElementById('sec-issues').scrollIntoView()});
+const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){const id=x.target.id.slice(4);detail.querySelectorAll('.jump a').forEach(a=>a.classList.toggle('on',a.dataset.sec==id))}},{rootMargin:'-20% 0px -70% 0px'});
+new MutationObserver(()=>{detail.querySelectorAll('section').forEach(s=>io.observe(s))}).observe(detail,{childList:true});
+addEventListener('hashchange',show);
+renderList();show();
+}
+</script></body></html>
