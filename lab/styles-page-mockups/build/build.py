@@ -10,3 +10,5 @@ for s in base:
 tpl=open('page.tpl.html').read()
 open('../carousel/index.html','w').write(tpl.replace('__DATA__',json.dumps(out,ensure_ascii=False)))
 print('built',len(out))
+# The data Broadcast mirrors for its Styles tab (broadcast: node scripts/sync-styles-library.mjs ../video-editor).
+open('library.json','w').write(json.dumps(out,ensure_ascii=False,indent=1)+'\n')
