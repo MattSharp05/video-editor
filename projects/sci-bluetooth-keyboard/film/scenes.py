@@ -13,7 +13,7 @@ LAP = (0, 44, DESK)
 ANT = (7.5, 6.2, .4)                  # where the radio sits in the keyboard: back edge, right of the middle
 
 
-def shot(name, samples=24):
+def shot(name, samples=20):
     def deco(fn):
         def run(S):
             State.cut = State.wash = None
@@ -52,14 +52,14 @@ def glyph(name, s, size, loc, rot=(pi / 2, 0, 0), k=3.0, color=GREEN, depth=None
     return o
 
 
-def spark(S, name, path, size=.07, power=3.0, k=30, on=None):
+def spark(S, name, path, size=.07, power=3.0, k=30, on=None, tail=8):
     """A bright green grain with its own light. path(t) -> position."""
     R = B.empty(name)
     B.track(R, "location", path, S)
     o = B.prim("uv_sphere", name + "S", glow("SparkM", GREEN, k * .22, clip=False), radius=size, segments=24, ring_count=16)
     l = B.point(name + "L", (0, 0, 0), power, size * 2, GREEN)
     o.parent = l.parent = R
-    for i in range(1, 9):
+    for i in range(1, tail + 1):
         q = B.prim("uv_sphere", f"{name}T{i}", glow(f"SparkT{i}", GREEN, k * .20 * .78 ** i, clip=False), radius=size * .88 ** i, segments=16, ring_count=10)
         B.track(q, "location", lambda t, i=i: path(t - .016 * i), S)
         B.track(q, "scale", lambda t, i=i: (max(.001, on(t) if on else 1),) * 3, S)
@@ -199,8 +199,8 @@ def s02(S):
     finger(S, lambda t: (AX + .05, AY + .05 - 1.2 * B.smooth(t, .1, .9), CAP_Z + .34 + .42 * B.out(t, .05, .2, 2) + 3.6 * B.smooth(t, .12, .95)), lean=36, yaw=-16)
     l = B.point("Al", (AX, AY - .6, 2.1), 0, .25, (1, .62, .25))
     B.track(l.data, "energy", lambda t: 5 * B.smooth(t, t0, t0 + .3), S)
-    pth = [(AX, AY - 1.05, .60), (AX, AY - 1.05, -.95), (AX + .5, AY - 1.05, -1.2), (AX + 5, AY - 1.05, -1.2)]
-    spark(S, "Sp", lambda t: along(pth, .22 * B.smooth(t, t1 - .25, t1 + .30) + .78 * B.smooth(t, t1 + .30, S.dur + .4)), .075, 9,
+    pth = [(AX, AY - 1.05, .60), (AX, AY - 1.05, -.58), (AX + 4.2, AY - 1.05, -.58)]
+    spark(S, "Sp", lambda t: along(pth, .22 * B.smooth(t, t1 - .25, t1 + .25) + .78 * B.smooth(t, t1 + .25, S.dur + .9)), .075, 9,
           on=lambda t: B.smooth(t, t1 - .32, t1 - .18))
     c0, c1 = Vector((AX + .2, AY, 1.15)), Vector((AX + .2, AY, .35))
     c = lambda t: c0.lerp(c1, B.smooth(t, t0 + .2, t1 + .2))
@@ -255,9 +255,7 @@ def s05(S):
 def s06(S):
     """Every cap lifts off; each key has its own switch below."""
     dark_room(1.0)
-    ks = keyboard(S, near=(-5, 11), plate_glow=.8)
-    for lab, x, y, w, row in key_pos():
-        pass
+    ks = keyboard(S, near=(-5, 11), plate_glow=.5)
     simple_switches(near=(-5, 12), skip=())
     desk()
     light((-6, 1, 0), 24, .85, 1.1, 1.2)
@@ -266,6 +264,9 @@ def s06(S):
     for o in caps:
         x, y, z = o.location
         d = .02 + .035 * math.hypot(x - AX, y - AY) + r.uniform(0, .05)
+        if any(ww > 5 and abs(x - kx) < .1 and abs(y - ky) < .1 for _, kx, ky, ww, _ in key_pos()):
+            B.track(o, "location", lambda t, x=x, y=y: (x, y - 26 * max(0, t - .1) ** 2, CAP_Z + 2.2 * B.smooth(t, .05, .5)), S)
+            continue
         B.track(o, "location", lambda t, x=x, y=y, d=d: (x, y, CAP_Z + 17 * max(0, B.clamp((t - d) / .95)) ** 2.1), S)
         tx, ty = r.uniform(-.3, .3), r.uniform(-.3, .3)
         B.track(o, "rotation_euler", lambda t, d=d, tx=tx, ty=ty: (tx * B.smooth(t, d, d + 1), ty * B.smooth(t, d, d + 1), 0), S)
@@ -378,11 +379,12 @@ def s10(S):
     u = lambda t: .16 + .62 * B.smooth(t, -.4, S.dur + .25)
     pulse_line(S, "Run", main, .085, u, .30, .10, 12)
     hd = lambda t: along(main, u(t))
-    spark(S, "Hd", lambda t: hd(t) + Vector((0, 0, .06)), .10, 5, 26)
+    spark(S, "Hd", lambda t: hd(t) + Vector((0, 0, .06)), .10, 5, 26, tail=0)
     busy_board(7, -15, 15, 3.1, 6.5, 70, leds=True)
     busy_board(8, -15, 15, -6.4, -3.0, 70, leds=True)
     qfp("Sm1", 1.1, 8, (-3.5, 4.2, 0)); qfp("Sm2", .9, 7, (7.5, -4.2, 0))
     light((0, 0, 0), 14, .30, .45, .25)
+    bpy.data.objects["Key"].visible_glossy = bpy.data.objects["Fill"].visible_glossy = False
     cam(S, lambda t: (hd(t) + Vector((-2.9, -2.9, 2.0)), hd(t) + Vector((1.2, .25, 0))), 38, 3.2, focus=lambda t: hd(t), win=.06, wout=-.05)
 
 
@@ -427,7 +429,7 @@ def s11(S):
             m2, h2 = pulse_mat("Whot", GREEN, 14, 3, .5, (1.0, .46, .19), .24)
             tube("WireHot", p, .078, m2, 10)
             B.track(h2, "default_value", lambda t: -1 if t < hit - .12 else 1.2 * B.out(t, hit - .12, hit + .22, 2), S)
-    sc = B.area("Sweep", (-3, -1.6, 1.2), (-3, -1.6, 0), 9, .3, GREEN, size_y=.3)
+    sc = B.area("Sweep", (-3, -1.6, 1.2), (-3, -1.6, 0), 3, .3, GREEN, size_y=.3)
     sc.visible_camera = False
     ys = [(i - (n - 1) / 2) * .62 for i in range(n)]
     B.track(sc, "location", lambda t: (-4.2, B.lerp(ys[0], ys[hot], B.clamp(t / hit)), 1.3), S)
@@ -561,7 +563,7 @@ def s17(S):
 @shot("s18", 28)
 def s18(S):
     """Waves lift off the back of the keyboard and wash over its keys."""
-    wv = Waves(S, [dict(origin=ANT, color=GREEN, front=lambda t: 1.2 + 11.5 * t, gap=5.6, k=.9)], width=.15, decay=26)
+    wv = Waves(S, [dict(origin=ANT, color=GREEN, front=lambda t: 1.2 + 11.5 * t, gap=5.6, k=.6)], width=.15, decay=26)
     desk_set(S, lap=False, extras=False, light_at=(4, 4, 0), r=34, key=.42, rim=.8, plate=.7)
     wv.shells(4, 1.5, 6.5, 24)
     c = lambda t: Vector((5.5, 4, 1.6))
@@ -590,6 +592,26 @@ def pack(S, name, bits, color, icon, size=.62, jumble=None, show=None):
     ic.parent = tg
     ic.location = (0, -.09, 1.05)
     return R, bt, tg
+
+
+def padlock(S, parent, loc, opened=None):
+    """Brass padlock; opened(t) 0..1 lifts and swings the shackle."""
+    R = B.empty("Lock", loc)
+    R.parent = parent
+    br = M("KeyBrass", (1.0, .62, .22), .22, clip=False, wash=False, metal=1.0)
+    st = M("Shackle", (.82, .82, .86), .18, clip=False, wash=False, metal=1.0)
+    dk = M("IconD", (.02, .02, .02), .5, clip=False, wash=False)
+    for nm, a, b, z0, z1, m, x, z in (("LkB", 1.25, 1.0, -.24, .24, br, 0, 0), ("LkH", .22, .22, .235, .25, dk, 0, .08), ("LkS", .10, .34, .235, .25, dk, 0, -.12)):
+        o = slab(nm, a, b, z0, z1, m, .18 if nm == "LkB" else .05 if nm == "LkS" else .105, .05 if nm == "LkB" else .003)
+        o.rotation_euler, o.location, o.parent = (pi / 2, 0, 0), (x, 0, z), R
+    P = [(-.36, 0, -.1), (-.36, 0, .42)] + [(-.36 * cos(pi * i / 20), 0, .42 + .36 * sin(pi * i / 20)) for i in range(1, 20)] + [(.36, 0, .42), (.36, 0, -.1)]
+    h = tube("LkT", [(p[0] + .36, 0, p[2]) for p in P], .095, st, 18)
+    h.parent = R
+    h.location = (-.36, 0, .40)
+    if opened:
+        B.track(h, "location", lambda t: (-.36, 0, .40 + .30 * opened(t)), S)
+        B.track(h, "rotation_euler", lambda t: (0, 0, -.9 * opened(t)), S)
+    return R
 
 
 def icon_mesh(kind, name):
@@ -635,7 +657,7 @@ def s20(S):
     wv = Waves(S, src, width=.08, decay=26)
     desk_set(S, lap=False, extras=False, light_at=(0, 18, 0), r=46, key=.5, rim=1.0, fill=.8, plate=.8)
     earbuds((-7, 14, DESK), 18, 1.15), watch((5.6, 20, DESK), -25, 1.35), speaker((-4, 33, DESK), 10, 1.15)
-    wv.shells(2, 1.3, 7, 30)
+    wv.shells(2, .95, 9, 30)
     c = lambda t: Vector((-1, 20, 3.4))
     cam(S, lambda t: (orbit(c(t), 47 - 3 * t, 16 - 9 * t, 27), c(t)), 46, 5.6, win=-.06)
 
@@ -649,7 +671,7 @@ def s21(S):
     q = L.put("?", 12, 0, 0, glow("ScrQ", (.85, .62, 1.0), 2.2, clip=False))
     t0 = S.cue("yours")
     B.track(q, "scale", lambda t: (.82 + .22 * B.out(t, t0 - .05, t0 + .2, 2),) * 3, S)
-    wv.shells(2, 1.2, 8, 60)
+    wv.shells(1, .8, 11, 60)
     c = (0, 42, 8)
     cam(S, lambda t: (orbit(c, 53 - 8 * B.smooth(t, 0, S.dur), 12 - 12 * t, 14), c), 46, 8)
 
@@ -686,7 +708,7 @@ def s22(S):
     """Four messages arrive. The one with the keyboard label is the one the computer keeps."""
     air(S, 22)
     t0 = S.cue("marks") - .05
-    rows = [("P", "01101010", PINK, "buds", 4.3), ("G", SCR, GREEN, "keyboard", -.1), ("Y", "11010011", YEL, "watch", -4.5), ("V", "10011100", VIO, "speaker", 8.7)]
+    rows = [("P", "01101010", PINK, "buds", 4.3), ("G", SCR, GREEN, "keyboard", -.1), ("Y", "11010011", YEL, "watch", -4.5), ("V", "10011100", VIO, "speaker", 8.4)]
     for i, (n, bits, col, ic, z) in enumerate(rows):
         R, bt, tg = pack(S, n, bits, col, ic)
         good = n == "G"
@@ -702,8 +724,8 @@ def s22(S):
             B.track(R, "location", lambda t, z=z, dr=dr, sg=sg: (dr(t) * sg + sg * 15 * away(t), 2.5 * away(t), z + .10 * sin(t * 3 + z)), S)
             B.track(R, "rotation_euler", lambda t, sg=sg: (0, .30 * sg * away(t), -.5 * sg * away(t)), S)
             B.track(tg, "rotation_euler", lambda t, i=i: (0, .10 * sin(t * 4 + i), 0), S)
-    c = lambda t: Vector((0, 0, 1.0)).lerp(Vector((-.2, -2, .65)), B.smooth(t, t0, S.dur))
-    cam(S, lambda t: (c(t) + Vector((1.8 - 1.8 * t, -26 + 6.6 * B.smooth(t, t0 - .2, S.dur), 1.4)), c(t)), 52, 6, win=.07)
+    c = lambda t: Vector((0, 0, 2.6)).lerp(Vector((-.2, -2, .65)), B.smooth(t, t0, S.dur))
+    cam(S, lambda t: (c(t) + Vector((1.8 - 1.8 * t, -30 + 10.6 * B.smooth(t, t0 - .2, S.dur), 1.4)), c(t)), 52, 6, win=.07)
 
 
 def flick(i, seed=0):
@@ -716,11 +738,12 @@ def flick(i, seed=0):
 def s23(S):
     """The message up close: its ones and zeros are a muddle, forever changing places."""
     air(S, 14)
-    R, bt, tg = pack(S, "G", [(lambda t, i=i, f=flick(i): SCR[i] if t < .12 or t > S.dur - .22 else f(t)) for i in range(8)], GREEN, "keyboard")
+    perm = [3, 6, 0, 5, 7, 1, 4, 2]
+    R, bt, tg = pack(S, "G", [(lambda t, i=i, f=flick(i): SCR[i] if t < .12 else SCR[perm[i]] if t > S.dur - .36 else f(t)) for i in range(8)], GREEN, "keyboard")
     t0 = S.cue("scrambled") - .05
+    padlock(S, R, (2.35, -.25, 1.28))
     w = .62 * 1.12
     order = [0, 1, 2, 3, 4, 5, 6, 7]
-    perm = [3, 6, 0, 5, 7, 1, 4, 2]
     for i in range(8):
         a, b = (i - 3.5) * w, (perm[i] - 3.5) * w
         bt.move(i, lambda t, a=a, b=b, i=i: (B.lerp(a, b, B.smooth(t, t0, t0 + .5)), -.55 * sin(pi * B.smooth(t, t0, t0 + .5)) * (1 if i % 2 else .4), .75 * sin(pi * B.smooth(t, t0, t0 + .5)) * (1 if i % 2 else -1)))
@@ -747,6 +770,7 @@ def s24(S):
     for o in bits:
         o.parent = kt
     kt.scale = (1.15,) * 3
+    padlock(S, R, (2.35, -.25, 1.28), lambda t: B.out(t, S.cue("code") + .10, S.cue("code") + .30, 2))
     cream = glow("CodeOn", (1.0, .78, .48), 3.6, clip=False)
     CR = B.empty("Code")
     cb = slab("CodeBar", .62 * 1.12 * 8 + .6, .86, -.12, .12, M("CodeM", (.80, .62, .47), .35, metal=.4, clip=False, wash=False), .22, .04)
@@ -807,7 +831,7 @@ def board_list(S, flip=None, hot=None, second="Q", first="A", glow_k=1.0):
             else:
                 tx = text("FlT", n if j == 0 else l, hot if (hot and i == 0) else wh, 1.85, (x, -.23, z), (pi / 2, 0, 0), depth=.012)
                 tx.parent = R
-            ln = slab("Slit", w, .035, 0, .02, M("SlitM", (.0, .0, .0), .9, clip=False, wash=False), .01, .002)
+            ln = slab("Slit", w, .016, 0, .02, M("SlitM", (.0, .0, .0), .9, clip=False, wash=False), .01, .002)
             ln.rotation_euler, ln.location, ln.parent = (pi / 2, 0, 0), (x, -.215 if not (j == 1 and flip) else -.30, z), R
             for sx in (-1, 1):
                 p = slab("Pin", .10, .42, 0, .10, ax, .03, .01)
@@ -854,8 +878,8 @@ def s26(S):
     tr = spark(S, "Go", lambda t: (B.lerp(-1.0, 1.0, B.smooth(t, t1 - .15, t1 + .1)), -.6, z0), .12, 14, on=lambda t: B.smooth(t, t1 - .2, t1 - .12) * (1 - B.smooth(t, t1 + .1, t1 + .25)))
     l = B.point("RL", (0, -2.5, z0), 0, .6, GREEN)
     B.track(l.data, "energy", lambda t: 80 * B.smooth(t, t0, t0 + .25), S)
-    c = lambda t: Vector((0, 0, .6)).lerp(Vector((0, 0, 2.5)), B.smooth(t, t0, S.dur))
-    cam(S, lambda t: (orbit(c(t), 31 - 5 * B.smooth(t, 0, S.dur), -15 + 9 * t, 2), c(t)), 55, 8, win=.06)
+    c = lambda t: Vector((0, 0, -1.0)).lerp(Vector((0, 0, -.3)), B.smooth(t, t0, S.dur))
+    cam(S, lambda t: (orbit(c(t), 35 - 5 * B.smooth(t, 0, S.dur), -15 + 9 * t, 2), c(t)), 55, 8, win=.06)
 
 
 def typed(S, L, rows, size=10, color=(.94, .90, 1.0), z=0.0):
@@ -936,8 +960,8 @@ def s29(S):
     board_list(S, flip=lambda t, i: B.clamp((t - t0 - .07 * (4 - i)) / .42), hot=hot)
     l = B.point("RL", (0, -2.5, 5.4), 0, .6, GREEN)
     B.track(l.data, "energy", lambda t: 15 + 80 * B.smooth(t, t0 + .4, t0 + .7), S)
-    c = lambda t: Vector((.3, 0, .7)).lerp(Vector((.6, 0, 2.4)), B.smooth(t, t0, S.dur + .2))
-    cam(S, lambda t: (orbit(c(t), 30 - 4 * B.smooth(t, 0, S.dur), 17 - 10 * t, 2), c(t)), 55, 8, win=.06)
+    c = lambda t: Vector((.3, 0, -1.0)).lerp(Vector((.3, 0, -.3)), B.smooth(t, t0, S.dur + .2))
+    cam(S, lambda t: (orbit(c(t), 34 - 4 * B.smooth(t, 0, S.dur), 17 - 10 * t, 2), c(t)), 55, 8, win=.06)
 
 
 @shot("s30", 28)
@@ -947,9 +971,9 @@ def s30(S):
     window(L)
     t0, t1 = S.cue("types") - .04, S.cue("Q") - .02
     typed(S, L, [("Q", 0, t1)], 12)
-    cursor(S, L, lambda t: 0 if t < t1 else 6.6, 12)
+    cursor(S, L, lambda t: -4.8 if t < t1 else 6.6, 12)
     g = glyph("Four", "4", 5.4, (0, 0, 0), k=2.6)
-    B.track(g, "location", lambda t: tuple(Vector((4.5, 13, 5.5)).lerp(Vector((0, 41.5, 10.5)), B.smooth(t, t0 - .42, t1 - .02))), S)
+    B.track(g, "location", lambda t: tuple(Vector((3.2, 30, 7.0)).lerp(Vector((0, 41.5, 10.5)), B.smooth(t, t0 - .42, t1 - .02))), S)
     B.track(g, "scale", lambda t: (max(.001, B.out(t, -.05, .12, 2) * (1 - B.smooth(t, t1 - .10, t1 + .02))),) * 3, S)
     l = B.point("AL", (0, 38, 9), 0, 2, (.9, .8, 1))
     B.track(l.data, "energy", lambda t: 900 * B.smooth(t, t1 - .03, t1 + .04) * (.4 + .6 * math.exp(-5 * max(0, t - t1))), S)
@@ -966,10 +990,10 @@ def fly(a, b, k, lift=5):
 def s31(S):
     """A message meets another gadget's wave in mid air and falls apart."""
     t0 = S.cue("lost") - .06
-    Waves(S, [dict(origin=(30, 24, 6), color=YEL, front=lambda t: 25 + 34 * (t - t0 + .10), gap=9, k=1.8, count=3)], width=.08, decay=60)
+    Waves(S, [dict(origin=(9.2, 28, 3), color=YEL, front=lambda t: 12.2 + 30 * (t - t0 + .05), gap=9, k=1.8, count=3)], width=.08, decay=60)
     wv = State.wash
     desk_set(S, light_at=(0, 18, 0), r=50, key=.5)
-    W2 = [w for w in ()]
+    watch((9.2, 28, DESK), -35, 1.5)
     R, bt, tg = pack(S, "G", SCR, GREEN, "keyboard", 1.0)
     p = lambda t: fly((-2, 5, 4), (2, 38, 7), .12 + .42 * B.smooth(t, -.4, t0 + .02) + .02 * max(0, t - t0), 5)
     B.track(R, "location", lambda t: tuple(p(t)), S)
@@ -989,7 +1013,7 @@ def s31(S):
         B.track(o, "rotation_euler", lambda t, r0=r0: (r0[0] + .30 * max(0, t - t0), r0[1] - .75 * max(0, t - t0), r0[2]), S)
     sh = bpy.data.materials["GRim"]
     B.track(strength_of(sh), "default_value", lambda t: 2.6 if t < t0 else max(0, 2.6 - 9 * (t - t0)), S)
-    src = [dict(origin=(30, 24, 6), color=YEL, front=lambda t: 25 + 34 * (t - t0 + .10), gap=9, k=1.6, count=3)]
+    src = [dict(origin=(9.2, 28, 3), color=YEL, front=lambda t: 12.2 + 30 * (t - t0 + .05), gap=9, k=1.6, count=3)]
     w3 = Waves.__new__(Waves)
     w3.S, w3.src = S, src
     w3.shells(2, 1.1, 7, 60)
@@ -1040,8 +1064,8 @@ def s33(S):
         B.track(g, "scale", lambda t, h=tp[i]: (max(.001, B.out(t, h - .02, h + .16, 2)),) * 3, S)
         l = B.point(f"NL{i}", tuple(a), 0, .4, GREEN)
         B.track(l.data, "energy", lambda t, h=tp[i]: 46 * B.smooth(t, h - .02, h + .05) * math.exp(-3.0 * max(0, t - h)), S)
-    c = lambda t: Vector((-.6, 6.5, 2.4))
-    cam(S, lambda t: (Vector((6.0 - 2.4 * t, -17.5 + .6 * t, 14.5 - .4 * t)), c(t)), 38, 5, focus=lambda t: (-1, 2, 1.5), win=.06)
+    c = lambda t: Vector((-1.9, 8.0, 2.8))
+    cam(S, lambda t: (Vector((3.6 - 2.0 * t, -20.5 + .6 * t, 16.5 - .4 * t)), c(t)), 38, 5, focus=lambda t: (-1, 2, 1.5), win=.06)
 
 
 @shot("s34", 32)
@@ -1058,7 +1082,7 @@ def s34(S):
     for i, (c, num) in enumerate(WORD):
         g = glyph(f"N{i}", num, 3.1, (0, 0, 0), k=2.6)
         b = Vector((xs[i], 42.6, 10.2))
-        a = Vector((-3 + i * 2.4, 8 + i * 1.2, 5 + (i % 2) * 1.8))
+        a = Vector((-6 + i * 3.2, 17 + i * .8, 8.5 + (i % 2) * 1.2))
         B.track(g, "location", lambda t, a=a, b=b, i=i: tuple(fly(a, b, B.smooth(t, at[i] - 1.15, at[i]), 4.5) + Vector((0, 0, .35 * sin(t * 4 + i)))), S)
         B.track(g, "scale", lambda t, i=i: (max(.001, 1 - B.smooth(t, at[i] - .10, at[i] + .02)),) * 3, S)
     sl = B.point("SL", (0, 37, 9), 0, 3, (.9, .8, 1))

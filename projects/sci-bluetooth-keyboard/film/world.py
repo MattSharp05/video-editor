@@ -494,9 +494,11 @@ def earbuds(loc, yaw=0, s=1.0):
     b = slab("CaseIn", 5.4, 1.9, 2.9, 3.03, k, .9, .02); b.parent = R
     lid = slab("CaseL", 6.2, 2.6, 0, 1.7, w, 1.25, .6); lid.parent = R
     lid.location, lid.rotation_euler = (0, 2.4, 3.2), (math.radians(-75), 0, 0)
-    for sx in (-1, 1):
-        q = B.prim("uv_sphere", "Bud", w, (sx * 1.35, 0, 3.6), radius=.95, segments=32, ring_count=20); q.scale = (1, .8, .95); q.parent = R
-        t = B.prim("uv_sphere", "BudT", k, (sx * 1.35, -.45, 3.95), radius=.5, segments=24, ring_count=16); t.parent = R
+    g = M("BudTip", (.42, .38, .42), .5, clip=False)
+    for sx in (-1, 1):                                                  # standing in the case: stem down, rubber tip to the side
+        q = B.prim("uv_sphere", "Bud", w, (sx * 1.25, 0, 5.7), radius=.98, segments=48, ring_count=28); q.scale = (.95, .85, .95); q.parent = R
+        st = slab("Stem", .72, .62, 2.4, 5.8, w, .30, .12, (sx * .82, 0, 0)); st.parent = R
+        t = B.prim("uv_sphere", "BudT", g, (sx * 2.15, 0, 5.9), radius=.55, segments=32, ring_count=20); t.scale = (.7, 1, 1); t.parent = R
     return R
 
 

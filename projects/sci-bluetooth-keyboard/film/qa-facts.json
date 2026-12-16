@@ -1,0 +1,384 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  1.233,
+  4.033,
+  6.5,
+  8.9,
+  10.633,
+  12.733,
+  14.2,
+  15.2,
+  16.967,
+  18.033,
+  20.167,
+  21.267,
+  23.033,
+  25.333,
+  26.4,
+  28.467,
+  30.667,
+  33.267,
+  34.9,
+  37.6,
+  38.867,
+  41.333,
+  42.333,
+  44.567,
+  46.367,
+  48.4,
+  49.433,
+  51.667,
+  53.567,
+  55.067,
+  56.3,
+  58.1,
+  60.6
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.28,
+   "text": "You press A"
+  },
+  {
+   "in": 1.28,
+   "out": 1.92,
+   "text": "But the letter"
+  },
+  {
+   "in": 1.92,
+   "out": 2.98,
+   "text": "A never leaves"
+  },
+  {
+   "in": 2.98,
+   "out": 4.085,
+   "text": "your keyboard"
+  },
+  {
+   "in": 4.085,
+   "out": 4.905,
+   "text": "So what does"
+  },
+  {
+   "in": 4.905,
+   "out": 6.54,
+   "text": "it send instead?"
+  },
+  {
+   "in": 6.54,
+   "out": 8.05,
+   "text": "Under this key"
+  },
+  {
+   "in": 8.16,
+   "out": 8.62,
+   "text": "a springy bit"
+  },
+  {
+   "in": 8.62,
+   "out": 9.6,
+   "text": "of metal almost"
+  },
+  {
+   "in": 9.6,
+   "out": 10.69,
+   "text": "touches another"
+  },
+  {
+   "in": 10.69,
+   "out": 11.63,
+   "text": "Each key has"
+  },
+  {
+   "in": 11.63,
+   "out": 12.77,
+   "text": "its own spot"
+  },
+  {
+   "in": 12.77,
+   "out": 13.67,
+   "text": "on a wire"
+  },
+  {
+   "in": 13.67,
+   "out": 14.265,
+   "text": "grid"
+  },
+  {
+   "in": 14.265,
+   "out": 14.925,
+   "text": "Push down"
+  },
+  {
+   "in": 14.925,
+   "out": 15.485,
+   "text": "and the metal"
+  },
+  {
+   "in": 15.485,
+   "out": 16.815,
+   "text": "joins the wires"
+  },
+  {
+   "in": 17.005,
+   "out": 17.265,
+   "text": "Electricity"
+  },
+  {
+   "in": 17.265,
+   "out": 18.09,
+   "text": "flows"
+  },
+  {
+   "in": 18.09,
+   "out": 19.07,
+   "text": "A chip finds"
+  },
+  {
+   "in": 19.07,
+   "out": 20.27,
+   "text": "the spot: key"
+  },
+  {
+   "in": 20.27,
+   "out": 21.31,
+   "text": "number four"
+  },
+  {
+   "in": 21.31,
+   "out": 23.0,
+   "text": "There's no cable"
+  },
+  {
+   "in": 23.07,
+   "out": 23.73,
+   "text": "How does a"
+  },
+  {
+   "in": 23.73,
+   "out": 24.65,
+   "text": "four cross your"
+  },
+  {
+   "in": 24.65,
+   "out": 25.4,
+   "text": "desk?"
+  },
+  {
+   "in": 25.4,
+   "out": 26.46,
+   "text": "A tiny radio"
+  },
+  {
+   "in": 26.46,
+   "out": 27.48,
+   "text": "sends four as"
+  },
+  {
+   "in": 27.48,
+   "out": 28.52,
+   "text": "ones and zeros"
+  },
+  {
+   "in": 28.52,
+   "out": 29.7,
+   "text": "in quicker and"
+  },
+  {
+   "in": 29.7,
+   "out": 30.71,
+   "text": "slower wiggles"
+  },
+  {
+   "in": 30.71,
+   "out": 31.57,
+   "text": "We made these"
+  },
+  {
+   "in": 31.57,
+   "out": 32.47,
+   "text": "invisible waves"
+  },
+  {
+   "in": 32.47,
+   "out": 33.31,
+   "text": "green"
+  },
+  {
+   "in": 33.31,
+   "out": 33.67,
+   "text": "They spread"
+  },
+  {
+   "in": 33.67,
+   "out": 34.935,
+   "text": "at light speed"
+  },
+  {
+   "in": 34.935,
+   "out": 35.895,
+   "text": "But other gadgets"
+  },
+  {
+   "in": 35.895,
+   "out": 37.635,
+   "text": "make waves too"
+  },
+  {
+   "in": 37.635,
+   "out": 38.92,
+   "text": "Which are yours?"
+  },
+  {
+   "in": 38.92,
+   "out": 39.72,
+   "text": "A label marks"
+  },
+  {
+   "in": 39.72,
+   "out": 40.74,
+   "text": "your keyboard's"
+  },
+  {
+   "in": 40.74,
+   "out": 41.35,
+   "text": "messages"
+  },
+  {
+   "in": 41.38,
+   "out": 41.64,
+   "text": "They're"
+  },
+  {
+   "in": 41.64,
+   "out": 42.37,
+   "text": "scrambled"
+  },
+  {
+   "in": 42.4,
+   "out": 43.02,
+   "text": "but your computer"
+  },
+  {
+   "in": 43.02,
+   "out": 43.9,
+   "text": "knows the secret"
+  },
+  {
+   "in": 43.9,
+   "out": 44.6,
+   "text": "code"
+  },
+  {
+   "in": 44.6,
+   "out": 45.88,
+   "text": "Inside is the"
+  },
+  {
+   "in": 45.88,
+   "out": 46.42,
+   "text": "four"
+  },
+  {
+   "in": 46.42,
+   "out": 46.9,
+   "text": "Your computer"
+  },
+  {
+   "in": 46.9,
+   "out": 47.74,
+   "text": "checks its letter"
+  },
+  {
+   "in": 47.74,
+   "out": 48.46,
+   "text": "list"
+  },
+  {
+   "in": 48.46,
+   "out": 49.47,
+   "text": "then types A"
+  },
+  {
+   "in": 49.47,
+   "out": 50.19,
+   "text": "In France"
+  },
+  {
+   "in": 50.19,
+   "out": 50.99,
+   "text": "that key is"
+  },
+  {
+   "in": 50.99,
+   "out": 51.73,
+   "text": "Q"
+  },
+  {
+   "in": 51.73,
+   "out": 52.39,
+   "text": "Swap in a"
+  },
+  {
+   "in": 52.39,
+   "out": 53.46,
+   "text": "French list"
+  },
+  {
+   "in": 53.63,
+   "out": 54.39,
+   "text": "Now four types"
+  },
+  {
+   "in": 54.39,
+   "out": 55.115,
+   "text": "Q!"
+  },
+  {
+   "in": 55.115,
+   "out": 56.335,
+   "text": "Message lost?"
+  },
+  {
+   "in": 56.335,
+   "out": 56.875,
+   "text": "Your keyboard"
+  },
+  {
+   "in": 56.875,
+   "out": 58.05,
+   "text": "sends it again"
+  },
+  {
+   "in": 58.16,
+   "out": 59.14,
+   "text": "So your keyboard"
+  },
+  {
+   "in": 59.14,
+   "out": 60.45,
+   "text": "sends numbers"
+  },
+  {
+   "in": 60.64,
+   "out": 61.26,
+   "text": "Your computer"
+  },
+  {
+   "in": 61.26,
+   "out": 62.32,
+   "text": "turns them into"
+  },
+  {
+   "in": 62.32,
+   "out": 63.195,
+   "text": "letters"
+  }
+ ],
+ "numbers": [],
+ "labels": [],
+ "keyed": []
+}

@@ -2,7 +2,8 @@
 import glob, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 
 def one(a):
@@ -14,9 +15,10 @@ def one(a):
     hot = x * np.clip((m - .38) / .5, 0, 1) * (.25 + .95 * sat)             # coloured light blooms more than pale plastic
     out, k = x, im.width / 1080
     w, h = im.size
-    sm = Image.fromarray((np.clip(hot, 0, 1) * 255).astype(np.uint8)).resize((w // 4, h // 4), Image.BOX)
-    for r, g in ((10, .34), (34, .26), (90, .18)):
-        b = np.asarray(sm.filter(ImageFilter.GaussianBlur(r * k / 4)).resize((w, h), Image.BICUBIC), np.float32) / 255
+    q4 = hot[:h // 4 * 4, :w // 4 * 4].reshape(h // 4, 4, w // 4, 4, 3).mean((1, 3))
+    for r, g in ((10, .34), (34, .26), (90, .18)):                         # in floats: 8-bit blurs leave square steps
+        b = gaussian_filter(q4, (r * k / 4, r * k / 4, 0))
+        b = np.stack([np.asarray(Image.fromarray(b[..., c]).resize((w, h), Image.BILINEAR)) for c in range(3)], -1)
         out = out + g * b * (1 - .6 * np.clip(out, 0, 1))
     os.makedirs(os.path.dirname(q), exist_ok=True)
     n = np.random.default_rng(int(os.path.basename(p)[:4])).random(out.shape[:2] + (1,), np.float32) - .5      # dither against banding
