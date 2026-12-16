@@ -66,6 +66,22 @@
     "code-history-01"
    ]
   },
+  "am_michael": {
+   "label": "Kokoro Michael",
+   "name": "Kokoro Michael",
+   "tags": "American male, calm",
+   "picked": "2026-12-16: the 3D science shorts kit's default narrator (Kokoro am_michael at 0.96, tempo fitted toward 182 wpm)",
+   "status": "in-use",
+   "kind": "stock",
+   "engine": "kokoro",
+   "who": "American male, 30s, steady",
+   "suits": "Fast 3D science shorts; local and free, seconds per line",
+   "avoid": "Tone control: Kokoro only changes speed",
+   "used_in": [
+    "sci-turtle-wheels",
+    "sci-giraffe-drinks"
+   ]
+  },
   "r3-m02": {
    "ref": "r3-m02.flac",
    "ref_text": "Here's something most people never notice. It happens every day, right above our heads, and almost nobody stops to ask why.",

@@ -1,0 +1,523 @@
+{
+ "title": "How a giraffe drinks",
+ "subject": "blocks",
+ "tail": 0.6,
+ "blocks": [
+  {
+   "id": "g",
+   "type": "giraffe"
+  },
+  {
+   "id": "h",
+   "type": "heart"
+  },
+  {
+   "id": "v",
+   "type": "vein"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "at": 0,
+   "end": 2.87,
+   "voice": "This giraffe is about to drop its head",
+   "groups": [
+    3,
+    2,
+    3
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "cam": [
+     [
+      0,
+      -0.3,
+      0.1,
+      1.5,
+      -0.6,
+      -0.05,
+      40
+     ],
+     [
+      0,
+      -0.35,
+      0.1,
+      1.25,
+      -0.45,
+      -0.08,
+      40
+     ]
+    ],
+    "follow": "head"
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 2,
+   "at": 2.87,
+   "end": 5.07,
+   "voice": "from the treetops to the water.",
+   "groups": [
+    3,
+    3
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "cam": [
+     [
+      0,
+      2.2,
+      1.2,
+      6.6,
+      0.05,
+      0.02,
+      46
+     ],
+     [
+      0,
+      2.3,
+      1.2,
+      6.0,
+      0.12,
+      0.04,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06,
+   "transition": {
+    "type": "whip"
+   }
+  },
+  {
+   "id": 3,
+   "at": 5.07,
+   "end": 7.6,
+   "voice": "First it spreads its front legs wide,",
+   "groups": [
+    2,
+    3,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": [
+     0,
+     1
+    ],
+    "cam": [
+     [
+      0,
+      0.8,
+      0.9,
+      4.2,
+      0.55,
+      -0.05,
+      48
+     ],
+     [
+      0,
+      0.75,
+      0.9,
+      4.0,
+      0.45,
+      -0.03,
+      48
+     ]
+    ]
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 4,
+   "at": 7.6,
+   "end": 8.8,
+   "voice": "then swings down.",
+   "groups": [
+    1,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": 1,
+    "drop": [
+     0,
+     1
+    ],
+    "cam": [
+     [
+      0,
+      2.1,
+      1.2,
+      7.2,
+      1.35,
+      0.04,
+      46
+     ],
+     [
+      0,
+      1.6,
+      1.5,
+      6.8,
+      1.3,
+      0.06,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 5,
+   "at": 8.8,
+   "end": 11.0,
+   "voice": "But with its head that low,",
+   "groups": [
+    2,
+    2,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": 1,
+    "drop": 1,
+    "sip": true,
+    "cam": [
+     [
+      0,
+      0.15,
+      -0.05,
+      1.8,
+      1.0,
+      0.14,
+      40
+     ],
+     [
+      0,
+      0.12,
+      -0.05,
+      1.55,
+      0.85,
+      0.18,
+      40
+     ]
+    ],
+    "follow": "muzzle"
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 6,
+   "at": 11.0,
+   "end": 13.53,
+   "voice": "blood could flood back toward its brain.",
+   "groups": [
+    2,
+    2,
+    3
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": 1,
+    "drop": 1,
+    "xray": [
+     0,
+     1
+    ],
+    "pulse": "back",
+    "cam": [
+     [
+      0,
+      1.4,
+      1.7,
+      4.6,
+      1.45,
+      0.08,
+      46
+     ],
+     [
+      0,
+      1.3,
+      1.8,
+      4.2,
+      1.4,
+      0.06,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06,
+   "transition": {
+    "type": "push"
+   }
+  },
+  {
+   "id": 7,
+   "at": 13.53,
+   "end": 15.4,
+   "voice": "You see, its heart pumps",
+   "groups": [
+    2,
+    1,
+    2
+   ],
+   "scene": "h",
+   "view": "cut",
+   "state": {},
+   "mist": 0.06,
+   "transition": {
+    "type": "whip"
+   }
+  },
+  {
+   "id": 8,
+   "at": 15.4,
+   "end": 17.6,
+   "voice": "at about twice our blood pressure,",
+   "groups": [
+    2,
+    2,
+    2
+   ],
+   "scene": "h",
+   "view": "wall",
+   "state": {},
+   "mist": 0.06
+  },
+  {
+   "id": 9,
+   "at": 17.6,
+   "end": 20.47,
+   "voice": "just to push blood up that long neck.",
+   "groups": [
+    3,
+    2,
+    3
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "xray": 1,
+    "pulse": "up",
+    "cam": [
+     [
+      0,
+      3.1,
+      1.0,
+      4.8,
+      0.95,
+      -0.22,
+      50
+     ],
+     [
+      0,
+      3.5,
+      1.1,
+      4.6,
+      0.85,
+      -0.26,
+      50
+     ]
+    ]
+   },
+   "mist": 0.06,
+   "transition": {
+    "type": "whip"
+   }
+  },
+  {
+   "id": 10,
+   "at": 20.47,
+   "end": 22.67,
+   "voice": "So when the head goes down,",
+   "groups": [
+    2,
+    2,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "xray": 1,
+    "splay": [
+     0.6,
+     1
+    ],
+    "drop": [
+     0,
+     1
+    ],
+    "cam": [
+     [
+      0,
+      2.0,
+      1.3,
+      6.6,
+      1.4,
+      0.05,
+      46
+     ],
+     [
+      0,
+      1.6,
+      1.5,
+      6.2,
+      1.35,
+      0.07,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 11,
+   "at": 22.67,
+   "end": 24.87,
+   "voice": "valves in the big neck vein",
+   "groups": [
+    2,
+    1,
+    3
+   ],
+   "scene": "v",
+   "view": "section",
+   "state": {
+    "shut": 0
+   },
+   "mist": 0.06,
+   "transition": {
+    "type": "push"
+   }
+  },
+  {
+   "id": 12,
+   "at": 24.87,
+   "end": 25.74,
+   "voice": "snap shut",
+   "groups": [
+    2
+   ],
+   "scene": "v",
+   "view": "valve",
+   "state": {
+    "shut": [
+     0,
+     1
+    ]
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 13,
+   "at": 25.74,
+   "end": 27.61,
+   "voice": "and hold the blood back.",
+   "groups": [
+    2,
+    3
+   ],
+   "scene": "v",
+   "view": "section",
+   "state": {
+    "shut": 1
+   },
+   "mist": 0.06
+  },
+  {
+   "id": 14,
+   "at": 27.61,
+   "end": 31.48,
+   "voice": "That's why it can drink with its head below its heart,",
+   "groups": [
+    2,
+    2,
+    3,
+    2,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": 1,
+    "drop": 1,
+    "sip": true,
+    "cam": [
+     [
+      0,
+      1.0,
+      1.5,
+      4.8,
+      1.5,
+      0.02,
+      46
+     ],
+     [
+      0,
+      0.9,
+      1.6,
+      4.4,
+      1.45,
+      0.03,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06,
+   "transition": {
+    "type": "whip"
+   }
+  },
+  {
+   "id": 15,
+   "at": 31.48,
+   "end": 34.28,
+   "voice": "then look up for lions again.",
+   "groups": [
+    2,
+    2,
+    2
+   ],
+   "scene": "g",
+   "view": "free",
+   "state": {
+    "splay": [
+     1,
+     0.2
+    ],
+    "drop": [
+     1,
+     0
+    ],
+    "cam": [
+     [
+      0,
+      2.0,
+      0.8,
+      7.6,
+      0.12,
+      0.03,
+      46
+     ],
+     [
+      0,
+      2.2,
+      0.8,
+      8.6,
+      0.05,
+      0.05,
+      46
+     ]
+    ]
+   },
+   "mist": 0.06
+  }
+ ]
+}

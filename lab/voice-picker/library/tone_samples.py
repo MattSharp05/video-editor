@@ -5,6 +5,8 @@
 #             then the speed step toward the tone's target_wpm (0.85-1.10x, pitch-keeping atempo) and its pauses.
 # Stock voices: cb-default uses Chatterbox for both (today = its defaults 0.5/0.5); am_puck uses Kokoro for both
 # (Kokoro has no emotion control, so its directed take differs only in speed and pauses).
+# am_michael's raw takes came from kokoro_onnx_takes.py (kokoro-onnx, the same Kokoro v1.0 weights the 3D science
+# shorts kit narrates with) instead of gen-kokoro; post shapes them the same way.
 # One model per call, one CPU job at a time (ai-voiceover.md):
 #   .venv-qw/bin/python tone_samples.py gen-qwen    [--voices k1,k2] [--only 1,3] [--seed 11]
 #   .venv-cb/bin/python tone_samples.py gen-cb      [...]

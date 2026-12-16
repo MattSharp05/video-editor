@@ -15,7 +15,16 @@ SCI = {
   failure='A near object covers the subject: in the turtle draft a white coat fills half the frame on "off the ground".',
   failure_img='img/x/sci-turtle-05.jpg',
   failure_note='Draft timing, frame 55% into shot 5 of the turtle story.',
-  examples=[],
+  examples=[
+   dict(title='How a giraffe drinks', date='2026-12-16', length='31 s', format='9:16, 1080×1920, 30 fps',
+        img='img/x/sci-giraffe-ex.jpg', stats=None, cost='Free (local render and voice)',
+        note='Our first film in the style (projects/sci-giraffe-drinks). The giraffe, waterhole, heart and vein-valve blocks '
+             'were written in code this session, in the kit\'s manner, on its unchanged lighting. 15 shots, 92 words, Kokoro am_michael. '
+             'Not published.'),
+   dict(title='The turtle that needed wheels (kit example)', date='2026-12-15', length='30 s', format='9:16, 1080×1920, 30 fps',
+        img='img/x/sci-turtle-04.jpg', stats=None, cost='Free (local render and voice)',
+        note='The kit\'s own turtle story, rendered here end to end with its scripts (907 frames, CPU). The models are the kit author\'s, not ours.'),
+  ],
   made=dict(
    skill='3d-science-shorts (kit, MIT): vendored in lab/kits, not wired into animated-video yet',
    pages=[K + 'SKILL.md', K + 'reference/procedural.md', K + 'reference/look.md', K + 'reference/story_format.md',
@@ -59,9 +68,19 @@ SCI = {
          'Same actor, wardrobe, scale and contact point through a cut; one ground and water owner',
          'Check three small details per shot at 216×384 and full size',
          'Original designs only: no logos, gore or downloaded art; label schematic views and compressed time'],
-  versions=[],
-  issues=[dict(text='Foreground coat covers the turtle in shot 5 of the draft (see typical failure).', who='Claude', date='2026-12-15', img='img/x/sci-turtle-05.jpg')],
-  lessons=['Candidate: render our test brief with the blocks route, then decide whether to port its blocks or its rules into animated-video.',
+  versions=[
+   dict(label='Kit example: turtle', date='2026-12-15', img='img/x/sci-turtle-04.jpg',
+        change='Ran the kit unchanged on its turtle story to see the ceiling: the best-looking 3D we have rendered.'),
+   dict(label='v1: giraffe (ours)', date='2026-12-16', img='img/x/sci-giraffe-ex.jpg',
+        change='First film with our own blocks: giraffe rig (splayed legs, bending neck, coat fixed to the skin), waterhole with ripples, '
+               'X-ray neck with blood pulses, heart and vein-valve sections. Same lighting as the turtle; less detail and no people.'),
+  ],
+  issues=[dict(text='Foreground coat covers the turtle in shot 5 of the draft (see typical failure).', who='Claude', date='2026-12-15', img='img/x/sci-turtle-05.jpg'),
+          dict(text="The kit's encoder rejects narration it can't bring to -14 LUFS under its peak limit (turtle: -15.8 LUFS); both films were encoded with a compressor before loudnorm instead.", who='Claude', date='2026-12-15', img=None),
+          dict(text='Giraffe heart section looks plasticky: flat cut face, dull red. Needs a rounder shape and muscle texture.', who='Claude', date='2026-12-16', img='img/x/sci-giraffe-heart.jpg'),
+          dict(text='Giraffe opening holds almost still for 3 s, and the closed-valve shot near 25 s is static (the kit\'s check flagged it).', who='Claude', date='2026-12-16', img=None)],
+  lessons=['New subjects can be written in the same code style in one session (giraffe: about 400 lines, three render-and-fix rounds); detail and acting are what separate it from the kit\'s turtle.',
+           'Candidate: render our test brief with the blocks route, then decide whether to port its blocks or its rules into animated-video.',
            'Its look is stylised, not photoreal, and it renders readable frames on CPU: the opposite of what failed in our realistic 3D.'],
  )
 }
