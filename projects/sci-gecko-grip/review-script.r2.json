@@ -1,0 +1,44 @@
+[
+ {
+  "line": "8",
+  "rule": "numbers",
+  "severity": "major",
+  "fix": "F06's billion is the tips on all the gecko's toes, but the film has just shown one toe holding it: 'Each is weak. But across four feet, about a billion add up.'"
+ },
+ {
+  "line": "9",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "the slide arrives as a bare fact, unconnected to the closeness and pulls of lines 6-8; F17's second source says it aligns hairs and tips: 'But pressing isn't enough. A tiny slide lines up the tips: ten times more grip.'"
+ },
+ {
+  "line": "3",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'With none' makes a 12-year-old look back for 'air': 'Not suction. Pump out the air, and the foot still holds.'"
+ },
+ {
+  "line": "6",
+  "rule": "chain",
+  "severity": "minor",
+  "fix": "L1 says the tips get close because they are small; the line drops the 'because': 'Tips that small get incredibly close to glass.' (F40 supports the close contact; the 'because' is the plan's)"
+ },
+ {
+  "line": "7",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'things' is vague; name the two parts on screen: 'That close, tip and glass pull each other, a little.'"
+ },
+ {
+  "line": "12",
+  "rule": "chain",
+  "severity": "minor",
+  "fix": "stops at the tilt, so line 10's question is left for the viewer to finish: 'Curling a toe back tilts hairs free, row after row.'"
+ },
+ {
+  "line": "13",
+  "rule": "numbers",
+  "severity": "minor",
+  "fix": "F26's caveat: one smooth Teflon type did hold geckos, so don't imply any Teflon: 'One limit: on dry Teflon, slick stuff on pans, geckos can slip.'"
+ }
+]

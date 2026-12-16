@@ -1,0 +1,299 @@
+{
+ "structure": "question-investigation-mechanism",
+ "objective": "After watching, the viewer can explain why a gecko's foot sticks to glass and how it lets go.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "the split tips are small enough to get extremely close to the glass",
+   "claims": [
+    "F04",
+    "F05",
+    "F40"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "things that close pull on each other a little",
+   "claims": [
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "about a billion tiny pulls add up",
+   "claims": [
+    "F06",
+    "F08"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "a tiny slide sets the hairs, so they grip over ten times harder",
+   "claims": [
+    "F17",
+    "F18"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "tilting a hair past about thirty degrees makes it let go",
+   "claims": [
+    "F19"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "curling the toes back tilts the hairs, row after row",
+   "claims": [
+    "F20",
+    "F31"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F09",
+   "outcome": "CUT",
+   "reason": "no second source"
+  },
+  {
+   "claim": "F10",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "minority view on two plastics; disputed (F12)"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "not needed for the objective"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F15",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F18",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F19",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F20",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F21",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "release rounds the measured stride rate"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed for the objective"
+  },
+  {
+   "claim": "F24",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F25",
+   "outcome": "CUT",
+   "reason": "calculated, not measured"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit",
+   "qualification": true
+  },
+  {
+   "claim": "F27",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F28",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F29",
+   "outcome": "CUT",
+   "reason": "no second source"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F32",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F34",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F35",
+   "outcome": "CUT",
+   "reason": "no second source; used only to check the gait"
+  },
+  {
+   "claim": "F36",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F37",
+   "outcome": "CUT",
+   "reason": "not needed for the objective"
+  },
+  {
+   "claim": "F38",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  },
+  {
+   "claim": "F39",
+   "outcome": "CUT",
+   "reason": "the paper says \"may be\""
+  },
+  {
+   "claim": "F40",
+   "outcome": "SAY",
+   "reason": "on the chain, rules out a wrong answer, or a stated limit"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "a switch",
+   "card": [
+    {
+     "part": "two positions, on and off",
+     "real": "hairs slid flat grip; hairs tilted up let go",
+     "maps": true
+    },
+    {
+     "part": "a small movement flips it",
+     "real": "a slide of thousandths of a millimetre, or a tilt past about 30 degrees",
+     "maps": true
+    },
+    {
+     "part": "a light switch makes or breaks one contact",
+     "real": "each hair sets or frees on its own, row after row",
+     "maps": false,
+     "breaks": "the foot switches off in a wave, not all at once; the line before it shows that"
+    }
+   ],
+   "decision": "narration",
+   "why": "the film has just shown both positions, so the word only names them"
+  }
+ ],
+ "post_caption": [
+  "F10",
+  "F15",
+  "F21",
+  "F24",
+  "F27",
+  "F28",
+  "F30"
+ ],
+ "check_question": "What does a gecko do to its toe hairs to make them let go?"
+}

@@ -1,0 +1,16 @@
+[
+  {"line": "8", "rule": "chain", "severity": "major",
+   "fix": "L3 is 'tiny pulls add up', but the line stops at the count, so the answer to line 2 ('what's holding it?') is never said: 'Each pull is tiny. But this gecko's billion or so add up.' (keep 'or so': F06 is an estimate)"},
+  {"line": "12", "rule": "chain", "severity": "major",
+   "fix": "L6 is 'curling the toes tips the hairs up', but the line only puts the curl next to the peeling, so lines 11 and 12 read as two separate actions: 'Curling its toes back tips hairs up, row after row.'"},
+  {"line": "9", "rule": "chain", "severity": "minor",
+   "fix": "'Slide a hair' sounds like something we do to it, not part of how the gecko grips: 'But pressing isn't enough. Each hair must slide a tiny bit to grip ten times harder.'"},
+  {"line": "11", "rule": "numbers", "severity": "minor",
+   "fix": "F19's caveat: the angle is between the hair and the wall; 'past thirty degrees' never says from what: 'It tips the hairs. About thirty degrees off the glass, they let go.' (one word longer; or label the angle between hair and glass on screen)"},
+  {"line": "13", "rule": "order", "severity": "minor",
+   "fix": "'But' contrasts with nothing in line 12 (letting go), and the line splits the release from the payoff; plan.json's switch card also relies on 'row after row' being the line just before the payoff. Open with the grip: 'The grip has limits: on dry Teflon, pan coating, geckos slip.' Or, if the structure allows, move it to follow line 9"},
+  {"line": "3", "rule": "ear", "severity": "minor",
+   "fix": "a 12-year-old may not know suction needs air, so 'no air' doesn't visibly rule it out: 'Not suction. That needs air. With none, it still holds.'"},
+  {"line": "6", "rule": "simplification", "severity": "minor",
+   "fix": "the wording is fine, but F05 gives only the size and F07 only the closeness; no quote says small tips get closer. Add a sourced claim for that link to research.json; no word change needed"}
+]

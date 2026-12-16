@@ -1,0 +1,905 @@
+{
+ "topic": "How a gecko walks up glass without glue or suction",
+ "researched": "researcher subagent + main-session fact-check, 2026-12-16 (the main session re-read the abstracts or pages behind F02 F03 F07 F15 F19 F24 F30 F31 F38; the rest rests on the researcher's text match)",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "What is on a gecko's toe, level by level, how many and how small?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What force makes the tips stick, how was it shown, and is it still accepted?",
+   "answer": [
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+   ],
+   "note": "Accepted as the main force by most of the field; humidity adds to it; Izadi et al. 2014 dispute it. Safest wording: F08 (\"the main thing\", \"a tiny pull between molecules\")."
+  },
+  {
+   "id": "Q3",
+   "question": "What rules out suction and glue?",
+   "answer": [
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ],
+   "note": "\"Geckos don't use glue\" stays correct as worded: Hsu et al. 2012 say so themselves. \"Leaves nothing behind\" is wrong. The carbon dioxide test: not found in any source opened."
+  },
+  {
+   "id": "Q4",
+   "question": "How must the hairs be loaded to grip, and how does the gecko let go?",
+   "answer": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F39"
+   ],
+   "note": "The 30 degrees is the angle of the hair to the wall, not of the toe."
+  },
+  {
+   "id": "Q5",
+   "question": "How strong is it, and which numbers are measured?",
+   "answer": [
+    "F23",
+    "F24",
+    "F25"
+   ],
+   "note": "Measured: F23 (one hair), F24 (whole animal). Extrapolated: F25."
+  },
+  {
+   "id": "Q6",
+   "question": "What does it fail on?",
+   "answer": [
+    "F26",
+    "F27",
+    "F28",
+    "F29"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Does it take effort; do dead geckos still stick?",
+   "answer": [
+    "F30",
+    "F31"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "What does the foot look like from behind glass, and how are the toes placed and rolled?",
+   "answer": [
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F01",
+    "F20",
+    "F38"
+   ],
+   "note": "Whether the tokay's innermost toe has a claw: not found."
+  },
+  {
+   "id": "Q9",
+   "question": "Which popular beliefs are false, and where are they stated?",
+   "answer": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F12"
+   ],
+   "note": "See misconceptions."
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "A tokay gecko has five toes on each foot, and each toe has about 20 rows of sticky ridges.",
+   "quote": "each foot with five toes, each toe with ≈20 rows of sticky lamellae",
+   "source": "Adhesion and friction in gecko toe attachment and detachment, Tian et al., PNAS 103:19320-19325 (2006), https://pmc.ncbi.nlm.nih.gov/articles/PMC1748224/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Tokay gecko. Row count is approximate: one sectioned front toe (digit 4) showed 17 plates (source2). Say \"about 20 rows\".",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Setal Field Transects, Evolutionary Transitions and Gecko–Anole Convergence, Russell & Garner, Frontiers in Mechanical Engineering 6:621741 (2021)",
+    "url": "https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2020.621741/full",
+    "quote": "Visualization of the entire toe pad showing the location and relative dimensions of the scansors and lamellae (numbered sequentially 1–17 from distal to proximal)."
+   }
+  },
+  {
+   "id": "F02",
+   "claim": "Microscopes show that one gecko foot has nearly five hundred thousand tiny hairs.",
+   "quote": "Microscopy has shown that a gecko's foot has nearly five hundred thousand keratinous hairs or setae.",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), abstract, https://pubmed.ncbi.nlm.nih.gov/10864324/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Tokay gecko. Published totals disagree: Tian et al. 2006 print about 200,000 per toe (so about 1 million per foot), and Autumn in 2003 gave about 6.5 million per gecko. Safest spoken wording: \"hundreds of thousands\" per foot or \"millions\" per gecko. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Dynamic self-cleaning in gecko setae via digital hyperextension, Hu et al., J R Soc Interface 9:2781-2790 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479896/",
+    "quote": "millions of micro-fibrils, called setae, with billions of nano-sized branches",
+    "note": "Independent support for \"millions\" per animal, not for the per-foot number."
+   }
+  },
+  {
+   "id": "F03",
+   "claim": "Each toe hair is about one-tenth as wide as a human hair.",
+   "quote": "Each 30-130 microm long seta is only one-tenth the diameter of a human hair",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), abstract, https://pubmed.ncbi.nlm.nih.gov/10864324/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "\"About\". Tian et al. 2006 give a 4.2 micrometre width; scalp hair is 60-80 micrometres, so some are thinner than one-tenth. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Underneath a Gecko, HHMI Beautiful Biology",
+    "url": "https://web.archive.org/web/2022/https://www.hhmi.org/beautifulbiology/media-detail/underneath-gecko",
+    "quote": "millions of microscopic hair-like setae, each 10 times smaller than the width of a human hair"
+   }
+  },
+  {
+   "id": "F04",
+   "claim": "Each hair splits at the end into hundreds of even tinier tips.",
+   "quote": "branches at the tip into 100–1,000 spatulae",
+   "source": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005), https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Range 100 to 1,000 for the tokay; setae near the base of the toe pad carry few tips.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The adhesion model considering capillarity for gecko attachment system, Kim & Bhushan, J R Soc Interface 5:319-327 (2008), abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17594962/",
+    "quote": "Geckos make use of approximately a million microscale hairs (setae) that branch off into hundreds of nanoscale spatulae"
+   }
+  },
+  {
+   "id": "F05",
+   "claim": "The tips are only about 200 billionths of a meter wide, smaller than a wave of light.",
+   "quote": "only 200 billionths of a meter wide - below the wavelength of visible light",
+   "source": "UC Berkeley news release, 26 August 2002, https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "University release by the study team. Do not say \"invisible\" without saying \"to light microscopes\".",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Role of contact electrification and electrostatic interactions in gecko adhesion, Izadi et al., J R Soc Interface 11:20140371 (2014)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4233685/",
+    "quote": "nano-scale spatulas (each 200–300 nm wide and 5–10 nm thick)"
+   }
+  },
+  {
+   "id": "F06",
+   "claim": "The toes on a tokay gecko's four feet have about one billion of these tiny tips in all.",
+   "quote": "The hairy attachment system on a gecko's toes, consisting of one billion spatulae in the case of Gekko gecko",
+   "source": "Evidence for capillarity contributions to gecko adhesion, Huber et al., PNAS 102:16293-16296 (2005), https://pmc.ncbi.nlm.nih.gov/articles/PMC1283435/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "An estimate (it cites Ruibal & Ernst 1965), tokay gecko only.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000)",
+    "url": "https://doi.org/10.1038/35015073",
+    "quote": "The feet of G. gecko contain approximately one billion spatulae"
+   }
+  },
+  {
+   "id": "F07",
+   "claim": "Tests showed that a gecko's toe hairs stick by van der Waals forces, a weak pull between things that are very, very close.",
+   "quote": "We provide the first direct experimental evidence for dry adhesion of gecko setae by van der Waals forces, and reject the use of mechanisms relying on high surface polarity, including capillary adhesion.",
+   "source": "Evidence for van der Waals adhesion in gecko setae, Autumn et al., PNAS 99:12252-12256 (2002), https://pmc.ncbi.nlm.nih.gov/articles/PMC129431/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Main accepted explanation, but do not say \"only\" or \"proved once and for all\": humidity/water adds to grip (F10) and one 2014 paper argues for static charge (F11). The plain-words gloss is explained in the Nature 2000 text (\"require intimate contact\"). Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Stick or Slip, Stark & Mitchell, Integr Comp Biol 59:214-226 (2019), abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30873552/",
+    "quote": "van der Waals forces, the principal mechanism responsible for gecko adhesion, reduce to zero when two contacting surfaces separate even slightly by entrapped water layers"
+   }
+  },
+  {
+   "id": "F08",
+   "claim": "The main thing that holds a gecko on is a tiny pull between the tips of its hairs and the wall.",
+   "quote": "It is known that van der Waals force is the primary mechanism used to adhere to surfaces, and capillary force is a secondary effect that can further increase adhesive force.",
+   "source": "The adhesion model considering capillarity for gecko attachment system, Kim & Bhushan, J R Soc Interface 5:319-327 (2008), abstract, https://pubmed.ncbi.nlm.nih.gov/17594962/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Recommended safe wording: \"the main\" or \"mostly\", \"a tiny pull between molecules\". Holds even with the humidity findings; only Izadi et al. 2014 dispute \"main\".",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Stick or Slip, Stark & Mitchell, Integr Comp Biol 59:214-226 (2019), abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30873552/",
+    "quote": "van der Waals forces, the principal mechanism responsible for gecko adhesion"
+   }
+  },
+  {
+   "id": "F09",
+   "claim": "In the key test, gecko toes stuck just as well to a surface that repels water as to one that loves water.",
+   "quote": "The toes of live Tokay geckos were highly hydrophobic, and adhered equally well to strongly hydrophobic and strongly hydrophilic, polarizable surfaces.",
+   "source": "Evidence for van der Waals adhesion in gecko setae, Autumn et al., PNAS 99:12252-12256 (2002), https://pmc.ncbi.nlm.nih.gov/articles/PMC129431/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Both were smooth semiconductor surfaces that are easily polarized. Teflon, which also repels water, is different (F26). This is why the team rejected water as the needed glue. No second independent source was found.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F10",
+   "claim": "Damp air can help a gecko grip more.",
+   "quote": "Gecko adhesive performance increases as relative humidity increases.",
+   "source": "The effect of substrate wettability and modulus on gecko adhesion, Mitchell et al., Sci Rep 10:19748 (2020), abstract, https://pubmed.ncbi.nlm.nih.gov/33184356/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Why is debated: a thin water film (capillary) or softer hairs; the 2020 authors suggest both, depending on conditions.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Evidence for capillarity contributions to gecko adhesion, Huber et al., PNAS 102:16293-16296 (2005)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1283435/",
+    "quote": "our measurements clearly show that humidity contributes significantly to gecko adhesion on a nanoscopic level"
+   }
+  },
+  {
+   "id": "F11",
+   "claim": "One study argued that static electricity, not van der Waals forces, sets how strongly geckos stick.",
+   "quote": "it is the CE-driven electrostatic interactions which dictate the strength of gecko adhesion, and not the van der Waals or capillary forces which are conventionally considered as the main source of gecko adhesion",
+   "source": "Role of contact electrification and electrostatic interactions in gecko adhesion, Izadi et al., J R Soc Interface 11:20140371 (2014), https://pmc.ncbi.nlm.nih.gov/articles/PMC4233685/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Published 2014. A minority view, tested on two plastics (Teflon AF and PDMS), not on glass. Kellar Autumn told Physics World the conclusion is not supported by the results; a later wall-climbing study found about 1% (F12). Use only if the script presents the debate.",
+   "verification": "primary",
+   "approved": false,
+   "second_source": {
+    "title": "Static electricity helps geckos get a grip, Physics World (2014)",
+    "url": "https://physicsworld.com/a/static-electricity-helps-geckos-get-a-grip/",
+    "quote": "Autumn is not convinced that electrostatic forces are dominant, pointing out that this conclusion is not supported by the results of the study.",
+    "note": "Confirms the dispute, does not support the finding."
+   }
+  },
+  {
+   "id": "F12",
+   "claim": "When scientists measured the static charge on climbing geckos, it could explain only about 1% of the grip.",
+   "quote": "the adhesion driven by triboelectrification could account for about 1% of total adhesion",
+   "source": "Electrostatic attraction caused by triboelectrification in climbing geckos, Song et al., Friction 10:44-53 (2022), https://link.springer.com/article/10.1007/s40544-020-0387-3",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "An estimate from measured charge; their tip-level model gave about 3%. Abstract read in full.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000)",
+    "url": "https://doi.org/10.1038/35015073",
+    "quote": "Previous experiments using X-ray bombardment5 have eliminated electrostatic attraction15 as a mechanism necessary for setal adhesion, because the setae can still adhere in ionized air.",
+    "note": "Independent support that static is not needed (superscript reference numbers left as printed)."
+   }
+  },
+  {
+   "id": "F13",
+   "claim": "Gecko feet don't work by suction: they pull harder than suction could, and they have been shown to stick in a vacuum.",
+   "quote": "Our measurements of greater than one atmosphere of adhesion pressure indicate that suction is not involved and support previous measurements carried out in a vacuum5.",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "The vacuum test is older work (Dellit 1934, in German) that was not opened; it is known here through the Nature paper and reviews. Say \"in a vacuum\" or \"with the air pumped out\", not \"in space\".",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "Suction was suggested ( Home 1816a ; Wagler 1830 ; Simmermacher 1884 ; Gadow 1901 ; Kunitzky 1903 ), but soon refuted experimentally ( Weitlaner 1902 ; Dellit 1934 )."
+   }
+  },
+  {
+   "id": "F14",
+   "claim": "Gecko feet have no glands that make glue.",
+   "quote": "Unlike many insects, geckos lack glands on the surfaces of their feet",
+   "source": "Evidence for van der Waals adhesion in gecko setae, Autumn et al., PNAS 99:12252-12256 (2002), https://pmc.ncbi.nlm.nih.gov/articles/PMC129431/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "Early theories postulated attachment via sticky secretions but were quickly refuted because of an absence of appropriate glands ( Cartier 1872 )."
+   }
+  },
+  {
+   "id": "F15",
+   "claim": "Geckos don't use glue, but they do leave faint, greasy footprints.",
+   "quote": "although geckos do not use glue, a residue is transferred on surfaces as they walk—geckos leave footprints",
+   "source": "Direct evidence of phospholipids in gecko footprints, Hsu et al., J R Soc Interface 9:657-664 (2012), https://pmc.ncbi.nlm.nih.gov/articles/PMC3284128/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "So \"no glue\" is right; \"leaves nothing behind\" or \"leaves no residue\" is wrong. The residue is lipids (fats); \"greasy\" is our plain word. The prints are invisible until the glass is fogged. Whether the lipids help the grip is an open question. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Evidence that gecko setae are coated with an ordered nanometre-thin lipid film, Rasmussen et al., Biol Lett 18:20220093 (2022), abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35857888/",
+    "quote": "We provide evidence that a nanometre-thin layer of lipids is present at the spatula surfaces of the tokay gecko (Gekko gecko)",
+    "note": "Independently confirms lipids on the tips, not the footprints."
+   }
+  },
+  {
+   "id": "F16",
+   "claim": "Gecko hairs don't need bumps to hook onto: geckos can stick to polished glass.",
+   "quote": "the ability of geckos to adhere to polished glass shows that irregularities on the scale of the spatulae are not necessary for adhesion1",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "About the toe hairs. Geckos also have claws, which can help on rough surfaces.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "this was rejected ( Maderson 1964) on structural grounds and later by the demonstration that gecko adhesion can occur on molecularly smooth surfaces ( Autumn et al. 2000 )"
+   }
+  },
+  {
+   "id": "F17",
+   "claim": "Pressing is not enough: hairs that were pushed in and then pulled along the surface held over ten times harder than hairs that were only pushed.",
+   "quote": "Setae that were first pushed into the surface and then pulled parallel to it developed over ten times the force (13.6 ± 2.6 µN; n = 17) upon being pulled away from the surface than those having only a perpendicular preload (0.6 ± 0.7 µN; n = 17).",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Single hairs in a lab. Symbols checked against the page image.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Direct evidence of phospholipids in gecko footprints, Hsu et al., J R Soc Interface 9:657-664 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284128/",
+    "quote": "The gecko adhesive system is directionally dependent and requires a small shear force to align the setae and spatula.",
+    "note": "Independent lab supports press-and-pull, not the \"ten times\"."
+   }
+  },
+  {
+   "id": "F18",
+   "claim": "The slide that makes a hair grip is tiny: about 5 µm, far too small to notice.",
+   "quote": "The largest parallel forces were observed only if the seta was allowed to slide approximately 5 µm along the sensor's surface, a distance imperceptible at the level of the foot",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "About 5 thousandths of a millimetre. Single hairs in a lab.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+    "quote": "setae must be oriented properly and preloaded with a small perpendicular force and 5-μm rearward displacement",
+    "note": "Not fully independent: shares authors or the same lab."
+   }
+  },
+  {
+   "id": "F19",
+   "claim": "A hair lets go when it is tipped up to an angle of about 30 degrees.",
+   "quote": "increasing the angle between the setal shaft and the substrate beyond 30 degrees causes detachment",
+   "source": "How do gecko lizards unstick themselves as they move across a surface?, Scientific American (answer by Kellar Autumn, 2003), https://www.scientificamerican.com/article/how-do-gecko-lizards-unst/",
+   "source_type": "press",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "The angle is between the HAIR and the wall, not the toe or foot. Measured in Nature 2000 as 30.6 ± 1.8° (n = 17). Draw the hair tilting. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "The toe pad is then hyperextended, raising the setae to the critical detachment angle",
+    "note": "Independent review, citing the 2000 measurement."
+   }
+  },
+  {
+   "id": "F20",
+   "claim": "To stick, a gecko unrolls its toes from base to tip; to let go, it peels them up from the tip first.",
+   "quote": "Detachment of the adhesive pads occurred by digital hyperextension (toe peeling from the tip) prior to the swing phase of fore- and hindlegs. Foot placement preceded attachment of the adhesive pads by uncurling of the toes from base to tip.",
+   "source": "Dynamics of geckos running vertically, Autumn et al., J Exp Biol 209:260-272 (2006), https://doi.org/10.1242/jeb.01980",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Filmed in a house gecko (Hemidactylus garnotii) running up a wall; the review describes the same for pad-bearing geckos generally.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Geckos running with dynamic adhesion: towards integration of ecology, energetics and biomechanics, Higham & Russell, J Exp Biol 228:jeb247980 (2025)",
+    "url": "https://biomechanics.ucr.edu/Higham-Russell%202025.pdf",
+    "quote": "the process by which the digits unfurl or ‘peel’ from the substrate, starting at their tips"
+   }
+  },
+  {
+   "id": "F21",
+   "claim": "A climbing gecko sticks its toes down in about 5 thousandths of a second and peels them off in about 15.",
+   "quote": "The time taken to attach and detach was rapid (5 ± 2 and 15 ± 4 ms, respectively)",
+   "source": "A new angle on clinging in geckos, Russell & Higham, Proc R Soc B 276:3705-3709 (2009), https://pmc.ncbi.nlm.nih.gov/articles/PMC2817305/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "House gecko (Hemidactylus garnotii) running up a wall. ms = thousandths of a second. This review reports Autumn et al. 2006, whose own text was also read (source2).",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Dynamics of geckos running vertically, Autumn et al., J Exp Biol 209:260-272 (2006)",
+    "url": "https://doi.org/10.1242/jeb.01980",
+    "quote": "Time required for detachment of the adhesive pads averaged 15±4 ms.",
+    "note": "The original measurement, so not independent; no second measurement was found."
+   }
+  },
+  {
+   "id": "F22",
+   "claim": "A running gecko sticks and unsticks its feet about 15 times a second.",
+   "quote": "When a gecko runs it has to attach and detach its feet 15 times a second.",
+   "source": "It's not glue, suction or static electricity that keep geckos from falling off the ceiling, UC Berkeley news release, 7 June 2000, https://newsarchive.berkeley.edu/news/media/releases/2000/06/07_gecko.html",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Quote from Kellar Autumn in a university release. The measured paper gives the house gecko up to 15-16 strides a second at top speed, average 12.5. Say \"up to 15 times a second\".",
+   "verification": "primary",
+   "approved": false,
+   "second_source": {
+    "title": "Dynamics of geckos running vertically, Autumn et al., J Exp Biol 209:260-272 (2006)",
+    "url": "https://doi.org/10.1242/jeb.01980",
+    "quote": "stride frequencies of 8.5–16.0 Hz, with an average stride frequency of 12.5±2.2 Hz",
+    "note": "Not fully independent: shares authors or the same lab."
+   }
+  },
+  {
+   "id": "F23",
+   "claim": "MEASURED: one single hair, loaded the right way, held about 194 micronewtons, roughly the weight of an ant.",
+   "quote": "The maximum adhesive force of single seta averaged 194 ± 25 µN (n = 28), nearly tenfold greater than predicted from whole animal estimates.",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Force along the surface (sideways pull), maximum loading. The ant comparison is from the Berkeley release (\"a single hair could lift an ant\"), not from this quote.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "UC Berkeley news release, 26 August 2002",
+    "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html",
+    "quote": "A single seta can lift the weight of an ant, he said.",
+    "note": "Not fully independent: shares authors or the same lab. Supports the ant comparison."
+   }
+  },
+  {
+   "id": "F24",
+   "claim": "MEASURED: tokay geckos on dry glass held on with about 17.1 newtons of force.",
+   "quote": "geckos produced a significantly lower shear adhesive force (5.4 ± 1.33 N) compared with a dry hydrophilic surface (17.1 ± 3.93 N)",
+   "source": "Surface wettability plays a significant role in gecko adhesion underwater, Stark et al., PNAS 110:6340-6345 (2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3631644/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Whole animal, all four feet, pulled sideways along glass (six geckos). The same paper says 1 N holds up a 100-g gecko, so this is about 17 times that. Results vary between studies (source2 cites about 40 N). Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Niewiarowski et al., PLoS ONE 3(5):e2192 (2008)",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0002192",
+    "quote": "An average sized (40–50 g) adult Tokay gecko (Gekko gecko) can generate the equivalent of more than 100 times its own body weight in clinging force (∼40 N) using its dry adhesive toepads",
+    "note": "Its figure comes from an earlier cited study."
+   }
+  },
+  {
+   "id": "F25",
+   "claim": "CALCULATED, not measured: if every hair on one foot gripped at full strength at once, that foot could hold 100 newtons.",
+   "quote": "if all setae were simultaneously and maximally attached, a single foot of a gecko could produce 100 N of adhesive force (~10 atm)",
+   "source": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000), https://doi.org/10.1038/35015073",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "An extrapolation from single hairs; must be introduced with \"if every hair gripped at once\". Real geckos do not reach it.",
+   "verification": "primary",
+   "approved": false,
+   "second_source": {
+    "title": "Growing up in a rough world, Cobos & Higham, Beilstein J Nanotechnol 13:1292-1302 (2022)",
+    "url": "https://www.beilstein-journals.org/bjnano/articles/13/107",
+    "quote": "The predicted forces are much higher than the measured, with the experimental values averaging 50% of the predicted values.",
+    "note": "Independent check that real grip is below the calculated one (it used a lower force per hair)."
+   }
+  },
+  {
+   "id": "F26",
+   "claim": "Geckos slip on dry Teflon, the slick stuff on nonstick pans: they held about 1.6 newtons there.",
+   "quote": "geckos do not stick well to dry PTFE (1.6 ± 0.66 N)",
+   "source": "Surface wettability plays a significant role in gecko adhesion underwater, Stark et al., PNAS 110:6340-6345 (2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3631644/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "PTFE is Teflon. Compare 17.1 N on dry glass in the same study. Surprise: they do better on WET Teflon (8.0 N). A different, smooth Teflon type (Teflon AF) did hold geckos in Izadi et al. 2014, so do not say \"never\" or \"any Teflon\". The pan comparison is ours.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "The inability of geckos to stick to hydrophobic, weakly polarizable surfaces (i.e., polytetrafluoroethylene, commonly known as Teflon"
+   }
+  },
+  {
+   "id": "F27",
+   "claim": "Water can beat a gecko: on glass under water, grip dropped from 17.1 newtons to 5.4.",
+   "quote": "gecko adhesion on the glass surface was significantly higher (t = −3.35, df = 5, P = 0.0204) when the surface was dry (17.1 ± 3.93 N) than when the glass substrate was submerged in water (5.4 ± 1.33 N)",
+   "source": "Surface wettability plays a significant role in gecko adhesion underwater, Stark et al., PNAS 110:6340-6345 (2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3631644/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Glass under about 1 cm of water, not just damp. Geckos kept their grip on wet surfaces that repel water, like many leaves, so do not say \"geckos can't stick to anything wet\".",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Stick or Slip, Stark & Mitchell, Integr Comp Biol 59:214-226 (2019), abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30873552/",
+    "quote": "van der Waals forces, the principal mechanism responsible for gecko adhesion, reduce to zero when two contacting surfaces separate even slightly by entrapped water layers",
+    "note": "Not fully independent: shares authors or the same lab. Supports the reason."
+   }
+  },
+  {
+   "id": "F28",
+   "claim": "Dust ruins the grip at first, but walking cleans the feet: after only four steps, grip was back to nearly 80 per cent.",
+   "quote": "returning their feet to nearly 80 per cent of their original stickiness in only four steps",
+   "source": "Dynamic self-cleaning in gecko setae via digital hyperextension, Hu et al., J R Soc Interface 9:2781-2790 (2012), https://pmc.ncbi.nlm.nih.gov/articles/PMC3479896/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Tokay geckos with silica dust, walking on clean glass and peeling their toes normally.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+    "quote": "Geckos with dirty feet recovered their ability to cling to vertical surfaces after only a few steps."
+   }
+  },
+  {
+   "id": "F29",
+   "claim": "Rough surfaces are harder: on coarse sandpaper, tokay geckos had only 13% of the grip they had on smooth plastic.",
+   "quote": "adhesive force on 100 grit sandpaper was, on average, only 13% of that on acrylic glass",
+   "source": "Growing up in a rough world, Cobos & Higham, Beilstein J Nanotechnol 13:1292-1302 (2022), https://www.beilstein-journals.org/bjnano/articles/13/107",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Acrylic (clear plastic), 100-grit sandpaper. Still far more than needed to hold the animal. No second independent source was found.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F30",
+   "claim": "Holding on takes no effort: the feet of geckos that had just died gripped as hard as when they were alive.",
+   "quote": "dead geckos maintain the ability to adhere with the same force as living animals, disproving that strong adhesion requires active control",
+   "source": "Passively stuck: death does not affect gecko adhesion strength, Stewart & Higham, Biol Lett 10:20140701 (2014), https://pmc.ncbi.nlm.nih.gov/articles/PMC4298185/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Five tokay geckos, one foot pulled, tested within 30 minutes of death (5.4 N both times). Say \"recently dead\". \"No effort\" means the sticking itself needs no muscle or nerve action; climbing does take effort. Animals were put down for the study: handle gently for a young audience. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Adhesive force of a single gecko foot-hair, Autumn et al., Nature 405:681-685 (2000)",
+    "url": "https://doi.org/10.1038/35015073",
+    "quote": "Our direct setal force measurements are consistent with the hypothesis that adhesion in geckos is the result of intermolecular forces",
+    "note": "Indirect only: cut-off single hairs stick with no animal attached. No independent repeat of the dead-gecko test was found."
+   }
+  },
+  {
+   "id": "F31",
+   "claim": "A living gecko can switch its grip off fast by curling its toes up.",
+   "quote": "live geckos are able to control the degree of toe pad engagement and can rapidly stop strong adhesion by hyperextending the toes",
+   "source": "Passively stuck: death does not affect gecko adhesion strength, Stewart & Higham, Biol Lett 10:20140701 (2014), https://pmc.ncbi.nlm.nih.gov/articles/PMC4298185/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "\"Curling up\" means bending the toes backward, away from the wall, not making a fist. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Adhesion and friction in gecko toe attachment and detachment, Tian et al., PNAS 103:19320-19325 (2006)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748224/",
+    "quote": "To detach, the high adhesion/friction is rapidly reduced to a very low value by rolling the toes upward and backward"
+   }
+  },
+  {
+   "id": "F32",
+   "claim": "A gecko's toes are all about the same length and spread out like a wide fan.",
+   "quote": "digits of subequal length arrayed over a broad arc (often in excess of 180°)",
+   "source": "Ankle structure of the Tokay gecko, Higham, Zhuang & Russell, J Anat 239:1503-1515 (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC8602014/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. Written about the hind foot of pad-bearing geckos. Toes do not line up in parallel like human toes.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Adhesion and friction in gecko toe attachment and detachment, Tian et al., PNAS 103:19320-19325 (2006)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748224/",
+    "quote": "Because the toes on each foot, and the feet themselves, all point in different directions"
+   }
+  },
+  {
+   "id": "F33",
+   "claim": "From behind glass, the parts of the toe pad that are truly touching look white.",
+   "quote": "Areas where the toe is in dry contact with the surface appear white, similar to the dry contact in A, and areas where the toe appears gray have been wetted with water.",
+   "source": "Surface wettability plays a significant role in gecko adhesion underwater, Stark et al., PNAS 110:6340-6345 (2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3631644/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. Tokay toes photographed through glass; pads show as overlapping crosswise ridges (source2).",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+    "quote": "ventral view of the foot, with adhesive lamellae (scansors) visible as overlapping pads",
+    "note": "Supports the ridges, not the colour."
+   }
+  },
+  {
+   "id": "F34",
+   "claim": "Climbing up, a gecko puts its heel down first with its toes bent up, then rolls the toes onto the wall.",
+   "quote": "Geckos placed the heel of their feet first with toes hyperextended, then uncurled the toes and attached their toe pads prior to force generation. At the end of stance phase, geckos again hyperextended their toes, peeling their toe pads from the distal end prior to movement of the heel.",
+   "source": "Dynamics of geckos running vertically, Autumn et al., J Exp Biol 209:260-272 (2006), https://doi.org/10.1242/jeb.01980",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. House gecko (Hemidactylus garnotii), running straight up.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "The Integrative Biology of Gecko Adhesion, Russell, Stark & Higham, Integr Comp Biol 59:101-116 (2019)",
+    "url": "https://biomechanics.ucr.edu/Russell_etal_2019_ICB.pdf",
+    "quote": "the digits are rolled off the surface and then rolled back onto it from proximal to distal to effect attachment"
+   }
+  },
+  {
+   "id": "F35",
+   "claim": "A climbing gecko trots: a front foot moves together with the back foot on the other side.",
+   "quote": "Geckos climbed vertically using a trotting gait at all speeds (Fig. 3A,B). Contralateral limbs moved nearly synchronously (leg phase=0.93±0.06), while ipsilateral limbs moved in antiphase",
+   "source": "Dynamics of geckos running vertically, Autumn et al., J Exp Biol 209:260-272 (2006), https://doi.org/10.1242/jeb.01980",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. House gecko; each foot is on the wall about half the time. A slowly walking tokay may keep more feet down. No second independent source was found.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F36",
+   "claim": "A tokay gecko is bluish or gray with spots from light yellow to red.",
+   "quote": "these spots range from light yellow to red and overlay a bluish or grayish body",
+   "source": "Tokay gecko, Smithsonian's National Zoo, https://nationalzoo.si.edu/animals/tokay-gecko",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. The red-spotted form; a black-spotted form exists, and they can lighten or darken.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Gekko gecko, Animal Diversity Web, University of Michigan",
+    "url": "https://animaldiversity.org/accounts/Gekko_gecko/",
+    "quote": "The skin is usually gray with several brownish-red to bright red spots and flecks"
+   }
+  },
+  {
+   "id": "F37",
+   "claim": "On flat ground, geckos walk with their toe pads held up, off the floor.",
+   "quote": "Such geckos do not deploy their adhesive system when moving on a level surface but instead maintain the hyperextended configuration of the digits throughout the limb cycle.",
+   "source": "Geckos running with dynamic adhesion: towards integration of ecology, energetics and biomechanics, Higham & Russell, J Exp Biol 228:jeb247980 (2025), https://biomechanics.ucr.edu/Higham-Russell%202025.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "DRAWING. Shown for a tokay on level glass as well (source2).",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Ankle structure of the Tokay gecko, Higham, Zhuang & Russell, J Anat 239:1503-1515 (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602014/",
+    "quote": "A still image from a video of Gekko gecko walking on a level glass surface, showing the hyperextended distal sectors of the digits that persist throughout the entire step cycle",
+    "note": "Not fully independent: shares authors or the same lab."
+   }
+  },
+  {
+   "id": "F38",
+   "claim": "A tokay gecko can hold up its whole body with one toe.",
+   "quote": "A tokay gecko can cling to virtually any surface and support its body mass with a single toe by using the millions of keratinous setae on its toe pads.",
+   "source": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005), https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "\"Virtually any surface\" is too broad (see Teflon and wet glass). Use only the single-toe part. Quote re-read at the source by the main session.",
+   "verification": "primary",
+   "approved": true,
+   "second_source": {
+    "title": "Tokay gecko, Smithsonian's National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/tokay-gecko",
+    "quote": "The lizards can hold onto a vertical surface with as little as one toe at a time"
+   }
+  },
+  {
+   "id": "F39",
+   "claim": "Gecko hairs are not sticky by themselves until they are pressed and pulled into place.",
+   "quote": "Thus gecko setae may be non-sticky by default because only a very small contact fraction is possible without mechanically deforming the setal array.",
+   "source": "Ultrahydrophobicity indicates a non-adhesive default state in gecko setae, Autumn & Hansen, J Comp Physiol A 192:1205-1212 (2006), abstract, https://pubmed.ncbi.nlm.nih.gov/16845535/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "The paper says \"may be\". Less than 6.6% of the surface is in contact when unloaded, by their calculation.",
+   "verification": "primary",
+   "approved": false,
+   "second_source": {
+    "title": "Direct evidence of phospholipids in gecko footprints, Hsu et al., J R Soc Interface 9:657-664 (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284128/",
+    "quote": "The gecko adhesive system is directionally dependent and requires a small shear force to align the setae and spatula."
+   }
+  },
+  {
+   "id": "F40",
+   "claim": "The hundreds of tiny tips on each hair make very close contact with the surface.",
+   "quote": "Each seta branches into hundreds of 200-nm spatulae that make intimate contact with a variety of surface profiles.",
+   "source": "Evidence for self-cleaning in gecko setae, Hansen & Autumn, PNAS 102:385-389 (2005), https://pmc.ncbi.nlm.nih.gov/articles/PMC544316/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Added after script review 1; quote read by the main session.",
+   "verification": "primary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Gecko toes have suction cups.",
+   "where_seen": "HHMI Beautiful Biology: \"These toe pads are often thought to be suction cups, but they function in a very different way.\" Stated as fact in \"Tiny Suction\", Watchtower Online Library, https://wol.jw.org/en/wol/d/r1/lp-e/101972844: \"they have minute suction cups only 7.8 millionths of an inch across. So suction is the answer after all.\"",
+   "verdict": "false (F13)"
+  },
+  {
+   "belief": "Geckos make a sticky glue.",
+   "where_seen": "Science News Explores, \"How a Gecko Defies Gravity\", https://www.snexplores.org/article/how-gecko-defies-gravity : \"Originally, some scientists thought that geckos might make a kind of glue to coat their feet.\"",
+   "verdict": "false (F14, F15)"
+  },
+  {
+   "belief": "Gecko toes have tiny hooks.",
+   "where_seen": "\"Tiny Suction\", Watchtower Online Library, https://wol.jw.org/en/wol/d/r1/lp-e/101972844, reporting an encyclopedia: \"there is a pad made up of thousands of tiny hooks; the hooks allow the lizard to cling to a surface that seems to be very smooth.\"",
+   "verdict": "false as the way they hold on to smooth glass (F16); claws are real but separate"
+  },
+  {
+   "belief": "Static electricity holds geckos up.",
+   "where_seen": "Izadi et al. 2014 argue a version of this (F11); raised and dismissed in the UC Berkeley release of 7 June 2000.",
+   "verdict": "disputed; not supported as the main cause (F12)"
+  },
+  {
+   "belief": "Geckos leave nothing behind when they walk.",
+   "where_seen": "UC Berkeley release, 7 June 2000: \"nor is glue residue left on the surface\"; Science News Explores: \"geckos don't leave sticky tracks\".",
+   "verdict": "false as \"nothing\": they leave a thin lipid residue (F15)"
+  },
+  {
+   "belief": "Geckos must squeeze or work to hold on.",
+   "where_seen": "Posed as an open hypothesis in Stewart & Higham 2014; no popular page stating it was found.",
+   "verdict": "false for the sticking itself (F30)"
+  },
+  {
+   "belief": "Geckos can stick to anything.",
+   "where_seen": "Hansen & Autumn 2005: \"can cling to virtually any surface\"",
+   "verdict": "false: dry Teflon and underwater glass are exceptions (F26, F27)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Suction cups hold geckos up",
+   "reason": "No source supports it; a cut-off hair pulls harder than suction can, and grip persists in a vacuum (F13)."
+  },
+  {
+   "item": "Geckos make glue",
+   "reason": "No source supports it; no glands on the feet (F14)."
+  },
+  {
+   "item": "Tiny hooks hold geckos on glass",
+   "reason": "No source supports it for smooth surfaces (F16)."
+  },
+  {
+   "item": "Geckos leave no trace or residue",
+   "reason": "Contradicted by Hsu et al. 2012 (F15)."
+  },
+  {
+   "item": "Van der Waals force is the only force / proved once and for all",
+   "reason": "Humidity adds to grip and the field still discusses hybrid mechanisms (F10-F12)."
+  },
+  {
+   "item": "A gecko could hold 280 pounds / 133 kg, or a million hairs could lift a 45-pound child",
+   "reason": "Multiplied up from single hairs (Berkeley releases 2000 and 2002; Autumn in Scientific American 2003), never measured on an animal. The published totals also disagree (90 lb, 280 lb)."
+  },
+  {
+   "item": "A tokay gecko's grip supports about 450 pounds",
+   "reason": "Smithsonian's National Zoo page gives no source; far above any measured value."
+  },
+  {
+   "item": "Gecko toes peel just like sticky tape",
+   "reason": "Common comparison (Nature 2000 uses it as an analogy), but Autumn et al. 2006 tested it and write \"we reject the hypothesis that gecko toes peel like tape\". Fine as a picture of the motion, not as the reason it lets go."
+  },
+  {
+   "item": "A carbon dioxide test ruled out suction or static",
+   "reason": "Not found in any source opened; the original (Dellit 1934, German) was not accessible."
+  },
+  {
+   "item": "Water is what makes geckos stick (capillary glue)",
+   "reason": "Not needed: they stick as well to a water-repelling surface (F09); humidity is at most a helper (F10)."
+  },
+  {
+   "item": "Geckos cannot stick to anything wet",
+   "reason": "Contradicted by Stark et al. 2013: no drop on wet water-repelling surfaces, and better on wet than dry Teflon."
+  },
+  {
+   "item": "The tokay's innermost toe has no claw",
+   "reason": "No source found; check photos before drawing it."
+  },
+  {
+   "item": "F11 as a line",
+   "reason": "minority view on two plastics; disputed (F12)"
+  },
+  {
+   "item": "F09 as a line",
+   "reason": "no second source"
+  },
+  {
+   "item": "F22 as a line",
+   "reason": "release rounds the measured stride rate"
+  },
+  {
+   "item": "F25 as a line",
+   "reason": "calculated, not measured"
+  },
+  {
+   "item": "F29 as a line",
+   "reason": "no second source"
+  },
+  {
+   "item": "F39 as a line",
+   "reason": "the paper says \"may be\""
+  },
+  {
+   "item": "F35 as a line",
+   "reason": "no second source; used only to check the gait"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "One toe can hold up this whole gecko. So how does its foot ever let go?",
+   "stress": [
+    "One toe",
+    "let go"
+   ],
+   "direction": "Quick and amazed, lean on \"one toe\"; then puzzled, a lift on \"let go\".",
+   "speed": 0.9,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.12,
+   "wpm": 177,
+   "seconds": 5.42,
+   "start": 0.0,
+   "heard": "One toe can hold up this whole get -go, so how does its foot ever let go?",
+   "wordsOk": false
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "candidate",
+   "text": "What holds it? Not glue. Gecko feet can't make any.",
+   "stress": [
+    "Not glue"
+   ],
+   "direction": "Curious lift, then brisk, like crossing it off a list.",
+   "speed": 0.885,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 162,
+   "seconds": 3.69,
+   "start": 5.565,
+   "heard": "What holds it, not glue, gecko feet can't make any.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "candidate",
+   "text": "Not suction. Take away the air, and the foot still holds.",
+   "stress": [
+    "Not suction",
+    "still holds"
+   ],
+   "direction": "Cross off the second one; slow down and land on \"still holds\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 169,
+   "seconds": 3.9,
+   "start": 9.41,
+   "heard": "Not suction. Take away the air and the foot still holds.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Look closer. Its toes have ridges, packed with tiny hairs.",
+   "stress": [
+    "ridges",
+    "tiny hairs"
+   ],
+   "direction": "Drop to a hush on \"look closer\", then point at each thing in turn.",
+   "speed": 1.007,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 162,
+   "seconds": 3.71,
+   "start": 13.455,
+   "heard": "Look closer, its toes have ridges packed with tiny hairs.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Each hair splits into hundreds of tinier tips.",
+   "stress": [
+    "hundreds"
+   ],
+   "direction": "Going smaller and smaller; wonder on \"hundreds\".",
+   "speed": 0.847,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 159,
+   "seconds": 3.02,
+   "start": 17.31,
+   "heard": "Each hair splits into hundreds of tinier tips.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Tips that tiny get incredibly close to the glass.",
+   "stress": [
+    "incredibly close"
+   ],
+   "direction": "Soft and careful, narrowing in on \"incredibly close\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 164,
+   "seconds": 3.29,
+   "start": 20.475,
+   "heard": "Tips that tiny get incredibly close to the glass.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "That close, tip and glass pull on each other.",
+   "stress": [
+    "pull on each other"
+   ],
+   "direction": "Like letting a friend in on it; lean on \"pull\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 171,
+   "seconds": 3.15,
+   "start": 23.915,
+   "heard": "That close, tip and glass pull on each other.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "That pull is tiny. But on four feet, about a billion add up.",
+   "stress": [
+    "about a billion"
+   ],
+   "direction": "Shrug off the first half, then open up big on \"about a billion\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 4.71,
+   "start": 27.22,
+   "heard": "That poll is tiny, but on 4 feet about a billion add up.",
+   "wordsOk": false
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "But pressing isn't enough. A tiny slide lines up the tips, for ten times the grip.",
+   "stress": [
+    "tiny slide",
+    "ten times the grip"
+   ],
+   "direction": "Flat on \"isn't enough\", then push through \"slide\" and hit \"ten times the grip\".",
+   "speed": 0.873,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 168,
+   "seconds": 5.73,
+   "start": 32.085,
+   "heard": "But pressing isn't enough. A tiny slide lines up the tips for ten times the grip.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "question",
+   "role": "rest",
+   "text": "So how does it ever take a step?",
+   "stress": [
+    "ever"
+   ],
+   "direction": "A real question: ease off, lift at the end, let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 197,
+   "seconds": 2.44,
+   "start": 38.015,
+   "heard": "So, how does it ever take a step?",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Tilt one hair up off the glass. Past thirty degrees, its tips peel away.",
+   "stress": [
+    "Tilt",
+    "peel away"
+   ],
+   "direction": "Simple and clever; a tiny stop, then release on \"peel away\".",
+   "speed": 0.84,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 167,
+   "seconds": 5.04,
+   "start": 40.705,
+   "heard": "Tilt one hair up off the glass, past 30 degrees its tips peel away.",
+   "wordsOk": false
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Curling a toe back tilts its hairs, row after row.",
+   "stress": [
+    "Curling"
+   ],
+   "direction": "Let the rhythm roll on \"row after row\".",
+   "speed": 0.871,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 163,
+   "seconds": 3.69,
+   "start": 45.9,
+   "heard": "Curling a toe back tilts its hairs, row after row.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "limit",
+   "text": "One catch. On dry Teflon, the slick stuff on pans, geckos slip.",
+   "stress": [
+    "slip"
+   ],
+   "direction": "Honest and a bit amused; let \"slip\" slide down.",
+   "speed": 0.98,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 166,
+   "seconds": 4.33,
+   "start": 49.74,
+   "heard": "One catch, on Dry Teflon, the slick stuff on pan's gecko's slip.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So a gecko's foot is a switch. Slide the hairs, it grips. Tilt them, it lets go.",
+   "stress": [
+    "switch",
+    "grips",
+    "lets go"
+   ],
+   "direction": "A beat before it, slow and sure; two even halves, and drop on \"lets go\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.23,
+   "pauseAfterS": 0.2,
+   "wpm": 149,
+   "seconds": 6.86,
+   "start": 54.455,
+   "heard": "So a gecko's foot is a switch, slide the hairs, it grips, tilt them, it lets go.",
+   "wordsOk": true
+  }
+ ]
+}

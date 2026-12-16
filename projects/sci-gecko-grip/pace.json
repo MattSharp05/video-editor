@@ -1,0 +1,252 @@
+{
+ "target_s": 60,
+ "pauseScale": 0.5,
+ "structure": "question-investigation-mechanism",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "One toe can hold up this whole gecko. So how does its foot ever let go?",
+   "caption": "One toe can hold up this whole gecko. So how does its foot ever let go?",
+   "stress": [
+    "One toe",
+    "let go"
+   ],
+   "direction": "Quick and amazed, lean on \"one toe\"; then puzzled, a lift on \"let go\".",
+   "ideas": 2,
+   "claims": [
+    "F38"
+   ],
+   "speed": 0.9
+  },
+  {
+   "id": "2",
+   "role": "candidate",
+   "tone": "explain",
+   "text": "What holds it? Not glue. Gecko feet can't make any.",
+   "caption": "What holds it? Not glue. Gecko feet can't make any.",
+   "stress": [
+    "Not glue"
+   ],
+   "direction": "Curious lift, then brisk, like crossing it off a list.",
+   "ideas": 1,
+   "claims": [
+    "F14"
+   ]
+  },
+  {
+   "id": "3",
+   "role": "candidate",
+   "tone": "explain",
+   "text": "Not suction. Take away the air, and the foot still holds.",
+   "caption": "Not suction. Take away the air, and the foot still holds.",
+   "stress": [
+    "Not suction",
+    "still holds"
+   ],
+   "direction": "Cross off the second one; slow down and land on \"still holds\".",
+   "ideas": 1,
+   "claims": [
+    "F13"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Look closer. Its toes have ridges, packed with tiny hairs.",
+   "caption": "Look closer. Its toes have ridges, packed with tiny hairs.",
+   "stress": [
+    "ridges",
+    "tiny hairs"
+   ],
+   "direction": "Drop to a hush on \"look closer\", then point at each thing in turn.",
+   "ideas": 1,
+   "claims": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "id": "5",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Each hair splits into hundreds of tinier tips.",
+   "caption": "Each hair splits into hundreds of tinier tips.",
+   "stress": [
+    "hundreds"
+   ],
+   "direction": "Going smaller and smaller; wonder on \"hundreds\".",
+   "ideas": 1,
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Tips that tiny get incredibly close to the glass.",
+   "caption": "Tips that tiny get incredibly close to the glass.",
+   "stress": [
+    "incredibly close"
+   ],
+   "direction": "Soft and careful, narrowing in on \"incredibly close\".",
+   "ideas": 1,
+   "claims": [
+    "F40",
+    "F07"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "That close, tip and glass pull on each other.",
+   "caption": "That close, tip and glass pull on each other.",
+   "stress": [
+    "pull on each other"
+   ],
+   "direction": "Like letting a friend in on it; lean on \"pull\".",
+   "ideas": 1,
+   "claims": [
+    "F07",
+    "F08"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "That pull is tiny. But on four feet, about a billion add up.",
+   "caption": "That pull is tiny. But on four feet, about a billion add up.",
+   "stress": [
+    "about a billion"
+   ],
+   "direction": "Shrug off the first half, then open up big on \"about a billion\".",
+   "ideas": 1,
+   "claims": [
+    "F06",
+    "F08"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "But pressing isn't enough. A tiny slide lines up the tips, for ten times the grip.",
+   "caption": "But pressing isn't enough. A tiny slide lines up the tips, for ten times the grip.",
+   "stress": [
+    "tiny slide",
+    "ten times the grip"
+   ],
+   "direction": "Flat on \"isn't enough\", then push through \"slide\" and hit \"ten times the grip\".",
+   "ideas": 2,
+   "claims": [
+    "F17",
+    "F18"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "10",
+   "role": "rest",
+   "tone": "question",
+   "text": "So how does it ever take a step?",
+   "caption": "So how does it ever take a step?",
+   "stress": [
+    "ever"
+   ],
+   "direction": "A real question: ease off, lift at the end, let it hang.",
+   "ideas": 0,
+   "claims": [],
+   "say": "So... how does it ever take a step?"
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Tilt one hair up off the glass. Past thirty degrees, its tips peel away.",
+   "caption": "Tilt one hair up off the glass. Past 30 degrees, its tips peel away.",
+   "stress": [
+    "Tilt",
+    "peel away"
+   ],
+   "direction": "Simple and clever; a tiny stop, then release on \"peel away\".",
+   "ideas": 1,
+   "claims": [
+    "F19",
+    "F31"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "12",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Curling a toe back tilts its hairs, row after row.",
+   "caption": "Curling a toe back tilts its hairs, row after row.",
+   "stress": [
+    "Curling"
+   ],
+   "direction": "Let the rhythm roll on \"row after row\".",
+   "ideas": 1,
+   "claims": [
+    "F20",
+    "F31"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "13",
+   "role": "limit",
+   "tone": "explain",
+   "text": "One catch. On dry Teflon, the slick stuff on pans, geckos slip.",
+   "caption": "One catch. On dry Teflon, the slick stuff on pans, geckos slip.",
+   "stress": [
+    "slip"
+   ],
+   "direction": "Honest and a bit amused; let \"slip\" slide down.",
+   "ideas": 1,
+   "claims": [
+    "F26"
+   ]
+  },
+  {
+   "id": "14",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So a gecko's foot is a switch. Slide the hairs, it grips. Tilt them, it lets go.",
+   "caption": "So a gecko's foot is a switch. Slide the hairs, it grips. Tilt them, it lets go.",
+   "stress": [
+    "switch",
+    "grips",
+    "lets go"
+   ],
+   "direction": "A beat before it, slow and sure; two even halves, and drop on \"lets go\".",
+   "ideas": 1,
+   "claims": [
+    "F17",
+    "F19"
+   ],
+   "wpm": 143
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "14"
+  },
+  {
+   "kind": "mid",
+   "opens": "10",
+   "closes": "12",
+   "question": "How does it take a step?"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "One toe can hold up this whole gecko. So how does its foot ever let go?",
+   "card": "ONE TOE HOLDS IT ALL",
+   "facts": [
+    "A tokay gecko can hold up its whole body with one toe. (F38) 1 toe",
+    "A living gecko can switch its grip off fast by curling its toes up. (F31)"
+   ],
+   "promise": "So a gecko's foot is a switch. Slide the hairs, it grips. Tilt them, it lets go.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "gap-question",
+   "spoken": "How does a gecko walk up smooth glass with no glue and no suction?",
+   "card": "NO GLUE. NO SUCTION.",
+   "facts": [
+    "Gecko feet have no glands that make glue. (F14)",
+    "Gecko feet don't work by suction: they pull harder than suction could, and they have been shown to stick in a vacuum. (F13)",
+    "Gecko hairs don't need bumps to hook onto: geckos can stick to polished glass. (F16)"
+   ],
+   "promise": "That close, tip and glass pull on each other.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "counter-intuitive",
+   "spoken": "Press this gecko hair on glass, and it barely holds. Slide it, and it grips.",
+   "card": "PRESS: NO. SLIDE: YES.",
+   "facts": [
+    "Pressing is not enough: hairs that were pushed in and then pulled along the surface held over ten times harder than hairs that were only pushed. (F17)",
+    "The slide that makes a hair grip is tiny: about 5 µm, far too small to notice. (F18)"
+   ],
+   "promise": "But pressing isn't enough. A tiny slide lines up the tips, for ten times the grip.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "apparent-impossibility",
+   "frame0": "A spotted tokay gecko hangs off a window pane by the tip of one toe, body and tail swinging over a blurred evening garden.",
+   "moves": "The body sways under the one toe; on \"let go\" the toe starts to curl and the other feet slap back on.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "extreme-close-up",
+   "frame0": "One ridged toe pad fills the frame, pressed on the glass, seen through it; the ridges flush white where they touch.",
+   "moves": "The ridges whiten one after another as the weight comes on.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "unusual-framing",
+   "frame0": "We are inside the window, looking out: a gecko's belly and four star-shaped feet walk straight up over the lens.",
+   "moves": "Feet peel and slap on, one after the other.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The picture is the first sentence: one toe, whole gecko.",
+   "risk": "Must look like gripping, not floating: the toe needs visible contact."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Shows the toe that does the work.",
+   "risk": "The whole gecko is out of frame, so nothing shows how much it holds."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Feet letting go are in plain view.",
+   "risk": "Four feet on the glass argue with the words one toe."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "Glass and no help in sight.",
+   "risk": "It hangs while the voice says walk."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Smooth glass and bare toe, close up.",
+   "risk": "Could pass for a suction cup, which the words deny."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "It walks up glass exactly as asked.",
+   "risk": "A familiar sight, less surprising at frame 0."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Grip is the subject of both.",
+   "risk": "Talks about a hair nobody can see yet."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Press and slide could play on the pad.",
+   "risk": "A single hair is not visible at this size."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Feet press and slide as it walks.",
+   "risk": "The words are about one hair, the picture about an animal."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The picture is the first sentence (one toe, whole gecko), it reads with the sound off, and it opens a question that lines 11, 12 and 14 answer in full.",
+  "judge": "fresh agent, 2026-12-16 (H1 11, H2 9, H3 9)"
+ }
+}
