@@ -68,7 +68,7 @@ def hear(x):
     return [(w.word.strip(), max(0, w.start - .2), max(0, w.end - .2)) for s in seg for w in s.words or []]
 
 
-NUM = {"356": "three hundred fiftysix"}
+NUM = {"356": "three hundred fiftysix", **pace.get("heardNumbers", {})}   # digits the ASR writes -> the words said
 def canon(ws):
     return re.sub(r"[^a-z0-9]", "", " ".join(NUM.get(norm(w), w) for w in ws).lower())
 
