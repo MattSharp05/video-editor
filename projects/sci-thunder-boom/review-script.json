@@ -1,0 +1,14 @@
+[
+  {"line": "13", "rule": "chain", "severity": "major",
+   "fix": "'Speed is the trick' follows two lines about late booms and distance, so 'speed' can be heard as the speed of sound, and nothing says it means heating. Name it: 'Fast heat matters. Slow heat lets air spread out. No boom.' (11 words, was 12)"},
+  {"line": "13", "rule": "simplification", "severity": "minor",
+   "fix": "'the trick' makes speed the only cause; F34's caveat says the amount of energy matters too. 'Fast heat matters' (same fix as above) keeps it incomplete rather than wrong"},
+  {"line": "1", "rule": "numbers", "severity": "minor",
+   "fix": "F05 is 'inches wide or less', about the hot path only (measured 0.1 to 2.6 in; the visible glow looks wider). Safer at the same length: 'Lightning's hot path is only inches wide.'"},
+  {"line": "2", "rule": "myth-once", "severity": "minor",
+   "fix": "'It's air!' replaces the myth with a substance, not a cause. Same length: 'Thunder isn't bumping clouds. It's bursting air!' (this hints at line 7 early; keep the original if the reveal matters more)"},
+  {"line": "5", "rule": "ear", "severity": "minor",
+   "fix": "no subject for 'no time', and 'the push' arrives without an owner. Same length: 'It has no time to spread. So its push gets huge.'"},
+  {"line": "11", "rule": "ear", "severity": "minor",
+   "fix": "'Far booms' means far parts of one bolt, but 'Far away' in line 12 means a far listener, so the two causes blur. 'A bolt can be miles long. Every bit booms, and farther bits arrive later.' (14 words, was 15)"}
+]

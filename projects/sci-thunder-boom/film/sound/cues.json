@@ -1,0 +1,346 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-rain-0",
+   "gain": -27,
+   "note": "rain",
+   "bed": true
+  },
+  {
+   "t": 0.0,
+   "src": "synth-strike",
+   "gain": -9,
+   "note": "the strike at frame 0",
+   "bed": true
+  },
+  {
+   "t": 0.1,
+   "src": "electrical-hum.flac",
+   "gain": -26,
+   "note": "the bolt hums",
+   "bed": true
+  },
+  {
+   "t": 2.98,
+   "src": "whoosh-fast.flac",
+   "gain": -20,
+   "note": "whip to the valley"
+  },
+  {
+   "t": 3.94,
+   "src": "synth-far-1",
+   "gain": -14,
+   "note": "the wave crosses the valley",
+   "bed": true
+  },
+  {
+   "t": 5.033,
+   "src": "synth-far-boom",
+   "gain": -11,
+   "note": "it reaches the house"
+  },
+  {
+   "t": 6.62,
+   "src": "pop-soft.flac",
+   "gain": -17,
+   "note": "soft clouds touch",
+   "word": "bumping"
+  },
+  {
+   "t": 6.98,
+   "src": "rubber-stamp.flac",
+   "gain": -14,
+   "note": "red cross",
+   "word": "together"
+  },
+  {
+   "t": 8.49,
+   "src": "bubbles-burst.flac",
+   "gain": -19,
+   "note": "beads appear",
+   "word": "beads"
+  },
+  {
+   "t": 11.145,
+   "src": "synth-heat",
+   "gain": -14,
+   "note": "the path heats"
+  },
+  {
+   "t": 12.567,
+   "src": "synth-tick-0",
+   "gain": -13,
+   "note": "a sun is added"
+  },
+  {
+   "t": 13.087,
+   "src": "synth-tick-1",
+   "gain": -13,
+   "note": "a sun is added"
+  },
+  {
+   "t": 13.607,
+   "src": "synth-tick-2",
+   "gain": -13,
+   "note": "a sun is added"
+  },
+  {
+   "t": 14.127,
+   "src": "synth-tick-3",
+   "gain": -13,
+   "note": "a sun is added"
+  },
+  {
+   "t": 14.647,
+   "src": "synth-tick-4",
+   "gain": -13,
+   "note": "a sun is added"
+  },
+  {
+   "t": 15.646,
+   "src": "clock-tick.flac",
+   "gain": -13,
+   "note": "one tick",
+   "word": "millionths"
+  },
+  {
+   "t": 15.716,
+   "src": "synth-heat-2",
+   "gain": -13,
+   "note": "all hot at once"
+  },
+  {
+   "t": 18.36,
+   "src": "rope-or-cable-winch.flac",
+   "gain": -23,
+   "note": "it swells",
+   "word": "needs"
+  },
+  {
+   "t": 19.733,
+   "src": "synth-strain",
+   "gain": -10,
+   "note": "strain climbs to the burst",
+   "bed": true
+  },
+  {
+   "t": 21.42,
+   "src": "synth-push-0",
+   "gain": -9,
+   "note": "push outward",
+   "word": "pushes"
+  },
+  {
+   "t": 21.8,
+   "src": "synth-push-1",
+   "gain": -9,
+   "note": "push outward",
+   "word": "pushes"
+  },
+  {
+   "t": 24.87,
+   "src": "synth-burst",
+   "gain": -3,
+   "note": "the burst",
+   "word": "bursts"
+  },
+  {
+   "t": 24.87,
+   "src": "impact-deep.flac",
+   "gain": -11,
+   "note": "weight under the burst",
+   "word": "bursts"
+  },
+  {
+   "t": 25.96,
+   "src": "synth-slam",
+   "gain": -7,
+   "note": "the wall lands",
+   "word": "slamming"
+  },
+  {
+   "t": 27.935,
+   "src": "synth-pass-0",
+   "gain": -9,
+   "note": "passed along",
+   "word": "squeezes"
+  },
+  {
+   "t": 28.515,
+   "src": "synth-pass-1",
+   "gain": -10,
+   "note": "passed along",
+   "word": "next"
+  },
+  {
+   "t": 29.395,
+   "src": "synth-pass-2",
+   "gain": -11,
+   "note": "passed along",
+   "word": "next",
+   "after": 29.345
+  },
+  {
+   "t": 30.1,
+   "src": "synth-rain-1",
+   "gain": -27,
+   "note": "rain",
+   "bed": true
+  },
+  {
+   "t": 30.195,
+   "src": "synth-shock",
+   "gain": -6,
+   "note": "the shock wave leaves",
+   "word": "shock"
+  },
+  {
+   "t": 30.215,
+   "src": "whoosh-deep.flac",
+   "gain": -15,
+   "note": "it runs out",
+   "word": "shock"
+  },
+  {
+   "t": 32.835,
+   "src": "synth-fade",
+   "gain": -14,
+   "note": "it softens",
+   "word": "weakens"
+  },
+  {
+   "t": 34.875,
+   "src": "synth-boom",
+   "gain": -3,
+   "note": "Boom",
+   "word": "boom"
+  },
+  {
+   "t": 34.905,
+   "src": "tile-clicks.flac",
+   "gain": -23,
+   "note": "windows rattle"
+  },
+  {
+   "t": 37.16,
+   "src": "synth-roll",
+   "gain": -10,
+   "note": "it rumbles on",
+   "word": "rumble"
+  },
+  {
+   "t": 37.21,
+   "src": "glass-ting.flac",
+   "gain": -27,
+   "note": "the cup trembles"
+  },
+  {
+   "t": 41.495,
+   "src": "synth-bit-0",
+   "gain": -11,
+   "note": "each part booms"
+  },
+  {
+   "t": 41.595,
+   "src": "synth-bit-1",
+   "gain": -11,
+   "note": "each part booms"
+  },
+  {
+   "t": 41.695,
+   "src": "synth-bit-2",
+   "gain": -11,
+   "note": "each part booms"
+  },
+  {
+   "t": 41.795,
+   "src": "synth-bit-3",
+   "gain": -11,
+   "note": "each part booms"
+  },
+  {
+   "t": 41.895,
+   "src": "synth-bit-4",
+   "gain": -11,
+   "note": "each part booms"
+  },
+  {
+   "t": 42.687,
+   "src": "synth-arrive-0",
+   "gain": -7,
+   "note": "a boom arrives"
+  },
+  {
+   "t": 43.217,
+   "src": "synth-arrive-1",
+   "gain": -10,
+   "note": "a boom arrives"
+  },
+  {
+   "t": 44.087,
+   "src": "synth-arrive-2",
+   "gain": -13,
+   "note": "a boom arrives"
+  },
+  {
+   "t": 46.21,
+   "src": "synth-crack",
+   "gain": -4,
+   "note": "CRACK",
+   "word": "crack"
+  },
+  {
+   "t": 47.72,
+   "src": "synth-blend",
+   "gain": -8,
+   "note": "a long soft rumble"
+  },
+  {
+   "t": 49.567,
+   "src": "synth-candle",
+   "gain": -30,
+   "note": "the candle",
+   "bed": true
+  },
+  {
+   "t": 53.933,
+   "src": "synth-rain-2",
+   "gain": -27,
+   "note": "rain",
+   "bed": true
+  },
+  {
+   "t": 55.435,
+   "src": "synth-strain-2",
+   "gain": -12,
+   "note": "heat climbs",
+   "bed": true
+  },
+  {
+   "t": 58.675,
+   "src": "synth-burst-2",
+   "gain": -3,
+   "note": "the burst",
+   "word": "bursts",
+   "after": 58.665
+  },
+  {
+   "t": 58.675,
+   "src": "impact-deep.flac",
+   "gain": -11,
+   "note": "weight under the burst",
+   "word": "bursts",
+   "after": 58.665
+  },
+  {
+   "t": 61.815,
+   "src": "synth-last",
+   "gain": -9,
+   "note": "it reaches the house",
+   "word": "miles",
+   "after": 61.665
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

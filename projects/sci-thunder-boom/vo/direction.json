@@ -1,0 +1,265 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "A lightning bolt is only inches wide. So how can you hear it miles away?",
+   "stress": [
+    "inches wide",
+    "miles away"
+   ],
+   "direction": "Close and quick, shrink on \"inches wide\", then open right up on \"miles away\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.12,
+   "wpm": 172,
+   "seconds": 5.23,
+   "start": 0.0,
+   "heard": "A lightning bolt is only inches wide, so how can you hear it miles away?",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "misconception",
+   "text": "Thunder isn't clouds bumping together. It's air!",
+   "stress": [
+    "air"
+   ],
+   "direction": "Wave the old idea off with a small smile; then pop \"air\".",
+   "speed": 1.168,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 158,
+   "seconds": 2.66,
+   "start": 5.38,
+   "heard": "Thunder isn't clouds bumping together. It's air.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "These beads are air, around the bolt.",
+   "stress": [
+    "beads are air"
+   ],
+   "direction": "Drop to a hush, like leaning over a magnifying glass.",
+   "speed": 0.864,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 161,
+   "seconds": 2.62,
+   "start": 8.19,
+   "heard": "These beads are air around the bolt.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Air in its path can get five times hotter than the Sun's surface. In millionths of a second!",
+   "stress": [
+    "five times hotter",
+    "millionths"
+   ],
+   "direction": "Build through \"five times hotter\"; then a fast, amazed snap on \"millionths\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 6.54,
+   "start": 10.955,
+   "heard": "Air in its path can get five times hotter than the sun's surface in millions of a second.",
+   "wordsOk": false
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Hot air needs more room. With no time to spread, it pushes hard.",
+   "stress": [
+    "more room",
+    "pushes hard"
+   ],
+   "direction": "Open up on \"more room\"; stop dead on \"no time\"; lean your weight on \"pushes hard\".",
+   "speed": 0.848,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 167,
+   "seconds": 4.67,
+   "start": 17.64,
+   "heard": "Hot air needs more room, with no time to spread it pushes hard.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "question",
+   "role": "rest",
+   "text": "Where does that push go?",
+   "stress": [
+    "push"
+   ],
+   "direction": "A real question: slow, hushed, lift on \"go\", hold the silence.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 170,
+   "seconds": 1.76,
+   "start": 22.51,
+   "heard": "Where does that push go?",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "It bursts out, slamming the air around it.",
+   "stress": [
+    "bursts out"
+   ],
+   "direction": "Punch \"bursts\", then drive straight through \"slamming\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 2.9,
+   "start": 24.52,
+   "heard": "It bursts out, slamming the air around it.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "That squeezes the next bit, and the next. A shock wave, racing outward!",
+   "stress": [
+    "shock wave"
+   ],
+   "direction": "Hand it along, each \"next\" a step further off; wide-eyed on \"shock wave\".",
+   "speed": 0.871,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 168,
+   "seconds": 4.63,
+   "start": 27.575,
+   "heard": "That squeezes the next bit and the next. A shock wave racing outward.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Soon, it weakens into a sound wave. Boom! That's thunder.",
+   "stress": [
+    "Boom"
+   ],
+   "direction": "Ease down into \"sound wave\", a beat, a big round \"Boom\", then plain and pleased.",
+   "speed": 0.99,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 163,
+   "seconds": 3.67,
+   "start": 32.355,
+   "heard": "Soon it weakens into a sound wave. Boom, that's thunder.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "question",
+   "role": "rest",
+   "text": "But why does it rumble on and on?",
+   "stress": [
+    "rumble"
+   ],
+   "direction": "Puzzled, stretch \"on and on\", leave it hanging.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 167,
+   "seconds": 2.88,
+   "start": 36.23,
+   "heard": "But why does it rumble on and on?",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A bolt can be miles long. Every bit booms, and far booms arrive later.",
+   "stress": [
+    "every bit",
+    "later"
+   ],
+   "direction": "Sweep up through \"miles long\"; slow a little and place \"later\" at the end.",
+   "speed": 0.889,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 169,
+   "seconds": 4.96,
+   "start": 39.355,
+   "heard": "A bolt can be miles long, every bit booms and far booms arrive later.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Up close, the nearest boom can crack. Far away, booms blend into a rumble.",
+   "stress": [
+    "crack",
+    "rumble"
+   ],
+   "direction": "Snap \"crack\" short; let \"rumble\" roll out low.",
+   "speed": 0.913,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 168,
+   "seconds": 5.0,
+   "start": 44.47,
+   "heard": "Up close the nearest boom can crack, far away, booms blend into a rumble.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Slow heat won't do it. Air just spreads out. No boom.",
+   "stress": [
+    "Slow heat",
+    "No boom"
+   ],
+   "direction": "Soft and unhurried, a small shake of the head on \"won't\"; a tiny shrug on \"No boom\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 4.0,
+   "start": 49.62,
+   "heard": "Slow heat won't do it. Air just spreads out. No boom",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "Thunder starts when a thin line of air heats up so fast, it bursts. You can hear that huge push miles away.",
+   "stress": [
+    "so fast it bursts",
+    "miles away"
+   ],
+   "direction": "A beat before it, slow and sure; stop; then let \"miles away\" roll off.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.23,
+   "pauseAfterS": 0.2,
+   "wpm": 151,
+   "seconds": 8.77,
+   "start": 53.995,
+   "heard": "Thunder starts when a thin line of air heats up so fast. It bursts. You can hear that huge push miles away.",
+   "wordsOk": true
+  }
+ ]
+}

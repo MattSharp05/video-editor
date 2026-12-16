@@ -1,0 +1,272 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "objective": "After watching, the viewer can explain why a lightning bolt makes a boom, and why thunder can rumble on.",
+ "misconception": "Thunder is clouds bumping together.",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "the bolt heats a thin line of air to a huge heat in millionths of a second",
+   "claims": [
+    "F01",
+    "F04"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the air has no time to spread, so its push shoots up",
+   "claims": [
+    "F06",
+    "F33"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the squeezed hot air bursts outward into the air around it",
+   "claims": [
+    "F08"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the squeeze is handed on from air to air: a wave",
+   "claims": [
+    "F08"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the wave settles into an ordinary sound wave: thunder",
+   "claims": [
+    "F09",
+    "F10"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "every part of a miles-long bolt booms, and far parts arrive later",
+   "claims": [
+    "F14",
+    "F13",
+    "F35"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F02",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F03",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SHOW",
+   "reason": "the beads pack together"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F11",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F15",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F17",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F19",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F24",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F25",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F26",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F28",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F32",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F34",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  },
+  {
+   "claim": "F35",
+   "outcome": "SAY",
+   "reason": "on the chain, the myth or the hook"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "beads that stand for air",
+   "card": [
+    {
+     "part": "a bead",
+     "real": "a small bit of air",
+     "maps": true
+    },
+    {
+     "part": "beads pack together in front of the push",
+     "real": "air is squeezed at the wave front",
+     "maps": true
+    },
+    {
+     "part": "beads sit still with gaps between them",
+     "real": "air is always moving and is everywhere",
+     "maps": false,
+     "breaks": "the beads are a drawing, far bigger and calmer than real air"
+    }
+   ],
+   "decision": "narration",
+   "why": "named on screen and in the voice the first time, then carried by the picture"
+  }
+ ],
+ "post_caption": [
+  "F02",
+  "F11",
+  "F16",
+  "F18",
+  "F19",
+  "F30",
+  "F32"
+ ],
+ "check_question": "Why does lightning boom when slowly heated air does not?"
+}

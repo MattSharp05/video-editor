@@ -1,0 +1,771 @@
+{
+ "topic": "Why lightning makes thunder",
+ "researched": "researcher subagent + main-session fact-check, 2026-12-16 (opened again by the main session: NSSL FAQ, NWS Thunder, NWS Melbourne, NWS lightning temperature; the rest rests on the researcher's text match)",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "How hot does the air in a lightning channel get, and how does it compare with the Sun's surface?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "How fast does the air heat up, and how wide is the hot channel?",
+   "answer": [
+    "F04",
+    "F05"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "Why does fast heating make a shock wave, and how far does it go before it is ordinary sound?",
+   "answer": [
+    "F06",
+    "F07",
+    "F08",
+    "F09"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Is thunder the expanding shock wave or air rushing back into a vacuum?",
+   "answer": [
+    "F10",
+    "F11"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "Why is close thunder a crack and far thunder a rumble?",
+   "answer": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F35"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Why do we see lightning first, how many seconds per mile or km, and how far does thunder carry?",
+   "answer": [
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Can thunder be imaged, and does the bolt flicker?",
+   "answer": [
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Which popular beliefs are false, and who holds them?",
+   "answer": [
+    "F11",
+    "F27",
+    "F28",
+    "F29"
+   ]
+  },
+  {
+   "id": "Q9",
+   "question": "What is the official advice on hearing thunder?",
+   "answer": [
+    "F30",
+    "F31",
+    "F32"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "Would slow heating make a boom?",
+   "answer": [
+    "F33",
+    "F34"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "The air in a lightning bolt can get about five times hotter than the surface of the Sun.",
+   "quote": "whose peak temperature is typically 30,000 K—about five times higher than the temperature of the surface of the Sun",
+   "source": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016), https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "A peak, lasting microseconds. Say \"surface of the Sun\", never \"the Sun\" (NASA: the core tops 27 million °F). The ratio holds in kelvin (30,000 K) and, using NASA's round surface figure, in Fahrenheit (50,000 vs 10,000). Scientific American (Brill) prints \"three times\"; it is the outlier.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Understanding Lightning: Thunder, US National Weather Service",
+    "url": "https://www.weather.gov/safety/lightning-science-thunder",
+    "quote": "The temperature of the air in the lightning channel may reach as high as 50,000 degrees Fahrenheit, 5 times hotter than the surface of the sun"
+   },
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Lightning can heat the air it passes through to 50,000 degrees Fahrenheit.",
+   "quote": "lightning can heat the air it passes through to 50,000 degrees Fahrenheit (5 times hotter than the surface of the sun)",
+   "source": "How Hot Is Lightning?, US National Weather Service, https://www.weather.gov/safety/lightning-temperature",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Say \"about\" or \"as hot as\". Other printed peaks: 54,000 °F / 30,000 °C (NESDIS, UCAR, Met Office), 30,000 K (Rakov), upper 30,000s K to low 40,000s K in the first 1.5 µs of triggered strokes (Walker), but only \"of the order of 10 000°C\" in the AMS Glossary and \"upwards of 40,000 degrees\" (Illinois Extension).",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder and Lightning, UCAR Center for Science Education",
+    "url": "https://scied.ucar.edu/learning-zone/storms/thunder-and-lightning",
+    "quote": "A single stroke of lightning can heat the air around it to 30,000°C (54,000°F)!"
+   },
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "The surface of the Sun is about 10,000 degrees Fahrenheit.",
+   "quote": "The part of the Sun we call its surface – the photosphere – is a relatively cool 10,000 °F (5,500 °C).",
+   "source": "Sun: Facts, NASA Science, https://science.nasa.gov/sun/facts/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Rounded by NASA. No independent second source was opened.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Lightning heats the air in its path in only a few millionths of a second.",
+   "quote": "This energy heats the air in the channel to above 50,000° F in only a few millionths of a second!",
+   "source": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Microseconds is the heating time, not the flash time. The AMS Glossary prints a slower \"few tens of microseconds\" (to about 10 000 °C).",
+   "verification": "primary",
+   "second_source": {
+    "title": "J. Anderson, Mapping Thunder Sources by Inverting Acoustic and Electromagnetic Observations (MS thesis, New Mexico Tech, 2013)",
+    "url": "https://nmt.edu/academics/ees/theses/2013t_anderson_j.pdf",
+    "quote": "This current rapidly heats the surrounding air ( 3 × 104 [...] K in 5 × 10−6 s)"
+   },
+   "note": "The second quote spans a page break; 3 × 10^4 K in 5 × 10^-6 s.",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "The hot path of a lightning bolt is only inches wide or less.",
+   "quote": "the diameter of the lightning stroke was measured by allowing [...] lightning discharges to pass through fiberglass screen. The diameters of the holes produced in fiberglass screen were varied from 2 mm to 3.5 cm [...] the channel diameter [...] determined from the 224 images obtained with a high-speed framing camera has a mean value of 6.5",
+   "source": "N. I. Petrov, Lightning as a natural accelerator of relativistic particles (arXiv 2104.14454), summarising Uman (1964), The diameter of lightning, and Orville et al. (1974), https://arxiv.org/pdf/2104.14454",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Inches are our conversion: 2 mm to 3.5 cm is about 0.1 to 1.4 in; the 6.5 cm photographic mean is about 2.6 in. The two methods disagree and photos show glow. Original papers (Uman 1964; Orville, Helsdon & Evans 1974) were not opened. No source read says \"thumb width\". In a picture, do not draw the hot core metres wide without calling it a glow.",
+   "verification": "secondary",
+   "second_source": {
+    "title": "The Science Behind the Sound of Thunder, Mother Earth News",
+    "url": "https://www.motherearthnews.com/nature-and-environment/science-behind-sound-of-thunder-zmaz01aszsel",
+    "quote": "it is no wider than a garden hose"
+   },
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "The heated air has no time to expand, so its pressure shoots up very high.",
+   "quote": "The air that is now heated to such a high temperature had no time to expand, so it is now at a very high pressure.",
+   "source": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "D. R. Kassoy, A comprehensive theory for the response of gases to localized, transient heat addition (APS Division of Fluid Dynamics, 2012), abstract",
+    "url": "https://meetings-archive.aps.org/dfd/2012/m24/2",
+    "quote": "When the ratio is small the process occurs at nearly constant volume conditions, pressure rises with temperature while the density decrease is small."
+   },
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "The pressure in the lightning channel jumps to 10 atmospheres or more.",
+   "quote": "creates a channel pressure of 10 atm (1 megapascal) or more",
+   "source": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016), https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "One atmosphere is normal air pressure at sea level, so \"10 times normal or more\". The Library of Congress prints 10 to 100 times. Graneau reports over 400 atm in short laboratory arcs, not lightning.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What causes the sound of thunder?, Library of Congress (read in the Internet Archive copy)",
+    "url": "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/what-causes-the-sound-of-thunder/",
+    "quote": "rising to 10 to 100 times the normal atmospheric pressure"
+   },
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "The squeezed hot air bursts outward and pushes on the air around it, making a shock wave.",
+   "quote": "The high pressure air then expands outward into the surrounding air compressing it and causing a disturbance that propagates in all directions away from the stroke.",
+   "source": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "What causes the sound of thunder?, Library of Congress (read in the Internet Archive copy)",
+    "url": "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/what-causes-the-sound-of-thunder/",
+    "quote": "Under such pressure, the heated air explodes outward from the channel, compressing the surrounding air."
+   },
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "The shock wave turns into an ordinary sound wave after about the first 10 yards.",
+   "quote": "The disturbance is a shock wave for the first 10 yards, after which it becomes an ordinary sound wave, or thunder.",
+   "source": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Distance comes from one publisher (NSSL, on two pages). The second source supports the quick change but gives no distance; the real distance varies with the energy of the stroke.",
+   "verification": "primary",
+   "second_source": {
+    "title": "J. Anderson, Mapping Thunder Sources by Inverting Acoustic and Electromagnetic Observations (MS thesis, New Mexico Tech, 2013)",
+    "url": "https://nmt.edu/academics/ees/theses/2013t_anderson_j.pdf",
+    "quote": "These shock waves quickly decay to acoustic waves."
+   },
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "Thunder is the shock wave from air that lightning heats and makes expand suddenly.",
+   "quote": "It is the general view that audible thunder (above 20 Hz or so) is a series of degenerated shock waves produced by the gas dynamic expansion of various portions of the rapidly heated lightning channel",
+   "source": "Lightning: Physics and Effects, ch. 11 \"Thunder\", summary (Rakov & Uman, Cambridge University Press, 2003), https://www.cambridge.org/core/books/lightning/thunder/0E801A969E7A7A609122343FF91192FA",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "\"General view\", not settled in every detail. Some official pages (NWS safety, Library of Congress, BOM) also mention the cooling and contraction that follows. Infrasound below about 20 Hz, which we cannot hear, has a different cause.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+    "quote": "Thunder starts as a shockwave from the explosively expanding lightning channel when a large current causes rapid heating."
+   },
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "Lightning does not make a vacuum, as some people believe.",
+   "quote": "Contrary to some beliefs, lightning does not create a vacuum.",
+   "source": "What does the startling, sharp cracking sound of thunder mean?, University of Illinois Extension, https://extension.illinois.edu/blogs/all-about-weather/2023-04-28-what-does-startling-sharp-cracking-sound-thunder-mean",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Safest wording: the boom starts with air bursting out, not air rushing in. The channel does thin out and contract afterwards, and Scientific American (Brill) even describes a \"partial vacuum\" as it cools. The second source supports the shock-wave consensus but does not use the word vacuum, and its author himself disputes heat as the driver.",
+   "verification": "primary",
+   "second_source": {
+    "title": "P. Graneau, The cause of thunder, J. Phys. D 22, 1083 (1989), abstract",
+    "url": "https://iopscience.iop.org/article/10.1088/0022-3727/22/8/012",
+    "quote": "a consensus evolved which assumed thunder must begin with a shockwave in air due to the sudden thermal expansion of the plasma in the lightning channel"
+   },
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "Close thunder sounds like a sharp crack, and faraway thunder sounds like a rumble.",
+   "quote": "Typically, a sharp crack or click will indicate that the lightning channel passed nearby. If the thunder sounds more like a rumble, the lightning was at least several miles away.",
+   "source": "Understanding Lightning: Thunder, US National Weather Service, https://www.weather.gov/safety/lightning-science-thunder",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "A close strike can also be followed by rumbling.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder and lightning, UK Met Office",
+    "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+    "quote": "When a lightning strike is close, the thunder is heard as a loud clap or snapping sound."
+   },
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "Thunder rumbles because sound from different parts of the long bolt reaches you at different times.",
+   "quote": "When you listen to thunder, you'll first hear the thunder created by that portion of the lightning channel that is nearest you. As you continue to listen, you'll hear the sound created from the portions of the channel farther and farther away.",
+   "source": "Understanding Lightning: Thunder, US National Weather Service, https://www.weather.gov/safety/lightning-science-thunder",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder and lightning, UK Met Office",
+    "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+    "quote": "Thunder lasts longer than lightning due to the time it takes for the sound to travel from different parts of the lightning channel."
+   },
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "A lightning bolt can travel many miles through the air.",
+   "quote": "Although a lightning discharge usually strikes just one spot on the ground, it travels many miles through the air.",
+   "source": "Understanding Lightning: Thunder, US National Weather Service, https://www.weather.gov/safety/lightning-science-thunder",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "No typical length in miles was found in a source read; do not give a number.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016)",
+    "url": "https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+    "quote": "electric discharge in air whose length is measured in kilometers"
+   },
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "The bolt's crooked shape helps make thunder rumble.",
+   "quote": "When the sound of thunder has a rumbling quality, it is the sound waves reaching the listener at different times owing to the shape of the lightning strike.",
+   "source": "Thunder and lightning, UK Met Office, https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "The source says \"shape\"; the zigzag is from NSSL. The detailed work (Few on tortuosity) was seen only in search excerpts.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Severe Weather 101: Lightning Types, NOAA National Severe Storms Laboratory",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/types/",
+    "quote": "a channel of negative charge, called a stepped leader, will zigzag downward in roughly 50-yard segments in a forked pattern"
+   },
+   "approved": false
+  },
+  {
+   "id": "F16",
+   "claim": "Echoes off clouds and hills can add to the rumble.",
+   "quote": "bounce off each other, the low hanging clouds, and nearby hills to create a series of lower, continuous grumbles of thunder",
+   "source": "What causes the sound of thunder?, Library of Congress (read in the Internet Archive copy), https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/what-causes-the-sound-of-thunder/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Length of the bolt is the main reason; echoes are an extra.",
+   "verification": "primary",
+   "second_source": {
+    "title": "The Science Behind the Sound of Thunder, Mother Earth News",
+    "url": "https://www.motherearthnews.com/nature-and-environment/science-behind-sound-of-thunder-zmaz01aszsel",
+    "quote": "Echoes off ground surfaces, buildings and nearby mountains are one reason, but the main factor behind thunder’s longevity is the extreme length of the lightning bolt."
+   },
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "High sounds fade faster in air than low ones, so distant thunder sounds low.",
+   "quote": "higher frequencies are more quickly absorbed by the air",
+   "source": "Severe Weather 101: Lightning Basics, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "One publisher for the cause; the AMS Glossary supports the low pitch.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder, Glossary of Meteorology, American Meteorological Society (read in the 2022 Internet Archive copy)",
+    "url": "https://glossary.ametsoc.org/wiki/Thunder",
+    "quote": "At such distances, thunder has the characteristic rumbling sound of very low pitch."
+   },
+   "approved": false
+  },
+  {
+   "id": "F18",
+   "claim": "We see lightning before we hear thunder because light travels much faster than sound.",
+   "quote": "Thunder and lightning occur at roughly the same time although you see the flash of lightning before you hear the thunder. This is because light travels much faster than sound.",
+   "source": "Thunder and Lightning, UCAR Center for Science Education, https://scied.ucar.edu/learning-zone/storms/thunder-and-lightning",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder and lightning, UK Met Office",
+    "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+    "quote": "Thunder will always be heard after the lightning strike is seen because light travels significantly faster than sound."
+   },
+   "approved": true
+  },
+  {
+   "id": "F19",
+   "claim": "Thunder takes about 5 seconds to travel one mile.",
+   "quote": "it takes the sound of thunder about 5 seconds to travel a mile",
+   "source": "Understanding Lightning: Thunder, US National Weather Service, https://www.weather.gov/safety/lightning-science-thunder",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Divide the seconds by 5 for miles. Count only from a safe place.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What does the startling, sharp cracking sound of thunder mean?, University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/all-about-weather/2023-04-28-what-does-startling-sharp-cracking-sound-thunder-mean",
+    "quote": "a 5-second interval between flash and thunder means the bolt is one mile away"
+   },
+   "approved": true
+  },
+  {
+   "id": "F20",
+   "claim": "Thunder takes about 3 seconds to travel one kilometre.",
+   "quote": "it takes about 3 seconds to travel around 1 km",
+   "source": "Explainer: what is thunder?, Australian Bureau of Meteorology, https://media.bom.gov.au/social/blog/1750/explainer-what-is-thunder/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Severe Weather 101: Lightning Basics, NOAA National Severe Storms Laboratory",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+    "quote": "dividing by 3 gives the number of kilometers"
+   },
+   "approved": false
+  },
+  {
+   "id": "F21",
+   "claim": "You can usually hear thunder from about 10 miles away.",
+   "quote": "Thunder can typically be heard up to 10 miles (16 kilometers) away.",
+   "source": "What is Lightning?, NWS Melbourne, Florida, https://www.weather.gov/mlb/what_is_lightning",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Sources differ on the limit: NWS about 10 miles; BOM 15 km, sometimes 25 km; Met Office rarely over 20 km; AMS 10 miles typical, 25 miles the upper limit; NSSL up to 25 miles.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thunder, Glossary of Meteorology, American Meteorological Society (read in the 2022 Internet Archive copy)",
+    "url": "https://glossary.ametsoc.org/wiki/Thunder",
+    "quote": "with 25 miles an approximate upper limit, and 10 miles a fairly typical value of the range of audibility"
+   },
+   "approved": true
+  },
+  {
+   "id": "F22",
+   "claim": "Scientists have made the first pictures of thunder, built from its sound.",
+   "quote": "For the first time, scientists have imaged thunder, visually capturing the sound waves created by artificially triggered lightning.",
+   "source": "SwRI reveals the first \"images\" of thunder, Southwest Research Institute press release, May 5, 2015, https://www.swri.org/newsroom/press-releases/swri-reveals-the-first-images-of-thunder",
+   "source_type": "company-authored",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "These are sound maps made with microphones, not photographs: thunder cannot be seen by eye. The lightning was triggered with a rocket and wire (July 14, 2014). \"First\" is the authors' own claim.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Dayeh, Lucia & Rassoul, First Images Of Thunder: Acoustic Imaging Of Triggered Lightning, Geophysical Research Letters (2015), abstract",
+    "url": "https://repository.fit.edu/apss_faculty/509",
+    "quote": "We present the first acoustic images of individual return strokes at high frequencies (>1kHz)"
+   },
+   "org": "Southwest Research Institute",
+   "approved": false
+  },
+  {
+   "id": "F23",
+   "claim": "The team lined up fifteen microphones near the spot where the lightning would strike.",
+   "quote": "Fifteen microphones, spaced one meter apart, were lined up 95 meters away from the rocket launch pad where the triggered lightning would strike.",
+   "source": "SwRI reveals the first \"images\" of thunder, Southwest Research Institute press release, May 5, 2015, https://www.swri.org/newsroom/press-releases/swri-reveals-the-first-images-of-thunder",
+   "source_type": "company-authored",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Physics World prints 16 microphones; the paper's abstract gives no count. Safer: \"a row of microphones\".",
+   "verification": "primary",
+   "second_source": {
+    "title": "Dayeh, Lucia & Rassoul, First Images Of Thunder: Acoustic Imaging Of Triggered Lightning, Geophysical Research Letters (2015), abstract",
+    "url": "https://repository.fit.edu/apss_faculty/509",
+    "quote": "An acoustic camera comprising a linear microphone array is used to image the thunder signature of triggered lightning."
+   },
+   "org": "Southwest Research Institute",
+   "approved": false
+  },
+  {
+   "id": "F24",
+   "claim": "Lightning flickers because one flash is often several strokes, one after another.",
+   "quote": "Multiple return strokes will cause the lightning to flicker.",
+   "source": "Understanding Lightning: Subsequent Dart Leaders and Return Strokes, US National Weather Service, https://www.weather.gov/safety/lightning-science-dart-leaders",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Not every flash: about 20% (Rakov) to a third (2021 video study) have a single stroke.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016)",
+    "url": "https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+    "quote": "These dark time intervals between strokes explain why lightning often appears to the human eye to “flicker.”"
+   },
+   "approved": false
+  },
+  {
+   "id": "F25",
+   "claim": "A lightning flash often has three to five strokes.",
+   "quote": "about 80 percent of which contain two or more strokes, with three to five being typical",
+   "source": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016), https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "For negative cloud-to-ground flashes. NWS: an initial stroke then 2 or 3 more. 2021 video study mean: 3.67.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Understanding Lightning: Subsequent Dart Leaders and Return Strokes, US National Weather Service",
+    "url": "https://www.weather.gov/safety/lightning-science-dart-leaders",
+    "quote": "an initial stepped leader/return stroke followed by 2 or 3 subsequent dart leaders/return strokes"
+   },
+   "approved": false
+  },
+  {
+   "id": "F26",
+   "claim": "The strokes in a flash come less than a tenth of a second apart on average.",
+   "quote": "The average time interval is 85 ms, with a geometric mean (GM) of 57 ms.",
+   "source": "Global ground strike point characteristics in negative downward lightning flashes, Part 1: Observations, Natural Hazards and Earth System Sciences 21, 1909 (2021), https://nhess.copernicus.org/articles/21/1909/2021/",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "85 ms is 0.085 s (our conversion).",
+   "verification": "primary",
+   "second_source": {
+    "title": "Fundamentals of Lightning, ch. 1 excerpt (V. A. Rakov, Cambridge University Press, 2016)",
+    "url": "https://assets.cambridge.org/97811070/72237/excerpt/9781107072237_excerpt.pdf",
+    "quote": "the time intervals corresponding to the dark gaps are typically of the order of tens of milliseconds"
+   },
+   "approved": false
+  },
+  {
+   "id": "F27",
+   "claim": "You cannot have thunder without lightning.",
+   "quote": "No, it is not possible to have thunder without lightning.",
+   "source": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Lightning: Physics and Effects, ch. 11 \"Thunder\", summary (Rakov & Uman, Cambridge University Press, 2003)",
+    "url": "https://www.cambridge.org/core/books/lightning/thunder/0E801A969E7A7A609122343FF91192FA",
+    "quote": "Thunder can be defined as the acoustic emission associated with a lightning discharge."
+   },
+   "approved": true
+  },
+  {
+   "id": "F28",
+   "claim": "\"Heat lightning\" is ordinary lightning too far away for you to hear its thunder.",
+   "quote": "it is simply the light produced by a distant thunderstorm",
+   "source": "Heat Lightning, US National Weather Service, https://www.weather.gov/safety/lightning-heat",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "The thunder is made but does not reach you.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Severe Weather 101: Lightning FAQ, NOAA National Severe Storms Laboratory",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+    "quote": "it is possible that you might see lightning and not hear the thunder because it was too far away. Sometimes this is called “heat lightning”"
+   },
+   "approved": false
+  },
+  {
+   "id": "F29",
+   "claim": "Some children think thunder is two clouds bumping into each other.",
+   "quote": "Thunder occurs when two clouds collide.",
+   "source": "Common Student Ideas about Weather and Seasons, RESPeCT (Cal Poly Pomona and BSCS, 2017), https://www.cpp.edu/respect/resources/documents_kinder/ws_lessons_0-2/resources/gr0.kws_common_student_ideas.pdf",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Listed as a common student idea; no survey percentage found, so \"some children\" is safer than \"many\". Both lists may draw on the same review (Henriques), so they are not clearly independent.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Common Misconceptions about Polar Weather and Climate, Beyond Penguins (Ohio State University)",
+    "url": "https://beyondpenguins.ehe.osu.edu/?p=722",
+    "quote": "Thunder occurs when two clouds collide."
+   },
+   "approved": true
+  },
+  {
+   "id": "F30",
+   "claim": "When thunder roars, go indoors.",
+   "quote": "Just remember, When Thunder Roars, Go Indoors.",
+   "source": "Lightning Safety, US National Weather Service, https://www.weather.gov/safety/lightning-safety",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Official US slogan. Shelter means a substantial building or a hard-topped vehicle; not a tent, picnic shelter or tree.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What Causes Lightning and Thunder?, NOAA NESDIS",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-lightning-and-thunder",
+    "quote": "Remember: When thunder roars, go indoors! If you can hear thunder, the storm is near enough to you to pose an immediate threat"
+   },
+   "approved": true
+  },
+  {
+   "id": "F31",
+   "claim": "Stay inside for at least 30 minutes after the last thunder.",
+   "quote": "Stay in safe shelter at least 30 minutes after you hear the last sound of thunder.",
+   "source": "Lightning Tips, US National Weather Service, https://www.weather.gov/safety/lightning-tips",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Both are NOAA.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What Causes Lightning and Thunder?, NOAA NESDIS",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-lightning-and-thunder",
+    "quote": "after the thunder ends, wait 30 minutes before resuming outdoor activities"
+   },
+   "approved": false
+  },
+  {
+   "id": "F32",
+   "claim": "If you can hear thunder, you are likely close enough to be struck by lightning.",
+   "quote": "If you hear thunder, you are likely within striking distance of the storm.",
+   "source": "Lightning Safety, US National Weather Service, https://www.weather.gov/safety/lightning-safety",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "Both US sources agree; say it calmly for children.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What does the startling, sharp cracking sound of thunder mean?, University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/all-about-weather/2023-04-28-what-does-startling-sharp-cracking-sound-thunder-mean",
+    "quote": "Remember that if thunder can be heard, lightning is not far away and can strike nearby at any time."
+   },
+   "approved": true
+  },
+  {
+   "id": "F33",
+   "claim": "The faster air is heated, the faster it expands, and lightning heats it so fast that it booms.",
+   "quote": "The faster they are heated, the faster their rate of expansion. But when air is heated to 50,000 F in a fraction of a second, its expansion rate exceeds the speed of sound, and a sonic boom (thunder) results.",
+   "source": "What is Lightning?, NWS Melbourne, Florida, https://www.weather.gov/mlb/what_is_lightning",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "D. R. Kassoy, A comprehensive theory for the response of gases to localized, transient heat addition (APS Division of Fluid Dynamics, 2012), abstract",
+    "url": "https://meetings-archive.aps.org/dfd/2012/m24/2",
+    "quote": "The response of a gas to localized, transient heat addition depends upon the amount of energy added during the heating period and the ratio of the heating time scale, t(H) to the local acoustic time, t(A)."
+   },
+   "approved": true
+  },
+  {
+   "id": "F34",
+   "claim": "When air is heated slowly, it spreads out gently and its pressure barely changes.",
+   "quote": "When the time scale ratio is large energy addition to the volume leads to a nearly constant pressure process with the density inversely proportional to the rising temperature.",
+   "source": "D. R. Kassoy, A comprehensive theory for the response of gases to localized, transient heat addition (APS Division of Fluid Dynamics, 2012), abstract, https://meetings-archive.aps.org/dfd/2012/m24/2",
+   "source_type": "academic",
+   "accessed": "2026-12-16",
+   "confidence": "medium",
+   "caveat": "Theory for gases in general, a conference abstract; \"gently\" is our paraphrase. It names no candle, fire or warm day and does not say \"silent\": using a candle is our own example. The amount of energy matters as well as the speed. The second source makes the converse point only.",
+   "verification": "primary",
+   "second_source": {
+    "title": "What is Lightning?, NWS Melbourne, Florida",
+    "url": "https://www.weather.gov/mlb/what_is_lightning",
+    "quote": "The faster they are heated, the faster their rate of expansion."
+   },
+   "approved": true
+  },
+  {
+   "id": "F35",
+   "claim": "Each point along a bolt makes its own shock wave and sound wave, so thunder is many sound waves added together.",
+   "quote": "each point along the channel produces a shock wave and sound wave, so what you hear as thunder is actually an accumulation of multiple sound waves from the different portions of the lightning channel",
+   "source": "NOAA National Severe Storms Laboratory, Severe Weather 101: Lightning FAQ, https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "source_type": "other",
+   "accessed": "2026-12-16",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Understanding Lightning: Thunder, National Weather Service",
+    "url": "https://www.weather.gov/safety/lightning-science-thunder",
+    "quote": "you'll hear the sound created from the portions of the channel farther and farther away"
+   },
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Thunder is clouds bumping together.",
+   "where_seen": "Common Student Ideas about Weather and Seasons, RESPeCT (Cal Poly Pomona and BSCS, 2017), https://www.cpp.edu/respect/resources/documents_kinder/ws_lessons_0-2/resources/gr0.kws_common_student_ideas.pdf; also https://beyondpenguins.ehe.osu.edu/?p=722 (no percentages)",
+   "verdict": "false: thunder comes from lightning (F10, F27)"
+  },
+  {
+   "belief": "Thunder is air rushing in to fill a vacuum left by lightning.",
+   "where_seen": "Named as a belief by Illinois Extension; Wikipedia says it was the accepted theory by the mid-19th century (secondary)",
+   "verdict": "false as the main cause (F10, F11); the channel does cool and contract afterwards"
+  },
+  {
+   "belief": "Heat lightning is a special kind that has no thunder.",
+   "where_seen": "Heat Lightning, US National Weather Service, https://www.weather.gov/safety/lightning-heat: \"many people incorrectly think that heat lightning is a specific type of lightning\"",
+   "verdict": "false (F28)"
+  },
+  {
+   "belief": "You can have thunder without lightning.",
+   "where_seen": "Asked as a question in the NSSL lightning FAQ",
+   "verdict": "false (F27)"
+  },
+  {
+   "belief": "Thunder is static electricity popping your eardrums.",
+   "where_seen": "Ramaila, Nair & Reddy, Lightning: Scientific knowledge versus mythological beliefs (University of Johannesburg, SAIP 2011), https://events.saip.org.za/event/7/contributions/5060/attachments/1805/2423/Sam_Ramaila-Paper1SAIP_2011.pdf: 17% of a group of 157 first-year engineering students chose it; 79% chose \"the rapid expansion of air\", 4% \"the actions of the rain gods\"",
+   "verdict": "false; adults, one multiple-choice test, not children"
+  },
+  {
+   "belief": "Thunder happens after the lightning.",
+   "where_seen": "no study found; implied by the flash-to-bang gap",
+   "verdict": "misleading: they happen at roughly the same time (F18)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "\"Hotter than the Sun\" without \"surface\"",
+   "reason": "false: NASA gives the core as over 27 million °F"
+  },
+  {
+   "item": "The hot channel is \"as wide as your thumb\"",
+   "reason": "no source read says it; measured widths run from 2 mm to 6.5 cm"
+  },
+  {
+   "item": "The channel is \"one to two inches\" wide (older NSSL pages)",
+   "reason": "seen only in a search excerpt of archived pages that would not load; not on the current NSSL pages"
+  },
+  {
+   "item": "A percentage of children who believe clouds collide",
+   "reason": "not found; only lists of common ideas. The Henriques review is described on SERC but its text was not opened"
+  },
+  {
+   "item": "A candle, fire or warm day makes no boom, as a sourced statement",
+   "reason": "no source names these; only the general gas result (F34)"
+  },
+  {
+   "item": "Lightning does not always create thunder (Library of Congress: Washington Monument, April 1885)",
+   "reason": "contradicted by NSSL and by the Rakov & Uman definition; not hearing thunder is not the same as none being made"
+  },
+  {
+   "item": "Thunder is driven by electromagnetic forces, not heat (Graneau 1989)",
+   "reason": "minority proposal; its abstract says quantitative agreement \"has not been achieved\""
+  },
+  {
+   "item": "Infrasound thunder from the cloud contracting",
+   "reason": "real (Rakov & Uman) but below hearing; off the chain"
+  },
+  {
+   "item": "The shock wave can knock a person down within 30 to 50 feet (Illinois Extension)",
+   "reason": "one source, no reference; frightening for children"
+  },
+  {
+   "item": "Primary papers by Few, Hill, Orville and Uman",
+   "reason": "full texts not reachable; Few's chapter in The Earth's Electrical Environment (National Academies) refused automated access"
+  }
+ ]
+}

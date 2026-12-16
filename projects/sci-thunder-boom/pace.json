@@ -1,0 +1,255 @@
+{
+ "target_s": 60,
+ "pauseScale": 0.5,
+ "structure": "mystery-explanation-payoff",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "A lightning bolt is only inches wide. So how can you hear it miles away?",
+   "caption": "A lightning bolt is only inches wide. So how can you hear it miles away?",
+   "stress": [
+    "inches wide",
+    "miles away"
+   ],
+   "direction": "Close and quick, shrink on \"inches wide\", then open right up on \"miles away\".",
+   "ideas": 2,
+   "claims": [
+    "F05",
+    "F21"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "misconception",
+   "tone": "explain",
+   "text": "Thunder isn't clouds bumping together. It's air!",
+   "caption": "Thunder isn't clouds bumping together. It's air!",
+   "stress": [
+    "air"
+   ],
+   "direction": "Wave the old idea off with a small smile; then pop \"air\".",
+   "ideas": 1,
+   "claims": [
+    "F10",
+    "F27",
+    "F29"
+   ]
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "These beads are air, around the bolt.",
+   "caption": "These beads are air, around the bolt.",
+   "stress": [
+    "beads are air"
+   ],
+   "direction": "Drop to a hush, like leaning over a magnifying glass.",
+   "ideas": 1,
+   "claims": [
+    "F05"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Air in its path can get five times hotter than the Sun's surface. In millionths of a second!",
+   "caption": "Air in its path can get five times hotter than the Sun's surface. In millionths of a second!",
+   "stress": [
+    "five times hotter",
+    "millionths"
+   ],
+   "direction": "Build through \"five times hotter\"; then a fast, amazed snap on \"millionths\".",
+   "ideas": 2,
+   "claims": [
+    "F01",
+    "F04"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Hot air needs more room. With no time to spread, it pushes hard.",
+   "caption": "Hot air needs more room. With no time to spread, it pushes hard.",
+   "stress": [
+    "more room",
+    "pushes hard"
+   ],
+   "direction": "Open up on \"more room\"; stop dead on \"no time\"; lean your weight on \"pushes hard\".",
+   "ideas": 2,
+   "claims": [
+    "F06",
+    "F33"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "6",
+   "role": "rest",
+   "tone": "question",
+   "text": "Where does that push go?",
+   "caption": "Where does that push go?",
+   "stress": [
+    "push"
+   ],
+   "direction": "A real question: slow, hushed, lift on \"go\", hold the silence.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "It bursts out, slamming the air around it.",
+   "caption": "It bursts out, slamming the air around it.",
+   "stress": [
+    "bursts out"
+   ],
+   "direction": "Punch \"bursts\", then drive straight through \"slamming\".",
+   "ideas": 1,
+   "claims": [
+    "F08"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "That squeezes the next bit, and the next. A shock wave, racing outward!",
+   "caption": "That squeezes the next bit, and the next. A shock wave, racing outward!",
+   "stress": [
+    "shock wave"
+   ],
+   "direction": "Hand it along, each \"next\" a step further off; wide-eyed on \"shock wave\".",
+   "ideas": 1,
+   "claims": [
+    "F08"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Soon, it weakens into a sound wave. Boom! That's thunder.",
+   "caption": "Soon, it weakens into a sound wave. Boom! That's thunder.",
+   "stress": [
+    "Boom"
+   ],
+   "direction": "Ease down into \"sound wave\", a beat, a big round \"Boom\", then plain and pleased.",
+   "ideas": 2,
+   "claims": [
+    "F09",
+    "F10"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "10",
+   "role": "rest",
+   "tone": "question",
+   "text": "But why does it rumble on and on?",
+   "caption": "But why does it rumble on and on?",
+   "stress": [
+    "rumble"
+   ],
+   "direction": "Puzzled, stretch \"on and on\", leave it hanging.",
+   "ideas": 0,
+   "claims": [],
+   "say": "But why does it rumble... on, and on?"
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A bolt can be miles long. Every bit booms, and far booms arrive later.",
+   "caption": "A bolt can be miles long. Every bit booms, and far booms arrive later.",
+   "stress": [
+    "every bit",
+    "later"
+   ],
+   "direction": "Sweep up through \"miles long\"; slow a little and place \"later\" at the end.",
+   "ideas": 2,
+   "claims": [
+    "F14",
+    "F13",
+    "F35"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "12",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "Up close, the nearest boom can crack. Far away, booms blend into a rumble.",
+   "caption": "Up close, the nearest boom can crack. Far away, booms blend into a rumble.",
+   "stress": [
+    "crack",
+    "rumble"
+   ],
+   "direction": "Snap \"crack\" short; let \"rumble\" roll out low.",
+   "ideas": 2,
+   "claims": [
+    "F12",
+    "F13",
+    "F35"
+   ]
+  },
+  {
+   "id": "13",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Slow heat won't do it. Air just spreads out. No boom.",
+   "caption": "Slow heat won't do it. Air just spreads out. No boom.",
+   "stress": [
+    "Slow heat",
+    "No boom"
+   ],
+   "direction": "Soft and unhurried, a small shake of the head on \"won't\"; a tiny shrug on \"No boom\".",
+   "ideas": 1,
+   "claims": [
+    "F34",
+    "F33"
+   ]
+  },
+  {
+   "id": "14",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "Thunder starts when a thin line of air heats up so fast, it bursts. You can hear that huge push miles away.",
+   "caption": "Thunder starts when a thin line of air heats up so fast, it bursts. You can hear that huge push miles away.",
+   "stress": [
+    "so fast it bursts",
+    "miles away"
+   ],
+   "direction": "A beat before it, slow and sure; stop; then let \"miles away\" roll off.",
+   "ideas": 1,
+   "claims": [
+    "F10",
+    "F33",
+    "F05",
+    "F21"
+   ],
+   "wpm": 146
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "14"
+  },
+  {
+   "kind": "mid",
+   "opens": "10",
+   "closes": "11",
+   "question": "Why does thunder rumble on and on?"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "A lightning bolt is only inches wide. So how can you hear it miles away?",
+   "card": "INCHES WIDE. HEARD FOR MILES.",
+   "facts": [
+    "The hot path of a lightning bolt is only inches wide or less. (F05)",
+    "You can usually hear thunder from about 10 miles away. (F21)"
+   ],
+   "promise": "Thunder starts when a thin line of air heats up so fast, it bursts. You can hear that huge push miles away.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "hidden-mechanism",
+   "spoken": "This air just got five times hotter than the Sun's surface. It's about to burst.",
+   "card": "HOTTER THAN THE SUN'S SURFACE",
+   "facts": [
+    "The air in a bolt can get about five times hotter than the surface of the Sun. (F01)",
+    "The squeezed hot air bursts outward. (F08)"
+   ],
+   "promise": "It bursts out, slamming the air around it.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "everyday-explained",
+   "spoken": "Why does thunder crack when it's close, but rumble when it's far away?",
+   "card": "CRACK OR RUMBLE?",
+   "facts": [
+    "Close thunder sounds like a sharp crack, and faraway thunder sounds like a rumble. (F12)"
+   ],
+   "promise": "A bolt can be miles long. Every bit booms, and far booms arrive later.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "A bright bolt already burns between a glowing storm cloud and a dark hill beside a tiny lit farmhouse; raindrops hang almost still.",
+   "moves": "A clear gold wave swells out from the bolt in slow motion, shoving the raindrops aside, until it reaches the house on 'miles away'.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "extreme-close-up",
+   "frame0": "A white-hot thread of lightning fills the middle of the frame from top to bottom, blue beads of air packed on both sides.",
+   "moves": "The nearest beads flash orange and are flung outward, piling into a gold wall.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "dramatic-zoom",
+   "frame0": "Mid-dive from high over a dark valley toward one thin bright bolt, the farmhouse a speck beside it.",
+   "moves": "The camera keeps falling until the thread of light stands beside a fence post, no wider than the post.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Thin bolt, then the wave travels out on 'miles away'.",
+   "risk": "The glow makes the bolt look wider than inches."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "The thread really looks thin.",
+   "risk": "No sense of miles; beads are unnamed at frame 0."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "The fence post proves 'inches wide'.",
+   "risk": "A dive is busy, and 'miles away' has no picture."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The wave is the burst.",
+   "risk": "It has burst already while the voice says about to."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Heat and burst on the words.",
+   "risk": "Gives away the answer in three seconds; unreadable without context."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Dives to the hot air it names.",
+   "risk": "Hot air itself is never seen."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "A near house to hear the crack.",
+   "risk": "Only shows close, not far."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "None of crack or rumble is seen.",
+   "risk": "Picture answers another question."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Far to near in one move.",
+   "risk": "Sound can't be seen; needs the voice."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "Two true facts that seem to clash, shown as one thin, steady bolt and a wave that reaches a far-off house on 'miles away', without showing why the air booms.",
+  "judge": "fresh agent, 2026-12-16 (H1 10, H2 9, H3 8)"
+ }
+}

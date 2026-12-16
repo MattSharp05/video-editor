@@ -1,0 +1,412 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  3.1,
+  5.333,
+  7.7,
+  10.9,
+  12.067,
+  15.4,
+  17.6,
+  19.733,
+  22.467,
+  24.467,
+  25.9,
+  27.533,
+  30.1,
+  32.3,
+  34.833,
+  36.167,
+  39.3,
+  42.367,
+  44.433,
+  47.133,
+  49.567,
+  51.7,
+  53.933,
+  56.5,
+  59.7
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.62,
+   "text": "A lightning"
+  },
+  {
+   "in": 0.62,
+   "out": 1.78,
+   "text": "bolt is only"
+  },
+  {
+   "in": 1.78,
+   "out": 3.14,
+   "text": "inches wide"
+  },
+  {
+   "in": 3.14,
+   "out": 3.7,
+   "text": "So how can"
+  },
+  {
+   "in": 3.7,
+   "out": 4.32,
+   "text": "you hear it"
+  },
+  {
+   "in": 4.32,
+   "out": 5.38,
+   "text": "miles away?"
+  },
+  {
+   "in": 5.38,
+   "out": 6.52,
+   "text": "Thunder isn't"
+  },
+  {
+   "in": 6.52,
+   "out": 6.98,
+   "text": "clouds bumping"
+  },
+  {
+   "in": 6.98,
+   "out": 7.63,
+   "text": "together"
+  },
+  {
+   "in": 7.76,
+   "out": 8.19,
+   "text": "It's air!"
+  },
+  {
+   "in": 8.19,
+   "out": 8.91,
+   "text": "These beads"
+  },
+  {
+   "in": 8.91,
+   "out": 9.81,
+   "text": "are air"
+  },
+  {
+   "in": 9.81,
+   "out": 10.955,
+   "text": "around the bolt"
+  },
+  {
+   "in": 10.955,
+   "out": 11.695,
+   "text": "Air in its"
+  },
+  {
+   "in": 11.695,
+   "out": 12.615,
+   "text": "path can get"
+  },
+  {
+   "in": 12.615,
+   "out": 13.835,
+   "text": "five times hotter"
+  },
+  {
+   "in": 13.835,
+   "out": 15.035,
+   "text": "than the Sun's"
+  },
+  {
+   "in": 15.035,
+   "out": 15.435,
+   "text": "surface"
+  },
+  {
+   "in": 15.435,
+   "out": 16.515,
+   "text": "In millionths"
+  },
+  {
+   "in": 16.515,
+   "out": 17.64,
+   "text": "of a second!"
+  },
+  {
+   "in": 17.64,
+   "out": 18.68,
+   "text": "Hot air needs"
+  },
+  {
+   "in": 18.68,
+   "out": 19.8,
+   "text": "more room"
+  },
+  {
+   "in": 19.8,
+   "out": 20.5,
+   "text": "With no time"
+  },
+  {
+   "in": 20.5,
+   "out": 21.16,
+   "text": "to spread"
+  },
+  {
+   "in": 21.16,
+   "out": 22.51,
+   "text": "it pushes hard"
+  },
+  {
+   "in": 22.51,
+   "out": 23.35,
+   "text": "Where does that"
+  },
+  {
+   "in": 23.35,
+   "out": 24.52,
+   "text": "push go?"
+  },
+  {
+   "in": 24.52,
+   "out": 25.96,
+   "text": "It bursts out"
+  },
+  {
+   "in": 25.96,
+   "out": 26.84,
+   "text": "slamming the air"
+  },
+  {
+   "in": 26.84,
+   "out": 27.575,
+   "text": "around it"
+  },
+  {
+   "in": 27.575,
+   "out": 28.315,
+   "text": "That squeezes"
+  },
+  {
+   "in": 28.315,
+   "out": 29.035,
+   "text": "the next bit"
+  },
+  {
+   "in": 29.035,
+   "out": 30.145,
+   "text": "and the next"
+  },
+  {
+   "in": 30.155,
+   "out": 31.135,
+   "text": "A shock wave"
+  },
+  {
+   "in": 31.135,
+   "out": 32.355,
+   "text": "racing outward!"
+  },
+  {
+   "in": 32.355,
+   "out": 32.755,
+   "text": "Soon"
+  },
+  {
+   "in": 32.755,
+   "out": 33.515,
+   "text": "it weakens into"
+  },
+  {
+   "in": 33.515,
+   "out": 34.875,
+   "text": "a sound wave"
+  },
+  {
+   "in": 34.875,
+   "out": 35.455,
+   "text": "Boom!"
+  },
+  {
+   "in": 35.455,
+   "out": 36.23,
+   "text": "That's thunder"
+  },
+  {
+   "in": 36.23,
+   "out": 36.99,
+   "text": "But why does"
+  },
+  {
+   "in": 36.99,
+   "out": 38.51,
+   "text": "it rumble on"
+  },
+  {
+   "in": 38.51,
+   "out": 39.355,
+   "text": "and on?"
+  },
+  {
+   "in": 39.355,
+   "out": 40.055,
+   "text": "A bolt can"
+  },
+  {
+   "in": 40.055,
+   "out": 41.475,
+   "text": "be miles long"
+  },
+  {
+   "in": 41.475,
+   "out": 42.415,
+   "text": "Every bit booms"
+  },
+  {
+   "in": 42.415,
+   "out": 43.535,
+   "text": "and far booms"
+  },
+  {
+   "in": 43.535,
+   "out": 44.47,
+   "text": "arrive later"
+  },
+  {
+   "in": 44.47,
+   "out": 45.05,
+   "text": "Up close"
+  },
+  {
+   "in": 45.05,
+   "out": 45.57,
+   "text": "the nearest"
+  },
+  {
+   "in": 45.57,
+   "out": 47.04,
+   "text": "boom can crack"
+  },
+  {
+   "in": 47.17,
+   "out": 47.97,
+   "text": "Far away"
+  },
+  {
+   "in": 47.97,
+   "out": 48.67,
+   "text": "booms blend"
+  },
+  {
+   "in": 48.67,
+   "out": 49.62,
+   "text": "into a rumble"
+  },
+  {
+   "in": 49.62,
+   "out": 50.92,
+   "text": "Slow heat won't"
+  },
+  {
+   "in": 50.92,
+   "out": 51.74,
+   "text": "do it"
+  },
+  {
+   "in": 51.74,
+   "out": 52.34,
+   "text": "Air just spreads"
+  },
+  {
+   "in": 52.34,
+   "out": 52.92,
+   "text": "out"
+  },
+  {
+   "in": 52.92,
+   "out": 53.925,
+   "text": "No boom"
+  },
+  {
+   "in": 53.995,
+   "out": 54.915,
+   "text": "Thunder starts"
+  },
+  {
+   "in": 54.915,
+   "out": 55.655,
+   "text": "when a thin"
+  },
+  {
+   "in": 55.655,
+   "out": 56.535,
+   "text": "line of air"
+  },
+  {
+   "in": 56.535,
+   "out": 57.475,
+   "text": "heats up so"
+  },
+  {
+   "in": 57.475,
+   "out": 58.445,
+   "text": "fast"
+  },
+  {
+   "in": 58.615,
+   "out": 59.545,
+   "text": "it bursts"
+  },
+  {
+   "in": 59.735,
+   "out": 60.335,
+   "text": "You can hear"
+  },
+  {
+   "in": 60.335,
+   "out": 61.715,
+   "text": "that huge push"
+  },
+  {
+   "in": 61.715,
+   "out": 63.075,
+   "text": "miles away"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "AIR",
+   "in": 7.84,
+   "next": 10.9
+  },
+  {
+   "text": "5\u00d7 SUN'S SURFACE",
+   "in": 12.615,
+   "next": 15.4
+  },
+  {
+   "text": "SHOCK WAVE",
+   "in": 30.315,
+   "next": 32.3
+  },
+  {
+   "text": "SOUND WAVE",
+   "in": 33.815,
+   "next": 34.833
+  },
+  {
+   "text": "SLOW",
+   "in": 49.767,
+   "next": 51.7
+  },
+  {
+   "text": "SLOW",
+   "in": 51.7,
+   "next": 53.933
+  },
+  {
+   "text": "FAST",
+   "in": 56.6,
+   "next": 59.7
+  }
+ ],
+ "keyed": []
+}

@@ -1,0 +1,18 @@
+[
+  {"line": "4", "rule": "simplification", "severity": "major",
+   "fix": "'that air' points back to line 3's beads AROUND the bolt, but F01, F02 and F04 are about the air in the bolt's own path. It also blurs line 7, where the hot air hits 'the air around it'. Say the bolt heats the air in its path, and keep the beads outside it as the cooler air"},
+  {"line": "4", "rule": "numbers", "severity": "major",
+   "fix": "F01 is a peak and reads 'can get about five times hotter'; the line states it flat for every bolt. Restore 'can' or 'about' (for example 'can heat ... about five times hotter')"},
+  {"line": "5", "rule": "chain", "severity": "major",
+   "fix": "L2's result is missing: no line says the push (pressure) shoots up, only that the air has no time to move. Line 6's 'that push' and line 7's burst depend on it. Add that the push builds up very high (F06)"},
+  {"line": "12", "rule": "simplification", "severity": "major",
+   "fix": "'one sharp crack' drops F12's caveat (a close strike can also be followed by rumbling) and clashes with line 11, where every part of a long bolt booms and far parts arrive later. Drop 'one' and say close thunder starts with, or can be, a sharp crack"},
+  {"line": "14", "rule": "simplification", "severity": "major",
+   "fix": "'Thunder is a thin line of air' is wrong as worded: F10 and line 9 make thunder the wave or sound that the air sends out. Say thunder is the sound of, or comes from, a thin line of air heated so fast it bursts"},
+  {"line": "14", "rule": "promise", "severity": "major",
+   "fix": "The hook asks HOW something inches wide is heard miles away. The line gives the burst, then only repeats that it is heard for miles. Name the link from lines 8-9: the burst sends out a wave that travels for miles"},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "'that's' has no clear referent after 'Far booms reach you later'; name thunder"},
+  {"line": "13", "rule": "order", "severity": "minor",
+   "fix": "The slow-heating contrast belongs to lines 4-7 but follows the rumble section with no bridge. Tie it back to lightning's speed in a word or two, or move it next to the heating steps if the structure allows"}
+]

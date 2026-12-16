@@ -1,0 +1,69 @@
+{
+ "replace": [],
+ "cards": [
+  {
+   "shot": "s04",
+   "in": "air",
+   "out": "end",
+   "text": "AIR",
+   "y": 1240,
+   "size": 130,
+   "gold": true,
+   "x": -300
+  },
+  {
+   "shot": "s06",
+   "in": "five",
+   "out": "end",
+   "text": "5× SUN'S SURFACE",
+   "y": 1345,
+   "size": 100,
+   "gold": true
+  },
+  {
+   "shot": "s14",
+   "in": "shock",
+   "out": "end",
+   "text": "SHOCK WAVE",
+   "y": 300,
+   "size": 112,
+   "gold": true
+  },
+  {
+   "shot": "s15",
+   "in": "sound",
+   "out": "end",
+   "text": "SOUND WAVE",
+   "y": 300,
+   "size": 112,
+   "gold": true
+  },
+  {
+   "shot": "s22",
+   "in": 0.2,
+   "out": "end",
+   "text": "SLOW",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s23",
+   "in": 0,
+   "out": "end",
+   "text": "SLOW",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s25",
+   "in": 0.1,
+   "out": "end",
+   "text": "FAST",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  }
+ ]
+}
