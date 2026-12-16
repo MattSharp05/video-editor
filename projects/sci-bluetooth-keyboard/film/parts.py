@@ -82,7 +82,21 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
         gone = math_(nt, "LESS_THAN", sep.outputs["Y"], use_value(nt, State.cut))
         e = N(nt, "Emission")
         c = [min(1, x * 1.25 + .035) for x in color]
-        e.inputs["Color"].default_value, e.inputs["Strength"].default_value = (*c, 1), .62
+        e.inputs["Color"].default_value = (*c, 1)
+        iy = N(nt, "SeparateXYZ")
+        nt.links.new(geo.outputs["Incoming"], iy.inputs[0])
+        k = math_(nt, "DIVIDE", math_(nt, "SUBTRACT", use_value(nt, State.cut), sep.outputs["Y"]), iy.outputs["Y"])
+        sc, ad = N(nt, "VectorMath", operation="SCALE"), N(nt, "VectorMath", operation="ADD")
+        nt.links.new(geo.outputs["Incoming"], sc.inputs[0]); nt.links.new(k, sc.inputs["Scale"])
+        nt.links.new(geo.outputs["Position"], ad.inputs[0]); nt.links.new(sc.outputs[0], ad.inputs[1])
+        fine, wide, pz = N(nt, "TexNoise"), N(nt, "TexNoise"), N(nt, "SeparateXYZ")
+        fine.inputs["Scale"].default_value, fine.inputs["Detail"].default_value = 42, 8
+        wide.inputs["Scale"].default_value = 2.2
+        for q in (fine, wide, pz):
+            nt.links.new(ad.outputs[0], q.inputs["Vector"])
+        grain = math_(nt, "ADD", math_(nt, "MULTIPLY", fine.outputs[0], .22), math_(nt, "ADD", math_(nt, "MULTIPLY", wide.outputs[0], .34), .38))
+        lamp = math_(nt, "EXPONENT", math_(nt, "MULTIPLY", math_(nt, "ABSOLUTE", math_(nt, "ADD", pz.outputs["Z"], -.10)), -1.6))     # brightest at the lit plate
+        nt.links.new(math_(nt, "MULTIPLY", grain, math_(nt, "ADD", math_(nt, "MULTIPLY", lamp, .62), .50)), e.inputs["Strength"])
         back, hole, tr = N(nt, "MixShader"), N(nt, "MixShader"), N(nt, "BsdfTransparent")
         nt.links.new(geo.outputs["Backfacing"], back.inputs[0])
         nt.links.new(src, back.inputs[1])
@@ -515,14 +529,14 @@ def knob():
 
 # ---------- switch ----------
 def coil(name, r, z0, z1, turns, wire, mat, loc=(0, 0, 0)):
-    n = int(turns * 26)
+    n = int(turns * 60)
     pts = []
     for i in range(n + 1):
         k = i / n
         a = 2 * pi * turns * k
         q = .5 - .5 * cos(pi * min(1, max(0, (k * turns - .6) / (turns - 1.2)))) if False else min(1, max(0, (k * turns - .7) / (turns - 1.4)))
         pts.append((r * cos(a), r * sin(a), z0 + (z1 - z0) * q))
-    o = tube(name, pts, wire, mat, 8)
+    o = tube(name, pts, wire, mat, 18)
     o.location = loc
     return o
 
@@ -570,7 +584,7 @@ class Switch:
         sbox("StPole", -.085, .085, -.085, .085, .0, .12, sm, r=.08)
         # arm (a wedge): widest at the bottom third, behind the fixed contact
         ay0, ay1 = .075, .23
-        pr = [(.30, .30), (.30, -.02), (.385, -.02), (.43, .03), (.43, .13), (.315, .25)]
+        pr = [(.30, .30), (.30, -.02), (.44, -.02), (.517, .06), (.517, .13), (.36, .25)]
         vs = [(px, ay0, pz) for px, pz in pr] + [(px, ay1, pz) for px, pz in pr]
         n = len(pr)
         arm = B.mesh("StArm", vs, [tuple(range(n))[::-1] if False else tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], sm, False)
@@ -583,15 +597,15 @@ class Switch:
         arm.parent = self.stem
         B.track(self.stem, "location", lambda t: (0, 0, -TRAVEL * press(t)), S)
         # spring
-        steel = M("SpringM", (.80, .80, .84), .18, metal=1.0)
+        steel = M("SpringM", (.80, .80, .84), .22, clip=False, metal=1.0)
         sp = coil("Spring", .185, -.39, .10, 6.5, .026, steel)
         sp.parent = R
         k0 = .49
         B.track(sp, "scale", lambda t: (1, 1, (k0 - TRAVEL * press(t) * .92) / k0), S)
         B.track(sp, "location", lambda t: (0, 0, -.39 + .39 * (k0 - TRAVEL * press(t) * .92) / k0), S)
         # contacts
-        gold = M("ContactGold", (1.0, .66, .26), .20, metal=1.0)
-        self.close = lambda t: B.smooth(press(t), .40, .56)
+        gold = M("ContactGold", (1.0, .64, .24), .30, clip=False, metal=1.0, noise=(18, (1.0, .52, .16), .6), bump=(90, .05))
+        self.close = lambda t: B.smooth(press(t), .18, .52)
         y0, y1 = -.085, .05
         self.fixed = self.strip("Fixed", [(.46, -.62), (.46, -.06), (.455, .0)], y0, y1, .024, gold)
         self.fixed.parent = R
@@ -609,7 +623,7 @@ class Switch:
     @staticmethod
     def strip(name, prof, y0, y1, th, mat, prof2=None):
         def mk(pr):
-            P = rounded([(p[0], 0, p[1]) for p in pr], .04, 4)
+            P = rounded([(p[0], 0, p[1]) for p in pr], .085, 16)
             vs = []
             for i, p in enumerate(P):
                 t = (P[min(i + 1, len(P) - 1)] - P[max(0, i - 1)]).normalized()
@@ -620,6 +634,7 @@ class Switch:
         fs = [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j) for i in range(n - 1) for j in range(4)]
         fs += [(3, 2, 1, 0), tuple((n - 1) * 4 + j for j in range(4))]
         ob = B.mesh(name, vs, fs, mat, False)
+        B.bevel(ob, .0035, 3, 50)
         if prof2:
             ob.shape_key_add(name="Basis")
             k = ob.shape_key_add(name="Shut")
@@ -629,7 +644,7 @@ class Switch:
     @staticmethod
     def knub(R, loc, mat, sgn):
         """Little gold contact point."""
-        o = B.prim("uv_sphere", "Knub", mat, loc, radius=1, segments=24, ring_count=14)
+        o = B.prim("uv_sphere", "Knub", mat, loc, radius=1, segments=64, ring_count=40)
         o.scale = (.026, .050, .050)
         o.parent = R
         return o

@@ -57,7 +57,7 @@ def bokeh(y=60, z=10, n=14, seed=4, spread=34, size=(.8, 1.7), k=1.0, cols=((1, 
     for i in range(n):
         c = r.choice(cols)
         o = B.prim("uv_sphere", f"Bk{i}", B.emission(f"BkM{i}", c, r.uniform(1.5, 4.5) * k), (r.uniform(-spread, spread), y + r.uniform(-6, 6), z + r.uniform(-3, 22)),
-                   radius=r.uniform(*size), segments=20, ring_count=12)
+                   radius=r.uniform(*size), segments=64, ring_count=32)
         o.visible_glossy = False
         o.visible_diffuse = False
 
@@ -132,7 +132,7 @@ class Waves:
             src = ad.outputs[0]
         return src
 
-    def shells(self, n=6, k=1.0, rim=3.2, fade=60.0, zmin=None):
+    def shells(self, n=6, k=1.0, rim=6.5, fade=60.0, zmin=None):
         """Round shells riding the same fronts."""
         for i, s in enumerate(self.src):
             for j in range(min(n, s.get("count", 99))):
@@ -144,7 +144,7 @@ class Waves:
                 p = math_(nt, "POWER", lw.outputs["Facing"], rim)
                 amp = N(nt, "Value")
                 e.inputs["Color"].default_value = (*s["color"], 1)
-                nt.links.new(math_(nt, "MULTIPLY", math_(nt, "ADD", p, .012), amp.outputs[0]), e.inputs["Strength"])
+                nt.links.new(math_(nt, "MULTIPLY", math_(nt, "ADD", p, .004), amp.outputs[0]), e.inputs["Strength"])
                 nt.links.new(tr.outputs[0], ad.inputs[0]); nt.links.new(e.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], o.inputs["Surface"])
                 ob = B.prim("uv_sphere", f"ShellO{i}_{j}", m, s["origin"], radius=1, segments=128, ring_count=64)
                 ob.visible_shadow = False
@@ -156,7 +156,7 @@ class Waves:
 
 # ---------- ones and zeros ----------
 def bit_mats():
-    return (M("Tile", (.035, .05, .045), .18, coat=.6, clip=False, wash=False), glow("BitOn", GREEN, 5.5, clip=False), glow("BitOff", (.10, .42, .20), .55, clip=False))
+    return (M("Tile", (.035, .05, .045), .18, coat=.6, clip=False, wash=False), glow("BitOn", GREEN, 5.5, clip=False), glow("BitOff", (.14, .70, .30), 1.0, clip=False))
 
 
 class Bits:
@@ -180,7 +180,7 @@ class Bits:
             o.rotation_euler = (0, 0, 0) if flat else (pi / 2, 0, 0)
             g = {}
             for v in "01":
-                q = text(f"{name}G{i}{v}", v, m1 if v == "1" else m0, size * .78, depth=size * .015)
+                q = text(f"{name}G{i}{v}", v, m1 if v == "1" else m0, size * .98, depth=size * .015)
                 q.parent = e
                 q.location, q.rotation_euler = ((0, 0, size * .175), (0, 0, 0)) if flat else ((0, -size * .175, 0), (pi / 2, 0, 0))
                 q.visible_shadow = False
@@ -431,7 +431,7 @@ class Laptop:
         hg.rotation_euler, hg.parent = (0, pi / 2, 0), R
 
     def put(self, s, size, x, z, mat, depth=.01):
-        o = text("Scr", s, mat, size, (x, -depth, z), (pi / 2, 0, 0), depth=depth, align="CENTER")
+        o = text("Scr", s, mat, size, (x, -.07 - depth, z), (pi / 2, 0, 0), depth=depth, align="CENTER")
         o.parent = self.face
         o.visible_shadow = False
         return o

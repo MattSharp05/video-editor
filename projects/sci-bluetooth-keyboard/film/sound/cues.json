@@ -1,0 +1,271 @@
+{
+ "cues": [
+  {
+   "t": 0.65,
+   "src": "synth-key-1",
+   "gain": -5,
+   "note": "A goes down"
+  },
+  {
+   "t": 1.333,
+   "src": "synth-key-2",
+   "gain": -12,
+   "note": "A springs back"
+  },
+  {
+   "t": 2.61,
+   "src": "synth-note-392",
+   "gain": -14,
+   "note": "spark drops",
+   "word": "leaves"
+  },
+  {
+   "t": 4.033,
+   "src": "synth-air-31",
+   "gain": -17,
+   "note": "the cut sweeps through",
+   "bed": true
+  },
+  {
+   "t": 10.733,
+   "src": "tile-clicks.flac",
+   "gain": -22,
+   "note": "caps lift off",
+   "bed": true
+  },
+  {
+   "t": 13.36,
+   "src": "synth-note-440",
+   "gain": -15,
+   "note": "grid lights",
+   "word": "wire"
+  },
+  {
+   "t": 14.825,
+   "src": "synth-key-3",
+   "gain": -6,
+   "note": "push down"
+  },
+  {
+   "t": 15.505,
+   "src": "electric-spark-crackle.flac",
+   "gain": -20,
+   "note": "contacts meet",
+   "word": "joins"
+  },
+  {
+   "t": 15.515,
+   "src": "synth-note-494",
+   "gain": -15,
+   "note": "signal starts",
+   "word": "joins"
+  },
+  {
+   "t": 16.967,
+   "src": "synth-air-32",
+   "gain": -17,
+   "note": "racing along the copper",
+   "bed": true
+  },
+  {
+   "t": 19.37,
+   "src": "synth-note-523",
+   "gain": -14,
+   "note": "the wire answers",
+   "word": "spot",
+   "after": 19.32
+  },
+  {
+   "t": 20.27,
+   "src": "synth-note-587",
+   "gain": -12,
+   "note": "the four lights up",
+   "word": "number"
+  },
+  {
+   "t": 25.333,
+   "src": "synth-air-33",
+   "gain": -19,
+   "note": "dive to the radio",
+   "bed": true
+  },
+  {
+   "t": 26.08,
+   "src": "synth-note-659",
+   "gain": -15,
+   "note": "antenna lights",
+   "word": "radio"
+  },
+  {
+   "t": 28.467,
+   "src": "synth-wiggle",
+   "gain": -21,
+   "note": "slow, quick, slow",
+   "bed": true
+  },
+  {
+   "t": 30.667,
+   "src": "synth-air-34",
+   "gain": -18,
+   "note": "wave washes over",
+   "bed": true
+  },
+  {
+   "t": 33.167,
+   "src": "synth-air-35",
+   "gain": -15,
+   "note": "wave washes over",
+   "bed": true
+  },
+  {
+   "t": 34.9,
+   "src": "synth-air-36",
+   "gain": -20,
+   "note": "the room fills",
+   "bed": true
+  },
+  {
+   "t": 39.14,
+   "src": "pop-soft.flac",
+   "gain": -18,
+   "note": "the label grows",
+   "word": "label"
+  },
+  {
+   "t": 41.64,
+   "src": "card-riffle.flac",
+   "gain": -20,
+   "note": "digits swap",
+   "word": "scrambled"
+  },
+  {
+   "t": 43.8,
+   "src": "tile-clicks.flac",
+   "gain": -21,
+   "note": "tiles turn true",
+   "word": "secret"
+  },
+  {
+   "t": 45.467,
+   "src": "synth-note-587",
+   "gain": -14,
+   "note": "the four is back"
+  },
+  {
+   "t": 46.9,
+   "src": "synth-note-698",
+   "gain": -15,
+   "note": "the row lights",
+   "word": "checks"
+  },
+  {
+   "t": 48.64,
+   "src": "synth-key-4",
+   "gain": -8,
+   "note": "A lands"
+  },
+  {
+   "t": 51.01,
+   "src": "synth-key-5",
+   "gain": -8,
+   "note": "Q clicks home",
+   "word": "q"
+  },
+  {
+   "t": 52.34,
+   "src": "card-riffle.flac",
+   "gain": -18,
+   "note": "the list flips",
+   "word": "french"
+  },
+  {
+   "t": 54.39,
+   "src": "synth-key-6",
+   "gain": -8,
+   "note": "Q lands",
+   "word": "q",
+   "after": 54.34
+  },
+  {
+   "t": 55.525,
+   "src": "impact-deep.flac",
+   "gain": -19,
+   "note": "message knocked apart",
+   "word": "lost"
+  },
+  {
+   "t": 56.65,
+   "src": "synth-air-37",
+   "gain": -18,
+   "note": "sent again",
+   "bed": true
+  },
+  {
+   "t": 57.82,
+   "src": "synth-key-7",
+   "gain": -11,
+   "note": "A lands"
+  },
+  {
+   "t": 58.32,
+   "src": "synth-key-10",
+   "gain": -9,
+   "note": "typing"
+  },
+  {
+   "t": 58.79,
+   "src": "synth-key-11",
+   "gain": -9,
+   "note": "typing"
+  },
+  {
+   "t": 59.26,
+   "src": "synth-key-12",
+   "gain": -9,
+   "note": "typing"
+  },
+  {
+   "t": 59.73,
+   "src": "synth-key-13",
+   "gain": -9,
+   "note": "typing"
+  },
+  {
+   "t": 60.2,
+   "src": "synth-key-14",
+   "gain": -9,
+   "note": "typing"
+  },
+  {
+   "t": 61.11,
+   "src": "synth-note-392",
+   "gain": -13,
+   "note": "number becomes letter"
+  },
+  {
+   "t": 61.438,
+   "src": "synth-note-440",
+   "gain": -13,
+   "note": "number becomes letter"
+  },
+  {
+   "t": 61.765,
+   "src": "synth-note-494",
+   "gain": -13,
+   "note": "number becomes letter"
+  },
+  {
+   "t": 62.093,
+   "src": "synth-note-587",
+   "gain": -13,
+   "note": "number becomes letter"
+  },
+  {
+   "t": 62.42,
+   "src": "synth-note-784",
+   "gain": -11,
+   "note": "number becomes letter"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}
