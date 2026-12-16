@@ -44,7 +44,8 @@ face slots fixed before anything is paid for, and one Remotion render composites
 2. **Script with FACE marks.** `video-script` writes each line as FACE or ANIM. FACE lines: the hook (the face
    speaks within 0-3 s), turns in the argument ("here's the catch"), a reaction to the reveal, the call to
    action. Explanations are ANIM: the picture explains. FACE lines under ~12 words; the avatar's speaking
-   style from the profile.
+   style from the profile. In pace.json a FACE line carries `slot` (`hook`, `mid`, `cta`…); `qa.py --stage
+   script` (`avatar.faceLine`) warns over 12 words and fails a first-person use claim ([disclosure](references/disclosure.md)).
 3. **Voice.** Generate the whole VO in the profile's voice (Qwen clone: design once, clone every line; see
    `animated-video/references/ai-voiceover.md`), assemble `vo/vo.wav`, words and `beats.json` as usual. The
    face clips are cut from this clean VO stem: never from a mix with music under it (lip-sync models read
@@ -88,8 +89,9 @@ override it. Providers ([face-models.md](references/face-models.md)):
 Keys never go in the repo, the profile or a prompt.
 
 ## What to try (log results in the avatar's notes)
-Face share (15/25/35 %), burst length, layout (full vs PiP), and face model are the variables; test them as
-A/B Trial Reels and read retention by part in Broadcast.
+Burst length, layout (full vs PiP) and face model are the variables; face share stays at 20–30 % (`face_slots.py`).
+No A/B Trial Reels ([testing](../video-script/references/insights.md#testing)): note what each video used and read
+retention by part in Broadcast across videos.
 
 ## Status (2026-11-12)
 - **Tested end to end on Grand Canyon 01's real VO and words**, using the `placeholder` model:

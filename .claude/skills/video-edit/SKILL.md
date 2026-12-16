@@ -5,8 +5,8 @@ description: >-
   reel recreations, demos, and screen recordings, including animation, logos and
   motion graphics added over existing footage.
   Use for quiet-audio recovery, separate-audio sync, preprocessing, take selection, DaVinci Resolve editing,
-  relevant sourced visuals, captions, speed or color corrections, and authorized
-  video publishing or scheduling. Also use for post-edit reflection and updates
+  relevant sourced visuals, captions, speed or color corrections, and handing
+  finished videos to Broadcast, which does all posting and scheduling. Also use for post-edit reflection and updates
   to this editing workflow.
 ---
 
@@ -45,7 +45,8 @@ sources when they affect the task.
 - Resolve assembly, speed, rendering or console recovery: [Resolve](references/resolve.md).
 - FFmpeg rendering, transcription, audio recovery and sync, mixing, captions and
   timing: [technical reference](references/technical.md).
-- Publishing or scheduling, only when requested: [publish](references/publish.md).
+- Publishing or scheduling, only when requested: hand the video to Broadcast; this skill never posts
+  ([hand off for posting](references/publish.md)).
 - A requested reflection: [reflection protocol](references/reflection.md).
 
 ## Recover the project and active brief

@@ -1,0 +1,9 @@
+{
+ "fail": [
+  "script.absolutes"
+ ],
+ "warn": [
+  "facts.cited"
+ ],
+ "planted": "line 2 says \"Most people think\" with no claim id (fail); line 4 says \"always\" uncited (warn)"
+}

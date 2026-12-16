@@ -6,13 +6,15 @@ being laid out by hand, so it suits investigations, history, money and politics.
 stock and density are chosen per brief. Written from references; no film has been made in it with
 this skill yet.
 
+**Every film (2026-12-13), every style:** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below come from films made before then; new films don't use them.
+
 ## Built in code
 - Draw clippings in code (headline type, columns of body text, halftone dot fields) or treat
   sourced images in code. Sourced images are the user's own, public domain or licensed, and are
   listed at delivery.
 - Every element has a cut edge: a white or off-white border, a slightly irregular or torn outline,
   a soft drop shadow, so it sits on the board as paper.
-- Animate on twos (12 fps) for the stutter, with a slow camera drift and small push-ins.
+- Animate on twos (12 fps) for the stutter, with the camera only on the slow 1.05→1.10 push or a slow pan.
 
 ## Its bar
 - **Real artifacts:** headlines, documents, maps and photos of the actual subject, laid out like

@@ -1,15 +1,12 @@
-# Publish or schedule
+# Hand off for posting
 
-Publish or schedule only when the user requests it.
+This skill never posts, schedules or uploads to a social platform, in a browser or otherwise. Posting and scheduling
+happen only in Broadcast: its dashboard and its scheduler (Broadcast's rule: sessions never post). Nothing leaves the
+session without Matthew asking (CLAUDE.md).
 
-Use the authorized account and latest approved video. Read the browser's current
-upload instructions before opening its file chooser. Verify intended crop, full
-length, sound, cover, caption, and destination. For scheduling, verify today's
-actual date, timezone, and AM/PM in the UI; never silently substitute another date
-or post immediately when scheduling is unavailable.
-
-Submit when authorized, then wait for explicit success. An upload spinner is not
-success and is not a reason to submit again. After ambiguous results, inspect the
-profile or scheduled queue first. Verify the requested time/caption in the queue
-for scheduling, or retrieve the published post link for immediate posting. Leave
-the useful result page open. Distinguish scheduled from already published.
+When he asks to publish or schedule:
+- Check the latest approved export first: intended crop, full length, sound, cover frame, caption, credits.
+- Hand it to Broadcast: he adds it with the dashboard's **Add content**, or asks you to queue it through the content
+  API (`node scripts/broadcast-upload.mjs` in the broadcast repo; `docs/content-api.md`). Queueing is not posting: the
+  time slot, the account and the post itself are set in Broadcast.
+- Report what was handed over (file, caption, accounts) and that Broadcast posts it, not this session.

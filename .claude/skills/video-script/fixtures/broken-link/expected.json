@@ -1,0 +1,6 @@
+{
+ "fail": [
+  "order.links"
+ ],
+ "planted": "lines 5 and 6 both explain L1; nothing explains L2 (the flipped copy): the chain skips a link"
+}

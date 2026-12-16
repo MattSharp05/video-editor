@@ -19,6 +19,13 @@ research but doesn't decide the film, and a brief may call for a style that has 
 
 A style without a pack gets its bar from the references you look up.
 
+**Spec films (2026-12-13).** The five packs also carry `tokens.json` (palette by role, two typefaces, and the
+technique: 2D/3D, ground, surface, twos, finish) that the template's `npm run tokens` turns into the film's tokens;
+the [scene families](../references/families.md) draw themselves from it, so one spec renders in any pack. An account's
+brand kit overrides the palette, typefaces, signature and never-list; the pack keeps the technique. In every pack,
+scenes join with the one brand wipe and the camera only pushes (1.05→1.10) or pans
+([motion principles](../references/motion-principles.md)); a pack's camera lines below apply to hand-built films.
+
 ## Choosing for the brief
 - Start from the subject's real material: clippings for reporting, the real UI for a product, the
   map for a place. With none, choose by register: warmth, authority, wonder, humour or speed.

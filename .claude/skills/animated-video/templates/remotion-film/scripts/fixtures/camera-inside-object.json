@@ -1,0 +1,3 @@
+{"why": "the camera stays outside every prop's bounding sphere + near plane at every sampled frame (review.md stills before renders)",
+ "expect": "the camera is inside",
+ "edit": [{"set": "scenes.1.props.object", "to": {"kind": "glb", "src": "models/big.glb", "triangles": 1000, "scale": 5}}]}

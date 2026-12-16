@@ -21,7 +21,7 @@ in order:
   temporally, keep high-contrast CG away from the hair line, and check edges across a moving
   second, not a still.
 - **Pushes.** A 2D push of several times into phone footage blurs the room and flattens the person
-  into a cutout. Cut or whip instead, or plan the push when filming and shoot wider.
+  into a cutout. Keep to the film's 1.05→1.10 push, change scene with the brand wipe, or shoot wider.
 - **Framing.** When animation must explain behind the presenter, plan the frame before filming. A
   chest-up frame left a band about a fifth of the height above the head, and a mechanism staged
   there failed the mute test twice at phone size. Ask for a wider frame, or show the mechanism as
@@ -30,8 +30,8 @@ in order:
   look at notes. Trim each on-camera shot to eyes on the lens (video-edit's speech-cut rules) and
   let the background or an insert carry the pause.
 - **Test first.** Finish one clip at full size and judge it beside an untouched frame of the same
-  footage before compositing every insert. Clean hard cuts to the presenter are always available
-  when no composite passes.
+  footage before compositing every insert. The presenter full-frame, as its own scene after the
+  brand wipe, is always available when no composite passes.
 
 One measured example: a window replaced by a CG view read as green-screened with CG blacks at
 2–4/255 under a plate whose darkest pixel was about 43, and the window darker than the daylit

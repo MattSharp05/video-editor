@@ -1,0 +1,45 @@
+{
+  "name": "film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mts",
+    "lint": "node scripts/lint.mts",
+    "tokens": "node scripts/tokens.mts",
+    "retime": "node scripts/retime.mts",
+    "validate": "node scripts/validate.mts",
+    "facts": "node scripts/facts.mts",
+    "test:spec": "node scripts/test-spec.mts",
+    "test:cuts": "node scripts/test-cuts.mts",
+    "test:checks": "node scripts/test-checks.mts",
+    "test": "node scripts/test-spec.mts && node scripts/test-cuts.mts && node scripts/test-checks.mts",
+    "versions": "node scripts/versions.mts",
+    "stills": "node scripts/stills.mts",
+    "visual": "python3 visual_check.py",
+    "motion": "node scripts/motion.mts preview",
+    "determinism": "node scripts/determinism.mts",
+    "typecheck": "tsc -p .",
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/build.mts && node scripts/versions.mts && node scripts/motion.mts check && remotion render src/index.ts Film out/film.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "@remotion/zod-types": "4.0.544",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.544",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2"
+  }
+}
