@@ -590,7 +590,7 @@ def steam_mat(name="Steam", dens=26, lift=.10, cx=0.0):
 SIM = os.path.join(HERE, "out", "sim", "column1", "data")
 
 
-def column(S, start, loc=(0, .02, .26), scale=1.0, dens=30, rate=1.0, lift=.085, dens_fn=None, mirror=False):
+def column(S, start, loc=(0, .02, .26), scale=1.0, dens=30, rate=1.0, lift=.085, dens_fn=None, mirror=False, blur=False):
     """The baked eruption. start: simulation frame shown at the shot's first frame (1 = before the launch)."""
     v = bpy.data.volumes.new("Column")
     v.filepath = os.path.join(SIM, "fluid_data_0001.vdb")
@@ -607,7 +607,14 @@ def column(S, start, loc=(0, .02, .26), scale=1.0, dens=30, rate=1.0, lift=.085,
     v.frame_start = round(1 - (start - 1))
     v.velocity_grid = "none"                    # motion blur on the volume tripled the render time and barely showed
     S.after_engine = getattr(S, "after_engine", []) + [vol_settings]
+    if not blur:                                # camera blur through a volume triples the render time; longer drops stand in for it
+        S.after_engine.append(no_blur)
+        S.drop_stretch = 1.9
     return ob
+
+
+def no_blur(s, engine):
+    s.render.use_motion_blur = False
 
 
 def vol_settings(s, engine):
@@ -618,9 +625,10 @@ def vol_settings(s, engine):
 
 
 def spray(S, n=2600, seed=1, height=3.9, g=2.7, spread=.065, life=3.2, size=(.004, .011), t0=-5, t1=99, origin=(0, 0, .30), power=None,
-          lean=(0, 0), stretch=.9, floor=.05, name="Spray", mat=None, gust=.35):
+          lean=(0, 0), stretch=None, floor=.05, name="Spray", mat=None, gust=.35):
     """Geometry-nodes droplets on closed-form ballistic paths: position = v t - g t^2 / 2, so any frame can be rendered
     alone and nothing needs baking. Drops are born between t0 and t1 and each repeats every `life` seconds."""
+    stretch = stretch or getattr(S, "drop_stretch", .9)
     r = random.Random(seed)
     v0, birth, rad = [], [], []
     vm = math.sqrt(2 * g * height)

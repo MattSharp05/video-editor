@@ -202,7 +202,7 @@ def s01(S):
     """The blast, already roaring, over tiny visitors."""
     light(S)
     Land(S, openk=lambda t: 0, people=8, look=lambda t: .7, arm=lambda t: .8 + .15 * sin(t * 9), jump=lambda t: .8, water=False)
-    column(S, 96, lift=.15)
+    column(S, 96, lift=.15, blur=True)
     spray(S, 7000, 1, height=3.8)
     spray(S, 5000, 12, height=3.0, spread=.028, size=(.008, .016), name="Core")
     cam(S, lambda t: ((2.75 - .25 * t, -3.7 + .1 * t, .62), (.38, .25, 1.02)), 40, wout=.10, shake=.012)
@@ -670,7 +670,7 @@ def cloud(S, h, lid_t, W, H):
     v.velocity_grid = "none"
     m, _ = steam_mat("PuffSteam", 75, .14, 1.8)
     v.materials.append(m)
-    S.after_engine = getattr(S, "after_engine", []) + [vol_settings]
+    S.after_engine = getattr(S, "after_engine", []) + [vol_settings, no_blur]
 
 
 @B.shot("s20", C, 16)
@@ -705,7 +705,7 @@ def s22(S):
     spray(S, 6000, 44, height=3.95, spread=.035, size=(.007, .014), name="Core")
     spray(S, 8000, 4, height=3.95)
     top = 3.80                                  # 130 ft = 39.6 m
-    k = lambda t: out(t, .05, S.cue("thirty") + .12, 2)
+    k = lambda t: out(t, -.10, .34, 2)
     wh, rd = B.mat("PoleW", (.95, .95, .92), .4, emit=(1, 1, 1), emit_strength=.15), B.mat("PoleR", (.90, .05, .02), .4, coat=.4, emit=(1, .03, .01), emit_strength=.35)
     for i in range(13):
         o = B.prim("cube", "Seg", rd if i % 2 else wh, (-1.05, -.9, .02 + top / 13 * (i + .5)), size=1)
@@ -747,7 +747,7 @@ def s25(S):
     """Water trickles in from the sides and the level climbs back up the pipe."""
     light(S, 3.8)
     lv = lambda t: lerp(-1.95, -.10, smooth(t, -.1, S.dur + .15))
-    Land(S, people=5, trees=50, hot=lambda t: -3.6, level=lv, glow=lambda t: .95, heat=lambda t: .45)
+    Land(S, people=5, trees=50, hot=lambda t: lerp(-1.3, -3.6, smooth(t, .05, .95)), level=lv, glow=lambda t: .95, heat=lambda t: .45)
     wm = B.mat("Seep", (.03, .36, .80), .05, coat=1, emit=(.03, .34, .75), emit_strength=.5)
     for i, (s, z) in enumerate(((-1, -.28), (1, -.95), (-1, -1.28), (1, -.10))):      # seams of water in the rock
         cu = bpy.data.curves.new("Seep", "CURVE")

@@ -22,57 +22,44 @@
    "bed": true
   },
   {
-   "t": 5.647,
+   "t": 5.587,
    "src": "synth-thud-2",
    "gain": -10,
    "note": "a guess lands on the vent"
   },
   {
-   "t": 6.287,
+   "t": 6.087,
    "src": "synth-blow-2",
    "gain": -9,
    "note": "blown off"
   },
   {
-   "t": 6.287,
-   "src": "synth-steam-22",
-   "gain": -20,
-   "note": "puff"
-  },
-  {
-   "t": 6.517,
+   "t": 6.487,
    "src": "synth-thud-3",
    "gain": -7,
    "note": "a guess lands on the vent"
   },
   {
-   "t": 7.147,
+   "t": 6.987,
    "src": "synth-blow-3",
    "gain": -9,
    "note": "blown off"
   },
   {
-   "t": 7.147,
-   "src": "synth-steam-23",
-   "gain": -20,
-   "note": "puff"
-  },
-  {
    "t": 8.515,
    "src": "ship-creak.flac",
    "gain": -18,
-   "note": "the block slides open",
-   "word": "under"
+   "note": "the block slides open"
   },
   {
-   "t": 10.405,
+   "t": 10.555,
    "src": "whoosh-deep.flac",
    "gain": -20,
    "note": "dive down the pipe",
    "word": "narrow"
   },
   {
-   "t": 13.7,
+   "t": 13.9,
    "src": "synth-heat",
    "gain": -10,
    "note": "the rock glows",
@@ -129,13 +116,6 @@
    "bed": true
   },
   {
-   "t": 22.405,
-   "src": "glass-ting.flac",
-   "gain": -22,
-   "note": "past the mark",
-   "word": "boiling"
-  },
-  {
    "t": 23.645,
    "src": "synth-thud-50",
    "gain": -9,
@@ -144,17 +124,17 @@
    "after": 23.675
   },
   {
-   "t": 25.083,
-   "src": "water-plunge.flac",
-   "gain": -21,
-   "note": "the probe drops in"
+   "t": 24.533,
+   "src": "underwater-deep.flac",
+   "gain": -20,
+   "note": "the probe sinks",
+   "bed": true
   },
   {
-   "t": 27.28,
+   "t": 27.37,
    "src": "synth-low-hit",
    "gain": -10,
-   "note": "the number lands",
-   "word": "degrees"
+   "note": "the number lands"
   },
   {
    "t": 29.715,
@@ -178,31 +158,22 @@
    "word": "push"
   },
   {
-   "t": 32.47,
-   "src": "synth-steam-24",
-   "gain": -18,
-   "note": "first splash",
-   "word": "push"
-  },
-  {
-   "t": 34.52,
+   "t": 33.987,
    "src": "synth-thud-60",
    "gain": -12,
-   "note": "a book slides off",
-   "word": "less"
+   "note": "a book slides off"
   },
   {
-   "t": 34.62,
-   "src": "whoosh-fast.flac",
-   "gain": -21,
-   "note": "the balloon swells",
-   "word": "less"
-  },
-  {
-   "t": 35.19,
+   "t": 34.267,
    "src": "synth-thud-61",
    "gain": -14,
    "note": "another slides off"
+  },
+  {
+   "t": 35.02,
+   "src": "synth-lift-0",
+   "gain": -16,
+   "note": "a block of water leaves the pipe"
   },
   {
    "t": 37.067,
@@ -217,13 +188,6 @@
    "gain": -15,
    "note": "the boil grows",
    "bed": true
-  },
-  {
-   "t": 40.675,
-   "src": "synth-steam-25",
-   "gain": -17,
-   "note": "the drop flashes",
-   "word": "needs"
   },
   {
    "t": 40.975,
@@ -259,13 +223,6 @@
    "gain": -15,
    "note": "the column roars",
    "bed": true
-  },
-  {
-   "t": 47.085,
-   "src": "synth-thud-70",
-   "gain": -11,
-   "note": "the pole tops out",
-   "word": "feet"
   },
   {
    "t": 48.133,
