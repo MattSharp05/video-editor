@@ -1,0 +1,679 @@
+{
+  "topic": "Why a lake freezes from the top, and how fish live under the ice",
+  "researched": "researcher subagent, 2026-12-16 (no fact-check pass yet)",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "At what temperature is fresh water densest, and what happens below it?",
+      "answer": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What happens in a lake in autumn and when does the sinking stop?",
+      "answer": [
+        "F03",
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "How much less dense is ice, how much sits above water, and why?",
+      "answer": [
+        "F06",
+        "F07",
+        "F08"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "How does the ice and snow lid slow freezing?",
+      "answer": [
+        "F09",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "How warm is the bottom water in winter?",
+      "answer": [
+        "F13",
+        "F14",
+        "F15",
+        "F12"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "How do fish live under ice and when do they die?",
+      "answer": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "What do most other substances do when they freeze?",
+      "answer": [
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "id": "Q8",
+      "question": "What would happen if water kept getting denser to freezing, or ice sank?",
+      "answer": [
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "id": "Q9",
+      "question": "Known errors: do some lakes freeze solid, cool below 4 C first, and is the sea different?",
+      "answer": [
+        "F27",
+        "F28",
+        "F12",
+        "F29"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "How does first ice form and spread, and how thick does it get?",
+      "answer": [
+        "F30",
+        "F31",
+        "F32"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "Fresh water is heaviest for its size at about 39 degrees Fahrenheit (4 degrees Celsius).",
+      "quote": "for liquids the reference substance is typically water at its maximum density (at 39.2 °F or 4 °C)",
+      "source": "Water Density, USGS Water Science School, https://www.usgs.gov/water-science-school/science/water-density",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Fresh water at surface pressure. Say 'about'. 'Heaviest' means densest, the same volume weighs most. Quote read through the page-fetch tool, which returns short extracts; recheck it on the page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Pond Turnover, Missouri Department of Conservation",
+        "url": "https://mdc.mo.gov/pond-turnover",
+        "quote": "It is most dense and heavy at 39 degrees Fahrenheit (4 degrees Celsius)."
+      }
+    },
+    {
+      "id": "F02",
+      "claim": "Below that temperature, cooling water spreads out and gets a little lighter until it freezes.",
+      "quote": "But at about 4°C it reaches a maximum density and then decreases in density as it approaches the freezing point. This decrease in density is only about one part in 10,000 as it cools from 4°C to 0°C, but this is sufficient to cause the water near freezing to come to the top.",
+      "source": "The Expansion of Water Upon Freezing / Water Density, HyperPhysics, Georgia State University, https://hyperphysics.gsu.edu/hbase/Chemical/waterdens.html",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "The change is tiny, about one part in 10,000; any exaggerated picture is not to scale.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Surprises in Ice, Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks (Carla Helfferich, 1989)",
+        "url": "https://www.gi.alaska.edu/alaska-science-forum/surprises-ice",
+        "quote": "But water only behaves like most liquids (that is, contracting and becoming more dense with decreasing temperature) down to a temperature of about 4oC (39.2oF). As its temperature decreases further, it expands."
+      }
+    },
+    {
+      "id": "F03",
+      "claim": "In autumn, water at the top of a lake cools, gets heavier and sinks, and warmer water comes up to take its place.",
+      "quote": "As water at the surface loses heat to the cold air above, it becomes denser. Because it is more dense, this colder water sinks toward the bottom. That motion displaces warmer water upward, where it cools and then sinks in turn.",
+      "source": "Surprises in Ice, Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks (Carla Helfferich, 1989), https://www.gi.alaska.edu/alaska-science-forum/surprises-ice",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Wind helps the mixing too.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Sea ice overview, Met Office (UK)",
+        "url": "https://www.metoffice.gov.uk/research/climate/cryosphere-oceans/sea-ice/overview",
+        "quote": "This means that water that is cooled from above by the atmosphere sinks and is replaced by more buoyant, warmer water from below."
+      }
+    },
+    {
+      "id": "F04",
+      "claim": "The sinking stops when the lake reaches about 4 degrees Celsius; after that, colder water stays on top.",
+      "quote": "This tidy cycle exchanging cold water for warm can continue only until all available water in our hypothetical pond chills to that magic temperature of 4oC. Then the water that happens to be on top is stuck there",
+      "source": "Surprises in Ice, Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks (Carla Helfferich, 1989), https://www.gi.alaska.edu/alaska-science-forum/surprises-ice",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Idealized calm lake: wind can keep mixing and cooling the whole lake below 4 C (F12). Say 'about 39 degrees' in F only with F01.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Environment of the Earth's Surface, ch. 6 Lakes (course notes, sect. 7), MIT OpenCourseWare 12.090",
+        "url": "https://ocw.mit.edu/courses/12-090-the-environment-of-the-earths-surface-spring-2007/9b639748912791450162dcdf42e14f71_earthsurface_6.pdf",
+        "quote": "Early winter: The picture above holds until the surface water is about 4°C. Cooling past that point produces less dense water. Now stable stratification develops, because colder water remains at the surface."
+      }
+    },
+    {
+      "id": "F05",
+      "claim": "Autumn mixing carries oxygen from the top of the lake down to the deep water.",
+      "quote": "Over time, the freely circulating water becomes thoroughly oxygenated from the surface to the deepest part of the pond.",
+      "source": "Pond Turnover, Missouri Department of Conservation, https://mdc.mo.gov/pond-turnover",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Lakes that turn over fully; a few deep or salty ones do not.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Biology 2e, 44.2 Biogeography, OpenStax (Rice University)",
+        "url": "https://openstax.org/books/biology-2e/pages/44-2-biogeography",
+        "quote": "The oxygen-rich water at the surface of the lake then moves to the bottom of the lake"
+      }
+    },
+    {
+      "id": "F06",
+      "claim": "When water freezes, it gets about 9 percent less dense, so ice floats.",
+      "quote": "Upon freezing, the density of ice decreases by about 9 percent.",
+      "source": "Water Density, USGS Water Science School, https://www.usgs.gov/water-science-school/science/water-density",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Sources print 8, 9 or 10 percent: USGS 9 percent less dense; UT 'about 92 percent as dense'; UAF volume up about 10 percent. Volume growth (about 9) and density drop (about 8) are not the same number. Say 'about 9 percent'. Handbook densities were not separately opened. Quote read through the page-fetch tool, which returns short extracts; recheck it on the page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Thermal Expansion and Density, EARTH 111, Penn State",
+        "url": "https://courses.ems.psu.edu/earth111/node/842",
+        "quote": "In fact, its volume is a little over 9% greater"
+      }
+    },
+    {
+      "id": "F07",
+      "claim": "Only about one tenth of floating ice, 10 percent, sticks up above the water.",
+      "quote": "That means that about 10 percent of an ice cube (or iceberg) will be above the water line.",
+      "source": "Water Density, USGS Water Science School, https://www.usgs.gov/water-science-school/science/water-density",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Say 'about a tenth'; clear ice in fresh water is nearer 8 percent. Applies to free-floating ice. Quote read through the page-fetch tool, which returns short extracts; recheck it on the page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Expansion of Water Upon Freezing / Water Density, HyperPhysics, Georgia State University",
+        "url": "https://hyperphysics.gsu.edu/hbase/Chemical/waterdens.html",
+        "quote": "keeps the ice floating with some 8% of its mass above the surface"
+      }
+    },
+    {
+      "id": "F08",
+      "claim": "When water freezes, its tiny pieces (molecules) lock into an open pattern and push farther apart.",
+      "quote": "Water’s lower density in its solid form is due to the way hydrogen bonds orient as they freeze: the water molecules push farther apart compared to liquid water.",
+      "source": "Biology 2e, 2.2 Water, OpenStax (Rice University), https://openstax.org/books/biology-2e/pages/2-2-water",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "The pattern is six-sided (hexagonal).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Thermal Expansion and Density, EARTH 111, Penn State",
+        "url": "https://courses.ems.psu.edu/earth111/node/842",
+        "quote": "bonds are formed that lock the molecules in place in a regular (hexagonal) pattern"
+      }
+    },
+    {
+      "id": "F09",
+      "claim": "The ice acts like a lid and slows the loss of heat from the water below.",
+      "quote": "Before long, it freezes into a buoyant lid, sealing in the water below and slowing its rate of heat loss to the frigid air.",
+      "source": "Surprises in Ice, Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks (Carla Helfferich, 1989), https://www.gi.alaska.edu/alaska-science-forum/surprises-ice",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "It slows heat loss, it does not stop it; the first source adds 'Ice isn't a particularly good insulator'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Where do fish go when it freezes outside?, NOAA National Ocean Service",
+        "url": "https://oceanservice.noaa.gov/facts/fish-freeze.html",
+        "quote": "The layer of ice that forms on top of a lake, pond, river, or stream provides some insulation that helps the waterbody retain its heat."
+      }
+    },
+    {
+      "id": "F10",
+      "claim": "As ice gets thicker, it grows more slowly, because heat takes longer to get out through it.",
+      "quote": "Ice growth slows as the ice thickens because it takes longer for the water below the ice to lose its heat through ice to reach the freezing point.",
+      "source": "Science of Sea Ice, National Snow and Ice Data Center, https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "NSIDC is writing about sea ice; the second source says the same for lakes.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Chemistry and Physics of Lake Ice, Adirondack Almanack / Adirondack Explorer",
+        "url": "https://www.adirondackexplorer.org/adirondacks-almanack/the-chemistry-and-physics-of-lake-ice/",
+        "quote": "each new centimeter of ice requires more cooling than the last one to form, because the water below is better insulated"
+      }
+    },
+    {
+      "id": "F11",
+      "claim": "Snow on top works like a blanket and slows ice growth even more.",
+      "quote": "Snow is an effective insulator, slowing the transfer of heat from the ocean, through the ice, and to the atmosphere. Snow essentially slows the growth of ice.",
+      "source": "Science of Sea Ice, National Snow and Ice Data Center, https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "NSIDC is about sea ice; North Dakota is about lakes. Very heavy snow can flood the ice and add 'snow ice'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Ice Safety, North Dakota Game and Fish",
+        "url": "https://gf.nd.gov/ice-safety",
+        "quote": "Snow acts much like a blanket, insulating thin ice"
+      }
+    },
+    {
+      "id": "F12",
+      "claim": "In big, shallow lakes the whole lake can cool to nearly 0 degrees Celsius before ice forms.",
+      "quote": "In contrast, the entire water column can cool to ~0oC in larger and shallower lakes.",
+      "source": "A New Thermal Categorization of Ice-covered Lakes, Yang, Wells et al., EGU21-923 abstract, https://meetingorganizer.copernicus.org/EGU21/EGU21-923.html",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Conference abstract from a 19-lake study. The second source is a computer simulation of Lake Mendota (average of all depths, three periods).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Trends and abrupt changes in 104 years of ice cover and water temperature in a dimictic lake (Lake Mendota), Magee et al., Hydrol. Earth Syst. Sci. 20, 2016",
+        "url": "https://hess.copernicus.org/articles/20/1681/2016/hess-20-1681-2016.pdf",
+        "quote": "Freeze-over water temperature ◦C 1.03 1.14 1.66"
+      }
+    },
+    {
+      "id": "F13",
+      "claim": "In a deep lake in Canada, the bottom water measured about 3.7 degrees Celsius in winter.",
+      "quote": "Bottom temperatures (232.5 m) reached approximately 3.7°C in mid-January and then remained at this temperature until early April.",
+      "source": "Annual patterns of stratification, mixing and ventilation in long, deep, seasonally ice-covered François lake, British Columbia, Canada, Vagle et al., Frontiers in Earth Science 2023, https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1090124/full",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Measured in one lake (Francois Lake, British Columbia), one sensor depth. High pressure slightly lowers the densest temperature in deep lakes.",
+      "verification": "primary"
+    },
+    {
+      "id": "F14",
+      "claim": "In one study of ice-covered lakes, the water was between 1 and 3.7 degrees Celsius in early winter.",
+      "quote": "During early winter, temperatures varied between 1 and 3.7°C and depended on summer temperatures and meteorological conditions preceding ice-on.",
+      "source": "Temperatures and hydrodynamics during early winter in ice-covered lakes, Schwefel and MacIntyre, EGU25-4281 abstract, https://meetingorganizer.copernicus.org/EGU25/EGU25-4281.html",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Conference abstract; Arctic lakes of 1 to 150 hectares, and not specifically the bottom water. Best line for 'bottom water stays a few degrees above freezing' rather than 'always 4 C'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Fish Fry Day: How Do Fish Live Under the Ice?, Center for Limnology, University of Wisconsin-Madison",
+        "url": "https://blog.limnology.wisc.edu/?p=3579",
+        "quote": "But in winter the entire lake is, more or less, the same temperature. Usually 3 or 4 degrees Celsius."
+      }
+    },
+    {
+      "id": "F15",
+      "claim": "The deep water stays near 4 degrees Celsius in many lakes, unless the lake is shallow or the winter is very cold.",
+      "quote": "The bottom water stays at nearly 4°C, unless the lake is shallow and/or the winter is very cold",
+      "source": "The Environment of the Earth's Surface, ch. 6 Lakes (course notes, sect. 7), MIT OpenCourseWare 12.090, https://ocw.mit.edu/courses/12-090-the-environment-of-the-earths-surface-spring-2007/9b639748912791450162dcdf42e14f71_earthsurface_6.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Textbook picture; real values are often lower (F12-F14). Use 'near' or 'a few degrees above freezing'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Biology 2e, 44.2 Biogeography, OpenStax (Rice University)",
+        "url": "https://openstax.org/books/biology-2e/pages/44-2-biogeography",
+        "quote": "the water under the ice is slightly warmer, and the water at the bottom of the lake is warmer yet at 4 °C to 5 °C (39.2 °F to 41 °F)"
+      }
+    },
+    {
+      "id": "F16",
+      "claim": "In winter, most fish rest in groups near the bottom, in the deepest pools, and move very little.",
+      "quote": "but most fish simply school in the deepest pools and take a \"winter rest.\" In this resting state, fishes' hearts slow down, their needs for food and oxygen decrease, and they move about very little.",
+      "source": "Where do fish go when it freezes outside?, NOAA National Ocean Service, https://oceanservice.noaa.gov/facts/fish-freeze.html",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'Most', not all: F17. Late in winter fish may move up when deep water runs low on oxygen.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Under the ice: what winter means for your pond, University of Illinois Extension",
+        "url": "https://extension.illinois.edu/news-releases/under-ice-what-winter-means-your-pond",
+        "quote": "The water near the surface is colder, so fish will school in deeper, warmer water until oxygen levels decrease moving them up the water column."
+      }
+    },
+    {
+      "id": "F17",
+      "claim": "Some fish stay busy: lake trout remain active all winter, while bass slow right down.",
+      "quote": "While the lake trout remain active throughout the winter, the bass enter a state of semi-hibernation, slowing their swimming and eating activity.",
+      "source": "U of T researchers reveal what fish do under ice during long, cold winter months, University of Toronto, https://utoronto.ca/news/u-t-researchers-reveal-what-fish-do-under-ice-during-long-cold-winter-months",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "University news piece on its own study (smallmouth bass, Ontario lakes); the paper itself was not opened.",
+      "verification": "primary"
+    },
+    {
+      "id": "F18",
+      "claim": "Under the ice, fish mostly live on oxygen that was mixed into the lake in the fall.",
+      "quote": "With the “lid” on the lake, precious little oxygen enters the water column and fish are left to survive on what got mixed into the lake in the fall.",
+      "source": "Fish Fry Day: How Do Fish Live Under the Ice?, Center for Limnology, University of Wisconsin-Madison, https://blog.limnology.wisc.edu/?p=3579",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Plants and algae also make some oxygen when light gets through clear ice (F19). The second source supports that little oxygen gets in from the air.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Under the ice: what winter means for your pond, University of Illinois Extension",
+        "url": "https://extension.illinois.edu/news-releases/under-ice-what-winter-means-your-pond",
+        "quote": "when ice and snow cover the pond’s surface, oxygen from the atmosphere can no longer easily diffuse into the water"
+      }
+    },
+    {
+      "id": "F19",
+      "claim": "Deep snow on the ice blocks the light that water plants need to make oxygen.",
+      "quote": "Deep snow atop thick ice prevents the penetration of light into the water, needed for plants and microscopic plankton to photosynthesize and produce oxygen.",
+      "source": "Fish Kills, South Dakota Game, Fish and Parks, https://gfp.sd.gov/fish-kills",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary",
+      "second_source": {
+        "title": "Under the ice: what winter means for your pond, University of Illinois Extension",
+        "url": "https://extension.illinois.edu/news-releases/under-ice-what-winter-means-your-pond",
+        "quote": "Snow and ice on top of the pond limit the light that reaches the water surface."
+      }
+    },
+    {
+      "id": "F20",
+      "claim": "If the oxygen runs out, fish can die; this is called winterkill, and it is common in shallow lakes full of plants.",
+      "quote": "Winterkill and summer kill of fish is common in the shallow, highly productive prairie lakes of eastern South Dakota",
+      "source": "Fish Kills, South Dakota Game, Fish and Parks, https://gfp.sd.gov/fish-kills",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Regional example (South Dakota, Missouri). The cause is usually lack of oxygen, not cold.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Pond Turnover, Missouri Department of Conservation",
+        "url": "https://mdc.mo.gov/pond-turnover",
+        "quote": "A “winter kill” of fish may result if heavy snowfalls block light penetration through the ice and oxygen levels are depleted."
+      }
+    },
+    {
+      "id": "F21",
+      "claim": "Most other liquids pack tighter when they freeze, so their solid is heavier than the liquid.",
+      "quote": "With most other liquids, solidification when the temperature drops includes lowering kinetic energy between molecules, allowing them to pack even more tightly than in liquid form and giving the solid a greater density than the liquid.",
+      "source": "Biology 2e, 2.2 Water, OpenStax (Rice University), https://openstax.org/books/biology-2e/pages/2-2-water",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'Most', not 'all': silicon, gallium, germanium and bismuth also expand on freezing.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Expansion of Water Upon Freezing / Water Density, HyperPhysics, Georgia State University",
+        "url": "https://hyperphysics.gsu.edu/hbase/Chemical/waterdens.html",
+        "quote": "contrasts with the contraction upon freezing of most substances"
+      }
+    },
+    {
+      "id": "F22",
+      "claim": "In an Open University home experiment, frozen oil sank in oil, while ice floats in water.",
+      "quote": "the frozen oil and frozen honey sank in Janet's experiment",
+      "source": "OpenLearn home experiment on freezing liquids, sect. 2.3, The Open University, https://www.open.edu/openlearn/mod/oucontent/view.php?id=19986&section=2.3",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "One informal home demonstration. Olive oil is on the course's materials list, but the result page does not name the oil: say 'oil', or test olive oil ourselves. Honey is the same kind of result. Quote read through the page-fetch tool, which returns short extracts; recheck it on the page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Biology 2e, 2.2 Water, OpenStax (Rice University)",
+        "url": "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "quote": "The lower density of ice, as Figure 2.14 depicts, causes it to float at the surface of liquid water"
+      }
+    },
+    {
+      "id": "F23",
+      "claim": "Solid candle-type wax is denser than melted wax: 818 against 760 kilograms per cubic meter.",
+      "quote": "the density of the solid material—818 k g / m 3 , the density of the liquid material—760 k g / m 3",
+      "source": "Apple-like Shape of Freezing Paraffin Wax Droplets and Its Origin, 2023, PMC10456291, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10456291/fullTextXML",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Property values listed for one paraffin wax. No source opened shows solid wax sinking in its melt; that is an inference from density.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Biology 2e, 2.2 Water, OpenStax (Rice University)",
+        "url": "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "quote": "giving the solid a greater density than the liquid"
+      }
+    },
+    {
+      "id": "F24",
+      "claim": "If you drop solid lead into liquid lead, the solid sinks; ice in water floats.",
+      "quote": "If you drop a chunk of solid lead into a pool of liquid lead, the solid chunk sinks to the bottom",
+      "source": "Floating Ice, Science and the Sea, University of Texas Marine Science Institute, https://utmsi.utexas.edu/science-and-the-sea/radio-program/floating-ice/",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Not an everyday or safe thing to try.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Biology 2e, 2.2 Water, OpenStax (Rice University)",
+        "url": "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "quote": "The lower density of ice, as Figure 2.14 depicts, causes it to float at the surface of liquid water"
+      }
+    },
+    {
+      "id": "F25",
+      "claim": "If water were heaviest at its freezing point, the USGS says, a lake could freeze from the bottom up.",
+      "quote": "the lake could freeze from the bottom up",
+      "source": "Water Density, USGS Water Science School, https://www.usgs.gov/water-science-school/science/water-density",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "A thought experiment, not a measurement. Keep 'could'. Needs ice that sinks as well; see F26. Quote read through the page-fetch tool, which returns short extracts; recheck it on the page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Surprises in Ice, Alaska Science Forum, Geophysical Institute, University of Alaska Fairbanks (Carla Helfferich, 1989)",
+        "url": "https://www.gi.alaska.edu/alaska-science-forum/surprises-ice",
+        "quote": "then it would solidify from the bottom up"
+      }
+    },
+    {
+      "id": "F26",
+      "claim": "One scientist argues that if water did not get lighter just before freezing, ice would still float, but more ice would form and it could reach the bottom of shallow lakes more easily.",
+      "quote": "the greater ice formation may more easily reach the bottom of shallow lakes",
+      "source": "Water's Hydrogen Bond Strength, Martin Chaplin, London South Bank University, arXiv:0706.1355, https://arxiv.org/pdf/0706.1355",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "A theoretical argument by one author (no independent second source found); the paper adds the result for life would be 'important but not overwhelmingly life-threatening, except for shallow lakes'. It separates two facts popular explainers merge: the 4 C maximum and ice being lighter than water.",
+      "verification": "primary"
+    },
+    {
+      "id": "F27",
+      "claim": "Some shallow lakes really do freeze all the way to the bottom, like many in northern Alaska.",
+      "quote": "the extent to which abundant shallow ACP lakes freeze solid with bedfast ice by the end of winter",
+      "source": "Arp et al. 2018, lake ice on the Arctic Coastal Plain of Alaska, Environ. Res. Lett., aae994, https://iopscience.iop.org/article/10.1088/1748-9326/aae994",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "So never say 'lakes never freeze solid'. Depths there are mostly under 2 m.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Temperature and Ice, Lake Scientist",
+        "url": "https://www.lakescientist.com/?p=8990",
+        "quote": "Only in rare cases do lakes actually freeze solid – generally this only happens where lakes are very shallow and the climate gets extremely cold."
+      }
+    },
+    {
+      "id": "F28",
+      "claim": "Alaska lakes that do not freeze to the bottom can be important winter homes for fish.",
+      "quote": "deeper lakes that do not freeze to the bed (i.e., floating-ice lakes) can provide important winter habitat for fish",
+      "source": "Predicting Late Winter Dissolved Oxygen Levels in Arctic Lakes Using Morphology and Landscape Metrics, Leppi et al., PMC4712229, https://pmc.ncbi.nlm.nih.gov/articles/PMC4712229",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Needs enough oxygen too.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arp et al. 2018, lake ice on the Arctic Coastal Plain of Alaska, Environ. Res. Lett., aae994",
+        "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aae994",
+        "quote": "Floating ice lakes also support overwintering habitat for fish"
+      }
+    },
+    {
+      "id": "F29",
+      "claim": "The sea is different: salty seawater keeps getting heavier as it cools, right down to freezing at about 28.8 degrees Fahrenheit (-1.8 Celsius).",
+      "quote": "ocean temperatures must reach -1.8°C (28.8°F) to freeze. Secondly, in contrast to fresh water, the salt in ocean water causes the density of the water to increase as it nears the freezing point.",
+      "source": "Science of Sea Ice, National Snow and Ice Data Center, https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Typical ocean salt levels. Sea ice still floats, so limit the 4 C story to fresh water.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Sea ice overview, Met Office (UK)",
+        "url": "https://www.metoffice.gov.uk/research/climate/cryosphere-oceans/sea-ice/overview",
+        "quote": "The majority of seawater has salinity above 24.7 which means that sea water cooled from above continues to cause convection right down to the freezing point."
+      }
+    },
+    {
+      "id": "F30",
+      "claim": "When the water is calm, ice starts as thin needles that shoot across the top of the water until they meet, and branches fill the gaps.",
+      "quote": "The blades grow across the water until they run into each other. After that, dendrites (branches and branches on branches) grow off the blades to fill in the remaining water surface in between the needles.",
+      "source": "An Approximate View of Initial Ice Formation, lakeice.squarespace.com (specialist hobby site), https://lakeice.squarespace.com/ice-formation/",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "First source is a specialist hobby site, second a magazine (it says discs first). Wind breaks the needles up. No field speed was found.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Chemistry and Physics of Lake Ice, Adirondack Almanack / Adirondack Explorer",
+        "url": "https://www.adirondackexplorer.org/adirondacks-almanack/the-chemistry-and-physics-of-lake-ice/",
+        "quote": "If the wind stays down, these discs branch out into tree-like shapes that expand across the surface of the water until the whole cove or pond is covered by a thin skim."
+      }
+    },
+    {
+      "id": "F31",
+      "claim": "Wildlife agencies say to stay off ice unless there are at least 4 inches of good, clear ice, and no ice is ever sure to be safe.",
+      "quote": "Under 4 inches: STAY OFF 4 inches: Ice fishing or other activities on foot",
+      "source": "Ice Fishing Safety, Montana Fish, Wildlife & Parks, https://fwp.mt.gov/fish/ice-fishing/safety",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "For new clear ice only; white or snowy ice is weaker. Best left out of a children's script, or paired with 'always ask a grown-up'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Ice Safety, North Dakota Game and Fish",
+        "url": "https://gf.nd.gov/ice-safety",
+        "quote": "4 inches of good ice for a walking individual"
+      }
+    },
+    {
+      "id": "F32",
+      "claim": "Along the shores of Lake Superior, winter ice is often 45 to 85 centimeters thick.",
+      "quote": "Ice thickness : 45-85 cm (along coast)",
+      "source": "Great Lakes Regional Ice Facts, Environment and Climate Change Canada, https://www.canada.ca/content/dam/eccc/documents/pdf/RegionalIceFacts_GreatLakes.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Great Lakes coast. Second source is northern Alaska, a different place. No single typical number exists for small lakes.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arp et al. 2018, lake ice on the Arctic Coastal Plain of Alaska, Environ. Res. Lett., aae994",
+        "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aae994",
+        "quote": "end of winter maximum ice thickness (MIT) is often less than 1.5 m"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "The water at the bottom of a frozen lake is always exactly 4 C (39 F).",
+      "where_seen": "University of Illinois Physics Van ('almost always 4 degrees C'); WorldAtlas headline",
+      "verdict": "false as 'always': measured 3.7 C (F13) and 1 to 3.7 C (F14); windy or shallow lakes cool to near 0 C (F12)"
+    },
+    {
+      "belief": "Lakes never freeze solid.",
+      "where_seen": "popular explainers",
+      "verdict": "false: shallow Arctic lakes do (F27)"
+    },
+    {
+      "belief": "If ice sank, every lake would freeze solid and all life would end.",
+      "where_seen": "Penn State EARTH 111, Lake Scientist, OpenStax Biology 2e",
+      "verdict": "overstated: a thought experiment; USGS says 'could'; Chaplin calls the effect of losing the density maximum 'not overwhelmingly life-threatening, except for shallow lakes' (F25, F26)"
+    },
+    {
+      "belief": "The 4 C maximum is why ice floats.",
+      "where_seen": "popular explainers merge the two",
+      "verdict": "false: separate facts. Ice floats because the solid is less dense; without the maximum it 'would still float on water' (Chaplin, F26)"
+    },
+    {
+      "belief": "The sea freezes by the same 4 C rule.",
+      "where_seen": "popular explainers",
+      "verdict": "false (F29)"
+    },
+    {
+      "belief": "Water is the only substance whose solid floats on its liquid.",
+      "where_seen": "popular explainers",
+      "verdict": "false: University of Illinois Physics Van lists bismuth, gallium, germanium and silicon too"
+    },
+    {
+      "belief": "All fish sleep or hibernate under the ice.",
+      "where_seen": "popular explainers",
+      "verdict": "false: most slow down (F16), lake trout stay active (F17)"
+    },
+    {
+      "belief": "Ice stops the water below from losing heat.",
+      "where_seen": "popular explainers",
+      "verdict": "false: it only slows it (F09, F10)"
+    },
+    {
+      "belief": "Fish killed in winter freeze to death.",
+      "where_seen": "popular belief",
+      "verdict": "not supported for winterkill: agencies name lack of oxygen (F19, F20)"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "The bottom is always exactly 4 C",
+      "reason": "contradicted by measurements (F12-F14)"
+    },
+    {
+      "item": "Without floating ice, all lakes or oceans would freeze solid and life would be impossible",
+      "reason": "stated in textbooks without a calculation; no model or measurement found; disputed in part by Chaplin"
+    },
+    {
+      "item": "The exact maximum 3.98 C",
+      "reason": "seen only in a search result; no page giving it was opened. Use about 4 C / 39 F"
+    },
+    {
+      "item": "How fast the first ice spreads over a lake",
+      "reason": "no field measurement found; laboratory speeds vary enormously with conditions and were not opened"
+    },
+    {
+      "item": "Solid butter, coconut oil or candle wax shown sinking in its own melt",
+      "reason": "no source found for the demonstration itself; only wax densities (F23) and frozen oil (F22)"
+    },
+    {
+      "item": "Crystallized syrup or honey sinking as proof that solids are denser",
+      "reason": "the UAF article uses syrup, but sugar crystals in syrup are not the same substance as the liquid; a loose comparison"
+    },
+    {
+      "item": "Wisconsin lake ice 14 to 38 inches thick (1962-63); Lake Mendota 1.4 C the day before freezing in 1961",
+      "reason": "seen only in search results; the library pages did not load the text"
+    },
+    {
+      "item": "Arsenic as an element that expands on freezing",
+      "reason": "appears in the Physics Van list but not checked elsewhere"
+    }
+  ]
+}

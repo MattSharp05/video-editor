@@ -1,0 +1,264 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "This lake is frozen. But under the ice, the fish are still alive.",
+   "stress": [
+    "still alive"
+   ],
+   "direction": "Flat and cold on \"frozen\", a stop, then warm and surprised on \"still alive\".",
+   "speed": 0.842,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 173,
+   "seconds": 4.5,
+   "start": 0.0,
+   "heard": "This lake is frozen, but under the ice the fish are still alive.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "question",
+   "role": "rest",
+   "text": "Why doesn't all the water freeze?",
+   "stress": [
+    "all"
+   ],
+   "direction": "A real question: lean on \"all\", lift at the end, let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.06,
+   "pauseAfterS": 0.28,
+   "wpm": 157,
+   "seconds": 2.29,
+   "start": 4.7,
+   "heard": "Why doesn't all the water freeze?",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Slice it open. Ice on top, water below, and fish down deep.",
+   "stress": [
+    "Ice",
+    "water",
+    "fish"
+   ],
+   "direction": "Crisp on \"slice\", then point at each thing in turn, stepping down.",
+   "speed": 0.948,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 167,
+   "seconds": 4.31,
+   "start": 7.275,
+   "heard": "Slice it open, ice on top, water below and fish down deep.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "In fall, cold air chills the top water. That water gets heavier, and sinks.",
+   "stress": [
+    "heavier",
+    "sinks"
+   ],
+   "direction": "Easy and steady; let the voice sink with the last word.",
+   "speed": 0.862,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 167,
+   "seconds": 5.02,
+   "start": 11.755,
+   "heard": "In fall, cold air chills the top water. That water gets heavier in sinks.",
+   "wordsOk": false
+  },
+  {
+   "id": "5",
+   "tone": "question",
+   "role": "rest",
+   "text": "But then water does something odd.",
+   "stress": [
+    "odd"
+   ],
+   "direction": "Slow down, lower, like spotting something strange; hang on \"odd\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.06,
+   "pauseAfterS": 0.28,
+   "wpm": 145,
+   "seconds": 2.48,
+   "start": 17.005,
+   "heard": "But then water does something odd.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "At about thirty-nine degrees, it's as heavy as it gets.",
+   "stress": [
+    "as heavy as it gets"
+   ],
+   "direction": "Plain on the number, then weight on every word of \"as heavy as it gets\".",
+   "speed": 0.909,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 164,
+   "seconds": 3.67,
+   "start": 19.765,
+   "heard": "At about 39 degrees, it's as heavy as it gets.",
+   "wordsOk": false
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Any colder, it gets a little lighter. So the coldest water stays on top, and turns to ice.",
+   "stress": [
+    "lighter",
+    "on top"
+   ],
+   "direction": "Lift on \"lighter\"; then click the logic into place: coldest, on top, ice.",
+   "speed": 0.859,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 167,
+   "seconds": 6.46,
+   "start": 23.6,
+   "heard": "Any colder, it gets a little lighter, so the coldest water stays on top and turns to ice.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Freezing pushes water's tiny pieces apart. So ice is lighter, and floats.",
+   "stress": [
+    "apart",
+    "lighter",
+    "floats"
+   ],
+   "direction": "Spread \"apart\" out a little; light and sure on \"floats\".",
+   "speed": 1.155,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 160,
+   "seconds": 4.51,
+   "start": 30.23,
+   "heard": "freezing pushes water as tiny pieces apart, so ice is lighter and floats.",
+   "wordsOk": false
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Most liquids don't do that. Frozen oil sinks in oil.",
+   "stress": [
+    "sinks"
+   ],
+   "direction": "An aside to a friend; drop \"sinks\" like a stone.",
+   "speed": 0.975,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 164,
+   "seconds": 3.65,
+   "start": 34.91,
+   "heard": "Most liquids don't do that, frozen oil sinks in oil.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Now the ice is a lid. It slows heat leaving the water.",
+   "stress": [
+    "lid"
+   ],
+   "direction": "Close \"lid\" firmly, then calm and slow.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 4.36,
+   "start": 38.73,
+   "heard": "Now the ice is a lid. It slows heat leaving the water.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "The heavier, slightly warmer water can stay deep. Most fish rest there.",
+   "stress": [
+    "slightly warmer"
+   ],
+   "direction": "Soft and cosy, almost a bedtime voice.",
+   "speed": 0.96,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 166,
+   "seconds": 4.34,
+   "start": 43.255,
+   "heard": "The heavier, slightly warmer water can stay deep, most fish rest there.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "What if the coldest water sank? Lakes could freeze from the bottom up.",
+   "stress": [
+    "from the bottom up"
+   ],
+   "direction": "Raise the what-if, then let it darken, climbing on \"from the bottom up\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 47.77,
+   "heard": "What if the coldest water sank, lakes could freeze from the bottom up?",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "limit",
+   "text": "In very cold places, some shallow lakes freeze solid.",
+   "stress": [
+    "freeze solid"
+   ],
+   "direction": "Honest and plain, a small nod.",
+   "speed": 1.087,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 160,
+   "seconds": 3.37,
+   "start": 52.66,
+   "heard": "In very cold places, some shallow lakes freeze solid.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So the ice is a floating lid. It helps fish reach spring.",
+   "stress": [
+    "floating lid"
+   ],
+   "direction": "A beat before it, slow and certain; warm and settling on \"spring\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.25,
+   "pauseAfterS": 0.22,
+   "wpm": 152,
+   "seconds": 4.74,
+   "start": 56.45,
+   "heard": "So the ice is a floating lid. It helps fish reach spring.",
+   "wordsOk": true
+  }
+ ]
+}

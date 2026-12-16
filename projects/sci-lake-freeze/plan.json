@@ -1,0 +1,255 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain why lake ice forms on top and why the water below stays liquid so fish survive.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "cold air cools the top water, so it gets heavier and sinks",
+   "claims": [
+    "F03"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "at about 39 F water is as heavy as it gets",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "colder water is lighter, so it stays on top and freezes there",
+   "claims": [
+    "F02",
+    "F04"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "freezing spreads the molecules apart, so ice is lighter and floats",
+   "claims": [
+    "F08",
+    "F06"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the floating ice slows the heat leaving the water below",
+   "claims": [
+    "F09"
+   ]
+  }
+ ],
+ "counterfactual": [
+  {
+   "id": "C1",
+   "link": "if water were heaviest at freezing, a lake could freeze from the bottom up",
+   "claims": [
+    "F25"
+   ]
+  }
+ ],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F05",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F11",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F13",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit",
+   "qualification": true
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F17",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F24",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit"
+  },
+  {
+   "claim": "F26",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence or a stated limit",
+   "qualification": true
+  },
+  {
+   "claim": "F28",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F29",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F30",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or only one place"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "a lid",
+   "card": [
+    {
+     "part": "a lid on a pot keeps heat in",
+     "real": "ice slows heat leaving the water",
+     "maps": true
+    },
+    {
+     "part": "a lid sits on top",
+     "real": "ice floats on the water",
+     "maps": true
+    },
+    {
+     "part": "a good lid seals heat in",
+     "real": "ice only slows the loss, and it also keeps new oxygen out",
+     "maps": false,
+     "breaks": "it slows, it does not stop; the line says \"slows\""
+    }
+   ],
+   "decision": "narration",
+   "why": "UAF calls it \"a buoyant lid\"; one word carries the idea"
+  }
+ ],
+ "post_caption": [
+  "F11",
+  "F17",
+  "F18",
+  "F20",
+  "F29"
+ ],
+ "check_question": "Why is there still liquid water for the fish under the ice?"
+}

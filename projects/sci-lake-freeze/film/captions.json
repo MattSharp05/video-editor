@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "thirty-nine",
+   "39"
+  ]
+ ],
+ "cards": [
+  {
+   "shot": "s11",
+   "in": "thirty-nine",
+   "out": "end",
+   "text": "39°F (4°C)",
+   "gold": true,
+   "x": 170,
+   "y": 560,
+   "size": 100
+  },
+  {
+   "shot": "s20",
+   "in": 0.1,
+   "out": "end",
+   "text": "Home test: frozen oil",
+   "y": 330,
+   "size": 76
+  }
+ ]
+}

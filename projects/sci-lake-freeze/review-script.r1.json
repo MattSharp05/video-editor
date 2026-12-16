@@ -1,0 +1,22 @@
+[
+  {"line": "8", "rule": "chain", "severity": "major",
+   "fix": "L4's middle step is missing: 'pieces apart' jumps to 'floats' and never says ice is lighter (F06). Put 'lighter' between them, e.g. 'So ice is lighter, and floats' in place of 'That's why ice floats' (+2 words, offset by line 14)."},
+  {"line": "11", "rule": "chain", "severity": "major",
+   "fix": "Nothing says why the deep water is warmer, and 'warmer' has no comparison. Tie it to lines 6-7: the heavier water stays deep while the colder, lighter water is on top (F04, F15). E.g. 'Heavier water can stay deep, and a little warmer.' Same length; keep 'can' (F14, F15)."},
+  {"line": "12", "rule": "simplification", "severity": "major",
+   "fix": "'So odd' now points at two things: the 39-degree turn (line 5) and ice floating (line 9). F25's quote rests only on the first, water being heaviest at freezing. Name it: 'What if the coldest water sank?' Same length; keep 'could'."},
+  {"line": "14", "rule": "promise", "severity": "major",
+   "fix": "The question is answered, but 'isn't a trap' is overstated: F18 says the lid keeps new oxygen out and F20 says fish can die under it. It also rejects an idea the script never raised. Drop the denial and keep the roof and 'helps', e.g. 'So the ice is a floating roof.' (saves words)."},
+  {"line": "9", "rule": "simplification", "severity": "minor",
+   "fix": "F21 covers 'most other liquids', not 'most things': say 'Most liquids don't do that'. The oil result (F22) is one informal home test stated as a general fact; F21 backs the general point, so show it on screen as one test rather than adding words."},
+  {"line": "13", "rule": "simplification", "severity": "minor",
+   "fix": "F27's sources are about very cold places (Arctic Alaska; 'the climate gets extremely cold'), and the line drops the cold. Straight after line 12, 'really do' can also sound like these lakes freeze from the bottom up. Add the cold and drop 'really', e.g. 'In very cold places, some shallow lakes freeze solid.'"},
+  {"line": "4", "rule": "ear", "severity": "minor",
+   "fix": "'It gets heavier' can point to the air or the water: say 'That water gets heavier, and sinks' (+1 word)."},
+  {"line": "8", "rule": "ear", "severity": "minor",
+   "fix": "'its tiny pieces' has no noun in this line: say 'water's tiny pieces'. Same length."},
+  {"line": "10", "rule": "ear", "severity": "minor",
+   "fix": "'the heat leaking out' doesn't say out of what, and heat has not been mentioned before: 'It slows heat leaving the water.' Same length."},
+  {"line": "6", "rule": "numbers", "severity": "minor",
+   "fix": "'thirty-nine degrees' has no scale, and 39 C is a hot day to viewers who use Celsius. Put '39°F (4°C)' in the caption or on screen; leave the spoken line alone."}
+]

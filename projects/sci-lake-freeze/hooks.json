@@ -1,0 +1,145 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "This lake is frozen. But under the ice, the fish are still alive.",
+   "card": "FROZEN LAKE. LIVE FISH.",
+   "facts": [
+    "In winter, most fish rest in groups near the bottom, in the deepest pools (F16)",
+    "The ice acts like a lid and slows the loss of heat from the water below (F09)"
+   ],
+   "promise": "So the ice is a floating lid. It helps fish reach spring.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "gap-question",
+   "spoken": "Why does a lake freeze on top, but not at the bottom?",
+   "card": "WHY ONLY THE TOP?",
+   "facts": [
+    "Colder water stays on top, where it freezes (F04)"
+   ],
+   "promise": "So the coldest water stays on top, and turns to ice.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "counter-intuitive",
+   "spoken": "The bottom of this frozen lake can be warmer than the top.",
+   "card": "WARMER AT THE BOTTOM",
+   "facts": [
+    "The water at the bottom of an ice-covered lake is warmer than the water under the ice (F15)"
+   ],
+   "promise": "The heavier, slightly warmer water can stay deep.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "visual-contradiction",
+   "frame0": "Split view at the waterline: snow, wind and pines above a thick slab of blue ice, a golden striped perch already swimming in calm water below it.",
+   "moves": "Wind blows above; the camera sinks under the ice with the fish, light shifts through the ceiling.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "dramatic-zoom",
+   "frame0": "A snowy lake with pines, the camera already diving at the ice.",
+   "moves": "It stops at the ice; a shape moves underneath.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "familiar-seen-differently",
+   "frame0": "The whole lake as a block of cake, cut open, a lid of ice on top.",
+   "moves": "The slice slides away; fish circle at the bottom.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Ice and living fish in one frame, as the words say both.",
+   "risk": "Needs the ice edge to read at phone size."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "\"Frozen\" reads at once.",
+   "risk": "The fish arrives late."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Both facts in one view.",
+   "risk": "Spends the cutaway before line 3 opens it."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "Shows the unfrozen part.",
+   "risk": "The bottom is out of frame."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Shows the frozen top.",
+   "risk": "Nothing shows the bottom."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Top and bottom together.",
+   "risk": "A still diagram at frame 0."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The fish is where the warmer water is.",
+   "risk": "Warmth can't be seen."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Frozen reads at once.",
+   "risk": "The bottom is far from the picture."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Top and bottom in one view.",
+   "risk": "Needs the colour code before it is taught."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "Ice and a living fish share frame 0, so the picture shows the contradiction as the words say it.",
+  "judge": "fresh subagent, 2026-12-16; asked for still alive instead of just fine, applied"
+ }
+}

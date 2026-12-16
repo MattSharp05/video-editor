@@ -1,0 +1,10 @@
+[
+  {"line": "11", "rule": "ear", "severity": "minor",
+   "fix": "'Heavier water can stay deep, and a little warmer' joins two unlike things and is hard to parse in one hearing; 'warmer' also sounds like something the water becomes. Say 'The heavier, slightly warmer water can stay deep. Most fish rest there.' (2 words shorter; keeps 'can' for F14, F15)."},
+  {"line": "14", "rule": "analogy", "severity": "minor",
+   "fix": "The ice was named a 'lid' in line 10 and becomes a 'roof' here; explainers.md asks for one name per thing, and 'lid' is the word tied to slowing heat. Say 'So the ice is a floating lid. It helps fish reach spring.' Same length; update the H1 promise in hooks.json to match."},
+  {"line": "6", "rule": "numbers", "severity": "minor",
+   "fix": "Still open from round 1: no file gives 'thirty-nine degrees' a scale, and 39 C is a hot day. Keep the spoken line 'At about thirty-nine degrees, it's as heavy as it gets.' and add an on-screen label '39°F (4°C)' (F01)."},
+  {"line": "9", "rule": "numbers", "severity": "minor",
+   "fix": "'Frozen oil sinks in oil' rests on one informal home test (F22), and no file shows that caveat. Keep the spoken line, since F21 backs the general point, and add a small on-screen label 'One home test'."}
+]

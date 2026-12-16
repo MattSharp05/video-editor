@@ -1,0 +1,251 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-wind-1",
+   "gain": -13,
+   "note": "wind over the ice",
+   "bed": true
+  },
+  {
+   "t": 1.75,
+   "src": "water-plunge.flac",
+   "gain": -19,
+   "note": "under the ice",
+   "word": "but"
+  },
+  {
+   "t": 1.8,
+   "src": "synth-under-1",
+   "gain": -17,
+   "note": "underwater hush",
+   "bed": true
+  },
+  {
+   "t": 4.667,
+   "src": "synth-frost-1",
+   "gain": -13,
+   "note": "frost races down",
+   "bed": true
+  },
+  {
+   "t": 6.44,
+   "src": "synth-tink-1",
+   "gain": -19,
+   "note": "it stops at the fish's nose",
+   "word": "freeze"
+  },
+  {
+   "t": 7.255,
+   "src": "blade-slice.flac",
+   "gain": -17,
+   "note": "one clean cut",
+   "word": "slice"
+  },
+  {
+   "t": 8.035,
+   "src": "impact-deep.flac",
+   "gain": -17,
+   "note": "half the lake slides off",
+   "word": "open"
+  },
+  {
+   "t": 11.7,
+   "src": "synth-wind-2",
+   "gain": -16,
+   "note": "cold air",
+   "bed": true
+  },
+  {
+   "t": 13.545,
+   "src": "synth-glide-1",
+   "gain": -17,
+   "note": "our drop cools and sinks",
+   "word": "chills"
+  },
+  {
+   "t": 16.305,
+   "src": "bubbles-burst.flac",
+   "gain": -22,
+   "note": "many drops sink",
+   "word": "sinks"
+  },
+  {
+   "t": 18.395,
+   "src": "synth-glide-2",
+   "gain": -16,
+   "note": "one drifts back up",
+   "word": "odd"
+  },
+  {
+   "t": 20.298,
+   "src": "synth-thud-1",
+   "gain": -7,
+   "note": "the 39 degree drop lands",
+   "word": "thirtynine"
+  },
+  {
+   "t": 22.265,
+   "src": "ship-creak.flac",
+   "gain": -20,
+   "note": "its end settles",
+   "word": "heavy"
+  },
+  {
+   "t": 23.583,
+   "src": "synth-wind-3",
+   "gain": -17,
+   "note": "colder air on one drop",
+   "bed": true
+  },
+  {
+   "t": 25.43,
+   "src": "synth-glide-3",
+   "gain": -18,
+   "note": "its end lifts",
+   "word": "lighter"
+  },
+  {
+   "t": 28.667,
+   "src": "synth-frost-2",
+   "gain": -11,
+   "note": "ice knits over the water",
+   "bed": true
+  },
+  {
+   "t": 31.62,
+   "src": "tile-clicks.flac",
+   "gain": -19,
+   "note": "rings click together",
+   "word": "apart"
+  },
+  {
+   "t": 32.12,
+   "src": "synth-glide-4",
+   "gain": -15,
+   "note": "the sheet swells",
+   "word": "apart"
+  },
+  {
+   "t": 33.76,
+   "src": "water-plunge.flac",
+   "gain": -20,
+   "note": "the ice cube bobs up",
+   "word": "lighter",
+   "after": 33.66
+  },
+  {
+   "t": 34.03,
+   "src": "synth-tink-2",
+   "gain": -20,
+   "note": "ice on glass"
+  },
+  {
+   "t": 35.367,
+   "src": "synth-thud-2",
+   "gain": -14,
+   "note": "second glass slides in"
+  },
+  {
+   "t": 37.51,
+   "src": "water-plunge.flac",
+   "gain": -19,
+   "note": "oil cube drops in",
+   "word": "sinks",
+   "after": 37.58
+  },
+  {
+   "t": 38.05,
+   "src": "synth-tink-3",
+   "gain": -13,
+   "note": "it clunks on the bottom",
+   "word": "sinks",
+   "after": 37.58
+  },
+  {
+   "t": 39.65,
+   "src": "synth-slide",
+   "gain": -13,
+   "note": "ice slides across",
+   "bed": true
+  },
+  {
+   "t": 40.27,
+   "src": "synth-thud-3",
+   "gain": -6,
+   "note": "the lid closes",
+   "word": "lid"
+  },
+  {
+   "t": 41.133,
+   "src": "synth-under-2",
+   "gain": -17,
+   "note": "quiet water",
+   "bed": true
+  },
+  {
+   "t": 47.6,
+   "src": "whoosh-deep.flac",
+   "gain": -17,
+   "note": "into the other world",
+   "word": "what"
+  },
+  {
+   "t": 47.733,
+   "src": "synth-rumble-1",
+   "gain": -16,
+   "note": "uneasy drone",
+   "bed": true
+  },
+  {
+   "t": 50.533,
+   "src": "synth-frost-3",
+   "gain": -14,
+   "note": "ice climbs",
+   "bed": true
+  },
+  {
+   "t": 52.05,
+   "src": "impact-deep.flac",
+   "gain": -16,
+   "note": "nowhere left to swim",
+   "word": "up"
+  },
+  {
+   "t": 55.74,
+   "src": "synth-thud-4",
+   "gain": -9,
+   "note": "ice meets mud",
+   "word": "solid"
+  },
+  {
+   "t": 57.96,
+   "src": "water-plunge.flac",
+   "gain": -23,
+   "note": "the lid bobs",
+   "word": "floating"
+  },
+  {
+   "t": 59.233,
+   "src": "synth-under-3",
+   "gain": -18,
+   "note": "water again",
+   "bed": true
+  },
+  {
+   "t": 59.39,
+   "src": "synth-frost-4",
+   "gain": -15,
+   "note": "the ceiling breaks up",
+   "word": "helps"
+  },
+  {
+   "t": 60.59,
+   "src": "synth-chime x3",
+   "gain": -21,
+   "note": "sun comes in",
+   "word": "spring"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

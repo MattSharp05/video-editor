@@ -1,0 +1,410 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  1.8,
+  4.667,
+  7.233,
+  8.8,
+  11.7,
+  13.133,
+  14.7,
+  16.967,
+  19.7,
+  21.967,
+  23.533,
+  26.233,
+  28.667,
+  30.167,
+  31.533,
+  33.033,
+  34.867,
+  36.9,
+  38.667,
+  41.133,
+  43.2,
+  45.5,
+  47.733,
+  50.533,
+  52.6,
+  54.533,
+  56.4,
+  59.233
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.96,
+   "text": "This lake is"
+  },
+  {
+   "in": 0.96,
+   "out": 1.81,
+   "text": "frozen"
+  },
+  {
+   "in": 1.84,
+   "out": 2.56,
+   "text": "But under the"
+  },
+  {
+   "in": 2.56,
+   "out": 2.84,
+   "text": "ice"
+  },
+  {
+   "in": 2.84,
+   "out": 3.6,
+   "text": "the fish are"
+  },
+  {
+   "in": 3.6,
+   "out": 4.7,
+   "text": "still alive"
+  },
+  {
+   "in": 4.7,
+   "out": 5.52,
+   "text": "Why doesn't"
+  },
+  {
+   "in": 5.52,
+   "out": 6.36,
+   "text": "all the water"
+  },
+  {
+   "in": 6.36,
+   "out": 7.275,
+   "text": "freeze?"
+  },
+  {
+   "in": 7.275,
+   "out": 8.835,
+   "text": "Slice it open"
+  },
+  {
+   "in": 8.835,
+   "out": 10.015,
+   "text": "Ice on top"
+  },
+  {
+   "in": 10.015,
+   "out": 10.415,
+   "text": "water below"
+  },
+  {
+   "in": 10.415,
+   "out": 11.255,
+   "text": "and fish down"
+  },
+  {
+   "in": 11.255,
+   "out": 11.755,
+   "text": "deep"
+  },
+  {
+   "in": 11.755,
+   "out": 12.805,
+   "text": "In fall"
+  },
+  {
+   "in": 12.835,
+   "out": 13.535,
+   "text": "cold air chills"
+  },
+  {
+   "in": 13.535,
+   "out": 14.735,
+   "text": "the top water"
+  },
+  {
+   "in": 14.735,
+   "out": 15.655,
+   "text": "That water gets"
+  },
+  {
+   "in": 15.655,
+   "out": 16.14,
+   "text": "heavier"
+  },
+  {
+   "in": 16.14,
+   "out": 17.005,
+   "text": "and sinks"
+  },
+  {
+   "in": 17.005,
+   "out": 17.985,
+   "text": "But then water"
+  },
+  {
+   "in": 17.985,
+   "out": 18.945,
+   "text": "does something"
+  },
+  {
+   "in": 18.945,
+   "out": 19.765,
+   "text": "odd"
+  },
+  {
+   "in": 19.765,
+   "out": 20.885,
+   "text": "At about 39"
+  },
+  {
+   "in": 20.885,
+   "out": 21.895,
+   "text": "degrees"
+  },
+  {
+   "in": 22.025,
+   "out": 22.565,
+   "text": "it's as heavy"
+  },
+  {
+   "in": 22.565,
+   "out": 23.6,
+   "text": "as it gets"
+  },
+  {
+   "in": 23.6,
+   "out": 24.71,
+   "text": "Any colder"
+  },
+  {
+   "in": 24.82,
+   "out": 25.28,
+   "text": "it gets a"
+  },
+  {
+   "in": 25.28,
+   "out": 26.25,
+   "text": "little lighter"
+  },
+  {
+   "in": 26.28,
+   "out": 27.28,
+   "text": "So the coldest"
+  },
+  {
+   "in": 27.28,
+   "out": 28.04,
+   "text": "water stays"
+  },
+  {
+   "in": 28.04,
+   "out": 28.7,
+   "text": "on top"
+  },
+  {
+   "in": 28.7,
+   "out": 29.62,
+   "text": "and turns to"
+  },
+  {
+   "in": 29.62,
+   "out": 30.23,
+   "text": "ice"
+  },
+  {
+   "in": 30.23,
+   "out": 31.069,
+   "text": "Freezing pushes"
+  },
+  {
+   "in": 31.069,
+   "out": 31.87,
+   "text": "water's tiny"
+  },
+  {
+   "in": 31.87,
+   "out": 33.06,
+   "text": "pieces apart"
+  },
+  {
+   "in": 33.07,
+   "out": 33.71,
+   "text": "So ice is"
+  },
+  {
+   "in": 33.71,
+   "out": 34.03,
+   "text": "lighter"
+  },
+  {
+   "in": 34.03,
+   "out": 34.91,
+   "text": "and floats"
+  },
+  {
+   "in": 34.91,
+   "out": 35.53,
+   "text": "Most liquids"
+  },
+  {
+   "in": 35.53,
+   "out": 36.95,
+   "text": "don't do that"
+  },
+  {
+   "in": 36.95,
+   "out": 37.93,
+   "text": "Frozen oil sinks"
+  },
+  {
+   "in": 37.93,
+   "out": 38.73,
+   "text": "in oil"
+  },
+  {
+   "in": 38.73,
+   "out": 39.77,
+   "text": "Now the ice"
+  },
+  {
+   "in": 39.77,
+   "out": 40.9,
+   "text": "is a lid"
+  },
+  {
+   "in": 41.19,
+   "out": 42.07,
+   "text": "It slows heat"
+  },
+  {
+   "in": 42.07,
+   "out": 42.75,
+   "text": "leaving the"
+  },
+  {
+   "in": 42.75,
+   "out": 43.255,
+   "text": "water"
+  },
+  {
+   "in": 43.255,
+   "out": 44.205,
+   "text": "The heavier"
+  },
+  {
+   "in": 44.555,
+   "out": 44.875,
+   "text": "slightly warmer"
+  },
+  {
+   "in": 44.875,
+   "out": 45.755,
+   "text": "water can stay"
+  },
+  {
+   "in": 45.755,
+   "out": 46.565,
+   "text": "deep"
+  },
+  {
+   "in": 46.695,
+   "out": 47.335,
+   "text": "Most fish rest"
+  },
+  {
+   "in": 47.335,
+   "out": 47.77,
+   "text": "there"
+  },
+  {
+   "in": 47.77,
+   "out": 48.59,
+   "text": "What if the"
+  },
+  {
+   "in": 48.59,
+   "out": 49.49,
+   "text": "coldest water"
+  },
+  {
+   "in": 49.49,
+   "out": 50.38,
+   "text": "sank?"
+  },
+  {
+   "in": 50.57,
+   "out": 50.97,
+   "text": "Lakes could"
+  },
+  {
+   "in": 50.97,
+   "out": 51.59,
+   "text": "freeze from"
+  },
+  {
+   "in": 51.59,
+   "out": 52.66,
+   "text": "the bottom up"
+  },
+  {
+   "in": 52.66,
+   "out": 53.46,
+   "text": "In very cold"
+  },
+  {
+   "in": 53.46,
+   "out": 54.33,
+   "text": "places"
+  },
+  {
+   "in": 54.52,
+   "out": 54.92,
+   "text": "some shallow"
+  },
+  {
+   "in": 54.92,
+   "out": 55.64,
+   "text": "lakes freeze"
+  },
+  {
+   "in": 55.64,
+   "out": 56.34,
+   "text": "solid"
+  },
+  {
+   "in": 56.45,
+   "out": 57.39,
+   "text": "So the ice"
+  },
+  {
+   "in": 57.39,
+   "out": 58.45,
+   "text": "is a floating"
+  },
+  {
+   "in": 58.45,
+   "out": 59.24,
+   "text": "lid"
+  },
+  {
+   "in": 59.27,
+   "out": 60.17,
+   "text": "It helps fish"
+  },
+  {
+   "in": 60.17,
+   "out": 61.495,
+   "text": "reach spring"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "39\u00b0F (4\u00b0C)",
+   "in": 20.298,
+   "next": 21.967
+  },
+  {
+   "text": "One home test",
+   "in": 37.2,
+   "next": 38.667
+  }
+ ],
+ "keyed": []
+}
