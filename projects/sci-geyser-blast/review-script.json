@@ -1,0 +1,18 @@
+[
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "line 6 has just said the water 'still can't boil', then bubbles appear with no source, so L3 seems to contradict L2. Say they are steam and that only a few get through: 'A few steam bubbles still rise, and push some water out.'"},
+  {"line": "11", "rule": "simplification", "severity": "major",
+   "fix": "'the hot water flashes into steam' sounds like all of it; the F17 caveat says to say 'some' (about 4.5-6.5% by weight, F20) and research.json excludes 'all the water turns to steam'. Say 'So some hot water bursts into steam, deeper and deeper.' ('bursts' is also plainer than 'flashes' for this audience)"},
+  {"line": "5", "rule": "analogy", "severity": "major",
+   "fix": "the card maps the balloon to a steam bubble trying to grow, but the line never says so, and nothing says why pressing stops boiling (the reason in L2). Name the bubble: 'But the water above is heavy. It squashes bubbles, like books on a balloon.'"},
+  {"line": "6", "rule": "simplification", "severity": "minor",
+   "fix": "the F10 caveat says 'boiling' must mean boiling at the surface; as worded, 'hotter than boiling, and still can't boil' sounds like a contradiction. Say 'So the deep water gets hotter than a boiling pot, and still can't boil.'"},
+  {"line": "7", "rule": "ear", "severity": "minor",
+   "fix": "the unit is only on the card; say it: 'Inside Old Faithful, it can hit two hundred forty-four degrees Fahrenheit.'"},
+  {"line": "3", "rule": "picture-first", "severity": "minor",
+   "fix": "'geyser' is not spoken until line 16, so 'Old Faithful' in line 7 arrives with nothing saying what it is. Name it here: 'Look under this geyser. There's a narrow pipe, full of water.'"},
+  {"line": "8", "rule": "simplification", "severity": "minor",
+   "fix": "lines 9-12 give one trigger as true of every geyser; F13's caveat says not every geyser splashes first, and F35 says triggers are still being studied. Add one word: 'So what often sets it off?'"},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "'more room' has no comparison (than what?): 'Steam needs hundreds of times more room than water. So up it goes!'"}
+]

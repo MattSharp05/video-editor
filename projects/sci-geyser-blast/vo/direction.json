@@ -1,0 +1,299 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "This blast starts with hot water that can't boil yet. Something is holding it down.",
+   "stress": [
+    "can't boil yet",
+    "holding it down"
+   ],
+   "direction": "Quick and wide-eyed; land on \"can't boil yet\", then drop close and low for \"holding it down\".",
+   "speed": 0.923,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.12,
+   "wpm": 171,
+   "seconds": 5.25,
+   "start": 0.0,
+   "heard": "This blast starts with hot water that can't boil yet. Something is holding it down.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "question",
+   "role": "rest",
+   "text": "What could hold down water that hot?",
+   "stress": [
+    "that hot"
+   ],
+   "direction": "A real question: slow, lift on \"that hot\", let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 158,
+   "seconds": 2.65,
+   "start": 5.42,
+   "heard": "What could hold down water that hot?",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Look under this geyser. There's a narrow pipe, full of water.",
+   "stress": [
+    "narrow pipe"
+   ],
+   "direction": "Two beats, like lifting a lid; small voice on \"narrow\".",
+   "speed": 0.828,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 164,
+   "seconds": 4.04,
+   "start": 8.325,
+   "heard": "Look under this geyser. There's a narrow pipe full of water.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Far below, hot rocks heat the water.",
+   "stress": [
+    "hot rocks"
+   ],
+   "direction": "Low and steady, warm on \"hot rocks\".",
+   "speed": 0.882,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 161,
+   "seconds": 2.6,
+   "start": 12.51,
+   "heard": "Far below, hot rocks heat the water.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "But the water above is heavy. It squashes bubbles, like books on a balloon.",
+   "stress": [
+    "heavy",
+    "books on a balloon"
+   ],
+   "direction": "Lean on \"heavy\"; a small smile on \"books on a balloon\".",
+   "speed": 0.845,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 5.09,
+   "start": 15.265,
+   "heard": "But the water above is heavy. It squashes bubbles like books on a balloon.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The deep water gets hotter than boiling, but doesn't boil yet.",
+   "stress": [
+    "hotter than boiling"
+   ],
+   "direction": "Climb through \"hotter than boiling\", then flat and stubborn on \"doesn't boil yet\".",
+   "speed": 0.875,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 168,
+   "seconds": 3.92,
+   "start": 20.505,
+   "heard": "The deep water gets hotter than boiling, but doesn't boil yet.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Inside Old Faithful, it can hit two hundred forty-four degrees.",
+   "stress": [
+    "two hundred forty-four"
+   ],
+   "direction": "Slow down for the number and give each part its own weight.",
+   "speed": 1.164,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 159,
+   "seconds": 3.77,
+   "start": 24.58,
+   "heard": "Inside Old Faithful, it can hit 244 degrees.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "question",
+   "role": "rest",
+   "text": "So what sets it off?",
+   "stress": [
+    "sets it off"
+   ],
+   "direction": "Hushed and quick, then hold the silence.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 186,
+   "seconds": 1.61,
+   "start": 28.545,
+   "heard": "So what sets it off?",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A few bubbles rise, and push some water out.",
+   "stress": [
+    "push some water out"
+   ],
+   "direction": "Light and playful; a shove on \"push some water out\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 3.27,
+   "start": 30.41,
+   "heard": "A few bubbles rise and push some water out.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Now there's less weight pressing down.",
+   "stress": [
+    "less weight"
+   ],
+   "direction": "Let go, like setting down a heavy bag.",
+   "speed": 0.831,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 160,
+   "seconds": 2.25,
+   "start": 33.83,
+   "heard": "Now there's less weight pressing down.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "So some hot water turns to steam, deeper and deeper.",
+   "stress": [
+    "steam",
+    "deeper and deeper"
+   ],
+   "direction": "Snap \"turns\", then step down and down on \"deeper and deeper\".",
+   "speed": 0.853,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 163,
+   "seconds": 3.69,
+   "start": 36.23,
+   "heard": "So some hot water turns to steam, deeper and deeper.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Steam needs hundreds of times more room. So up goes the water!",
+   "stress": [
+    "hundreds of times",
+    "up"
+   ],
+   "direction": "Swell through \"hundreds of times\"; a tiny stop, then launch \"up\".",
+   "speed": 0.858,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 4.36,
+   "start": 40.065,
+   "heard": "Steam needs hundreds of times more room, so up goes the water.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Old Faithful shoots up about a hundred thirty feet.",
+   "stress": [
+    "hundred thirty feet"
+   ],
+   "direction": "Proud, head back, looking up at it.",
+   "speed": 0.866,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 160,
+   "seconds": 3.37,
+   "start": 44.575,
+   "heard": "Old faithful shoots up about 130 feet.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Soon it runs low on water or heat, and stops.",
+   "stress": [
+    "and stops"
+   ],
+   "direction": "Let the energy drain out; full stop on \"stops\".",
+   "speed": 0.824,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 159,
+   "seconds": 3.77,
+   "start": 48.095,
+   "heard": "Soon it runs low on water or heat and stops.",
+   "wordsOk": true
+  },
+  {
+   "id": "15",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Then the pipe refills, and heats up again.",
+   "stress": [
+    "heats up again"
+   ],
+   "direction": "Calm, a slow breath in, a hint of trouble on \"again\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 166,
+   "seconds": 2.9,
+   "start": 52.015,
+   "heard": "Then the pipe refills and heats up again.",
+   "wordsOk": true
+  },
+  {
+   "id": "16",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "A geyser is water, held down by water. Until a little spills out.",
+   "stress": [
+    "held down by water",
+    "a little spills out"
+   ],
+   "direction": "Slow and certain; stop; then quiet and sly on \"Until a little spills out\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.23,
+   "pauseAfterS": 0.2,
+   "wpm": 140,
+   "seconds": 5.59,
+   "start": 55.29,
+   "heard": "A geyser is water held down by water until a little spills out.",
+   "wordsOk": true
+  }
+ ]
+}

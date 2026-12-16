@@ -1,0 +1,746 @@
+{
+  "topic": "Why geysers erupt",
+  "researched": "researcher subagent, 2026-12-16; fact-check pass not yet done",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "What heats the water, and what does the underground plumbing look like?",
+      "answer": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "Why can deep water be hotter than its surface boiling point and stay liquid? Measured temperatures?",
+      "answer": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "What triggers the eruption?",
+      "answer": [
+        "F13",
+        "F14",
+        "F15",
+        "F35"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "After the pressure drops, how does boiling spread, how much does water expand, and how much becomes steam?",
+      "answer": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "How high, how long, how often and how much does Old Faithful erupt today?",
+      "answer": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "What happens afterwards, and why do eruptions end?",
+      "answer": [
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "Why are geysers rare: how many, and what ingredients?",
+      "answer": [
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "Q8",
+      "question": "What common beliefs are false?",
+      "answer": [
+        "F31",
+        "F34"
+      ]
+    },
+    {
+      "id": "Q9",
+      "question": "Is the everyday comparison (stacked weight, lid, pressure cooker, pool) supported by a source?",
+      "answer": [
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "id": "Q2b",
+      "question": "Measured temperature at depth in the Great Geysir, Iceland, from a primary source?",
+      "answer": "not found"
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "Magma, hot melted rock deep underground, makes the heat for Yellowstone's geysers.",
+      "quote": "Magma beneath the surface provides the heat; ample rain and snowfall seep deep underground to supply the water; and underground cracks and fissures form the plumbing.",
+      "source": "Hydrothermal Systems, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-systems.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Yellowstone. The magma heats rock and deep water; it does not touch or come out of the geyser.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "During cooling, tremendous quantities of heat are transmitted by conduction into the solid rocks surround"
+      }
+    },
+    {
+      "id": "F02",
+      "claim": "The water in a geyser starts out as rain and snow.",
+      "quote": "Nearly all of the water of geysers and hot springs originates as rain or snow that falls on the higher ground",
+      "source": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971, https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'Nearly all', not all.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Old Faithful Geyser (place page), National Park Service, updated 2024-12-09",
+        "url": "https://www.nps.gov/places/old-faithful-geyser.htm",
+        "quote": "Rain and snow supply water that seeps down several thousand feet (more than a kilometer) below the surface where it is heated."
+      }
+    },
+    {
+      "id": "F03",
+      "claim": "A geyser is a hot spring with a tight spot in its plumbing.",
+      "quote": "Geysers are hot springs with constrictions in their plumbing, usually near the surface, that prevent water from circulating freely to the surface where heat would escape.",
+      "source": "Hydrothermal Features, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "NPS's standard explanation. Camera work in Kamchatka points to a side chamber and a twisty pipe instead of a simple straight one (F06).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Vandemeulebrouck et al. 2014, Eruptions at Lone Star geyser 2: Constraints on subsurface dynamics, J. Geophys. Res. Solid Earth",
+        "url": "https://website.whoi.edu/gfd/wp-content/uploads/sites/14/2018/10/vdm_etal_JGR_2014_201784.pdf",
+        "quote": "The presence of a nozzle or constriction in the eruption conduit plays a key role in generating the eruption fountain"
+      }
+    },
+    {
+      "id": "F04",
+      "claim": "About 22 feet down, Old Faithful's pipe shrinks to a few inches wide.",
+      "quote": "At 22 feet (6 m) underground, Old Faithful's plumbing system shrinks to a few inches wide.",
+      "source": "Hydrothermal Features (kids and youth), Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/kidsyouth/hydrothermal.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Old Faithful only, seen by camera in the 1990s. It is a crack, not a round pipe: the narrow way is about 15 cm, the long way is wider.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Inside Old Faithful, Sid Perkins, Science News, 1997-10-11 (reporting Hutchinson et al. 1997, Geology 25, 875-878)",
+        "url": "https://www.nasw.org/users/sperkins/geyser.html",
+        "quote": "In one spot, at a depth of about 6.8 m, the walls close to within 15 centimeters of each other"
+      }
+    },
+    {
+      "id": "F05",
+      "claim": "A camera found a cave about the size of a small car inside Old Faithful, 35 to 45 feet down.",
+      "quote": "At 35–45 feet (10–13 m), a large cavern—about the size of a small car—lies inside Old Faithful.",
+      "source": "Hydrothermal Features (kids and youth), Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/kidsyouth/hydrothermal.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Old Faithful only. This is a wide part of the crack seen by camera; it is not the separate side chamber ('bubble trap') inferred from ground shaking. Second source supports wide sections beyond the camera's view, not the car comparison.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Inside Old Faithful, Sid Perkins, Science News, 1997-10-11 (reporting Hutchinson et al. 1997, Geology 25, 875-878)",
+        "url": "https://www.nasw.org/users/sperkins/geyser.html",
+        "quote": "In some portions of this fissure, the wall lie beyond the 1.8-m field of view of the camera, but other regions are extremely narrow."
+      }
+    },
+    {
+      "id": "F06",
+      "claim": "Some geysers have a hidden side chamber, called a bubble trap, where steam builds up.",
+      "quote": "pressurized steam gradually accumulates in an underground cavity (bubble trap) and periodically erupts through a water-filled, highly contorted conduit",
+      "source": "Belousov, Belousova & Nechayev 2013, Video observations inside conduits of erupting geysers in Kamchatka, Russia, Geology 41(4), 387-390 (abstract), https://repository.geologyscience.ru/handle/123456789/4496",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Say 'some geysers'. Four filmed Kamchatka geysers; at Old Faithful and Lone Star it is inferred from seismic data, not seen. The same abstract says its videos 'do not favor' the model of a long vertical pipe with superheated water suddenly flashing: models disagree.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Vandemeulebrouck et al. 2014, Eruptions at Lone Star geyser 2: Constraints on subsurface dynamics, J. Geophys. Res. Solid Earth",
+        "url": "https://website.whoi.edu/gfd/wp-content/uploads/sites/14/2018/10/vdm_etal_JGR_2014_201784.pdf",
+        "quote": "geometry is consistent with observations from Old Faithful Geyser and supports a bubble trap model"
+      }
+    },
+    {
+      "id": "F07",
+      "claim": "The part of Old Faithful that instruments can reach goes down about 22 meters.",
+      "quote": "the immediately accessible conduit is an irregularly shaped enlarged east-west–trending fracture ~22 m deep.",
+      "source": "O'Hara & Esawi 2013, Model for the eruption of the Old Faithful geyser, GSA Today 23(6), 4-9, https://www.geosociety.org/gsatoday/archive/23/6/article/i1052-5173-23-6-4.htm",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Only the reachable part; the plumbing goes deeper (hot water traced to at least 80 m). GSA Today is reporting Hutchinson et al. 1997, whose own page refused access.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Inside Old Faithful, Sid Perkins, Science News, 1997-10-11 (reporting Hutchinson et al. 1997, Geology 25, 875-878)",
+        "url": "https://www.nasw.org/users/sperkins/geyser.html",
+        "quote": "along the uppermost 21.7 meters of the geyser, its only accessible portion."
+      }
+    },
+    {
+      "id": "F08",
+      "claim": "At Yellowstone's height, water at the surface boils at 199°F, not 212°F.",
+      "quote": "Water under these conditions boils at 212°F at sea level and at about 199°F at the elevation of most of the geyser basins in Yellowstone.",
+      "source": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971, https://pubs.usgs.gov/bul/1347/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Yellowstone geyser basins. The NPS kids page prints 'about 198°F (92°C)'; use 199°F.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+        "quote": "at the altitude of Yellowstone National Park (because of lower air pressure at about 7,000 feet altitude) water boils at only 199°F (93°C)."
+      }
+    },
+    {
+      "id": "F09",
+      "claim": "The weight of all the water above keeps the deep water from boiling.",
+      "quote": "Increased pressure exerted by the enormous weight of the overlying water and rock prevents the water from boiling.",
+      "source": "Hydrothermal Features, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Source says water and rock. For an open water-filled pipe it is the water column that counts (second source).",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "water at depth not only is subjected to atmospheric pressure but also bears the added weight of the overlying water. Under such additional pressures, water boils only when the temperature is raised above its surface boiling point."
+      }
+    },
+    {
+      "id": "F10",
+      "claim": "Deep in a geyser, water can get hotter than normal boiling and still be liquid.",
+      "quote": "The water’s temperature rises well above the boiling point, but the water remains in a liquid state due to the great pressure and weight of the overlying water.",
+      "source": "Hydrothermal Systems, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-systems.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'Normal boiling' must mean boiling at the surface. The deep water is at or under the boiling point for its own depth.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "these deeper waters (in Yellowstone) must be heated well above 199°F before they can actually begin to boil."
+      }
+    },
+    {
+      "id": "F11",
+      "claim": "Just 45 feet down inside Old Faithful, the water is 244°F.",
+      "quote": "At only 45 feet (14 m) inside Old Faithful’s throat, the water temperature is 244°F (117°C).",
+      "source": "How Hot is Old Faithful?, Old Faithful Virtual Visitor Center, National Park Service, https://www.nps.gov/features/yell/ofvec/exhibits/eruption/heat/ofheat.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "Old Faithful only; undated NPS page and the temperature changes through the cycle. Papers give a similar top value (116-118°C) at about 22 m, i.e. deeper. Safest wording: 'down inside Old Faithful, the water can be 244°F'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "O'Hara & Esawi 2013, Model for the eruption of the Old Faithful geyser, GSA Today 23(6), 4-9",
+        "url": "https://www.geosociety.org/gsatoday/archive/23/6/article/i1052-5173-23-6-4.htm",
+        "quote": "show a maximum temperature of 116 °C at the deepest levels"
+      }
+    },
+    {
+      "id": "F12",
+      "claim": "The hottest water measured at the bottom of Old Faithful's pipe was 118°C, with spikes up to 129.5°C.",
+      "quote": "the maximum temperatures measured at 21.7 m depth in the geyser conduit of 118 °C, with spikes of up to 129.5 °C",
+      "source": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624, https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Old Faithful, 21.7 m down. The 129.5°C spikes are described elsewhere as superheated steam entering, so do not call them resting water.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Inside Old Faithful, Sid Perkins, Science News, 1997-10-11 (reporting Hutchinson et al. 1997, Geology 25, 875-878)",
+        "url": "https://www.nasw.org/users/sperkins/geyser.html",
+        "quote": "some of them reaching nearly 130 degrees C"
+      }
+    },
+    {
+      "id": "F13",
+      "claim": "First, steam bubbles lift some water out of the top, and the geyser splashes.",
+      "quote": "At a critical point, the confined bubbles actually lift the water above the surface vent, causing the geyser to splash or overflow.",
+      "source": "Hydrothermal Features, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Standard NPS/USGS account. Not every geyser splashes first.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+        "quote": "the steam lifts the water, sweeping it upward and out of the vent."
+      }
+    },
+    {
+      "id": "F14",
+      "claim": "When water spills out, there is less weight pressing down, so the pressure deep down drops.",
+      "quote": "The pressure on the water at deeper levels therefore decreases.",
+      "source": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971, https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Quote follows from 'the weight of steam that is forming is much less than the weight of the displaced water'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Vandemeulebrouck et al. 2014, Eruptions at Lone Star geyser 2: Constraints on subsurface dynamics, J. Geophys. Res. Solid Earth",
+        "url": "https://website.whoi.edu/gfd/wp-content/uploads/sites/14/2018/10/vdm_etal_JGR_2014_201784.pdf",
+        "quote": "eruptions occur when the pressure decrease associated with overflow from geyser conduit during preplay triggers an unstable feedback"
+      }
+    },
+    {
+      "id": "F15",
+      "claim": "Old Faithful makes small splashes before the big blast.",
+      "quote": "The preplay phase consists of discrete splashes (each several meters in height lasting a few seconds) and precedes the main eruption.",
+      "source": "O'Hara & Esawi 2013, Model for the eruption of the Old Faithful geyser, GSA Today 23(6), 4-9, https://www.geosociety.org/gsatoday/archive/23/6/article/i1052-5173-23-6-4.htm",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Old Faithful. Splashes can go on for 1-35 minutes; the blast is not the very first thing seen.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Predicting Geysers: Old Faithful Geyser, Old Faithful Virtual Visitor Center, National Park Service",
+        "url": "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict7.htm",
+        "quote": "Old Faithful “plays” prior to an eruption with splashes of boiling water that may reach as high as 20 feet (6 m)."
+      }
+    },
+    {
+      "id": "F16",
+      "claim": "Then the boiling spreads down, deeper and deeper, in a chain reaction.",
+      "quote": "with lowering of pressure it starts to boil, more water flashes into steam at progressively deeper and deeper levels, and a chain reaction is started.",
+      "source": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971, https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Downward boiling was measured in one Chilean geyser (second source) and is the model for Old Faithful. Bubble-trap geysers may work differently (F06).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Munoz-Saez et al. 2015, Dynamics within geyser conduits (El Tatio, Chile), J. Volcanol. Geotherm. Res. 292, 41-55 (abstract, USGS Publications Warehouse)",
+        "url": "https://pubs.usgs.gov/publication/70136548",
+        "quote": "the eruption, which occurs by rapid boiling of a large mass of water at the top of the water column, and decompression that propagates boiling conditions downward"
+      }
+    },
+    {
+      "id": "F17",
+      "claim": "When the pressure drops, some of the hot water flashes into steam and throws the rest out.",
+      "quote": "This causes an instant decrease in pressure and much of the water within the system flashes into steam. The steam takes up so much space that the remaining water is forcefully thrown from the geyser’s vent and an eruption begins.",
+      "source": "Geysers, Old Faithful Virtual Visitor Center, National Park Service, https://www.nps.gov/features/yell/ofvec/exhibits/treasures/thermals/geysers/geyser2.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "NPS prints 'much of the water'; the 2026 measurement puts steam at only about 4.5-6.5% by weight, so say 'some'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "Larger amounts of water in the side chambers and pore spaces begin to flash into steam, and the geyser rapidly surges into full eruption."
+      }
+    },
+    {
+      "id": "F18",
+      "claim": "When water flashes into steam, it can swell to several hundred times its size.",
+      "quote": "much of the water flashes explosively into steam, expanding to several hundred times its normal volume. This expansion provides the necessary energy for geyser eruptions.",
+      "source": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971, https://pubs.usgs.gov/bul/1347/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "The only geyser-specific number found; 1971 book. Lower than the textbook figure (F19) because that one is for full steam at sea-level pressure.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Water Expanding the Most, Ask the Van, University of Illinois Department of Physics",
+        "url": "https://van.physics.illinois.edu/ask/listing/1734",
+        "quote": "water expands by a factor of 1600 when it turns into steam at atmospheric pressure."
+      }
+    },
+    {
+      "id": "F19",
+      "claim": "Water that turns fully to steam at normal air pressure takes up about 1600 times more space.",
+      "quote": "water expands by a factor of 1600 when it turns into steam at atmospheric pressure.",
+      "source": "Water Expanding the Most, Ask the Van, University of Illinois Department of Physics, https://van.physics.illinois.edu/ask/listing/1734",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "100°C and sea-level pressure only, and only for water that becomes steam. It is not how much a geyser's water grows, since most of it stays liquid. Second source agrees on direction, not the number.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "expanding to several hundred times its normal volume"
+      }
+    },
+    {
+      "id": "F20",
+      "claim": "Only 4.5 to 6.5% of Old Faithful's water, by weight, comes out as steam; the rest is liquid.",
+      "quote": "Isentropic decompression from 130 and 118 °C to 93 °C results in steam mass fractions of 6.5 and 4.5%, respectively.",
+      "source": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624, https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "A calculation, not a measurement; Old Faithful only. By volume the steam is the larger part. A simple wording such as 'only a small part turns to steam' also fits. Lone Star Geyser's water phase was under 1% (Karlstrom et al. 2013).",
+      "verification": "primary",
+      "second_source": {
+        "title": "For The First Time, Study Shows How Much Water Old Faithful Spews When It Erupts, Cowboy State Daily, 2026-04-29",
+        "url": "https://cowboystatedaily.com/2026/04/29/for-the-first-time-study-shows-how-much-water-old-faithful-spews-when-it-erupts/",
+        "quote": "Although the steam looks a lot, it's a lot by volume, but not a lot by mass."
+      }
+    },
+    {
+      "id": "F21",
+      "claim": "Old Faithful usually shoots 106 to more than 180 feet high, and 130 feet on average.",
+      "quote": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+      "source": "Old Faithful, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary",
+      "second_source": {
+        "title": "Old Faithful Geyser (place page), National Park Service, updated 2024-12-09",
+        "url": "https://www.nps.gov/places/old-faithful-geyser.htm",
+        "quote": "reaches a height of 106–184 feet (30–55 m)"
+      }
+    },
+    {
+      "id": "F22",
+      "claim": "An eruption of Old Faithful lasts 1½ to 5 minutes.",
+      "quote": "Eruptions normally last between 1½ to 5 minutes",
+      "source": "Old Faithful, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "So 'all at once' means it starts suddenly, not that it ends in a second. The 2026 paper describes a 1.5-3 min water phase then a steam phase of up to 5 min.",
+      "verification": "primary",
+      "second_source": {
+        "title": "O'Hara & Esawi 2013, Model for the eruption of the Old Faithful geyser, GSA Today 23(6), 4-9",
+        "url": "https://www.geosociety.org/gsatoday/archive/23/6/article/i1052-5173-23-6-4.htm",
+        "quote": "The eruption duration (2–5 min.)"
+      }
+    },
+    {
+      "id": "F23",
+      "claim": "In April 2025, Old Faithful went off about every 93 minutes on average.",
+      "quote": "the average interval between eruptions was 93 min, with a minimum of 58 min and a maximum of 140 min.",
+      "source": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624, https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "45 eruptions, April 2025; median 99 min. NPS's own page gives a median of 102 ± 10 min as of January 2025 (F24). Safest: 'about every hour and a half'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "For The First Time, Study Shows How Much Water Old Faithful Spews When It Erupts, Cowboy State Daily, 2026-04-29",
+        "url": "https://cowboystatedaily.com/2026/04/29/for-the-first-time-study-shows-how-much-water-old-faithful-spews-when-it-erupts/",
+        "quote": "every 94 minutes, more or less"
+      }
+    },
+    {
+      "id": "F24",
+      "claim": "The National Park Service put Old Faithful's typical wait at 102 minutes, give or take 10, in January 2025.",
+      "quote": "as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes.",
+      "source": "Old Faithful, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "A median, dated January 2025, still on the NPS page on 2026-12-16. Other NPS pages print older figures (about 90 min; 60-110; 92): do not mix. The second source's median is 99.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624",
+        "url": "https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+        "quote": "varied between 58 and 140 min, with a median and average of 99 and 93 min, respectively."
+      }
+    },
+    {
+      "id": "F25",
+      "claim": "One Old Faithful eruption throws out 3,700 to 8,400 gallons of water.",
+      "quote": "expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water.",
+      "source": "Old Faithful, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "NPS range. The 2026 study measured an average of 27.9 cubic meters and single eruptions outside this range.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624",
+        "url": "https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+        "quote": "The calculated average volume of water discharged by Old Faithful Geyser in each eruption is 27.9 ± 9.4 m3"
+      }
+    },
+    {
+      "id": "F26",
+      "claim": "An average Old Faithful eruption would fill about 140 bathtubs.",
+      "quote": "That’s more than 7,300 gallons of hot, salty water, which is enough to fill 140 standard bathtubs.",
+      "source": "For The First Time, Study Shows How Much Water Old Faithful Spews When It Erupts, Cowboy State Daily, 2026-04-29, https://cowboystatedaily.com/2026/04/29/for-the-first-time-study-shows-how-much-water-old-faithful-spews-when-it-erupts/",
+      "source_type": "press",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Press report of the USGS figure; USGS's own article (usgs.gov, 2026-04-27) was also read and says 'about 140 standard household bathtubs'. Second source gives the volume behind it.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624",
+        "url": "https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+        "quote": "The calculated average volume of water erupted by Old Faithful Geyser is 27.9 ± 9.4 m3"
+      }
+    },
+    {
+      "id": "F27",
+      "claim": "The show stops when the geyser runs out of water or cools down.",
+      "quote": "The eruption stops when the water reservoir is depleted or when the system cools.",
+      "source": "Hydrothermal Features, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Which one comes first depends on the geyser.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+        "quote": "some geysers first \"run out of water\" and then have a steam phase. Other geysers first run out of extra heat (energy)"
+      }
+    },
+    {
+      "id": "F28",
+      "claim": "Then the partly empty pipes fill with water again, heat up, and the whole thing starts over.",
+      "quote": "After an eruption, the partly emptied geyser tubes and chambers fill again with water. ... Thereafter the system begins to fill again, and the eruptive cycle starts anew.",
+      "source": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971, https://pubs.usgs.gov/bul/1347/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'Partly emptied', not fully empty.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+        "quote": "The recovery consists of two aspects: recovery of water, and, in part contemporaneously, recovery of heat (or energy)."
+      }
+    },
+    {
+      "id": "F29",
+      "claim": "A geyser needs three things: heat, water, and natural plumbing.",
+      "quote": "the three components necessary for the existence of geysers and other hydrothermal features: heat, water, and a natural “plumbing” system.",
+      "source": "Hydrothermal Systems, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-systems.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Hot springs need these too; the geyser's extra is the right plumbing (tight spots, cavities).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624",
+        "url": "https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+        "quote": "availability of water and heat, and a subsurface hydraulic architecture that has the right geometry of fractures and cavities to permit episodic discharge"
+      }
+    },
+    {
+      "id": "F30",
+      "claim": "There are fewer than 1000 geysers in the whole world, and about half are in Yellowstone.",
+      "quote": "There are fewer than 1000 worldwide, with approximately half in Yellowstone National Park, USA",
+      "source": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624, https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Counts vary because geysers start and stop. NPS pages say 'nearly 500', 'more than 500', 'over half' and 'close to 60 percent'.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hydrothermal Features (kids and youth), Yellowstone National Park, National Park Service",
+        "url": "https://www.nps.gov/yell/learn/kidsyouth/hydrothermal.htm",
+        "quote": "more than 500 geysers. That's about half of the world's geysers"
+      }
+    },
+    {
+      "id": "F31",
+      "claim": "Old Faithful has never gone off exactly every hour.",
+      "quote": "despite the myth, this geyser has never erupted at exact hourly intervals, nor is it the largest or most regular geyser in Yellowstone.",
+      "source": "Predicting Geysers: Old Faithful Geyser, Old Faithful Virtual Visitor Center, National Park Service, https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict7.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Use current timing (F23, F24), not the older average printed on this page.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Hurwitz et al. 2026, Water volumes, heat flow, and solute discharge from Old Faithful Geyser eruptions, J. Volcanol. Geotherm. Res. 474, 108624",
+        "url": "https://doi.org/10.1016/j.jvolgeores.2026.108624 (read at https://www.npshistory.com/publications/yell/jvgr-v474-2026.pdf)",
+        "quote": "Despite Old Faithful's name, which implies that intervals between eruption are relatively constant, the intervals between the 45 eruptions in which water discharge was measured varied between 58 and 140 min"
+      }
+    },
+    {
+      "id": "F32",
+      "claim": "A geyser works like a pressure cooker: high pressure lets water get hotter before it boils.",
+      "quote": "Geysers exist because water can be heated to higher temperatures if pressure is high (as in a pressure cooker)",
+      "source": "Geysers (USGS general-interest booklet, material by Donald E. White), U.S. Geological Survey, 1971, https://pubs.usgs.gov/unnumbered/70187504/report.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "USGS's own comparison; NPS titles its page 'Pressure Cooker'. Limit: in a geyser the 'lid' is mostly the weight of water above, not a sealed metal lid.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Pressure Cooker, Old Faithful Virtual Visitor Center, National Park Service",
+        "url": "https://www.nps.gov/features/yell/ofvec/exhibits/eruption/water/cooker2.htm",
+        "quote": "PRESSURE COOKER Although its temperature exceeds 400°F (204°C) and is much hotter than the surface boiling point, the water remains in a liquid state due to the great pressure and weight of the overlying rocks and water."
+      }
+    },
+    {
+      "id": "F33",
+      "claim": "Pressure grows as you go deeper in a geyser, much like it does in the ocean.",
+      "quote": "Surrounding pressure increases with depth, much as it does with depth in the ocean.",
+      "source": "Hydrothermal Features, Yellowstone National Park, National Park Service, https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "NPS says ocean, not pool or ears.",
+      "verification": "primary",
+      "second_source": {
+        "title": "The Geologic Story of Yellowstone National Park (USGS Bulletin 1347), W. R. Keefer, U.S. Geological Survey, 1971",
+        "url": "https://pubs.usgs.gov/bul/1347/report.pdf",
+        "quote": "The deepest water is subjected to the greatest pressures"
+      }
+    },
+    {
+      "id": "F34",
+      "claim": "What comes out of a geyser is hot water and steam, not lava.",
+      "quote": "Geysers episodically erupt liquid and vapor.",
+      "source": "Hurwitz & Manga 2017, The Fascinating and Complex Dynamics of Geyser Eruptions, Annu. Rev. Earth Planet. Sci. 45, 31-59 (abstract, USGS Publications Warehouse), https://pubs.usgs.gov/publication/70191052",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "'Not lava' is our contrast; the quote states what does erupt. NPS does tie the heat to Yellowstone's volcano.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Geysers, Old Faithful Virtual Visitor Center, National Park Service",
+        "url": "https://www.nps.gov/features/yell/ofvec/exhibits/treasures/thermals/geysers/geyser2.htm",
+        "quote": "the remaining water is forcefully thrown from the geyser’s vent"
+      }
+    },
+    {
+      "id": "F35",
+      "claim": "Scientists are still working out exactly what sets a geyser off.",
+      "quote": "What initiates eruptions?",
+      "source": "Hurwitz & Manga 2017, The Fascinating and Complex Dynamics of Geyser Eruptions, Annu. Rev. Earth Planet. Sci. 45, 31-59 (abstract, USGS Publications Warehouse), https://pubs.usgs.gov/publication/70191052",
+      "source_type": "academic",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "The abstract lists this among basic questions that 'persist', and says some have been addressed. The 1971 USGS booklet says the trigger may be near the top or deep in the plumbing.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Munoz-Saez et al. 2015, Dynamics within geyser conduits (El Tatio, Chile), J. Volcanol. Geotherm. Res. 292, 41-55 (abstract, USGS Publications Warehouse)",
+        "url": "https://pubs.usgs.gov/publication/70136548",
+        "quote": "there remain fundamental questions about what processes initiate and terminate eruptions, and where eruptions begin."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "Old Faithful goes off every hour exactly.",
+      "where_seen": "named as a myth on the NPS Predicting Geysers page",
+      "verdict": "false (F31)"
+    },
+    {
+      "belief": "Water always boils at 212°F.",
+      "where_seen": "common knowledge; corrected in NPS and USGS material",
+      "verdict": "false (F08, F10): it depends on pressure"
+    },
+    {
+      "belief": "The water is simply boiling at the top, like a pot.",
+      "where_seen": "supplied with the research questions; no source naming it as a belief was found",
+      "verdict": "incomplete: boiling can start near the top, but the blast comes from deeper water boiling as pressure drops (F14, F16)"
+    },
+    {
+      "belief": "A geyser is a small volcano that shoots lava.",
+      "where_seen": "supplied with the research questions; no source naming it as a belief was found",
+      "verdict": "false as worded (F34); volcanic heat does power Yellowstone's geysers (F01)"
+    },
+    {
+      "belief": "Most of a geyser's blast is steam.",
+      "where_seen": "how it looks; addressed by the study's lead author in Cowboy State Daily",
+      "verdict": "true by volume, false by weight (F20)"
+    },
+    {
+      "belief": "Old Faithful is the biggest and most regular geyser.",
+      "where_seen": "NPS Predicting Geysers page",
+      "verdict": "false: NPS says it is not 'the largest or most regular geyser in Yellowstone'"
+    },
+    {
+      "belief": "Geysers run on a steady schedule.",
+      "where_seen": "USGS Geysers booklet, 'Contrary to popular opinion'",
+      "verdict": "false: 'most geysers are very irregular in their behavior'"
+    },
+    {
+      "belief": "Soap makes geysers erupt.",
+      "where_seen": "Atlas Obscura and other press on 1880s visitors",
+      "verdict": "not verified; excluded"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Soap sets off geysers / laundry in Old Faithful",
+      "reason": "only press reports, no NPS, USGS or peer-reviewed source opened; also unsafe to suggest (USGS says throwing things into Yellowstone hot springs is illegal)"
+    },
+    {
+      "item": "Great Geysir about 120°C below 10 m",
+      "reason": "seen only in a search summary of Wikipedia; the primary papers were not reachable. Use Old Faithful (F11, F12)"
+    },
+    {
+      "item": "Old Faithful every 65, 79 or 90 minutes; '60 or 90 minutes after a short or long eruption'",
+      "reason": "out of date (USGS 1971 and 1997 pages, Science News 1997, older NPS text)"
+    },
+    {
+      "item": "Water in Old Faithful is over 400°F",
+      "reason": "NPS says this of water deep in the system; it has never been measured in the reachable pipe (GSA Today 2013). The gap needs a long caveat"
+    },
+    {
+      "item": "A side chamber 15 m down beside Old Faithful (Vandemeulebrouck et al. 2013)",
+      "reason": "its abstract was seen only in search summaries, not opened; F06 covers bubble traps with sources that were read"
+    },
+    {
+      "item": "Deep water has no bubbles at all before an eruption",
+      "reason": "contradicted: NPS says steam begins to form, and the camera saw 'wildly boiling, churning water' in Old Faithful"
+    },
+    {
+      "item": "All the water turns to steam, or a geyser's water grows 1600 times",
+      "reason": "contradicted by F20; the 1600 figure applies only to water that fully becomes steam at sea-level pressure"
+    },
+    {
+      "item": "Comparisons: people in a pile, ears at the bottom of a pool, a lid held down by weight",
+      "reason": "no source found that uses them for geysers. Sources use a pressure cooker (F32), the ocean (F33), a 'giant water gun' and a 'moving plunger'. USGS uses 'lid' only for the mineral cap over the whole hot-water system. The weight idea itself is supported (F09)"
+    },
+    {
+      "item": "Steam near 350°F in Old Faithful",
+      "reason": "one NPS line with no origin; conflicts with the measured conduit temperatures"
+    },
+    {
+      "item": "Dissolved carbon dioxide helps set off eruptions",
+      "reason": "supported by USGS work at Spouter Geyser, but adds a second cause that the short does not need"
+    }
+  ]
+}

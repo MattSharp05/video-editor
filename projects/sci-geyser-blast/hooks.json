@@ -1,0 +1,146 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "counter-intuitive",
+   "spoken": "This blast starts with hot water that can't boil yet. Something is holding it down.",
+   "card": "none",
+   "facts": [
+    "The weight of all the water above keeps the deep water from boiling. (F09)",
+    "Deep in a geyser, water can get hotter than normal boiling and still be liquid. (F10)"
+   ],
+   "promise": "A geyser is water, held down by water. Until a little spills out.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "gap-question",
+   "spoken": "Why does this quiet pool suddenly blast hot water at the sky?",
+   "card": "WHY GEYSERS BLAST",
+   "facts": [
+    "Bubbles lift some water out of the top first. (F13)"
+   ],
+   "promise": "A few bubbles rise, and push some water out.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "contradiction",
+   "spoken": "This water is hotter than boiling. And it isn't boiling.",
+   "card": "TOO HOT TO BE THIS CALM",
+   "facts": [
+    "Deep in a geyser, water can get hotter than normal boiling and still be liquid. (F10)",
+    "The weight of all the water above keeps the deep water from boiling. (F09)"
+   ],
+   "promise": "The deep water gets hotter than boiling, but doesn't boil yet.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "A huge white column of water and steam already roaring into a deep blue sky, tiny toy visitors at its foot.",
+   "moves": "The camera drops from the top of the column to its foot; on 'holding it down' the front of the ground is cut away and orange-hot water glows in the pipe below.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "A block of ground already cut open: a calm blue pool on top, orange-hot water trembling far below it.",
+   "moves": "The hot water glows and shakes, and nothing comes out.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "extreme-close-up",
+   "frame0": "Inside the pipe: a steam bubble swelling, then being squashed flat by the water above it.",
+   "moves": "It swells and is squashed again and again.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The blast is on screen on the word 'blast', and the cutaway lands on 'holding it down'.",
+   "risk": "Two places in five seconds."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Shows the hot, still water at once.",
+   "risk": "Says 'this blast' with no blast in frame."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Shows the holding down.",
+   "risk": "No context: nobody knows it is a geyser."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The blast is the question.",
+   "risk": "The line says quiet pool while it already blasts."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The quiet pool is there.",
+   "risk": "The hot water gives part of the answer away."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Shows the trigger's cause.",
+   "risk": "The pool in the line isn't on screen."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Spectacular.",
+   "risk": "Says it isn't boiling over a picture of boiling."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Exactly what the line says.",
+   "risk": "Still and quiet: weak first second."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Shows why.",
+   "risk": "Answers before the gap opens."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The blast is on screen as the voice says blast, and the cutaway lands on holding it down, which sets up the payoff.",
+  "judge": "fresh agent, 2026-12-16 (H1 10, H2 8 fail, H3 9); asked for 'yet' and for no card over the column: both done"
+ }
+}

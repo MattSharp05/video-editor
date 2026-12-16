@@ -1,0 +1,278 @@
+{
+ "target_s": 60,
+ "pauseScale": 0.5,
+ "heardNumbers": {
+  "244": "two hundred forty four",
+  "130": "a hundred thirty"
+ },
+ "structure": "unexpected-fact-cause-implication",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "This blast starts with hot water that can't boil yet. Something is holding it down.",
+   "caption": "This blast starts with hot water that can't boil yet. Something is holding it down.",
+   "stress": [
+    "can't boil yet",
+    "holding it down"
+   ],
+   "direction": "Quick and wide-eyed; land on \"can't boil yet\", then drop close and low for \"holding it down\".",
+   "ideas": 2,
+   "claims": [
+    "F09",
+    "F10"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "rest",
+   "tone": "question",
+   "text": "What could hold down water that hot?",
+   "caption": "What could hold down water that hot?",
+   "stress": [
+    "that hot"
+   ],
+   "direction": "A real question: slow, lift on \"that hot\", let it hang.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Look under this geyser. There's a narrow pipe, full of water.",
+   "caption": "Look under this geyser. There's a narrow pipe, full of water.",
+   "stress": [
+    "narrow pipe"
+   ],
+   "direction": "Two beats, like lifting a lid; small voice on \"narrow\".",
+   "ideas": 1,
+   "claims": [
+    "F03"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Far below, hot rocks heat the water.",
+   "caption": "Far below, hot rocks heat the water.",
+   "stress": [
+    "hot rocks"
+   ],
+   "direction": "Low and steady, warm on \"hot rocks\".",
+   "ideas": 1,
+   "claims": [
+    "F01"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "But the water above is heavy. It squashes bubbles, like books on a balloon.",
+   "caption": "But the water above is heavy. It squashes bubbles, like books on a balloon.",
+   "stress": [
+    "heavy",
+    "books on a balloon"
+   ],
+   "direction": "Lean on \"heavy\"; a small smile on \"books on a balloon\".",
+   "ideas": 1,
+   "claims": [
+    "F09"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The deep water gets hotter than boiling, but doesn't boil yet.",
+   "caption": "The deep water gets hotter than boiling, but doesn't boil yet.",
+   "stress": [
+    "hotter than boiling"
+   ],
+   "direction": "Climb through \"hotter than boiling\", then flat and stubborn on \"doesn't boil yet\".",
+   "ideas": 1,
+   "claims": [
+    "F10"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "7",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "Inside Old Faithful, it can hit two hundred forty-four degrees.",
+   "caption": "Inside Old Faithful, it can hit 244 degrees.",
+   "stress": [
+    "two hundred forty-four"
+   ],
+   "direction": "Slow down for the number and give each part its own weight.",
+   "ideas": 1,
+   "claims": [
+    "F11"
+   ],
+   "card": "244°F"
+  },
+  {
+   "id": "8",
+   "role": "rest",
+   "tone": "question",
+   "text": "So what sets it off?",
+   "caption": "So what sets it off?",
+   "stress": [
+    "sets it off"
+   ],
+   "direction": "Hushed and quick, then hold the silence.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A few bubbles rise, and push some water out.",
+   "caption": "A few bubbles rise, and push some water out.",
+   "stress": [
+    "push some water out"
+   ],
+   "direction": "Light and playful; a shove on \"push some water out\".",
+   "ideas": 1,
+   "claims": [
+    "F13"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "10",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Now there's less weight pressing down.",
+   "caption": "Now there's less weight pressing down.",
+   "stress": [
+    "less weight"
+   ],
+   "direction": "Let go, like setting down a heavy bag.",
+   "ideas": 1,
+   "claims": [
+    "F14"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "So some hot water turns to steam, deeper and deeper.",
+   "caption": "So some hot water turns to steam, deeper and deeper.",
+   "stress": [
+    "steam",
+    "deeper and deeper"
+   ],
+   "direction": "Snap \"turns\", then step down and down on \"deeper and deeper\".",
+   "ideas": 2,
+   "claims": [
+    "F16",
+    "F17"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "12",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Steam needs hundreds of times more room. So up goes the water!",
+   "caption": "Steam needs hundreds of times more room. So up goes the water!",
+   "stress": [
+    "hundreds of times",
+    "up"
+   ],
+   "direction": "Swell through \"hundreds of times\"; a tiny stop, then launch \"up\".",
+   "ideas": 2,
+   "claims": [
+    "F18",
+    "F17"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "13",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "Old Faithful shoots up about a hundred thirty feet.",
+   "caption": "Old Faithful shoots up about 130 feet.",
+   "stress": [
+    "hundred thirty feet"
+   ],
+   "direction": "Proud, head back, looking up at it.",
+   "ideas": 1,
+   "claims": [
+    "F21"
+   ],
+   "card": "130 FEET"
+  },
+  {
+   "id": "14",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Soon it runs low on water or heat, and stops.",
+   "caption": "Soon it runs low on water or heat, and stops.",
+   "stress": [
+    "and stops"
+   ],
+   "direction": "Let the energy drain out; full stop on \"stops\".",
+   "ideas": 1,
+   "claims": [
+    "F27"
+   ]
+  },
+  {
+   "id": "15",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Then the pipe refills, and heats up again.",
+   "caption": "Then the pipe refills, and heats up again.",
+   "stress": [
+    "heats up again"
+   ],
+   "direction": "Calm, a slow breath in, a hint of trouble on \"again\".",
+   "ideas": 1,
+   "claims": [
+    "F28"
+   ]
+  },
+  {
+   "id": "16",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "A geyser is water, held down by water. Until a little spills out.",
+   "caption": "A geyser is water, held down by water. Until a little spills out.",
+   "stress": [
+    "held down by water",
+    "a little spills out"
+   ],
+   "direction": "Slow and certain; stop; then quiet and sly on \"Until a little spills out\".",
+   "ideas": 1,
+   "claims": [
+    "F09",
+    "F14"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "16"
+  },
+  {
+   "kind": "mid",
+   "opens": "8",
+   "closes": "12",
+   "question": "What sets it off?"
+  }
+ ]
+}

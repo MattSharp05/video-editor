@@ -1,0 +1,322 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-roar-1",
+   "gain": -13,
+   "note": "the column roars",
+   "bed": true
+  },
+  {
+   "t": 1.667,
+   "src": "underwater-deep.flac",
+   "gain": -20,
+   "note": "inside the pipe",
+   "bed": true
+  },
+  {
+   "t": 1.767,
+   "src": "synth-rumble-1",
+   "gain": -15,
+   "note": "held-in strain",
+   "bed": true
+  },
+  {
+   "t": 5.647,
+   "src": "synth-thud-2",
+   "gain": -10,
+   "note": "a guess lands on the vent"
+  },
+  {
+   "t": 6.287,
+   "src": "synth-blow-2",
+   "gain": -9,
+   "note": "blown off"
+  },
+  {
+   "t": 6.287,
+   "src": "synth-steam-22",
+   "gain": -20,
+   "note": "puff"
+  },
+  {
+   "t": 6.517,
+   "src": "synth-thud-3",
+   "gain": -7,
+   "note": "a guess lands on the vent"
+  },
+  {
+   "t": 7.147,
+   "src": "synth-blow-3",
+   "gain": -9,
+   "note": "blown off"
+  },
+  {
+   "t": 7.147,
+   "src": "synth-steam-23",
+   "gain": -20,
+   "note": "puff"
+  },
+  {
+   "t": 8.515,
+   "src": "ship-creak.flac",
+   "gain": -18,
+   "note": "the block slides open",
+   "word": "under"
+  },
+  {
+   "t": 10.405,
+   "src": "whoosh-deep.flac",
+   "gain": -20,
+   "note": "dive down the pipe",
+   "word": "narrow"
+  },
+  {
+   "t": 13.7,
+   "src": "synth-heat",
+   "gain": -10,
+   "note": "the rock glows",
+   "word": "rocks"
+  },
+  {
+   "t": 15.42,
+   "src": "synth-thud-30",
+   "gain": -8.0,
+   "note": "a block of water lands"
+  },
+  {
+   "t": 15.82,
+   "src": "synth-thud-31",
+   "gain": -7.4,
+   "note": "a block of water lands"
+  },
+  {
+   "t": 16.22,
+   "src": "synth-thud-32",
+   "gain": -6.8,
+   "note": "a block of water lands"
+  },
+  {
+   "t": 16.805,
+   "src": "synth-thud-33",
+   "gain": -6.2,
+   "note": "a block of water lands",
+   "word": "heavy"
+  },
+  {
+   "t": 17.835,
+   "src": "synth-thud-40",
+   "gain": -9,
+   "note": "a book lands on the balloon"
+  },
+  {
+   "t": 18.765,
+   "src": "synth-thud-41",
+   "gain": -9,
+   "note": "a book lands on the balloon"
+  },
+  {
+   "t": 19.525,
+   "src": "synth-thud-42",
+   "gain": -9,
+   "note": "a book lands on the balloon"
+  },
+  {
+   "t": 20.467,
+   "src": "synth-strain-2",
+   "gain": -14,
+   "note": "heat climbs",
+   "bed": true
+  },
+  {
+   "t": 22.405,
+   "src": "glass-ting.flac",
+   "gain": -22,
+   "note": "past the mark",
+   "word": "boiling"
+  },
+  {
+   "t": 23.645,
+   "src": "synth-thud-50",
+   "gain": -9,
+   "note": "the bubble is squashed flat",
+   "word": "boil",
+   "after": 23.675
+  },
+  {
+   "t": 25.083,
+   "src": "water-plunge.flac",
+   "gain": -21,
+   "note": "the probe drops in"
+  },
+  {
+   "t": 27.28,
+   "src": "synth-low-hit",
+   "gain": -10,
+   "note": "the number lands",
+   "word": "degrees"
+  },
+  {
+   "t": 29.715,
+   "src": "pop-soft.flac",
+   "gain": -14,
+   "note": "one bubble pops",
+   "word": "off"
+  },
+  {
+   "t": 30.367,
+   "src": "synth-bubbles x16",
+   "gain": -20,
+   "note": "bubbles climb",
+   "bed": true
+  },
+  {
+   "t": 32.42,
+   "src": "bubbles-burst.flac",
+   "gain": -14,
+   "note": "water slops over",
+   "word": "push"
+  },
+  {
+   "t": 32.47,
+   "src": "synth-steam-24",
+   "gain": -18,
+   "note": "first splash",
+   "word": "push"
+  },
+  {
+   "t": 34.52,
+   "src": "synth-thud-60",
+   "gain": -12,
+   "note": "a book slides off",
+   "word": "less"
+  },
+  {
+   "t": 34.62,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "the balloon swells",
+   "word": "less"
+  },
+  {
+   "t": 35.19,
+   "src": "synth-thud-61",
+   "gain": -14,
+   "note": "another slides off"
+  },
+  {
+   "t": 37.067,
+   "src": "synth-bubbles x46",
+   "gain": -19,
+   "note": "boiling spreads",
+   "bed": true
+  },
+  {
+   "t": 37.35,
+   "src": "synth-boil",
+   "gain": -15,
+   "note": "the boil grows",
+   "bed": true
+  },
+  {
+   "t": 40.675,
+   "src": "synth-steam-25",
+   "gain": -17,
+   "note": "the drop flashes",
+   "word": "needs"
+  },
+  {
+   "t": 40.975,
+   "src": "synth-lid",
+   "gain": -8,
+   "note": "the lid bursts off",
+   "word": "hundreds"
+  },
+  {
+   "t": 41.005,
+   "src": "synth-steam-26",
+   "gain": -17,
+   "note": "the cloud swells",
+   "word": "hundreds"
+  },
+  {
+   "t": 42.765,
+   "src": "synth-rumble-3",
+   "gain": -10,
+   "note": "it comes",
+   "bed": true
+  },
+  {
+   "t": 43.235,
+   "src": "impact-deep.flac",
+   "gain": -9,
+   "note": "the launch",
+   "word": "up"
+  },
+  {
+   "t": 43.245,
+   "src": "synth-roar-30",
+   "gain": -15,
+   "note": "the column roars",
+   "bed": true
+  },
+  {
+   "t": 47.085,
+   "src": "synth-thud-70",
+   "gain": -11,
+   "note": "the pole tops out",
+   "word": "feet"
+  },
+  {
+   "t": 48.133,
+   "src": "synth-roar-34",
+   "gain": -18,
+   "note": "it dies away",
+   "bed": true
+  },
+  {
+   "t": 52.067,
+   "src": "bubbles-burst.flac",
+   "gain": -22,
+   "note": "water trickles in"
+  },
+  {
+   "t": 53.855,
+   "src": "synth-heat-2",
+   "gain": -11,
+   "note": "the rock glows again",
+   "word": "heats"
+  },
+  {
+   "t": 57.45,
+   "src": "synth-thud-80",
+   "gain": -9,
+   "note": "the weight lands",
+   "word": "down",
+   "after": 57.4
+  },
+  {
+   "t": 59.52,
+   "src": "bubbles-burst.flac",
+   "gain": -15,
+   "note": "a little spills",
+   "word": "little"
+  },
+  {
+   "t": 60.39,
+   "src": "impact-deep.flac",
+   "gain": -10,
+   "note": "it goes",
+   "word": "out",
+   "after": 60.34
+  },
+  {
+   "t": 60.41,
+   "src": "synth-roar-40",
+   "gain": -13,
+   "note": "and back to the blast",
+   "bed": true
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

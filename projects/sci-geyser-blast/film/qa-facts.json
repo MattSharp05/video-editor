@@ -1,0 +1,394 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  1.667,
+  3.767,
+  5.367,
+  8.267,
+  10.167,
+  12.467,
+  15.2,
+  17.5,
+  20.467,
+  23.167,
+  24.533,
+  26.2,
+  28.5,
+  30.367,
+  32.0,
+  33.767,
+  34.8,
+  36.167,
+  38.967,
+  40.0,
+  43.067,
+  44.533,
+  46.333,
+  48.033,
+  50.667,
+  51.967,
+  53.533,
+  55.233,
+  57.1,
+  58.733
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.08,
+   "text": "This blast starts"
+  },
+  {
+   "in": 1.08,
+   "out": 2.06,
+   "text": "with hot water"
+  },
+  {
+   "in": 2.06,
+   "out": 3.0,
+   "text": "that can't boil"
+  },
+  {
+   "in": 3.0,
+   "out": 3.77,
+   "text": "yet"
+  },
+  {
+   "in": 3.82,
+   "out": 4.32,
+   "text": "Something is"
+  },
+  {
+   "in": 4.32,
+   "out": 5.42,
+   "text": "holding it down"
+  },
+  {
+   "in": 5.42,
+   "out": 6.36,
+   "text": "What could hold"
+  },
+  {
+   "in": 6.36,
+   "out": 7.64,
+   "text": "down water that"
+  },
+  {
+   "in": 7.64,
+   "out": 8.325,
+   "text": "hot?"
+  },
+  {
+   "in": 8.325,
+   "out": 9.225,
+   "text": "Look under this"
+  },
+  {
+   "in": 9.225,
+   "out": 10.205,
+   "text": "geyser"
+  },
+  {
+   "in": 10.205,
+   "out": 10.945,
+   "text": "There's a narrow"
+  },
+  {
+   "in": 10.945,
+   "out": 11.445,
+   "text": "pipe"
+  },
+  {
+   "in": 11.445,
+   "out": 12.51,
+   "text": "full of water"
+  },
+  {
+   "in": 12.51,
+   "out": 13.78,
+   "text": "Far below"
+  },
+  {
+   "in": 13.93,
+   "out": 14.55,
+   "text": "hot rocks heat"
+  },
+  {
+   "in": 14.55,
+   "out": 15.265,
+   "text": "the water"
+  },
+  {
+   "in": 15.265,
+   "out": 16.045,
+   "text": "But the water"
+  },
+  {
+   "in": 16.045,
+   "out": 17.415,
+   "text": "above is heavy"
+  },
+  {
+   "in": 17.545,
+   "out": 18.185,
+   "text": "It squashes"
+  },
+  {
+   "in": 18.185,
+   "out": 18.765,
+   "text": "bubbles"
+  },
+  {
+   "in": 18.765,
+   "out": 19.745,
+   "text": "like books on"
+  },
+  {
+   "in": 19.745,
+   "out": 20.505,
+   "text": "a balloon"
+  },
+  {
+   "in": 20.505,
+   "out": 21.365,
+   "text": "The deep water"
+  },
+  {
+   "in": 21.365,
+   "out": 22.065,
+   "text": "gets hotter"
+  },
+  {
+   "in": 22.065,
+   "out": 23.175,
+   "text": "than boiling"
+  },
+  {
+   "in": 23.205,
+   "out": 23.725,
+   "text": "but doesn't"
+  },
+  {
+   "in": 23.725,
+   "out": 24.58,
+   "text": "boil yet"
+  },
+  {
+   "in": 24.58,
+   "out": 25.44,
+   "text": "Inside Old"
+  },
+  {
+   "in": 25.44,
+   "out": 26.26,
+   "text": "Faithful"
+  },
+  {
+   "in": 26.26,
+   "out": 26.609,
+   "text": "it can hit"
+  },
+  {
+   "in": 26.609,
+   "out": 28.545,
+   "text": "244 degrees"
+  },
+  {
+   "in": 28.545,
+   "out": 29.485,
+   "text": "So what sets"
+  },
+  {
+   "in": 29.485,
+   "out": 30.41,
+   "text": "it off?"
+  },
+  {
+   "in": 30.41,
+   "out": 31.29,
+   "text": "A few bubbles"
+  },
+  {
+   "in": 31.29,
+   "out": 32.05,
+   "text": "rise"
+  },
+  {
+   "in": 32.05,
+   "out": 33.03,
+   "text": "and push some"
+  },
+  {
+   "in": 33.03,
+   "out": 33.83,
+   "text": "water out"
+  },
+  {
+   "in": 33.83,
+   "out": 34.57,
+   "text": "Now there's"
+  },
+  {
+   "in": 34.57,
+   "out": 35.21,
+   "text": "less weight"
+  },
+  {
+   "in": 35.21,
+   "out": 36.23,
+   "text": "pressing down"
+  },
+  {
+   "in": 36.23,
+   "out": 37.07,
+   "text": "So some hot"
+  },
+  {
+   "in": 37.07,
+   "out": 37.71,
+   "text": "water turns"
+  },
+  {
+   "in": 37.71,
+   "out": 38.92,
+   "text": "to steam"
+  },
+  {
+   "in": 39.03,
+   "out": 39.51,
+   "text": "deeper and"
+  },
+  {
+   "in": 39.51,
+   "out": 40.065,
+   "text": "deeper"
+  },
+  {
+   "in": 40.065,
+   "out": 41.005,
+   "text": "Steam needs"
+  },
+  {
+   "in": 41.005,
+   "out": 41.965,
+   "text": "hundreds of times"
+  },
+  {
+   "in": 41.965,
+   "out": 43.095,
+   "text": "more room"
+  },
+  {
+   "in": 43.105,
+   "out": 43.765,
+   "text": "So up goes"
+  },
+  {
+   "in": 43.765,
+   "out": 44.575,
+   "text": "the water!"
+  },
+  {
+   "in": 44.575,
+   "out": 45.355,
+   "text": "Old Faithful"
+  },
+  {
+   "in": 45.355,
+   "out": 46.625,
+   "text": "shoots up about"
+  },
+  {
+   "in": 46.625,
+   "out": 48.095,
+   "text": "130 feet"
+  },
+  {
+   "in": 48.095,
+   "out": 49.075,
+   "text": "Soon it runs"
+  },
+  {
+   "in": 49.075,
+   "out": 50.035,
+   "text": "low on water"
+  },
+  {
+   "in": 50.035,
+   "out": 50.715,
+   "text": "or heat"
+  },
+  {
+   "in": 50.715,
+   "out": 52.015,
+   "text": "and stops"
+  },
+  {
+   "in": 52.015,
+   "out": 52.815,
+   "text": "Then the pipe"
+  },
+  {
+   "in": 52.815,
+   "out": 53.575,
+   "text": "refills"
+  },
+  {
+   "in": 53.575,
+   "out": 54.495,
+   "text": "and heats up"
+  },
+  {
+   "in": 54.495,
+   "out": 55.22,
+   "text": "again"
+  },
+  {
+   "in": 55.29,
+   "out": 56.57,
+   "text": "A geyser is"
+  },
+  {
+   "in": 56.57,
+   "out": 57.15,
+   "text": "water"
+  },
+  {
+   "in": 57.15,
+   "out": 58.27,
+   "text": "held down by"
+  },
+  {
+   "in": 58.27,
+   "out": 58.79,
+   "text": "water"
+  },
+  {
+   "in": 58.79,
+   "out": 59.99,
+   "text": "Until a little"
+  },
+  {
+   "in": 59.99,
+   "out": 61.19,
+   "text": "spills out"
+  }
+ ],
+ "numbers": [
+  {
+   "text": "244\u00b0F",
+   "in": 26.44,
+   "next": 28.5,
+   "key": true
+  }
+ ],
+ "labels": [
+  {
+   "text": "130 FEET",
+   "in": 46.709,
+   "next": 48.033
+  }
+ ],
+ "keyed": []
+}

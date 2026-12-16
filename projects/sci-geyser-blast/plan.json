@@ -1,0 +1,274 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain why deep geyser water gets hotter than boiling without boiling, and why losing a little water sets it off.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "hot rock heats the water deep in the pipe",
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the weight of the water above stops the deep water boiling, so it gets hotter than boiling",
+   "claims": [
+    "F09",
+    "F10"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "bubbles lift a little water out of the top",
+   "claims": [
+    "F13"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "less water above means less pressure below",
+   "claims": [
+    "F14"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the hot water flashes to steam, and the boiling spreads down",
+   "claims": [
+    "F16",
+    "F17"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "steam swells and throws the rest of the water out",
+   "claims": [
+    "F18",
+    "F17"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F02",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F05",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F06",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F07",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F08",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F18",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F23",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F24",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F25",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F26",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F29",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F34",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F35",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "books on a balloon",
+   "card": [
+    {
+     "part": "a balloon trying to swell",
+     "real": "a steam bubble trying to grow in the deep water",
+     "maps": true
+    },
+    {
+     "part": "the stack of books pressing on it",
+     "real": "the weight of the water above",
+     "maps": true
+    },
+    {
+     "part": "take some books away and the balloon swells",
+     "real": "some water spills out and the deep water can turn to steam",
+     "maps": true
+    },
+    {
+     "part": "air is blown into a balloon from outside",
+     "real": "the steam is made from the hot water itself",
+     "maps": false,
+     "breaks": "nothing is pumped into a geyser; heat turns its own water to steam"
+    }
+   ],
+   "decision": "narration",
+   "why": "our own comparison (no source uses it); every step matches F09 and F14, and it also shows the trigger"
+  }
+ ],
+ "post_caption": [
+  "F06",
+  "F08",
+  "F20",
+  "F23",
+  "F30",
+  "F35"
+ ],
+ "check_question": "Why does spilling a little water set off the whole geyser?"
+}
