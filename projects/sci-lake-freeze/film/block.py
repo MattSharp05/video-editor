@@ -50,8 +50,8 @@ class Block:
     """b = Block(S, cols=fn(t) -> (bottom, middle, top), ice=fn(t) -> thickness, snow=True). Parent everything to b.root."""
 
     def __init__(self, S, cols=None, ice=None, season="winter", x0=0.0, name="", pines=True, water=True, fogk=.62, stones_=True, weeds=True,
-                 icy=None, dep=DEP, bot=BOT, closed=False, lip=True, icex=None):
-        self.S, self.name, self.icex = S, name, icex
+                 icy=None, dep=DEP, bot=BOT, closed=False, lip=True, icex=None, facek=.22):
+        self.S, self.name, self.icex, self.facek = S, name, icex, facek
         self.g = lambda x, y: bowl(x, y, dep=dep)
         self.root = B.empty("Block" + name)
         self.obs = []
@@ -64,7 +64,7 @@ class Block:
         # ground above the waterline is snow (or autumn grass), below it is lake bed
         m, n = new_mat("Top" + name)
         geo = n("ShaderNodeNewGeometry")
-        z = n("ShaderNodeSeparateXYZ", {0: geo.outputs["Position"]}).outputs["Z"]
+        z = n("ShaderNodeSeparateXYZ", {0: n("ShaderNodeTexCoord").outputs["Object"]}).outputs["Z"]
         nz = n("ShaderNodeTexNoise", {"Vector": geo.outputs["Position"], "Scale": 14, "Detail": 6}).outputs["Fac"]
         sand = n.mixc(n.remap(nz, .35, .65), (.36, .32, .24), (.22, .20, .16))
         land = n.mixc(n.remap(nz, .35, .65), (.86, .92, 1), (.80, .88, 1)) if season == "winter" else n.mixc(n.remap(nz, .35, .65), (.36, .20, .03), (.20, .20, .03))
@@ -156,7 +156,7 @@ class Block:
         z = n("ShaderNodeSeparateXYZ", {0: geo.outputs["Position"]}).outputs["Z"]
         col = self.temp_color(n, z)
         em = n("ShaderNodeEmission", {"Color": col, "Strength": 1.0})
-        a = n("ShaderNodeMixShader", {0: .22, 1: n("ShaderNodeBsdfTransparent").outputs[0], 2: em.outputs[0]})
+        a = n("ShaderNodeMixShader", {0: self.facek, 1: n("ShaderNodeBsdfTransparent").outputs[0], 2: em.outputs[0]})
         gl = n("ShaderNodeBsdfGlossy", {"Roughness": .10, "Color": (1, 1, 1, 1)})
         out = n("ShaderNodeMixShader", {0: .045, 1: a.outputs[0], 2: gl.outputs[0]})
         lp = n("ShaderNodeLightPath")

@@ -209,7 +209,7 @@ def seesaw(S, tilt, loc=(0, 0, 0), arm=1.9):
         return Vector(loc) + Vector((side * arm * cos(a), 0, -side * arm * sin(a) + .22))
     for sd in (-1, 1):
         c = lathe(f"Cup{sd}", [(0, 0), (.52, .02), (.66, .14), (.70, .24), (.64, .22), (.50, .08), (0, .05)], white, 64)
-        st = B.prim("cylinder", f"CupS{sd}", steel, (0, 0, -.09), vertices=24, radius=.05, depth=.2)
+        st = B.prim("cylinder", f"CupS{sd}", steel, (0, 0, -.11), vertices=24, radius=.06, depth=.28)
         st.parent = c
         B.track(c, "location", lambda t, sd=sd: cup(sd, t), S)
     return cup

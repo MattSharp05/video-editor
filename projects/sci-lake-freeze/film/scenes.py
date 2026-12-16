@@ -301,7 +301,7 @@ def s11(S):
     cup = saw_cups(S, tl)
     drop(S, "W", jelly("JW", AMB), lambda t: cup(-1, t) + UP, .46)
     drop(S, "H", jelly("JH", BLUE), lambda t: cup(1, t) + UP + Vector((0, 0, 4.6 * max(0, h - t) ** 1.6)), .46, squash=lambda t: .16 * math.exp(-5 * k(t)) * cos(16 * k(t)) * (t >= h) - .08 * (t < h))
-    dolly(S, ((.5, -9.6, 1.5), (0, 0, .75)), ((.15, -8.2, .9), (0, 0, .45)), 50)
+    dolly(S, ((.5, -9.6, 1.5), (0, 0, .75)), ((.15, -8.9, .9), (0, 0, .45)), 50)
 
 
 @B.shot("s12", "cycles", 16)
@@ -324,7 +324,7 @@ def s13(S):
     drop(S, "H", jelly("JH", BLUE), lambda t: cup(1, t) + UP, .46)
     drop(S, "P", jelly("JP", lambda t: B.lerp(BLUE, PALE, SM(t, c - .1, c + .6)), .35, S), lambda t: cup(-1, t) + UP, .46)
     e = wind(S, .55, 1.5, (-1.2, 3.2), 6, 1.2, gate=lambda i, t: SM(t, c - .35, c) * (1 - SM(t, l - .5, l)), y=(-.8, -.2))
-    dolly(S, ((-.5, -8.6, .9), (0, 0, .5)), ((-.25, -7.4, .65), (0, 0, .45)), 50)
+    dolly(S, ((-.5, -8.6, .9), (0, 0, .5)), ((-.2, -8.3, .65), (0, 0, .45)), 50)
 
 
 @B.shot("s14", "cycles", 16)
@@ -381,7 +381,7 @@ def mol_scene(S, snap, wiggle=1.0, frame=True, swell=lambda t: 1.0):
     P = honeycomb(COLS, ROWS, D)
     w = max(x for x, _ in P) - min(x for x, _ in P) + D * .87
     h = max(z for _, z in P) - min(z for _, z in P) + D * .75
-    k = 1 / 1.17                                                   # old size: the same count in less room
+    k = 1 / 1.22                                                   # old size: the same count in less room
     Q = packed(len(P), math.sqrt(w * h * k * k / len(P) / .87), 4, w * k)
     left = list(range(len(Q)))
     pair = [None] * len(P)
@@ -433,7 +433,7 @@ def s16(S):
     p, a = S.cue("pushes"), S.cue("apart")
     P = honeycomb(COLS, ROWS, D)
     mol_scene(S, lambda i, t: max(0, pop(t, a - .75 + .16 * math.hypot(*P[i]), .45)))
-    dolly(S, ((-.9, -12.2, .8), (0, 0, -.45)), ((.3, -15.6, .3), (0, 0, -.75)), 50, p, a + .2)
+    dolly(S, ((-1.3, -15.6, 1.1), (0, 0, -.75)), ((.5, -14.9, .2), (0, 0, -.75)), 50)
 
 
 # ================= glasses =================
@@ -501,13 +501,13 @@ NIGHT = dict(back=(.018, .07, .17), world=((.008, .02, .05), (.02, .05, .14)), f
 def s21(S):
     """Night. Heat streams off open water; the ice slides over it like a lid and the stream thins."""
     l = S.cue("lid")
-    stage(S, **NIGHT)
+    stage(S, p=.17, **NIGHT)
     sl = lambda t: B.out(t, l - .65, l + .02, 2)
     b = Block(S, WIN, lambda t: .30, icex=lambda t: (0, 7.5 * (1 - sl(t)) - .012, .25 * (1 - sl(t))))
     B.visible(b.ice, lambda t: sl(t) > .01, S)
     top_water(S)
     lake_fish(S)
-    wisps(S, 18, (-1.7, 1.7), (.1, 1.0), .02, 2.7, 2, .9, .065, strength=1.9, gate=lambda i, t: 1 - (1 if i % 4 else .55) * SM(t, l - .45, l + .15))
+    wisps(S, 18, (-1.7, 1.7), (.05, .7), .0, 1.9, 2, .9, .065, strength=2.2, gate=lambda i, t: 1 - (1 if i % 4 else .55) * SM(t, l - .45, l + .15))
     b.soak(skip=("IceLid",))
     dolly(S, ((-1.2, -14.0, 3.2), (0, .5, -.35)), ((-.5, -12.2, 2.3), (0, .5, -.45)), 50)
 
@@ -515,9 +515,10 @@ def s21(S):
 @B.shot("s22", "cycles", 16)
 def s22(S):
     """Close on the edge: thick heat below, a few thin threads get through."""
-    stage(S, **NIGHT)
+    stage(S, p=.20, **NIGHT)
     b = Block(S, WIN, lambda t: .42, stones_=False)
-    wisps(S, 16, (-1.25, 1.25), (-.10, -.05), -2.1, -.47, 5, .8, .040, strength=1.9, spread=.07, bend=.5)
+    for k in range(4):                                              # pairs that part to either side under the ice
+        wisps(S, 2, (-1.0 + .66 * k, -.96 + .66 * k), (-.10, -.05), -2.1, -.47, 50 + k, .8, .045, strength=2.0, spread=.04, bend=.30)
     wisps(S, 6, (-1.0, 1.0), (-.10, -.05), -.45, 1.0, 9, .6, .022, strength=1.7, spread=.05)
     b.soak(skip=("IceLid",))
     dolly(S, ((.9, -4.9, .25), (.05, .2, -.45)), ((.1, -4.5, -.05), (0, .2, -.50)), 50)
@@ -603,11 +604,12 @@ def s26(S):
 def pair(S, push, deep=True):
     stage(S, (0, 0, .5), 11, .36, ground=None)
     g = lambda t: push(t)
-    sh = Block(S, WIN, g, name="Sh", dep=.85, bot=-2.0, weeds=False, stones_=False)
+    icy = ice_mat("IceLidP", rough=.2, cracks=1.0, cloud=.9, scale=1.6, glow=.28, base=.55)
+    sh = Block(S, COLD, g, icy=icy, name="Sh", facek=.72, dep=.85, bot=-2.0, weeds=False, stones_=False)
     sh.root.location.z = 3.75
     if not deep:
         return sh, None
-    dp = Block(S, WIN, g, name="Dp", pines=False)
+    dp = Block(S, COLD, g, icy=icy, name="Dp", pines=False)
     lake_fish(S)
     dp.soak(skip=("IceLid",))
     return sh, dp
@@ -625,7 +627,7 @@ def s28(S):
     """In the shallow one the ice reaches the mud."""
     f = S.cue("solid", default=1.2)
     pair(S, lambda t: .50 + .50 * SM(t, .05, f + .25), False)
-    dolly(S, ((.8, -13.4, 4.9), (0, .4, 3.15)), ((.2, -10.8, 4.2), (0, .4, 3.05)), 50)
+    dolly(S, ((.8, -13.4, 4.9), (0, .4, 3.15)), ((.2, -9.7, 4.2), (0, .4, 3.10)), 50)
 
 
 @B.shot("s29", "cycles", 16)

@@ -68,14 +68,14 @@
     "sinks"
    ],
    "direction": "Easy and steady; let the voice sink with the last word.",
-   "speed": 0.862,
+   "speed": 0.918,
    "pauseBeforeS": 0.0,
    "pauseAfterS": 0.17,
    "wpm": 167,
    "seconds": 5.02,
    "start": 11.755,
-   "heard": "In fall, cold air chills the top water. That water gets heavier in sinks.",
-   "wordsOk": false
+   "heard": "In fall, cold air chills the top water that water gets heavier and sinks.",
+   "wordsOk": true
   },
   {
    "id": "5",

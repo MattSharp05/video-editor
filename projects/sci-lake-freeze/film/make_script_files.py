@@ -23,7 +23,7 @@ def l(id, role, text, stress, direction, ideas, claims=(), link=None, caption=No
 l(1, 'hook', "This lake is frozen. But under the ice, the fish are still alive.", ["still alive"], "Flat and cold on \"frozen\", a stop, then warm and surprised on \"still alive\".", 2, ['F16', 'F09'])
 l(2, 'rest', "Why doesn't all the water freeze?", ["all"], "A real question: lean on \"all\", lift at the end, let it hang.", 0)
 l(3, 'parts', "Slice it open. Ice on top, water below, and fish down deep.", ["Ice", "water", "fish"], "Crisp on \"slice\", then point at each thing in turn, stepping down.", 1, ['F16'])
-l(4, 'mechanism', "In fall, cold air chills the top water. That water gets heavier, and sinks.", ["heavier", "sinks"], "Easy and steady; let the voice sink with the last word.", 2, ['F03'], 'L1')
+l(4, 'mechanism', "In fall, cold air chills the top water. That water gets heavier, and sinks.", ["heavier", "sinks"], "Easy and steady; let the voice sink with the last word.", 2, ['F03'], 'L1', say="In fall, cold air chills the top water. That water gets heavier. And, sinks.")
 l(5, 'rest', "But then water does something odd.", ["odd"], "Slow down, lower, like spotting something strange; hang on \"odd\".", 0)
 l(6, 'mechanism', "At about thirty-nine degrees, it's as heavy as it gets.", ["as heavy as it gets"], "Plain on the number, then weight on every word of \"as heavy as it gets\".", 1, ['F01'], 'L2', caption="At about 39 degrees, it's as heavy as it gets.")
 l(7, 'mechanism', "Any colder, it gets a little lighter. So the coldest water stays on top, and turns to ice.", ["lighter", "on top"], "Lift on \"lighter\"; then click the logic into place: coldest, on top, ice.", 2, ['F02', 'F04'], 'L3')
