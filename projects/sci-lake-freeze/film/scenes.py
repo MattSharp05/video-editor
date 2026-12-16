@@ -83,6 +83,9 @@ def s01(S):
     B.mesh("SnowTop", vs, fs, sm)
     lip = [(x * .1, -1.63 - .07 * sin(pi * a / 8), .62 + (max(.02, .12 + .5 * snow_fn(x * .1, 3))) * (1 - a / 8) - .10 * (a / 8) * (1 + .4 * sin(x * .9))) for x in range(-90, 91) for a in range(9)]
     B.mesh("SnowEdge", lip, [(i * 9 + a, i * 9 + a + 1, (i + 1) * 9 + a + 1, (i + 1) * 9 + a) for i in range(180) for a in range(8)], sm)
+    sh = B.prim("plane", "Shade", sm, (0, -9.6, .7), size=1)           # the bed in front of the cut edge is under the lake too
+    sh.scale = (40, 16, 1)
+    sh.visible_camera = sh.visible_diffuse = sh.visible_glossy = sh.visible_transmission = False
     for i in range(15):
         r = random.Random(i + 11)
         x, y = r.uniform(-5.5, 5.5), r.uniform(4.5, 13)
@@ -90,7 +93,7 @@ def s01(S):
     B.area("SkyKey", (-5, -5, 6), (0, 1, 1), 700, 3, (1, .85, .68)).visible_glossy = False
     B.area("FishKey", (-3, -6.5, .2), (0, -2, -1.0), 260, 1.5, (1, .80, .52)).visible_glossy = False
     snowfall(S, 170, ((-5, 5), (-2.5, 6), (.8, 6)), wind=(-3.4, 0, -1.5), r=(.014, .034))
-    dolly(S, ((.1, -8.2, .30), (0, 0, .25)), ((.05, -6.6, -.25), (0, 0, -.35)), 42)
+    dolly(S, ((.1, -8.2, .30), (0, 0, -.55)), ((.05, -6.6, -.25), (0, 0, -.85)), 42)
 
 
 def hero(S, spring=False):
@@ -133,7 +136,7 @@ def s03(S):
     B.three_point((0, 0, -.6), 3.4, .6)
     for l in ("Key", "Fill", "Rim"):
         bpy.data.objects[l].visible_glossy = bpy.data.objects[l].visible_transmission = False
-    dolly(S, ((.1, -5.0, .25), (0, 0, .30)), ((.05, -4.3, -.55), (0, 0, -.45)), 45, 0, f + .1)
+    dolly(S, ((.1, -5.0, -.10), (0, 0, -.50)), ((.05, -4.3, -.70), (0, 0, -.88)), 45, 0, f + .1)
 
 
 # ================= the block =================
@@ -433,7 +436,7 @@ def s16(S):
     p, a = S.cue("pushes"), S.cue("apart")
     P = honeycomb(COLS, ROWS, D)
     mol_scene(S, lambda i, t: max(0, pop(t, a - .75 + .16 * math.hypot(*P[i]), .45)))
-    dolly(S, ((-1.3, -15.6, 1.1), (0, 0, -.75)), ((.5, -14.9, .2), (0, 0, -.75)), 50)
+    dolly(S, ((-1.3, -15.6, 1.1), (0, 0, -.75)), ((.5, -16.0, .2), (0, 0, -.75)), 50)
 
 
 # ================= glasses =================
