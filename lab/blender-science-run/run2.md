@@ -11,11 +11,33 @@ Read in this order: this page, `README.md` ("Common to all three" applies in ful
 | Slug | Topic | Blender technique it pushes |
 |---|---|---|
 | `sci-gecko-grip` | How a gecko walks up glass without glue or suction | Scale dive from foot to toe ridges to hairs to their split tips: geometry-nodes hair by the thousand, shallow focus, contact through glass |
-| `sci-flytrap-snap` | How a Venus flytrap knows when to snap: it counts touches | A living surface: leaf lobes that flip from one curve to the other, light passing through the leaf, trigger hairs |
+| `sci-bluetooth-keyboard` | How a Bluetooth keyboard sends a letter through the air to a computer | Hard-surface detail: sculpted keys with a backlight, a dive through the key and switch into the circuit board, the radio signal crossing to the computer |
 | `sci-thunder-boom` | Why lightning makes thunder: the bolt heats air so fast that it blasts outward | Light as the subject: a branching bolt that lights cloud and land, an expanding shock you can see |
 
 The topic line is a starting point, not an approved fact. Research decides what the film may say. If research breaks
 the premise, change the angle and log why.
+
+## Matthew's changes (2026-12-16, 23:10): these win over anything else here or in `README.md`
+
+1. **The flytrap film is dropped.** The keyboard film replaces it.
+2. **Audience: a 12-year-old must be able to follow every script.** This replaces the third-grade aim. Keep short, everyday words and
+   one idea at a time, and explain each science word with a picture the first time, but don't talk down. Before any voice work, a fresh agent
+   that sees only the script retells it as a 12-year-old would and names each line it couldn't follow; fix those lines.
+3. **Really push Blender, on all three films.** Each film needs at least three showpiece shots that go past run 1 in detail,
+   light or camera, named in `brief.md` before the build and judged at full size by a fresh agent. Spend the 3 h render
+   budget on those. Detail must still read at phone size.
+4. **Same voice:** Kokoro `am_michael`, directed line by line.
+5. **Use the skills**, as set out above.
+
+### The keyboard film
+- Look reference: `projects/sci-bluetooth-keyboard/refs/keyboard-look.png`, Matthew's screenshot of someone else's reel. Match its level of finish
+  (sculpted keys, soft bevels, crisp printed letters, close low camera, shallow focus). Don't copy its colours, layout or shots.
+- **Not blue.** Pick another keyboard colour, with a backlight glowing between the keys and through the letters.
+- He asked for: a really detailed keyboard and keys; zooming in; going into the circuit board; the Bluetooth signal crossing to the computer.
+- Follow one key press from finger to letter on screen. Give the signal one colour from the board to the computer, distinct from the backlight.
+- Radio waves can't be seen: make clear that the picture is a stand-in. Research how the keyboard finds the pressed key, what is
+  really sent, and how the computer picks out its own keyboard; don't assume.
+- No real brand names, logos or the Bluetooth logo on the models.
 
 ## Script and hook: the book's pages, in full
 
