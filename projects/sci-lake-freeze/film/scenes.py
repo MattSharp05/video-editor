@@ -63,12 +63,18 @@ def s01(S):
     sky = n.ramp(n.remap(z, 0, .6), [(0, (.80, .66, .56)), (.35, (.42, .60, .80)), (1, (.12, .30, .62))])
     n.link(n.mixc(n.math("GREATER_THAN", z, 0.0), wat, sky), bg.inputs["Color"])
     slab(-1.6, .62, glow=.30, cloud=.7, cracks=.9)
-    hm, hn = new_mat("IceHeart")                                   # a pale blue heart just inside the cut edge
+    hm, hn = new_mat("IceHeart")                                   # the cut face itself, just in front of the glass: refraction there showed a seam and brown smudges
     hm["nofog"] = True
     hz = hn("ShaderNodeSeparateXYZ", {0: hn("ShaderNodeNewGeometry").outputs["Position"]}).outputs["Z"]
-    hn("ShaderNodeOutputMaterial", {"Surface": hn("ShaderNodeEmission", {"Color": hn.ramp(hn.remap(hz, 0, .62), [(0, (.10, .46, .66)), (1, (.50, .80, .94))]), "Strength": .8}).outputs[0]})
-    hp = B.prim("plane", "IceHeart", hm, (0, -1.35, .31), size=1)
-    hp.scale, hp.rotation_euler = (40, .60, 1), (pi / 2, 0, 0)
+    hv = hn("ShaderNodeNewGeometry").outputs["Position"]
+    hnz = hn("ShaderNodeTexNoise", {"Vector": hv, "Scale": 1.6, "Detail": 6, "Roughness": .6})
+    hw = hn("ShaderNodeVectorMath", {0: hv, 1: hn("ShaderNodeVectorMath", {0: hnz.outputs["Color"], "Scale": .5}, op="SCALE").outputs[0]}, op="ADD").outputs[0]
+    hc = hn.remap(hn("ShaderNodeTexVoronoi", {"Vector": hw, "Scale": 1.5}, feature="DISTANCE_TO_EDGE").outputs["Distance"], 0, .022, .75, 0, True)
+    hk = hn.math("MAXIMUM", hc, hn.math("MULTIPLY", hn.remap(hnz.outputs["Fac"], .45, .75, 0, 1, True), .45))
+    hcol = hn.mixc(hk, hn.ramp(hn.remap(hz, 0, .62), [(0, (.10, .46, .66)), (1, (.46, .78, .93))]), (.86, .96, 1))
+    hn("ShaderNodeOutputMaterial", {"Surface": hn("ShaderNodeEmission", {"Color": hcol, "Strength": .8}).outputs[0]})
+    hp = B.prim("plane", "IceHeart", hm, (0, -1.615, .31), size=1)
+    hp.scale, hp.rotation_euler = (40, .64, 1), (pi / 2, 0, 0)
     hp.visible_shadow = hp.visible_diffuse = False
     fish(S, "F1", lambda t: ((-.10 + .16 * t, -2.2, -.92 + .04 * sin(2 * t)), .10, .03), beat=lambda t: 2.0, size=1.25)
     fish(S, "F2", lambda t: ((1.6 - .3 * t, 2.6, -2.1), pi - .2, 0), size=.8, phase=2)
@@ -83,7 +89,7 @@ def s01(S):
     B.mesh("SnowTop", vs, fs, sm)
     lip = [(x * .1, -1.63 - .07 * sin(pi * a / 8), .62 + (max(.02, .12 + .5 * snow_fn(x * .1, 3))) * (1 - a / 8) - .10 * (a / 8) * (1 + .4 * sin(x * .9))) for x in range(-90, 91) for a in range(9)]
     B.mesh("SnowEdge", lip, [(i * 9 + a, i * 9 + a + 1, (i + 1) * 9 + a + 1, (i + 1) * 9 + a) for i in range(180) for a in range(8)], sm)
-    sh = B.prim("plane", "Shade", sm, (0, -9.6, .7), size=1)           # the bed in front of the cut edge is under the lake too
+    sh = B.prim("plane", "Shade", sm, (0, -9.3, .02), size=1)           # the bed in front of the cut edge is under the lake too
     sh.scale = (40, 16, 1)
     sh.visible_camera = sh.visible_diffuse = sh.visible_glossy = sh.visible_transmission = False
     for i in range(15):
@@ -522,7 +528,7 @@ def s22(S):
     b = Block(S, WIN, lambda t: .42, stones_=False)
     for k in range(4):                                              # pairs that part to either side under the ice
         wisps(S, 2, (-1.0 + .66 * k, -.96 + .66 * k), (-.10, -.05), -2.1, -.47, 50 + k, .8, .045, strength=2.0, spread=.04, bend=.30)
-    wisps(S, 6, (-1.0, 1.0), (-.10, -.05), -.45, 1.0, 9, .6, .022, strength=1.7, spread=.05)
+    wisps(S, 5, (-1.0, 1.0), (.10, .30), .10, 1.1, 9, .6, .016, strength=.9, spread=.05)   # the little that gets out starts above the ice
     b.soak(skip=("IceLid",))
     dolly(S, ((.9, -4.9, .25), (.05, .2, -.45)), ((.1, -4.5, -.05), (0, .2, -.50)), 50)
 
