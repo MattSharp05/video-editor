@@ -122,9 +122,13 @@ class Mix:
             x = x[:int(dur * SR)] * env(int(dur * SR), .002, min(.4, dur / 2))[:, None]
         x = filt(x, lo, hi)
         self.put(at - lead, x, gain, pan)
-        c = {"at": round(at - lead, 3), "src": label, "gain": gain, "what": what}
+        c = {"t": round(at - lead, 3), "src": label, "gain": gain, "note": what}
         if word:
             c["word"] = word
+            hits = [x["s"] for x in self.words if re.sub(r"[^a-z']", "", x["w"].lower()) == word.lower()]
+            near = min(hits, key=lambda h: abs(h - at))
+            if near != hits[0]:                 # qa.py: which time the word is said
+                c["after"] = round(near - .05, 3)
         if bed:
             c["bed"] = True
         self.cues.append(c)
@@ -158,6 +162,8 @@ class Mix:
             if abs(i + 14) < .15:
                 break
             g += -14 - i
-        self.cues.sort(key=lambda c: c["at"])
+        os.makedirs(f"{self.p}/film/src", exist_ok=True)       # where qa.py --stage render looks for the words
+        json.dump(self.words, open(f"{self.p}/film/src/words.json", "w"))
+        self.cues.sort(key=lambda c: c["t"])
         json.dump({"cues": self.cues, "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"}, open(f"{self.p}/film/sound/cues.json", "w"), indent=1)
         print(f"mix {i} LUFS, peak {pk} dBTP, {len(self.cues)} cues")

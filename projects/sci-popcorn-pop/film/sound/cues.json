@@ -1,259 +1,262 @@
 {
  "cues": [
   {
-   "at": 0.0,
+   "t": 0.0,
    "src": "synth-sizzle-1",
    "gain": -27,
-   "what": "pan sizzle",
+   "note": "pan sizzle",
    "bed": true
   },
   {
-   "at": 2.6,
+   "t": 2.6,
    "src": "synth-rumble-1",
    "gain": -15,
-   "what": "strain builds",
+   "note": "strain builds",
    "bed": true
   },
   {
-   "at": 4.0,
-   "src": "synth-pop-big",
-   "gain": -5,
-   "what": "the hook pop",
-   "word": "blow"
-  },
-  {
-   "at": 4.02,
+   "t": 4.02,
    "src": "impact-deep.flac",
    "gain": -13,
-   "what": "weight under the pop",
+   "note": "weight under the pop",
    "word": "blow"
   },
   {
-   "at": 6.14,
+   "t": 4.03,
+   "src": "synth-pop-big",
+   "gain": -5,
+   "note": "the hook pop",
+   "word": "blow"
+  },
+  {
+   "t": 6.14,
    "src": "synth-pop-2",
    "gain": -15,
-   "what": "one pops behind",
-   "word": "water"
+   "note": "one pops behind",
+   "word": "water",
+   "after": 6.095
   },
   {
-   "at": 6.985,
+   "t": 6.985,
    "src": "synth-pop-1",
    "gain": -14,
-   "what": "one pops behind",
-   "word": "popcorn"
+   "note": "one pops behind",
+   "word": "popcorn",
+   "after": 6.935
   },
   {
-   "at": 9.4,
+   "t": 9.4,
    "src": "ship-creak.flac",
    "gain": -17,
-   "what": "shell hinges open",
+   "note": "shell hinges open",
    "word": "kernel"
   },
   {
-   "at": 11.5,
+   "t": 11.5,
    "src": "synth-knock-420",
    "gain": -9,
-   "what": "hammer on the shell",
+   "note": "hammer on the shell",
    "word": "hard"
   },
   {
-   "at": 11.92,
+   "t": 11.92,
    "src": "synth-knock-460",
    "gain": -9,
-   "what": "hammer on the shell",
+   "note": "hammer on the shell",
    "word": "tight"
   },
   {
-   "at": 14.84,
+   "t": 14.84,
    "src": "bubbles-burst.flac",
    "gain": -22,
-   "what": "water lights up",
-   "word": "water"
+   "note": "water lights up",
+   "word": "water",
+   "after": 14.87
   },
   {
-   "at": 16.7,
+   "t": 16.7,
    "src": "synth-sizzle-2",
    "gain": -27,
-   "what": "pan sizzle",
+   "note": "pan sizzle",
    "bed": true
   },
   {
-   "at": 17.375,
+   "t": 17.375,
    "src": "synth-gas",
    "gain": -13,
-   "what": "gas catches",
-   "word": "heat"
+   "note": "gas catches"
   },
   {
-   "at": 22.585,
+   "t": 22.585,
    "src": "synth-steam-22",
    "gain": -19,
-   "what": "drop flashes to steam",
+   "note": "drop flashes to steam",
    "word": "turns"
   },
   {
-   "at": 24.285,
+   "t": 24.285,
    "src": "synth-thud-0",
    "gain": -8,
-   "what": "steam hits the wall",
+   "note": "steam hits the wall",
    "word": "pushes"
   },
   {
-   "at": 25.225,
+   "t": 25.225,
    "src": "synth-thud-1",
    "gain": -8,
-   "what": "steam hits the wall",
-   "word": "shell"
+   "note": "steam hits the wall",
+   "word": "shell",
+   "after": 25.175
   },
   {
-   "at": 25.867,
+   "t": 25.867,
    "src": "tile-clicks.flac",
    "gain": -27,
-   "what": "lid rattles",
+   "note": "lid rattles",
    "bed": true
   },
   {
-   "at": 26.47,
+   "t": 26.47,
    "src": "vault-clank.flac",
    "gain": -20,
-   "what": "the lock holds",
+   "note": "the lock holds",
    "word": "holds"
   },
   {
-   "at": 30.745,
+   "t": 30.745,
    "src": "synth-wobble",
    "gain": -13,
-   "what": "jelly wobble",
-   "word": "like"
+   "note": "jelly wobble",
+   "word": "like",
+   "after": 30.695
   },
   {
-   "at": 32.12,
+   "t": 32.12,
    "src": "synth-thud-2",
    "gain": -8,
-   "what": "step up",
-   "word": "heat"
+   "note": "step up",
+   "word": "heat",
+   "after": 32.07
   },
   {
-   "at": 32.76,
+   "t": 32.76,
    "src": "synth-thud-3",
    "gain": -7,
-   "what": "step up",
+   "note": "step up",
    "word": "push"
   },
   {
-   "at": 33.7,
+   "t": 33.7,
    "src": "synth-rumble-2",
    "gain": -10,
-   "what": "strain climbs to the rip",
+   "note": "strain climbs to the rip",
    "bed": true
   },
   {
-   "at": 38.165,
+   "t": 38.165,
    "src": "synth-pop-rip",
    "gain": -4,
-   "what": "the shell rips",
+   "note": "the shell rips",
    "word": "rips"
   },
   {
-   "at": 38.185,
+   "t": 38.185,
    "src": "impact-deep.flac",
    "gain": -12,
-   "what": "weight under the rip",
+   "note": "weight under the rip",
    "word": "rips"
   },
   {
-   "at": 38.265,
+   "t": 38.265,
    "src": "synth-steam-23",
    "gain": -17,
-   "what": "steam jets out",
+   "note": "steam jets out",
    "word": "rips"
   },
   {
-   "at": 40.033,
+   "t": 40.033,
    "src": "bubbles-burst.flac",
    "gain": -18,
-   "what": "bubbles swell"
+   "note": "bubbles swell"
   },
   {
-   "at": 41.6,
+   "t": 41.6,
    "src": "synth-sizzle-3",
    "gain": -27,
-   "what": "pan sizzle",
+   "note": "pan sizzle",
    "bed": true
   },
   {
-   "at": 42.565,
+   "t": 42.565,
    "src": "synth-kick",
    "gain": -7,
-   "what": "leg hits the pan",
+   "note": "leg hits the pan",
    "word": "kicks"
   },
   {
-   "at": 45.275,
+   "t": 45.275,
    "src": "whoosh-deep.flac",
    "gain": -17,
-   "what": "it sails up",
-   "word": "jumps"
+   "note": "it sails up"
   },
   {
-   "at": 46.567,
+   "t": 46.567,
    "src": "synth-steam-24",
    "gain": -19,
-   "what": "steam escapes"
+   "note": "steam escapes"
   },
   {
-   "at": 49.195,
+   "t": 49.195,
    "src": "synth-knock-380",
    "gain": -11,
-   "what": "hammer on firm foam",
+   "note": "hammer on firm foam",
    "word": "firm"
   },
   {
-   "at": 49.595,
+   "t": 49.595,
    "src": "synth-knock-360",
    "gain": -14,
-   "what": "hammer on firm foam"
+   "note": "hammer on firm foam"
   },
   {
-   "at": 49.8,
+   "t": 49.8,
    "src": "synth-sizzle-4",
    "gain": -27,
-   "what": "pan sizzle",
+   "note": "pan sizzle",
    "bed": true
   },
   {
-   "at": 56.615,
+   "t": 56.615,
    "src": "synth-thud-5",
    "gain": -10,
-   "what": "push from inside",
+   "note": "push from inside",
    "word": "trapped"
   },
   {
-   "at": 58.22,
+   "t": 58.22,
    "src": "padlock-close.flac",
    "gain": -19,
-   "what": "the shell shuts"
+   "note": "the shell shuts"
   },
   {
-   "at": 58.4,
+   "t": 58.4,
    "src": "synth-rumble-3",
    "gain": -12,
-   "what": "strain",
+   "note": "strain",
    "bed": true
   },
   {
-   "at": 59.733,
+   "t": 59.733,
    "src": "synth-sizzle-5",
    "gain": -25,
-   "what": "pan sizzle",
+   "note": "pan sizzle",
    "bed": true
   },
   {
-   "at": 60.305,
+   "t": 60.305,
    "src": "synth-popcorn x26",
    "gain": -12,
-   "what": "the whole pan goes",
-   "word": "does",
+   "note": "the whole pan goes",
    "bed": true
   }
  ],

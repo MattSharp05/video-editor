@@ -1,6 +1,6 @@
 # Why popcorn pops (sci-popcorn-pop)
 
-Status: brief (2026-12-16). Film 1 of 3 in the Blender science run; read `lab/blender-science-run/README.md` first
+Status: v1 delivered (2026-12-16). Film 1 of 3 in the Blender science run; read `lab/blender-science-run/README.md` first
 (voice, style, budget, checks, delivery). Made unsupervised: every decision is logged here with its reason.
 
 ## Goal and format
@@ -74,5 +74,71 @@ Voice: Kokoro am_michael (free, local). "Heard right" is a speech-to-text check,
 
 ## Render times (Mac mini, M5 Pro, 16 GPU cores)
 <!--times-->
-
+| Shot | Engine | Samples | Frames rendered | s/frame | Scene build (s) | Minutes |
+|---|---|---|---|---|---|---|
+| s01 | cycles | 32 | 72 | 3.06 | 0.3 | 3.7 |
+| s02 | cycles | 32 | 81 | 3.04 | 0.4 | 4.1 |
+| s03 | cycles | 32 | 106 | 5.17 | 0.6 | 9.1 |
+| s04 | cycles | 32 | 50 | 1.65 | 0.1 | 1.4 |
+| s05 | cycles | 32 | 152 | 1.28 | 0.1 | 3.2 |
+| s06 | cycles | 32 | 58 | 2.05 | 0.5 | 2.0 |
+| s07 | cycles | 32 | 58 | 2.16 | 0.4 | 2.1 |
+| s08 | cycles | 32 | 51 | 2.93 | 0.5 | 2.5 |
+| s09 | cycles | 32 | 62 | 2.41 | 0.4 | 2.5 |
+| s10 | cycles | 32 | 43 | 2.67 | 0.5 | 1.9 |
+| s11 | cycles | 32 | 54 | 5.21 | 0.5 | 4.7 |
+| s12 | cycles | 32 | 62 | 4.04 | 0.7 | 4.2 |
+| s13 | cycles | 32 | 166 | 1.43 | 0.4 | 4.0 |
+| s14 | cycles | 32 | 88 | 1.68 | 0.1 | 2.5 |
+| s15 | cycles | 32 | 67 | 4.07 | 0.7 | 4.6 |
+| s16 | cycles | 32 | 53 | 2.24 | 0.1 | 2.0 |
+| s17 | cycles | 32 | 80 | 1.39 | 0.2 | 1.9 |
+| s18 | cycles | 32 | 54 | 4.23 | 0.4 | 3.8 |
+| s19 | cycles | 32 | 50 | 3.05 | 1.8 | 2.6 |
+| s20 | cycles | 32 | 92 | 3.02 | 0.5 | 4.6 |
+| s21 | cycles | 32 | 57 | 2.33 | 0.5 | 2.2 |
+| s22 | cycles | 32 | 34 | 4.83 | 0.4 | 2.7 |
+| s23 | cycles | 32 | 126 | 1.46 | 0.3 | 3.1 |
+| s24 | cycles | 32 | 70 | 3.01 | 0.3 | 3.5 |
+| s25 | cycles | 32 | 98 | 1.74 | 0.6 | 2.9 |
+| s26 | cycles | 32 | 63 | 2.69 | 0.5 | 2.8 |
+| s27 | cycles | 32 | 67 | 3.41 | 0.5 | 3.8 |
+| s28 | cycles | 32 | 61 | 3.39 | 0.8 | 3.5 |
+| **All** | | | 2075 | 2.65 | | **92** |
 <!--/times-->
+
+Included above: s05, s13 and s23 were rendered twice (fixes after the full-cut mute test). No simulations were
+baked. Test scene at full size, 64 samples: EEVEE about 1.6 s a frame, Cycles about 4.75 s; the first Cycles frame ever
+took 109 s (one-time setup).
+
+## Checks on v1
+**Measured:** 61.77 s, 1080×1920, 30 fps, H.264/AAC, 41 MB; −14.1 LUFS, true peak −1.9 dBTP on the MP4; music 11.8 dB
+under the voice while it speaks; 152 words a minute; every line transcribed back word for word; motion check passed
+(median 26 moving things a second, no still stretches).
+**Never listened to:** Claude can't hear. Please listen for the hook pop (4.0 s), the two shell knocks (11.5 s), the rip
+(38.2 s), the jelly wobble (30.8 s) and the last burst (60.3 s).
+
+| Check | Result |
+|---|---|
+| Fact check | 24 claims researched, 19 approved. I opened Virot 2015, the Hoseney summary, Missouri IPM and Scientific American myself; the Wu & Schwartzberg and Quinn quotes rest on the researcher (their PDFs gave me no text). The "leg" and jump rest on one study (Virot 2015). |
+| Script `qa.py` | No fails; warned on density (4.2 per 10 s) and one 13-word sentence. `check_script.py` leaves 3 flags: no card column (this style has none) and "one" read as a number. |
+| Mute test, draft | Every step recovered. Fixed: a floating, pre-cracked kernel, an unreadable hammer shot, steam crossing the shell, green creases in the jelly, a pale patch on the shell, the temperature covering the kernel, stray light discs. |
+| Mute test, full cut | Nothing marked must fix. Fixed: hammer framing, pot flames, hammer stopping short of the popcorn. |
+| Render `qa.py` | Two fails left, both explained. `sync.captions`: "The shell holds" and "more push" are matched to an earlier "the shell" and "more"; captions start on their own word by construction. `render.flicker`: 36 steps away from cuts, none reverses direction, all inside moving shots (bubbles growing, steam, the kernel closing). Warnings: five cuts fall mid-sentence, at a comma or phrase change. |
+
+**Left as is:** popcorn hovers just above the pan at 41.5–42.3 s before its leg appears; the swollen kernel is smooth again
+when it cracks at 38 s; popped pieces overlap in the last second; the film ends mid-burst.
+
+## Blender lessons
+**What Blender gave that three.js couldn't:** light passing into the shell and starch, so the cutaway looks like food
+rather than plastic; foam that grows as one body (points → volume → mesh); real soft shadows, motion blur and depth of
+field without tricks.
+
+**What it cost:** about an hour and a half of rendering, and most of the craft time went on materials and contact.
+- Random-walk skin shading made the film an estimated 4.9 h. Switching starch, foam and bubbles to the fast method, fewer light bounces and 32 samples brought the estimate to 1.7 h with no loss I could see.
+- Volume steam: slow and grey. Layered soft shells: cheap and white.
+- Objects must be dropped onto the floor from their true lowest point, or they float.
+- Helper lights show up as patches in shiny surfaces unless hidden from reflections.
+
+**Keep:** animation as functions of time cued by spoken words; the quarter-size draft of every frame before the full
+render (it caught the faults that mattered); shared `bsci.py`, `assemble.py` and `mixlib.py`.

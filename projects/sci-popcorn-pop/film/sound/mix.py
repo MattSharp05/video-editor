@@ -34,7 +34,7 @@ d = m.dur - c["s28"]
 m.sfx(c["s28"], ("synth-sizzle-5", noise(d, 45, 1400, 5200, .05, .4)), -25, hi=None, bed=True, what="pan sizzle")
 # hook
 m.sfx(c["s02"] + .2, ("synth-rumble-1", rumble(1.5, 11, 66, 1.2, .1)), -15, hi=None, bed=True, what="strain builds")
-m.sfx(w("blow") - .12, ("synth-pop-big", pop(2, 170, .25)), -5, hi=3500, word="blow", what="the hook pop")
+m.sfx(w("blow") - .09, ("synth-pop-big", pop(2, 170, .25)), -5, hi=3500, word="blow", what="the hook pop")
 m.sfx(w("blow") - .10, "impact-deep", -13, hi=400, word="blow", dur=1.2, what="weight under the pop")
 m.sfx(w("popcorn", 2), ("synth-pop-1", pop(4, 260)), -14, word="popcorn", what="one pops behind")
 m.sfx(c["s03"] + 1.04, ("synth-pop-2", pop(5, 300)), -15, word="water", what="one pops behind")
@@ -44,7 +44,7 @@ knock(w("hard"), 420, -9, "hard", "hammer on the shell")
 knock(w("tight"), 460, -9, "tight", "hammer on the shell")
 m.sfx(w("water", 3) - .08, "bubbles-burst", -22, hi=2200, word="water", what="water lights up")
 # heat
-m.sfx(w("heat") - .25, ("synth-gas", noise(.7, 21, 120, 1400, .03, .5)), -13, hi=None, word="heat", what="gas catches")
+m.sfx(w("heat") - .25, ("synth-gas", noise(.7, 21, 120, 1400, .03, .5)), -13, hi=None, what="gas catches")
 hiss(w("turns") + .1, 1.1, -19, 22, "turns", "drop flashes to steam")
 for k, word, nth in ((0, "pushes", 1), (1, "shell", 2)):
     m.sfx(w(word, nth), (f"synth-thud-{k}", pop(30 + k, 105, .22)), -8, hi=900, word=word, what="steam hits the wall")
@@ -61,7 +61,7 @@ m.sfx(w("rips") - .02, "impact-deep", -12, hi=400, word="rips", dur=1.4, what="w
 hiss(w("rips") + .06, 1.4, -17, 23, "rips", "steam jets out")
 m.sfx(c["s19"] + .1, "bubbles-burst", -18, hi=2400, what="bubbles swell")
 m.sfx(w("kicks"), ("synth-kick", pop(35, 120, .2)), -7, hi=1200, word="kicks", what="leg hits the pan")
-m.sfx(w("jumps") - .25, "whoosh-deep", -17, hi=1500, dur=1.1, word="jumps", what="it sails up")
+m.sfx(w("jumps") - .25, "whoosh-deep", -17, hi=1500, dur=1.1, what="it sails up")
 hiss(c["s22"], 1.2, -19, 24, None, "steam escapes")
 knock(w("firm") + .05, 380, -11, "firm", "hammer on firm foam")
 knock(w("firm") + .45, 360, -14, None, "hammer on firm foam")
@@ -78,5 +78,5 @@ for i in range(26):
         x = ("synth-popcorn", pop(50 + i, r.uniform(180, 340)))
         g = -7 if i == 0 else r.uniform(-19, -11)
         m.put(at, x[1], g, r.uniform(-.5, .5))
-m.cues.append({"at": round(t0, 3), "src": "synth-popcorn x26", "gain": -12, "what": "the whole pan goes", "word": "does", "bed": True})
+m.cues.append({"t": round(t0, 3), "src": "synth-popcorn x26", "gain": -12, "note": "the whole pan goes", "bed": True})
 m.render()

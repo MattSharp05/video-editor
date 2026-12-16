@@ -521,7 +521,7 @@ def s05(S):
     m.rotation_mode = "XYZ"
     B.track(m, "location", lambda t: (px + .262 + .34 * swing(t), -.02, .12 + .20 * swing(t)), S)
     B.track(m, "rotation_euler", lambda t: (0, .95 * swing(t) + .12, 0), S)
-    cam(S, lambda t: (orbit((.24, 0, .12), 3.75 - .2 * t, 14 - 5 * t, 8), (.24, 0, .12)), 58, 5.6, win=-.07, wout=.10)
+    cam(S, lambda t: (orbit((.20, 0, .12), 4.15 - .2 * t, 14 - 5 * t, 8), (.20, 0, .12)), 58, 5.6, win=-.07, wout=.10)
 
 
 @B.shot("s06", C, 56)
@@ -736,6 +736,8 @@ def s13(S):
                 q = 1 - v.co.z ** 1.5
                 v.co.x *= q + .04
                 v.co.y *= q + .04
+            else:
+                v.co.z *= .15                  # flat foot on the burner, not an icicle below it
         B.track(f, "scale", lambda t, i=i: (.095, .095, .42 + .05 * sin(t * 31 + i * 2.4) + .03 * sin(t * 47 + i)), S)
     cam(S, lambda t: (orbit((0, 0, .1), 9.0 - .5 * t, -16 + 9 * t, 14), (0, 0, .12)), 55, win=.07, wout=-.10)
 
@@ -1033,7 +1035,7 @@ def s23(S):
             elif t - h < .3:
                 a = min(a, B.out(t, h, h + .3, 2))
         return a
-    top = .86
+    top = .76
     B.track(m, "location", lambda t: (.0, -.1, top + .19 + 1.0 * lift(t) + 1.0 * (1 - B.smooth(t, .1, .7))), S)
     B.track(m, "rotation_euler", lambda t: (0, .35 * lift(t), 0), S)
     steam_puffs(S, 5, 75, lambda i: -1.0 + .1 * i, 1.4, (0, -.2, 1.4), .2, .8, (0, -.2, .5), .25, strength=.30)
