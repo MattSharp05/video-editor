@@ -1,0 +1,22 @@
+[
+  {"line": "5", "rule": "chain", "severity": "major",
+   "fix": "Line 5 says two bits of metal touch; line 6 says wires joined. Nothing says the touch is what joins the wires, so L1 doesn't hand over to L2. 'They' also now follows the grid line, not the metal. Name both, e.g. 'Push down, and the metal joins two wires. Electricity flows.' (+3 words)"},
+  {"line": "8", "rule": "chain", "severity": "major",
+   "fix": "The four becomes ones and zeros without a word: a 12-year-old hears 'send a four', then 'one' and 'zero', and can't connect them. Plan link L3 says the number is sent as ones and zeros; say it before the wiggles, e.g. 'A tiny radio sends it as waves, in ones and zeros.' (+4 words)"},
+  {"line": "11", "rule": "chain", "severity": "major",
+   "fix": "The computer 'unscrambles' messages nobody said were scrambled. This is also the densest line for a 12-year-old (label, unscramble, shared secret code). Say the scrambling first, e.g. second sentence: 'They're scrambled, but your computer knows the secret code.' (no added words)"},
+  {"line": "13", "rule": "check-question", "severity": "major",
+   "fix": "'Pick French' doesn't say where. Straight after 'On French keyboards' it sounds like picking a French keyboard, which hides the point that the computer's setting decides the letter. Say 'Set your computer to French, and four types Q!' (+3 words)"},
+  {"line": "6", "rule": "chain", "severity": "minor",
+   "fix": "'Key number four' arrives unexplained: A isn't visibly the fourth key, and no line says every key has a number. Add a short cue, e.g. 'On its list, that's key number four.' (+3 words), or show the numbers on the neighbouring keys"},
+  {"line": "7", "rule": "ear", "severity": "minor",
+   "fix": "'There's no wire' comes right after a wire grid and 'which wires joined', so it sounds like a contradiction. Say 'There's no cable.' (no added words)"},
+  {"line": "8", "rule": "simplification", "severity": "minor",
+   "fix": "F21 is a slight nudge up or down; 'quick' and 'slow' suggest two very different speeds. Use 'quicker' and 'slower' (no added words)"},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "'Inside is the four' doesn't say inside what. Say 'Inside the message is the four.' (+2 words), or let the picture open the message exactly on the word"},
+  {"line": "14", "rule": "simplification", "severity": "minor",
+   "fix": "It doesn't say how the keyboard knows a message was lost; F38's cause is that no reply came back. Say 'No reply? Your keyboard just sends the message again.' (+1 word)"},
+  {"line": "15", "rule": "promise", "severity": "minor",
+   "fix": "The film shows a number becoming a letter, and the hook is about a letter; 'words' is a step never shown. End on 'letters' (no added words)"}
+]

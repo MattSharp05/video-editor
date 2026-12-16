@@ -1,0 +1,273 @@
+{
+ "target_s": 60,
+ "structure": "unexpected-fact-cause-implication",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "You press A. But the letter A never leaves your keyboard.",
+   "caption": "You press A. But the letter A never leaves your keyboard.",
+   "stress": [
+    "never leaves"
+   ],
+   "direction": "Plain and quick on the press, a tiny stop, then lean in on \"never leaves\" like a secret.",
+   "ideas": 1,
+   "claims": [
+    "F06"
+   ],
+   "say": "You press, A! But the letter, A, never leaves your keyboard."
+  },
+  {
+   "id": "2",
+   "role": "rest",
+   "tone": "question",
+   "text": "So what does it send instead?",
+   "caption": "So what does it send instead?",
+   "stress": [
+    "instead"
+   ],
+   "direction": "A real question: slower, lift on \"instead\", let it hang.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Under this key, a springy bit of metal almost touches another.",
+   "caption": "Under this key, a springy bit of metal almost touches another.",
+   "stress": [
+    "almost touches"
+   ],
+   "direction": "Curious, like pointing with a pencil; small and careful on \"almost touches\".",
+   "ideas": 1,
+   "claims": [
+    "F05"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Each key has its own spot on a wire grid.",
+   "caption": "Each key has its own spot on a wire grid.",
+   "stress": [
+    "own spot"
+   ],
+   "direction": "Steady; set it down neatly on \"own spot\".",
+   "ideas": 1,
+   "claims": [
+    "F01"
+   ]
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Push down, and the metal joins the wires. Electricity flows.",
+   "caption": "Push down, and the metal joins the wires. Electricity flows.",
+   "stress": [
+    "joins",
+    "flows"
+   ],
+   "direction": "Press on \"joins\", then let \"flows\" run.",
+   "ideas": 1,
+   "claims": [
+    "F01",
+    "F05"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A chip finds the spot: key number four.",
+   "caption": "A chip finds the spot: key number four.",
+   "stress": [
+    "number four"
+   ],
+   "direction": "Brisk, like a quick search, then land flat and sure on \"number four\".",
+   "ideas": 2,
+   "claims": [
+    "F02",
+    "F07"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "7",
+   "role": "rest",
+   "tone": "question",
+   "text": "There's no cable. How does a four cross your desk?",
+   "caption": "There's no cable. How does a four cross your desk?",
+   "stress": [
+    "no cable",
+    "cross your desk"
+   ],
+   "direction": "Firm on \"no cable\", then slow and puzzled, lift at the end.",
+   "ideas": 0,
+   "claims": [
+    "F07"
+   ]
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A tiny radio sends four as ones and zeros, in quicker and slower wiggles.",
+   "caption": "A tiny radio sends four as ones and zeros, in quicker and slower wiggles.",
+   "stress": [
+    "ones and zeros",
+    "quicker",
+    "slower"
+   ],
+   "direction": "Light; hurry \"quicker\", stretch \"slower\".",
+   "ideas": 2,
+   "claims": [
+    "F21",
+    "F07"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "We made these invisible waves green. They spread at light speed.",
+   "caption": "We made these invisible waves green. They spread at light speed.",
+   "stress": [
+    "green",
+    "light speed"
+   ],
+   "direction": "A smile on \"green\", then let it open out to \"light speed\".",
+   "ideas": 2,
+   "claims": [
+    "F23",
+    "F24",
+    "F25"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "10",
+   "role": "rest",
+   "tone": "question",
+   "text": "But other gadgets make waves too. Which are yours?",
+   "caption": "But other gadgets make waves too. Which are yours?",
+   "stress": [
+    "yours"
+   ],
+   "direction": "Lower and busier, then a clean question on \"yours\".",
+   "ideas": 1,
+   "claims": [
+    "F37"
+   ]
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A label marks your keyboard's messages. They're scrambled, but your computer knows the secret code.",
+   "caption": "A label marks your keyboard's messages. They're scrambled, but your computer knows the secret code.",
+   "stress": [
+    "label",
+    "secret code"
+   ],
+   "direction": "Calm and sure; hush a little on \"secret code\".",
+   "ideas": 2,
+   "claims": [
+    "F26",
+    "F27",
+    "F29",
+    "F32"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "12",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Inside is the four. Your computer checks its letter list, then types A.",
+   "caption": "Inside is the four. Your computer checks its letter list, then types A.",
+   "stress": [
+    "letter list"
+   ],
+   "direction": "Open it like a box, then tap out \"types A\".",
+   "ideas": 1,
+   "claims": [
+    "F12",
+    "F07"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "13",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "In France, that key is Q. Swap in a French list. Now four types Q!",
+   "caption": "In France, that key is Q. Swap in a French list. Now four types Q!",
+   "stress": [
+    "four types Q"
+   ],
+   "direction": "Playful, like showing a trick; pop the last \"Q\".",
+   "ideas": 1,
+   "claims": [
+    "F07",
+    "F12",
+    "F13",
+    "F14"
+   ]
+  },
+  {
+   "id": "14",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Message lost? Your keyboard sends it again.",
+   "caption": "Message lost? Your keyboard sends it again.",
+   "stress": [
+    "again"
+   ],
+   "direction": "Easy and matter of fact, a small lift on \"lost\".",
+   "ideas": 1,
+   "claims": [
+    "F38"
+   ]
+  },
+  {
+   "id": "15",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So your keyboard sends numbers. Your computer turns them into letters.",
+   "caption": "So your keyboard sends numbers. Your computer turns them into letters.",
+   "stress": [
+    "numbers",
+    "letters"
+   ],
+   "direction": "A beat before it, slow and certain; drop on \"letters\".",
+   "ideas": 1,
+   "claims": [
+    "F06",
+    "F12"
+   ]
+  }
+ ],
+ "pauseScale": 0.55,
+ "heardNumbers": {
+  "4": "four"
+ },
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "15"
+  },
+  {
+   "kind": "mid",
+   "opens": "7",
+   "closes": "9",
+   "question": "How does a four cross the desk with no wire?"
+  }
+ ]
+}

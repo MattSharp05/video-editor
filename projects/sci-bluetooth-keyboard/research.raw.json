@@ -1,0 +1,870 @@
+{
+  "topic": "How a Bluetooth keyboard sends one key press through the air to a computer",
+  "researched": "researcher subagent, 2026-12-16",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "How does a keyboard find out which key was pressed?",
+      "answer": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F36",
+        "F41"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What exactly is sent for a key press: the letter, or a key number? Is a release reported?",
+      "answer": [
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "Who turns the key number into a letter?",
+      "answer": [
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Which band, how many channels, how does hopping work and how often, for Classic and Low Energy separately?",
+      "answer": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ],
+      "note": "1,600 hops a second applies to Classic Bluetooth only (a spec maximum, 79 channels). Low Energy changes channel once per connection event, at the earliest every 7.5 ms. Classic keyboards use the HID Profile; Low Energy keyboards use HID over GATT."
+    },
+    {
+      "id": "Q5",
+      "question": "How are ones and zeros put on the radio wave? Does it spread? Is it invisible light at light speed?",
+      "answer": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "How does the computer pick out its own keyboard, and how precisely may one say 'a secret key only the two share'?",
+      "answer": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33"
+      ],
+      "note": "Safe wording: 'when you paired them, the two made a secret key that they share'. 'Only the two' holds as the design intent for Secure Connections (Bluetooth 4.2+), not as a guarantee: legacy pairing can be captured, and flaws have existed. A keyboard paired to several computers has a different key for each. The access address is a label; the key is the proof."
+    },
+    {
+      "id": "Q7",
+      "question": "How long does it take from key press to the computer?",
+      "answer": [
+        "F34",
+        "F35",
+        "F36"
+      ],
+      "note": "End-to-end latency for a Bluetooth keyboard: no peer-reviewed or manufacturer figure found. Only the waiting interval is well sourced."
+    },
+    {
+      "id": "Q8",
+      "question": "Why might it be lost, and what happens then?",
+      "answer": [
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "id": "Q9",
+      "question": "What popular beliefs are wrong?",
+      "answer": [
+        "F06",
+        "F10",
+        "F16",
+        "F18",
+        "F23",
+        "F41"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "A keyboard's switches are wired in a grid of rows and columns, and pressing a key joins one row to one column.",
+      "quote": "When the circuit is arranged in rows and columns, if a key is pressed, a column wire makes contact with a row wire and completes a circuit.",
+      "source": "How a Matrix Works, QMK Firmware docs, https://docs.qmk.fm/how_a_matrix_works",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the usual design, not every keyboard; the TI example is a small keypad",
+      "verification": "primary",
+      "source2": {
+        "title": "Implementing an Ultra-Low-Power Keypad Interface With MSP430 MCUs (SLAA139A), Texas Instruments",
+        "url": "https://www.ti.com/lit/pdf/slaa139",
+        "quote": "The rows of the keypad are connected to port pins P3.0 to P3.3. The columns are connected to pins P1.0 to P1.2."
+      }
+    },
+    {
+      "id": "F02",
+      "claim": "The keyboard's chip powers the columns one at a time and reads the rows to find which key is down.",
+      "quote": "The microcontroller will be set up via the firmware to send a logical 1 to the columns, one at a time, and read from the rows, all at once - this process is called matrix scanning.",
+      "source": "How a Matrix Works, QMK Firmware docs, https://docs.qmk.fm/how_a_matrix_works",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "some boards drive rows and read columns instead; no second source for this exact direction",
+      "verification": "primary"
+    },
+    {
+      "id": "F03",
+      "claim": "In one widely used wireless-keyboard firmware, the chip re-reads the keys every 1 millisecond by default while a key is down.",
+      "quote": "debounce-scan-period-ms: Time between reads in milliseconds when any key is pressed. Default = 1.",
+      "source": "Debouncing, ZMK Firmware docs, https://zmk.dev/docs/features/debouncing",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "ZMK firmware default only, not a universal rate; no source found for an all-keyboards figure",
+      "verification": "primary"
+    },
+    {
+      "id": "F04",
+      "claim": "A battery-saving design need not scan non-stop: the chip can sleep until a key press wakes it.",
+      "quote": "This state is maintained indefinitely until a key is pressed. The circuit is interrupt-driven with no need for polling.",
+      "source": "Implementing an Ultra-Low-Power Keypad Interface With MSP430 MCUs (SLAA139A), Texas Instruments, https://www.ti.com/lit/pdf/slaa139",
+      "source_type": "company page",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "a TI example keypad; say 'can', not 'does'. Breaks 'the chip scans thousands of times a second, always' for wireless boards",
+      "verification": "primary"
+    },
+    {
+      "id": "F05",
+      "claim": "In a Cherry-style switch the stem holds the springy metal contact away at rest; pressing the key lets it swing in and touch the fixed contact.",
+      "quote": "holds the pushbutton and plunger body at their top positions within the housing and the switch actuating cams hold the contactors out of electrical contact with their associated stationary contacts. … gradually release their flexible contactors until, near the bottom of the key stroke, the contactors touch their associated stationary contacts.",
+      "source": "US4467160A, Low profile switch, Cherry Electrical Products Corp (filed 1983), https://patents.google.com/patent/US4467160A/en",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "the patent's embodiment is a tactile switch, listed by Deskthority as the Cherry MX patent; source2 describes an older Cherry switch. Cherry's own web page loosely says 'the stem connects these contact points'",
+      "verification": "primary",
+      "source2": {
+        "title": "Cherry Switch (Other), Deskthority wiki",
+        "url": "https://deskthority.net/wiki/Cherry_Switch%28Other%29",
+        "quote": "\"Wings\" on either side of the slider hold the contact leaf away from the static contact. When the slider is depressed, the leaf spring is able to make contact with the static contact plate."
+      }
+    },
+    {
+      "id": "F06",
+      "claim": "The keyboard sends a number for the key, not the letter.",
+      "quote": "The firmware does not send actual letters or characters, but only scancodes.",
+      "source": "How Keyboards Work, QMK Firmware docs, https://docs.qmk.fm/how_keyboards_work",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "QMK's text is about USB; Bluetooth keyboards use the same HID usage IDs (source2)",
+      "verification": "primary",
+      "source2": {
+        "title": "HID over GATT Profile (HOGP) Bluetooth Low Energy (SWRA715), Texas Instruments",
+        "url": "https://www.ti.com/lit/pdf/swra715",
+        "quote": "The hiddev.h file contains all of the keyboard/keypad usage IDs. The aforementioned IDs are used to send a specific key press."
+      }
+    },
+    {
+      "id": "F07",
+      "claim": "In the standard key table, the key marked A on a US keyboard is number 04.",
+      "quote": "04 Keyboard a and A",
+      "source": "HID Usage Tables for USB 1.5, section 10 Keyboard/Keypad Page (0x07), USB-IF, https://usb.org/sites/default/files/hut1_5.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "hexadecimal (0x04 = 4 decimal); columns of a table row joined, footnote mark dropped",
+      "verification": "primary",
+      "source2": {
+        "title": "How Keyboards Work, QMK Firmware docs",
+        "url": "https://docs.qmk.fm/how_keyboards_work",
+        "quote": "This is exactly what is done here with KC_A actually representing 0x04 in QWERTY."
+      }
+    },
+    {
+      "id": "F08",
+      "claim": "In the standard key table, the key marked B on a US keyboard is number 05.",
+      "quote": "05 Keyboard b and B",
+      "source": "HID Usage Tables for USB 1.5, section 10 Keyboard/Keypad Page (0x07), USB-IF, https://usb.org/sites/default/files/hut1_5.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "hexadecimal (0x05 = 5 decimal); columns of a table row joined, footnote mark dropped",
+      "verification": "primary",
+      "source2": {
+        "title": "How Keyboards Work, QMK Firmware docs",
+        "url": "https://docs.qmk.fm/how_keyboards_work",
+        "quote": "0x05 b/B"
+      }
+    },
+    {
+      "id": "F09",
+      "claim": "In the standard key table, the key marked Z on a US keyboard is number 1D.",
+      "quote": "1D Keyboard z and Z",
+      "source": "HID Usage Tables for USB 1.5, section 10 Keyboard/Keypad Page (0x07), USB-IF, https://usb.org/sites/default/files/hut1_5.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "hexadecimal (0x1D = 29 decimal); columns of a table row joined, footnote mark dropped",
+      "verification": "primary",
+      "source2": {
+        "title": "How Keyboards Work, QMK Firmware docs",
+        "url": "https://docs.qmk.fm/how_keyboards_work",
+        "quote": "0x1D z/Z"
+      }
+    },
+    {
+      "id": "F10",
+      "claim": "Each report is a list of the keys that are down right now; letting go is shown by a new report without that key.",
+      "quote": "Reports must contain a list of keys currently pressed and not make/break codes (relative data).",
+      "source": "Device Class Definition for HID 1.11, Appendix C, USB-IF, https://www.usb.org/sites/default/files/hid1_11.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "so there is no separate 'key A released' code in the report: the host compares each report with the previous one. Second half of the sentence is inference from the rule",
+      "verification": "primary",
+      "source2": {
+        "title": "HID over GATT Profile (HOGP) Bluetooth Low Energy (SWRA715), Texas Instruments",
+        "url": "https://www.ti.com/lit/pdf/swra715",
+        "quote": "The keyboard notifications have a payload that is comprised of 8 bytes."
+      }
+    },
+    {
+      "id": "F11",
+      "claim": "The computer works out what changed by comparing each report with the one before.",
+      "quote": "Order determination is done by the host software comparing the contents of the previous report to the current report.",
+      "source": "Device Class Definition for HID 1.11, Appendix C, USB-IF, https://www.usb.org/sites/default/files/hid1_11.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the sentence is about the order of key presses",
+      "verification": "primary"
+    },
+    {
+      "id": "F12",
+      "claim": "The computer's operating system uses the chosen keyboard layout to turn the key number into a character.",
+      "quote": "Once the keycode reaches the operating system, a piece of software has to have it match an actual character thanks to a keyboard layout.",
+      "source": "How Keyboards Work, QMK Firmware docs, https://docs.qmk.fm/how_keyboards_work",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the USB key table itself says letter keys are 'Typically remapped for other languages in the host system.' (HID Usage Tables 1.5, footnote 2)",
+      "verification": "primary",
+      "source2": {
+        "title": "Keyboard Input Overview, Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input",
+        "quote": "Each layout identifies the current input language and determines which character values are generated by which keys and key combinations."
+      }
+    },
+    {
+      "id": "F13",
+      "claim": "The same key is labelled A on a US keyboard and Q on a French AZERTY keyboard.",
+      "quote": "a on a US keyboard. Labelled q on an AZERTY (e.g., French) keyboard.",
+      "source": "UI Events KeyboardEvent code Values, W3C, https://www.w3.org/TR/uievents-code/",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "source2 is the matching row of the same table (key Q); F14 is the independent support",
+      "verification": "primary",
+      "source2": {
+        "title": "UI Events KeyboardEvent code Values, W3C",
+        "url": "https://www.w3.org/TR/uievents-code/",
+        "quote": "q on a US keyboard. Labelled a on an AZERTY (e.g., French) keyboard."
+      }
+    },
+    {
+      "id": "F14",
+      "claim": "American and German keyboards send the same number for the key Americans call Y, and the computer types Z when set to German.",
+      "quote": "One example is the Y key on a North American keyboard. In Germany this is typically Z. Rather than changing the keyboard firmware to put the Z Usage into that place in the descriptor list, the vendor should use the Y Usage on both the North American and German keyboards.",
+      "source": "HID Usage Tables for USB 1.5, section 10 Keyboard/Keypad Page (0x07), USB-IF, https://usb.org/sites/default/files/hut1_5.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the table says 'should' and calls it existing industry practice",
+      "verification": "primary",
+      "source2": {
+        "title": "Write in another language on Mac, Apple Support",
+        "url": "https://support.apple.com/guide/mac-help/type-language-mac-input-sources-mchlp1406/mac",
+        "quote": "In that case, the keys you see and press on the keyboard may be different from the characters that are displayed when you type."
+      }
+    },
+    {
+      "id": "F15",
+      "claim": "Bluetooth uses radio waves in the 2.4 gigahertz band.",
+      "quote": "The LE system operates in the 2.4 GHz ISM band at 2400 MHz to 2483.5 MHz.",
+      "source": "Bluetooth Core Specification 5.4, Vol 6 Part A Physical Layer, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Classic uses the same band; Wi-Fi shares it; quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+        "quote": "Bluetooth operates in the unlicensed 2.4000 gigahertz (GHz) to 2.4835 GHz Industrial, Scientific, and Medical (ISM) frequency band."
+      }
+    },
+    {
+      "id": "F16",
+      "claim": "Classic Bluetooth has 79 channels and hops about 1600 times a second.",
+      "quote": "use 79 different 1 megahertz (MHz) radio channels by hopping (i.e., changing) frequencies about 1600 times per second for data/voice links",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "CLASSIC (BR/EDR) ONLY, never Low Energy. The spec calls 1600 a maximum: the frequency holds for a whole multi-slot packet, and in adapted hopping the reply uses the same channel, so real rates are often lower. source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 2 Part B Baseband, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/br-edr-controller/baseband-specification.html",
+        "quote": "The maximum hop rate is 1600 hops per second in the Connection state, the Synchronization Train substate,"
+      }
+    },
+    {
+      "id": "F17",
+      "claim": "Bluetooth Low Energy has 40 channels: 3 for announcing and 37 for data.",
+      "quote": "instead into 40 channels of 2 MHz width. Three of these channels are used for advertising (broadcasting data and for connection setup) and the other 37 are data channels.",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "LOW ENERGY only",
+      "verification": "primary",
+      "source2": {
+        "title": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+        "quote": "Of the 40 channels defined for use by Bluetooth LE, 37 of these channels (known as the general purpose channels) are available for use during connected communication."
+      }
+    },
+    {
+      "id": "F18",
+      "claim": "In Bluetooth Low Energy, the two devices jump to a new channel at the start of every scheduled meeting.",
+      "quote": "In connection events, channel hopping occurs at the start of each connection event.",
+      "source": "Bluetooth Core Specification 5.4, Vol 1 Part A Architecture, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/architecture,-mixing,-and-conventions/architecture.html",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "LOW ENERGY only. Never attach the 1,600 figure (F16, Classic) to this. Within one meeting both stay on one channel. Next channel can occasionally repeat; quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+        "quote": "at the start of each connection event, frequency hopping occurs, with a radio channel being deterministically selected from the set of available channels using a channel selection algorithm."
+      }
+    },
+    {
+      "id": "F19",
+      "claim": "In Low Energy, those meetings can be as close as 7.5 milliseconds apart.",
+      "quote": "The connection interval can range from a minimum value of 6 (7.5 ms) to a maximum of 3200 (4.0 s).",
+      "source": "BLE-Stack User's Guide, GAP, Texas Instruments, https://software-dl.ti.com/lprf/simplelink_cc2640r2_latest/docs/blestack/ble_user_guide/html/ble-stack-3.x/gap.html",
+      "source_type": "company page",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "7.5 ms works out at about 133 hops a second at most, 11.25 ms about 89, 15 ms about 67 (our arithmetic, not a quote); a quiet keyboard may skip meetings to save battery. Newer Bluetooth 6.x features may allow shorter intervals, not checked",
+      "verification": "primary",
+      "source2": {
+        "title": "HID over GATT Profile (HOGP) Bluetooth Low Energy (SWRA715), Texas Instruments",
+        "url": "https://www.ti.com/lit/pdf/swra715",
+        "quote": "The HOGP specification states that the connection interval for device that implements the HOGP must be in the range of 7.5 ms to 50 ms."
+      }
+    },
+    {
+      "id": "F20",
+      "claim": "Bluetooth keyboards come in two kinds: older-style Classic ones using the HID Profile, and Low Energy ones using HID over GATT.",
+      "quote": "This profile defines how a device with Bluetooth low energy wireless communications can support HID services",
+      "source": "HID over GATT Profile 1.0, Bluetooth SIG, https://www.bluetooth.com/specifications/specs/hid-over-gatt-profile-1-0/",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "the Classic half rests on the HID Profile page ('HID services over the Bluetooth protocol stack using the Logical Link Control and Adaptation Protocol (L2CAP) layer', https://www.bluetooth.com/specifications/specs/human-interface-device-profile-1-1-1/); which kind a given keyboard is depends on the model; 'older-style' is our wording; quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Human Interface Device Profile 1.1.1, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/specifications/specs/human-interface-device-profile-1-1-1/",
+        "quote": "This profile defines how devices with Bluetooth wireless communications can use the HID Specification initially"
+      }
+    },
+    {
+      "id": "F21",
+      "claim": "A one is sent by nudging the radio wave's frequency slightly up, and a zero by nudging it slightly down.",
+      "quote": "shifting it up by a given frequency deviation to represent a 1 or down by the same frequency deviation to represent a 0.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Low Energy and basic-rate Classic; faster Classic modes also use phase. source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 6 Part A Physical Layer, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html",
+        "quote": "A binary one shall be represented by a positive frequency deviation,"
+      }
+    },
+    {
+      "id": "F22",
+      "claim": "The nudge is tiny: at least 185 kilohertz, on a wave of billions of cycles a second.",
+      "quote": "For the 1 Msym/s symbol rate, a minimum frequency deviation of 185 kHz is specified",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Low Energy at 1 Msym/s; 2.4 GHz comes from F15; about 1 part in 13,000 (our arithmetic); source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 6 Part A Physical Layer, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html",
+        "quote": "The minimum frequency deviation shall never be less than 185 kHz"
+      }
+    },
+    {
+      "id": "F23",
+      "claim": "Radio waves spread out as they travel.",
+      "quote": "Radiation is energy that travels and spreads out as it goes – the visible light that comes from a lamp in your house and the radio waves that come from a radio station are two types of electromagnetic radiation.",
+      "source": "The Electromagnetic Spectrum, NASA Goddard Imagine the Universe, https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "no source says a keyboard sends equally in every direction: TI notes real small antennas are stronger in some directions. Say 'spreads out in many directions', never 'evenly' or 'every direction equally'",
+      "verification": "primary",
+      "source2": {
+        "title": "Antenna Selection Guide, AN058 (SWRA161B), Texas Instruments",
+        "url": "https://www.ti.com/lit/pdf/swra161",
+        "quote": "but provides a more omni-directional radiation pattern than the MIFA."
+      }
+    },
+    {
+      "id": "F24",
+      "claim": "Radio waves are a form of light that our eyes cannot see.",
+      "quote": "This proved that radio waves were a form of light!",
+      "source": "Anatomy of an Electromagnetic Wave, NASA Science, https://science.nasa.gov/ems/02_anatomy/",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary",
+      "source2": {
+        "title": "Introduction to the Electromagnetic Spectrum, NASA Science",
+        "url": "https://science.nasa.gov/ems/01_intro/",
+        "quote": "The human eye can only detect only a small portion of this spectrum called visible light. A radio detects a different portion of the spectrum"
+      }
+    },
+    {
+      "id": "F25",
+      "claim": "Radio waves travel at the speed of light.",
+      "quote": "the velocity of radio waves was equal to the velocity of light!",
+      "source": "Anatomy of an Electromagnetic Wave, NASA Science, https://science.nasa.gov/ems/02_anatomy/",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the flight is not what takes time; the waiting and processing is",
+      "verification": "primary",
+      "source2": {
+        "title": "The Electromagnetic Spectrum, NASA Goddard Imagine the Universe",
+        "url": "https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html",
+        "quote": "Electromagnetic radiation can be described in terms of a stream of mass-less particles, called photons, each traveling in a wave-like pattern at the speed of light."
+      }
+    },
+    {
+      "id": "F26",
+      "claim": "In Low Energy, every packet starts with a 32-bit address that marks which connection it belongs to, so the computer can ignore the rest.",
+      "quote": "All Bluetooth packets contain a 32-bit access address which allows signals that are almost certainly Bluetooth to be quickly picked out at the earliest opportunity, and other signals to be immediately discarded.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "the address is a label in the open, not a secret and not proof of identity; 'All' in the quote means Low Energy packets. It follows a short preamble. source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 6 Part B Link Layer, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/link-layer-specification.html",
+        "quote": "It is intended that each Link Layer connection between any two devices"
+      }
+    },
+    {
+      "id": "F27",
+      "claim": "The access address identifies the packets of one connection between two devices.",
+      "quote": "contain an access address with a value assigned by the link layer which uniquely identifies all packets relating to that connection.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Low Energy; 'largely random' and chosen per connection",
+      "verification": "primary"
+    },
+    {
+      "id": "F28",
+      "claim": "In Classic Bluetooth, a packet's access code comes from the computer's own Bluetooth address.",
+      "quote": "The channel access code shall be derived from the LAP of the Central's BD_ADDR.",
+      "source": "Bluetooth Core Specification 5.4, Vol 2 Part B Baseband, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/br-edr-controller/baseband-specification.html",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "CLASSIC only; assumes the computer is the Central, as is usual; LAP is part of the address; quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary"
+    },
+    {
+      "id": "F29",
+      "claim": "Pairing creates secret keys the two devices share and store to recognise each other later.",
+      "quote": "creating one or more shared secret keys and the storing of these keys for use in subsequent connections in order to form a trusted device pair.",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'recognise' is our word",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth, ZMK Firmware docs",
+        "url": "https://zmk.dev/docs/features/bluetooth",
+        "quote": "BLE connections between keyboards and hosts are secured by an initial pairing/bonding process that establishes long term keys (LTK) shared between the two sides"
+      }
+    },
+    {
+      "id": "F30",
+      "claim": "With modern Low Energy pairing, each side works out the same secret key for itself, and the key is never sent through the air.",
+      "quote": "in low energy Secure Connections, the Long Term Key is generated by each device and not distributed.",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "ONLY Secure Connections (Bluetooth 4.2+). In older Low Energy Legacy Pairing one device sends the key over and NIST says it 'should be considered broken' if the pairing is captured. 'never sent through the air' paraphrases 'not distributed'",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth, ZMK Firmware docs",
+        "url": "https://zmk.dev/docs/features/bluetooth",
+        "quote": "using Elliptic Curve Diffie Hellman (ECDH) for key generation."
+      }
+    },
+    {
+      "id": "F31",
+      "claim": "The link key made in pairing should never be sent over the air.",
+      "quote": "The link key is derived during pairing and should never be disclosed outside the Bluetooth device or transmitted over wireless links.",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "CLASSIC; 'should'; the same key may pass in the clear between a PC and its USB adapter",
+      "verification": "primary"
+    },
+    {
+      "id": "F32",
+      "claim": "The shared key is used to encrypt what the keyboard sends.",
+      "quote": "ensuring that only authorized devices can access and view transmitted data.",
+      "source": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "encryption is a service Bluetooth offers; not every old keyboard used it; source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 3 Part H Security Manager, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/host/security-manager-specification.html",
+        "quote": "a 128-bit key used to encrypt the connection following pairing and subsequent connections"
+      }
+    },
+    {
+      "id": "F33",
+      "claim": "The check is not perfect: a past flaw let some computers accept a fake keyboard that nobody had approved.",
+      "quote": "may permit an unauthenticated Peripheral role HID Device to initiate and establish an encrypted connection, and accept HID keyboard reports, potentially permitting injection of HID messages when no user interaction has occurred in the Central role to authorize such access.",
+      "source": "CVE-2023-45866, NIST National Vulnerability Database, https://nvd.nist.gov/vuln/detail/cve-2023-45866",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "BlueZ (Linux) in this entry; press reports list Android and Apple too; patch status seen only in search results. Reported 2023. Background for not overclaiming; no how-to",
+      "verification": "primary"
+    },
+    {
+      "id": "F34",
+      "claim": "A Low Energy keyboard passes on its news at set meeting times, and Texas Instruments' example keyboard meets every 7.5 milliseconds.",
+      "quote": "This project implements a 7.5 ms connection interval by default, but this can be changed to another value if desired.",
+      "source": "HID over GATT Profile (HOGP) Bluetooth Low Energy (SWRA715), Texas Instruments, https://www.ti.com/lit/pdf/swra715",
+      "source_type": "company page",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "a demo project's setting; not total latency",
+      "verification": "primary",
+      "source2": {
+        "title": "BLE-Stack User's Guide, GAP, Texas Instruments",
+        "url": "https://software-dl.ti.com/lprf/simplelink_cc2640r2_latest/docs/blestack/ble_user_guide/html/ble-stack-3.x/gap.html",
+        "quote": "This meeting is where the two devices send and receive data is known as a connection event."
+      }
+    },
+    {
+      "id": "F35",
+      "claim": "Some Apple devices accept meetings as close as 11.25 milliseconds apart for keyboards and similar devices.",
+      "quote": "If Bluetooth Low Energy HID is one of the connected services of an accessory, a connection interval down to 11.25 ms may be accepted by some devices.",
+      "source": "Accessory Design Guidelines for Apple Devices, section 57.6, Apple, https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+      "source_type": "company page",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "'may', 'some devices'; Apple's general rule is 15 ms and up; an interval is the longest wait for the next slot, not the full key-to-screen time",
+      "verification": "primary"
+    },
+    {
+      "id": "F36",
+      "claim": "In one common keyboard firmware, the chip takes 5 milliseconds to be sure a key is really pressed.",
+      "quote": "debounce-press-ms: Debounce time for key press in milliseconds. Default = 5.",
+      "source": "Debouncing, ZMK Firmware docs, https://zmk.dev/docs/features/debouncing",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "medium",
+      "caveat": "ZMK default only (contacts bounce on closing; Cherry lists 5 ms bounce time for MX2A Red)",
+      "verification": "primary"
+    },
+    {
+      "id": "F37",
+      "claim": "Bluetooth shares its airwaves with Wi-Fi, and signals that overlap can spoil each other.",
+      "quote": "a collision occurs when two or more devices transmit data on the same radio channel in overlapping time periods, and that different radio technologies such as Bluetooth® and Wi-Fi can interfere with each other if their use of the radio spectrum overlaps.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary",
+      "source2": {
+        "title": "Guide to Bluetooth Security, NIST SP 800-121 Rev. 2",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+        "quote": "Numerous technologies operate in this band, including the IEEE 802.11b/g/n wireless local area network (WLAN) standard, making it somewhat crowded"
+      }
+    },
+    {
+      "id": "F38",
+      "claim": "If no reply comes back, the keyboard sends the same packet again.",
+      "quote": "does not receive a reply at all, it resends the packet with the same SN value used originally.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Low Energy; the quote's 'Device A' is whichever side sent the packet; source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 1 Part A Architecture, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/architecture,-mixing,-and-conventions/architecture.html",
+        "quote": "The data is normally expected to be retransmitted until successfully received."
+      }
+    },
+    {
+      "id": "F39",
+      "claim": "Each packet carries a check so damage is noticed; a damaged packet is not acknowledged, which normally makes the sender resend it.",
+      "quote": "If either check fails, the packet is not acknowledged and this generally results in the originator of the packet resending it.",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "Low Energy; the checks are a CRC and, when encrypted, a MIC",
+      "verification": "primary"
+    },
+    {
+      "id": "F40",
+      "claim": "The two devices keep a shared list of good channels and avoid the bad ones.",
+      "quote": "In this way, Bluetooth ensures that it uses only known good channels, avoids problematic channels and keeps the channel map up to date",
+      "source": "Understanding Reliability in Bluetooth Technology, Bluetooth SIG, https://www.bluetooth.com/wp-content/uploads/2020/10/EN-Understanding_Reliability.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "source2 quote read through a page-reading tool (the site refuses direct download): re-check wording",
+      "verification": "primary",
+      "source2": {
+        "title": "Bluetooth Core Specification 5.4, Vol 1 Part A Architecture, Bluetooth SIG",
+        "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/architecture,-mixing,-and-conventions/architecture.html",
+        "quote": "The hopping pattern can be adapted to exclude a portion of the frequencies that are used by interfering devices."
+      }
+    },
+    {
+      "id": "F41",
+      "claim": "Without the grid, every key would need its own wire to the chip.",
+      "quote": "Without a matrix circuit, each switch would require its own wire directly to the controller.",
+      "source": "How a Matrix Works, QMK Firmware docs, https://docs.qmk.fm/how_a_matrix_works",
+      "source_type": "other",
+      "accessed": "2026-12-16",
+      "confidence": "high",
+      "caveat": "some small boards do wire each key directly",
+      "verification": "primary"
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "The keyboard sends the letter.",
+      "where_seen": "assumption in the brief, Q9; no example page collected",
+      "verdict": "false (F06, F12, F14)"
+    },
+    {
+      "belief": "Bluetooth goes in a beam from the keyboard to the computer.",
+      "where_seen": "assumption in the brief, Q9; no example page collected",
+      "verdict": "false: it spreads out, though not equally in all directions (F23)"
+    },
+    {
+      "belief": "Each key has its own wire or signal to the chip.",
+      "where_seen": "assumption in the brief, Q9; no example page collected",
+      "verdict": "false for ordinary keyboards (F01, F41); some small boards do wire keys directly"
+    },
+    {
+      "belief": "Bluetooth always hops 1,600 times a second.",
+      "where_seen": "search summaries of general Bluetooth explainers give 1600 without saying 'Classic'; pages not opened",
+      "verdict": "false for Low Energy; a maximum for Classic (F16, F18)"
+    },
+    {
+      "belief": "Letting go of a key sends nothing, or sends a 'key released' code.",
+      "where_seen": "common assumption; no example page collected",
+      "verdict": "false: the next report simply leaves the key out (F10)"
+    },
+    {
+      "belief": "Pressing a mechanical key pushes two contacts together with the stem.",
+      "where_seen": "Cherry's own page: 'the stem connects these contact points', https://www.cherry.de/en-us/company/cherry-technologies/mechanical-technology",
+      "verdict": "loose: the stem holds the springy contact away at rest and lets it close when pressed (F05)"
+    },
+    {
+      "belief": "The hopping or the access address is what keeps your typing secret.",
+      "where_seen": "common assumption; no example page collected",
+      "verdict": "false: NIST calls the protection from hopping 'limited'; the key and encryption do that job (F29, F32)"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Low Energy keyboards hop 1,600 times a second",
+      "reason": "false; the figure is for Classic Bluetooth only"
+    },
+    {
+      "item": "The keyboard sends the letter",
+      "reason": "no source supports it; contradicted by F06"
+    },
+    {
+      "item": "Bluetooth is a beam",
+      "reason": "no source supports it; contradicted by F23"
+    },
+    {
+      "item": "The signal goes equally in every direction",
+      "reason": "no source found; TI's antenna guide shows a real pattern that 'does not radiate its energy equally in all directions'"
+    },
+    {
+      "item": "Every key has its own wire or signal to the chip",
+      "reason": "no source supports it for ordinary keyboards; contradicted by F01 and F41"
+    },
+    {
+      "item": "'Only the two devices can ever know the key', 'unhackable'",
+      "reason": "overclaim: legacy pairing can be captured (NIST) and F33 shows a bypass"
+    },
+    {
+      "item": "Keyboards scan 1,000 times a second (as a fact about all keyboards)",
+      "reason": "no general source found; only one firmware's 1 ms default (F03), and low-power designs can sleep between presses (F04)"
+    },
+    {
+      "item": "Measured Bluetooth keyboard latency of about 10 to 16 ms",
+      "reason": "only source is a hobby dataset (github.com/joelspadin/keyboard-latency-tester, 100 presses per file). Our own medians from its files: Logitech G613 at 11.25 ms interval 10.0 ms; a ZMK test board 12.3 ms at 7.5 ms and 15.5 ms at 15 ms. Not a published figure, one tester, Raspberry Pi host"
+    },
+    {
+      "item": "RTINGS Bluetooth latency figures",
+      "reason": "values not readable on the pages opened; its method also differs from key-to-screen time"
+    }
+  ],
+  "visual_facts": [
+    {
+      "fact": "Parts of an MX-style switch: upper housing, coloured plastic stem (the keycap sits on its top), coil spring, gold crosspoint contact, lower housing.",
+      "url": "https://www.cherry.de/en-gb/product/mx2a-red",
+      "quote": "The key cap is attached on the upper part of the stem."
+    },
+    {
+      "fact": "The contacts are gold-based crosspoints: tiny triangular-section pieces crossing at right angles.",
+      "url": "https://www.cherry.de/en-gb/product/mx2a-red",
+      "quote": "these triangular cross-contacts meet each other at precise right angles"
+    },
+    {
+      "fact": "The metal pair is not two equal leaves: one small fixed terminal and one movable leaf folded back on itself at the top.",
+      "url": "https://deskthority.net/wiki/Cherry_MX",
+      "quote": "The contact mechanism has one small static terminal, and a movable leaf that is folded against itself at the top."
+    },
+    {
+      "fact": "Motion: key up, the stem holds the movable leaf away from the fixed contact; key going down, the stem releases it and it springs across to touch. Do not animate the stem as a metal bridge. (Patent for a tactile switch; see F05.)",
+      "url": "https://patents.google.com/patent/US4467160A/en",
+      "quote": "gradually release their flexible contactors until, near the bottom of the key stroke, the contactors touch their associated stationary contacts."
+    },
+    {
+      "fact": "Travel: 4.0 mm in total; it switches on at about 2.0 mm (MX2A Red). Older Cherry sheets print 4 - 0.5 mm and 2.2 ± 0.6 mm.",
+      "url": "https://www.cherry.de/en-gb/product/mx2a-red",
+      "quote": "2.0 mm pre travel 4.0 mm total travel"
+    },
+    {
+      "fact": "Switch body about 15.63 x 15.63 mm, 18.5 mm total height.",
+      "url": "https://cdn.sparkfun.com/assets/a/9/b/6/2/MX2A_RED-Datasheet-EN_US.pdf",
+      "quote": "18.5 mm Width 15.63 mm Depth 15.63 mm"
+    },
+    {
+      "fact": "Centre-to-centre key spacing: 19.05 mm (three quarters of an inch).",
+      "url": "https://www.farnell.com/datasheets/2301155.pdf",
+      "quote": "Standard lead spacing: 19.05 mm (16 mm min.)"
+    },
+    {
+      "fact": "Almost all keyboards use 19.05 mm or a rounded 19 mm. Width of the keycap itself (a little less than the spacing): not found in a source.",
+      "url": "https://telcontar.net/KBK/tech/keyswitches",
+      "quote": "The keys on almost all keyboards are spaced at either ¾″ (19.05 mm) or its metric approximation of 19 mm."
+    },
+    {
+      "fact": "One small diode per switch, between the switch and its row line, with the diode's stripe towards the row.",
+      "url": "https://docs.qmk.fm/how_a_matrix_works",
+      "quote": "the black line of the diode will be placed facing the row, and away from the keyswitch"
+    },
+    {
+      "fact": "A real Bluetooth mechanical keyboard (Epomaker B21): switches soldered through a steel plate to a multi-layer board that also carries the LEDs, capacitors, a main chip and a separate Bluetooth chip.",
+      "url": "https://www.techpowerup.com/review/epomaker-b21-wireless-keyboard/3.html",
+      "quote": "All the components, including the switches, LEDs, and capacitors, are soldered to a multi-layered PCB."
+    },
+    {
+      "fact": "The zig-zag antenna is a copper trace printed on the board (a meandered inverted-F antenna). Texas Instruments' design fits in 15.2 x 5.7 mm.",
+      "url": "https://www.ti.com/lit/pdf/swra117",
+      "quote": "no more than 15.2 x 5.7 mm of space"
+    },
+    {
+      "fact": "Radio module sizes: Raytac MDBT50Q (Nordic chip; PCB-antenna version is the P1M) 15.5 x 10.5 x 2.2 mm. The antenna sits at one end of the board; that placement is general practice, not sourced here.",
+      "url": "https://cdn-learn.adafruit.com/assets/assets/000/068/544/original/Raytac_MDBT50Q.pdf",
+      "quote": "PCB SIZE: (L) 15.5 x (W) 10.5x (H) 2.2 mm"
+    },
+    {
+      "fact": "A larger module with a printed antenna: Espressif ESP32-C3-WROOM-02, 18.0 x 20.0 x 3.2 mm.",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+      "quote": "18.0 × 20.0 × 3.2"
+    },
+    {
+      "fact": "Not every wireless keyboard uses a printed zig-zag: some use a small chip antenna or a separate cabled antenna.",
+      "url": "https://wiki.makerdiary.com/m60/developer_guide/hardware/"
+    },
+    {
+      "fact": "North-facing: the LED sits on the far side of the switch (towards the number row), under the top half of the keycap where most legends are, so they glow brightest.",
+      "url": "https://dygma.com/blogs/product-development/keycap-interference-solution",
+      "quote": "Most keycaps have legends on the top half of the key. North-facing switches allow the light to shine through from the top in the brightest possible way."
+    },
+    {
+      "fact": "South-facing: the LED is on the side nearest the typist; top legends look dimmer or patchy and light can leak at the bottom edge.",
+      "url": "https://dygma.com/blogs/product-development/keycap-interference-solution",
+      "quote": "South-facing switches, on the other hand, can create dark spots in some legends, even if the legends are placed at the bottom of the keycap."
+    },
+    {
+      "fact": "The LED is on the circuit board and shines up through a recess in the translucent lower housing and a lens in the upper housing (MX RGB version).",
+      "url": "https://www.cherry.de/en-gb/product/mx2a-red",
+      "quote": "the lower part of the housing is translucent and has a recess for the SMD LED on the circuit board."
+    }
+  ]
+}

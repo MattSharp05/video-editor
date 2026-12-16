@@ -1,0 +1,283 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "You press A. But the letter A never leaves your keyboard.",
+   "stress": [
+    "never leaves"
+   ],
+   "direction": "Plain and quick on the press, a tiny stop, then lean in on \"never leaves\" like a secret.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 170,
+   "seconds": 3.88,
+   "start": 0.0,
+   "heard": "You press A, but the letter A never leaves your keyboard.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "question",
+   "role": "rest",
+   "text": "So what does it send instead?",
+   "stress": [
+    "instead"
+   ],
+   "direction": "A real question: slower, lift on \"instead\", let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.06,
+   "pauseAfterS": 0.28,
+   "wpm": 166,
+   "seconds": 2.17,
+   "start": 4.085,
+   "heard": "So what does it send instead?",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Under this key, a springy bit of metal almost touches another.",
+   "stress": [
+    "almost touches"
+   ],
+   "direction": "Curious, like pointing with a pencil; small and careful on \"almost touches\".",
+   "speed": 0.87,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 166,
+   "seconds": 3.98,
+   "start": 6.54,
+   "heard": "Under this key, a springy bit of metal almost touches another.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Each key has its own spot on a wire grid.",
+   "stress": [
+    "own spot"
+   ],
+   "direction": "Steady; set it down neatly on \"own spot\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 176,
+   "seconds": 3.4,
+   "start": 10.69,
+   "heard": "Each key has its own spot on a wire grid.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Push down, and the metal joins the wires. Electricity flows.",
+   "stress": [
+    "joins",
+    "flows"
+   ],
+   "direction": "Press on \"joins\", then let \"flows\" run.",
+   "speed": 1.136,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 164,
+   "seconds": 3.65,
+   "start": 14.265,
+   "heard": "Push down and the metal joins the wires. Electricity flows.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A chip finds the spot: key number four.",
+   "stress": [
+    "number four"
+   ],
+   "direction": "Brisk, like a quick search, then land flat and sure on \"number four\".",
+   "speed": 0.845,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 161,
+   "seconds": 2.99,
+   "start": 18.09,
+   "heard": "A chip finds the spot, key number four.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "question",
+   "role": "rest",
+   "text": "There's no cable. How does a four cross your desk?",
+   "stress": [
+    "no cable",
+    "cross your desk"
+   ],
+   "direction": "Firm on \"no cable\", then slow and puzzled, lift at the end.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.06,
+   "pauseAfterS": 0.28,
+   "wpm": 157,
+   "seconds": 3.81,
+   "start": 21.31,
+   "heard": "There's no cable. How does a four cross your desk?",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A tiny radio sends four as ones and zeros, in quicker and slower wiggles.",
+   "stress": [
+    "ones and zeros",
+    "quicker",
+    "slower"
+   ],
+   "direction": "Light; hurry \"quicker\", stretch \"slower\".",
+   "speed": 0.968,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 163,
+   "seconds": 5.14,
+   "start": 25.4,
+   "heard": "A tiny radio sends four as ones and zeros in quicker and slower wiggles.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "We made these invisible waves green. They spread at light speed.",
+   "stress": [
+    "green",
+    "light speed"
+   ],
+   "direction": "A smile on \"green\", then let it open out to \"light speed\".",
+   "speed": 1.0,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 4.0,
+   "start": 30.71,
+   "heard": "We made these invisible waves green. They spread at light speed.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "question",
+   "role": "rest",
+   "text": "But other gadgets make waves too. Which are yours?",
+   "stress": [
+    "yours"
+   ],
+   "direction": "Lower and busier, then a clean question on \"yours\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.06,
+   "pauseAfterS": 0.28,
+   "wpm": 146,
+   "seconds": 3.71,
+   "start": 34.935,
+   "heard": "But other gadgets make waves too, which are yours.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A label marks your keyboard's messages. They're scrambled, but your computer knows the secret code.",
+   "stress": [
+    "label",
+    "secret code"
+   ],
+   "direction": "Calm and sure; hush a little on \"secret code\".",
+   "speed": 1.122,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 163,
+   "seconds": 5.51,
+   "start": 38.92,
+   "heard": "A label marks your keyboard's messages. They're scrambled, but your computer knows the secret code.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Inside is the four. Your computer checks its letter list, then types A.",
+   "stress": [
+    "letter list"
+   ],
+   "direction": "Open it like a box, then tap out \"types A\".",
+   "speed": 0.925,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 166,
+   "seconds": 4.7,
+   "start": 44.6,
+   "heard": "Inside is the 4. Your computer checks its letter list, then types A.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "In France, that key is Q. Swap in a French list. Now four types Q!",
+   "stress": [
+    "four types Q"
+   ],
+   "direction": "Playful, like showing a trick; pop the last \"Q\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 164,
+   "seconds": 5.47,
+   "start": 49.47,
+   "heard": "In France that key is Q, swap in a French list, now four types Q.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Message lost? Your keyboard sends it again.",
+   "stress": [
+    "again"
+   ],
+   "direction": "Easy and matter of fact, a small lift on \"lost\".",
+   "speed": 1.071,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 160,
+   "seconds": 2.62,
+   "start": 55.115,
+   "heard": "Message lost, your keyboard sends it again.",
+   "wordsOk": true
+  },
+  {
+   "id": "15",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So your keyboard sends numbers. Your computer turns them into letters.",
+   "stress": [
+    "numbers",
+    "letters"
+   ],
+   "direction": "A beat before it, slow and certain; drop on \"letters\".",
+   "speed": 0.845,
+   "pauseBeforeS": 0.25,
+   "pauseAfterS": 0.22,
+   "wpm": 140,
+   "seconds": 4.72,
+   "start": 58.16,
+   "heard": "So your keyboard sends numbers. Your computer turns them into letters.",
+   "wordsOk": true
+  }
+ ]
+}

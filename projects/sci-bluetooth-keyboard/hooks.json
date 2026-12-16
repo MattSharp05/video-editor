@@ -1,0 +1,147 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "counter-intuitive",
+   "spoken": "You press A. But the letter A never leaves your keyboard.",
+   "card": "A NEVER LEAVES",
+   "facts": [
+    "The keyboard sends a number for the key, not the letter. (F06)",
+    "The computer's operating system uses the chosen keyboard layout to turn the key number into a character. (F12)"
+   ],
+   "promise": "So your keyboard sends numbers. Your computer turns them into letters.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "almost-know",
+   "spoken": "You tap keys all day with no wire. So how does your computer know which key?",
+   "card": "NO WIRE. HOW?",
+   "facts": [
+    "The keyboard's chip powers the columns one at a time and reads the rows to find which key is down. (F02)",
+    "The keyboard sends a number for the key, not the letter. (F06)"
+   ],
+   "promise": "Inside is the four. Your computer checks its letter list, then types A.",
+   "scores": {
+    "specificity": 1,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "hidden-mechanism",
+   "spoken": "Press one key. A tiny radio inside starts calling out a number.",
+   "card": "A RADIO IN HERE",
+   "facts": [
+    "The keyboard sends a number for the key, not the letter. (F06)",
+    "A one is sent by nudging the radio wave's frequency slightly up, and a zero by nudging it slightly down. (F21)"
+   ],
+   "promise": "A chip finds the spot: key number four.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "extreme-close-up",
+   "frame0": "Low macro along wine-red keys with amber light glowing between them; a fingertip already coming down on the key marked A.",
+   "moves": "The A key sinks and its letter flares.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "The whole keyboard hanging open in layers: keys, switches, plate, circuit board, all drifting apart.",
+   "moves": "The layers keep opening and one green dot runs along the board.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "unusual-framing",
+   "frame0": "From under the A key, looking up: the glowing letter from below as the sky darkens with a giant fingertip.",
+   "moves": "The finger lands and the whole ceiling drops.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The A is pressed as the voice says it.",
+   "risk": "Nothing yet shows that the letter stays behind."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Asks what is inside straight away.",
+   "risk": "No press and no A on screen while the voice says so."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "The A looms over us and stays put.",
+   "risk": "A letter seen from below is mirrored and slow to read."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "Finger and key match the habit.",
+   "risk": "The missing wire can't be seen this close."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Opens the thing the question asks about.",
+   "risk": "Shows the works before the question ends."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "A fresh view of a habit.",
+   "risk": "Hard to tell it is a keyboard in one second."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "One key, one press.",
+   "risk": "The radio is out of sight."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The radio can be seen among the layers.",
+   "risk": "Tells the answer, a number, in the first line."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Already inside, where the radio is.",
+   "risk": "The antenna is nowhere in view."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The finger presses A on the words, then the twist breaks the viewer's prediction and leads straight into line 2.",
+  "judge": "fresh agent, 2026-12-16 (H1 11, H2 8, H3 7: only H1 passes). Its one change: on \"never leaves\" the key springs back with its A still glowing while an unlabelled spark drops away beneath it."
+ }
+}

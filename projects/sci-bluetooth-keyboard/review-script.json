@@ -1,0 +1,20 @@
+[
+  {"line": "3", "rule": "simplification", "severity": "major",
+   "fix": "F05 covers Cherry-style switches only, not every viewer's keyboard: 'Here, under each key, springy metal almost touches another piece.'"},
+  {"line": "8", "rule": "chain", "severity": "major",
+   "fix": "L3 is half said: nothing says the ones and zeros are the four: 'A radio sends four as ones and zeros: quicker, slower wiggles.'"},
+  {"line": "11", "rule": "ear", "severity": "major",
+   "fix": "'secret code' reuses line 6's 'code' (number four), so four sounds like the secret: keep it here and say 'number' in line 6 (see line 6)"},
+  {"line": "12", "rule": "chain", "severity": "major",
+   "fix": "L6's layout is missing, so 'looks it up' has no place to look and line 13 has nothing to change: 'Your computer finds four in its letter list, then types A.'"},
+  {"line": "14", "rule": "chain", "severity": "major",
+   "fix": "no line says the computer replies, and 'it' follows the France line: 'Message lost? Your keyboard just sends it again.'"},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "fix": "'spots where' is cut short (where what?): 'A chip spots which key. Its number is four.'"},
+  {"line": "9", "rule": "picture-first", "severity": "minor",
+   "fix": "line 8's 'wiggles' become 'waves' with no join: 'These wiggles are invisible waves, painted green. They spread at light speed.'"},
+  {"line": "10", "rule": "ear", "severity": "minor",
+   "fix": "'yours' is the viewer's, but the computer does the picking: 'But gadgets everywhere make waves. Which are your keyboard's?'"},
+  {"line": "13", "rule": "simplification", "severity": "minor",
+   "fix": "the keyboard layout matters, not the computer's language: 'Pick the French keyboard setting, and four types Q!'"}
+]

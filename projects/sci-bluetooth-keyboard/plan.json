@@ -1,0 +1,327 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain what a Bluetooth keyboard sends when you press a key, and how the computer turns it into a letter.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "pressing the key lets two metal contacts touch, so current can flow",
+   "claims": [
+    "F01",
+    "F05"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the chip checks the grid, finds the crossing and gets the key's number, four",
+   "claims": [
+    "F02",
+    "F07"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "a radio sends the number as ones and zeros, by wiggling a little quicker or slower",
+   "claims": [
+    "F21",
+    "F06"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the waves spread out through the room at light speed",
+   "claims": [
+    "F23",
+    "F25"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the computer picks out its own keyboard by a label and unlocks the message with a shared secret",
+   "claims": [
+    "F26",
+    "F27",
+    "F29",
+    "F32"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "the computer looks the number up in its layout and types the letter",
+   "claims": [
+    "F12"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F04",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F08",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F09",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F10",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F15",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F17",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F23",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F24",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F28",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F32",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F33",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F34",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F35",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F36",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F37",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F38",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F39",
+   "outcome": "CUT",
+   "reason": "not needed at this length, or true of one product only"
+  },
+  {
+   "claim": "F40",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F41",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "a label on a message",
+   "card": [
+    {
+     "part": "a label says which pair a parcel belongs to",
+     "real": "the access address marks one connection",
+     "maps": true
+    },
+    {
+     "part": "anyone can read a label",
+     "real": "the address is sent in the open",
+     "maps": true
+    },
+    {
+     "part": "a parcel goes to one door",
+     "real": "the radio waves reach every device nearby; the others ignore them",
+     "maps": false,
+     "breaks": "nothing is delivered to one place, so the picture shows the waves reaching everyone"
+    }
+   ],
+   "decision": "narration",
+   "why": "\"address\" is the spec's own word; label is the simpler noun"
+  },
+  {
+   "name": "green waves",
+   "card": [
+    {
+     "part": "rings opening from the antenna",
+     "real": "radio waves spreading from the antenna",
+     "maps": true
+    },
+    {
+     "part": "spacing of the rings",
+     "real": "frequency a little higher for one, lower for zero",
+     "maps": true
+    },
+    {
+     "part": "green, slow and centimetres thick",
+     "real": "invisible, at light speed, 12 cm long, and the change is far smaller",
+     "maps": false,
+     "breaks": "colour, speed and the size of the change are ours; line 9 says the colour is made up"
+    }
+   ],
+   "decision": "narration",
+   "why": "radio cannot be seen; the line says so aloud"
+  }
+ ],
+ "post_caption": [
+  "F10",
+  "F15",
+  "F16",
+  "F17",
+  "F18",
+  "F30",
+  "F40"
+ ],
+ "check_question": "Why can the same key type an A on one computer and a Q on another?"
+}
