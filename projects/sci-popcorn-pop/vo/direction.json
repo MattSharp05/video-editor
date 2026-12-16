@@ -1,0 +1,279 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "This popcorn seed looks dry. But hidden water is about to blow it apart.",
+   "stress": [
+    "hidden water"
+   ],
+   "direction": "Quick and close, a stop after \"dry\", then land hard on \"hidden water\".",
+   "speed": 0.915,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.2,
+   "wpm": 172,
+   "seconds": 4.88,
+   "start": 0.0,
+   "heard": "This popcorn seed looks dry, but hidden water is about to blow it apart.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "question",
+   "role": "rest",
+   "text": "How does a little water make popcorn pop?",
+   "stress": [
+    "little water"
+   ],
+   "direction": "A real question: slower, lift on \"pop\", let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.08,
+   "pauseAfterS": 0.4,
+   "wpm": 153,
+   "seconds": 3.13,
+   "start": 5.165,
+   "heard": "How does a little water make popcorn pop?",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Open a kernel up. The outside is a hard, tight shell.",
+   "stress": [
+    "shell"
+   ],
+   "direction": "Two short beats; knock on \"hard\" and \"tight\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 168,
+   "seconds": 3.94,
+   "start": 8.7,
+   "heard": "Open a kernel up. The outside is a hard, tight shell.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "parts",
+   "text": "The middle is starch, and water hides all through it.",
+   "stress": [
+    "water hides"
+   ],
+   "direction": "Soft and curious, like pointing at something small.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 166,
+   "seconds": 3.62,
+   "start": 12.88,
+   "heard": "The middle is starch, and water hides all through it.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Now add heat. The water gets hotter than boiling, but it can't get out.",
+   "stress": [
+    "can't get out"
+   ],
+   "direction": "Brisk start, then build; hit \"can't get out\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 169,
+   "seconds": 4.96,
+   "start": 16.745,
+   "heard": "Now add heat. The water gets hotter than boiling, but it can't get out.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A little turns to steam, and pushes on the shell.",
+   "stress": [
+    "pushes"
+   ],
+   "direction": "Steady, lean your weight on \"pushes\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 166,
+   "seconds": 3.62,
+   "start": 21.945,
+   "heard": "A little turns to steam and pushes on the shell.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The shell holds, like a locked lid.",
+   "stress": [
+    "holds"
+   ],
+   "direction": "Firm on \"holds\", lighter on the picture after it.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 166,
+   "seconds": 2.54,
+   "start": 25.81,
+   "heard": "The shell holds like a locked lid.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Inside, the starch goes soft, like jelly.",
+   "stress": [
+    "soft"
+   ],
+   "direction": "Ease off, warm and slow on \"soft\".",
+   "speed": 1.047,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 161,
+   "seconds": 2.62,
+   "start": 28.585,
+   "heard": "Inside the starch goes soft, like jelly.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "question",
+   "role": "rest",
+   "text": "More heat, more push. How much can it take?",
+   "stress": [
+    "more push",
+    "take"
+   ],
+   "direction": "Two quick steps up, then slow and tense, lift at the end, hold the silence.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.08,
+   "pauseAfterS": 0.4,
+   "wpm": 150,
+   "seconds": 3.6,
+   "start": 31.52,
+   "heard": "More heat, more push. How much can it take?",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "At about three hundred fifty-six degrees, it rips!",
+   "stress": [
+    "it rips"
+   ],
+   "direction": "Climb through the number, a tiny stop, then snap \"it rips\".",
+   "speed": 1.029,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 158,
+   "seconds": 3.04,
+   "start": 35.525,
+   "heard": "At about 356 degrees, it rips.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Steam puffs the starch into bubbly foam.",
+   "stress": [
+    "bubbly foam"
+   ],
+   "direction": "Bright and quick, a grin on \"bubbly foam\".",
+   "speed": 0.906,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 161,
+   "seconds": 2.62,
+   "start": 38.81,
+   "heard": "Steam puffs the starch into bubbly foam.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Then the starch kicks the pan like a leg, and the popcorn jumps!",
+   "stress": [
+    "kicks",
+    "jumps"
+   ],
+   "direction": "Like sharing a secret; punch \"kicks\", spring up on \"jumps\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 41.665,
+   "heard": "Then the starch kicks the pan like a leg, and the popcorn jumps.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The steam escapes, and the foam turns firm.",
+   "stress": [
+    "firm"
+   ],
+   "direction": "Let the air out on the first half, then flat and certain on \"firm\".",
+   "speed": 0.866,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 162,
+   "seconds": 2.97,
+   "start": 46.625,
+   "heard": "The steam escapes and the foam turns firm.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "explain",
+   "role": "limit",
+   "text": "But some kernels never pop. If one gets too dry, the push stays weak.",
+   "stress": [
+    "too dry"
+   ],
+   "direction": "Drop the energy, plain and a bit sorry for it.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.24,
+   "wpm": 167,
+   "seconds": 5.02,
+   "start": 49.835,
+   "heard": "But some kernels never pop. If one gets too dry, the push stays weak.",
+   "wordsOk": true
+  },
+  {
+   "id": "15",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "Every pop is trapped water, in a shell that won't let go. Until it does.",
+   "stress": [
+    "won't let go",
+    "Until it does"
+   ],
+   "direction": "A beat before it, slow and sure; stop, then drop \"Until it does\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.36,
+   "pauseAfterS": 0.32,
+   "wpm": 157,
+   "seconds": 5.72,
+   "start": 55.455,
+   "heard": "Every pop is trapped water in a shell that won't let go until it does.",
+   "wordsOk": true
+  }
+ ]
+}

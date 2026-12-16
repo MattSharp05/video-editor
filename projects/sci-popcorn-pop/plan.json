@@ -1,0 +1,259 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain why a popcorn kernel bursts and why a dried-out one doesn't.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "heat makes the trapped water hotter than boiling",
+   "claims": [
+    "F05",
+    "F04"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "a little water turns to steam and pushes on the shell",
+   "claims": [
+    "F05",
+    "F04"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the shell holds the pressure in",
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the hot starch goes soft",
+   "claims": [
+    "F09"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the shell rips and steam blows the starch into foam",
+   "claims": [
+    "F10",
+    "F07"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "steam leaves and the foam firms up",
+   "claims": [
+    "F11"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F03",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F06",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F08",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F12",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F13",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F15",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "on the chain or a stated qualification"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed, or sources disagree"
+  },
+  {
+   "claim": "F24",
+   "outcome": "SHOW",
+   "reason": "the picture carries it"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "a locked lid on a pot (pressure cooker)",
+   "card": [
+    {
+     "part": "locked lid",
+     "real": "hull",
+     "maps": true
+    },
+    {
+     "part": "steam under the lid",
+     "real": "steam in the kernel",
+     "maps": true
+    },
+    {
+     "part": "a cooker has a valve and is never meant to burst",
+     "real": "the hull has no valve and rips",
+     "maps": false,
+     "breaks": "the kernel fails, the pot does not"
+    }
+   ],
+   "decision": "narration",
+   "why": "Purdue and Wu & Schwartzberg use the same comparison; the next lines say where it ends (it rips)"
+  },
+  {
+   "name": "a leg that kicks",
+   "card": [
+    {
+     "part": "a leg pushes on the floor",
+     "real": "a nub of starch presses on the pan",
+     "maps": true
+    },
+    {
+     "part": "the push lifts the body",
+     "real": "the nub springs back and the popcorn jumps",
+     "maps": true
+    },
+    {
+     "part": "a leg has muscles that choose to push",
+     "real": "the starch is just pushed out and bounces",
+     "maps": false,
+     "breaks": "nothing decides to jump"
+    }
+   ],
+   "decision": "narration",
+   "why": "the paper itself calls it a leg"
+  },
+  {
+   "name": "jelly",
+   "card": [
+    {
+     "part": "jelly that wobbles and gives",
+     "real": "softened starch",
+     "maps": true
+    },
+    {
+     "part": "jelly gets runny when warm",
+     "real": "starch granules lose their stiffness with heat and water",
+     "maps": true
+    },
+    {
+     "part": "jelly sets when cold by gelling",
+     "real": "foam sets mostly by drying and cooling",
+     "maps": false,
+     "breaks": "setting is not the same process"
+    }
+   ],
+   "decision": "narration",
+   "why": "Quinn 2005 says jelly-like"
+  }
+ ],
+ "post_caption": [
+  "F01",
+  "F12",
+  "F16",
+  "F18",
+  "F20"
+ ],
+ "check_question": "Why does a dried-out kernel stay shut?"
+}

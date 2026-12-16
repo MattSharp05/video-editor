@@ -1,0 +1,145 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "hidden-mechanism",
+   "spoken": "This popcorn seed looks dry. But hidden water is about to blow it apart.",
+   "card": "HIDDEN WATER",
+   "facts": [
+    "The water is held in the starch that fills the kernel. (F02)",
+    "Steam blows the starch up into bubbles that make a foam (F10)"
+   ],
+   "promise": "Every pop is trapped water, in a shell that won't let go. Until it does.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "gap-question",
+   "spoken": "Why does popcorn explode, but plain dry seeds just sit there?",
+   "card": "WHY POPCORN POPS",
+   "facts": [
+    "Dry kernels never build enough pressure (F17)"
+   ],
+   "promise": "If one gets too dry, the push stays weak.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "unusual-comparison",
+   "spoken": "Every popcorn kernel is a tiny pressure cooker. And it is about to fail.",
+   "card": "A TINY PRESSURE COOKER",
+   "facts": [
+    "The hull works like a pressure cooker (F04)"
+   ],
+   "promise": "The shell holds, like a locked lid.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "extreme-close-up",
+   "frame0": "One amber kernel fills the frame on a hot steel pan, already rocking and trembling, a hairline of light on its shell.",
+   "moves": "It shakes harder; on \"blow it apart\" the shell unzips and white foam lunges at us in slow motion.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "A kernel already split open like a locket, blue water glints blinking on all through the white middle.",
+   "moves": "The glints shake and turn orange.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "apparent-impossibility",
+   "frame0": "A kernel frozen mid-burst in the air, shell pieces and foam hanging still around it.",
+   "moves": "Time crawls forward, the foam creeps out.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Looks dry, then water blows it apart on the words.",
+   "risk": "The water itself is unseen until line 4."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Shows the hidden water at once.",
+   "risk": "Answers the gap before the words open it."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Spectacular frame 0.",
+   "risk": "Already apart while the voice says it looks dry."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The seed is there to ask about.",
+   "risk": "No plain seed beside it to compare."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Shows what is inside.",
+   "risk": "Gives away the answer."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The explosion is the question.",
+   "risk": "No still seed to contrast."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Trembling reads as pressure.",
+   "risk": "Pressure cooker needs explaining to a child."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The cutaway looks like a vessel.",
+   "risk": "Too much to read in one second."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The failure is on screen.",
+   "risk": "It has failed already when the voice says about to."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The kernel looks dry and trembles while the voice says so, then opens on blow it apart.",
+  "judge": "fresh agent, 2026-12-16 (H1 10, H2 6, H3 8: only H1 passes)"
+ }
+}

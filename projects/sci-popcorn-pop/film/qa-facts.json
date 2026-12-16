@@ -1,0 +1,380 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  2.4,
+  5.1,
+  8.633,
+  10.3,
+  12.833,
+  14.767,
+  16.7,
+  18.4,
+  20.467,
+  21.9,
+  23.7,
+  25.767,
+  28.533,
+  31.467,
+  33.7,
+  35.467,
+  38.133,
+  39.933,
+  41.6,
+  44.667,
+  46.567,
+  47.7,
+  49.8,
+  52.133,
+  55.4,
+  57.5,
+  59.733
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.76,
+   "text": "This popcorn"
+  },
+  {
+   "in": 0.76,
+   "out": 2.46,
+   "text": "seed looks dry"
+  },
+  {
+   "in": 2.46,
+   "out": 3.3,
+   "text": "But hidden water"
+  },
+  {
+   "in": 3.3,
+   "out": 4.12,
+   "text": "is about to"
+  },
+  {
+   "in": 4.12,
+   "out": 5.165,
+   "text": "blow it apart"
+  },
+  {
+   "in": 5.165,
+   "out": 5.925,
+   "text": "How does a"
+  },
+  {
+   "in": 5.925,
+   "out": 6.485,
+   "text": "little water"
+  },
+  {
+   "in": 6.485,
+   "out": 7.545,
+   "text": "make popcorn"
+  },
+  {
+   "in": 7.545,
+   "out": 8.61,
+   "text": "pop?"
+  },
+  {
+   "in": 8.7,
+   "out": 9.58,
+   "text": "Open a kernel"
+  },
+  {
+   "in": 9.58,
+   "out": 10.31,
+   "text": "up"
+  },
+  {
+   "in": 10.36,
+   "out": 10.92,
+   "text": "The outside"
+  },
+  {
+   "in": 10.92,
+   "out": 11.92,
+   "text": "is a hard"
+  },
+  {
+   "in": 11.92,
+   "out": 12.88,
+   "text": "tight shell"
+  },
+  {
+   "in": 12.88,
+   "out": 13.78,
+   "text": "The middle is"
+  },
+  {
+   "in": 13.78,
+   "out": 14.55,
+   "text": "starch"
+  },
+  {
+   "in": 14.82,
+   "out": 15.62,
+   "text": "and water hides"
+  },
+  {
+   "in": 15.62,
+   "out": 16.4,
+   "text": "all through"
+  },
+  {
+   "in": 16.4,
+   "out": 16.745,
+   "text": "it"
+  },
+  {
+   "in": 16.745,
+   "out": 18.335,
+   "text": "Now add heat"
+  },
+  {
+   "in": 18.445,
+   "out": 19.205,
+   "text": "The water gets"
+  },
+  {
+   "in": 19.205,
+   "out": 19.865,
+   "text": "hotter than"
+  },
+  {
+   "in": 19.865,
+   "out": 20.505,
+   "text": "boiling"
+  },
+  {
+   "in": 20.505,
+   "out": 21.125,
+   "text": "but it can't"
+  },
+  {
+   "in": 21.125,
+   "out": 21.945,
+   "text": "get out"
+  },
+  {
+   "in": 21.945,
+   "out": 22.885,
+   "text": "A little turns"
+  },
+  {
+   "in": 22.885,
+   "out": 23.765,
+   "text": "to steam"
+  },
+  {
+   "in": 23.765,
+   "out": 24.925,
+   "text": "and pushes on"
+  },
+  {
+   "in": 24.925,
+   "out": 25.81,
+   "text": "the shell"
+  },
+  {
+   "in": 25.81,
+   "out": 27.01,
+   "text": "The shell holds"
+  },
+  {
+   "in": 27.01,
+   "out": 27.97,
+   "text": "like a locked"
+  },
+  {
+   "in": 27.97,
+   "out": 28.585,
+   "text": "lid"
+  },
+  {
+   "in": 28.585,
+   "out": 29.045,
+   "text": "Inside"
+  },
+  {
+   "in": 29.045,
+   "out": 29.905,
+   "text": "the starch goes"
+  },
+  {
+   "in": 29.905,
+   "out": 30.635,
+   "text": "soft"
+  },
+  {
+   "in": 30.745,
+   "out": 31.51,
+   "text": "like jelly"
+  },
+  {
+   "in": 31.52,
+   "out": 32.7,
+   "text": "More heat"
+  },
+  {
+   "in": 32.7,
+   "out": 33.61,
+   "text": "more push"
+  },
+  {
+   "in": 33.76,
+   "out": 34.4,
+   "text": "How much can"
+  },
+  {
+   "in": 34.4,
+   "out": 35.435,
+   "text": "it take?"
+  },
+  {
+   "in": 35.525,
+   "out": 37.045,
+   "text": "At about 356"
+  },
+  {
+   "in": 37.045,
+   "out": 38.075,
+   "text": "degrees"
+  },
+  {
+   "in": 38.185,
+   "out": 38.81,
+   "text": "it rips!"
+  },
+  {
+   "in": 38.81,
+   "out": 39.63,
+   "text": "Steam puffs"
+  },
+  {
+   "in": 39.63,
+   "out": 40.55,
+   "text": "the starch into"
+  },
+  {
+   "in": 40.55,
+   "out": 41.665,
+   "text": "bubbly foam"
+  },
+  {
+   "in": 41.665,
+   "out": 42.565,
+   "text": "Then the starch"
+  },
+  {
+   "in": 42.565,
+   "out": 43.505,
+   "text": "kicks the pan"
+  },
+  {
+   "in": 43.505,
+   "out": 44.705,
+   "text": "like a leg"
+  },
+  {
+   "in": 44.705,
+   "out": 45.525,
+   "text": "and the popcorn"
+  },
+  {
+   "in": 45.525,
+   "out": 46.625,
+   "text": "jumps!"
+  },
+  {
+   "in": 46.625,
+   "out": 47.225,
+   "text": "The steam"
+  },
+  {
+   "in": 47.225,
+   "out": 47.745,
+   "text": "escapes"
+  },
+  {
+   "in": 47.745,
+   "out": 48.705,
+   "text": "and the foam"
+  },
+  {
+   "in": 48.705,
+   "out": 49.835,
+   "text": "turns firm"
+  },
+  {
+   "in": 49.835,
+   "out": 50.855,
+   "text": "But some kernels"
+  },
+  {
+   "in": 50.855,
+   "out": 52.175,
+   "text": "never pop"
+  },
+  {
+   "in": 52.175,
+   "out": 52.855,
+   "text": "If one gets"
+  },
+  {
+   "in": 52.855,
+   "out": 53.755,
+   "text": "too dry"
+  },
+  {
+   "in": 53.755,
+   "out": 54.455,
+   "text": "the push stays"
+  },
+  {
+   "in": 54.455,
+   "out": 55.165,
+   "text": "weak"
+  },
+  {
+   "in": 55.455,
+   "out": 56.615,
+   "text": "Every pop is"
+  },
+  {
+   "in": 56.615,
+   "out": 57.555,
+   "text": "trapped water"
+  },
+  {
+   "in": 57.555,
+   "out": 58.275,
+   "text": "in a shell"
+  },
+  {
+   "in": 58.275,
+   "out": 59.175,
+   "text": "that won't let"
+  },
+  {
+   "in": 59.175,
+   "out": 59.795,
+   "text": "go"
+  },
+  {
+   "in": 59.795,
+   "out": 61.485,
+   "text": "Until it does"
+  }
+ ],
+ "numbers": [
+  {
+   "text": "356\u00b0F",
+   "in": 35.567,
+   "next": 38.133,
+   "key": true
+  }
+ ],
+ "labels": [],
+ "keyed": []
+}

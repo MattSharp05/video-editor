@@ -1,0 +1,255 @@
+{
+ "target_s": 60,
+ "structure": "unexpected-fact-cause-implication",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "This popcorn seed looks dry. But hidden water is about to blow it apart.",
+   "caption": "This popcorn seed looks dry. But hidden water is about to blow it apart.",
+   "stress": [
+    "hidden water"
+   ],
+   "direction": "Quick and close, a stop after \"dry\", then land hard on \"hidden water\".",
+   "ideas": 2,
+   "claims": [
+    "F02",
+    "F10"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "rest",
+   "tone": "question",
+   "text": "How does a little water make popcorn pop?",
+   "caption": "How does a little water make popcorn pop?",
+   "stress": [
+    "little water"
+   ],
+   "direction": "A real question: slower, lift on \"pop\", let it hang.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Open a kernel up. The outside is a hard, tight shell.",
+   "caption": "Open a kernel up. The outside is a hard, tight shell.",
+   "stress": [
+    "shell"
+   ],
+   "direction": "Two short beats; knock on \"hard\" and \"tight\".",
+   "ideas": 1,
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "parts",
+   "tone": "explain",
+   "text": "The middle is starch, and water hides all through it.",
+   "caption": "The middle is starch, and water hides all through it.",
+   "stress": [
+    "water hides"
+   ],
+   "direction": "Soft and curious, like pointing at something small.",
+   "ideas": 2,
+   "claims": [
+    "F02"
+   ]
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Now add heat. The water gets hotter than boiling, but it can't get out.",
+   "caption": "Now add heat. The water gets hotter than boiling, but it can't get out.",
+   "stress": [
+    "can't get out"
+   ],
+   "direction": "Brisk start, then build; hit \"can't get out\".",
+   "ideas": 2,
+   "claims": [
+    "F05",
+    "F04"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A little turns to steam, and pushes on the shell.",
+   "caption": "A little turns to steam, and pushes on the shell.",
+   "stress": [
+    "pushes"
+   ],
+   "direction": "Steady, lean your weight on \"pushes\".",
+   "ideas": 1,
+   "claims": [
+    "F05",
+    "F04"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The shell holds, like a locked lid.",
+   "caption": "The shell holds, like a locked lid.",
+   "stress": [
+    "holds"
+   ],
+   "direction": "Firm on \"holds\", lighter on the picture after it.",
+   "ideas": 1,
+   "claims": [
+    "F04"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Inside, the starch goes soft, like jelly.",
+   "caption": "Inside, the starch goes soft, like jelly.",
+   "stress": [
+    "soft"
+   ],
+   "direction": "Ease off, warm and slow on \"soft\".",
+   "ideas": 1,
+   "claims": [
+    "F09"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "9",
+   "role": "rest",
+   "tone": "question",
+   "text": "More heat, more push. How much can it take?",
+   "caption": "More heat, more push. How much can it take?",
+   "stress": [
+    "more push",
+    "take"
+   ],
+   "direction": "Two quick steps up, then slow and tense, lift at the end, hold the silence.",
+   "ideas": 1,
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "10",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "At about three hundred fifty-six degrees, it rips!",
+   "caption": "At about 356 degrees, it rips!",
+   "stress": [
+    "it rips"
+   ],
+   "direction": "Climb through the number, a tiny stop, then snap \"it rips\".",
+   "ideas": 1,
+   "claims": [
+    "F07"
+   ]
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Steam puffs the starch into bubbly foam.",
+   "caption": "Steam puffs the starch into bubbly foam.",
+   "stress": [
+    "bubbly foam"
+   ],
+   "direction": "Bright and quick, a grin on \"bubbly foam\".",
+   "ideas": 1,
+   "claims": [
+    "F10"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "12",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "Then the starch kicks the pan like a leg, and the popcorn jumps!",
+   "caption": "Then the starch kicks the pan like a leg, and the popcorn jumps!",
+   "stress": [
+    "kicks",
+    "jumps"
+   ],
+   "direction": "Like sharing a secret; punch \"kicks\", spring up on \"jumps\".",
+   "ideas": 1,
+   "claims": [
+    "F21"
+   ]
+  },
+  {
+   "id": "13",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The steam escapes, and the foam turns firm.",
+   "caption": "The steam escapes, and the foam turns firm.",
+   "stress": [
+    "firm"
+   ],
+   "direction": "Let the air out on the first half, then flat and certain on \"firm\".",
+   "ideas": 2,
+   "claims": [
+    "F11"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "14",
+   "role": "limit",
+   "tone": "explain",
+   "text": "But some kernels never pop. If one gets too dry, the push stays weak.",
+   "caption": "But some kernels never pop. If one gets too dry, the push stays weak.",
+   "stress": [
+    "too dry"
+   ],
+   "direction": "Drop the energy, plain and a bit sorry for it.",
+   "ideas": 2,
+   "claims": [
+    "F17"
+   ]
+  },
+  {
+   "id": "15",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "Every pop is trapped water, in a shell that won't let go. Until it does.",
+   "caption": "Every pop is trapped water, in a shell that won't let go. Until it does.",
+   "stress": [
+    "won't let go",
+    "Until it does"
+   ],
+   "direction": "A beat before it, slow and sure; stop, then drop \"Until it does\".",
+   "ideas": 1,
+   "claims": [
+    "F04",
+    "F05"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "15"
+  },
+  {
+   "kind": "mid",
+   "opens": "9",
+   "closes": "10",
+   "question": "How much can the shell take?"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "Nothing says more heat makes the push grow, so line 10's rip has a temperature but no cause. The question also asks 'how long' and gets a temperature. Use this turn for the missing step: 'More heat, more push. How much can the shell take?' (then cite F04; it is no longer an empty rest)"},
+  {"line": "10", "rule": "numbers", "severity": "major",
+   "fix": "'Degrees' has no scale, and F07's caveat (the kernel's own temperature, not a stove setting) is lost. Say: 'When the kernel hits about three hundred fifty-six degrees Fahrenheit, it rips!' (make 'the shell rips' if 'it' then reads as the kernel)"},
+  {"line": "13", "rule": "analogy", "severity": "major",
+   "fix": "'Like a leg' has no mapping card in plan.json. Add one (pushes on the pan and springs back = maps; no muscle or joint = breaks), or drop it: 'Look! Soft starch pushes off the pan, and the popcorn jumps!'"},
+  {"line": "14", "rule": "simplification", "severity": "major",
+   "fix": "F17's caveat is dropped: it holds for very dry kernels; partly dried ones usually still pop, only smaller. Say: 'But some kernels never pop. If one gets too dry, the push stays too weak.'"},
+  {"line": "13", "rule": "chain", "severity": "minor",
+   "fix": "The jump comes after 'the foam turns firm', but in F21 the leg springs while the kernel is still bursting, about 20 ms in. Move this line between 11 and 12 (the structure allows evidence between links)"},
+  {"line": "13", "rule": "ear", "severity": "minor",
+   "fix": "The subject is wrong for the second verb: the starch pushes, but the whole kernel jumps. Say 'and the kernel jumps!'"},
+  {"line": "3", "rule": "ear", "severity": "minor",
+   "fix": "'One' follows 'pop' in line 2, so it has no clear noun, and 'kernel' is first heard in line 14 after 'seed' in line 1. Say: 'Open a kernel up. The outside is a hard, tight shell.'"},
+  {"line": "script", "rule": "picture-first", "severity": "minor",
+   "fix": "The word 'popcorn' is never spoken or captioned, and no card names it. Name it once early, e.g. line 2: 'How does a little water make popcorn pop?'"},
+  {"line": "14", "rule": "numbers", "severity": "minor",
+   "fix": "F16 is cited, but it is about a cut or weak hull, which the line never mentions. Drop F16 from this line's claims and keep F17 (then mark F16 something other than SAY in plan.json)"}
+]

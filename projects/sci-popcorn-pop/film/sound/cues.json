@@ -1,0 +1,261 @@
+{
+ "cues": [
+  {
+   "at": 0.0,
+   "src": "synth-sizzle-1",
+   "gain": -27,
+   "what": "pan sizzle",
+   "bed": true
+  },
+  {
+   "at": 2.6,
+   "src": "synth-rumble-1",
+   "gain": -15,
+   "what": "strain builds",
+   "bed": true
+  },
+  {
+   "at": 4.0,
+   "src": "synth-pop-big",
+   "gain": -5,
+   "what": "the hook pop",
+   "word": "blow"
+  },
+  {
+   "at": 4.02,
+   "src": "impact-deep.flac",
+   "gain": -13,
+   "what": "weight under the pop",
+   "word": "blow"
+  },
+  {
+   "at": 6.14,
+   "src": "synth-pop-2",
+   "gain": -15,
+   "what": "one pops behind",
+   "word": "water"
+  },
+  {
+   "at": 6.985,
+   "src": "synth-pop-1",
+   "gain": -14,
+   "what": "one pops behind",
+   "word": "popcorn"
+  },
+  {
+   "at": 9.4,
+   "src": "ship-creak.flac",
+   "gain": -17,
+   "what": "shell hinges open",
+   "word": "kernel"
+  },
+  {
+   "at": 11.5,
+   "src": "synth-knock-420",
+   "gain": -9,
+   "what": "hammer on the shell",
+   "word": "hard"
+  },
+  {
+   "at": 11.92,
+   "src": "synth-knock-460",
+   "gain": -9,
+   "what": "hammer on the shell",
+   "word": "tight"
+  },
+  {
+   "at": 14.84,
+   "src": "bubbles-burst.flac",
+   "gain": -22,
+   "what": "water lights up",
+   "word": "water"
+  },
+  {
+   "at": 16.7,
+   "src": "synth-sizzle-2",
+   "gain": -27,
+   "what": "pan sizzle",
+   "bed": true
+  },
+  {
+   "at": 17.375,
+   "src": "synth-gas",
+   "gain": -13,
+   "what": "gas catches",
+   "word": "heat"
+  },
+  {
+   "at": 22.585,
+   "src": "synth-steam-22",
+   "gain": -19,
+   "what": "drop flashes to steam",
+   "word": "turns"
+  },
+  {
+   "at": 24.285,
+   "src": "synth-thud-0",
+   "gain": -8,
+   "what": "steam hits the wall",
+   "word": "pushes"
+  },
+  {
+   "at": 25.225,
+   "src": "synth-thud-1",
+   "gain": -8,
+   "what": "steam hits the wall",
+   "word": "shell"
+  },
+  {
+   "at": 25.867,
+   "src": "tile-clicks.flac",
+   "gain": -27,
+   "what": "lid rattles",
+   "bed": true
+  },
+  {
+   "at": 26.47,
+   "src": "vault-clank.flac",
+   "gain": -20,
+   "what": "the lock holds",
+   "word": "holds"
+  },
+  {
+   "at": 30.745,
+   "src": "synth-wobble",
+   "gain": -13,
+   "what": "jelly wobble",
+   "word": "like"
+  },
+  {
+   "at": 32.12,
+   "src": "synth-thud-2",
+   "gain": -8,
+   "what": "step up",
+   "word": "heat"
+  },
+  {
+   "at": 32.76,
+   "src": "synth-thud-3",
+   "gain": -7,
+   "what": "step up",
+   "word": "push"
+  },
+  {
+   "at": 33.7,
+   "src": "synth-rumble-2",
+   "gain": -10,
+   "what": "strain climbs to the rip",
+   "bed": true
+  },
+  {
+   "at": 38.165,
+   "src": "synth-pop-rip",
+   "gain": -4,
+   "what": "the shell rips",
+   "word": "rips"
+  },
+  {
+   "at": 38.185,
+   "src": "impact-deep.flac",
+   "gain": -12,
+   "what": "weight under the rip",
+   "word": "rips"
+  },
+  {
+   "at": 38.265,
+   "src": "synth-steam-23",
+   "gain": -17,
+   "what": "steam jets out",
+   "word": "rips"
+  },
+  {
+   "at": 40.033,
+   "src": "bubbles-burst.flac",
+   "gain": -18,
+   "what": "bubbles swell"
+  },
+  {
+   "at": 41.6,
+   "src": "synth-sizzle-3",
+   "gain": -27,
+   "what": "pan sizzle",
+   "bed": true
+  },
+  {
+   "at": 42.565,
+   "src": "synth-kick",
+   "gain": -7,
+   "what": "leg hits the pan",
+   "word": "kicks"
+  },
+  {
+   "at": 45.275,
+   "src": "whoosh-deep.flac",
+   "gain": -17,
+   "what": "it sails up",
+   "word": "jumps"
+  },
+  {
+   "at": 46.567,
+   "src": "synth-steam-24",
+   "gain": -19,
+   "what": "steam escapes"
+  },
+  {
+   "at": 49.195,
+   "src": "synth-knock-380",
+   "gain": -11,
+   "what": "hammer on firm foam",
+   "word": "firm"
+  },
+  {
+   "at": 49.595,
+   "src": "synth-knock-360",
+   "gain": -14,
+   "what": "hammer on firm foam"
+  },
+  {
+   "at": 49.8,
+   "src": "synth-sizzle-4",
+   "gain": -27,
+   "what": "pan sizzle",
+   "bed": true
+  },
+  {
+   "at": 56.615,
+   "src": "synth-thud-5",
+   "gain": -10,
+   "what": "push from inside",
+   "word": "trapped"
+  },
+  {
+   "at": 58.22,
+   "src": "padlock-close.flac",
+   "gain": -19,
+   "what": "the shell shuts"
+  },
+  {
+   "at": 58.4,
+   "src": "synth-rumble-3",
+   "gain": -12,
+   "what": "strain",
+   "bed": true
+  },
+  {
+   "at": 59.733,
+   "src": "synth-sizzle-5",
+   "gain": -25,
+   "what": "pan sizzle",
+   "bed": true
+  },
+  {
+   "at": 60.305,
+   "src": "synth-popcorn x26",
+   "gain": -12,
+   "what": "the whole pan goes",
+   "word": "does",
+   "bed": true
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}
