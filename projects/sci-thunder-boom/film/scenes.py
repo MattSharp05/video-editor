@@ -27,12 +27,24 @@ def vane_spin(at, turns=2.2, dur=2.4):
 
 
 # ---------------------------------------------------------------- 1 the strike
+def soft_belly(m, z0, z1):
+    """The underside of a near cloud fades into the sky between heights z0 and z1, so its rim is not a cut-out edge."""
+    N, L = nodes(m)
+    g, sp, nz = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeTexNoise")
+    L(g.outputs["Position"], sp.inputs[0])
+    L(g.outputs["Position"], nz.inputs["Vector"])
+    nz.inputs["Scale"].default_value = .45
+    h = math_(m, "ADD", sp.outputs[2], math_(m, "MULTIPLY", math_(m, "SUBTRACT", nz.outputs[0], .5), 3.0))
+    L(math_(m, "POWER", step_(m, h, z0, z1, 0, 1), 1.5), B.bsdf(m).inputs["Alpha"])
+    return m
+
+
 @B.shot("s01", "cycles", 40)
 def s01(S):
     night(1.15, 1.2)
     meadow(S, puddle=False)
     b = meadow_bolt(S, lamp=.5)
-    cloud(S, cloud_mat(S, lambda t: 1.6, (1.0, 8, 13), 14, ns=.2), (0, 16, 15.5), (5.4, 2.0, .62), 360, 4, .10, drift=.05, k=4.5, rr=(.26, .36), bumps=((.55, .20), (.22, .09)))
+    cloud(S, soft_belly(cloud_mat(S, lambda t: 2.4, (1.0, 8, 13), 14, ns=.2), 13.5, 19), (0, 16, 15.5), (5.4, 2.0, .62), 360, 4, .10, drift=.05, k=4.5, rr=(.26, .36), bumps=((.55, .20), (.22, .09)))
     rain(S, b.P, 1700, 3, (-3.4, 3.6), (-2.2, 8), 6.2, speed=1.1, size=(.0030, .0052), stretch=13, light=.16, sub=2)
     z0 = meadow_z(*MHIT)
     sparks(S, (*MHIT, z0 + .05))
@@ -107,7 +119,7 @@ def s16(S):
     rt = lambda t: 0 if t < t0 else math.exp(-(t - t0) * 2.2)
     R = lambda t: 2.0 + 6.5 * max(0, t - t0 + .22)
     yard(S, vane_spin(t0, 2.6, 2.2), rt, n=14000)
-    front(S, (4.2, 3.0), lambda t: 4.3 + 4.6 * t, lambda t: 1.3 * (1 - B.smooth(4.3 + 4.6 * t, 6.6, 8.4)), ground, height=1.9)
+    front(S, (4.2, 3.0), lambda t: 4.3 + 4.6 * t, lambda t: .9 * (1 - B.smooth(4.3 + 4.6 * t, 5.0, 6.9)), ground, height=1.9)
     B.area("Side", (3.5, 1.5, 3.4), (-1.7, .2, 1.2), 420, 1.4, (.70, .72, 1))
     bloom(S, .5, .3, 2.5)
     jolt = lambda t: .05 * settle(t, t0, 5, 38)
@@ -263,7 +275,7 @@ def s06(S):
     c0 = (x0, 1.5, -1.9)                                    # the air behind heats with the column, from the bulb up
     P = field(.21, lambda x, y, z: True, (-3.2, 1.5, -7.0), (3.2, 1.9, 4.2), 9, .28)
     beads(S, P, [c0] * len(P), sizes(len(P), .085), air_mat("AirB", (.015, .07, .28), hot=(.26, .045, .0), emit=.01), heat=lambda t: 1.6,
-          spread_heat=lambda t: .8 + 1.9 * lv(t), jitter=.03, sub=3)
+          spread_heat=lambda t: .8 + 1.9 * lv(t), jitter=.07, sub=3)
     cam(S, lambda t: (B.lerp((.5, -8.6, -.2), (.15, -7.9, -.05), B.smooth(t, 0, S.dur)), (0, 0, -.45)), 36)
 
 
@@ -273,7 +285,7 @@ def s07(S):
     P = field(.15, lambda x, y, z: abs(x) < 3.6 and y > -.1, (-3.6, -.1, -4.6), (3.0, .4, 3.8), 4, .26)
     th = S.cue("millionths")
     beads(S, [p + Vector((.42, 1.0, .3)) for p in P], [(.42, 1.0, p.z + .3) for p in P], sizes(len(P), .062), air_mat("AirB", (.05, .22, .75), emit=.05),
-          heat=lambda t: 2.6 * B.smooth(t, th - .1, th + .35), spread_heat=.34, jitter=.008, sub=3)
+          heat=lambda t: 2.6 * B.smooth(t, th - .1, th + .35), spread_heat=.34, jitter=.045, sub=3)
     e = B.empty("Watch", (-.50, -.6, -.35))
     e.scale = (.60,) * 3
     e.rotation_euler = (0, 0, math.radians(-8))
@@ -291,7 +303,8 @@ def s07(S):
     add(B.prim("torus", "Rim", met, (0, -.02, 0), major_radius=.82, minor_radius=.07, major_segments=128, minor_segments=24), (pi / 2, 0, 0))
     add(B.prim("cylinder", "Face", face, (0, -.02, 0), radius=.78, depth=.03, vertices=128), (pi / 2, 0, 0))
     add(B.prim("cylinder", "Stem", met, (0, .10, .98), radius=.10, depth=.24, vertices=48))
-    add(B.prim("cylinder", "Button", red, (0, .10, 1.14), radius=.17, depth=.14, vertices=48))
+    bt = add(B.prim("cylinder", "Button", red, (0, .10, 1.14), radius=.17, depth=.14, vertices=48))
+    B.track(bt, "location", lambda t: (0, .10, 1.14 - .07 * B.smooth(t, th - .16, th - .06) * (1 - B.smooth(t, th + .10, th + .28))), S)
     add(B.prim("torus", "Loop", met, (0, .10, 1.30), major_radius=.20, minor_radius=.035), (pi / 2, 0, 0))
     for k in range(60):
         a = 2 * pi * k / 60
@@ -306,7 +319,7 @@ def s07(S):
     q = B.prim("cylinder", "Hub", met, (0, -.01, 0), radius=.07, depth=.05, vertices=32)
     q.rotation_euler = (pi / 2, 0, 0)
     q.parent = h
-    B.track(h, "rotation_euler", lambda t: (0, .006 * B.smooth(t, th, S.dur), 0), S)
+    B.track(h, "rotation_euler", lambda t: (0, .075 * B.smooth(t, th, S.dur + .3) + .014 * sin(t * 55) * B.smooth(t, th, th + .1), 0), S)
     B.area("Face", (-2, -5, 1.5), (0, -.6, -.5), 120, 1.6, (1, .96, .9))
     bloom(S, .5, .25, 1.6)
     cam(S, lambda t: (B.lerp((.2, -6.0, .15), (.05, -5.2, .0), B.smooth(t, 0, S.dur)), (0, 0, .12)), 36)
@@ -421,7 +434,7 @@ def s17(S):
     B.box = box
     wd = B.mat("SillW", (.36, .20, .10), .45, bump=(24, .35), noise=(5, (.24, .12, .06), .9))
     wh = B.mat("FrameW", (.70, .68, .62), .5)
-    box("Sill", wd, (0, 0, -.06), (5, 1.5, .12), .03)
+    box("Sill", wd, (0, -.95, -.06), (5, 3.4, .12), .03)
     for x in (-1.15, 1.15):
         box("Jamb", wh, (x, .72, 1.7), (.16, .14, 3.6), .02)
     box("Mid", wh, (0, .74, 2.05), (2.3, .10, .10), .02)
@@ -488,7 +501,7 @@ def s19(S):
         t0 = 0.0
         hits.append(t0 + D / v)
         R = lambda t, D=D: B.clamp((t - t0) * v, .02, D)
-        o = B.prim("uv_sphere", f"Wv{i}", shell_mat(f"Wv{i}M", GOLD, S, lambda t, D=D: 1.5 * B.smooth(t, .05, .25) * (1 - B.smooth((t - t0) * v, D, D + 1.1)), 4.0, .004), p, radius=1, segments=96, ring_count=48)
+        o = B.prim("uv_sphere", f"Wv{i}", shell_mat(f"Wv{i}M", GOLD, S, lambda t, D=D: 1.25 * B.smooth(t, .05, .25) * (1 - B.smooth((t - t0) * v, D - .3, D + 2.2)), 4.0, .004), p, radius=1, segments=96, ring_count=48)
         B.track(o, "scale", lambda t: (max(.02, (t - t0) * v),) * 3, S)
         o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         k = B.prim("uv_sphere", "Knot", B.emission("KnotM", (1, .55, .05), 7), p, radius=.11)
@@ -507,8 +520,9 @@ def s20(S):
     b = Bolt(S, ONE, r=.036, halo=.7, lamp=.8)
     cloud(S, cloud_mat(S, lambda t: 2.4, (.35, 1.0, CLOUD_Z + .6)))
     t0 = tk - .62
+    rain(S, b.P, 2200, 3, (-7, 7.5), (-3.5, 8), 8.6, speed=1.4, size=(.007, .012), stretch=7, light=.18)
     loud = lambda u: math.exp(-((u - .43) / .022) ** 2) + .34 * math.exp(-((u - .50) / .03) ** 2)
-    bars(S, .0, -4.2, .62, 2.9, loud, t0, t0 + 1.45, top=1.25)
+    bars(S, .0, -4.2, .62, 2.45, loud, t0, t0 + 1.45, top=1.25)
     bloom(S, .5, .3, 2.5)
     cam(S, lambda t: (B.lerp((.35, -10.2, 1.9), (.2, -9.4, 1.8), B.smooth(t, 0, S.dur)), (.0, .8, 1.95)), 37)
 
@@ -525,7 +539,7 @@ def s21(S):
         R = lambda t, i=i: max(.02, 9 + 13 * t + 5.4 * i)
         front(S, FAR, R, lambda t, R=R: .62 * B.smooth(R(t), 6, 12) * (1 - B.smooth(R(t), 36, 45)), valley_z, height=.9, name=f"Fr{i}")
     loud = lambda u: B.smooth(u, 0, .14) * (1 - .9 * B.smooth(u, .62, 1)) * (.62 + .38 * sin(u * 31) * sin(u * 12.3 + 1))
-    bars(S, .0, -3.6, .97, 2.15, loud, t0, S.dur - .15, top=.40)
+    bars(S, .0, -3.6, .97, 1.85, loud, t0, S.dur - .15, top=.40)
     bloom(S, .5, .3, 2.5)
     cam(S, lambda t: (B.lerp((-.05, -7.9, 2.35), (.0, -7.5, 2.3), B.smooth(t, 0, S.dur)), (.35, 8, 1.5)), 35)
 
@@ -570,21 +584,18 @@ def s23(S):
 def s24(S):
     night(1.0, .9)
     meadow(S, puddle=False)
-    b = meadow_bolt(S, lambda t: 0.0, lamp=0, halo=0)
-    r = random.Random(3)
-    Q, ax = [], []
-    z = meadow_z(*MHIT) + .04
-    while z < 9:
-        a = at_height(b.P, z)
-        for _ in range(2):
-            an, q = r.uniform(0, 2 * pi), r.uniform(0, .035)
-            Q.append(Vector((a.x + q * cos(an), a.y + q * sin(an), z + r.uniform(-.01, .01))))
-            ax.append((a.x, a.y, z))
-        z += .034
-    h = lambda t: B.smooth(t, S.cue("line") - .05, S.cue("line") + .5)
-    Qa, axa = air_round(S, b, .19, .95, (.12, 4.2))
-    beads(S, Qa, axa, sizes(len(Qa), .017), air_mat("AirF", (.05, .22, .75), emit=.16), jitter=.014, sub=2, name="Faint")
-    beads(S, Q, ax, sizes(len(Q), .027), air_mat("AirT", (.06, .26, .85), emit=.45), heat=lambda t: 1.3 * h(t), spread_heat=1.0, jitter=.006, sub=2)
+    on = S.cue("thin") - .40                              # the bolt first, then the air along it heats: cause before effect
+    b = meadow_bolt(S, lambda t: .08 + .22 * B.smooth(t, on, on + .45) if t >= on else 0.0, r=.022, lamp=.5, halo=.8)
+    h = lambda t: B.smooth(t, on + .30, S.cue("line") + .55)
+    Q, ax = air_round(S, b, .165, 1.25, (.12, 5.2), front=.75)
+    z = meadow_z(*MHIT) + .06                             # the thin line itself: beads one above the other
+    while z < 5.2:
+        p = at_height(b.P, z)
+        Q.append(Vector((p.x + (.062 if len(Q) % 2 else -.062), p.y - .02, z)))     # hugging the bolt on both sides
+        ax.append((p.x, p.y, z))
+        z += .060
+    beads(S, Q, ax, sizes(len(Q), .036), air_mat("AirB", (.05, .22, .75), emit=.07), heat=lambda t: 1.25 * h(t), spread_heat=.27, jitter=.030, sub=3)
+    rain(S, b.P, 900, 3, (-3.4, 3.6), (1.8, 8), 6.2, speed=1.1, size=(.0030, .0052), stretch=13, light=.16, sub=2)
     for i in range(4):
         p = at_height(b.P, .5 + i * 1.1)
         B.track(B.point(f"W{i}", (p.x, p.y - .12, p.z), 0, .15, (1, .42, .10)).data, "energy", lambda t: 30 * h(t), S)
@@ -600,8 +611,8 @@ def s25(S):
     t0 = S.cue("bursts") - .10
     b = meadow_bolt(S, lambda t: .30 + .70 * B.smooth(t, 0, t0 + .1), r=.022, lamp=.5, halo=.8)
     Q, ax = air_round(S, b, .165, 1.25, (.12, 5.2), front=.75)
-    R = lambda t: .10 + .04 * B.smooth(t, 0, t0) if t < t0 else .14 + 1.75 * B.clamp((t - t0) / 1.0) ** .7
-    beads(S, Q, ax, sizes(len(Q), .036), air_mat("AirB", (.05, .22, .75), emit=.07), R=R, heat=lambda t: 2.6 * B.smooth(t, -.2, t0), spread_heat=.36, core=.14, squeeze=.22, sub=2, swell=.2, thick=.5)
+    R = lambda t: .10 + .24 * B.clamp(t / t0) ** 1.3 if t < t0 else .34 + .80 * B.clamp((t - t0) / 1.0) ** .7
+    beads(S, Q, ax, sizes(len(Q), .036), air_mat("AirB", (.05, .22, .75), emit=.07), R=R, heat=lambda t: 1.3 + 1.7 * B.smooth(t, 0, t0), spread_heat=lambda t: .27 + .15 * B.smooth(t, 0, t0), core=.14, squeeze=.22, sub=2, swell=.2, thick=.5)
     shell(S, b.P, R, lambda t: .9 * B.smooth(t, t0, t0 + .12), edge=7.5)
     front(S, MHIT, R, lambda t: 1.0 * B.smooth(t, t0, t0 + .12), meadow_z, height=.22)
     rain(S, b.P, 700, 3, (-3, 3), (-1.5, 6), 5.0, speed=.5, size=(.005, .008), stretch=3, light=.12, R=R)

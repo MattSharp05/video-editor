@@ -3,7 +3,7 @@
  "cards": [
   {
    "shot": "s04",
-   "in": "air",
+   "in": "beads",
    "out": "end",
    "text": "AIR",
    "y": 1240,
@@ -15,7 +15,7 @@
    "shot": "s06",
    "in": "five",
    "out": "end",
-   "text": "5× SUN'S SURFACE",
+   "text": "5\u00d7 SUN'S SURFACE",
    "y": 1345,
    "size": 100,
    "gold": true
@@ -31,7 +31,7 @@
   },
   {
    "shot": "s15",
-   "in": "sound",
+   "in": 0.9,
    "out": "end",
    "text": "SOUND WAVE",
    "y": 300,
@@ -59,7 +59,7 @@
   {
    "shot": "s25",
    "in": 0.1,
-   "out": "end",
+   "out": 1.85,
    "text": "FAST",
    "y": 300,
    "size": 130,

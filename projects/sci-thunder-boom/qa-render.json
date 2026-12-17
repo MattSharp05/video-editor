@@ -1,0 +1,182 @@
+{
+ "stage": "render",
+ "summary": {
+  "pass": 20,
+  "warn": 3,
+  "fail": 1
+ },
+ "checks": [
+  {
+   "id": "pace.units",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "14 lines, 14 tagged",
+   "threshold": "every line tags its idea units"
+  },
+  {
+   "id": "hook.firstSentence",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "ends at 2.9s",
+   "threshold": "by 3 s"
+  },
+  {
+   "id": "pace.overallWpm",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "158 wpm (165 words in 62.7s)",
+   "threshold": "150–165 wpm"
+  },
+  {
+   "id": "pace.segmentWpm",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "151–174 wpm across 14 lines",
+   "threshold": "130–170, fail above 180 (questions, payoff, sign-off ≥ 120)",
+   "note": "line 1 173 wpm; line 6 174 wpm; line 11 171 wpm"
+  },
+  {
+   "id": "pace.density",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "peak 3.9/10 s at 39.5s–49.5s, average 2.8",
+   "threshold": "≤ 5 per 10 s (aim ~3)"
+  },
+  {
+   "id": "pace.rest",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "longest stretch without a rest 14.3s (from 8.2s)",
+   "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+  },
+  {
+   "id": "pace.loop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "payoff (line 14) starts at 54.0s = 85%",
+   "threshold": "after 60%, ideally the final 30%"
+  },
+  {
+   "id": "pace.midLoop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "1 smaller loop(s)",
+   "threshold": "a smaller question opens in the middle third"
+  },
+  {
+   "id": "timing.total",
+   "category": "timing",
+   "status": "pass",
+   "measured": "length 63.4s",
+   "threshold": "60 s ± 15%"
+  },
+  {
+   "id": "timing.lastWord",
+   "category": "timing",
+   "status": "pass",
+   "measured": "\"away.\" ends 62.7s, 0.64s before the end",
+   "threshold": "≥ 0.3 s"
+  },
+  {
+   "id": "timing.boundaries",
+   "category": "timing",
+   "status": "warn",
+   "measured": "25 cuts (qa-facts.json)",
+   "threshold": "on a sentence boundary or a pause, never inside a word",
+   "note": "12.1s mid-clause; 25.9s mid-clause; 42.4s mid-clause; 56.5s mid-clause"
+  },
+  {
+   "id": "timing.minScene",
+   "category": "timing",
+   "status": "pass",
+   "measured": "shortest shot 1.17s",
+   "threshold": "≥ 1.0 s"
+  },
+  {
+   "id": "timing.hold",
+   "category": "timing",
+   "status": "pass",
+   "measured": "0 on-screen numbers, 7 labels",
+   "threshold": "≥ 1.5 s before the next element"
+  },
+  {
+   "id": "sync.keyedEvents",
+   "category": "sync",
+   "status": "pass",
+   "measured": "17 keyed events, worst +3 frames",
+   "threshold": "±3 frames of the word"
+  },
+  {
+   "id": "sync.captions",
+   "category": "sync",
+   "status": "pass",
+   "measured": "68 caption lines",
+   "threshold": "each line on screen no later than its first word"
+  },
+  {
+   "id": "timing.sfxDensity",
+   "category": "sound",
+   "status": "pass",
+   "measured": "28 one-shots, peak 2/s, 4.4 per 10 s",
+   "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
+  },
+  {
+   "id": "sync.transitionWhoosh",
+   "category": "sound",
+   "status": "pass",
+   "measured": "1 cut whooshes, leads 4 frames",
+   "threshold": "starts 4 frames before the cut"
+  },
+  {
+   "id": "sync.transcript",
+   "category": "sync",
+   "status": "pass",
+   "measured": "0 difference(s) in 165 script words",
+   "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
+  },
+  {
+   "id": "mix.musicGap",
+   "category": "sound",
+   "status": "pass",
+   "measured": "11.7 dB (voice -20.7, music -32.4 dBFS while speaking; music in pauses -30.9)",
+   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)"
+  },
+  {
+   "id": "sound.keyWords",
+   "category": "sound",
+   "status": "warn",
+   "measured": "inputs missing",
+   "threshold": "no one-shot onset inside a key spoken word (± 2 frames)",
+   "note": "no key words: qa-facts keyed / key_words or pace.json lines' \"key\" name them"
+  },
+  {
+   "id": "render.dead",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s)",
+   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
+  },
+  {
+   "id": "frame0.alive",
+   "category": "visual",
+   "status": "pass",
+   "measured": "frame 0 luma mean 54.8, std 46.6; frame 0→6 Δ 8.53",
+   "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
+  },
+  {
+   "id": "render.flicker",
+   "category": "visual",
+   "status": "fail",
+   "measured": "32 luma step(s) > 3.0 over 1901 frames, 6 away from a cut",
+   "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
+   "note": "frame 1049 (34.97s) +3.4; frame 1067 (35.57s) +3.1; frame 1068 (35.60s) -3.2; frame 1078 (35.93s) +4.1; frame 1079 (35.97s) -4.0; frame 1652 (55.07s) +6.8 (look at a strip around it: a state switching early, a flash, a camera clipping)"
+  },
+  {
+   "id": "rights.sfx",
+   "category": "sound",
+   "status": "pass",
+   "measured": "39 cues, none with unverified rights",
+   "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
+  }
+ ]
+}

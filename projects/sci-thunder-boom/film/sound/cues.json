@@ -22,7 +22,7 @@
    "bed": true
   },
   {
-   "t": 2.98,
+   "t": 2.967,
    "src": "whoosh-fast.flac",
    "gain": -20,
    "note": "whip to the valley"
@@ -68,34 +68,11 @@
    "note": "the path heats"
   },
   {
-   "t": 12.567,
-   "src": "synth-tick-0",
-   "gain": -13,
-   "note": "a sun is added"
-  },
-  {
-   "t": 13.087,
-   "src": "synth-tick-1",
-   "gain": -13,
-   "note": "a sun is added"
-  },
-  {
-   "t": 13.607,
-   "src": "synth-tick-2",
-   "gain": -13,
-   "note": "a sun is added"
-  },
-  {
-   "t": 14.127,
-   "src": "synth-tick-3",
-   "gain": -13,
-   "note": "a sun is added"
-  },
-  {
-   "t": 14.647,
-   "src": "synth-tick-4",
-   "gain": -13,
-   "note": "a sun is added"
+   "t": 12.467,
+   "src": "synth-climb",
+   "gain": -15,
+   "note": "the heat climbs",
+   "bed": true
   },
   {
    "t": 15.646,
@@ -109,13 +86,6 @@
    "src": "synth-heat-2",
    "gain": -13,
    "note": "all hot at once"
-  },
-  {
-   "t": 18.36,
-   "src": "rope-or-cable-winch.flac",
-   "gain": -23,
-   "note": "it swells",
-   "word": "needs"
   },
   {
    "t": 19.733,
@@ -132,24 +102,10 @@
    "word": "pushes"
   },
   {
-   "t": 21.8,
-   "src": "synth-push-1",
-   "gain": -9,
-   "note": "push outward",
-   "word": "pushes"
-  },
-  {
    "t": 24.87,
    "src": "synth-burst",
    "gain": -3,
    "note": "the burst",
-   "word": "bursts"
-  },
-  {
-   "t": 24.87,
-   "src": "impact-deep.flac",
-   "gain": -11,
-   "note": "weight under the burst",
    "word": "bursts"
   },
   {
@@ -189,21 +145,14 @@
    "bed": true
   },
   {
-   "t": 30.195,
+   "t": 30.285,
    "src": "synth-shock",
    "gain": -6,
    "note": "the shock wave leaves",
    "word": "shock"
   },
   {
-   "t": 30.215,
-   "src": "whoosh-deep.flac",
-   "gain": -15,
-   "note": "it runs out",
-   "word": "shock"
-  },
-  {
-   "t": 32.835,
+   "t": 33.035,
    "src": "synth-fade",
    "gain": -14,
    "note": "it softens",
@@ -223,45 +172,21 @@
    "note": "windows rattle"
   },
   {
-   "t": 37.16,
+   "t": 37.36,
    "src": "synth-roll",
    "gain": -10,
    "note": "it rumbles on",
    "word": "rumble"
   },
   {
-   "t": 37.21,
-   "src": "glass-ting.flac",
-   "gain": -27,
-   "note": "the cup trembles"
-  },
-  {
-   "t": 41.495,
+   "t": 41.195,
    "src": "synth-bit-0",
    "gain": -11,
    "note": "each part booms"
   },
   {
-   "t": 41.595,
+   "t": 41.525,
    "src": "synth-bit-1",
-   "gain": -11,
-   "note": "each part booms"
-  },
-  {
-   "t": 41.695,
-   "src": "synth-bit-2",
-   "gain": -11,
-   "note": "each part booms"
-  },
-  {
-   "t": 41.795,
-   "src": "synth-bit-3",
-   "gain": -11,
-   "note": "each part booms"
-  },
-  {
-   "t": 41.895,
-   "src": "synth-bit-4",
    "gain": -11,
    "note": "each part booms"
   },
@@ -311,6 +236,13 @@
    "bed": true
   },
   {
+   "t": 55.035,
+   "src": "electrical-hum.flac",
+   "gain": -22,
+   "note": "the bolt comes on, before the air heats",
+   "bed": true
+  },
+  {
    "t": 55.435,
    "src": "synth-strain-2",
    "gain": -12,
@@ -322,14 +254,6 @@
    "src": "synth-burst-2",
    "gain": -3,
    "note": "the burst",
-   "word": "bursts",
-   "after": 58.665
-  },
-  {
-   "t": 58.675,
-   "src": "impact-deep.flac",
-   "gain": -11,
-   "note": "weight under the burst",
    "word": "bursts",
    "after": 58.665
   },
