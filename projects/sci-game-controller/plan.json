@@ -1,0 +1,333 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "objective": "After watching, the viewer can explain how a game controller turns a push of the thumb into a number, and how the game makes it shake back.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "pushing the stick turns an arm, which slides a metal finger along a strip",
+   "claims": [
+    "F02",
+    "F04"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "where the finger stands on the strip sets how much electricity (voltage) it picks up",
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "a chip turns that into a number and the number goes to the game",
+   "claims": [
+    "F15",
+    "F21"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the game decides there was a crash and sends a message back: how hard to run each motor",
+   "claims": [
+    "F22",
+    "F23"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "a motor in each handle spins a lopsided weight",
+   "claims": [
+    "F25",
+    "F27"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "the heavy side tugs the handle round and round, and the hand feels shaking",
+   "claims": [
+    "F26"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 61,
+  "wpm": 160,
+  "words": 163
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F07",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F08",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F09",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F10",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F12",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F13",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F14",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F17",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F18",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F23",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F24",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F30",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit",
+   "qualification": true
+  },
+  {
+   "claim": "F34",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit",
+   "qualification": true
+  },
+  {
+   "claim": "F35",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit",
+   "qualification": true
+  },
+  {
+   "claim": "F36",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F37",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F38",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F39",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F40",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F41",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F42",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F43",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  },
+  {
+   "claim": "F44",
+   "outcome": "CUT",
+   "reason": "not needed at this length, thin evidence, or true of one product only"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "the metal finger",
+   "card": [
+    {
+     "part": "a finger resting on a strip",
+     "real": "the wiper, a springy metal contact resting on the carbon track",
+     "maps": true
+    },
+    {
+     "part": "a finger feels",
+     "real": "the wiper only picks up the voltage at the spot it touches",
+     "maps": false,
+     "breaks": "the line says the finger slides and picks up, never that it feels"
+    }
+   ],
+   "decision": "narration",
+   "why": "\"finger\" is shorter and plainer than \"wiper\", and the picture shows the real part"
+  },
+  {
+   "name": "pink and orange light",
+   "card": [
+    {
+     "part": "light running along the wires",
+     "real": "electric signals in the board",
+     "maps": true
+    },
+    {
+     "part": "pink from the thumb, orange from the game",
+     "real": "both are the same kind of signal",
+     "maps": false,
+     "breaks": "the colours are ours, to tell the two directions apart"
+    }
+   ],
+   "decision": "on screen only",
+   "why": "one colour per direction lets a viewer without sound follow the message"
+  }
+ ],
+ "post_caption": [
+  "F07",
+  "F09",
+  "F10",
+  "F12",
+  "F13",
+  "F37",
+  "F38",
+  "F39"
+ ],
+ "check_question": "Who decides that the controller should shake, and which part does the shaking?"
+}

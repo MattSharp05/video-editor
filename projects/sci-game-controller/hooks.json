@@ -1,0 +1,147 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "Your controller shakes when you crash in a game. But it never feels the crash.",
+   "card": "IT NEVER FEELS IT",
+   "facts": [
+    "The game, not the controller, decides when to rumble. (F22)",
+    "As the lopsided weight spins, it keeps tugging the motor off its spot, over and over, and we feel that as shaking. (F26)"
+   ],
+   "promise": "Your push goes in as numbers, and a message comes back as a shake.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "hidden-mechanism",
+   "spoken": "When your game controller shakes, two lopsided weights are spinning inside its handles.",
+   "card": "WEIGHTS IN THE HANDLES",
+   "facts": [
+    "A rumble motor is a small motor with a lopsided weight on its shaft. (F25)",
+    "There are two motors, one in each grip, and their weights are different sizes. (F27)"
+   ],
+   "promise": "The heavy side tugs the handle as it goes around. You feel the fast tugs as shaking.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "counter-intuitive",
+   "spoken": "Your game controller is made lopsided on purpose. That is how it shakes your hands.",
+   "card": "LOPSIDED ON PURPOSE",
+   "facts": [
+    "A rumble motor is a small motor with a lopsided weight on its shaft. (F25)",
+    "As the lopsided weight spins, it keeps tugging the motor off its spot, over and over, and we feel that as shaking. (F26)"
+   ],
+   "promise": "The heavy side tugs the handle as it goes around. You feel the fast tugs as shaking.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 1,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "A sunny yellow controller held in two hands, filling the frame and already buzzing; behind it, on a TV screen, a pink toy car is bouncing off a stack of orange blocks.",
+   "moves": "The crash knocks the blocks apart and the controller shakes; then everything stops.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "The controller's yellow shell turning see-through from one side to the other, so the board, sticks and motors show inside.",
+   "moves": "Two copper weights whirl in the handles as the clear edge passes them.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "extreme-close-up",
+   "frame0": "Macro on one copper half-moon weight in the handle, already turning.",
+   "moves": "It speeds up until the whole frame shakes, then the camera pulls out through the shell.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The crash and the shake are both on screen as the voice names them.",
+   "risk": "Two things move at once; the car must stay simple."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Looks inside for the thing that never felt the crash.",
+   "risk": "No crash is on screen, so the second sentence hangs in the air."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "The shaking part is huge.",
+   "risk": "No crash, and it gives away the answer before the question."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "Shows the shake.",
+   "risk": "The weights are hidden inside the shell."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The weights appear as the voice names them.",
+   "risk": "The answer is given in three seconds, so there is little reason to stay."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The weight fills the frame on its word.",
+   "risk": "Hard to tell it is inside a controller for the first second."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Familiar object, shaking.",
+   "risk": "Nothing looks lopsided from outside."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The lopsided parts come into view on the word.",
+   "risk": "Viewers may think the whole controller is lopsided."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The lopsided shape is plain to see.",
+   "risk": "Gives away the mechanism at once."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The crash and the shake are both on screen as the voice names them, and the hook leaves a real gap: what told the controller to shake?",
+  "judge": "fresh agent, 2026-12-18 (H1 10/12, H2 11/12 but it gives the mechanism away, H3 8/12). Its two changes are in: 'feels' for 'felt', and the crash is on a TV screen, so it can't be taken for a remote-control car."
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "Your controller shakes when you crash in a game. But it never feels the crash.",
+   "stress": [
+    "never feels"
+   ],
+   "direction": "Bright and quick on the crash, a tiny stop, then lean in on \"never feels\" like a secret.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 170,
+   "seconds": 5.29,
+   "start": 0.0,
+   "heard": "Your controller shakes when you crash in a game, but it never feels the crash.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "rest",
+   "text": "Your thumb starts a message to the game.",
+   "stress": [
+    "a message"
+   ],
+   "direction": "Warm and inviting, as if waving a friend over. Let \"message\" settle.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 164,
+   "seconds": 2.92,
+   "start": 5.435,
+   "heard": "Your thumb starts a message to the game.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Your push turns two arms. One goes left and right, one goes up and down.",
+   "stress": [
+    "two arms",
+    "left and right",
+    "up and down"
+   ],
+   "direction": "Steady, like pointing at each arm with a pencil. Lift a little on each direction.",
+   "speed": 0.878,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 167,
+   "seconds": 5.38,
+   "start": 8.54,
+   "heard": "Your push turns two arms. One goes left and right. One goes up and down.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Each arm slides a metal finger along a dark strip.",
+   "stress": [
+    "metal finger"
+   ],
+   "direction": "Curious and close, as if looking through a magnifying glass.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 166,
+   "seconds": 3.62,
+   "start": 14.1,
+   "heard": "Each arm slides a metal finger along a dark strip.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The strip carries electricity. The sliding finger picks up a lot or a little.",
+   "stress": [
+    "a lot",
+    "a little"
+   ],
+   "direction": "Plain on the first sentence. Then patient and clear; open up on \"a lot\", shrink on \"a little\", the way the light does.",
+   "speed": 0.882,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 169,
+   "seconds": 4.98,
+   "start": 17.905,
+   "heard": "The strip carries electricity. The sliding finger picks up a lot or a little.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A tiny chip turns that amount into a number for the game.",
+   "stress": [
+    "a number"
+   ],
+   "direction": "Crisp and sure. Set \"a number\" down neatly, then run on.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 166,
+   "seconds": 4.35,
+   "start": 23.065,
+   "heard": "A tiny chip turns that amount into a number for the game.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "rest",
+   "text": "So far, the message has gone one way.",
+   "stress": [
+    "one way"
+   ],
+   "direction": "Slow down. Leave it open, as if something is about to happen.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.32,
+   "wpm": 154,
+   "seconds": 3.12,
+   "start": 27.595,
+   "heard": "So far, the message has gone one way.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then you crash, and the game sends a message back.",
+   "stress": [
+    "crash",
+    "back"
+   ],
+   "direction": "A jolt on \"crash\", then calm and clear. Land on \"back\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 165,
+   "seconds": 3.63,
+   "start": 31.03,
+   "heard": "Then you crash, and the game sends a message back.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The message tells a motor in each handle to spin a lopsided weight.",
+   "stress": [
+    "lopsided weight"
+   ],
+   "direction": "Wind it up, like the motor. Enjoy the word \"lopsided\".",
+   "speed": 0.838,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 165,
+   "seconds": 4.73,
+   "start": 34.84,
+   "heard": "The message tells a motor in each handle to spin a lopsided weight.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The heavy side tugs the handle as it goes around. You feel the fast tugs as shaking.",
+   "stress": [
+    "heavy",
+    "shaking"
+   ],
+   "direction": "Lean on \"heavy\", swing through the tug, then drop gently on \"shaking\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 165,
+   "seconds": 6.17,
+   "start": 39.75,
+   "heard": "The heavy side tugs the handle as it goes around, you feel the fast tugs as shaking.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "A big weight makes slow rumbles, and a small one makes quick buzzes.",
+   "stress": [
+    "slow rumbles",
+    "quick buzzes"
+   ],
+   "direction": "Low and slow on \"slow rumbles\", light and quick on \"quick buzzes\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 165,
+   "seconds": 4.71,
+   "start": 46.105,
+   "heard": "A big weight makes slow rumbles, and a small one makes quick buzzes.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Some controllers use other parts for the same jobs.",
+   "stress": [
+    "other parts"
+   ],
+   "direction": "Easy and honest, a friendly aside.",
+   "speed": 0.964,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 160,
+   "seconds": 3.37,
+   "start": 51.0,
+   "heard": "Some controllers use other parts for the same jobs.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "Your push goes in as numbers, and a message comes back as a shake.",
+   "stress": [
+    "numbers",
+    "a shake"
+   ],
+   "direction": "A beat before it. Slow and certain, with a small smile, and drop on \"a shake\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.27,
+   "pauseAfterS": 0.24,
+   "wpm": 157,
+   "seconds": 5.34,
+   "start": 54.815,
+   "heard": "Your push goes in as numbers and a message comes back as a shake.",
+   "wordsOk": true
+  }
+ ]
+}

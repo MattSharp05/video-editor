@@ -1,0 +1,10 @@
+[
+  {"line": "3", "rule": "chain", "severity": "major",
+   "fix": "L1's trigger is never spoken: nothing says the thumb's push is what turns the arms, so line 4's sliding finger has no cause. Say 'Your push turns two arms under the stick. One handles left and right, and one handles up and down.' (+2 words; F01, F02)"},
+  {"line": "13", "rule": "promise", "severity": "major",
+   "fix": "the payoff leaves out the game, which is the answer to 'what makes it shake?' (only line 8 gives it), and 'the crash comes back' can sound as if the crash itself reaches the controller. Say 'Your push goes in as numbers, and the game sends back a shake.' (-1 word; F22; update H1's promise in hooks.json to match)"},
+  {"line": "2", "rule": "ear", "severity": "minor",
+   "fix": "'find out why' has no clear target: why it shakes, or why it never feels the crash. Say 'We can follow your thumb's message to find what shakes it.' (+1 word)"},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "'sense' has no object, so the listener can't tell what is sensed. Say 'Some controllers use other parts to sense your thumb or shake.' (+2 words)"}
+]

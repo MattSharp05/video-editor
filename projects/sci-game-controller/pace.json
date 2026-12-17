@@ -1,0 +1,240 @@
+{
+ "target_s": 60,
+ "structure": "mystery-explanation-payoff",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "Your controller shakes when you crash in a game. But it never feels the crash.",
+   "caption": "Your controller shakes when you crash in a game. But it never feels the crash.",
+   "stress": [
+    "never feels"
+   ],
+   "direction": "Bright and quick on the crash, a tiny stop, then lean in on \"never feels\" like a secret.",
+   "ideas": 1,
+   "claims": [
+    "F22"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "rest",
+   "tone": "explain",
+   "text": "Your thumb starts a message to the game.",
+   "caption": "Your thumb starts a message to the game.",
+   "stress": [
+    "a message"
+   ],
+   "direction": "Warm and inviting, as if waving a friend over. Let \"message\" settle.",
+   "ideas": 0,
+   "claims": [
+    "F22"
+   ],
+   "wpm": 150
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Your push turns two arms. One goes left and right, one goes up and down.",
+   "caption": "Your push turns two arms. One goes left and right, one goes up and down.",
+   "stress": [
+    "two arms",
+    "left and right",
+    "up and down"
+   ],
+   "direction": "Steady, like pointing at each arm with a pencil. Lift a little on each direction.",
+   "ideas": 2,
+   "claims": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Each arm slides a metal finger along a dark strip.",
+   "caption": "Each arm slides a metal finger along a dark strip.",
+   "stress": [
+    "metal finger"
+   ],
+   "direction": "Curious and close, as if looking through a magnifying glass.",
+   "ideas": 1,
+   "claims": [
+    "F02",
+    "F04"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The strip carries electricity. The sliding finger picks up a lot or a little.",
+   "caption": "The strip carries electricity. The sliding finger picks up a lot or a little.",
+   "stress": [
+    "a lot",
+    "a little"
+   ],
+   "direction": "Plain on the first sentence. Then patient and clear; open up on \"a lot\", shrink on \"a little\", the way the light does.",
+   "ideas": 1,
+   "claims": [
+    "F04"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A tiny chip turns that amount into a number for the game.",
+   "caption": "A tiny chip turns that amount into a number for the game.",
+   "stress": [
+    "a number"
+   ],
+   "direction": "Crisp and sure. Set \"a number\" down neatly, then run on.",
+   "ideas": 1,
+   "claims": [
+    "F15"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "7",
+   "role": "rest",
+   "tone": "explain",
+   "text": "So far, the message has gone one way.",
+   "caption": "So far, the message has gone one way.",
+   "stress": [
+    "one way"
+   ],
+   "direction": "Slow down. Leave it open, as if something is about to happen.",
+   "ideas": 0,
+   "claims": [],
+   "wpm": 140,
+   "pauseAfterS": 0.32
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Then you crash, and the game sends a message back.",
+   "caption": "Then you crash, and the game sends a message back.",
+   "stress": [
+    "crash",
+    "back"
+   ],
+   "direction": "A jolt on \"crash\", then calm and clear. Land on \"back\".",
+   "ideas": 1,
+   "claims": [
+    "F22",
+    "F23"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The message tells a motor in each handle to spin a lopsided weight.",
+   "caption": "The message tells a motor in each handle to spin a lopsided weight.",
+   "stress": [
+    "lopsided weight"
+   ],
+   "direction": "Wind it up, like the motor. Enjoy the word \"lopsided\".",
+   "ideas": 1,
+   "claims": [
+    "F23",
+    "F25",
+    "F27"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "10",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The heavy side tugs the handle as it goes around. You feel the fast tugs as shaking.",
+   "caption": "The heavy side tugs the handle as it goes around. You feel the fast tugs as shaking.",
+   "stress": [
+    "heavy",
+    "shaking"
+   ],
+   "direction": "Lean on \"heavy\", swing through the tug, then drop gently on \"shaking\".",
+   "ideas": 2,
+   "claims": [
+    "F25",
+    "F26"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "11",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "A big weight makes slow rumbles, and a small one makes quick buzzes.",
+   "caption": "A big weight makes slow rumbles, and a small one makes quick buzzes.",
+   "stress": [
+    "slow rumbles",
+    "quick buzzes"
+   ],
+   "direction": "Low and slow on \"slow rumbles\", light and quick on \"quick buzzes\".",
+   "ideas": 2,
+   "claims": [
+    "F28",
+    "F29"
+   ]
+  },
+  {
+   "id": "12",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Some controllers use other parts for the same jobs.",
+   "caption": "Some controllers use other parts for the same jobs.",
+   "stress": [
+    "other parts"
+   ],
+   "direction": "Easy and honest, a friendly aside.",
+   "ideas": 1,
+   "claims": [
+    "F33",
+    "F34",
+    "F35"
+   ]
+  },
+  {
+   "id": "13",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "Your push goes in as numbers, and a message comes back as a shake.",
+   "caption": "Your push goes in as numbers, and a message comes back as a shake.",
+   "stress": [
+    "numbers",
+    "a shake"
+   ],
+   "direction": "A beat before it. Slow and certain, with a small smile, and drop on \"a shake\".",
+   "ideas": 1,
+   "claims": [
+    "F15",
+    "F22",
+    "F26"
+   ]
+  }
+ ],
+ "pauseScale": 0.6,
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "13"
+  },
+  {
+   "kind": "mid",
+   "opens": "7",
+   "closes": "10",
+   "question": "What comes back from the game, and what does it do?"
+  }
+ ]
+}

@@ -1,0 +1,942 @@
+{
+ "topic": "How a game controller feels your thumb and shakes back",
+ "researched": "researcher subagent + main-session fact-check, 2026-12-18 (the main session matched the quotes behind F01-F06, F11, F15, F16, F22, F23, F25-F29, F33-F35, F37, F41 and F44 in the original pages; F09, F10 and F21 blocked a second fetch and rest on the researcher)",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "What is physically under a standard thumbstick, and what does the wiper do to the voltage?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "How do the face buttons work, and what is different for the triggers?",
+   "answer": [
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How does the chip turn the stick voltage into a number, in what range, and how often?",
+   "answer": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "How do the numbers reach the console, who decides on rumble, and what is in the rumble message?",
+   "answer": [
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F44"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "How do lopsided-weight motors shake the case, why two, and how do they differ?",
+   "answer": [
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "Which controllers do not use these parts?",
+   "answer": [
+    "F33",
+    "F34",
+    "F35",
+    "F36"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "What is stick drift and what causes it?",
+   "answer": [
+    "F37",
+    "F38",
+    "F39",
+    "F40"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Geometry and look for a 3D model",
+   "answer": "see model_notes; also F41, F03"
+  },
+  {
+   "id": "Q9",
+   "question": "How small a tilt is detected, and how fast is the round trip?",
+   "answer": [
+    "F42",
+    "F43"
+   ],
+   "not_found": "No source for the smallest tilt a controller detects, or for a measured stick-to-rumble round-trip time."
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Under the thumbstick sit two sensors set at right angles: one feels up and down, the other feels left and right.",
+   "quote": "that’s two per joystick, set perpendicular to each other. One potentiometer senses up/down movement, and the other left/right.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "True of the common Alps-type stick; some controllers use magnet sensors instead.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thumb Joystick Hookup Guide, SparkFun",
+    "url": "https://learn.sparkfun.com/tutorials/thumb-joystick-hookup-guide/all",
+    "quote": "This joystick contains two potentiometers, connected with a gymbal mechanism that separates the \"horizontal\" and \"vertical\" movements."
+   },
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Moving the stick turns two little shafts, and each shaft turns a small slider called a wiper.",
+   "quote": "When you move the joystick with your thumb, it rotates two little shafts, one connected to each wiper.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "True of the common Alps-type stick; some controllers use magnet sensors instead.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "The wiper slides around a curved track made of printed carbon film.",
+   "quote": "the wiper races around a semicircular track made of printed carbon film",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Written about the DualSense stick; iFixit says the same hardware is in DualShock 4, Xbox One and Switch Pro controllers. Joy-Con sticks use flat pads.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Where the wiper sits on the strip sets how much voltage it picks up.",
+   "quote": "you can apply a known voltage across the entire strip. Now add a third terminal, called a wiper, that slides back and forth along the strip. The voltage reading at the wiper changes predictably based on the wiper’s location—closer to one terminal or the other, or right in between.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "It is the voltage that changes. The total resistance of the strip stays the same; say \"amount of electricity\" only as a loose phrase for voltage.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Thumb Joystick Hookup Guide, SparkFun",
+    "url": "https://learn.sparkfun.com/tutorials/thumb-joystick-hookup-guide/all",
+    "quote": "By connecting the potentiometer as a voltage divider, you can get a varying voltage out of the device"
+   },
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "With the stick centred, each sensor gives about half of the full voltage.",
+   "quote": "(will be about half of VCC when the joystick is centered)",
+   "source": "Thumb Joystick Hookup Guide, SparkFun, https://learn.sparkfun.com/tutorials/thumb-joystick-hookup-guide/all",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "SparkFun's hobby joystick board, same type of stick; not a measurement of a console controller.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "A spring pulls the stick back to the middle when you let go.",
+   "quote": "One is a spring that returns your joystick to a centered, neutral position when you let go.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "RKJXV122400R product information (ThumbPointer stick controller), Alps Alpine",
+    "url": "https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+    "quote": "Lever return mechanism With"
+   },
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "Pushing the stick down clicks a separate button.",
+   "quote": "The other is the push-in button action that many controllers offer on their thumbsticks.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Gamepad and vibration, Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/uwp/gaming/gamepad-and-vibration",
+    "quote": "also act as a button when pressed inward"
+   },
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "One joystick part turns up in several brands' controllers.",
+   "quote": "You may already recognize it from the prior-gen PlayStation’s controller, the DualShock 4. Or from the Xbox One controllers. Maybe the Nintendo Switch Pro controller. Or, somewhat confusingly, the $180 Xbox One Elite controller. Underneath that plastic cap, the dirty secret is that they all use the same joystick hardware.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "iFixit's 2021 finding; the Switch Pro mention is hedged (\"Maybe\"). Not a claim about later models.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F09",
+   "claim": "Under a face button is a rubber pad with a small carbon pill on its back.",
+   "quote": "Under the button tops, an elastomer keymat with conductive pills on the back facilitates the switch triggering.",
+   "source": "XBox Controller Teardown, Fictiv, https://www.fictiv.com/teardowns/xbox-controller-teardown",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Xbox One controller. \"Carbon\" comes from the same page (\"black carbon conductive pills\", original Xbox D-pad).",
+   "verification": "primary",
+   "second_source": {
+    "title": "Rubber Keypad Comparison: Conductive & Non-Conductive Construction Differences, Epec",
+    "url": "https://www.epectec.com/articles/conductive-and-non-conductive-rubber-keypad-comparison.html",
+    "quote": "a semi-conductive pill or puck that is pre-molded with a mixture of carbon particles and silicone rubber"
+   },
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "Press the button and the pill touches the board, joining two bare metal paths so the press counts.",
+   "quote": "When any one of the conductive pills is depressed and makes contact with the PCB, it shorts the exposed traces, thus registering a button push.",
+   "source": "XBox Controller Teardown, Fictiv, https://www.fictiv.com/teardowns/xbox-controller-teardown",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Written about the original Xbox D-pad; the page says the Xbox One button mechanics are similar.",
+   "verification": "primary",
+   "second_source": {
+    "title": "US5207426A Controller for a game machine, Nintendo Co Ltd (patent)",
+    "url": "https://patents.google.com/patent/US5207426A/en",
+    "quote": "contact 122 positioned below the direction of depression of key top 121 out of four contacts 122 of rubber contact 123 is brought into electrical contact with the contact circuit formed on board 16"
+   },
+   "approved": true
+  },
+  {
+   "id": "F11",
+   "claim": "The bare paths on the board are laced together like fingers, and the pill bridges them.",
+   "quote": "the semi-conductive pill comes in physical contact with exposed inter-digitated conductors on a printed circuit board",
+   "source": "Rubber Keypad Comparison: Conductive & Non-Conductive Construction Differences, Epec, https://www.epectec.com/articles/conductive-and-non-conductive-rubber-keypad-comparison.html",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "General rubber keypads. Fictiv's Xbox One photo shows this pattern as a round pad with short spokes from two halves.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "The rubber dome springs the button back up.",
+   "quote": "The cone-shaped domes provide spring back force, while the black carbon conductive pills trigger button pushes.",
+   "source": "XBox Controller Teardown, Fictiv, https://www.fictiv.com/teardowns/xbox-controller-teardown",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Original Xbox D-pad.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "On an Xbox One controller, each trigger moves a magnet, and a sensor on the board feels how close it is.",
+   "quote": "there is a magnet under the trigger that interacts with the hall effect sensor on the PCB. When the magnet is brought into the proximity of the trigger, the sensor detects the change in magnetic field and outputs different voltages.",
+   "source": "XBox Controller Teardown, Fictiv, https://www.fictiv.com/teardowns/xbox-controller-teardown",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Xbox One only. The original Xbox trigger used a potentiometer (same page).",
+   "verification": "primary",
+   "second_source": {
+    "title": "Xbox One Wireless Controller Teardown 122645, iFixit (community teardown)",
+    "url": "https://www.ifixit.com/Teardown/Xbox+One+Wireless+Controller+Teardown/122645",
+    "quote": "The Triggers use Linear Hall Sensors now, U10 (RT) and U11 (LT)."
+   },
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "A trigger tells the game how far it is pulled, from 0 to 255 in Microsoft's XInput.",
+   "quote": "The current value of the left trigger analog control. The value is between 0 and 255.",
+   "source": "XINPUT_GAMEPAD structure, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "XInput on Windows.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "A chip turns the stick's voltage into a number the software can read.",
+   "quote": "which can be fed to an analog to digital converter on a microprocessor. This allows the software to read the knob position.",
+   "source": "Thumb Joystick Hookup Guide, SparkFun, https://learn.sparkfun.com/tutorials/thumb-joystick-hookup-guide/all",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "General explanation for this stick type on a hobby board.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit",
+    "url": "https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+    "quote": "The wipers translate their positions into voltage values, which the controller reads to determine the joystick’s position and movement."
+   },
+   "approved": true
+  },
+  {
+   "id": "F16",
+   "claim": "Sony's last-generation controller reports each stick direction as a number from 0 to 255, with 128 as the middle.",
+   "quote": "input_set_abs_params(gamepad, ABS_X, 0, 255, 0, 0); … /* Set initial resting state for joysticks to 128 (center) */",
+   "source": "hid-playstation.c, Linux kernel driver for Sony DualShock 4 and DualSense, https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-playstation.c",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Read from driver code shared by the PS4 and PS5 controllers, not from a Sony spec sheet. A real stick rests near 128, not always on it.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "On Windows, Microsoft's XInput gives each stick direction a number from -32768 to 32767, and 0 is the middle.",
+   "quote": "Each of the thumbstick axis members is a signed value between -32768 and 32767 describing the position of the thumbstick. A value of 0 is centered.",
+   "source": "XINPUT_GAMEPAD structure, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "This is the software's number range, not how finely the hardware senses.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "That controller sends its readings every few milliseconds.",
+   "quote": "/* Default to 4ms poll interval, which is same as USB (not adjustable). */",
+   "source": "hid-playstation.c, Linux kernel driver for Sony DualShock 4 and DualSense, https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-playstation.c",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "DualShock 4 with the Linux driver: Bluetooth default, \"same as USB\". Not stated for the PlayStation console. 250 times a second is our arithmetic, not a quote.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F19",
+   "claim": "Older Xbox controllers read the sticks and sent the result every few milliseconds.",
+   "quote": "Previous controllers sampled inputs and transmitted the results every 8ms, regardless of when games actually needed the input data.",
+   "source": "Xbox Series X latency article, Xbox Wire (Microsoft), 2020-03-16, https://news.xbox.com/en-us/2020/03/16/xbox-series-x-latency/",
+   "source_type": "company-authored",
+   "org": "Microsoft",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Says \"previous controllers\" only. 125 times a second is our arithmetic. The Series X controller instead times its readings to the game.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F20",
+   "claim": "A stick let go often does not land on exactly the same middle number, so games can ignore a small zone around it.",
+   "quote": "When reading the thumbstick values, you'll notice that they don't reliably produce a neutral reading of 0.0 when the thumbstick is at rest in the center position; instead, they'll produce different values near 0.0 each time the thumbstick is moved and returned to the center position. To mitigate these variations, you can implement a small deadzone, which is a range of values near the ideal center position that are ignored.",
+   "source": "Gamepad and vibration, Microsoft Learn, https://learn.microsoft.com/en-us/windows/uwp/gaming/gamepad-and-vibration",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Games choose whether and how big.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Getting started with XInput, Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput",
+    "quote": "The dead zone is \"movement\" values reported by the controller even when the analog thumbsticks are untouched and centered."
+   },
+   "approved": true
+  },
+  {
+   "id": "F21",
+   "claim": "An Xbox controller sends its numbers to the console by radio.",
+   "quote": "As for how the input gets to your console wirelessly, the team decided that our Xbox Wireless radio protocol for the controller provided too many advantages",
+   "source": "Xbox Series X latency article, Xbox Wire (Microsoft), 2020-03-16, https://news.xbox.com/en-us/2020/03/16/xbox-series-x-latency/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Wired use goes over a cable. Other brands use other radio links.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F22",
+   "claim": "The game, not the controller, decides when to rumble.",
+   "quote": "The command signal for rotating the vibration motor 101 is pre-set in the game program recorded on the optical disc",
+   "source": "US6171191B1 Actuating device and system exploiting the actuating device, Sony Computer Entertainment (patent), https://patents.google.com/patent/US6171191B1/en",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "1990s Sony patent wording; Microsoft's current docs agree. Some system software can also trigger rumble.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Getting started with XInput, Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput",
+    "quote": "you may also send vibration data to the controller to alter the feedback provided to the user of the controller"
+   },
+   "approved": true
+  },
+  {
+   "id": "F23",
+   "claim": "The rumble message is just two numbers: how hard to run the left motor and how hard to run the right motor.",
+   "quote": "Specifies motor speed levels for the vibration function of a controller. … WORD wLeftMotorSpeed; … WORD wRightMotorSpeed;",
+   "source": "XINPUT_VIBRATION structure, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_vibration",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "XInput. Newer Xbox controllers have four values (two more for the triggers). Other consoles' messages differ.",
+   "verification": "primary",
+   "second_source": {
+    "title": "GamepadVibration Struct, Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/uwp/api/windows.gaming.input.gamepadvibration",
+    "quote": "Describes the speed of the gamepad's four available vibration motors."
+   },
+   "approved": true
+  },
+  {
+   "id": "F24",
+   "claim": "Each motor number runs from 0, off, to 65,535, full power.",
+   "quote": "Valid values are in the range 0 to 65,535. Zero signifies no motor use; 65,535 signifies 100 percent motor use.",
+   "source": "XINPUT_VIBRATION structure, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_vibration",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "XInput on Windows; a setting, not a spin speed.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F25",
+   "claim": "A rumble motor is a small motor with a lopsided weight on its shaft.",
+   "quote": "is a DC motor with an offset (non-symmetric) mass attached to the shaft",
+   "source": "Eccentric rotating mass vibration motor article, Precision Microdrives, https://www.precisionmicrodrives.com/?p=319",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Not for DualSense, Switch or other newer haptic controllers.",
+   "verification": "primary",
+   "second_source": {
+    "title": "US11065537B2 Information processing apparatus, Sony (patent)",
+    "url": "https://patents.google.com/patent/US11065537B2/en",
+    "quote": "is a vibrating device whose motor rotation shaft has a weight attached thereto. The weight is eccentric in shape."
+   },
+   "approved": true
+  },
+  {
+   "id": "F26",
+   "claim": "As the lopsided weight spins, it keeps tugging the motor off its spot, over and over, and we feel that as shaking.",
+   "quote": "the centripetal force of the offset mass is asymmetric, resulting in a net centrifugal force, and this causes a displacement of the motor. With a high number of revolutions per minute, the motor is constantly being displaced and moved by these asymmetric forces. It is this repeated displacement that is perceived as a vibration.",
+   "source": "Eccentric rotating mass vibration motor article, Precision Microdrives, https://www.precisionmicrodrives.com/?p=319",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "The pull points toward the weight and goes round with it; do not draw it as only side to side.",
+   "verification": "primary",
+   "second_source": {
+    "title": "US6171191B1 Actuating device and system exploiting the actuating device, Sony Computer Entertainment (patent)",
+    "url": "https://patents.google.com/patent/US6171191B1/en",
+    "quote": "is rotated to cause vibrations of the motor itself when the driving current is supplied to each coil. These vibrations are transmitted to the user's palms via one of the housing and the handles."
+   },
+   "approved": true
+  },
+  {
+   "id": "F27",
+   "claim": "There are two motors, one in each grip, and their weights are different sizes.",
+   "quote": "include a game controller including an eccentric motor (big eccentric motor) including a big weight on the left grip section, and an eccentric motor (small eccentric motor) including a small weight in the right grip section.",
+   "source": "US11065537B2 Information processing apparatus, Sony (patent), https://patents.google.com/patent/US11065537B2/en",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "The usual two-motor layout. Xbox One adds two more small motors at the triggers.",
+   "verification": "primary",
+   "second_source": {
+    "title": "XBox Controller Teardown, Fictiv",
+    "url": "https://www.fictiv.com/teardowns/xbox-controller-teardown",
+    "quote": "we have two ERM (Eccentric Rotating Mass) vibration motors. … The off-set masses are different sizes"
+   },
+   "approved": true
+  },
+  {
+   "id": "F28",
+   "claim": "In an older Xbox controller, the left motor has the heavier weight and the right motor has the lighter one.",
+   "quote": "The left motor has the heavier counterweight, and the right motor has the lighter counterweight.",
+   "source": "Xbox 360 Wireless Controller Vibration Motors Replacement, iFixit, https://www.ifixit.com/Guide/Xbox+360+Wireless+Controller+Vibration+Motors+Replacement/3292",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "A reader comment on the guide disputes the sides. Sony's patent layout, Microsoft's low/high labels and iFixit's Xbox One front-view photo agree with left = heavier. Left means the player's left.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F29",
+   "claim": "The left motor makes a slow, low rumble; the right motor makes a fast buzz.",
+   "quote": "The left motor is the low-frequency rumble motor. The right motor is the high-frequency rumble motor. The two motors are not the same, and they create different vibration effects.",
+   "source": "XINPUT_VIBRATION structure, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_vibration",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "\"Slow/fast, rumble/buzz\" is plain wording for low/high frequency. Xbox-type controllers.",
+   "verification": "primary",
+   "second_source": {
+    "title": "US11065537B2 Information processing apparatus, Sony (patent)",
+    "url": "https://patents.google.com/patent/US11065537B2/en",
+    "quote": "a small eccentric motor including a small (light) weight generally has a higher vibration frequency for the same input voltage than that of a big eccentric motor"
+   },
+   "approved": true
+  },
+  {
+   "id": "F30",
+   "claim": "Two unequal motors let a game mix different kinds of shake.",
+   "quote": "either motor is capable of vibrating the whole gamepad. The vibration effects created by each motor are unequal so that the effects of each can be combined to create more complex haptic effects.",
+   "source": "Gamepad specification, W3C, https://www.w3.org/TR/gamepad/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "New Xbox One Controller Increasing Haptic Feedback Offering, Precision Microdrives",
+    "url": "https://www.precisionmicrodrives.com/?p=9168",
+    "quote": "you can see the two motors have different masses. This enables the controller to offer different vibration amplitudes across different vibration frequencies to enhance the feedback for gamers."
+   },
+   "approved": true
+  },
+  {
+   "id": "F31",
+   "claim": "In a Sony patent example, the small rumble motor shakes 56 times a second at full strength.",
+   "quote": "in a case where the strength designation has 256 levels, the small eccentric motor vibrates at 56 Hz for a strength designation value of 256",
+   "source": "US11065537B2 Information processing apparatus, Sony (patent), https://patents.google.com/patent/US11065537B2/en",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "An example in a patent, not a measurement of a product. One turn per shake gives 3,360 turns a minute: our arithmetic.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F32",
+   "claim": "A motor its maker says looks almost identical to old game-controller rumble motors is rated at 5,500 turns a minute.",
+   "quote": "5,500 rpm",
+   "source": "Model 324-401 24mm Vibration Motor, Precision Microdrives, https://www.precisionmicrodrives.com/product/324-401-24mm-vibration-motor-13mm-type",
+   "source_type": "company-authored",
+   "org": "Precision Microdrives",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Precision Microdrives 324-401, a 12 V version. \"Almost identical\" comes from the maker's other page (second_source); it is not a controller's own spec and a controller runs at lower voltage.",
+   "verification": "primary",
+   "second_source": {
+    "title": "New Xbox One Controller Increasing Haptic Feedback Offering, Precision Microdrives",
+    "url": "https://www.precisionmicrodrives.com/?p=9168",
+    "quote": "Take apart old Xbox 360 and PlayStation controllers and you will see a couple of vibration motors that look almost identical to our 324-102 and 324-401 (the more powerful 12V version)."
+   },
+   "approved": false
+  },
+  {
+   "id": "F33",
+   "claim": "Sony's newest controller does not use the old rumble: Sony replaced it with a newer kind of feedback.",
+   "quote": "we’re adopting haptic feedback to replace the “rumble” technology found in controllers since the 5th generation of consoles",
+   "source": "An update on next-gen: PlayStation 5 launches Holiday 2020, PlayStation Blog, https://blog.playstation.com/2019/10/08/an-update-on-next-gen-playstation-5-launches-holiday-2020/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Sony's page does not name the part type. \"Voice coil\" for DualSense was not confirmed from a page we opened.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F34",
+   "claim": "A Nintendo Switch Joy-Con shakes with a part that moves back and forth instead of a spinning weight.",
+   "quote": "the haptic feedback motor, a linear resonant actuator (LRA) that powers Switch's HD Rumble",
+   "source": "Nintendo Switch Teardown, iFixit, https://www.ifixit.com/Teardown/Nintendo+Switch+Teardown/78263",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "\"Moves back and forth\" is the meaning of linear; the quote only names the part.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Gamepad haptics issue comment by Matt Reynolds (Chromium), W3C mailing list archive",
+    "url": "https://lists.w3.org/Archives/Public/public-webapps-github/2021Apr/0119.html",
+    "quote": "the Joy-Con has a linear resonant actuator (LRA) instead of the dual-ERM configuration"
+   },
+   "approved": true
+  },
+  {
+   "id": "F35",
+   "claim": "Some controllers read the stick with magnets, so the sensor is never touched.",
+   "quote": "With the Hall effect, and the magic of magnetism, there’s no physical contact between the button and the sensor.",
+   "source": "Can Hall Effect Sensors Stop Drift Forever?, iFixit, https://www.ifixit.com/News/60702/sega-solved-the-drift-issue-almost-30-years-ago-heres-how",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iFixit, 2022, about Sega's Dreamcast and the GuliKit King Kong 2 Pro. Other parts of the stick still rub.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Ultimate 2C Wireless Controller product page, 8BitDo",
+    "url": "https://www.8bitdo.com/ultimate-2c-wireless-controller/",
+    "quote": "Hall Effect Joysticks and Triggers"
+   },
+   "approved": true
+  },
+  {
+   "id": "F36",
+   "claim": "Some controllers use another magnet sensor, called TMR, in their sticks.",
+   "quote": "The first 8BitDo controller to feature market-leading TMR joysticks",
+   "source": "Ultimate 2 Bluetooth Controller product page, 8BitDo, https://www.8bitdo.com/ultimate-2-bluetooth-controller/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Maker's page; it does not explain TMR there.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F37",
+   "claim": "Stick drift can start when the wiper wears marks into its track, which changes the voltage.",
+   "quote": "Over time, the wiper scrubbing back and forth against the resistive pad creates imperfections, altering the voltage readings across the terminals",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Second source is also iFixit, so not independent. iFixit calls it \"the first potential cause\".",
+   "verification": "primary",
+   "second_source": {
+    "title": "Can Hall Effect Sensors Stop Drift Forever?, iFixit",
+    "url": "https://www.ifixit.com/News/60702/sega-solved-the-drift-issue-almost-30-years-ago-heres-how",
+    "quote": "a potentiometer relies on sliding part of the controller against a sensor to read resistance to measure the position. The more the wiper travels, the less reliable the center point becomes."
+   },
+   "approved": true
+  },
+  {
+   "id": "F38",
+   "claim": "A tired spring or bits of dust can cause drift too.",
+   "quote": "the spring-loaded self-centering mechanism can stretch slightly, creating a new “neutral” point … Potentiometers are vulnerable to extreme temperatures, humidity, oxidation/corrosion, and yes, small particles.",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iFixit's explanation, not a test.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F39",
+   "claim": "Alps rates this stick's sensors for 2,000,000 cycles.",
+   "quote": "Operating life Directions 2,000,000 cycles Center push 500,000 cycles",
+   "source": "RKJXV122400R product information (ThumbPointer stick controller), Alps Alpine, https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+   "source_type": "company-authored",
+   "org": "Alps Alpine",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Maker's rating for the RKJXV122400R; it does not mean the stick drifts at that point.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit",
+    "url": "https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+    "quote": "Right on page one of the product sheet is the operating life for the RKJXV’s potentiometers: 2,000,000 cycles."
+   },
+   "approved": true
+  },
+  {
+   "id": "F40",
+   "claim": "iFixit worked out that at 80 turns a minute, that rating runs out in 417 hours of play.",
+   "quote": "rotating 80 times per minute, you’ll hit 2,000,000 rotations in 25,000 minutes, or 417 hours",
+   "source": "Here's Why PS5 Joysticks Drift (and Why They'll Only Get Worse), iFixit, https://www.ifixit.com/News/48944/heres-why-ps5-joysticks-drift-and-why-theyll-only-get-worse",
+   "source_type": "company-authored",
+   "org": "iFixit",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "iFixit calls it back-of-the-envelope, from one person's play, and adds that a stick \"could fail earlier, or keep working fine for much longer\". Name iFixit aloud.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F41",
+   "claim": "The stick can tilt up to 23 degrees each way.",
+   "quote": "Operating angle Each direction 23° max.",
+   "source": "RKJXV122400R product information (ThumbPointer stick controller), Alps Alpine, https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Alps RKJXV122400R.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F42",
+   "claim": "The stick's signal changes smoothly, with no steps, as it tilts.",
+   "quote": "Directional resolution Continuous",
+   "source": "RKJXV122400R product information (ThumbPointer stick controller), Alps Alpine, https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "The Alps part only; the steps come later, when the chip makes numbers. Says nothing on the smallest tilt that is noticed.",
+   "verification": "primary",
+   "approved": false
+  },
+  {
+   "id": "F43",
+   "claim": "In Microsoft's sample setting, a left stick reading below 7849 out of 32767 is ignored.",
+   "quote": "#define XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE 7849 … normalizedMagnitude = magnitude / (32767 - INPUT_DEADZONE);",
+   "source": "Getting started with XInput, Microsoft Learn, https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "A provided default; games may pick their own.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F44",
+   "claim": "A stick move and a rumble travel in both directions over the same link: button data goes to the game machine, and a motor command comes back.",
+   "quote": "can be transmitted to the main body portion 131 of the game machine, whilst a driving command signal for driving the vibration motor 101 can be sent from the main body portion 131",
+   "source": "US6171191B1 Actuating device and system exploiting the actuating device, Sony Computer Entertainment (patent), https://patents.google.com/patent/US6171191B1/en",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "1990s wired PlayStation design, where the quote says \"actuation data mainly from the actuating buttons\". The same two-way idea is in Microsoft's docs.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Getting started with XInput, Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput",
+    "quote": "any compatible connected controller can be queried for its state, and vibration effects can be set"
+   },
+   "approved": false
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "Every controller shakes with spinning weights.",
+   "where_seen": "common shorthand in explainers",
+   "verdict": "false",
+   "evidence": [
+    "F33",
+    "F34"
+   ]
+  },
+  {
+   "belief": "Every thumbstick works with a rubbing carbon track.",
+   "where_seen": "common shorthand in explainers",
+   "verdict": "false",
+   "evidence": [
+    "F35",
+    "F36"
+   ]
+  },
+  {
+   "belief": "The controller decides when to shake.",
+   "where_seen": "everyday assumption",
+   "verdict": "false for rumble: software sends the command",
+   "evidence": [
+    "F22"
+   ]
+  },
+  {
+   "belief": "The two rumble motors are the same.",
+   "where_seen": "everyday assumption",
+   "verdict": "false",
+   "evidence": [
+    "F27",
+    "F29"
+   ]
+  },
+  {
+   "belief": "The stick sends only a direction, like a switch.",
+   "where_seen": "everyday assumption",
+   "verdict": "false: it reports how far as well",
+   "evidence": [
+    "F16",
+    "F17"
+   ]
+  },
+  {
+   "belief": "Drift is always caused by dust.",
+   "where_seen": "repair advice online",
+   "verdict": "unsupported as \"always\": wear, spring and dust are all named",
+   "evidence": [
+    "F37",
+    "F38"
+   ]
+  },
+  {
+   "belief": "Magnet (Hall) sticks can never drift.",
+   "where_seen": "maker and press claims",
+   "verdict": "no test found; only \"no contact at the sensor\" is supported",
+   "evidence": [
+    "F35"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "item": "\"Every controller\" or \"all controllers\" for sticks or motors",
+   "reason": "False: see F33 to F36. Say \"many controllers\" or name one."
+  },
+  {
+   "item": "DualSense uses voice coil actuators",
+   "reason": "An IMEKO paper says so in a search excerpt, but the PDF was behind a login, and Sony's own page only says \"haptic feedback\". Not seen at source."
+  },
+  {
+   "item": "Sony quote: \"DualShock 4 used rumble motors employing eccentric rotating mass\"",
+   "reason": "Seen only in search excerpts of TweakTown; the page refused access."
+  },
+  {
+   "item": "Steam Controller (2026) TMR sticks and linear motors",
+   "reason": "Press excerpts only; Valve's page did not show the text."
+  },
+  {
+   "item": "Switch 2 Joy-Con has no Hall sticks, so it uses a carbon track",
+   "reason": "\"Not Hall Effect sticks\" is quoted in press, but that does not prove which sensor is used."
+  },
+  {
+   "item": "Magnet sticks never drift",
+   "reason": "Marketing claim; no independent long-term test found."
+  },
+  {
+   "item": "Smallest tilt a controller can feel",
+   "reason": "No source. Dividing the tilt by the number range is arithmetic, not evidence of what is sensed."
+  },
+  {
+   "item": "Round-trip time from stick to rumble",
+   "reason": "No measurement found. Published figures are one-way button delays (gamepadla community tests; Regensburg's table page was broken)."
+  },
+  {
+   "item": "Reading speed stated for \"controllers\" in general",
+   "reason": "It varies by model: 4 ms (PS4, Linux driver), 8 ms (older Xbox)."
+  },
+  {
+   "item": "Measured spin speed of a named console controller's motor",
+   "reason": "Not found. Only a patent example (F31) and a look-alike motor (F32)."
+  },
+  {
+   "item": "Voltage inside a named console controller's stick",
+   "reason": "Not found; only the part's 5V DC maximum."
+  },
+  {
+   "item": "Buttons always use carbon pills",
+   "reason": "Not so: bumpers use click switches and the Xbox One D-pad uses metal domes (Fictiv)."
+  }
+ ],
+ "model_notes": [
+  {
+   "note": "Joystick module size (W x D x H): 18.2×21.7×11.2mm. Tilt: 23° max. each direction. Push travel: 0.4(+0.5, -0.3)mm. Total resistance 10kΩ, maximum 5V DC. The page does not say whether H includes the lever.",
+   "source": "https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+   "basis": "printed spec, RKJXV122400R"
+  },
+  {
+   "note": "Body: a square stamped-metal can with a round opening on top, on a blue plastic base. Two green plastic potentiometer housings stand upright on two adjacent sides (90 degrees apart), each with a row of three metal pins below going into the board.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16171948/PS5_DualSense_36-scaled.jpg",
+   "basis": "seen in photo (DualSense)"
+  },
+  {
+   "note": "Inside a potentiometer: the green housing is fixed and carries two concentric black rings (the track side). A separate round brass-coloured wiper plate on a white plastic hub turns against it. The stick's shaft end plugs into the hub. So the housing, track, can and pins stay still; the stick, the two gimbal arms, hubs and wipers move.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16172001/PS5_DualSense_39-scaled.jpg",
+   "basis": "seen in photo; motion from F02 and F03"
+  },
+  {
+   "note": "Gimbal: grey stick post passes through two crossed arms, one white (a curved bow) and one red-pink (a bar across the other way). Each arm's end turns one potentiometer.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16172014/PS5_DualSense_44-scaled.jpg",
+   "basis": "seen in photo; arm-to-potentiometer link inferred"
+  },
+  {
+   "note": "Centring spring: one coil spring around the post, upright, below the crossed arms and above the blue base. Not a spring on each side.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16172014/PS5_DualSense_44-scaled.jpg",
+   "basis": "seen in photo"
+  },
+  {
+   "note": "Click switch: a small square black push switch with a round plunger sits on the base beside the spring, on a side without a potentiometer, not directly under the stick.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16172014/PS5_DualSense_44-scaled.jpg",
+   "basis": "seen in photo; the side is inferred by comparing photos"
+  },
+  {
+   "note": "Module on its board with the rubber cap and black dome above it.",
+   "source": "https://valkyrie.cdn.ifixit.com/media/2021/02/16171911/PS5_DualSense_5-scaled.jpg",
+   "basis": "seen in photo"
+  },
+  {
+   "note": "Motor: a short, wide silver can (about a coin across, wider than it is long) with a dark foam or rubber band, thin steel shaft. Similar part: 24.3 mm diameter, 12.5 mm long.",
+   "source": "https://www.precisionmicrodrives.com/product/324-401-24mm-vibration-motor-13mm-type",
+   "basis": "printed spec for a look-alike motor; look from iFixit photos"
+  },
+  {
+   "note": "Weight: a stack of thin metal plates with ribbed edges, pressed on the shaft so nearly all of it lies to one side. An Alps patent describes it as \"a plurality of semicircular iron plates connected together\", with the shaft at the centre of the semicircle. In photos the Xbox weights are fan or block shaped: a half-moon is a fair simplification.",
+   "source": "https://guide-images.cdn.ifixit.com/igi/wGUx4uLKIcmWkpDa.huge",
+   "basis": "photo (Xbox One) and patent https://patents.google.com/patent/US6585595B1/en"
+  },
+  {
+   "note": "Motor position: one in the top of each grip, held in a black plastic cradle. The shaft points down the grip, with the weight at the lower, player end. The left weight is clearly wider than the right one.",
+   "source": "https://www.fictiv.com/wp-content/uploads/2020/09/57899754811907e907050162_Xbox-controller-teardown-Xbox-One-controller-vibration-motors.jpg",
+   "basis": "seen in photo (Xbox One, front view)"
+  },
+  {
+   "note": "Front view of an opened Xbox One controller: big weight on the player's left, small weight on the right.",
+   "source": "https://guide-images.cdn.ifixit.com/igi/hWBUR3YZiAAiU3As.huge",
+   "basis": "seen in photo"
+  },
+  {
+   "note": "Xbox 360 motor sitting in its grip, with a ribbed stacked weight.",
+   "source": "https://guide-images.cdn.ifixit.com/igi/DwvbBJCujyqTVqaw.huge",
+   "basis": "seen in photo"
+  },
+  {
+   "note": "Button pads on the board (Xbox One): round pads, split in two halves by a thin dark line, with short spokes from each half reaching between the other's. Not long parallel comb teeth. The D-pad pads are rounded squares.",
+   "source": "https://www.fictiv.com/wp-content/uploads/2020/09/57899699811907e907050161_Xbox-controller-teardown-Xbox-One-conductive-pill.jpg",
+   "basis": "seen in photo, labelled \"Exposed traces\", \"Conductive pill\""
+  },
+  {
+   "note": "Rubber mat: one grey sheet joins all four face buttons, each a raised dome with a flat-topped post; a black pill on the underside of each dome.",
+   "source": "https://www.fictiv.com/wp-content/uploads/2020/09/5789960967a854dc0778e322_Xbox-controller-teardown-Xbox-One-controller-button-mechanics.jpg",
+   "basis": "seen in photo (Xbox One); also shows both stick modules on the board"
+  },
+  {
+   "note": "Trigger: magnet on the trigger arm above a small chip-like Hall sensor on the board.",
+   "source": "https://www.fictiv.com/wp-content/uploads/2020/09/5789956e0b0d70d50fc7454a_Xbox-controller-teardown-Xbox-One-controller-trigger-actuation.jpg",
+   "basis": "seen in photo, labelled"
+  },
+  {
+   "note": "A matched set for one model: Xbox One has potentiometer sticks, carbon-pill buttons, magnet triggers and two spinning-weight grip motors, so it fits the whole story.",
+   "source": "https://www.fictiv.com/teardowns/xbox-controller-teardown",
+   "basis": "teardown text and photos; stick type from F08"
+  }
+ ]
+}

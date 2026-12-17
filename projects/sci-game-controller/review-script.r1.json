@@ -1,0 +1,50 @@
+[
+ {
+  "line": "3",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "no line says that pushing the stick turns the arms (the trigger in L1), and 'feels' gives an arm the sensor's job (F01) while clashing with the hook's 'never feels'. Second sentence: 'One turns for left and right, and one turns for up and down.' (13 words, +2)"
+ },
+ {
+  "line": "9",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "the message in line 8 is never tied to the motor (L4 to L5, F23), so the motor seems to start by itself. Say: 'That message makes a motor in each handle spin a lopsided weight.' (12 words, +1)"
+ },
+ {
+  "line": "5",
+  "rule": "chain",
+  "severity": "minor",
+  "fix": "'more at one end' only implies that the finger's position sets the amount (L2, F04). Say: 'The strip carries electricity, and the finger's spot sets how much it gets.' (13 words, +0)"
+ },
+ {
+  "line": "6",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'that' has no clear noun to point to. Say: 'A chip turns that amount into a number and sends it to the game.' (14 words, +1)"
+ },
+ {
+  "line": "8",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "the hook's 'crash' becomes 'hit a wall', so the answer doesn't echo the question. Say: 'Then you crash, and the game sends a message back.' (10 words, -2)"
+ },
+ {
+  "line": "10",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'One side' can be heard as one side of the controller, and 'it ... with it' is hard to follow. First sentence: 'Its heavy side tugs the handle around as it spins.' (10 words, -2)"
+ },
+ {
+  "line": "11",
+  "rule": "picture-first",
+  "severity": "minor",
+  "fix": "'the big weight' arrives before the viewer knows the two weights differ in size (F27). Say: 'One weight is big and rumbles slowly, and the small one buzzes.' (12 words, +0)"
+ },
+ {
+  "line": "12",
+  "rule": "simplification",
+  "severity": "minor",
+  "fix": "'do this' points only at the shaking, but F35 is about magnet stick sensors, and its examples include the old Dreamcast, so 'newer' doesn't fit it. Say: 'Some controllers sense or shake with other parts.' (8 words, -1)"
+ }
+]
