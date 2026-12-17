@@ -208,7 +208,7 @@ def s03(S):
     j = np.roll(i, -1, 1)
     ob = K.np_mesh("Blob", blob(1), np.stack([i[:-1], i[1:], j[1:], j[:-1]], -1).reshape(-1, 4), glue)
     K.cache(ob, blob, S)
-    K.cross(S, S.cue("not"), tuple(Vector((1.0, -.8, -1.0)).lerp(Vector((-2.0, -12.0, 1.2)), .30)), .62)
+    K.cross(S, S.cue("not"), tuple(Vector((.25, -.8, -.75)).lerp(Vector((-2.0, -12.0, 1.2)), .30)), .62)
     B.camera(lambda t: ((lerp(-2.4, -2.0, smooth(t, 0, 2.3)), -12, 1.2), (-.1, -.8, -.1)), S, 50, fstop=.12, focus=lambda t: (-.3, -1.2, 0))
 
 
@@ -227,19 +227,20 @@ def s04(S):
 def vac(S, fall):
     """A suction cup on a pane inside the jar; it drops at second `fall`."""
     lab(S)
-    B.mesh("Pane", [(-2.3, 0, -5), (2.3, 0, -5), (2.3, 0, 3.0), (-2.3, 0, 3.0)], [(0, 1, 2, 3)], K.glass_mat(gloss=.05, tint=(.86, .97, .98)))
-    K.pane_edges(-2.3, 2.3, -5, 3.0)
+    B.mesh("Pane", [(-1.85, 0, -5), (1.85, 0, -5), (1.85, 0, 2.75), (-1.85, 0, 2.75)], [(0, 1, 2, 3)], K.glass_mat(gloss=.05, tint=(.86, .97, .98)))
+    K.pane_edges(-1.85, 1.85, -5, 2.75)
     cp = K.cup(B.mat("Rubber", **K.RUBBER))
     def loc(t):
         d = max(0, t - fall)
         return (-.72 - .5 * d, -.02 - .9 * min(1, d * 2.2) - .6 * d, 1.75 - 9 * d * d)
-    cp.scale = (.82, .82, .82)
+    cp.scale = (.74, .74, .74)
+    cp.visible_glossy = False
     B.track(cp, "location", loc, S)
     B.track(cp, "rotation_euler", lambda t: (-3.2 * max(0, t - fall), -.8 * max(0, t - fall), 0), S)
     return cp
 
 
-def arm(S, at=(.40, -.35), glow=0.0, scale=3.1, stretch=1.7):
+def arm(S, at=(.40, -.35), glow=0.0, scale=3.1, stretch=2.4):
     """One foot flat on the glass, its arm leaving the frame at the lower right."""
     g = G.Gecko(glow=glow, eps=.09)
     g.crop("upper_arm.R")
@@ -265,6 +266,7 @@ def arm(S, at=(.40, -.35), glow=0.0, scale=3.1, stretch=1.7):
     p = Vector((at[0], 0, at[1]))
     ob.matrix_world = Matrix.Translation(p) @ ry(-66) @ Matrix.Translation(-p)
     g.mesh.hide_render = True
+    ob.visible_glossy = False
     return g
 
 
@@ -304,14 +306,15 @@ def s06(S):
         def lo(t, p=p, v=v, go=go, i=i):
             d = max(0, t - go)
             q = p + v * math.sin(t * 2 + i) * .5
-            zz = q.z + 11 * d * d
+            zz = q.z + 7 * d * d
             k = smooth(zz, 1.2, 3.9)                                              # funnels into the pipe
             return (q.x * (1 - .93 * k), lerp(q.y, -.5, k), zz)
+        o.visible_glossy = False
         B.track(o, "location", lo, S)
-    dome = K.glass_mat("Dome", tint=(.95, .99, 1), gloss=.05)
-    K.lathe("Jar", [(2.5, -7), (2.5, 1.9), (2.38, 2.7), (1.95, 3.35), (1.2, 3.8), (.45, 3.98), (.34, 4.1), (.34, 9)], dome, 128).location = (0, -.5, 0)
+    dome = K.rim_glass("Dome")
+    K.lathe("Jar", [(2.12, -7), (2.12, 1.9)] + [(.5 + 1.62 * math.cos(a * math.pi / 48), 1.9 + 2.0 * math.sin(a * math.pi / 48)) for a in range(1, 24)] + [(.42, 3.93), (.36, 4.0), (.34, 4.1), (.34, 9)], dome, 128).location = (0, -.5, 0)
     K.lathe("Collar", [(.36, 3.95), (.52, 3.95), (.52, 4.2), (.36, 4.2)], B.mat("Brass", (.5, .55, .58), .25, metal=1), 64).location = (0, -.5, 0)
-    B.camera(lambda t: ((lerp(-1.9, -1.1, smooth(t, 0, 2.4)), -9.8, 1.7), (.0, -.3, .75)), S, 50, fstop=.2, focus=lambda t: (.4, -.3, 0))
+    B.camera(lambda t: ((lerp(-1.9, -1.1, smooth(t, 0, 2.4)), -11.6, 1.7), (.0, -.3, .6)), S, 50, fstop=.2, focus=lambda t: (.4, -.3, 0))
 
 
 @shot("s10", "cycles", 32)
@@ -392,7 +395,7 @@ def s12(S):
         k, _ = K.halo("H" + L, (h.x, .012 + .004 * i, h.z), .95, 0)
         ramp(k, lambda t, i=i: .42 * smooth(t, f - .1 + i * .09, f + .2 + i * .09) + .30 * smooth(t, S.cue("billion"), S.cue("add")) + .05 * math.sin(t * 5 + i), S)
     z = lambda t: smooth(t, 0, 3)
-    B.camera(lambda t: ((lerp(.9, -.3, z(t)), lerp(7.6, 10.2, z(t)), lerp(.2, -.2, z(t))), (0, 0, lerp(1.55, .75, z(t)))), S, 50, fstop=.12, focus=lambda t: (0, -.2, 1.5))
+    B.camera(lambda t: ((lerp(.9, -.3, z(t)), lerp(7.6, 10.2, z(t)), lerp(.2, -.2, z(t))), (0, 0, lerp(1.7, 1.15, z(t)))), S, 50, fstop=.12, focus=lambda t: (0, -.2, 1.5))
 
 
 def pressing(S, st, glow=2.2, **kw):
@@ -409,7 +412,7 @@ def press_state(h, a, sl, t):
     """a: pressed against the glass, splayed, a few tips touching. sl: slid down, every tip flat."""
     few = (h.order < .012).astype(float)
     q = h.order * .55
-    c = np.maximum(few * a, np.clip((sl - q * .9) / .25, 0, 1))
+    c = np.maximum(few * B.clamp((a - .85) / .15), np.clip((sl - q * .9) / .25, 0, 1))
     g = np.array([0, math.sin(math.radians(22)), math.cos(math.radians(22))])
     C1 = np.array([0, -1.75, -2.0])
     crown = lerp((0, lerp(-5.0, -3.35, a), 1.2), tuple(C1), sl)
@@ -421,10 +424,10 @@ def press_state(h, a, sl, t):
 @shot("s13", "cycles", 32)
 def s13(S):
     e = S.cue("enough")
-    a = lambda t: smooth(t, .15, .6) + .06 * math.sin(max(0, t - .7) * 7) * (t > .7)
+    a = lambda t: smooth(t, .12, .5) - .55 * smooth(t, .72, .95) + .55 * smooth(t, 1.0, 1.22) - .30 * smooth(t, 1.4, 1.6) + .30 * smooth(t, 1.65, 1.85)   # it tries three times
     pressing(S, lambda h: (lambda t: press_state(h, a(t), 0, t)))
     k, _ = K.edge_halo("H", (2.7, 0, 1.4), 1.3, 0)
-    ramp(k, lambda t: .22 * smooth(t, .4, .7) * (1 - .6 * smooth(t, e - .1, e + .3)), S)
+    ramp(k, lambda t: .22 * B.clamp((a(t) - .85) / .15), S)
     K.shift(B.camera(lambda t: ((lerp(13, 11.8, smooth(t, 0, 2.1)), -.1, 1.2), (0, -.1, .4)), S, 50, fstop=.05, focus=lambda t: (.9, -.6, 0)), -.13)
 
 
@@ -454,7 +457,7 @@ def s15(S):
     rot = np.stack([np.radians(-52 + rg.normal(0, 4, n)), rg.normal(0, .08, n), rg.normal(0, .15, n)], -1)
     q = (P[:, 2] + 42) / 112 + .10 * np.sin(P[:, 0] * .13) + rg.normal(0, .035, n)
     f = K.scatter("Field", P, rot, .5 + rg.normal(0, .02, n), vs, front=q, slide=(0, .35, -2.3))
-    ramp(f["front"], lambda t: lerp(.16, .74, B.clamp((t + .05) / 1.75)), S)
+    ramp(f["front"], lambda t: lerp(.20, .74, B.clamp((t + .05) / 1.75)), S)
     B.mesh("Pane", [(-200, .9, -200), (200, .9, -200), (200, .9, 200), (-200, .9, 200)], [(0, 1, 2, 3)], K.glass_mat(gloss=.02))
     K.glint(1.0, ((-16, 5), (-8, 1.6), (14, 7)), .018)
     z = lambda t: smooth(t, 0, 2)
@@ -469,7 +472,7 @@ def s16(S):
     K.bokeh(14, 24, (((1, .62, .28), 4), ((1, .8, .5), 3)), (-14, 14, -12, 16), seed=8)
     B.mesh("Pane", [(-30, 0, -30), (30, 0, -30), (30, 0, 30), (-30, 0, 30)], [(0, 1, 2, 3)], K.glass_mat(gloss=.02))
     K.glint(.05, ((-.9, .55), (-.1, .16), (2.6, .8)), .011, (1, .85, .7))
-    K.drops(60, 12, (-3, 4, 0, 5), keep=lambda x, z: abs(x) > 1.2)
+    K.drops(60, 12, (-3, 4, 0, 5), keep=lambda x, z: x > 1.2)
     s = S.cue("step")
     look = lambda t: smooth(t, .25, .8)
     tug = lambda t: math.sin(t * 13) * math.exp(-((t - 1.75) / .45) ** 2)
@@ -479,12 +482,14 @@ def s16(S):
         g.spin(P, "Tail.001", Matrix.Rotation(math.radians(9 * math.sin(t * 4)), 3, "Y"))
     g = climb(S, lambda t: 24, 2.4, edit=edit)
     for i, L in enumerate(G.LIMB):
+        if L == "HR":  # lifted in this pose: no grip, no light
+            continue
         h = foot_at(g, L, 24)
         K.halo("H" + L, (h.x, .02 + .004 * i, h.z), .8, .5)
     K.quiet(B.area("Key", (-4, -7, 7), (0, 0, 2), 900, 1.6, (1, .84, .66)), B.area("Fill", (6, -6, 0), (0, 0, 2), 120, 5, (.5, .72, 1)),
             B.area("Rim", (5, 2.5, 6), (0, -.4, 2), 700, .8, (.5, .78, 1), size_y=5), B.area("Rim2", (-5, 2.5, 1), (0, -.4, 2), 600, .8, (1, .7, .42), size_y=5))
     z = lambda t: smooth(t, 0, 2.6)
-    B.camera(lambda t: ((lerp(2.4, 2.9, z(t)), lerp(-5.8, -4.6, z(t)), lerp(3.6, 3.7, z(t))), (lerp(.22, .36, z(t)), -.3, lerp(2.15, 2.4, z(t)))), S, 50, fstop=.16, focus=lambda t: (.35, -.5, 2.6))
+    B.camera(lambda t: ((lerp(2.5, 2.9, z(t)), lerp(-6.6, -5.4, z(t)), lerp(3.6, 3.7, z(t))), (lerp(.08, .2, z(t)), -.3, lerp(2.0, 2.2, z(t)))), S, 50, fstop=.16, focus=lambda t: (.35, -.5, 2.6))
 
 
 # ---------- tilting one hair ----------
@@ -625,8 +630,8 @@ def s21(S):
 @shot("s22", "cycles", 32)
 def s22(S):
     c = S.cue("slip") - .22
-    f = lambda t: 36 + 5 * math.sin(t * 19)
-    pan(S, lambda t: 1.0 - 3.2 * smooth(t, c - .25, 1.02), f, lambda t: ((-5.2, -11.0, -3.0), (0, -.3, -.5)), tail=lambda t: -34 - 9 * math.sin(t * 12))
+    f = lambda t: 49 + 8 * math.sin(t * 17)
+    pan(S, lambda t: 1.0 - 3.4 * smooth(t, c - .30, 1.02), f, lambda t: ((-5.2, -11.0, -3.0), (0, -.3, -.5)), tail=lambda t: -34 - 9 * math.sin(t * 12))
 
 
 @shot("s23", "cycles", 32)
@@ -644,14 +649,14 @@ def s23(S):
 def s24(S):
     s, g = S.cue("slide"), S.cue("grips")
     sl = lambda t: smooth(t, s + .25, g - .05)
-    side_toe(S, lambda t: ((lerp(17, 14, smooth(t, 0, 2.4)), -.1, 6.8), (0, -.1, 5.6)), focus=(1.5, -.4, 5), roll=lambda t: 10.6,
+    side_toe(S, lambda t: ((lerp(17, 14, smooth(t, 0, 2.4)), -.1, 7.2), (0, -.1, 6.3)), focus=(1.5, -.4, 5), roll=lambda t: 10.6,
              dy=lambda t: -.75 * (1 - smooth(t, 0, s + .3)), dz=lambda t: 1.5 * (1 - sl(t)) - .0, press=sl, on=lambda t: smooth(t, g - .25, g + .05))
 
 
 @shot("s25", "cycles", 32)
 def s25(S):
     """Straight on from s24: the toe curls back, the hairs tilt, the gold goes out row by row."""
-    side_toe(S, lambda t: ((lerp(14, 13, t), -.1, 6.8), (0, -.1, lerp(5.6, 5.2, t))), focus=(1.5, -.4, 5), roll=lambda t: lerp(10.6, 3.6, smooth(t, -.1, .72)), dy=lambda t: -1.1 * smooth(t, .46, .84), press=lambda t: 1 - smooth(t, .46, .6), on=lambda t: 1 - smooth(t, .44, .62))
+    side_toe(S, lambda t: ((lerp(14, 13, t), -.1, 7.2), (0, -.1, lerp(6.3, 5.4, t))), focus=(1.5, -.4, 5), roll=lambda t: lerp(10.6, 3.6, smooth(t, -.1, .72)), dy=lambda t: -1.1 * smooth(t, .46, .84), press=lambda t: 1 - smooth(t, .46, .6), on=lambda t: 1 - smooth(t, .44, .62))
 
 
 @shot("s26", "cycles", 32)
@@ -664,8 +669,8 @@ def s26(S):
     for i, L in enumerate(G.LIMB):
         h = foot_at(g, L, 24)
         k, _ = K.halo("H" + L, (h.x, .012 + .004 * i, h.z), .85, 0)
-        ramp(k, (lambda t: .5 * smooth(t, .5, .72)) if L == "HR" else (lambda t: .28), S)
-    z = lambda t: smooth(t, -.1, 1.2)
+        ramp(k, (lambda t: .5 * smooth(t, .5, .72)) if L in ("HR", "FL") else (lambda t: .5), S)
+    z = lambda t: out(t, -.2, .85)
     B.camera(lambda t: ((lerp(1.6, .7, z(t)), lerp(7.2, 8.6, z(t)), .5), (lerp(.2, .05, z(t)), 0, lerp(1.5, 1.15, z(t)))), S, 50, fstop=.13, focus=lambda t: (.3, -.1, 1.8))
 
 

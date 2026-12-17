@@ -609,6 +609,7 @@ def cross(S, at, loc, size=1.0, face="+y"):
         B.bevel(ob, .1, 5)
         ob.rotation_euler = (0, math.radians(a), 0)
         ob.parent = e
+        ob.visible_glossy = False
     k = lambda t: size * (0.001 if t < at else 1 + 1.1 * (1 - B.out(t, at, at + .16)) - .10 * math.sin(min(1, max(0, (t - at - .16) / .2)) * math.pi))
     for i in range(3):
         B.track(e, "scale", k, S, index=i)
@@ -682,3 +683,20 @@ def glint(y, strips, strength=.05, color=(.75, .9, 1)):
 
 
 RUBBER = dict(color=(.75, .03, .02), rough=.12, coat=1, trans=.55, ior=1.25, sss=.2, sss_scale=.1, fast_sss=True)
+
+
+def rim_glass(name, color=(.45, .85, .9), strength=1.2):
+    """A bell jar's glass: clear face on, a bright line where it turns away."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N, L = nt.nodes.new, nt.links.new
+    lw, pw, e, tr, a, o = (N(q) for q in ("ShaderNodeLayerWeight", "ShaderNodeMath", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeAddShader", "ShaderNodeOutputMaterial"))
+    pw.operation, pw.inputs[1].default_value = "POWER", 7
+    mu = N("ShaderNodeMath")
+    mu.operation, mu.inputs[1].default_value = "MULTIPLY", strength
+    e.inputs[0].default_value = (*color, 1)
+    L(lw.outputs["Facing"], pw.inputs[0]), L(pw.outputs[0], mu.inputs[0]), L(mu.outputs[0], e.inputs[1])
+    L(e.outputs[0], a.inputs[0]), L(tr.outputs[0], a.inputs[1]), L(a.outputs[0], o.inputs[0])
+    return m
