@@ -258,9 +258,9 @@ def s09(S):
     q = S.cue("squeeze")
     lv = lambda j, t: {7: 1.0 * sm(t, q - .08, q + .10), 6: 1.0 * sm(t, q + .12, q + .32)}.get(j, 0)
     gold(S, st, lv)
-    hoops(S, lv, at=(0, 0, lift), joints=(6, 7), w=.022, glow=4.5)
+    hoops(S, lv, at=(0, 0, lift), joints=(6, 7), w=.022, glow=2.3)
     for j, sd in ((7, -1), (6, 1)):
-        l = B.point("GL", (sd * .30, -.95, cz), 0, .12, (1, .62, .18))
+        l = B.point("GL", (sd * .30, -.95, cz), 0, .12, (1, .50, .10))
         l.visible_glossy = False
         B.track(l.data, "energy", lambda t, j=j: 26 * lv(j, t), S)
     bloom(S, .5, .4)
@@ -278,21 +278,23 @@ def th(j):
 
 @B.shot("s10", "cycles", 28)
 def s10(S):
-    meadow(S, dusk=True, grass=9000)
-    arch(mat=glass())
+    meadow(S, dusk=True, grass=44000)
+    gs = arch(mat=glass())
     blocks()
     a0, a1 = pi * .56, pi * .17                                       # the glow runs from the top stone down the right side
     R = RI + .30
     P = lambda a, dr=0.0, y=0.0: Vector(((R + dr) * cos(a), y, (R + dr) * sin(a) + Z0))
     run = lambda t: lerp(a0, a1, B.clamp(t / S.dur))
     pas = {j: next((f / 30 for f in range(-90, S.n + 1) if run(f / 30) <= th(j)), 99) if th(j) < a0 else 99 for j in range(14)}
-    flash = lambda j, t: 0 if t < pas[j] else .65 + .9 * math.exp(-(t - pas[j]) * 4)
-    hoops(S, flash, w=.045, glow=4)
-    ribbon(S, lambda a, t: .8 * sm(a - run(t), -.02, .03) * (a < a0), r=R, w=.020, glow=3.6)
-    bd = B.prim("uv_sphere", "Bead", B.emission("BeadM", (1, .46, .03), 9), radius=.07)
+    flash = lambda j, t: 0 if t < pas[j] else .28 + 1.1 * math.exp(-(t - pas[j]) * 4.5)
+    hoops(S, flash, w=.028, glow=2.1)
+    gold(S, gs, lambda j, t: .75 * flash(j, t))
+    ribbon(S, lambda a, t: (.38 + .95 * math.exp(-max(0, a - run(t)) * 4)) * sm(a - run(t), -.02, .03) * (a < a0), r=R, w=.026, glow=2.4)
+    bd = B.prim("uv_sphere", "Bead", B.emission("BeadM", (1, .40, .02), 5), radius=.075)
+    bd.visible_glossy = False
     bd.visible_shadow = False
     B.track(bd, "location", lambda t: tuple(P(run(t))), S)
-    l = B.point("BeadL", (0, 0, 0), 30, .08, (1, .60, .16))
+    l = B.point("BeadL", (0, 0, 0), 30, .08, (1, .50, .10))
     l.visible_glossy = False
     B.track(l, "location", lambda t: tuple(P(run(t), 0, -.7)), S)
     bloom(S, .55, .4, 1.4)
@@ -308,16 +310,16 @@ def s11(S):
     t1 = S.cue("sides") + .12
     front = lambda t: lerp(.10, pi / 2 + .05, B.clamp((t + .15) / (t1 + .15)))
     lv = lambda j, t: sm(front(t) - abs(th(j) - pi / 2), -.04, .06)
-    hoops(S, lambda j, t: lv(j, t) * (.75 + .6 * math.exp(-max(0, front(t) - abs(th(j) - pi / 2)) * 5)), w=.045, glow=4.2)
-    ribbon(S, lambda a, t: .9 * sm(front(t) - abs(a - pi / 2), -.02, .05), r=RI + .30, w=.026, glow=4)
+    hoops(S, lambda j, t: lv(j, t) * (.75 + .6 * math.exp(-max(0, front(t) - abs(th(j) - pi / 2)) * 5)), w=.045, glow=2.1)
+    ribbon(S, lambda a, t: .9 * sm(front(t) - abs(a - pi / 2), -.02, .05), r=RI + .30, w=.026, glow=2.1)
     for sd in (-1, 1):
-        l = B.point("Foot", (sd * 1.75, -1.0, 1.9), 0, .25, (1, .6, .18))
+        l = B.point("Foot", (sd * 1.75, -1.0, 1.9), 0, .25, (1, .50, .10))
         l.visible_glossy = False
-        B.track(l.data, "energy", lambda t: 10 + 210 * sm(t, t1 - .25, t1 + .05), S)
-    l = B.point("Crown", (0, -1.0, 2.9), 90, .3, (1, .6, .18))
+        B.track(l.data, "energy", lambda t: 10 + 420 * sm(t, t1 - .25, t1 + .05), S)
+    l = B.point("Crown", (0, -1.0, 2.9), 90, .3, (1, .50, .10))
     l.visible_glossy = False
     bloom(S, .6, .5, 1.4)
-    cam(S, lambda t: (lerp((.9, -9.0, 2.6), (1.2, -12.6, 1.7), B.out(t, -.1, S.dur, 3)), (0, 0, 2.6)), 35)
+    cam(S, lambda t: (lerp((1.5, -15.5, 2.3), (.7, -11.9, 1.5), B.out(t, -.1, S.dur, 2)), (0, 0, 2.6)), 35)
 
 
 # ---------------------------------------------------------------- 7 the end blocks
@@ -345,7 +347,7 @@ def s12(S):
     g = lambda j, t: (.85 if j not in (0, 13) else .85 + .7 * sm(t, swap, go)) * (1 - sm(op(j, fr(t)), .012, .07))   # an open joint goes dark
     gold(S, s.st, g)
     for sd in (-1, 1):
-        l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .6, .18))
+        l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .50, .10))
         l.visible_glossy = False
     bloom(S, .5, .35)
     cam(S, ease_cam(((1.0, -12.4, 1.25), (0, 0, 2.5)), ((.5, -13.2, 1.15), (0, 0, 2.3)), S))
@@ -363,7 +365,7 @@ def s14(S):
     h = S.cue("stop")
     gold(S, st, lambda j, t: .9 + (.9 * math.exp(-((t - h) / .3) ** 2) if j in (0, 13) else 0))
     for sd in (-1, 1):
-        l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .6, .18))
+        l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .50, .10))
         l.visible_glossy = False
     bloom(S, .5, .35)
     cam(S, ease_cam(((5.6, -8.4, .95), (.55, 0, 2.05)), ((5.0, -8.9, 1.05), (.45, 0, 2.15)), S), 35, jolts=[(thud, .10)])
@@ -416,10 +418,10 @@ def s17(S):
     f = path((0, pi * .40), (hit, edge))
     die = lambda t: 1 - sm(t, off - .05, off + .22)
     press = lambda t: 0 if t < hit else (.5 + .5 * sin((t - hit) * 17)) * math.exp(-(t - hit) * .9)
-    ribbon(S, lambda a, t: die(t) * (sm(f(t) - a, -.02, .03) * (a < edge)), r=RI + .30, w=.030, glow=4, a0=pi * .25, a1=edge)
-    hoops(S, lambda j, t: (0 if j > G else die(t) * sm(f(t) - th(j), -.03, .03) * (.8 + (.9 * press(t) if j == G else 0))), joints=range(3, G + 1), w=.040, glow=4)
+    ribbon(S, lambda a, t: die(t) * (sm(f(t) - a, -.02, .03) * (a < edge)), r=RI + .30, w=.030, glow=2.1, a0=pi * .25, a1=edge)
+    hoops(S, lambda j, t: (0 if j > G else die(t) * sm(f(t) - th(j), -.03, .03) * (.8 + (.9 * press(t) if j == G else 0))), joints=range(3, G + 1), w=.040, glow=2.1)
     p = Vector(((RI + .3) * cos(edge), -.75, (RI + .3) * sin(edge) + Z0))
-    l = B.point("EdgeL", p, 0, .10, (1, .6, .16))
+    l = B.point("EdgeL", p, 0, .10, (1, .50, .10))
     l.visible_glossy = False
     B.track(l.data, "energy", lambda t: die(t) * sm(t, hit - .1, hit + .05) * (30 + 50 * press(t)), S)
     bloom(S, .55, .5, 1.4)
@@ -435,7 +437,6 @@ def s18(S):
     lab(S, 1.0, lambda t: 1.5 * sm(t, .05, .55) + .8 * math.exp(-((t - .45) / .22) ** 2), at=(0, FAR, 0), far=24)
     c = centre(G, .6)
     g = {i: stone(i, mat=glass()) for i in (7, 8, 10, 11)}
-    dashes(S, G, lambda t: t < .5)
     for o in g.values():
         B.visible(o, lambda t: t < .6, S)
     st = arch()
@@ -451,9 +452,14 @@ def s18(S):
 
     def f(t):
         y = lerp(-3.4, FAR - 12.4, way(t))
-        near = 1 - sm(y, -3.4, 1.6)
+        near = 1 - sm(y, .4, FAR - 12.5)
         pos = (lerp(1.1, c.x, near), y, lerp(1.55, c.z, near))
-        return pos, (lerp(0, c.x * .9, near), y + 8 if y < FAR - 12.4 - .01 else FAR, lerp(2.55 - .9 * (1 - way(t)) * 1.2, c.z - .4, near)), lerp(35, 24, 1 - sm(t, .2, 1.5))
+        return pos, (lerp(0, c.x, near), y + 8 if y < FAR - 12.4 - .01 else FAR, lerp(2.55 - .9 * (1 - way(t)) * 1.2, c.z, near)), lerp(35, 24, 1 - sm(t, .2, 1.5))
+    dashes(S, G, lambda t: f(t)[0][1] < -1.5, r=.007)
+    for b in [x for x in bpy.context.scene.objects if x.name.startswith("Block")]:
+        show(b, lambda t: t >= .27, S)
+    for o in st.values():
+        B.visible(o, lambda t: t >= .27, S)
     cam(S, lambda t: (f(t)[0], (f(t)[1][0], lerp(f(t)[0][1] + 8, FAR, way(t)), f(t)[1][2]), f(t)[2]))
 
 
@@ -495,16 +501,16 @@ def s20(S):
     lab(S, 1.05)
     cr = S.cue("crash")
     fr = path((0, SIDE0 - .08), (cr, 1.60), (S.dur, SIDE1))
-    s = Sim(S, "side", fr, pulled=yank())
+    s = Sim(S, "side", fr, pulled=yank(), chip_k=2.6)
     g = grip_on(s, G)
     plunger(S, g, rope_to(g))
     for n, (ts, pos, v) in enumerate([q for q in landings("side", 2.5, hi=2.05) if q[1][2] < 1.0]):
         at = next((f / 30 for f in range(S.n + 1) if fr(f / 30) >= ts), None)
         if at is not None:
-            puff(S, (pos[0], pos[1], max(.02, pos[2] - .3)), at - .01, 9, .55, 1.5, 1.3, .34, .85, 20 + n, .75)
+            puff(S, (pos[0], pos[1], max(.02, pos[2] - .3)), at - .01, 15, .80, 1.5, 1.5, .65, .55, 20 + n, .8, .8)
     b = B.area("Back", (1.5, 7.5, 1.6), (0, 0, 1.4), 1500, 3.0, (.70, .84, 1), 2)
     b.visible_glossy = False
-    cam(S, lambda t: (lerp((2.9, -10.9, .62), (2.3, -9.7, .55), sm(t, 0, S.dur)), lerp((-.15, 0, 2.55), (-.05, 0, 1.85), sm(t, .3, cr + .1))), 32, jolts=[(cr, .10), (cr + .28, .05)])
+    cam(S, lambda t: (lerp((2.7, -9.6, .75), (1.9, -7.3, .62), sm(t, .1, S.dur)), lerp((-.10, 0, 2.6), (-.05, 0, 1.75), sm(t, .2, cr + .15))), 32, jolts=[(cr, .10), (cr + .28, .05)])
 
 
 # ---------------------------------------------------------------- 11 the top stone
@@ -551,18 +557,18 @@ def top_gap(sec):
 def s23(S):
     lab(S, .62)
     ln, cl = S.cue("leaned") - .05, S.cue("gap") - .06
-    fr = path((0, TOP0), (ln, .36), (cl, TOUCH), (S.dur, TOUCH + .03))
-    s = Sim(S, "top", fr, pulled=yank(), vis=None)
+    shut = next(k / 240 for k in range(60, 240) if top_gap(k / 240) < .006)          # bake second at which the gap is gone
+    fr = path((0, TOP0), (ln, .36), (cl, shut), (S.dur, max(shut + .03, TOUCH)))
+    s = Sim(S, "top", fr, pulled=yank(), whole=(7,))
     for o in s.st[6]:
         o.hide_render = True
-    gold(S, s.st, lambda j, t: 0)
+    gold(S, s.st, lambda j, t: 1.3 * sm(t, cl + .04, cl + .12) if j in (6, 7) else 0)
     gp = lambda t: max(0.0, top_gap(fr(t)))
     beam(S, gp)
     b = B.area("Above", (0, 0, 8.6), (0, 0, 0), 1500, .7, (.86, .93, 1), 1.0)
     b.visible_glossy = False
     f = B.area("Under", (-2.5, -4.0, .4), (0, 0, 3.6), 260, 2.2, (.62, .78, 1))
     f.visible_glossy = False
-    puff(S, (0, -.2, 3.75), cl, 10, .20, 1.0, .5, -.25, .6, 5)
     bloom(S, .5, .35, 1.4)
     cam(S, lambda t: (lerp((1.35, -2.9, .55), (.75, -3.3, 1.15), sm(t, 0, S.dur)), lerp((-.02, 0, 3.75), (0, 0, 3.55), sm(t, 0, S.dur))), 30, jolts=[(cl, .02)])
 
@@ -676,9 +682,9 @@ def s29(S):
     blocks()
     b = S.cue("blocks")
     gold(S, st, lambda j, t: .9 + (1.1 * sm(t, b - .12, b + .05) * (1 - .55 * sm(t, b + .3, b + 1.0)) if j in (0, 13) else 0))
-    hoops(S, lambda j, t: sm(t, b - .12, b + .05) * (1 - .3 * sm(t, b + .3, b + 1.0)), joints=(0, 13), w=.05, glow=4.2)
+    hoops(S, lambda j, t: sm(t, b - .12, b + .05) * (1 - .3 * sm(t, b + .3, b + 1.0)), joints=(0, 13), w=.05, glow=2.1)
     for sd in (-1, 1):
-        l = B.point("Foot", (sd * 2.75, -1.35, 1.75), 0, .25, (1, .6, .18))
+        l = B.point("Foot", (sd * 2.75, -1.35, 1.75), 0, .25, (1, .50, .10))
         l.visible_glossy = False
         B.track(l.data, "energy", lambda t: 170 * sm(t, b - .12, b + .05) * (1 - .4 * sm(t, b + .3, b + 1.0)), S)
     bloom(S, .5, .35)

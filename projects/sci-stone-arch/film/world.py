@@ -21,7 +21,7 @@ import bsci as B  # noqa: E402
 
 sin, cos, pi = math.sin, math.cos, math.pi
 N, RI, DEPTH, Z0 = 13, 2.0, 1.0, 1.5
-GOLD, CHALK, RED = (1.0, .40, .012), (.92, .96, 1.0), (.62, .035, .03)
+GOLD, CHALK, RED = (1.0, .34, .006), (.92, .96, 1.0), (.62, .035, .03)
 UP = -.035
 
 
@@ -169,7 +169,7 @@ def stone_mat(name="Stone", kind="stone"):
         b.inputs["Subsurface Radius"].default_value = (1, .35, .3)
         b.subsurface_method = "BURLEY"
     b.inputs["Emission Color"].default_value = (*GOLD, 1)
-    L(math_(m, "MULTIPLY", g, 2.6 if kind != "jelly" else 2.2), b.inputs["Emission Strength"])
+    L(math_(m, "MULTIPLY", g, 1.45 if kind != "jelly" else 1.5), b.inputs["Emission Strength"])
     out = next(n for n in m.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
     if kind == "glass":
         lw = NN("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .35
@@ -177,7 +177,7 @@ def stone_mat(name="Stone", kind="stone"):
         tr.inputs["Color"].default_value = (.80, .86, .95, 1)
         rim = math_(m, "ADD", math_(m, "MULTIPLY", math_(m, "POWER", lw.outputs["Facing"], 2.2), .34), math_(m, "MULTIPLY", step_(m, n1.outputs[0], .45, .75), .035))
         L(mix_(m, math_(m, "MULTIPLY", g, 1.6, True), (.34, .55, .95), GOLD), em.inputs["Color"])
-        L(math_(m, "ADD", rim, math_(m, "MULTIPLY", g, 2.4)), em.inputs["Strength"])
+        L(math_(m, "ADD", rim, math_(m, "MULTIPLY", g, 1.3)), em.inputs["Strength"])
         gs.inputs["Roughness"].default_value = .08
         L(math_(m, "MULTIPLY", lw.outputs["Fresnel"], .35), mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gs.outputs[0], mx.inputs[2])
         L(mx.outputs[0], a1.inputs[0]); L(em.outputs[0], a1.inputs[1])
@@ -316,7 +316,7 @@ class Sim:
     """Plays a bake. fr(t): seconds since the pull (or since the start for `slide`) at shot second t; any speed, forwards or back.
     Whole bevelled stones are drawn until a stone really splits in the bake, then its pieces."""
 
-    def __init__(self, S, case, fr, T=.6, at=(0, 0, 0), mat=None, chips=True, blocks=True, pulled=None, box=False, chip_k=1.5, vis=None):
+    def __init__(self, S, case, fr, T=.6, at=(0, 0, 0), mat=None, chips=True, blocks=True, pulled=None, box=False, chip_k=1.5, vis=None, whole=()):
         d = np.load(os.path.join(HERE, "out/sim", f"{case}.npz"))
         P, own, vn = d["poses"], d["stone"], d["vn"]
         self.S, self.off, self.pull = S, Vector(at), (0 if case == "slide" else int(d["pull"]))
@@ -344,7 +344,7 @@ class Sim:
                 self.follow(o, rel[:, big], c)
             obs = [o]
             used = [src(f / B.FPS) for f in range(-1, S.n + 2)]
-            if max(used) >= br and i != self.pulled:
+            if max(used) >= br and i != self.pulled and i not in whole:
                 B.visible(o, lambda t, br=br: self.vis(t) and src(t) < br, S)
                 for k in ids:
                     p0 = P[0, k]
@@ -564,7 +564,7 @@ def yank(go=(0, -1, 0), away=(2.2, -5.5, 5.0)):
 
 
 # ---------------------------------------------------------------- gold line, dashed outline, chalk
-def ribbon(S, level, r=RI + .3, w=.03, glow=4.2, a0=0.0, a1=pi, name="Band", at=(0, 0, 0)):
+def ribbon(S, level, r=RI + .3, w=.03, glow=2.1, a0=0.0, a1=pi, name="Band", at=(0, 0, 0)):
     """The squeeze as a line through the stones. level(theta 0..pi, t) -> 0..1, sampled along 120 steps (vertex groups of 3 degrees)."""
     n, sides = 120, 10
     segs = []
@@ -722,7 +722,7 @@ def ball_tree(x, y, s, m, trunk, seed=0):
 def meadow(S, dusk=False, grass=44000, trees=True, power=1.0, sunfn=None):
     """Outdoors: a toy lawn with round trees and hills. dusk: deep blue with a warm strip low down, so gold glows."""
     if dusk:
-        B.world((.15, .13, .20), .55 * power, (.016, .032, .085))
+        B.world((.36, .19, .19), .55 * power, (.016, .032, .085))
         k = B.sun("Moon", (.55, .72, -.75), 1.0 * power, 8, (.60, .74, 1.0))
         r = B.area("Rim", (-7, 12, 8), (0, 0, 2), 900 * power, 2.5, (.75, .72, 1.0), 8)
         r.visible_glossy = False
@@ -780,6 +780,16 @@ def lab(S, power=1.0, gridfn=None, grid=1.0, wide=60, at=(0, 0, 0), far=17):
     B.bsdf(m).inputs["Emission Color"].default_value = (.36, .62, 1.0, 1)
     L(e, B.bsdf(m).inputs["Emission Strength"])
     p = B.prim("plane", "FloorO", m, size=wide)
+    w = bpy.data.materials.new("Back"); w.use_nodes = True; w.node_tree.nodes.clear()
+    N2, L2 = nodes(w)
+    e2, o2, tc2, ln2 = N2("ShaderNodeEmission"), N2("ShaderNodeOutputMaterial"), N2("ShaderNodeTexCoord"), N2("ShaderNodeVectorMath")
+    ln2.operation = "LENGTH"; L2(tc2.outputs["Object"], ln2.inputs[0])
+    L2(step_(w, ln2.outputs["Value"], 1.0, 0, .0, 1), e2.inputs["Strength"]); e2.inputs["Color"].default_value = (.030, .075, .19, 1)
+    t3, a3 = N2("ShaderNodeBsdfTransparent"), N2("ShaderNodeAddShader")
+    L2(e2.outputs[0], a3.inputs[0]); L2(t3.outputs[0], a3.inputs[1]); L2(a3.outputs[0], o2.inputs["Surface"])
+    bk = B.mesh("BackO", [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [(0, 1, 2, 3)], w, False)
+    bk.location, bk.scale = (at[0], at[1] + 26, 3.0), (26, 1, 22)
+    bk.visible_shadow = bk.visible_diffuse = bk.visible_glossy = False
     X = Vector(at)
     ls = (B.area("Key", X + Vector((-5.5, -7.5, 8.5)), X + Vector((0, 0, 2)), 1500 * power, 2.6, (1.0, .97, .93)), B.area("Fill", X + Vector((8, -6, 3)), X + Vector((0, 0, 2)), 330 * power, 5, (.55, .72, 1.0)),
           B.area("Rim", X + Vector((4.5, 8, 7)), X + Vector((0, 0, 2.2)), 2100 * power, 1.4, (.62, .78, 1.0), 6))
@@ -806,7 +816,7 @@ def closing(t0, t1, size=.75):
     return e
 
 
-def hoops(S, level, T=.6, at=(0, 0, 0), joints=range(14), w=.028, glow=4.2, pad=.015, idle=0.0):
+def hoops(S, level, T=.6, at=(0, 0, 0), joints=range(14), w=.028, glow=2.1, pad=.015, idle=0.0):
     """A glowing frame round each joint. level(j, t) 0..1."""
     m = bpy.data.materials.new("Hoop")
     m.use_nodes = True
@@ -836,17 +846,21 @@ def beam(S, gap, top=(0, 0, 7.5), bottom=(0, 0, -.5), depth=.42, strength=.55):
     m.use_nodes = True
     m.node_tree.nodes.clear()
     NN, L = nodes(m)
-    lw, e, tr, ad, o_ = NN("ShaderNodeLayerWeight"), NN("ShaderNodeEmission"), NN("ShaderNodeBsdfTransparent"), NN("ShaderNodeAddShader"), NN("ShaderNodeOutputMaterial")
-    lw.inputs["Blend"].default_value = .5
-    e.inputs["Color"].default_value = (.86, .93, 1, 1)
-    tcb = NN("ShaderNodeTexCoord"); sz = NN("ShaderNodeSeparateXYZ"); L(tcb.outputs["Generated"], sz.inputs[0])
-    ends = math_(m, "MULTIPLY", step_(m, sz.outputs[2], .25, .62), step_(m, sz.outputs[2], .98, .72))
-    L(math_(m, "MULTIPLY", math_(m, "MULTIPLY", math_(m, "POWER", math_(m, "SUBTRACT", 1, lw.outputs["Facing"]), 3.0), ends), value(m, S, lambda t: strength * B.clamp(gap(t) / .12))), e.inputs["Strength"])
+    e, tr, ad, o_ = NN("ShaderNodeEmission"), NN("ShaderNodeBsdfTransparent"), NN("ShaderNodeAddShader"), NN("ShaderNodeOutputMaterial")
+    e.inputs["Color"].default_value = (.80, .90, 1, 1)
+    tcb, sz = NN("ShaderNodeTexCoord"), NN("ShaderNodeSeparateXYZ")
+    L(tcb.outputs["Generated"], sz.inputs[0])
+    across = math_(m, "ABSOLUTE", math_(m, "SUBTRACT", sz.outputs[0], .5))
+    soft = math_(m, "POWER", step_(m, across, .5, 0), 1.3)
+    ends = math_(m, "MULTIPLY", step_(m, sz.outputs[2], .22, .60), step_(m, sz.outputs[2], 1.0, .70))
+    g0 = max(.05, gap(0))
+    lit = lambda t: strength * (1 + 3.2 * (1 - B.clamp(gap(t) / g0)) ** 2)                 # the last thread of light is the brightest
+    L(math_(m, "MULTIPLY", math_(m, "MULTIPLY", soft, ends), value(m, S, lit)), e.inputs["Strength"])
     L(tr.outputs[0], ad.inputs[0]); L(e.outputs[0], ad.inputs[1]); L(ad.outputs[0], o_.inputs["Surface"])
-    a, b = Vector(top), Vector(bottom)
-    o = B.prim("cylinder", "Beam", m, (a + b) / 2, radius=1, depth=(a - b).length, vertices=64)
+    z0, z1 = bottom[2], top[2]
+    o = B.mesh("Beam", [(-.5, 0, z0), (.5, 0, z0), (.5, 0, z1), (-.5, 0, z1)], [(0, 1, 2, 3)], m, False)
     o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
-    B.track(o, "scale", lambda t: (max(.002, gap(t) / 2), depth, 1), S)
+    B.track(o, "scale", lambda t: (max(.002, gap(t) * 1.15), 1, 1), S)
     B.visible(o, lambda t: gap(t) > .006, S)
     mm = B.emission("Mote", (.9, .95, 1), 5)
     r = random.Random(8)
@@ -854,7 +868,7 @@ def beam(S, gap, top=(0, 0, 7.5), bottom=(0, 0, -.5), depth=.42, strength=.55):
     for k in range(150):
         q = B.link(bpy.data.objects.new("Mote", me))
         q.visible_shadow = False
-        x, y, z, v, ph = r.uniform(-.34, .34), r.uniform(-.42, .42), r.uniform(2.7, 6.2), r.uniform(.05, .13), r.uniform(0, 6)
+        x, y, z, v, ph = r.uniform(-.34, .34), r.uniform(-.22, .22), r.uniform(2.9, 6.2), r.uniform(.05, .13), r.uniform(0, 6)
         B.track(q, "location", lambda t, x=x, y=y, z=z, v=v, ph=ph: (x + .03 * sin(t * 1.3 + ph), y + .03 * cos(t * 1.1 + ph), z - v * t), S, step=3)
         B.visible(q, lambda t, x=x: abs(x) < gap(t) / 2 - .01, S)
     return o
