@@ -1,0 +1,38 @@
+[
+ {
+  "line": "7",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "Nothing says what makes a key the right one: line 6 has bumps, line 7 has 'the right key', and the payoff's 'right bumps' is never earned. Make the bumps the cause at the same length, e.g. 'The right bumps push each blue pin just out of the plug.' Let the picture show the red tops stopping level with the plug's edge (L3)."
+ },
+ {
+  "line": "11",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "C1's cause is missing: the line says a pin gets stuck but not why, so a viewer can think higher is always better and can only half answer the check question. Say the pin sits too high or too low, e.g. 'A wrong bump leaves a pin too high or low, across the edge. One stuck pin keeps the door shut.' (+1 word; line 10's trim pays for it)."
+ },
+ {
+  "line": "12",
+  "rule": "numbers",
+  "severity": "major",
+  "fix": "F33's caveat is 'on some keys' (one maker, Schlage); 'some bumps' moves the hedge to the wrong noun, so it sounds true of every key. 'Differ in height by four sheets' also never says this is a small step. Same length: 'On some keys, bumps can differ by about four paper sheets.'"
+ },
+ {
+  "line": "9",
+  "rule": "simplification",
+  "severity": "minor",
+  "fix": "F10's caveat: the bar turns a small part that slides the bolt; it does not pull the bolt itself. Swap 'pulls' for 'moves': 'the bar moves the door's bolt back'."
+ },
+ {
+  "line": "2",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "House rule, makes sense alone: 'one' and the cut-off 'see how' both lean on line 1. Same length: 'Here is a lock cut in half.'"
+ },
+ {
+  "line": "10",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "Wordy for a turn line; trim to 'Your lock must also stop wrong keys.' (-2 words), which pays for the line 11 fix."
+ }
+]

@@ -1,0 +1,153 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "Your lock has no brain, but it knows your key.",
+   "card": "NO BRAIN. KNOWS YOUR KEY.",
+   "facts": [
+    "The right key lifts every stack so the top of each bottom pin is level with the top of the plug. (F05)",
+    "A wrong key lifts at least one stack too little or too much, and either way the plug is blocked. (F07)"
+   ],
+   "promise": "So your lock doesn't know you. It just feels for the right bumps.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "gap-question",
+   "spoken": "How does your front door know your key from your neighbor's?",
+   "card": "YOUR KEY OR THEIRS?",
+   "facts": [
+    "A wrong key lifts at least one stack too little or too much, and either way the plug is blocked. (F07)",
+    "The right key lifts every stack so the top of each bottom pin is level with the top of the plug. (F05)"
+   ],
+   "promise": "So your lock doesn't know you. It just feels for the right bumps.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "hidden-mechanism",
+   "spoken": "When you push in your key, tiny pins jump inside the lock.",
+   "card": "PINS JUMP INSIDE",
+   "facts": [
+    "For each notch on the key there is a small stack: a bottom pin, a top pin and a spring. (F02)",
+    "The right key lifts every stack so the top of each bottom pin is level with the top of the plug. (F05)"
+   ],
+   "promise": "As your key slides in, the red pins ride over its bumps.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "extreme-close-up",
+   "frame0": "Macro on a shiny lock in a bright yellow door: a silver key with an orange head is already sliding towards the keyhole, sun on the metal.",
+   "moves": "The key goes in and the bumps vanish one by one.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "unusual-framing",
+   "frame0": "From inside the lock, looking out through the keyhole at a sunny street: the giant key tip is coming straight at us between gold walls, red pins hanging from the ceiling.",
+   "moves": "The key rushes in under the pins and shoves them up.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "familiar-seen-differently",
+   "frame0": "The lock floats cut in half in front of a warm orange wall, five coloured stacks of pins bobbing inside.",
+   "moves": "The key slides in and the stacks hop.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The lock and key are named and shown in the same second.",
+   "risk": "A key going into a lock is an everyday sight; the colours must do the work."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "The lock's own view of a key it is about to check.",
+   "risk": "Could take a moment to read as a lock from inside."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Shows there is no brain in there, only pins.",
+   "risk": "Shows the answer before the words open the gap."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The front door is right there.",
+   "risk": "The neighbor's key is missing."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The lock looks at the key and wonders.",
+   "risk": "No door or neighbor in view while the words name them."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Opens the thing the question asks about.",
+   "risk": "Gives the answer away."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The push is shown as it is said.",
+   "risk": "The jumping pins are out of sight."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The pins jump right over our heads on the word.",
+   "risk": "The busiest first second of the nine."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The pins hop on the word.",
+   "risk": "No door, so the place is unclear."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "H1 is the only hook the payoff line directly answers (knows your key -> doesn't know you), and V1 shows the lock and key as they are named without giving away the pins.",
+  "judge": "fresh agent, 2026-12-18",
+  "scores": {
+   "H1": 9,
+   "H2": 9,
+   "H3": 10
+  },
+  "reword": "Your lock has no brain, but it knows your key."
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "objective": "After watching, the viewer can explain why only a key with the right bumps lets the lock turn, and how that turn moves the bolt.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "with no key, springs push the top pins into the plug, so it cannot turn",
+   "claims": [
+    "F04"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the key slides in and its bumps lift the bottom pins",
+   "claims": [
+    "F05",
+    "F07"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the right key leaves the top of every bottom pin level with the edge of the plug",
+   "claims": [
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "nothing crosses the edge, so the plug turns and takes the bottom pins along",
+   "claims": [
+    "F27",
+    "F28",
+    "F05"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "a bar on the back of the plug turns too and moves the bolt",
+   "claims": [
+    "F10"
+   ]
+  }
+ ],
+ "counterfactual": [
+  {
+   "id": "C1",
+   "link": "a wrong key leaves a pin too high or too low, and one is enough to block the plug",
+   "claims": [
+    "F07",
+    "F09"
+   ]
+  }
+ ],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F13",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F14",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F15",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F16",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit",
+   "qualification": true
+  },
+  {
+   "claim": "F18",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F19",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F21",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F24",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F25",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F26",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F29",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F30",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F31",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "the lock knows and feels",
+   "card": [
+    {
+     "part": "knowing a friend by their shape",
+     "real": "each pin is lifted by the height of the metal under it",
+     "maps": true
+    },
+    {
+     "part": "feeling for bumps",
+     "real": "the pins ride on the key and end up high or low",
+     "maps": true
+    },
+    {
+     "part": "someone who knows you",
+     "real": "the lock can only test the bumps; any key with the same bumps works",
+     "maps": false,
+     "breaks": "the lock has no idea whose key it is, which the last line says"
+    }
+   ],
+   "decision": "narration",
+   "why": "it is the everyday way to say it, and the payoff corrects it"
+  }
+ ],
+ "post_caption": [
+  "F13",
+  "F15",
+  "F31"
+ ],
+ "check_question": "Why does a key with one wrong bump fail to open the door?"
+}

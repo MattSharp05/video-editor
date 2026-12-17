@@ -1,0 +1,16 @@
+[
+  {"line": "11", "rule": "chain", "severity": "major",
+   "fix": "C1 is not explained: 'so it sticks' names no cause (pins don't stick, they cross the plug's edge), 'it' could be the pin or the bump, and line 7 framed success only as 'blue pin just out of the plug', so nothing says why TOO HIGH blocks (the red pin then pokes out of the plug into the shell, F07). Say both cases with the colours already taught, same word count, e.g. 'Too low, a blue pin stays in. Too high, a red pin pokes out.' (14 words, F07), and show each on the cut-away."},
+  {"line": "12", "rule": "complete-sentence", "severity": "major",
+   "fix": "'a bump can be about four sheets of paper taller' does not make sense alone: taller than what? The claim (F19/F33) is the step between one bump size and the next. Name the comparison without adding words, e.g. 'On some keys, the next bump size is about four sheets of paper taller.' (13 words; keeps 'some keys' and 'about')."},
+  {"line": "13", "rule": "fairness", "severity": "minor",
+   "fix": "The line hints a stranger can open your door but drops F17's sense of scale (a few per million locks) and leaves the viewer to infer that matching bumps open the lock, which line 14's 'So' depends on. Say both in fewer words, e.g. 'Rarely, a stranger's key fits your lock too.' (8 words, saves 2)."},
+  {"line": "11", "rule": "ear", "severity": "minor",
+   "fix": "'Just one stuck pin keeps the door shut' repeats the vague 'stuck'; with the fix above say 'One wrong pin keeps the door shut.' (saves 1 word)."},
+  {"line": "9", "rule": "simplification", "severity": "minor",
+   "fix": "F10's caveat: the tailpiece does not push the bolt itself, it turns a part that slides the bolt. 'the bar slides the door's bolt back' is close to wrong; 'the bar works the door's bolt' or 'moves' keeps the count and stays merely incomplete."},
+  {"line": "9", "rule": "picture-first", "severity": "minor",
+   "fix": "'bar' and 'bolt' are named in the same breath as they act; have the picture light the bar in its own colour and show the bolt a beat before the line (no words needed)."},
+  {"line": "8", "rule": "chain", "severity": "minor",
+   "fix": "L4's second half (the plug takes the red pins along while the blue pins stay behind, F27/F28, both SAY) is not spoken; let the picture carry it clearly as the plug turns, or accept it as cut (no words to add)."}
+]
