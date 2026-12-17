@@ -11,15 +11,15 @@ d['claims'] += [
          source="Arches and Vaults, ARTH 109 course page, SUNY Oneonta, https://www.oneonta.edu/faculty/farberas/arth/arth109/Arch_Vaults.html",
          source_type="other", accessed="2026-12-17", confidence="high", caveat="Friction helps too (F06).", verification="primary"),
     own('F41', "In our computer test, pulling a side stone brought the arch down.",
-        "Pull any of stones 0-5 (either foot up to beside the top; one side tested) | Falls every time",
-        "A simulation, one arch shape, piers that cannot move. Say 'our computer test' aloud. Some stones near the feet stay up."),
+        "| Pull stone 7, 8, 9, 10 or 11 (between top and foot) | 1.9-2.4 | 99 | 3-13 | 82-323 | Falls, all five |",
+        "A simulation, one arch shape. Say 'our computer test' aloud. The foot stone itself (12) only settled. Some stones near the feet stay up."),
     own('F42', "In the same test, pulling the top stone did not bring the arch down: the two sides leaned in and locked together.",
-        "**Pull the top stone (6)** | **Holds: the halves drop up to 0.39 m, lean together and lock**",
-        "A simulation, one arch shape, piers that cannot move. Never present it as what every arch does."),
+        "| Pull the top stone | 2.6 | 99 | 5 | 98 | Halves drop 0.4 m, meet 0.6 s later and hold; one corner breaks off |",
+        "A simulation, one arch shape. Never present it as what every arch does."),
     own('F43', "With a thinner arch, pulling the top stone did bring it down.",
-        "Top stone, ring 0.4 m thick | Falls", "A simulation. Wider gaps (fewer stones) also fell."),
+        "| Ring 0.4 m instead of 0.6 m, pull the top stone | 2.1 | 99 | 8 | 302 | Falls |", "A simulation. Wider gaps (fewer stones) also fell."),
     own('F44', "In our computer test the loose stones stood by themselves with no glue.",
-        "Physika, 13 stones, 0.6 m thick, friction 0.7, left alone 10 s | Stands; largest movement 0.01 mm", "A simulation; friction 0.5 slid apart."),
+        "| Nothing pulled, stone blocks (9,200 kg each) | 2.3 | 106 | 0 | 0 | Stands 7 s; nothing moves 0.1 mm |", "A simulation; friction 0.5 slid apart."),
 ]
 SAY = {'F02', 'F07', 'F08', 'F16', 'F19', 'F24', 'F26', 'F41', 'F42', 'F43'}
 SAY |= {'F44', 'F45'}

@@ -1,0 +1,5 @@
+{"replace": [], "cards": [
+ {"shot": "s18", "in": 0.75, "out": "end", "text": "COMPUTER TEST", "y": 300, "size": 104},
+ {"shot": "s23", "in": 0.1, "out": "leaned", "text": "SLOW MOTION", "y": 300, "size": 104},
+ {"shot": "s26", "in": 0.1, "out": "fell", "text": "THINNER", "y": 1335, "size": 104}
+]}

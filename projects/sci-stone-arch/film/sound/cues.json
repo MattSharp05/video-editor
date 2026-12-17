@@ -1,0 +1,408 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-breeze",
+   "gain": -34,
+   "note": "breeze",
+   "bed": true
+  },
+  {
+   "t": 0.28,
+   "src": "synth-knock-0",
+   "gain": -17.0,
+   "note": "a gap shuts",
+   "bed": true
+  },
+  {
+   "t": 0.525,
+   "src": "synth-knock-1",
+   "gain": -16.5,
+   "note": "a gap shuts",
+   "bed": true
+  },
+  {
+   "t": 0.77,
+   "src": "synth-knock-2",
+   "gain": -16.0,
+   "note": "a gap shuts",
+   "bed": true
+  },
+  {
+   "t": 1.015,
+   "src": "synth-knock-3",
+   "gain": -15.5,
+   "note": "a gap shuts"
+  },
+  {
+   "t": 1.26,
+   "src": "synth-knock-4",
+   "gain": -15.0,
+   "note": "a gap shuts",
+   "bed": true
+  },
+  {
+   "t": 1.505,
+   "src": "synth-knock-5",
+   "gain": -14.5,
+   "note": "a gap shuts",
+   "bed": true
+  },
+  {
+   "t": 1.75,
+   "src": "synth-knock-6",
+   "gain": -14.0,
+   "note": "a gap shuts"
+  },
+  {
+   "t": 2.02,
+   "src": "synth-lock",
+   "gain": -10,
+   "note": "the last gap shuts"
+  },
+  {
+   "t": 5.59,
+   "src": "relay-click.flac",
+   "gain": -14,
+   "note": "spotlight on",
+   "word": "top"
+  },
+  {
+   "t": 7.68,
+   "src": "pop-soft.flac",
+   "gain": -13,
+   "note": "the others vanish",
+   "word": "no",
+   "after": 7.63
+  },
+  {
+   "t": 9.1,
+   "src": "synth-drop",
+   "gain": -6,
+   "note": "the lone stone lands",
+   "word": "alone"
+  },
+  {
+   "t": 9.753,
+   "src": "synth-rank",
+   "gain": -15,
+   "note": "thirteen stones land"
+  },
+  {
+   "t": 11.02,
+   "src": "synth-turn",
+   "gain": -18,
+   "note": "they turn"
+  },
+  {
+   "t": 12.08,
+   "src": "synth-chalk-wide",
+   "gain": -20,
+   "note": "a chalk line",
+   "word": "wide"
+  },
+  {
+   "t": 13.26,
+   "src": "synth-chalk-narrow",
+   "gain": -20,
+   "note": "a chalk line",
+   "word": "narrow"
+  },
+  {
+   "t": 15.61,
+   "src": "synth-whole",
+   "gain": -13,
+   "note": "whole again",
+   "bed": true
+  },
+  {
+   "t": 16.03,
+   "src": "synth-through",
+   "gain": -11,
+   "note": "the straight block hits the ground"
+  },
+  {
+   "t": 16.98,
+   "src": "synth-jam",
+   "gain": -4,
+   "note": "the wedge jams",
+   "word": "jams"
+  },
+  {
+   "t": 19.1,
+   "src": "synth-squish",
+   "gain": -9,
+   "note": "jelly bulges",
+   "word": "pushes"
+  },
+  {
+   "t": 20.44,
+   "src": "synth-squish-2",
+   "gain": -9,
+   "note": "jelly pushes back",
+   "word": "push"
+  },
+  {
+   "t": 21.687,
+   "src": "synth-hard",
+   "gain": -15,
+   "note": "stone again"
+  },
+  {
+   "t": 22.15,
+   "src": "synth-glow",
+   "gain": -14,
+   "note": "the squeeze lights up",
+   "word": "squeeze"
+  },
+  {
+   "t": 23.02,
+   "src": "synth-pass-0",
+   "gain": -19,
+   "note": "joint by joint"
+  },
+  {
+   "t": 23.52,
+   "src": "synth-pass-1",
+   "gain": -19,
+   "note": "joint by joint",
+   "bed": true
+  },
+  {
+   "t": 24.02,
+   "src": "synth-pass-2",
+   "gain": -19,
+   "note": "joint by joint"
+  },
+  {
+   "t": 24.52,
+   "src": "synth-pass-3",
+   "gain": -19,
+   "note": "joint by joint",
+   "bed": true
+  },
+  {
+   "t": 25.02,
+   "src": "synth-pass-4",
+   "gain": -19,
+   "note": "joint by joint"
+  },
+  {
+   "t": 25.5,
+   "src": "synth-run",
+   "gain": -18,
+   "note": "it runs down both sides",
+   "bed": true
+  },
+  {
+   "t": 26.24,
+   "src": "synth-feet",
+   "gain": -13,
+   "note": "it reaches the feet",
+   "word": "sides"
+  },
+  {
+   "t": 27.332,
+   "src": "pop-soft.flac",
+   "gain": -13,
+   "note": "blocks turn to cardboard",
+   "word": "ends"
+  },
+  {
+   "t": 28.03,
+   "src": "synth-skid",
+   "gain": -13,
+   "note": "boxes skid apart",
+   "bed": true
+  },
+  {
+   "t": 29.84,
+   "src": "synth-heavy",
+   "gain": -3,
+   "note": "heavy blocks land"
+  },
+  {
+   "t": 31.633,
+   "src": "rope-or-cable-winch.flac",
+   "gain": -22,
+   "note": "the plunger swings in",
+   "bed": true
+  },
+  {
+   "t": 33.715,
+   "src": "synth-gone",
+   "gain": -13,
+   "note": "a stone becomes an outline",
+   "word": "missing"
+  },
+  {
+   "t": 35.29,
+   "src": "synth-blocked",
+   "gain": -9,
+   "note": "the glow stops at the gap",
+   "word": "can't"
+  },
+  {
+   "t": 36.29,
+   "src": "synth-dark",
+   "gain": -16,
+   "note": "it goes out",
+   "word": "gap"
+  },
+  {
+   "t": 36.934,
+   "src": "whoosh-deep.flac",
+   "gain": -12,
+   "note": "through the gap"
+  },
+  {
+   "t": 37.067,
+   "src": "server-room.flac",
+   "gain": -33,
+   "note": "the test room",
+   "bed": true
+  },
+  {
+   "t": 38.75,
+   "src": "synth-lock-2",
+   "gain": -11,
+   "note": "the test arch shuts"
+  },
+  {
+   "t": 39.605,
+   "src": "rubber-stamp.flac",
+   "gain": -18,
+   "note": "the plunger grips"
+  },
+  {
+   "t": 39.865,
+   "src": "synth-slide-out",
+   "gain": -10,
+   "note": "the side stone slides out",
+   "word": "pulled"
+  },
+  {
+   "t": 40.5,
+   "src": "synth-crash",
+   "gain": -1,
+   "note": "the collapse, every landing from the bake",
+   "bed": true
+  },
+  {
+   "t": 41.375,
+   "src": "synth-crash-hit",
+   "gain": -2,
+   "note": "the first big hit",
+   "word": "crash"
+  },
+  {
+   "t": 41.987,
+   "src": "synth-rewind",
+   "gain": -14,
+   "note": "the crash runs backwards"
+  },
+  {
+   "t": 43.17,
+   "src": "synth-slide-out-2",
+   "gain": -11,
+   "note": "the top stone slides out",
+   "word": "pulled",
+   "after": 43.14
+  },
+  {
+   "t": 43.867,
+   "src": "synth-strain",
+   "gain": -14,
+   "note": "the halves lean, slowly",
+   "bed": true
+  },
+  {
+   "t": 47.07,
+   "src": "synth-touch",
+   "gain": -5,
+   "note": "the halves meet"
+  },
+  {
+   "t": 47.77,
+   "src": "synth-held",
+   "gain": -12,
+   "note": "the squeeze is back",
+   "word": "held"
+  },
+  {
+   "t": 48.35,
+   "src": "tile-clicks.flac",
+   "gain": -17,
+   "note": "two arches shut"
+  },
+  {
+   "t": 49.45,
+   "src": "synth-slide-out-3",
+   "gain": -13,
+   "note": "both top stones slide out",
+   "word": "work"
+  },
+  {
+   "t": 50.133,
+   "src": "synth-crash-2",
+   "gain": -3,
+   "note": "the thin arch falls, from the bake",
+   "bed": true
+  },
+  {
+   "t": 51.88,
+   "src": "synth-fell",
+   "gain": -5,
+   "note": "the first big hit",
+   "word": "fell"
+  },
+  {
+   "t": 52.434,
+   "src": "whoosh-deep.flac",
+   "gain": -15,
+   "note": "out to the row of arches"
+  },
+  {
+   "t": 56.515,
+   "src": "synth-wave-0",
+   "gain": -13,
+   "note": "a wave of squeeze"
+  },
+  {
+   "t": 56.605,
+   "src": "synth-wave-1",
+   "gain": -14,
+   "note": "a wave of squeeze",
+   "bed": true
+  },
+  {
+   "t": 56.695,
+   "src": "synth-wave-2",
+   "gain": -15,
+   "note": "a wave of squeeze",
+   "bed": true
+  },
+  {
+   "t": 56.785,
+   "src": "synth-wave-3",
+   "gain": -16,
+   "note": "a wave of squeeze",
+   "bed": true
+  },
+  {
+   "t": 57.685,
+   "src": "synth-hard-2",
+   "gain": -13,
+   "note": "stone again"
+  },
+  {
+   "t": 58.835,
+   "src": "synth-last",
+   "gain": -11,
+   "note": "the blocks hold",
+   "word": "blocks",
+   "after": 58.815
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

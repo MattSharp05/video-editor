@@ -1,0 +1,377 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  4.3,
+  7.4,
+  9.733,
+  12.033,
+  14.633,
+  16.533,
+  18.733,
+  21.667,
+  22.9,
+  25.5,
+  26.767,
+  29.6,
+  31.633,
+  33.233,
+  34.433,
+  37.067,
+  39.2,
+  40.5,
+  41.967,
+  43.867,
+  47.433,
+  48.3,
+  50.133,
+  52.567,
+  55.933,
+  58.133
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.18,
+   "text": "This stone arch"
+  },
+  {
+   "in": 1.18,
+   "out": 2.5,
+   "text": "has no glue"
+  },
+  {
+   "in": 2.5,
+   "out": 3.28,
+   "text": "So why doesn't"
+  },
+  {
+   "in": 3.28,
+   "out": 4.34,
+   "text": "it fall down?"
+  },
+  {
+   "in": 4.34,
+   "out": 5.16,
+   "text": "You might think"
+  },
+  {
+   "in": 5.16,
+   "out": 6.26,
+   "text": "the top stone"
+  },
+  {
+   "in": 6.26,
+   "out": 7.46,
+   "text": "holds it up"
+  },
+  {
+   "in": 7.46,
+   "out": 8.56,
+   "text": "But no stone"
+  },
+  {
+   "in": 8.56,
+   "out": 9.8,
+   "text": "does it alone"
+  },
+  {
+   "in": 9.8,
+   "out": 10.96,
+   "text": "Each stone is"
+  },
+  {
+   "in": 10.96,
+   "out": 11.87,
+   "text": "a wedge"
+  },
+  {
+   "in": 12.1,
+   "out": 12.74,
+   "text": "Wide at the"
+  },
+  {
+   "in": 12.74,
+   "out": 13.28,
+   "text": "top"
+  },
+  {
+   "in": 13.28,
+   "out": 14.08,
+   "text": "narrow at the"
+  },
+  {
+   "in": 14.08,
+   "out": 14.67,
+   "text": "bottom"
+  },
+  {
+   "in": 14.67,
+   "out": 15.61,
+   "text": "Its weight pulls"
+  },
+  {
+   "in": 15.61,
+   "out": 16.59,
+   "text": "it down"
+  },
+  {
+   "in": 16.59,
+   "out": 17.35,
+   "text": "But it jams"
+  },
+  {
+   "in": 17.35,
+   "out": 18.02,
+   "text": "between its"
+  },
+  {
+   "in": 18.02,
+   "out": 18.8,
+   "text": "neighbours"
+  },
+  {
+   "in": 18.8,
+   "out": 19.88,
+   "text": "It pushes on"
+  },
+  {
+   "in": 19.88,
+   "out": 20.12,
+   "text": "them"
+  },
+  {
+   "in": 20.12,
+   "out": 20.68,
+   "text": "and they push"
+  },
+  {
+   "in": 20.68,
+   "out": 21.61,
+   "text": "back"
+  },
+  {
+   "in": 21.72,
+   "out": 22.94,
+   "text": "That's a squeeze!"
+  },
+  {
+   "in": 22.94,
+   "out": 23.5,
+   "text": "The squeeze"
+  },
+  {
+   "in": 23.5,
+   "out": 24.24,
+   "text": "passes from"
+  },
+  {
+   "in": 24.24,
+   "out": 25.54,
+   "text": "stone to stone"
+  },
+  {
+   "in": 25.54,
+   "out": 26.82,
+   "text": "down both sides"
+  },
+  {
+   "in": 26.82,
+   "out": 27.72,
+   "text": "At the ends"
+  },
+  {
+   "in": 27.72,
+   "out": 28.08,
+   "text": "the squeeze"
+  },
+  {
+   "in": 28.08,
+   "out": 29.41,
+   "text": "pushes outward"
+  },
+  {
+   "in": 29.66,
+   "out": 30.02,
+   "text": "Heavy blocks"
+  },
+  {
+   "in": 30.02,
+   "out": 31.02,
+   "text": "stop them sliding"
+  },
+  {
+   "in": 31.02,
+   "out": 31.675,
+   "text": "apart"
+  },
+  {
+   "in": 31.675,
+   "out": 32.515,
+   "text": "So what if"
+  },
+  {
+   "in": 32.515,
+   "out": 33.715,
+   "text": "one stone goes"
+  },
+  {
+   "in": 33.715,
+   "out": 34.47,
+   "text": "missing?"
+  },
+  {
+   "in": 34.47,
+   "out": 35.25,
+   "text": "The squeeze"
+  },
+  {
+   "in": 35.25,
+   "out": 36.05,
+   "text": "can't cross"
+  },
+  {
+   "in": 36.05,
+   "out": 36.98,
+   "text": "a gap"
+  },
+  {
+   "in": 37.11,
+   "out": 37.97,
+   "text": "We tested this"
+  },
+  {
+   "in": 37.97,
+   "out": 38.63,
+   "text": "arch on a"
+  },
+  {
+   "in": 38.63,
+   "out": 39.265,
+   "text": "computer"
+  },
+  {
+   "in": 39.265,
+   "out": 39.865,
+   "text": "First"
+  },
+  {
+   "in": 39.865,
+   "out": 40.465,
+   "text": "we pulled a"
+  },
+  {
+   "in": 40.465,
+   "out": 41.375,
+   "text": "side stone"
+  },
+  {
+   "in": 41.385,
+   "out": 42.03,
+   "text": "Crash!"
+  },
+  {
+   "in": 42.03,
+   "out": 42.97,
+   "text": "We rebuilt it"
+  },
+  {
+   "in": 42.97,
+   "out": 43.67,
+   "text": "and pulled the"
+  },
+  {
+   "in": 43.67,
+   "out": 44.75,
+   "text": "top one"
+  },
+  {
+   "in": 44.75,
+   "out": 45.73,
+   "text": "The sides leaned"
+  },
+  {
+   "in": 45.73,
+   "out": 46.59,
+   "text": "in"
+  },
+  {
+   "in": 46.59,
+   "out": 47.47,
+   "text": "closed the gap"
+  },
+  {
+   "in": 47.47,
+   "out": 48.35,
+   "text": "and held!"
+  },
+  {
+   "in": 48.35,
+   "out": 49.11,
+   "text": "That doesn't"
+  },
+  {
+   "in": 49.11,
+   "out": 50.19,
+   "text": "always work"
+  },
+  {
+   "in": 50.19,
+   "out": 50.81,
+   "text": "When the arch"
+  },
+  {
+   "in": 50.81,
+   "out": 51.88,
+   "text": "was thinner"
+  },
+  {
+   "in": 51.89,
+   "out": 52.555,
+   "text": "it fell"
+  },
+  {
+   "in": 52.625,
+   "out": 53.485,
+   "text": "So an arch"
+  },
+  {
+   "in": 53.485,
+   "out": 54.645,
+   "text": "can stand with"
+  },
+  {
+   "in": 54.645,
+   "out": 55.875,
+   "text": "no glue"
+  },
+  {
+   "in": 55.985,
+   "out": 56.565,
+   "text": "Its weight"
+  },
+  {
+   "in": 56.565,
+   "out": 57.645,
+   "text": "squeezes the"
+  },
+  {
+   "in": 57.645,
+   "out": 58.185,
+   "text": "stones"
+  },
+  {
+   "in": 58.185,
+   "out": 59.125,
+   "text": "and the blocks"
+  },
+  {
+   "in": 59.125,
+   "out": 60.445,
+   "text": "hold them in"
+  }
+ ],
+ "numbers": [],
+ "labels": [],
+ "keyed": []
+}
