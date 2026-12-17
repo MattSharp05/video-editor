@@ -34,7 +34,7 @@
     "× GRIP"
    ],
    "countS": 0.22,
-   "y": 520,
+   "y": 560,
    "size": 180
   },
   {
@@ -70,8 +70,8 @@
    "in": 0.35,
    "out": "end",
    "text": "1× GRIP",
-   "y": 520,
-   "size": 130
+   "y": 1270,
+   "size": 120
   },
   {
    "shot": "s12",
@@ -80,6 +80,39 @@
    "text": "TINY PULLS",
    "y": 385,
    "size": 84
+  },
+  {
+   "shot": "s13",
+   "in": 0.35,
+   "out": "end",
+   "text": "PRESS",
+   "y": 1155,
+   "size": 84
+  },
+  {
+   "shot": "s15",
+   "in": 0.0,
+   "out": "end",
+   "text": "SLIDE",
+   "y": 400,
+   "size": 120
+  },
+  {
+   "shot": "s21",
+   "in": 0.4,
+   "out": "end",
+   "text": "NONSTICK",
+   "y": 300,
+   "size": 110
+  },
+  {
+   "shot": "s14",
+   "in": "slide",
+   "out": "end",
+   "text": "SLIDE",
+   "x": 40,
+   "y": 1230,
+   "size": 120
   }
  ]
 }

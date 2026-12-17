@@ -377,7 +377,7 @@
  ],
  "numbers": [
   {
-   "text": "10\u00d7",
+   "text": "10\u00d7 GRIP",
    "in": 36.565,
    "next": 37.967,
    "key": true
@@ -400,14 +400,44 @@
    "next": 45.867
   },
   {
-   "text": "AIR",
-   "in": 10.933,
-   "next": 10.97
-  },
-  {
    "text": "1,000,000,000",
    "in": 30.92,
    "next": 32.033
+  },
+  {
+   "text": "AIR",
+   "in": 10.933,
+   "next": 11.933
+  },
+  {
+   "text": "1\u00d7 GRIP",
+   "in": 32.383,
+   "next": 34.167
+  },
+  {
+   "text": "TINY PULLS",
+   "in": 30.92,
+   "next": 32.033
+  },
+  {
+   "text": "PRESS",
+   "in": 32.383,
+   "next": 34.167
+  },
+  {
+   "text": "SLIDE",
+   "in": 36.0,
+   "next": 37.967
+  },
+  {
+   "text": "NONSTICK",
+   "in": 50.1,
+   "next": 53.4
+  },
+  {
+   "text": "SLIDE",
+   "in": 34.525,
+   "next": 36.0
   }
  ],
  "keyed": []

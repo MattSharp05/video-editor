@@ -1,0 +1,187 @@
+{
+ "stage": "render",
+ "summary": {
+  "pass": 13,
+  "warn": 7,
+  "fail": 4
+ },
+ "checks": [
+  {
+   "id": "pace.units",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "14 lines, 14 tagged",
+   "threshold": "every line tags its idea units"
+  },
+  {
+   "id": "hook.firstSentence",
+   "category": "pacing",
+   "status": "warn",
+   "measured": "ends at 3.1s",
+   "threshold": "by 3 s",
+   "note": "\"One toe can hold up this whole gecko.\""
+  },
+  {
+   "id": "pace.overallWpm",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "160 wpm (163 words in 61.3s)",
+   "threshold": "150–165 wpm"
+  },
+  {
+   "id": "pace.segmentWpm",
+   "category": "pacing",
+   "status": "fail",
+   "measured": "150–200 wpm across 14 lines",
+   "threshold": "130–170, fail above 180 (questions, payoff, sign-off ≥ 120)",
+   "note": "line 10 200 wpm; line 1 179 wpm; line 3 171 wpm; line 7 173 wpm"
+  },
+  {
+   "id": "pace.density",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "peak 3.2/10 s at 0.0s–10.0s, average 2.4",
+   "threshold": "≤ 5 per 10 s (aim ~3)"
+  },
+  {
+   "id": "pace.rest",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "longest stretch without a rest 10.8s (from 27.2s)",
+   "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
+  },
+  {
+   "id": "pace.loop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "payoff (line 14) starts at 54.5s = 88%",
+   "threshold": "after 60%, ideally the final 30%"
+  },
+  {
+   "id": "pace.midLoop",
+   "category": "pacing",
+   "status": "pass",
+   "measured": "1 smaller loop(s)",
+   "threshold": "a smaller question opens in the middle third"
+  },
+  {
+   "id": "timing.total",
+   "category": "timing",
+   "status": "pass",
+   "measured": "length 61.9s",
+   "threshold": "60 s ± 15%"
+  },
+  {
+   "id": "timing.lastWord",
+   "category": "timing",
+   "status": "pass",
+   "measured": "\"go.\" ends 61.3s, 0.63s before the end",
+   "threshold": "≥ 0.3 s"
+  },
+  {
+   "id": "timing.boundaries",
+   "category": "timing",
+   "status": "warn",
+   "measured": "25 cuts (qa-facts.json)",
+   "threshold": "on a sentence boundary or a pause, never inside a word",
+   "note": "36.0s mid-clause; 53.4s mid-clause"
+  },
+  {
+   "id": "timing.minScene",
+   "category": "timing",
+   "status": "warn",
+   "measured": "shortest shot 0.83s",
+   "threshold": "≥ 1.0 s",
+   "note": "59.9s–60.7s"
+  },
+  {
+   "id": "timing.hold",
+   "category": "timing",
+   "status": "warn",
+   "measured": "1 on-screen numbers, 11 labels",
+   "threshold": "≥ 1.5 s before the next element",
+   "note": "\"10× GRIP\" at 36.6s held 1.40s; \"1,000,000,000\" at 30.9s held 1.11s; \"AIR\" at 10.9s held 1.00s; \"TINY PULLS\" at 30.9s held 1.11s; \"SLIDE\" at 34.5s held 1.48s"
+  },
+  {
+   "id": "sync.keyedEvents",
+   "category": "sync",
+   "status": "fail",
+   "measured": "30 keyed events, worst -18 frames",
+   "threshold": "±3 frames of the word",
+   "note": "sound \"air rushes out of the jar\" -8 frames from \"away\"; sound \"cup pops off\" -8 frames from \"foot\"; sound \"cup lands\" +13 frames from \"foot\"; sound \"rise along the hair\" -8 frames from \"splits\"; sound \"tips land on the glass\" -18 frames from \"incredibly\"; sound \"tips let go one by one\" -6 frames fr"
+  },
+  {
+   "id": "sync.captions",
+   "category": "sync",
+   "status": "fail",
+   "measured": "69 caption lines",
+   "threshold": "each line on screen no later than its first word",
+   "note": "\"Tips that tiny\" +0.61s late"
+  },
+  {
+   "id": "timing.sfxDensity",
+   "category": "sound",
+   "status": "warn",
+   "measured": "49 one-shots, peak 4/s, 7.9 per 10 s",
+   "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
+  },
+  {
+   "id": "sync.transitionWhoosh",
+   "category": "sound",
+   "status": "warn",
+   "measured": "1 cut whooshes, leads -10 frames",
+   "threshold": "starts 4 frames before the cut"
+  },
+  {
+   "id": "sync.transcript",
+   "category": "sync",
+   "status": "pass",
+   "measured": "0 difference(s) in 163 script words",
+   "threshold": "0 word differences from the spoken lines (case, punctuation, digits, lexicon normalised)"
+  },
+  {
+   "id": "mix.musicGap",
+   "category": "sound",
+   "status": "pass",
+   "measured": "11.8 dB (voice -20.6, music -32.4 dBFS while speaking; music in pauses -30.2)",
+   "threshold": "music 10-12 dB under the voice while speaking (warn outside 8-14, fail beyond 20 or music over the voice)"
+  },
+  {
+   "id": "sound.keyWords",
+   "category": "sound",
+   "status": "warn",
+   "measured": "inputs missing",
+   "threshold": "no one-shot onset inside a key spoken word (± 2 frames)",
+   "note": "no key words: qa-facts keyed / key_words or pace.json lines' \"key\" name them"
+  },
+  {
+   "id": "render.dead",
+   "category": "visual",
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s)",
+   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
+  },
+  {
+   "id": "frame0.alive",
+   "category": "visual",
+   "status": "pass",
+   "measured": "frame 0 luma mean 74.5, std 31.5; frame 0→6 Δ 6.13",
+   "threshold": "frame 0 not black (mean luma ≥ 20) or uniform (std ≥ 5); frame 6 differs (mean |Δ| ≥ 1.0)"
+  },
+  {
+   "id": "render.flicker",
+   "category": "visual",
+   "status": "fail",
+   "measured": "34 luma step(s) > 3.0 over 1857 frames, 11 away from a cut",
+   "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
+   "note": "frame 283 (9.43s) -9.4; frame 300 (10.00s) +9.5; frame 781 (26.03s) +7.2; frame 782 (26.07s) +4.8; frame 972 (32.40s) +3.3; frame 1095 (36.50s) +3.2; frame 1096 (36.53s) +3.4; frame 1097 (36.57s) +6.0; frame 1098 (36.60s) +3.6; frame 1099 (36.63s) +3.7; frame 1619 (53.97s) +5.0 (look at a strip arou"
+  },
+  {
+   "id": "rights.sfx",
+   "category": "sound",
+   "status": "pass",
+   "measured": "54 cues, none with unverified rights",
+   "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
+  }
+ ]
+}

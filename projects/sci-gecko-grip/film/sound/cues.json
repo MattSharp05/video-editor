@@ -291,11 +291,30 @@
    "note": "row 7 goes dark"
   },
   {
+   "t": 51.52,
+   "src": "synth-skid-0",
+   "gain": -23,
+   "note": "feet lose ground",
+   "word": "teflon"
+  },
+  {
+   "t": 52.42,
+   "src": "synth-skid-1",
+   "gain": -23,
+   "note": "feet lose ground"
+  },
+  {
    "t": 53.39,
    "src": "synth-skid",
    "gain": -19,
    "note": "feet skid",
    "word": "slip"
+  },
+  {
+   "t": 53.96,
+   "src": "synth-no-3",
+   "gain": -9,
+   "note": "red cross lands"
   },
   {
    "t": 54.4,

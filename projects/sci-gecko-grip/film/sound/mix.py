@@ -90,6 +90,9 @@ for i in range(7):
     m.sfx(w("tilts") + i * .27, (f"synth-row-{i}", chime(700 - 45 * i, 420 - 25 * i, .25)), -20, hi=2400, what=f"row {i + 1} goes dark")
 # teflon
 m.sfx(w("slip") - .55, ("synth-skid", noise(1.1, 81, 500, 1900, .08, .5)), -19, hi=None, word="slip", what="feet skid")
+for i, d in enumerate((.18, 1.08)):
+    m.sfx(w("teflon") + d, (f"synth-skid-{i}", noise(.5, 82 + i, 500, 1800, .06, .25)), -23, hi=None, word="teflon" if i == 0 else None, what="feet lose ground")
+m.sfx(c["s22"] + .56, ("synth-no-3", pop(16, 120, .22)), -9, hi=1400, what="red cross lands")
 # the switch
 m.sfx(w("switch") - .03, "relay-click", -19, hi=2400, word="switch", what="switch")
 air(w("slide", 2) - .05, .9, -22, 76, 350, 2200, None, "the slide again", .4)
