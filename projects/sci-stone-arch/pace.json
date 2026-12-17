@@ -107,8 +107,8 @@
    "id": "7",
    "role": "mechanism",
    "tone": "explain",
-   "text": "At the ends, it pushes outward. Heavy blocks stop them sliding apart.",
-   "caption": "At the ends, it pushes outward. Heavy blocks stop them sliding apart.",
+   "text": "At the ends, the squeeze pushes outward. Heavy blocks stop them sliding apart.",
+   "caption": "At the ends, the squeeze pushes outward. Heavy blocks stop them sliding apart.",
    "stress": [
     "outward",
     "heavy blocks"
@@ -137,8 +137,8 @@
    "id": "9",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The squeeze can't cross a gap. So we tested this arch on a computer.",
-   "caption": "The squeeze can't cross a gap. So we tested this arch on a computer.",
+   "text": "The squeeze can't cross a gap. We tested this arch on a computer.",
+   "caption": "The squeeze can't cross a gap. We tested this arch on a computer.",
    "stress": [
     "gap",
     "computer"
@@ -171,13 +171,13 @@
    "id": "11",
    "role": "evidence",
    "tone": "explain",
-   "text": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
-   "caption": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "text": "We rebuilt it, and pulled the top one. The sides leaned in, closed the gap, and held!",
+   "caption": "We rebuilt it, and pulled the top one. The sides leaned in, closed the gap, and held!",
    "stress": [
     "top one",
-    "closed the gap"
+    "held"
    ],
-   "direction": "Expect the same again; slow down on \"leaned in\"; then real surprise on \"closed the gap\".",
+   "direction": "Expect the same again; slow down on \"leaned in\"; then real surprise on \"held\".",
    "ideas": 2,
    "claims": [
     "F42"

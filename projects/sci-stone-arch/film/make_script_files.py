@@ -63,15 +63,15 @@ l('mechanism', "It pushes on them, and they push back. That's a squeeze!", ["pus
   "Press into \"pushes\"; answer it, just as strong, on \"push back\"; name the squeeze with a grin.", 1, ['F02'], 'L2')
 l('mechanism', "The squeeze passes from stone to stone, down both sides.", ["stone to stone", "both sides"],
   "Let it travel: even steps on \"stone to stone\", then slide down.", 1, ['F02'], 'L3')
-l('mechanism', "At the ends, it pushes outward. Heavy blocks stop them sliding apart.", ["outward", "heavy blocks"],
+l('mechanism', "At the ends, the squeeze pushes outward. Heavy blocks stop them sliding apart.", ["outward", "heavy blocks"],
   "Open out on \"outward\"; plant \"heavy blocks\" like setting them down.", 2, ['F19'], 'L4')
 l('rest', "So what if one stone goes missing?", ["missing"], "Mischievous and slow; lift on \"missing\", then let it hang.", 0)
-l('mechanism', "The squeeze can't cross a gap. So we tested this arch on a computer.", ["gap", "computer"],
+l('mechanism', "The squeeze can't cross a gap. We tested this arch on a computer.", ["gap", "computer"],
   "Firm on \"gap\"; then brighten, rolling up your sleeves.", 2, ['F24', 'F44'], 'L5')
 l('evidence', "First, we pulled a side stone. Crash!", ["side stone", "Crash"],
   "Calm set-up, a short held breath, then a big round \"Crash\".", 1, ['F41'])
-l('evidence', "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!", ["top one", "closed the gap"],
-  "Expect the same again; slow down on \"leaned in\"; then real surprise on \"closed the gap\".", 2, ['F42'])
+l('evidence', "We rebuilt it, and pulled the top one. The sides leaned in, closed the gap, and held!", ["top one", "held"],
+  "Expect the same again; slow down on \"leaned in\"; then real surprise on \"held\".", 2, ['F42'])
 l('limit', "That doesn't always work. When the arch was thinner, it fell.", ["thinner"],
   "Honest and level, a small shake of the head, no drama.", 1, ['F43'])
 l('payoff', "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.", ["no glue", "weight squeezes", "blocks"],

@@ -20,3 +20,16 @@
 - The thin-ring limit falls between 0.095 and 0.118 of the mean radius. The textbook limit for a half circle is about 0.107 (to be sourced).
 - **For the script:** "pull the top stone and it falls" is not always true, and the top stone is not the special one. The piers here
   can't move, which helps a re-lock. Say only what research supports, and film a setup that shows it honestly.
+
+## Chips and breaking stones (one side stone pulled, frame 120)
+
+Bonds exist only inside a stone; nothing joins one stone to another.
+
+| Method | Stands before the pull | Breaks | Chips | Bake |
+|---|---|---|---|---|
+| `impact_test.py`: `mode="impact"`, stone, strength 1 and 4 | yes | 0 | 0 | 1.0 s |
+| `precut_test.py`: 8 pieces a stone, strength 1 | yes, 0.0 mm | 143 (stones crumble) | 1,762 | 5.8 s |
+| **8 pieces a stone, strength 5** | yes, 0.0 mm | 17 (a few stones split) | 244 | 5.1 s |
+| 8 pieces a stone, strength 20 | yes, 0.0 mm | 0 | 46 | 4.4 s |
+
+Strength 5 is the one to use: stones land whole, and a few split and chip. It took two methods and five bakes to find.

@@ -24,7 +24,7 @@
    "id": "pace.density",
    "category": "pacing",
    "status": "pass",
-   "measured": "peak 3.5/10 s at 37.0s–47.0s, average 2.3",
+   "measured": "peak 3.6/10 s at 37.0s–47.0s, average 2.3",
    "threshold": "≤ 5 per 10 s (aim ~3)"
   },
   {
@@ -130,7 +130,7 @@
    "id": "facts.claims",
    "category": "facts",
    "status": "pass",
-   "measured": "2 numbers, 0 problems",
+   "measured": "0 numbers, 0 problems",
    "threshold": "every spoken, caption and card number is in a cited, approved claim's claim or quote"
   },
   {
@@ -165,7 +165,7 @@
    "id": "script.readingLevel",
    "category": "script",
    "status": "pass",
-   "measured": "grade 0.2, 159 words, 6.6 words/sentence",
+   "measured": "grade 0.3, 159 words, 6.6 words/sentence",
    "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)"
   },
   {

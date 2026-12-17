@@ -27,7 +27,7 @@
    "facts": [
     "In the same test, pulling the top stone did not bring the arch down: the two sides leaned in and locked together. (F42)"
    ],
-   "promise": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "promise": "We rebuilt it, and pulled the top one. The sides leaned in, closed the gap, and held!",
    "scores": {
     "specificity": 2,
     "grounding": 2,
