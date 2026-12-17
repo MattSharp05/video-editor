@@ -325,13 +325,6 @@
    "word": "grips"
   },
   {
-   "t": 59.9,
-   "src": "synth-dusk-5",
-   "gain": -33,
-   "note": "dusk air",
-   "bed": true
-  },
-  {
    "t": 60.495,
    "src": "synth-loose",
    "gain": -13,
@@ -339,7 +332,14 @@
    "word": "lets"
   },
   {
-   "t": 61.545,
+   "t": 60.733,
+   "src": "synth-dusk-5",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 61.353,
    "src": "synth-grip",
    "gain": -14,
    "note": "the hand plants again"

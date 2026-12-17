@@ -57,7 +57,7 @@ def s01(S):
     p = B.point("ToeGlow", (0, .35, .05), 6, .1, K.GOLD)
     p.visible_glossy = False
     z = lambda t: smooth(t, .1, 2.7)
-    B.camera(lambda t: ((lerp(1.5, .5, z(t)), lerp(8.6, 12.2, z(t)), lerp(-3.4, -4.2, z(t))), (lerp(-.12, -.1, z(t)), 0, lerp(-1.75, -2.75, z(t)))), S, 50, fstop=.1, focus=lambda t: (0, -.2, -1.5))
+    B.camera(lambda t: ((lerp(1.5, .5, z(t)), lerp(6.4, 11.6, z(t)), lerp(-2.4, -4.0, z(t))), (lerp(.1, -.1, z(t)), 0, lerp(-1.15, -2.6, z(t)))), S, 50, fstop=.1, focus=lambda t: (0, -.2, -1.5))
 
 
 def micro(S, top=(.030, .016, .045), low=(.008, .020, .030), k=1.0, target=(0, -1, 0), r=10.0):
@@ -75,7 +75,7 @@ def s08(S):
     for i, (x, y) in enumerate(((-4.2, -3.5), (-6.5, 2.5), (-8.5, -6), (-9.5, 5.5), (-5, 6.5), (-12, 0), (-4.5, -8), (-13, -8))):
         h = K.Hair(f"Bg{i}", n=(9, 5, 4), seed=9 + i, spread=2.2, length=3.6, sides=(8, 4), tip=.17)
         h.build(S, lambda t: dict(base=(x, y, 0), d0=(0, 0, 1), crown=(x, y + .6, 9.2 + i % 3), d1=(0, .2, 1)), k, tm, False)
-    z = lambda t: smooth(t, -.2, 2.9)
+    z = lambda t: smooth(t, -2.6, 2.4)
     B.camera(lambda t: ((lerp(6.0, 5.6, z(t)), lerp(-2.6, 4.6, z(t)), lerp(5.5, 19.5, z(t))), (0, lerp(0, .9, z(t)), lerp(7.2, 13.0, z(t)))), S, 45, fstop=.10, focus=lambda t: (0, .6, lerp(7.2, 13.8, z(t))))
 
 
@@ -434,10 +434,10 @@ def s13(S):
 @shot("s14", "cycles", 32)
 def s14(S):
     s = S.cue("slide")
-    sl = lambda t: smooth(t, s - .15, s + .95)
+    sl = lambda t: smooth(t, s - .1, s + .6)
     pressing(S, lambda h: (lambda t: press_state(h, 1, sl(t), t)), 2.6)
-    k, o = K.edge_halo("H", (2.7, 0, 0), 2.6, 0)
-    ramp(k, lambda t: .10 + .55 * sl(t), S)
+    k, o = K.edge_halo("H", (2.7, 0, 0), 1.5, 0)
+    ramp(k, lambda t: .05 + .35 * sl(t), S)
     B.track(o, "location", lambda t: (2.7, 0, lerp(1.4, -.2, sl(t))), S)
     K.shift(B.camera(lambda t: ((lerp(11.8, 10.2, smooth(t, 0, 1.8)), -.1, 1.2), (0, -.1, lerp(.4, -.6, sl(t)))), S, 50, fstop=.05, focus=lambda t: (.9, -.6, 0)), -.13)
 
@@ -445,10 +445,10 @@ def s14(S):
 @shot("s15", "cycles", 32)
 def s15(S):
     """Thousands of hairs seen through the glass, lighting in a wave as they slide flat."""
-    B.world((.008, .020, .030), .5, top=(.030, .016, .045))
-    K.quiet(B.area("Key", (-30, 34, 40), (0, 0, 0), 26000, 12, (1, .80, .62)), B.area("Rim", (40, 8, -20), (0, -4, 0), 16000, 6, (.45, .72, 1), size_y=50))
+    B.world((.02, .045, .065), .9, top=(.06, .035, .085))
+    K.quiet(B.area("Key", (-34, 40, -26), (0, 0, 0), 60000, 14, (1, .80, .62)), B.area("Rim", (40, 8, -20), (0, -4, 0), 16000, 6, (.45, .72, 1), size_y=50))
     k0, t0 = K.keratin(), K.keratin(*TIPK)
-    k, tm = K.lit_mat("KL", k0, .02, (1, .36, .02)), K.lit_mat("TL", t0, .62, (1, .42, .02))
+    k, tm = K.lit_mat("KL", k0, .03, (1, .34, .16)), K.lit_mat("TL", t0, .48, (1, .52, .11))
     vs = K.small_hairs(S, k, tm, 4, (8, 5, 3), lean=.5, spread=1.25, tip=.23)
     rg = np.random.default_rng(1)
     gx, gz = np.meshgrid(np.arange(-34, 34, 1.15), np.arange(-42, 70, 1.15))
@@ -456,12 +456,17 @@ def s15(S):
     P = np.stack([gx.ravel() + (np.round(gz.ravel() / 1.15) % 2) * .57 + rg.normal(0, .14, n), np.full(n, -4.9) + rg.normal(0, .08, n), gz.ravel() + rg.normal(0, .14, n)], -1)
     rot = np.stack([np.radians(-52 + rg.normal(0, 4, n)), rg.normal(0, .08, n), rg.normal(0, .15, n)], -1)
     q = (P[:, 2] + 42) / 112 + .10 * np.sin(P[:, 0] * .13) + rg.normal(0, .035, n)
-    f = K.scatter("Field", P, rot, .5 + rg.normal(0, .02, n), vs, front=q, slide=(0, .35, -2.3))
+    f = K.scatter("Field", P, rot, .5 + rg.normal(0, .02, n), vs, front=q, slide=(0, 1.8, -2.6), bend=18)
     ramp(f["front"], lambda t: lerp(.20, .74, B.clamp((t + .05) / 1.75)), S)
     B.mesh("Pane", [(-200, .9, -200), (200, .9, -200), (200, .9, 200), (-200, .9, 200)], [(0, 1, 2, 3)], K.glass_mat(gloss=.02))
-    K.glint(1.0, ((-16, 5), (-8, 1.6), (14, 7)), .018)
+    K.glint(1.0, ((-16, 5), (-8, 1.6), (14, 7)), .05)
+    # the toe's own skin behind the hairs, in soft ridges: without it the hairs read as cut flowers
+    u, w = np.meshgrid(np.linspace(-60, 60, 121), np.linspace(-60, 100, 641))
+    V = np.stack([u, -3.5 + .75 * np.sin(w * .62 + .25 * np.sin(u * .11)) + .12 * np.sin(u * .9) * np.sin(w * 1.7), w], -1).reshape(-1, 3)
+    i = np.arange(641 * 121).reshape(641, 121)
+    K.np_mesh("Skin", V, np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), K.keratin("SkinK", (.46, .17, .16), (.62, .27, .23)))
     z = lambda t: smooth(t, 0, 2)
-    B.camera(lambda t: ((lerp(3, 7, z(t)), lerp(15, 27, z(t)), lerp(-13, -19, z(t))), (0, 0, lerp(-3, 1, z(t)))), S, 42, fstop=.06, focus=lambda t: (0, 0, lerp(-6, 0, z(t))))
+    B.camera(lambda t: ((lerp(5, 9, z(t)), lerp(17, 30, z(t)), lerp(-2, -4, z(t))), (0, 0, lerp(-3, -1, z(t)))), S, 42, fstop=.06, focus=lambda t: (0, 0, lerp(-6, 0, z(t))))
 
 
 @shot("s16", "cycles", 32)
@@ -480,11 +485,9 @@ def s16(S):
         g.spin(P, "head.001", Matrix.Rotation(math.radians(34 * look(t) + 2.5 * tug(t)), 3, "Y") @ Matrix.Rotation(math.radians(-7 * look(t)), 3, "X"))
         g.spin(P, "upper_arm.R", Matrix.Rotation(math.radians(3 * tug(t)), 3, "Z"))
         g.spin(P, "Tail.001", Matrix.Rotation(math.radians(9 * math.sin(t * 4)), 3, "Y"))
-    g = climb(S, lambda t: 24, 2.4, edit=edit)
+    g = climb(S, lambda t: 18, 2.4, edit=edit)  # 18: all four feet flat; 24 has the hind foot mid-step
     for i, L in enumerate(G.LIMB):
-        if L == "HR":  # lifted in this pose: no grip, no light
-            continue
-        h = foot_at(g, L, 24)
+        h = foot_at(g, L, 18)
         K.halo("H" + L, (h.x, .02 + .004 * i, h.z), .8, .5)
     K.quiet(B.area("Key", (-4, -7, 7), (0, 0, 2), 900, 1.6, (1, .84, .66)), B.area("Fill", (6, -6, 0), (0, 0, 2), 120, 5, (.5, .72, 1)),
             B.area("Rim", (5, 2.5, 6), (0, -.4, 2), 700, .8, (.5, .78, 1), size_y=5), B.area("Rim2", (-5, 2.5, 1), (0, -.4, 2), 600, .8, (1, .7, .42), size_y=5))
@@ -664,10 +667,10 @@ def s26(S):
     """The opening window again: the foot that let go reaches up, plants, lights; all four feet on the glass, and hold."""
     K.window(S, frame="V")
     K.drops(90, 7, (-3, 3, -3, 10), keep=lambda x, z: abs(x - .3) > 1.4)
-    f = lambda t: lerp(11.5, 24, out(t, -.1, .72, 2))
+    f = lambda t: lerp(11.5, 18, out(t, -.1, .72, 2))
     g = climb(S, f, 2.2)
     for i, L in enumerate(G.LIMB):
-        h = foot_at(g, L, 24)
+        h = foot_at(g, L, 18)
         k, _ = K.halo("H" + L, (h.x, .012 + .004 * i, h.z), .85, 0)
         ramp(k, (lambda t: .5 * smooth(t, .5, .72)) if L in ("HR", "FL") else (lambda t: .5), S)
     z = lambda t: out(t, -.2, .85)

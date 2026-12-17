@@ -351,7 +351,7 @@ def slab(x=2.5, t=.8, far=60, gloss=.06, edge=(.10, .42, .46), k=1.0):
 
 
 # ---------- thousands of hairs ----------
-def scatter(name, P, rot, scale, objs, pick=None, front=None, slide=None):
+def scatter(name, P, rot, scale, objs, pick=None, front=None, slide=None, bend=0):
     """Instances of objs on points P with per-point euler rot and scale. front: animated wave; each instance gets `lit` 0..1.
     Returns {"front": socket} so that a shot can drive it."""
     n = len(P)
@@ -404,6 +404,12 @@ def scatter(name, P, rot, scale, objs, pick=None, front=None, slide=None):
         L(mr.outputs["Result"], vm.inputs["Scale"]), L(src, tr.inputs[0]), L(vm.outputs[0], tr.inputs["Translation"])
         tr.inputs["Local Space"].default_value = False
         src = tr.outputs[0]
+    if bend:      # degrees about x at the root, with the wave
+        ro, cx, ml = N("GeometryNodeRotateInstances"), N("ShaderNodeCombineXYZ"), N("ShaderNodeMath")
+        ml.operation, ml.inputs[1].default_value = "MULTIPLY", math.radians(bend)
+        L(mr.outputs["Result"], ml.inputs[0]), L(ml.outputs[0], cx.inputs[0]), L(src, ro.inputs[0]), L(cx.outputs[0], ro.inputs["Rotation"])
+        ro.inputs["Local Space"].default_value = False
+        src = ro.outputs[0]
     st = N("GeometryNodeStoreNamedAttribute")
     st.data_type, st.domain = "FLOAT", "INSTANCE"
     st.inputs["Name"].default_value = "lit"

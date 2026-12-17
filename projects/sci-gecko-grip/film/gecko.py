@@ -17,6 +17,7 @@ K = 10.0
 GOLD = (1.0, .62, .12)
 SUF = "_rig.Tokay"
 LIMB = {"HR": "shoulder.R", "HL": "shoulder.L", "FR": "thigh.R", "FL": "thigh.L"}
+PEEL = 28
 TOES = {"HR": ["front.R_toe_1", "front.R_toe_1.001", "front.R_toe_1.002", "front.R_toe_1.003", "right_front_toe_5.001"],
         "HL": ["front.L_toe_1", "front.L_toe_1.002", "front.L_toe_1.004", "front.L_toe_1.006", "front.L_toe_1.008"],
         "FR": ["back.R_toe_1", "back.R_toe_1.002", "back.R_toe_1.004", "back.R_toe_1.006", "back.R_toe_1.008"],
@@ -277,6 +278,9 @@ class Gecko:
         """Right hand up and planted by one toe; the other toes bent back, the other limbs dangling. flail: -1..1 wriggle."""
         P = self.mix(24, HL=34, FR=34, FL=12)
         self.toes(P, "HR", 15, skip=(toe,))
+        for i, r in enumerate(TOES["HR"]):
+            if i != toe:                                                                       # plainly off the glass
+                self.spin(P, r, Matrix.Rotation(math.radians(PEEL), 3, "X"))
         P[self.name["upper_arm.R"].name] = P[self.name["upper_arm.R"].name] @ Matrix.Scale(1.42, 4)      # stretched by the weight
         for b, d in (("spine.002", -6), ("spine.003", -10), ("head.001", -30)):               # head leans off the arm
             self.spin(P, b, Matrix.Rotation(math.radians(d), 3, "Y"))
