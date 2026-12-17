@@ -1,0 +1,1132 @@
+{
+"duration": 61.285,
+"words": [
+{
+"w": "Your",
+"s": 0.0,
+"e": 0.3,
+"line": "1",
+"est": false
+},
+{
+"w": "iPhone",
+"s": 0.3,
+"e": 0.78,
+"line": "1",
+"est": false
+},
+{
+"w": "takes",
+"s": 0.78,
+"e": 1.28,
+"line": "1",
+"est": false
+},
+{
+"w": "color",
+"s": 1.28,
+"e": 1.64,
+"line": "1",
+"est": false
+},
+{
+"w": "photos.",
+"s": 1.64,
+"e": 2.06,
+"line": "1",
+"est": false
+},
+{
+"w": "But",
+"s": 2.44,
+"e": 2.56,
+"line": "1",
+"est": false
+},
+{
+"w": "its",
+"s": 2.56,
+"e": 2.82,
+"line": "1",
+"est": false
+},
+{
+"w": "camera",
+"s": 2.82,
+"e": 3.0,
+"line": "1",
+"est": false
+},
+{
+"w": "chip",
+"s": 3.0,
+"e": 3.4,
+"line": "1",
+"est": false
+},
+{
+"w": "can't",
+"s": 3.4,
+"e": 3.78,
+"line": "1",
+"est": false
+},
+{
+"w": "see",
+"s": 3.78,
+"e": 4.0,
+"line": "1",
+"est": false
+},
+{
+"w": "color!",
+"s": 4.0,
+"e": 4.25,
+"line": "1",
+"est": false
+},
+{
+"w": "Behind",
+"s": 4.44,
+"e": 4.84,
+"line": "2",
+"est": false
+},
+{
+"w": "the",
+"s": 4.84,
+"e": 5.14,
+"line": "2",
+"est": false
+},
+{
+"w": "clear",
+"s": 5.14,
+"e": 5.36,
+"line": "2",
+"est": false
+},
+{
+"w": "cover",
+"s": 5.36,
+"e": 5.64,
+"line": "2",
+"est": false
+},
+{
+"w": "are",
+"s": 5.64,
+"e": 5.98,
+"line": "2",
+"est": false
+},
+{
+"w": "lenses,",
+"s": 5.98,
+"e": 6.52,
+"line": "2",
+"est": false
+},
+{
+"w": "a",
+"s": 7.14,
+"e": 7.24,
+"line": "2",
+"est": false
+},
+{
+"w": "motor,",
+"s": 7.24,
+"e": 7.54,
+"line": "2",
+"est": false
+},
+{
+"w": "and",
+"s": 7.54,
+"e": 7.84,
+"line": "2",
+"est": false
+},
+{
+"w": "a",
+"s": 7.84,
+"e": 8.12,
+"line": "2",
+"est": false
+},
+{
+"w": "chip.",
+"s": 8.12,
+"e": 8.39,
+"line": "2",
+"est": false
+},
+{
+"w": "In",
+"s": 8.58,
+"e": 8.74,
+"line": "3",
+"est": false
+},
+{
+"w": "an",
+"s": 8.74,
+"e": 9.0,
+"line": "3",
+"est": false
+},
+{
+"w": "iPhone",
+"s": 9.0,
+"e": 9.481,
+"line": "3",
+"est": false
+},
+{
+"w": "fourteen",
+"s": 9.481,
+"e": 10.1,
+"line": "3",
+"est": true
+},
+{
+"w": "Pro,",
+"s": 10.1,
+"e": 10.66,
+"line": "3",
+"est": false
+},
+{
+"w": "seven",
+"s": 11.04,
+"e": 11.28,
+"line": "3",
+"est": false
+},
+{
+"w": "lenses",
+"s": 11.28,
+"e": 11.68,
+"line": "3",
+"est": false
+},
+{
+"w": "bend",
+"s": 11.68,
+"e": 12.12,
+"line": "3",
+"est": false
+},
+{
+"w": "light",
+"s": 12.12,
+"e": 12.42,
+"line": "3",
+"est": false
+},
+{
+"w": "from",
+"s": 12.42,
+"e": 12.6,
+"line": "3",
+"est": false
+},
+{
+"w": "this",
+"s": 12.6,
+"e": 12.94,
+"line": "3",
+"est": false
+},
+{
+"w": "little",
+"s": 12.94,
+"e": 13.08,
+"line": "3",
+"est": false
+},
+{
+"w": "duck.",
+"s": 13.08,
+"e": 13.29,
+"line": "3",
+"est": false
+},
+{
+"w": "The",
+"s": 13.48,
+"e": 13.8,
+"line": "4",
+"est": false
+},
+{
+"w": "light",
+"s": 13.8,
+"e": 14.08,
+"line": "4",
+"est": false
+},
+{
+"w": "lands",
+"s": 14.08,
+"e": 14.44,
+"line": "4",
+"est": false
+},
+{
+"w": "on",
+"s": 14.44,
+"e": 14.64,
+"line": "4",
+"est": false
+},
+{
+"w": "the",
+"s": 14.64,
+"e": 14.88,
+"line": "4",
+"est": false
+},
+{
+"w": "chip",
+"s": 14.88,
+"e": 15.04,
+"line": "4",
+"est": false
+},
+{
+"w": "as",
+"s": 15.04,
+"e": 15.3,
+"line": "4",
+"est": false
+},
+{
+"w": "a",
+"s": 15.3,
+"e": 15.74,
+"line": "4",
+"est": false
+},
+{
+"w": "tiny",
+"s": 15.74,
+"e": 15.8,
+"line": "4",
+"est": false
+},
+{
+"w": "picture.",
+"s": 15.8,
+"e": 16.3,
+"line": "4",
+"est": false
+},
+{
+"w": "It's",
+"s": 16.74,
+"e": 17.04,
+"line": "4",
+"est": false
+},
+{
+"w": "upside",
+"s": 17.04,
+"e": 17.36,
+"line": "4",
+"est": false
+},
+{
+"w": "down!",
+"s": 17.36,
+"e": 18.04,
+"line": "4",
+"est": false
+},
+{
+"w": "If",
+"s": 18.23,
+"e": 18.45,
+"line": "5",
+"est": false
+},
+{
+"w": "the",
+"s": 18.45,
+"e": 18.67,
+"line": "5",
+"est": false
+},
+{
+"w": "picture",
+"s": 18.67,
+"e": 18.93,
+"line": "5",
+"est": false
+},
+{
+"w": "is",
+"s": 18.93,
+"e": 19.31,
+"line": "5",
+"est": false
+},
+{
+"w": "blurry,",
+"s": 19.31,
+"e": 19.73,
+"line": "5",
+"est": false
+},
+{
+"w": "the",
+"s": 20.23,
+"e": 20.35,
+"line": "5",
+"est": false
+},
+{
+"w": "motor",
+"s": 20.35,
+"e": 20.53,
+"line": "5",
+"est": false
+},
+{
+"w": "moves",
+"s": 20.53,
+"e": 20.99,
+"line": "5",
+"est": false
+},
+{
+"w": "the",
+"s": 20.99,
+"e": 21.25,
+"line": "5",
+"est": false
+},
+{
+"w": "lenses.",
+"s": 21.25,
+"e": 21.8,
+"line": "5",
+"est": false
+},
+{
+"w": "A",
+"s": 21.99,
+"e": 22.31,
+"line": "6",
+"est": false
+},
+{
+"w": "coil",
+"s": 22.31,
+"e": 22.51,
+"line": "6",
+"est": false
+},
+{
+"w": "gets",
+"s": 22.51,
+"e": 22.91,
+"line": "6",
+"est": false
+},
+{
+"w": "power",
+"s": 22.91,
+"e": 23.39,
+"line": "6",
+"est": false
+},
+{
+"w": "and",
+"s": 23.39,
+"e": 23.67,
+"line": "6",
+"est": false
+},
+{
+"w": "pushes",
+"s": 23.67,
+"e": 23.87,
+"line": "6",
+"est": false
+},
+{
+"w": "on",
+"s": 23.87,
+"e": 24.31,
+"line": "6",
+"est": false
+},
+{
+"w": "magnets,",
+"s": 24.31,
+"e": 24.73,
+"line": "6",
+"est": false
+},
+{
+"w": "so",
+"s": 24.73,
+"e": 25.17,
+"line": "6",
+"est": false
+},
+{
+"w": "the",
+"s": 25.17,
+"e": 25.41,
+"line": "6",
+"est": false
+},
+{
+"w": "lens",
+"s": 25.41,
+"e": 25.73,
+"line": "6",
+"est": false
+},
+{
+"w": "stack",
+"s": 25.73,
+"e": 26.07,
+"line": "6",
+"est": false
+},
+{
+"w": "moves.",
+"s": 26.07,
+"e": 26.63,
+"line": "6",
+"est": false
+},
+{
+"w": "Now",
+"s": 27.19,
+"e": 27.27,
+"line": "6",
+"est": false
+},
+{
+"w": "the",
+"s": 27.27,
+"e": 27.55,
+"line": "6",
+"est": false
+},
+{
+"w": "duck",
+"s": 27.55,
+"e": 27.73,
+"line": "6",
+"est": false
+},
+{
+"w": "is",
+"s": 27.73,
+"e": 28.03,
+"line": "6",
+"est": false
+},
+{
+"w": "sharp.",
+"s": 28.03,
+"e": 28.425,
+"line": "6",
+"est": false
+},
+{
+"w": "This",
+"s": 28.615,
+"e": 28.915,
+"line": "7",
+"est": false
+},
+{
+"w": "chip",
+"s": 28.915,
+"e": 29.075,
+"line": "7",
+"est": false
+},
+{
+"w": "has",
+"s": 29.075,
+"e": 29.3,
+"line": "7",
+"est": false
+},
+{
+"w": "forty-eight",
+"s": 29.3,
+"e": 29.975,
+"line": "7",
+"est": true
+},
+{
+"w": "million",
+"s": 29.975,
+"e": 30.435,
+"line": "7",
+"est": false
+},
+{
+"w": "tiny",
+"s": 30.435,
+"e": 30.755,
+"line": "7",
+"est": false
+},
+{
+"w": "buckets.",
+"s": 30.755,
+"e": 31.18,
+"line": "7",
+"est": false
+},
+{
+"w": "Light",
+"s": 31.37,
+"e": 31.77,
+"line": "8",
+"est": false
+},
+{
+"w": "knocks",
+"s": 31.77,
+"e": 32.11,
+"line": "8",
+"est": false
+},
+{
+"w": "bits",
+"s": 32.11,
+"e": 32.33,
+"line": "8",
+"est": false
+},
+{
+"w": "of",
+"s": 32.33,
+"e": 32.55,
+"line": "8",
+"est": false
+},
+{
+"w": "electricity",
+"s": 32.55,
+"e": 32.95,
+"line": "8",
+"est": false
+},
+{
+"w": "loose.",
+"s": 32.95,
+"e": 33.45,
+"line": "8",
+"est": false
+},
+{
+"w": "Each",
+"s": 33.97,
+"e": 34.02,
+"line": "8",
+"est": false
+},
+{
+"w": "bucket",
+"s": 34.01,
+"e": 34.29,
+"line": "8",
+"est": false
+},
+{
+"w": "catches",
+"s": 34.29,
+"e": 34.67,
+"line": "8",
+"est": false
+},
+{
+"w": "them.",
+"s": 34.67,
+"e": 34.995,
+"line": "8",
+"est": false
+},
+{
+"w": "The",
+"s": 35.185,
+"e": 35.465,
+"line": "9",
+"est": false
+},
+{
+"w": "phone",
+"s": 35.465,
+"e": 35.865,
+"line": "9",
+"est": false
+},
+{
+"w": "measures",
+"s": 35.865,
+"e": 36.225,
+"line": "9",
+"est": false
+},
+{
+"w": "how",
+"s": 36.225,
+"e": 36.745,
+"line": "9",
+"est": false
+},
+{
+"w": "full",
+"s": 36.745,
+"e": 37.025,
+"line": "9",
+"est": false
+},
+{
+"w": "each",
+"s": 37.025,
+"e": 37.345,
+"line": "9",
+"est": false
+},
+{
+"w": "bucket",
+"s": 37.345,
+"e": 37.605,
+"line": "9",
+"est": false
+},
+{
+"w": "is.",
+"s": 37.605,
+"e": 38.185,
+"line": "9",
+"est": false
+},
+{
+"w": "More",
+"s": 38.525,
+"e": 38.765,
+"line": "9",
+"est": false
+},
+{
+"w": "light",
+"s": 38.765,
+"e": 39.105,
+"line": "9",
+"est": false
+},
+{
+"w": "makes",
+"s": 39.105,
+"e": 39.345,
+"line": "9",
+"est": false
+},
+{
+"w": "a",
+"s": 39.345,
+"e": 39.585,
+"line": "9",
+"est": false
+},
+{
+"w": "bigger",
+"s": 39.585,
+"e": 39.765,
+"line": "9",
+"est": false
+},
+{
+"w": "number,",
+"s": 39.765,
+"e": 40.125,
+"line": "9",
+"est": false
+},
+{
+"w": "but",
+"s": 40.485,
+"e": 40.665,
+"line": "9",
+"est": false
+},
+{
+"w": "numbers",
+"s": 40.665,
+"e": 41.005,
+"line": "9",
+"est": false
+},
+{
+"w": "have",
+"s": 41.005,
+"e": 41.345,
+"line": "9",
+"est": false
+},
+{
+"w": "no",
+"s": 41.345,
+"e": 41.645,
+"line": "9",
+"est": false
+},
+{
+"w": "color.",
+"s": 41.645,
+"e": 41.93,
+"line": "9",
+"est": false
+},
+{
+"w": "So",
+"s": 42.12,
+"e": 42.4,
+"line": "10",
+"est": false
+},
+{
+"w": "each",
+"s": 42.4,
+"e": 42.7,
+"line": "10",
+"est": false
+},
+{
+"w": "bucket",
+"s": 42.7,
+"e": 42.9,
+"line": "10",
+"est": false
+},
+{
+"w": "gets",
+"s": 42.9,
+"e": 43.3,
+"line": "10",
+"est": false
+},
+{
+"w": "a",
+"s": 43.3,
+"e": 43.64,
+"line": "10",
+"est": false
+},
+{
+"w": "tiny",
+"s": 43.64,
+"e": 43.9,
+"line": "10",
+"est": false
+},
+{
+"w": "red,",
+"s": 43.9,
+"e": 44.38,
+"line": "10",
+"est": false
+},
+{
+"w": "green,",
+"s": 44.68,
+"e": 45.0,
+"line": "10",
+"est": false
+},
+{
+"w": "or",
+"s": 45.0,
+"e": 45.36,
+"line": "10",
+"est": false
+},
+{
+"w": "blue",
+"s": 45.36,
+"e": 45.6,
+"line": "10",
+"est": false
+},
+{
+"w": "window.",
+"s": 45.6,
+"e": 45.995,
+"line": "10",
+"est": false
+},
+{
+"w": "A",
+"s": 46.185,
+"e": 46.465,
+"line": "11",
+"est": false
+},
+{
+"w": "red",
+"s": 46.465,
+"e": 46.745,
+"line": "11",
+"est": false
+},
+{
+"w": "window",
+"s": 46.745,
+"e": 47.125,
+"line": "11",
+"est": false
+},
+{
+"w": "lets",
+"s": 47.125,
+"e": 47.565,
+"line": "11",
+"est": false
+},
+{
+"w": "only",
+"s": 47.565,
+"e": 47.965,
+"line": "11",
+"est": false
+},
+{
+"w": "red",
+"s": 47.965,
+"e": 48.245,
+"line": "11",
+"est": false
+},
+{
+"w": "light",
+"s": 48.245,
+"e": 48.545,
+"line": "11",
+"est": false
+},
+{
+"w": "in.",
+"s": 48.545,
+"e": 48.845,
+"line": "11",
+"est": false
+},
+{
+"w": "That",
+"s": 49.045,
+"e": 49.325,
+"line": "11",
+"est": false
+},
+{
+"w": "bucket's",
+"s": 49.325,
+"e": 49.885,
+"line": "11",
+"est": false
+},
+{
+"w": "number",
+"s": 49.885,
+"e": 50.085,
+"line": "11",
+"est": false
+},
+{
+"w": "means",
+"s": 50.085,
+"e": 50.525,
+"line": "11",
+"est": false
+},
+{
+"w": "red.",
+"s": 50.525,
+"e": 50.865,
+"line": "11",
+"est": false
+},
+{
+"w": "The",
+"s": 51.055,
+"e": 51.355,
+"line": "12",
+"est": false
+},
+{
+"w": "phone",
+"s": 51.355,
+"e": 51.675,
+"line": "12",
+"est": false
+},
+{
+"w": "guesses",
+"s": 51.675,
+"e": 51.995,
+"line": "12",
+"est": false
+},
+{
+"w": "that",
+"s": 51.995,
+"e": 52.455,
+"line": "12",
+"est": false
+},
+{
+"w": "bucket's",
+"s": 52.455,
+"e": 52.735,
+"line": "12",
+"est": false
+},
+{
+"w": "green",
+"s": 52.735,
+"e": 53.315,
+"line": "12",
+"est": false
+},
+{
+"w": "and",
+"s": 53.315,
+"e": 53.635,
+"line": "12",
+"est": false
+},
+{
+"w": "blue",
+"s": 53.635,
+"e": 53.995,
+"line": "12",
+"est": false
+},
+{
+"w": "from",
+"s": 53.995,
+"e": 54.255,
+"line": "12",
+"est": false
+},
+{
+"w": "nearby",
+"s": 54.255,
+"e": 54.575,
+"line": "12",
+"est": false
+},
+{
+"w": "buckets.",
+"s": 54.575,
+"e": 55.16,
+"line": "12",
+"est": false
+},
+{
+"w": "So",
+"s": 55.54,
+"e": 55.82,
+"line": "13",
+"est": false
+},
+{
+"w": "the",
+"s": 55.82,
+"e": 56.06,
+"line": "13",
+"est": false
+},
+{
+"w": "chip",
+"s": 56.06,
+"e": 56.34,
+"line": "13",
+"est": false
+},
+{
+"w": "only",
+"s": 56.34,
+"e": 56.8,
+"line": "13",
+"est": false
+},
+{
+"w": "measures",
+"s": 56.8,
+"e": 57.22,
+"line": "13",
+"est": false
+},
+{
+"w": "light.",
+"s": 57.22,
+"e": 57.84,
+"line": "13",
+"est": false
+},
+{
+"w": "The",
+"s": 58.22,
+"e": 58.3,
+"line": "13",
+"est": false
+},
+{
+"w": "windows",
+"s": 58.3,
+"e": 58.64,
+"line": "13",
+"est": false
+},
+{
+"w": "tell",
+"s": 58.64,
+"e": 59.1,
+"line": "13",
+"est": false
+},
+{
+"w": "your",
+"s": 59.1,
+"e": 59.46,
+"line": "13",
+"est": false
+},
+{
+"w": "phone",
+"s": 59.46,
+"e": 59.8,
+"line": "13",
+"est": false
+},
+{
+"w": "the",
+"s": 59.8,
+"e": 60.16,
+"line": "13",
+"est": false
+},
+{
+"w": "colors.",
+"s": 60.16,
+"e": 60.645,
+"line": "13",
+"est": false
+}
+]
+}

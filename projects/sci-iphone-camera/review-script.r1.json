@@ -1,0 +1,22 @@
+[
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "L3 skips its middle: no line says more light fills a bucket more (F19), or that how full it is gets measured (F20). So 'the number tells how bright' comes from nowhere, and a bucket can't 'become' a number. Say in line 8 or 9 that brighter light fills a bucket more, and that the phone turns how full it is into a number."},
+  {"line": "6", "rule": "chain", "severity": "major",
+   "fix": "L2 ends 'until the picture is sharp', but no line says so. The blur opened in line 5 closes only in the picture. End the line on the small duck turning sharp."},
+  {"line": "12", "rule": "chain", "severity": "major",
+   "fix": "'The missing colors' is used before anything says a color is missing; line 11 only says what a red window lets in. Say first that this bucket misses green and blue (end of line 11 or start of line 12)."},
+  {"line": "3", "rule": "numbers", "severity": "major",
+   "fix": "F01 holds for some models only, and its caveat says to say 'some iPhones' or name the model. 'This iPhone', right after 'Your iPhone' in line 1, sounds like the viewer's own phone. Name the model (iPhone 14 Pro has both 7 lenses and 48 million pixels, so it also covers line 7) or say 'some iPhones'."},
+  {"line": "7", "rule": "numbers", "severity": "minor",
+   "fix": "F21 is also limited to some models; 'It has' relies on line 3 for that limit. Naming the model in line 3 fixes both. F15 is about joining four pixels and does not support the count: cite F21 alone."},
+  {"line": "6", "rule": "picture-first", "severity": "minor",
+   "fix": "Line 2 names a motor, then line 6 uses a coil and magnets without saying they are the motor. Tie them together in words, such as 'the motor has a coil of wire'. Also say or clearly show that the coil is fixed to the lenses (F06), or its push doesn't explain why the lenses slide."},
+  {"line": "5", "rule": "simplification", "severity": "minor",
+   "fix": "It reads as if the picture always lands blurry, and no claim is cited. Say it can look blurry, or that it is blurry at first, and cite F05 for the move."},
+  {"line": "2", "rule": "simplification", "severity": "minor",
+   "fix": "The cover is sapphire, not glass (F34). Say 'behind the clear cover'."},
+  {"line": "4", "rule": "simplification", "severity": "minor",
+   "fix": "'Makes a small duck' can be taken literally by a child, and lines 5 and 6 build on it. Say 'a small picture of the duck'."},
+  {"line": "7", "rule": "order", "severity": "minor",
+   "fix": "'Now the light hits the chip' repeats a step: the light already reached the chip in line 4. Open with a closer look at the chip instead."}
+]

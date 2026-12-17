@@ -1,0 +1,20 @@
+[
+  {"line": "11", "rule": "chain", "severity": "major",
+   "fix": "L4 has two halves and only the first is said: the window lets in one color, but no line says the bucket's number now tells how much red. Without it, line 13 ('the windows ... make the colors') is a jump. Say that the red bucket's number now means 'how much red', and keep 'misses green and blue' so line 12's 'those colors' still has its antecedent. Pay for the words from lines 4 and 5 (below) so the total stays about 160."},
+  {"line": "6", "rule": "chain", "severity": "major",
+   "fix": "L2 is 'current in a coil pushes against magnets'; the line drops the current, so a third-grader hears a coil push for no reason. Name the electricity going into the coil (one or two words); keep the sentence at 14 words or fewer and take the words from line 5's 'At first'."},
+  {"line": "5", "rule": "simplification", "severity": "minor",
+   "fix": "'At first the picture is blurry' says every photo starts blurry; focus is needed only when the lenses aren't set for the duck's distance. A conditional ('If the picture is blurry, ...') is as short and not wrong; dropping 'At first' also frees words for line 6."},
+  {"line": "4", "rule": "promise", "severity": "minor",
+   "fix": "'It's upside down!' opens a small question (how does the photo get turned back?) that the words never close, and F11 has no answer for where the turn is made. Either cut the sentence (frees 3 words for line 11) or make sure line 13's picture (duck the right way up) visibly closes it."},
+  {"line": "7", "rule": "numbers", "severity": "minor",
+   "fix": "F21's caveat: 48 million is for the 14 Pro and later Pro main cameras; many iPhones have 12 million. The hook says 'Your iPhone', so 'The chip' can be heard as the viewer's own. Tie it to line 3's named model at no word cost ('This chip ...', picture still on that chip)."},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'The phone measures each bucket' is vague to the ear (measures what?); F20 says the sensor measures how full each well is. Say it measures how full each bucket is, under 14 words; that also makes 'more light makes a bigger number' follow from line 8."},
+  {"line": "12", "rule": "simplification", "severity": "minor",
+   "fix": "Line 10's picture lays windows in blocks of four (F16), so a red bucket's next-door buckets are mostly red too. The words pass as a simplification, but the line 12 picture must borrow green and blue from the neighbouring green and blue blocks, not from the red buckets beside it."},
+  {"line": "13", "rule": "simplification", "severity": "minor",
+   "fix": "'The windows ... make the colors' can be heard as the glass painting color in. The windows sort the light and the phone builds the colors; a more exact verb for the windows keeps this promise line true at the same length."},
+  {"line": "script", "rule": "order", "severity": "minor",
+   "fix": "The hook asks about color, but lines 2-6 (about 64 words, ~24 s) are lenses and focus with no nod back to color until line 9. Not a broken chain (L1 and L2 are in plan.json), but the big loop goes quiet. Keep the hook's gray duck visible on the chip in those shots, or add a short color callback in line 7 if words are freed."}
+]

@@ -1,0 +1,808 @@
+{
+ "topic": "How an iPhone camera catches a picture",
+ "researched": "researcher subagent + main-session fact-check, 2026-12-18: all 37 quotes matched word for word in their live pages by film/check_quotes.py; F10 (our own sum) and F31 (reports only) not approved",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "How many lens elements do recent iPhone main cameras have, what are they made of, and what does the stack do to light?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F38"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What moves to focus, what moves for stabilisation, and how far does the lens move?",
+   "answer": [
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "Is the image on the sensor upside down?",
+   "answer": [
+    "F11"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "Can a pixel itself see colour? What are the colour filters, does the iPhone use them, and are there microlenses?",
+   "answer": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "What happens in a pixel when light hits silicon? How big is an iPhone pixel, how many are there, and how big is the sensor?",
+   "answer": [
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "How are the missing two colours at each pixel worked out?",
+   "answer": [
+    "F24"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "Does pressing the shutter button take one picture or several? How many operations, how fast?",
+   "answer": [
+    "F25",
+    "F26",
+    "F27",
+    "F28"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Is there a mechanical shutter in an iPhone? What makes the click?",
+   "answer": [
+    "F29",
+    "F30",
+    "F31",
+    "F37"
+   ]
+  },
+  {
+   "id": "Q9",
+   "question": "What happens without one part?",
+   "answer": [
+    "F32",
+    "F33"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "Which popular beliefs are false?",
+   "answer": [
+    "F12",
+    "F25",
+    "F29"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "How are the parts ordered from outside to inside?",
+   "answer": [
+    "F34",
+    "F35",
+    "F36"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "The main camera in some iPhones has a seven-element lens: seven lenses in one stack.",
+   "quote": "48MP Main: 24 mm, ƒ/1.78 aperture, second-generation sensor-shift optical image stabilization, seven‑element lens, 100% Focus Pixels",
+   "source": "iPhone 14 Pro Tech Specs, Apple Support, https://support.apple.com/en-us/111849",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 14 Pro only as quoted. Apple also lists seven for the iPhone 12 and 12 Pro main cameras. Its spec pages for iPhone 15, 16, 17 and 18 models give no count for the main camera, so do not say 'every' or 'the newest iPhone has seven'. Safe wording: 'some iPhones', or name the model.",
+   "verification": "primary",
+   "second_source": {
+    "title": "iPhone 12 Tech Specs, Apple Support (same company, different model)",
+    "url": "https://support.apple.com/en-us/111876",
+    "quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+   },
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Most phone camera lenses are plastic, and that includes iPhone main cameras up to the iPhone 15.",
+   "quote": "This is the reason that even Apple has used plastic lenses up to and including the iPhone 15 line-up",
+   "source": "Glass-plastic hybrid lens in iPhone 15 Pro Max to set a trend - Kuo, 9to5Mac, https://9to5mac.com/2023/11/29/glass-plastic-hybrid-lens/",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Apple does not state the lens material. Exception: the iPhone 15 Pro Max telephoto is reported as a glass-plastic hybrid. Nothing found for iPhone 16 to 18 main cameras. Smartphones in general: the same article says 'Most smartphones use plastic lenses'.",
+   "verification": "secondary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "A lens bends light so that rays meet at a point.",
+   "quote": "A convex or converging lens is shaped so that all light rays that enter it parallel to its optical axis intersect (or focus) at a single point on the optical axis on the opposite side of the lens",
+   "source": "University Physics Volume 3, 2.4 Thin Lenses, OpenStax, https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Cameras in general; true of a converging lens as a whole. An iPhone stack mixes element shapes, and it is the whole stack that brings light to a focus, not each lens.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Cameras, Explained, UC San Diego",
+    "url": "https://lau.ucsd.edu/camera-interact/",
+    "quote": "You'll notice that all the rays converged to the same point and the sensor is at that location. In this case, the tree would be perfectly in focus!"
+   },
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "Cameras stack several lenses to make a clear picture with fewer flaws.",
+   "quote": "Modern digital cameras have several lenses to produce a clear image with minimal aberration and use red, blue, and green filters to produce a color image.",
+   "source": "University Physics Volume 3, 2.6 The Camera, OpenStax, https://openstax.org/books/university-physics-volume-3/pages/2-6-the-camera",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Digital cameras in general.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "To focus, an iPhone moves its lens with a spring and a magnet.",
+   "quote": "The lens is physically moved with a spring and a magnet.",
+   "source": "Camera Capture: Manual Controls, Apple WWDC 2014 session 508 (transcript at ASCIIwwdc), https://asciiwwdc.com/2014/sessions/508",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Apple engineer in 2014, from a third-party transcript of Apple's session; true of iPhone main cameras generally. Exception: the 5x telephoto on iPhone 15 Pro Max and later Pro models focuses with a 3D sensor-shift module. Apple does not publish the exact mechanism of the newest main cameras.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Capturing Depth in iPhone Photography, Apple WWDC 2017 session 507",
+    "url": "https://developer.apple.com/videos/play/wwdc2017/507/",
+    "quote": "The focus actuators are actually springs to which an electrical current is applied."
+   },
+   "approved": true
+  },
+  {
+   "id": "F06",
+   "claim": "Electric current in a coil next to magnets pushes the lens along its axis: this is a voice coil motor.",
+   "quote": "a plurality of shared magnets mounted to the base, and an autofocus coil fixedly mounted to the lens carrier mounting attachment for producing forces for moving a lens carrier in a direction of an optical axis",
+   "source": "US12028615B2, Optical image stabilization with voice coil motor for moving image sensor, Apple Inc. patent, https://patents.google.com/patent/US12028615B2/en",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "An Apple patent: shows Apple's design approach ('in some embodiments'), not proof of what is in one model. In it the coil rides with the lens carrier and the magnets stay fixed to the base. Closer (larger image distance) focus moves the lens away from the sensor.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Camera Capture: Manual Controls, Apple WWDC 2014 session 508 (same company)",
+    "url": "https://asciiwwdc.com/2014/sessions/508",
+    "quote": "The lens is physically moved with a spring and a magnet."
+   },
+   "approved": true
+  },
+  {
+   "id": "F07",
+   "claim": "Magnetic sensors in the iPhone camera keep track of where the lens is.",
+   "quote": "With closed-loop AF, on-board magnetic sensors measure gravity and vibration effects and determine the lens position so that the compensating motion can be set accurately.",
+   "source": "Exposure to vibrations, like those generated by high-powered motorcycle engines, might impact iPhone cameras, Apple Support, https://support.apple.com/en-us/102175",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "'Some iPhone models' in Apple's words; the page's footnote lists them.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Magnetic accessories might interfere with iPhone cameras, Apple Support (archived; same company)",
+    "url": "https://support.apple.com/en-us/HT208747",
+    "quote": "Magnetic sensors determine the lens position so that the compensating motion can be set accurately."
+   },
+   "approved": true
+  },
+  {
+   "id": "F08",
+   "claim": "Many recent iPhones steady the main camera by moving the sensor instead of the lens.",
+   "quote": "It stabilizes the sensor instead of the lens so shots are more steady",
+   "source": "Apple introduces iPhone 13 and iPhone 13 mini, Apple Newsroom, https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Main camera only; began with iPhone 12 Pro Max, and is listed for iPhone 14 Pro, 15, 17 and 18 Pro main cameras. Older iPhones, and some other lenses, move the lens. Not all iPhones.",
+   "verification": "primary",
+   "second_source": {
+    "title": "A Microscopic Journey: iPhone 15 Unveiled, iFixit",
+    "url": "https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+    "quote": "When you move the sensor, it’s called sensor-shift stabilization, and that’s what the iPhone 15 uses to stabilize the main and telephoto cameras."
+   },
+   "approved": true
+  },
+  {
+   "id": "F09",
+   "claim": "Four electromagnets nudge a recent iPhone's sensor to keep the picture still.",
+   "quote": "The camera uses four electromagnets to shift the camera sensor so that the image stays in place.",
+   "source": "A Microscopic Journey: iPhone 15 Unveiled, iFixit, https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 15 main camera, iFixit's teardown. It shifts in two axes and corrects only minor shakes.",
+   "verification": "primary",
+   "second_source": {
+    "title": "iFixit Shares iPhone 12 Pro Max Teardown, MacRumors (a report of iFixit's X-ray)",
+    "url": "https://www.macrumors.com/2020/11/22/ifixit-iphone-12-pro-max-teardown/",
+    "quote": "The four magnets surrounding it also underline the presence of Apple's brand-new sensor-shift image stabilization system"
+   },
+   "approved": true
+  },
+  {
+   "id": "F10",
+   "claim": "A phone lens only has to move a fraction of a millimetre to focus.",
+   "quote": "the image distance is pretty much equal to the lens’s focal length",
+   "source": "University Physics Volume 3, 2.6 The Camera, OpenStax (worked example), https://openstax.org/books/university-physics-volume-3/pages/2-6-the-camera",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Worked out from the quote, not stated in it. A calculation, not a measured iPhone travel; no published iPhone figure was found. The page's example gives an image distance of 5.05 mm for a 5 mm lens at 50 cm, so 0.05 mm of shift. Same sum with iFixit's 6.8 mm focal length (iPhone 18 Pro) and an object at 24 cm: about 0.2 mm. The page itself wrongly says phone lenses cannot move (see M06). Never voice a number as Apple's.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Inside the Tiny Unfixable Eye: iPhone 18 Pro and Pro Max Teardown, iFixit (focal length used in the sum)",
+    "url": "https://www.ifixit.com/News/119329/inside-the-tiny-unfixable-eye-iphone-18-pro-and-pro-max-teardown",
+    "quote": "the lens has a focal length of just 6.8 mm"
+   },
+   "approved": false
+  },
+  {
+   "id": "F11",
+   "claim": "The picture lands on the sensor upside down.",
+   "quote": "When the object is farther than the focal length from the lens, the image distance is positive, so the image is real, on the opposite side of the lens from the object, and inverted",
+   "source": "University Physics Volume 3, 2.4 Thin Lenses, OpenStax, https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "All cameras with a lens, every iPhone included, by optics; no Apple page says it of the iPhone sensor directly. Left and right are swapped too. The phone shows the picture the right way up; where in the pipeline the turn is made was not found.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Capturing Depth in iPhone Photography, Apple WWDC 2017 session 507 (about a pinhole camera model)",
+    "url": "https://developer.apple.com/videos/play/wwdc2017/507/",
+    "quote": "a single small aperture that permits light to enter in and project itself as an inverted image on the other side of the image plane, or a sensor"
+   },
+   "approved": true
+  },
+  {
+   "id": "F12",
+   "claim": "A pixel on its own cannot see color. It only counts light.",
+   "quote": "CMOS and CCD integrated circuits are inherently monochromatic (black and white) devices, responding only to the total number of electrons accumulated in the photodiodes, not to the color of light",
+   "source": "Introduction to CMOS Image Sensors, Molecular Expressions, Florida State University, https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Digital camera sensors in general (silicon), iPhones included.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Understanding ProRAW, Lux (makers of the Halide iPhone camera app)",
+    "url": "https://lux.camera/understanding-proraw/",
+    "quote": "digital sensors are totally colorblind"
+   },
+   "approved": true
+  },
+  {
+   "id": "F13",
+   "claim": "Tiny color filters sit over the pixels, and each one lets through only red, green or blue.",
+   "quote": "as light passes through from the top, it only allows one color component through, either red, green or blue, in a Bayer pattern",
+   "source": "Advances in iOS Photography, Apple WWDC 2016 session 501, https://developer.apple.com/videos/play/wwdc2016/501/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Apple describing the CMOS sensors behind iPhone RAW photos; true of nearly all digital cameras.",
+   "verification": "primary",
+   "second_source": {
+    "title": "The Nobel Prize in Physics 2009, Popular information",
+    "url": "https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+    "quote": "One kind of filter that contains one of the base colors red, green or blue, is placed over every cell in the image sensor."
+   },
+   "approved": true
+  },
+  {
+   "id": "F14",
+   "claim": "There are twice as many green filters as red or blue ones, because our eyes are most sensitive to green.",
+   "quote": "Owing to the sensitivity of the human eye, the number of green pixels needs to be twice that of the blue or red pixels.",
+   "source": "The Nobel Prize in Physics 2009, Popular information, https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Bayer-type sensors in general. Twice red, and twice blue; green equals red plus blue together.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Advances in iOS Photography, Apple WWDC 2016 session 501",
+    "url": "https://developer.apple.com/videos/play/wwdc2016/501/",
+    "quote": "Green is twice as prevalent in this little checkerboard here because our eyes are twice as sensitive to green light as they are to the other colors."
+   },
+   "approved": true
+  },
+  {
+   "id": "F15",
+   "claim": "For most photos, a 48MP iPhone sensor joins every four pixels into one large quad pixel.",
+   "quote": "For most photos, the quad-pixel sensor combines every four pixels into one large quad pixel equivalent to 2.44 µm",
+   "source": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max, Apple Newsroom, https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 14 Pro. 48MP 'quad-pixel' sensors also in iPhone 15 and 16 Pro main cameras; on later models the default photo is 24MP, so 'for most photos' is safest for 14 Pro.",
+   "verification": "primary",
+   "second_source": {
+    "title": "A Microscopic Journey: iPhone 15 Unveiled, iFixit",
+    "url": "https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+    "quote": "By reading the water level of one consolidated bucket instead of four individual buckets, you reduce the effective number of buckets from 48 million to 12 million."
+   },
+   "approved": true
+  },
+  {
+   "id": "F16",
+   "claim": "On a quad sensor, four neighboring pixels share the same color of filter.",
+   "quote": "The Quad Bayer structure means four adjacent pixels are clustered with the same-color filters.",
+   "source": "Quad Bayer Coding, Sony Semiconductor Solutions, https://www.sony-semicon.com/en/technology/mobile/quad-bayer-coding.html",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Sony describing its own technology for phones in general. That the iPhone's 'quad-pixel' sensor is a Quad Bayer sensor is from Lux's review, not Apple's words. So a 48MP iPhone filter drawing should show 2x2 blocks of one color, not a single-pixel checkerboard.",
+   "verification": "primary",
+   "second_source": {
+    "title": "iPhone 14 Pro camera review, Lux",
+    "url": "https://www.lux.camera/iphone-14-pro-camera-review-a-small-step-a-huge-leap/",
+    "quote": "a Quad Bayer sensor can quickly combine these four ‘super subpixels’ of single color into one, creating a regular 12 megapixel image"
+   },
+   "approved": true
+  },
+  {
+   "id": "F17",
+   "claim": "Each pixel in a recent iPhone's main camera has a tiny lens and a color filter on top.",
+   "quote": "Each photosite has a microlens with a color filter. Underneath that, there’s a light-sensitive photodiode surrounded by supporting circuitry that reads the photodiode.",
+   "source": "A Microscopic Journey: iPhone 15 Unveiled, iFixit, https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 15 main camera. Most digital sensors have microlenses, but some phone sensors share one microlens over several pixels, so 'one lens per pixel' is not certain for every iPhone.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Introduction to CMOS Image Sensors, Florida State University",
+    "url": "https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+    "quote": "a small portion of the microlens array (also termed lenslets ) deposited by photolithography onto the surface of the Bayer filters and aligned so that each lens overlies an individual filter"
+   },
+   "approved": true
+  },
+  {
+   "id": "F18",
+   "claim": "When light hits the silicon, it knocks electrons loose, and each pixel collects them in a tiny well.",
+   "quote": "The effect occurs when light hits the silicon plate and knocks out electrons in the photocells. The liberated electrons are gathered in the cells which become small wells for them.",
+   "source": "The Nobel Prize in Physics 2009, Popular information, https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "All digital cameras; the page describes a CCD and says CMOS (what iPhones use) works by the same photoeffect. The electrons are freed inside the silicon, not thrown out of it.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Introduction to CMOS Image Sensors, Florida State University",
+    "url": "https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+    "quote": "Electrons are collected in a potential well until the integration (illumination) period is finished"
+   },
+   "approved": true
+  },
+  {
+   "id": "F19",
+   "claim": "More light means more electrons in the well.",
+   "quote": "The larger the amount of light, the larger the number of electrons that fill these wells.",
+   "source": "The Nobel Prize in Physics 2009, Popular information, https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "All digital cameras, until the well is full.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Introduction to CMOS Image Sensors, Florida State University",
+    "url": "https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+    "quote": "a variable number of electrons are released in proportion to the photon flux density incident on the surface"
+   },
+   "approved": true
+  },
+  {
+   "id": "F20",
+   "claim": "The sensor measures how full each well is and turns it into a number.",
+   "quote": "The measured voltage or charge (after conversion to a voltage) is then passed through an analog-to-digital converter, which forms a digital electronic representation",
+   "source": "Introduction to CMOS Image Sensors, Molecular Expressions, Florida State University, https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Digital cameras in general. The charge is measured as a voltage; electrons are not counted one by one.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Understanding ProRAW, Lux",
+    "url": "https://lux.camera/understanding-proraw/",
+    "quote": "Your digital sensor absorbs light and turns it into numbers. The more light it sees, the higher the number."
+   },
+   "approved": true
+  },
+  {
+   "id": "F21",
+   "claim": "Some iPhone main cameras have 48 million pixels.",
+   "quote": "The iPhone 15’s main camera sensor has 48 million of these photosites",
+   "source": "A Microscopic Journey: iPhone 15 Unveiled, iFixit, https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Main camera of iPhone 14 Pro and later models Apple lists at 48MP (15, 16, 17, 18 Pro). Many earlier iPhones have 12MP main cameras.",
+   "verification": "primary",
+   "second_source": {
+    "title": "iPhone 18 Pro Technical Specifications, Apple",
+    "url": "https://www.apple.com/iphone-18-pro/specs/",
+    "quote": "48MP Fusion Main with variable aperture"
+   },
+   "approved": true
+  },
+  {
+   "id": "F22",
+   "claim": "Each pixel in a Pro iPhone's main camera is 1.22 micrometers wide.",
+   "quote": "2.44 µm quad-pixel (1.22 µm individual)",
+   "source": "iPhone 18 Pro, Apple, https://www.apple.com/iphone-18-pro/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 18 Pro main camera; the same pitch as iPhone 14 Pro (TechInsights). iPhone 15 (non-Pro) pixels are smaller: 2.0 µm per quad pixel per iFixit, so about 1 µm each. 1.22 µm is a little over a thousandth of a millimetre.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Apple iPhone 14 Pro and Pro Max Cameras, TechInsights",
+    "url": "https://www.techinsights.com/blog/apple-iphone-14-image-sensor-preliminary-analysis",
+    "quote": "this sensor’s absolute pixel pitch is 1.22 µm at a resolution of 48MP or 2.44 µm at 12MP"
+   },
+   "approved": true
+  },
+  {
+   "id": "F23",
+   "claim": "A Pro iPhone's light sensor is a little less than half an inch from corner to corner.",
+   "quote": "The iPhone light sensor is tiny, a little less than a half inch diagonal",
+   "source": "Inside the Tiny Unfixable Eye: iPhone 18 Pro and Pro Max Teardown, iFixit, https://www.ifixit.com/News/119329/inside-the-tiny-unfixable-eye-iphone-18-pro-and-pro-max-teardown",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "iPhone 18 Pro main camera; Apple gives no sensor size. Cross-check by arithmetic: 8064 x 6048 pixels (the usual 48MP photo size, not sourced here) x 1.22 µm = about 9.8 x 7.4 mm, 12.3 mm or 0.48 inch diagonal. The '1/1.28-inch' label in the press is a type name, not a real measurement.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F24",
+   "claim": "Each pixel sees only one color, so the camera works out the two missing colors by looking at the pixels next door.",
+   "quote": "We figure out the real colors by going over every pixel, looking at its neighbors, and guessing its two missing colors. This crucial step is known as “ demosaicing ,”",
+   "source": "Understanding ProRAW, Lux (makers of the Halide iPhone camera app), https://lux.camera/understanding-proraw/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Digital cameras in general, iPhones included; Apple also says its RAW data is 'demosaiced'. Apple does not publish its own method.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Introduction to CMOS Image Sensors, Florida State University",
+    "url": "https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+    "quote": "Interpolation algorithms produce an estimate of the green pixel's red and blue values by examining the chromaticity and luminosity values of the neighboring red and blue pixels."
+   },
+   "approved": true
+  },
+  {
+   "id": "F25",
+   "claim": "One press can take several pictures, which the iPhone blends into one.",
+   "quote": "The iPhone camera takes several photos in rapid succession at different exposures and blends them together to bring more highlight and shadow detail to your photos.",
+   "source": "Adjust HDR camera settings on iPhone, Apple iPhone User Guide, https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "HDR photos; by default the iPhone uses HDR 'when it's most effective', so say 'often' or 'can', not 'always'. Apple gives no fixed number of frames.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Capture and process ProRAW images, Apple WWDC 2021 session 10160 (same company)",
+    "url": "https://developer.apple.com/videos/play/wwdc2021/10160/",
+    "quote": "it is made by fusing multiple capture frames using Smart HDR, Deep Fusion, or Night mode"
+   },
+   "approved": true
+  },
+  {
+   "id": "F26",
+   "claim": "The iPhone can use pictures it caught just before you pressed the button.",
+   "quote": "With Zero Shutter Lag enabled, the camera pipeline keeps a rolling ring buffer of frames from the past. Now, frame five is what you see in the viewfinder, you tap to capture, and the camera pipeline does a little bit of time travel, grabs frames from the ring buffer, and fuses them together and you get the photo you wanted.",
+   "source": "Create a more responsive camera experience, Apple WWDC 2023 session 10105, https://developer.apple.com/videos/play/wwdc2023/10105/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Recent iPhones; Apple speaking of camera apps on iOS 17 and later. Not used for flash or manual exposure. Frames wait in short-term memory; they are not saved photos.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Apple debuts iPhone 16 Pro and iPhone 16 Pro Max, Apple Newsroom (same company)",
+    "url": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+    "quote": "The quad-pixel sensor can read data 2x faster, enabling zero shutter lag for 48MP ProRAW or HEIF photos."
+   },
+   "approved": true
+  },
+  {
+   "id": "F27",
+   "claim": "Apple says its Pro iPhone does up to 4 trillion operations per photo.",
+   "quote": "The CPU, GPU, Neural Engine, and image signal processor seamlessly work together to support the new camera hardware and perform up to 4 trillion operations per photo.",
+   "source": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max, Apple Newsroom, https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+   "source_type": "company-authored",
+   "org": "Apple",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Apple's own figure, no outside check; name Apple aloud. iPhone 14 Pro (A16 chip) only; 'up to'.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F28",
+   "claim": "At 30 frames per second, each frame lasts 33 milliseconds.",
+   "quote": "At 30 frames per second, each frame is in the viewfinder for 33 milliseconds.",
+   "source": "Create a more responsive camera experience, Apple WWDC 2023 session 10105, https://developer.apple.com/videos/play/wwdc2023/10105/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Viewfinder frames in Apple's example, not the exposure time of a photo.",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F29",
+   "claim": "An iPhone camera has no physical shutter.",
+   "quote": "we refer to shutter speed as exposure duration in the API set since our cameras don’t have a physical shutter",
+   "source": "Camera Capture: Manual Controls, Apple WWDC 2014 session 508 (transcript at ASCIIwwdc), https://asciiwwdc.com/2014/sessions/508",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Apple engineer in 2014, from a third-party transcript; no newer Apple statement found. Nothing in the newer teardowns read shows a shutter. The iPhone 18 Pro does have six moving aperture blades, which change how much light comes in; they are not described as a shutter. So avoid 'nothing opens or closes' for that model.",
+   "verification": "primary",
+   "second_source": {
+    "title": "US8994837B2, image processing patent (phone-type devices in general)",
+    "url": "https://patents.google.com/patent/US8994837B2/en",
+    "quote": "electronic shutters may do so by activating and subsequently deactivating the respective sensor elements"
+   },
+   "approved": true
+  },
+  {
+   "id": "F30",
+   "claim": "The click is just a sound the phone plays, and you can turn it down or off.",
+   "quote": "You can adjust the sound of the camera shutter, or mute it by turning on Silent mode.",
+   "source": "Adjust the shutter volume on your iPhone camera, Apple iPhone User Guide, https://support.apple.com/en-in/guide/iphone/iph6cfaf98b6/ios",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "All current iPhones, but 'In some countries and regions, you can’t mute the shutter sound'. 'Played by the phone' follows from being mutable plus F31; Apple does not spell it out.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Apple's Camera Shutter Sound Was Recorded From a Canon AE-1, Fstoppers",
+    "url": "https://fstoppers.com/audio/apples-camera-shutter-sound-was-recorded-canon-ae-1-235816",
+    "quote": "It was recorded from a Canon AE-1 and then slowed down to create the custom sound we know today."
+   },
+   "approved": true
+  },
+  {
+   "id": "F31",
+   "claim": "The iPhone's click is a recording of an old film camera, a Canon AE-1.",
+   "quote": "It was recorded from a Canon AE-1 and then slowed down to create the custom sound we know today.",
+   "source": "Apple's Camera Shutter Sound Was Recorded From a Canon AE-1, Fstoppers (reporting Jim Reekes's CNBC interview), https://fstoppers.com/audio/apples-camera-shutter-sound-was-recorded-canon-ae-1-235816",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "From the Apple sound designer's own account, seen in reports only; not confirmed by Apple, and not checked for the newest iOS.",
+   "verification": "secondary",
+   "second_source": {
+    "title": "Your iPhone SOUNDS like a real camera, Digital Camera World (same origin story)",
+    "url": "https://digitalcameraworld.com/news/your-iphone-sounds-like-a-real-camera-because-that-is-the-sound-of-a-canon-ae-1",
+    "quote": "every time you take a photo on an iPhone, what you are actually hearing is Jim Reekes' vintage Canon AE-1"
+   },
+   "approved": false
+  },
+  {
+   "id": "F32",
+   "claim": "With no lens, light from everywhere lands on every pixel, so there is no picture.",
+   "quote": "Since each pixel gets all the rays from all parts of the tree, the final image will just be a single color.",
+   "source": "Cameras, Explained, UC San Diego, https://lau.ucsd.edu/camera-interact/",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "All cameras. The result is one even wash of light, not a blurry but recognisable scene.",
+   "verification": "primary",
+   "second_source": {
+    "title": "PhlatCam: Designed Phase-Mask Based Thin Lensless Camera (PMC7439257)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439257/",
+    "quote": "Without the lens, a bare sensor captures the average light intensity of the entire scene."
+   },
+   "approved": true
+  },
+  {
+   "id": "F33",
+   "claim": "With no color filters, the picture would be black and white.",
+   "quote": "The CCD renders an image in black and white, so various filters have to be used in order to obtain the colors of light.",
+   "source": "The Nobel Prize in Physics 2009, Popular information, https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Digital sensors in general; the page describes a CCD, and FSU says the same of CMOS.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Introduction to CMOS Image Sensors, Florida State University",
+    "url": "https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+    "quote": "CMOS and CCD integrated circuits are inherently monochromatic (black and white) devices"
+   },
+   "approved": true
+  },
+  {
+   "id": "F34",
+   "claim": "A clear sapphire cover protects the iPhone's camera lens.",
+   "quote": "Sapphire crystal lens cover",
+   "source": "iPhone 18 Pro Technical Specifications, Apple, https://www.apple.com/iphone-18-pro/specs/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Seen on Apple's pages for iPhone 5, 12, 14 Pro, 15, 16 Pro, 17, 17 Pro and 18 Pro. 'Protects' is our word; Apple's 2012 text says 'thinner and more durable than standard glass'.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Apple Introduces iPhone 5, Apple Newsroom (same company)",
+    "url": "https://www.apple.com/newsroom/2012/09/12Apple-Introduces-iPhone-5/",
+    "quote": "features a sapphire crystal lens cover that is thinner and more durable than standard glass"
+   },
+   "approved": true
+  },
+  {
+   "id": "F35",
+   "claim": "Between the lens and the sensor sits a filter that blocks infrared light, which our eyes cannot see.",
+   "quote": "an infrared (IR) cut filter disposed between the lens and the image sensor",
+   "source": "US10527764B2, Infrared cut filter, camera module having the filter, and electronic device having the module, https://patents.google.com/patent/US10527764B2/en",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "Phone cameras in general, from a patent that is not Apple's. Apple confirmed an IR filter in iPhone 4S but not its place; no teardown of a recent iPhone was found that shows it.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Removing the IR filter, Hackaday.io (a Google Pixel 3a camera taken apart)",
+    "url": "https://hackaday.io/project/185259/log/207192-removing-the-ir-filter",
+    "quote": "the IR filter, which is glued into a square frame just above the sensor"
+   },
+   "approved": true
+  },
+  {
+   "id": "F36",
+   "claim": "Inside the sensor, light meets the tiny lenses first, then the color filters, then the light-catching part.",
+   "quote": "Beneath the Bayer filter and microlens arrays are the photodiodes themselves",
+   "source": "Introduction to CMOS Image Sensors, Molecular Expressions, Florida State University, https://micro.magnet.fsu.edu/primer/digitalimaging/cmosimagesensors.html",
+   "source_type": "academic",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "Sensors in general; iFixit gives the same order for iPhone 15 (F17). Full order outside to inside, pieced together from F34, F01, F35, F36: sapphire cover, lens stack in its barrel (focus coil and magnets around it, not in the light path), infrared filter, microlenses, color filters, photodiodes, then circuits. No single source gives the whole iPhone order. Putting wiring under the photodiodes (back-illuminated, stacked) is usual for modern phone sensors but was not sourced here.",
+   "verification": "primary",
+   "second_source": {
+    "title": "A Microscopic Journey: iPhone 15 Unveiled, iFixit",
+    "url": "https://www.ifixit.com/News/84145/a-microscopic-journey-iphone-15-unveiled",
+    "quote": "Each photosite has a microlens with a color filter. Underneath that, there’s a light-sensitive photodiode"
+   },
+   "approved": true
+  },
+  {
+   "id": "F37",
+   "claim": "One recent iPhone has six tiny blades that open and close to let in more or less light.",
+   "quote": "The new 48MP Fusion Main camera uses six laser-cut blades controlled by a new rotor mechanism to smoothly transition between different apertures.",
+   "source": "Apple debuts iPhone 18 Pro and iPhone 18 Pro Max, Apple Newsroom, https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "iPhone 18 Pro and 18 Pro Max main camera only; a first for iPhone. On the other iPhones the opening is fixed.",
+   "verification": "primary",
+   "second_source": {
+    "title": "Inside the Tiny Unfixable Eye: iPhone 18 Pro and Pro Max Teardown, iFixit",
+    "url": "https://www.ifixit.com/News/119329/inside-the-tiny-unfixable-eye-iphone-18-pro-and-pro-max-teardown",
+    "quote": "The mechanism packs six tiny overlapping “polymer composite” leaf-like blades into the same main camera footprint as last year, everything cooperating to let more or less light into the lens."
+   },
+   "approved": true
+  },
+  {
+   "id": "F38",
+   "claim": "The spec page that lists the seven-element main lens is the iPhone 14 Pro page.",
+   "quote": "iPhone 14 Pro - Technical Specifications",
+   "source": "iPhone 14 Pro Tech Specs, Apple Support, https://support.apple.com/en-us/111849",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "names the model for F01 and F21; the 14 Pro main camera is 48MP (same page: \"48MP Main\")",
+   "verification": "primary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "The click is the camera's shutter closing.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "false for iPhones: no physical shutter and a mutable sound (F29, F30)"
+  },
+  {
+   "belief": "One press takes one picture.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "often false: several frames are blended (F25), some from before the press (F26)"
+  },
+  {
+   "belief": "Each pixel sees full color.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "false (F12, F13, F24)"
+  },
+  {
+   "belief": "The picture lands on the sensor the right way up.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "false (F11)"
+  },
+  {
+   "belief": "More megapixels always means a better photo.",
+   "where_seen": "common assumption; iFixit's iPhone 15 article argues against it",
+   "verdict": "false as a rule: iFixit says the bigger the photosite, the more photons it collects, and two 48MP iPhones differ in low light"
+  },
+  {
+   "belief": "A phone's lens cannot move; it is fixed in place.",
+   "where_seen": "OpenStax University Physics Volume 3, section 2.6: 'In a cell phone, the lens and the CCD cannot move relative to each other.'",
+   "verdict": "false for iPhone main cameras: Apple says the lens is physically moved (F05)"
+  },
+  {
+   "belief": "The camera lens is the clear circle you touch on the back.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "false: that is a sapphire cover over the lens (F34)"
+  },
+  {
+   "belief": "Taking the lens off would give a blurry photo.",
+   "where_seen": "common assumption; no specific source",
+   "verdict": "misleading: there would be no recognisable picture, only an even wash of light (F32)"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Newest iPhones have seven (or eight) lens elements in the main camera",
+   "reason": "Apple's spec pages stop giving a main-camera count after iPhone 14 Pro; no source found for 16 to 18"
+  },
+  {
+   "item": "A measured focus travel for an iPhone lens, such as 0.25 mm or 0.4 mm",
+   "reason": "only search snippets about other phones' actuators (a white paper and a paywalled journal page); neither could be opened"
+  },
+  {
+   "item": "Deep Fusion always merges nine images",
+   "reason": "2019 press reports of Apple's keynote for iPhone 11, and they disagree on the split; not found in Apple's newsroom text"
+  },
+  {
+   "item": "Sensor shift moves the sensor thousands of times a second",
+   "reason": "seen only in a MacRumors report; Apple's original wording not found"
+  },
+  {
+   "item": "The main sensor measures 1/1.28 inch",
+   "reason": "press only, and an optical-format name rather than a measurement; use F23"
+  },
+  {
+   "item": "The iPhone sensor's wiring is under the photodiodes / a stacked Sony chip",
+   "reason": "likely, but no source opened that states it for an iPhone main camera; TechInsights' detail is paywalled"
+  },
+  {
+   "item": "The iPhone exposes the sensor row by row (rolling shutter)",
+   "reason": "general patents describe it for phones; no Apple or teardown source found for iPhone"
+  },
+  {
+   "item": "Magnets or motorbikes ruin iPhone cameras",
+   "reason": "off the chain; Apple only warns that they might interfere with or degrade the stabilisation and focus systems"
+  }
+ ]
+}

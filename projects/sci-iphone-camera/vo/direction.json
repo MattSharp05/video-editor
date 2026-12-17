@@ -1,0 +1,251 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "Your iPhone takes color photos. But its camera chip can't see color!",
+   "stress": [
+    "can't see color"
+   ],
+   "direction": "Bright and proud on 'color photos'. Take a tiny breath, then lean in on 'can't see color', as if you just found out.",
+   "speed": 1.029,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 168,
+   "seconds": 4.29,
+   "start": 0.0,
+   "heard": "Your iPhone takes color photos, but its camera chip can't see color.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Behind the clear cover are lenses, a motor, and a chip.",
+   "stress": [
+    "lenses",
+    "motor",
+    "chip"
+   ],
+   "direction": "Curious, like lifting a lid. Give each part its own small step.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 165,
+   "seconds": 3.99,
+   "start": 4.44,
+   "heard": "Behind the clear cover are lenses, a motor and a chip.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "In an iPhone fourteen Pro, seven lenses bend light from this little duck.",
+   "stress": [
+    "bend light"
+   ],
+   "direction": "Warm and steady. Slow down on 'bend', as if drawing the curve with a finger.",
+   "speed": 0.996,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 164,
+   "seconds": 4.75,
+   "start": 8.58,
+   "heard": "In an iPhone 14 Pro, seven lenses bend light from this little duck.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The light lands on the chip as a tiny picture. It's upside down!",
+   "stress": [
+    "upside down"
+   ],
+   "direction": "Build a little, then grin on 'upside down'.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 170,
+   "seconds": 4.6,
+   "start": 13.48,
+   "heard": "The light lands on the chip as a tiny picture. It's upside down.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "rest",
+   "text": "If the picture is blurry, the motor moves the lenses.",
+   "stress": [
+    "blurry",
+    "moves"
+   ],
+   "direction": "A small problem, said plainly. Let 'moves' point ahead.",
+   "speed": 0.851,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 166,
+   "seconds": 3.61,
+   "start": 18.23,
+   "heard": "If the picture is blurry, the motor moves the lenses.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A coil gets power and pushes on magnets, so the lens stack moves. Now the duck is sharp.",
+   "stress": [
+    "pushes",
+    "sharp"
+   ],
+   "direction": "Quick and neat, like a machine starting. Press on 'pushes', then land clean and pleased on 'sharp'.",
+   "speed": 0.852,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 167,
+   "seconds": 6.47,
+   "start": 21.99,
+   "heard": "A coil gets power and pushes on magnets so the lens stack moves. Now the duck is sharp.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "This chip has forty-eight million tiny buckets.",
+   "stress": [
+    "forty-eight million"
+   ],
+   "direction": "Wide eyes. Say the number slowly, as if you can't quite believe it.",
+   "speed": 1.038,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 161,
+   "seconds": 2.6,
+   "start": 28.615,
+   "heard": "This chip has 48 million tiny buckets.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Light knocks bits of electricity loose. Each bucket catches them.",
+   "stress": [
+    "loose",
+    "catch"
+   ],
+   "direction": "Playful, like marbles dropping into cups.",
+   "speed": 1.109,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 164,
+   "seconds": 3.67,
+   "start": 31.37,
+   "heard": "Light knocks bits of electricity loose, each bucket catches them.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color.",
+   "stress": [
+    "bigger number",
+    "no color"
+   ],
+   "direction": "Brisk on 'bigger number'. Then slow and a little let down on 'no color'.",
+   "speed": 0.876,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 168,
+   "seconds": 6.79,
+   "start": 35.185,
+   "heard": "The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "So each bucket gets a tiny red, green, or blue window.",
+   "stress": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "direction": "Cheer up again. Tap each color like a piano key.",
+   "speed": 0.857,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 169,
+   "seconds": 3.92,
+   "start": 42.12,
+   "heard": "So each bucket gets a tiny red, green or blue window.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A red window lets only red light in. That bucket's number means red.",
+   "stress": [
+    "only red",
+    "means red"
+   ],
+   "direction": "Simple and clear, like showing one card, then a small nod on 'means red'.",
+   "speed": 0.883,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 46.185,
+   "heard": "A red window lets only red light in. That bucket's number means red.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The phone guesses that bucket's green and blue from nearby buckets.",
+   "stress": [
+    "guesses",
+    "nearby"
+   ],
+   "direction": "Like solving a puzzle: steady, then pleased on 'nearby buckets'.",
+   "speed": 0.878,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 159,
+   "seconds": 4.14,
+   "start": 51.055,
+   "heard": "The phone guesses that buckets green and blue from nearby buckets.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So the chip only measures light. The windows tell your phone the colors.",
+   "stress": [
+    "only measures light",
+    "the colors"
+   ],
+   "direction": "Wait a beat. Go slow and sure, then smile and settle on 'the colors'.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.2,
+   "pauseAfterS": 0.18,
+   "wpm": 152,
+   "seconds": 5.14,
+   "start": 55.54,
+   "heard": "So the chip only measures light, the windows tell your phone the colors.",
+   "wordsOk": true
+  }
+ ]
+}

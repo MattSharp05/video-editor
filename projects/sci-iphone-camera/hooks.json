@@ -1,0 +1,151 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "Your iPhone takes color photos. But its camera chip can't see color!",
+   "card": "COLOR PHOTO. COLOR-BLIND CHIP.",
+   "facts": [
+    "A pixel on its own cannot see color. It only counts light. (F12)",
+    "Tiny color filters sit over the pixels, and each one lets through only red, green or blue. (F13)"
+   ],
+   "promise": "So the chip only measures light. The windows tell your phone the colors.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "counter-intuitive",
+   "spoken": "Inside your iPhone's camera, every picture lands upside down.",
+   "card": "IT LANDS UPSIDE DOWN",
+   "facts": [
+    "The picture lands on the sensor upside down. (F11)"
+   ],
+   "promise": "The light lands on the chip as a tiny picture. It's upside down!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "gap-question",
+   "spoken": "Why does your iPhone's camera need millions of tiny colored windows?",
+   "card": "WHY SO MANY WINDOWS?",
+   "facts": [
+    "A pixel on its own cannot see color. It only counts light. (F12)",
+    "Tiny color filters sit over the pixels, and each one lets through only red, green or blue. (F13)"
+   ],
+   "promise": "So each bucket gets a tiny red, green, or blue window.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "visual-contradiction",
+   "frame0": "A phone stands on sunny grass, its screen showing a bright yellow duck; a finger is already coming down on the white button.",
+   "moves": "The finger taps on \"photos\"; on \"chip\" the view whips through the phone to a bare chip where the same duck glows in plain gray.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "extreme-close-up",
+   "frame0": "The phone's big glossy lens fills the frame, with the yellow duck mirrored in the glass and turning.",
+   "moves": "The camera falls into the glass, past the lenses.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "familiar-seen-differently",
+   "frame0": "The camera hangs open in layers in front of the duck: cover, lenses, coil, magnets, chip, all drifting apart.",
+   "moves": "The layers keep opening and a ray of light runs through them.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Color on 'photos', gray on 'chip': the picture makes the same contradiction as the words.",
+   "risk": "Two places in three seconds; the whip must land clean."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Dives to where the chip is.",
+   "risk": "Nothing shows that the chip has no color."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "The chip can be seen.",
+   "risk": "Reads as a parts list, not a contradiction."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The duck on the chip could be shown upside down.",
+   "risk": "The gray duck says something the words don't."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The lens is where the flip happens.",
+   "risk": "The mirrored duck in the glass is the right way up."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The light can be followed to an upside-down duck.",
+   "risk": "Gives the whole answer away in three seconds."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The gray duck hints that color is missing.",
+   "risk": "No windows in sight while the words name them."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "A close look invites the question.",
+   "risk": "Windows are far too small to see here."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The chip with its windows is in view.",
+   "risk": "The windows are tiny among big parts."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The duck goes from color to gray as the words go from 'color photos' to 'can't see color', and the gap stays open until the last line.",
+  "judge": "fresh agent, 2026-12-18",
+  "scores": {
+   "H1": 10,
+   "H2": 9,
+   "H3": 9
+  }
+ }
+}

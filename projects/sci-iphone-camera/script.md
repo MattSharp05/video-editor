@@ -1,0 +1,19 @@
+# How an iPhone camera catches a picture
+
+Voice: Kokoro am_michael. Pauses are before / after the line.
+
+| # | Spoken | Tone, speed | Stress | Pauses | Acting note | Picture |
+|---|---|---|---|---|---|---|
+| 1 | Your iPhone takes color photos. But its camera chip can't see color! | hook, 165 wpm | can't see color | 0.0 / 0.11 s | Bright and proud on 'color photos'. Take a tiny breath, then lean in on 'can't see color', as if you just found out. | A finger taps the button; the screen shows a bright duck. Whip inside: the same duck, gray and upside down, glowing on a bare chip. |
+| 2 | Behind the clear cover are lenses, a motor, and a chip. | explain, 160 wpm | lenses, motor, chip | 0.0 / 0.14 s | Curious, like lifting a lid. Give each part its own small step. | SHOWPIECE: the camera opens in the air, layer by layer, each part lighting on its word. |
+| 3 | In an iPhone fourteen Pro, seven lenses bend light from this little duck. | explain, 160 wpm | bend light | 0.0 / 0.14 s | Warm and steady. Slow down on 'bend', as if drawing the curve with a finger. | SHOWPIECE: cutaway lens stack; rays from the duck bend through seven clear lenses. |
+| 4 | The light lands on the chip as a tiny picture. It's upside down! | explain, 160 wpm | upside down | 0.0 / 0.14 s | Build a little, then grin on 'upside down'. | The rays cross and paint a small upside-down duck on the chip. |
+| 5 | If the picture is blurry, the motor moves the lenses. | explain, 160 wpm | blurry, moves | 0.0 / 0.14 s | A small problem, said plainly. Let 'moves' point ahead. | Close on the blurred duck; the lens barrel twitches. |
+| 6 | A coil gets power and pushes on magnets, so the lens stack moves. Now the duck is sharp. | explain, 160 wpm | pushes, sharp | 0.0 / 0.14 s | Quick and neat, like a machine starting. Press on 'pushes', then land clean and pleased on 'sharp'. | SHOWPIECE: the coil glows between the magnets and the barrel rides up; the duck snaps sharp. |
+| 7 | This chip has forty-eight million tiny buckets. | explain, 160 wpm | forty-eight million | 0.0 / 0.14 s | Wide eyes. Say the number slowly, as if you can't quite believe it. | SHOWPIECE: a dive from the whole chip to a field of buckets that runs to the horizon. |
+| 8 | Light knocks bits of electricity loose. Each bucket catches them. | explain, 160 wpm | loose, catch | 0.0 / 0.14 s | Playful, like marbles dropping into cups. | Cutaway buckets: light hits, small glowing beads pop loose and pile up. |
+| 9 | The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color. | explain, 160 wpm | bigger number, no color | 0.0 / 0.14 s | Brisk on 'bigger number'. Then slow and a little let down on 'no color'. | Numbers rise out of the buckets; the duck appears as gray tiles. |
+| 10 | So each bucket gets a tiny red, green, or blue window. | explain, 160 wpm | red, green, blue | 0.0 / 0.14 s | Cheer up again. Tap each color like a piano key. | SHOWPIECE: colored glass tiles drop onto the buckets, in blocks of four. |
+| 11 | A red window lets only red light in. That bucket's number means red. | explain, 160 wpm | only red, means red | 0.0 / 0.14 s | Simple and clear, like showing one card, then a small nod on 'means red'. | Mixed beams hit a red window; only red gets through. |
+| 12 | The phone guesses that bucket's green and blue from nearby buckets. | explain, 160 wpm | guesses, nearby | 0.0 / 0.14 s | Like solving a puzzle: steady, then pleased on 'nearby buckets'. | A red spot borrows green and blue from its neighbors; the duck mosaic turns to full color. |
+| 13 | So the chip only measures light. The windows tell your phone the colors. | payoff, 135 wpm | only measures light, the colors | 0.2 / 0.18 s | Wait a beat. Go slow and sure, then smile and settle on 'the colors'. | Back out through the lenses to the phone on the grass: the duck photo, bright and the right way up, next to the real duck. |

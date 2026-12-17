@@ -1,0 +1,265 @@
+{
+ "target_s": 60,
+ "structure": "unexpected-fact-cause-implication",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "Your iPhone takes color photos. But its camera chip can't see color!",
+   "caption": "Your iPhone takes color photos. But its camera chip can't see color!",
+   "stress": [
+    "can't see color"
+   ],
+   "direction": "Bright and proud on 'color photos'. Take a tiny breath, then lean in on 'can't see color', as if you just found out.",
+   "ideas": 1,
+   "claims": [
+    "F12"
+   ],
+   "pic": "A finger taps the button; the screen shows a bright duck. Whip inside: the same duck, gray and upside down, glowing on a bare chip."
+  },
+  {
+   "id": "2",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Behind the clear cover are lenses, a motor, and a chip.",
+   "caption": "Behind the clear cover are lenses, a motor, and a chip.",
+   "stress": [
+    "lenses",
+    "motor",
+    "chip"
+   ],
+   "direction": "Curious, like lifting a lid. Give each part its own small step.",
+   "ideas": 1,
+   "claims": [
+    "F34",
+    "F36",
+    "F05"
+   ],
+   "pic": "SHOWPIECE: the camera opens in the air, layer by layer, each part lighting on its word."
+  },
+  {
+   "id": "3",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "In an iPhone fourteen Pro, seven lenses bend light from this little duck.",
+   "caption": "In an iPhone 14 Pro, seven lenses bend light from this little duck.",
+   "stress": [
+    "bend light"
+   ],
+   "direction": "Warm and steady. Slow down on 'bend', as if drawing the curve with a finger.",
+   "ideas": 2,
+   "claims": [
+    "F01",
+    "F38",
+    "F03"
+   ],
+   "link": "L1",
+   "pic": "SHOWPIECE: cutaway lens stack; rays from the duck bend through seven clear lenses."
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The light lands on the chip as a tiny picture. It's upside down!",
+   "caption": "The light lands on the chip as a tiny picture. It's upside down!",
+   "stress": [
+    "upside down"
+   ],
+   "direction": "Build a little, then grin on 'upside down'.",
+   "ideas": 1,
+   "claims": [
+    "F11"
+   ],
+   "link": "L1",
+   "pic": "The rays cross and paint a small upside-down duck on the chip."
+  },
+  {
+   "id": "5",
+   "role": "rest",
+   "tone": "explain",
+   "text": "If the picture is blurry, the motor moves the lenses.",
+   "caption": "If the picture is blurry, the motor moves the lenses.",
+   "stress": [
+    "blurry",
+    "moves"
+   ],
+   "direction": "A small problem, said plainly. Let 'moves' point ahead.",
+   "ideas": 1,
+   "claims": [
+    "F05"
+   ],
+   "pic": "Close on the blurred duck; the lens barrel twitches."
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A coil gets power and pushes on magnets, so the lens stack moves. Now the duck is sharp.",
+   "caption": "A coil gets power and pushes on magnets, so the lens stack moves. Now the duck is sharp.",
+   "stress": [
+    "pushes",
+    "sharp"
+   ],
+   "direction": "Quick and neat, like a machine starting. Press on 'pushes', then land clean and pleased on 'sharp'.",
+   "ideas": 2,
+   "claims": [
+    "F05",
+    "F06",
+    "F07"
+   ],
+   "link": "L2",
+   "pic": "SHOWPIECE: the coil glows between the magnets and the barrel rides up; the duck snaps sharp."
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "This chip has forty-eight million tiny buckets.",
+   "caption": "This chip has 48 million tiny buckets.",
+   "stress": [
+    "forty-eight million"
+   ],
+   "direction": "Wide eyes. Say the number slowly, as if you can't quite believe it.",
+   "ideas": 1,
+   "claims": [
+    "F21",
+    "F38"
+   ],
+   "link": "L3",
+   "pic": "SHOWPIECE: a dive from the whole chip to a field of buckets that runs to the horizon."
+  },
+  {
+   "id": "8",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Light knocks bits of electricity loose. Each bucket catches them.",
+   "caption": "Light knocks bits of electricity loose. Each bucket catches them.",
+   "stress": [
+    "loose",
+    "catch"
+   ],
+   "direction": "Playful, like marbles dropping into cups.",
+   "ideas": 2,
+   "claims": [
+    "F18"
+   ],
+   "link": "L3",
+   "pic": "Cutaway buckets: light hits, small glowing beads pop loose and pile up."
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color.",
+   "caption": "The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color.",
+   "stress": [
+    "bigger number",
+    "no color"
+   ],
+   "direction": "Brisk on 'bigger number'. Then slow and a little let down on 'no color'.",
+   "ideas": 2,
+   "claims": [
+    "F19",
+    "F20",
+    "F12"
+   ],
+   "link": "L3",
+   "pic": "Numbers rise out of the buckets; the duck appears as gray tiles."
+  },
+  {
+   "id": "10",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "So each bucket gets a tiny red, green, or blue window.",
+   "caption": "So each bucket gets a tiny red, green, or blue window.",
+   "stress": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "direction": "Cheer up again. Tap each color like a piano key.",
+   "ideas": 1,
+   "claims": [
+    "F13"
+   ],
+   "link": "L4",
+   "pic": "SHOWPIECE: colored glass tiles drop onto the buckets, in blocks of four."
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A red window lets only red light in. That bucket's number means red.",
+   "caption": "A red window lets only red light in. That bucket's number means red.",
+   "stress": [
+    "only red",
+    "means red"
+   ],
+   "direction": "Simple and clear, like showing one card, then a small nod on 'means red'.",
+   "ideas": 2,
+   "claims": [
+    "F13",
+    "F24"
+   ],
+   "link": "L4",
+   "pic": "Mixed beams hit a red window; only red gets through."
+  },
+  {
+   "id": "12",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The phone guesses that bucket's green and blue from nearby buckets.",
+   "caption": "The phone guesses that bucket's green and blue from nearby buckets.",
+   "stress": [
+    "guesses",
+    "nearby"
+   ],
+   "direction": "Like solving a puzzle: steady, then pleased on 'nearby buckets'.",
+   "ideas": 1,
+   "claims": [
+    "F24"
+   ],
+   "link": "L5",
+   "pic": "A red spot borrows green and blue from its neighbors; the duck mosaic turns to full color."
+  },
+  {
+   "id": "13",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So the chip only measures light. The windows tell your phone the colors.",
+   "caption": "So the chip only measures light. The windows tell your phone the colors.",
+   "stress": [
+    "only measures light",
+    "the colors"
+   ],
+   "direction": "Wait a beat. Go slow and sure, then smile and settle on 'the colors'.",
+   "ideas": 1,
+   "claims": [
+    "F12",
+    "F13",
+    "F24"
+   ],
+   "pic": "Back out through the lenses to the phone on the grass: the duck photo, bright and the right way up, next to the real duck."
+  }
+ ],
+ "pauseScale": 0.45,
+ "heardNumbers": {
+  "7": "seven",
+  "14": "fourteen",
+  "48": "fortyeight"
+ },
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "13"
+  },
+  {
+   "kind": "mid",
+   "opens": "5",
+   "closes": "6",
+   "question": "The small duck is blurry: how does it get sharp?"
+  }
+ ]
+}
