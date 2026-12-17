@@ -1059,7 +1059,7 @@ def s33(S):
 
     for i, (c, num) in enumerate(WORD):
         g = glyph(f"N{i}", num, 2.5, (0, 0, 0), k=2.8)
-        a, b = P[i] + Vector((0, .9, 1.4)), Vector((-3 + i * 1.2, 40, 10))
+        a, b = P[i] + Vector((0, .9, 1.4)), Vector(((-8.5, -3.2, .5, 2, 3.5)[i], 40, 10))      # in typing order, never crossing on screen
         B.track(g, "location", lambda t, a=a, b=b, h=tp[i]: tuple(fly(a, b, B.clamp((t - h) / 1.9) ** 1.35, 4.5) + Vector((0, 0, .9 * B.out(t, h, h + .3, 2)))), S)
         B.track(g, "scale", lambda t, h=tp[i]: (max(.001, B.out(t, h - .02, h + .16, 2)),) * 3, S)
         l = B.point(f"NL{i}", tuple(a), 0, .4, GREEN)

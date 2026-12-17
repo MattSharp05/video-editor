@@ -156,7 +156,7 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "97 luma step(s) > 3.0 over 1905 frames, 61 away from a cut",
+   "measured": "92 luma step(s) > 3.0 over 1905 frames, 57 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
    "note": "frame 5 (0.17s) +3.6; frame 6 (0.20s) +3.8; frame 7 (0.23s) +3.5; frame 8 (0.27s) +3.3; frame 137 (4.57s) +4.0; frame 141 (4.70s) +8.1; frame 329 (10.97s) +3.8; frame 330 (11.00s) +5.8; frame 331 (11.03s) +7.5; frame 332 (11.07s) +10.2; frame 333 (11.10s) +4.6; frame 334 (11.13s) -5.3; frame 335 (1…"
   },
