@@ -56,7 +56,7 @@ The glass is always vertical, and in side views always on the right, so "up", "s
 | Draft 3, sound off | new viewer | nothing blocking; tail cut by the pan, slip unclear, numbers without units | slip rebuilt with two lost climbs and an X; tail clears the rim; "TINY PULLS", "1x GRIP", "10x GRIP" |
 
 ## Checks on v1
-**Measured on the MP4:** 61.90 s, 1857 frames, 1080x1920, 30 fps, H.264/AAC, 34 MB; -14.0 LUFS, true peak -1.7 dBTP; no black, frozen or silent stretch; speech matches the script word for word by recognition; music 11.8 dB under the voice. Motion check passes (median 18 things moving, no holds).
+**Measured on the MP4:** 61.90 s, 1857 frames, 1080x1920, 30 fps, H.264/AAC, 34 MB; -14.0 LUFS, true peak -1.7 dBTP; no black, frozen or silent stretch; speech recognition heard 12 of 14 lines correctly (one word off in lines 1 and 8, see Voice direction); music 11.8 dB under the voice. Motion check passes (median 18 things moving, no holds).
 
 **`qa.py --stage render`: 13 pass, 7 warn, 4 fail** (`qa-render.json`). The four fails:
 - `pace.segmentWpm`: real. Line 1 runs at 179 wpm and line 10 at 200 (limit 180). Kept: both are short questions, and the whole film averages 160.
