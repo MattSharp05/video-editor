@@ -33,3 +33,27 @@ Bonds exist only inside a stone; nothing joins one stone to another.
 | 8 pieces a stone, strength 20 | yes, 0.0 mm | 0 | 46 | 4.4 s |
 
 Strength 5 is the one to use: stones land whole, and a few split and chip. It took two methods and five bakes to find.
+
+## The film's bakes (2026-12-17): why the set-up changed twice
+
+Line 7 says heavy end blocks stop the ends sliding apart. In the tests above the blocks were fixed and grippy, so that wasn't being shown.
+
+| Set-up | What happened | Kept? |
+|---|---|---|
+| `bake_on_piers.py`: feet on fixed end blocks | Stands; side falls, top holds, thin falls | No: blocks can't slide, so line 7 is only said, not shown |
+| Blocks beside the feet, arch on slippery ground (block 0.4-1.5 m high) | Stands; the side pull jams shut on the ground | No |
+| `bake_gully.py`: the same over a 1.5 m gully | Side pull falls for stones 8 and 11, jams shut for 7, 9, 10 and 12; the thin arch stays up | No: one falling side stone would have been a cherry-pick |
+| **`bake.py`: feet on end blocks that are free to slide (ground friction 0.3)** | see below | **Yes** |
+
+Final set-up, one bake each, 60 fps, 8 pieces a stone, strength 5:
+
+| Case | Bake (s) | Pieces | Breaks | Chips | Result |
+|---|---|---|---|---|---|
+| Nothing pulled, stone blocks (9,200 kg each) | 2.3 | 106 | 0 | 0 | Stands 7 s; nothing moves 0.1 mm |
+| Same, blocks 40 times lighter | 2.1 | 106 | 4 | 336 | Blocks slide 1.1 m apart, the arch falls. (At ground friction 0.4 even these held.) |
+| Pull stone 7, 8, 9, 10 or 11 (between top and foot) | 1.9-2.4 | 99 | 3-13 | 82-323 | Falls, all five |
+| Pull stone 12 (the foot) | 2.7 | 99 | 6 | 108 | Drops up to 0.6 m and jams; does not fall |
+| Pull the top stone | 2.6 | 99 | 5 | 98 | Halves drop 0.4 m, meet 0.6 s later and hold; one corner breaks off |
+| Ring 0.4 m instead of 0.6 m, pull the top stone | 2.1 | 99 | 8 | 302 | Falls |
+
+The film pulls stone 9 for the side. A repeat bake of the first set-up matched frame for frame.
