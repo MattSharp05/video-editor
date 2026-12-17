@@ -1,7 +1,68 @@
-{"replace": [["thirty", "30"]],
+{
+ "replace": [
+  [
+   "thirty",
+   "30"
+  ]
+ ],
  "cards": [
-  {"shot": "s10", "in": 0.15, "out": "end", "text": "TIP", "x": -330, "y": 330, "size": 84},
-  {"shot": "s10", "in": 0.35, "out": "end", "text": "GLASS", "x": 310, "y": 330, "size": 84},
-  {"shot": "s15", "in": "ten", "out": "end", "count": [1, 10, "×"], "countS": 0.7, "y": 520, "size": 250},
-  {"shot": "s18", "in": "thirty", "out": "end", "text": "30°", "gold": true, "x": -300, "y": 1180, "size": 120}
- ]}
+  {
+   "shot": "s10",
+   "in": 0.15,
+   "out": "end",
+   "text": "TIP",
+   "x": -330,
+   "y": 330,
+   "size": 84
+  },
+  {
+   "shot": "s10",
+   "in": 0.35,
+   "out": "end",
+   "text": "GLASS",
+   "x": 310,
+   "y": 330,
+   "size": 84
+  },
+  {
+   "shot": "s15",
+   "in": "ten",
+   "out": "end",
+   "count": [
+    1,
+    10,
+    "×"
+   ],
+   "countS": 0.22,
+   "y": 520,
+   "size": 250
+  },
+  {
+   "shot": "s18",
+   "in": "thirty",
+   "out": "end",
+   "text": "30°",
+   "gold": false,
+   "x": -40,
+   "y": 1330,
+   "size": 120
+  },
+  {
+   "shot": "s06",
+   "in": 0.0,
+   "out": "away",
+   "text": "AIR",
+   "y": 300,
+   "size": 110
+  },
+  {
+   "shot": "s12",
+   "in": "billion",
+   "out": "end",
+   "text": "1,000,000,000",
+   "gold": true,
+   "y": 290,
+   "size": 120
+  }
+ ]
+}

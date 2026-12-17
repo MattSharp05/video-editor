@@ -53,8 +53,12 @@ def contact_glow(m, shader_out, eps, strength, color=GOLD, level=None, mask=None
     return lv.outputs[0]
 
 
+LIVE = []
+
+
 class Gecko:
     def __init__(self, glow=0.0, eps=.05):
+        LIVE[:] = [self]
         before = set(bpy.data.objects)
         sc = bpy.context.scene
         bpy.ops.import_scene.gltf(filepath=SRC)
@@ -272,7 +276,7 @@ class Gecko:
     def hang_pose(self, toe=1, reach=1.0, flail=0.0, curl=0.0):
         """Right hand up and planted by one toe; the other toes bent back, the other limbs dangling. flail: -1..1 wriggle."""
         P = self.mix(24, HL=34, FR=34, FL=12)
-        self.toes(P, "HR", 12, skip=(toe,))
+        self.toes(P, "HR", 15, skip=(toe,))
         P[self.name["upper_arm.R"].name] = P[self.name["upper_arm.R"].name] @ Matrix.Scale(1.42, 4)      # stretched by the weight
         for b, d in (("spine.002", -6), ("spine.003", -10), ("head.001", -30)):               # head leans off the arm
             self.spin(P, b, Matrix.Rotation(math.radians(d), 3, "Y"))

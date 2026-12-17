@@ -38,8 +38,25 @@ The glass is always vertical, and in side views always on the right, so "up", "s
 
 ## Voice direction
 <!--direction-->
+| # | Tone | Role | Line | Stress | Direction | Speed | Pause before / after (s) | Length (s) | wpm | Heard right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | hook | hook | One toe can hold up this whole gecko. So how does its foot ever let go? | One toe, let go | Quick and amazed, lean on "one toe"; then puzzled, a lift on "let go". | 0.9 | 0.0 / 0.12 | 5.42 | 177 | NO |
+| 2 | explain | candidate | What holds it? Not glue. Gecko feet can't make any. | Not glue | Curious lift, then brisk, like crossing it off a list. | 0.885 | 0.0 / 0.15 | 3.69 | 162 | yes |
+| 3 | explain | candidate | Not suction. Take away the air, and the foot still holds. | Not suction, still holds | Cross off the second one; slow down and land on "still holds". | 0.82 | 0.0 / 0.15 | 3.9 | 169 | yes |
+| 4 | explain | parts | Look closer. Its toes have ridges, packed with tiny hairs. | ridges, tiny hairs | Drop to a hush on "look closer", then point at each thing in turn. | 1.007 | 0.0 / 0.15 | 3.71 | 162 | yes |
+| 5 | explain | parts | Each hair splits into hundreds of tinier tips. | hundreds | Going smaller and smaller; wonder on "hundreds". | 0.847 | 0.0 / 0.15 | 3.02 | 159 | yes |
+| 6 | explain | mechanism | Tips that tiny get incredibly close to the glass. | incredibly close | Soft and careful, narrowing in on "incredibly close". | 0.82 | 0.0 / 0.15 | 3.29 | 164 | yes |
+| 7 | explain | mechanism | That close, tip and glass pull on each other. | pull on each other | Like letting a friend in on it; lean on "pull". | 0.82 | 0.0 / 0.15 | 3.15 | 171 | yes |
+| 8 | explain | mechanism | That pull is tiny. But on four feet, about a billion add up. | about a billion | Shrug off the first half, then open up big on "about a billion". | 0.82 | 0.0 / 0.15 | 4.71 | 165 | NO |
+| 9 | explain | mechanism | But pressing isn't enough. A tiny slide lines up the tips, for ten times the grip. | tiny slide, ten times the grip | Flat on "isn't enough", then push through "slide" and hit "ten times the grip". | 0.873 | 0.0 / 0.15 | 5.73 | 168 | yes |
+| 10 | question | rest | So how does it ever take a step? | ever | A real question: ease off, lift at the end, let it hang. | 0.82 | 0.05 / 0.25 | 2.44 | 197 | yes |
+| 11 | explain | mechanism | Tilt one hair up off the glass. Past thirty degrees, its tips peel away. | Tilt, peel away | Simple and clever; a tiny stop, then release on "peel away". | 0.84 | 0.0 / 0.15 | 5.04 | 167 | NO |
+| 12 | explain | mechanism | Curling a toe back tilts its hairs, row after row. | Curling | Let the rhythm roll on "row after row". | 0.871 | 0.0 / 0.15 | 3.69 | 163 | yes |
+| 13 | explain | limit | One catch. On dry Teflon, the slick stuff on pans, geckos slip. | slip | Honest and a bit amused; let "slip" slide down. | 0.98 | 0.0 / 0.15 | 4.33 | 166 | yes |
+| 14 | payoff | payoff | So a gecko's foot is a switch. Slide the hairs, it grips. Tilt them, it lets go. | switch, grips, lets go | A beat before it, slow and sure; two even halves, and drop on "lets go". | 0.82 | 0.23 / 0.2 | 6.86 | 149 | yes |
 <!--/direction-->
 
 ## Render times
 <!--times-->
+
 <!--/times-->

@@ -1,0 +1,349 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-dusk-1",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 1.07,
+   "src": "ship-creak.flac",
+   "gain": -21,
+   "note": "the toe takes the weight",
+   "word": "hold"
+  },
+  {
+   "t": 4.7,
+   "src": "synth-loose",
+   "gain": -17,
+   "note": "the toe starts to curl",
+   "word": "let"
+  },
+  {
+   "t": 5.865,
+   "src": "synth-grip",
+   "gain": -15,
+   "note": "grip lights",
+   "word": "holds"
+  },
+  {
+   "t": 6.625,
+   "src": "synth-no-1",
+   "gain": -8,
+   "note": "red cross lands",
+   "word": "not"
+  },
+  {
+   "t": 7.767,
+   "src": "synth-dusk-2",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 9.46,
+   "src": "synth-cup",
+   "gain": -11,
+   "note": "cup sticks"
+  },
+  {
+   "t": 9.99,
+   "src": "synth-no-2",
+   "gain": -8,
+   "note": "red cross lands",
+   "word": "suction"
+  },
+  {
+   "t": 10.72,
+   "src": "synth-air-71",
+   "gain": -19,
+   "note": "air rushes out of the jar",
+   "word": "away"
+  },
+  {
+   "t": 11.9,
+   "src": "synth-cup-off",
+   "gain": -11,
+   "note": "cup pops off",
+   "word": "foot",
+   "after": 12.1
+  },
+  {
+   "t": 12.57,
+   "src": "synth-cup-lands",
+   "gain": -13,
+   "note": "cup lands",
+   "word": "foot",
+   "after": 12.1
+  },
+  {
+   "t": 13.75,
+   "src": "whoosh-deep.flac",
+   "gain": -17,
+   "note": "the dive"
+  },
+  {
+   "t": 13.9,
+   "src": "synth-air-72",
+   "gain": -24,
+   "note": "rush past the ridges"
+  },
+  {
+   "t": 15.795,
+   "src": "synth-patter-100",
+   "gain": -23,
+   "note": "hairs spring past",
+   "word": "packed"
+  },
+  {
+   "t": 17.72,
+   "src": "synth-air-73",
+   "gain": -24,
+   "note": "rise along the hair",
+   "word": "splits"
+  },
+  {
+   "t": 18.69,
+   "src": "synth-patter-200",
+   "gain": -22,
+   "note": "branches open",
+   "word": "hundreds"
+  },
+  {
+   "t": 21.415,
+   "src": "synth-patter-300",
+   "gain": -20,
+   "note": "tips land on the glass",
+   "word": "incredibly"
+  },
+  {
+   "t": 23.365,
+   "src": "synth-grip",
+   "gain": -17,
+   "note": "grip lights",
+   "word": "glass"
+  },
+  {
+   "t": 26.005,
+   "src": "synth-snap",
+   "gain": -9,
+   "note": "the two sides snap closer",
+   "word": "pull"
+  },
+  {
+   "t": 26.055,
+   "src": "synth-grip",
+   "gain": -18,
+   "note": "grip lights",
+   "word": "pull"
+  },
+  {
+   "t": 28.2,
+   "src": "synth-grip",
+   "gain": -20,
+   "note": "one tip alone",
+   "word": "tiny",
+   "after": 28.15
+  },
+  {
+   "t": 29.033,
+   "src": "synth-dusk-3",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 29.405,
+   "src": "synth-grip-0",
+   "gain": -17,
+   "note": "foot 1 lights",
+   "word": "four"
+  },
+  {
+   "t": 29.505,
+   "src": "synth-grip-1",
+   "gain": -17,
+   "note": "foot 2 lights"
+  },
+  {
+   "t": 29.605,
+   "src": "synth-grip-2",
+   "gain": -17,
+   "note": "foot 3 lights"
+  },
+  {
+   "t": 29.705,
+   "src": "synth-grip-3",
+   "gain": -17,
+   "note": "foot 4 lights"
+  },
+  {
+   "t": 32.385,
+   "src": "synth-press",
+   "gain": -10,
+   "note": "hair pushed at the glass",
+   "word": "pressing"
+  },
+  {
+   "t": 33.105,
+   "src": "synth-loose",
+   "gain": -18,
+   "note": "few tips hold",
+   "word": "enough"
+  },
+  {
+   "t": 34.425,
+   "src": "synth-air-74",
+   "gain": -21,
+   "note": "the slide",
+   "word": "slide"
+  },
+  {
+   "t": 36.465,
+   "src": "synth-patter-400",
+   "gain": -20,
+   "note": "thousands light up",
+   "word": "ten"
+  },
+  {
+   "t": 36.515,
+   "src": "synth-swell",
+   "gain": -13,
+   "note": "the wave of light",
+   "word": "ten"
+  },
+  {
+   "t": 37.525,
+   "src": "synth-grip",
+   "gain": -13,
+   "note": "grip lights",
+   "word": "grip"
+  },
+  {
+   "t": 39.335,
+   "src": "ship-creak.flac",
+   "gain": -20,
+   "note": "it tugs"
+  },
+  {
+   "t": 40.705,
+   "src": "synth-air-75",
+   "gain": -27,
+   "note": "the hair tilts"
+  },
+  {
+   "t": 44.685,
+   "src": "synth-patter-500",
+   "gain": -18,
+   "note": "tips let go one by one",
+   "word": "peel"
+  },
+  {
+   "t": 45.225,
+   "src": "synth-loose",
+   "gain": -15,
+   "note": "grip goes dark",
+   "word": "away",
+   "after": 45.175
+  },
+  {
+   "t": 47.2,
+   "src": "synth-row-0",
+   "gain": -20,
+   "note": "row 1 goes dark"
+  },
+  {
+   "t": 47.47,
+   "src": "synth-row-1",
+   "gain": -20,
+   "note": "row 2 goes dark"
+  },
+  {
+   "t": 47.74,
+   "src": "synth-row-2",
+   "gain": -20,
+   "note": "row 3 goes dark"
+  },
+  {
+   "t": 48.01,
+   "src": "synth-row-3",
+   "gain": -20,
+   "note": "row 4 goes dark"
+  },
+  {
+   "t": 48.28,
+   "src": "synth-row-4",
+   "gain": -20,
+   "note": "row 5 goes dark"
+  },
+  {
+   "t": 48.55,
+   "src": "synth-row-5",
+   "gain": -20,
+   "note": "row 6 goes dark"
+  },
+  {
+   "t": 48.82,
+   "src": "synth-row-6",
+   "gain": -20,
+   "note": "row 7 goes dark"
+  },
+  {
+   "t": 53.39,
+   "src": "synth-skid",
+   "gain": -19,
+   "note": "feet skid",
+   "word": "slip"
+  },
+  {
+   "t": 54.4,
+   "src": "synth-dusk-4",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 56.425,
+   "src": "relay-click.flac",
+   "gain": -19,
+   "note": "switch",
+   "word": "switch"
+  },
+  {
+   "t": 57.505,
+   "src": "synth-air-76",
+   "gain": -22,
+   "note": "the slide again"
+  },
+  {
+   "t": 58.755,
+   "src": "synth-grip",
+   "gain": -12,
+   "note": "grip lights",
+   "word": "grips"
+  },
+  {
+   "t": 59.9,
+   "src": "synth-dusk-5",
+   "gain": -33,
+   "note": "dusk air",
+   "bed": true
+  },
+  {
+   "t": 60.495,
+   "src": "synth-loose",
+   "gain": -13,
+   "note": "grip goes dark",
+   "word": "lets"
+  },
+  {
+   "t": 61.545,
+   "src": "synth-grip",
+   "gain": -14,
+   "note": "the hand plants again"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

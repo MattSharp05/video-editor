@@ -115,7 +115,7 @@ def window(S, frame=True, bokeh=True, key=1.0):
         k.color = c
     L(tc.outputs["Generated"], sp.inputs[0]), L(sp.outputs["Z"], cr.inputs[0]), L(cr.outputs[0], e.inputs[0]), L(e.outputs[0], o.inputs[0])
     e.inputs[1].default_value = .5
-    bd = B.mesh("Sky", [(-60, -60, -45), (60, -60, -45), (60, -60, 45), (-60, -60, 45), (-60, -60.1, -45)], [(0, 1, 2, 3)], sky)
+    bd = B.mesh("Sky", [(-160, -60, -45), (160, -60, -45), (160, -60, 45), (-160, -60, 45), (-160, -60.1, -45)], [(0, 1, 2, 3)], sky)
     bd.visible_glossy = False
     if bokeh:
         rnd = random.Random(5)
@@ -270,6 +270,9 @@ class Hair:
                 for zz in (-1, 1):
                     pts.append(e + ax * (al * L) + wd * (sg * hw * w) + nrm * (zz * th * (1.3 - al)))
         plates = np.stack(pts, 1).reshape(-1, 3)
+        if st.get("wall"):
+            plates[:, 1] = np.minimum(plates[:, 1], -.003)
+            body[:, 1] = np.minimum(body[:, 1], -.003)
         return body, plates
 
     def faces(self):
@@ -538,7 +541,7 @@ class SideToe:
         x, s, j = (self.h[:, k:k + 1] for k in range(3))
         free = np.clip((s - sc) / .35, 0, 1)
         g = press * (1 - free)
-        lean = (.25 + .42 * g + .34 * (j - .5))
+        lean = (.25 + 1.40 * g + .34 * (j - .5))                      # gripping hairs lie under 30 degrees to the glass
         hh = -self.hair + self.hair * (u - .02) * np.where(free > 0, .93, 1) - (1 - g) * .05 * u
         ss = s + lean * u ** 1.5
         P = self.bend(np.broadcast_to(x, ss.shape), hh, ss, sc)
@@ -647,8 +650,35 @@ def slab_pane(gloss=.07):
 
 def gecko_skin(name="GSkin"):
     """Pale blue grey with orange spots, like the scanned animal."""
-    m = B.mat(name, (.40, .45, .50), .45, coat=.15, sss=.2, sss_scale=.12, fast_sss=True, noise=(1.5, (.72, .22, .02), 1), bump=(5, .5))
+    m = B.mat(name, (.40, .45, .50), .45, coat=.15, sss=.2, sss_scale=.12, fast_sss=True, noise=(2.6, (.72, .22, .02), 1), bump=(16, .9))
     mr = next(n for n in m.node_tree.nodes if n.type == "MAP_RANGE")
     mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = .57, .61
     next(n for n in m.node_tree.nodes if n.type == "TEX_NOISE").inputs["Detail"].default_value = 0
     return m
+
+
+def pane_edges(x0, x1, z0, z1, w=.05):
+    """Bright cut edges, so that a pane seen from the front is clearly a sheet of glass."""
+    ed = B.mat("PaneEdge", (.1, .5, .55), .1, emit=(.1, .5, .55), emit_strength=.5)
+    for c, d in ((((x0 + x1) / 2, 0, z1), (x1 - x0 + w, .06, w)), (((x0 + x1) / 2, 0, z0), (x1 - x0 + w, .06, w)),
+                 ((x0, 0, (z0 + z1) / 2), (w, .06, z1 - z0)), ((x1, 0, (z0 + z1) / 2), (w, .06, z1 - z0))):
+        o = B.prim("cube", "Edge", ed, c, smooth_shade=False, size=1)
+        o.scale = d
+
+
+def glint(y, strips, strength=.05, color=(.75, .9, 1)):
+    """Faint diagonal streaks on a pane: strips = [(x, width), ...]."""
+    m = bpy.data.materials.new("Glint")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N, L = nt.nodes.new, nt.links.new
+    e, tr, a, o = N("ShaderNodeEmission"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeAddShader"), N("ShaderNodeOutputMaterial")
+    e.inputs[0].default_value, e.inputs[1].default_value = (*color, 1), strength
+    L(e.outputs[0], a.inputs[0]), L(tr.outputs[0], a.inputs[1]), L(a.outputs[0], o.inputs[0])
+    for x, w in strips:
+        ob = B.mesh("Glint", [(x - 45, y, -60), (x - 45 + w, y, -60), (x + 45 + w, y, 60), (x + 45, y, 60)], [(0, 1, 2, 3)], m)
+        ob.visible_shadow = ob.visible_glossy = ob.visible_diffuse = False
+
+
+RUBBER = dict(color=(.75, .03, .02), rough=.12, coat=1, trans=.55, ior=1.25, sss=.2, sss_scale=.1, fast_sss=True)

@@ -1,0 +1,403 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  3.067,
+  5.5,
+  7.767,
+  9.367,
+  10.933,
+  13.4,
+  17.267,
+  20.433,
+  23.867,
+  27.167,
+  29.033,
+  32.033,
+  34.167,
+  36.0,
+  37.967,
+  40.667,
+  42.9,
+  45.867,
+  48.567,
+  49.7,
+  53.4,
+  54.4,
+  57.5,
+  59.9
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.12,
+   "text": "One toe can"
+  },
+  {
+   "in": 1.12,
+   "out": 1.96,
+   "text": "hold up this"
+  },
+  {
+   "in": 1.96,
+   "out": 3.1,
+   "text": "whole gecko"
+  },
+  {
+   "in": 3.1,
+   "out": 3.72,
+   "text": "So how does"
+  },
+  {
+   "in": 3.72,
+   "out": 4.7,
+   "text": "its foot ever"
+  },
+  {
+   "in": 4.7,
+   "out": 5.565,
+   "text": "let go?"
+  },
+  {
+   "in": 5.565,
+   "out": 6.645,
+   "text": "What holds it?"
+  },
+  {
+   "in": 6.645,
+   "out": 7.715,
+   "text": "Not glue"
+  },
+  {
+   "in": 7.805,
+   "out": 8.885,
+   "text": "Gecko feet can't"
+  },
+  {
+   "in": 8.885,
+   "out": 9.41,
+   "text": "make any"
+  },
+  {
+   "in": 9.41,
+   "out": 10.72,
+   "text": "Not suction"
+  },
+  {
+   "in": 10.97,
+   "out": 11.51,
+   "text": "Take away the"
+  },
+  {
+   "in": 11.51,
+   "out": 11.75,
+   "text": "air"
+  },
+  {
+   "in": 11.75,
+   "out": 12.35,
+   "text": "and the foot"
+  },
+  {
+   "in": 12.35,
+   "out": 13.455,
+   "text": "still holds"
+  },
+  {
+   "in": 13.455,
+   "out": 14.465,
+   "text": "Look closer"
+  },
+  {
+   "in": 14.615,
+   "out": 15.335,
+   "text": "Its toes have"
+  },
+  {
+   "in": 15.335,
+   "out": 15.795,
+   "text": "ridges"
+  },
+  {
+   "in": 15.795,
+   "out": 16.515,
+   "text": "packed with"
+  },
+  {
+   "in": 16.515,
+   "out": 17.31,
+   "text": "tiny hairs"
+  },
+  {
+   "in": 17.31,
+   "out": 18.37,
+   "text": "Each hair splits"
+  },
+  {
+   "in": 18.37,
+   "out": 19.07,
+   "text": "into hundreds"
+  },
+  {
+   "in": 19.07,
+   "out": 20.475,
+   "text": "of tinier tips"
+  },
+  {
+   "in": 20.475,
+   "out": 21.555,
+   "text": "Tips that tiny"
+  },
+  {
+   "in": 21.555,
+   "out": 22.615,
+   "text": "get incredibly"
+  },
+  {
+   "in": 22.615,
+   "out": 23.315,
+   "text": "close to the"
+  },
+  {
+   "in": 23.315,
+   "out": 23.915,
+   "text": "glass"
+  },
+  {
+   "in": 23.915,
+   "out": 25.055,
+   "text": "That close"
+  },
+  {
+   "in": 25.055,
+   "out": 26.055,
+   "text": "tip and glass"
+  },
+  {
+   "in": 26.055,
+   "out": 26.715,
+   "text": "pull on each"
+  },
+  {
+   "in": 26.715,
+   "out": 27.22,
+   "text": "other"
+  },
+  {
+   "in": 27.22,
+   "out": 28.2,
+   "text": "That pull is"
+  },
+  {
+   "in": 28.2,
+   "out": 29.01,
+   "text": "tiny"
+  },
+  {
+   "in": 29.08,
+   "out": 29.88,
+   "text": "But on four"
+  },
+  {
+   "in": 29.88,
+   "out": 30.26,
+   "text": "feet"
+  },
+  {
+   "in": 30.26,
+   "out": 31.3,
+   "text": "about a billion"
+  },
+  {
+   "in": 31.3,
+   "out": 32.085,
+   "text": "add up"
+  },
+  {
+   "in": 32.085,
+   "out": 32.705,
+   "text": "But pressing"
+  },
+  {
+   "in": 32.705,
+   "out": 33.875,
+   "text": "isn't enough"
+  },
+  {
+   "in": 34.225,
+   "out": 34.985,
+   "text": "A tiny slide"
+  },
+  {
+   "in": 34.985,
+   "out": 35.825,
+   "text": "lines up the"
+  },
+  {
+   "in": 35.825,
+   "out": 36.065,
+   "text": "tips"
+  },
+  {
+   "in": 36.065,
+   "out": 37.265,
+   "text": "for ten times"
+  },
+  {
+   "in": 37.265,
+   "out": 38.015,
+   "text": "the grip"
+  },
+  {
+   "in": 38.015,
+   "out": 39.095,
+   "text": "So how does"
+  },
+  {
+   "in": 39.095,
+   "out": 39.835,
+   "text": "it ever take"
+  },
+  {
+   "in": 39.835,
+   "out": 40.705,
+   "text": "a step?"
+  },
+  {
+   "in": 40.705,
+   "out": 41.565,
+   "text": "Tilt one hair"
+  },
+  {
+   "in": 41.565,
+   "out": 42.205,
+   "text": "up off the"
+  },
+  {
+   "in": 42.205,
+   "out": 42.945,
+   "text": "glass"
+  },
+  {
+   "in": 42.945,
+   "out": 44.125,
+   "text": "Past 30 degrees"
+  },
+  {
+   "in": 44.125,
+   "out": 45.225,
+   "text": "its tips peel"
+  },
+  {
+   "in": 45.225,
+   "out": 45.9,
+   "text": "away"
+  },
+  {
+   "in": 45.9,
+   "out": 46.84,
+   "text": "Curling a toe"
+  },
+  {
+   "in": 46.84,
+   "out": 47.74,
+   "text": "back tilts its"
+  },
+  {
+   "in": 47.74,
+   "out": 48.49,
+   "text": "hairs"
+  },
+  {
+   "in": 48.6,
+   "out": 49.74,
+   "text": "row after row"
+  },
+  {
+   "in": 49.74,
+   "out": 50.93,
+   "text": "One catch"
+  },
+  {
+   "in": 50.98,
+   "out": 52.06,
+   "text": "On dry Teflon"
+  },
+  {
+   "in": 52.06,
+   "out": 52.56,
+   "text": "the slick stuff"
+  },
+  {
+   "in": 52.56,
+   "out": 53.46,
+   "text": "on pans"
+  },
+  {
+   "in": 53.46,
+   "out": 54.385,
+   "text": "geckos slip"
+  },
+  {
+   "in": 54.455,
+   "out": 55.635,
+   "text": "So a gecko's"
+  },
+  {
+   "in": 55.635,
+   "out": 56.455,
+   "text": "foot is a"
+  },
+  {
+   "in": 56.455,
+   "out": 57.305,
+   "text": "switch"
+  },
+  {
+   "in": 57.555,
+   "out": 58.745,
+   "text": "Slide the hairs"
+  },
+  {
+   "in": 58.755,
+   "out": 59.565,
+   "text": "it grips"
+  },
+  {
+   "in": 59.935,
+   "out": 60.455,
+   "text": "Tilt them"
+  },
+  {
+   "in": 60.455,
+   "out": 61.62,
+   "text": "it lets go"
+  }
+ ],
+ "numbers": [
+  {
+   "text": "10\u00d7",
+   "in": 36.565,
+   "next": 37.967,
+   "key": true
+  }
+ ],
+ "labels": [
+  {
+   "text": "TIP",
+   "in": 24.017,
+   "next": 27.167
+  },
+  {
+   "text": "GLASS",
+   "in": 24.217,
+   "next": 27.167
+  },
+  {
+   "text": "30\u00b0",
+   "in": 43.253,
+   "next": 45.867
+  }
+ ],
+ "keyed": []
+}
