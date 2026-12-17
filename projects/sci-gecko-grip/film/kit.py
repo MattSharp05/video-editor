@@ -615,7 +615,7 @@ def cross(S, at, loc, size=1.0, face="+y"):
         B.bevel(ob, .1, 5)
         ob.rotation_euler = (0, math.radians(a), 0)
         ob.parent = e
-        ob.visible_glossy = False
+        ob.visible_glossy = ob.visible_shadow = False
     k = lambda t: size * (0.001 if t < at else 1 + 1.1 * (1 - B.out(t, at, at + .16)) - .10 * math.sin(min(1, max(0, (t - at - .16) / .2)) * math.pi))
     for i in range(3):
         B.track(e, "scale", k, S, index=i)

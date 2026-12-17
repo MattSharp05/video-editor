@@ -31,11 +31,11 @@
    "count": [
     1,
     10,
-    "×"
+    "× GRIP"
    ],
    "countS": 0.22,
    "y": 520,
-   "size": 250
+   "size": 180
   },
   {
    "shot": "s18",
@@ -69,9 +69,17 @@
    "shot": "s13",
    "in": 0.35,
    "out": "end",
-   "text": "1×",
+   "text": "1× GRIP",
    "y": 520,
-   "size": 170
+   "size": 130
+  },
+  {
+   "shot": "s12",
+   "in": "billion",
+   "out": "end",
+   "text": "TINY PULLS",
+   "y": 385,
+   "size": 84
   }
  ]
 }

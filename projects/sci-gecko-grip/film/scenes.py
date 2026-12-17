@@ -387,11 +387,11 @@ def s12(S):
     K.window(S, frame="V")
     K.drops(60, keep=lambda x, z: abs(x) > 1.3)
     f = S.cue("four")
-    g = climb(S, lambda t: 24 + .4 * math.sin(t * 2), 0)
+    g = climb(S, lambda t: 18 + .2 * math.sin(t * 2), 0)
     dz = Matrix.Translation((0, 0, 0))
     ramp(g.glow, lambda t: 1.9 * smooth(t, f - .1, f + .45), S)
     for i, L in enumerate(("HR", "HL", "FR", "FL")):
-        h = foot_at(g, L, 24)
+        h = foot_at(g, L, 18)
         k, _ = K.halo("H" + L, (h.x, .012 + .004 * i, h.z), .95, 0)
         ramp(k, lambda t, i=i: .42 * smooth(t, f - .1 + i * .09, f + .2 + i * .09) + .30 * smooth(t, S.cue("billion"), S.cue("add")) + .05 * math.sin(t * 5 + i), S)
     z = lambda t: smooth(t, 0, 3)
@@ -625,7 +625,7 @@ def SPINE(sp):
 def s21(S):
     te = S.cue("teflon")
     f = lambda t: 3 + 22 * min(t, te) / te + 8 * max(0, t - te)
-    z = lambda t: -.5 + 1.35 * min(t, te + .1) / te - .55 * smooth(t, te + .35, te + .6) + .25 * smooth(t, te + .7, te + 1.1) - .5 * smooth(t, te + 1.35, te + 1.6)
+    z = lambda t: -.05 + .95 * min(t, te + .1) / te - 1.0 * smooth(t, te + .2, te + .5) + .35 * smooth(t, te + .6, te + .95) - 1.0 * smooth(t, te + 1.1, te + 1.45) + .3 * smooth(t, te + 1.6, te + 2.0)
     w = lambda t: smooth(t, 0, 3.7)
     pan(S, z, f, lambda t: ((lerp(-8.5, -6.0, w(t)), lerp(-18.5, -12.5, w(t)), lerp(-4.5, -3.4, w(t))), (0, -.3, lerp(1.6, -.1, w(t)))), tail=lambda t: 4 * math.sin(t * 5) - 24 * smooth(t, te, 3.6))
 
@@ -634,7 +634,8 @@ def s21(S):
 def s22(S):
     c = S.cue("slip") - .22
     f = lambda t: 49 + 8 * math.sin(t * 17)
-    pan(S, lambda t: 1.0 - 3.4 * smooth(t, c - .30, 1.02), f, lambda t: ((-5.2, -11.0, -3.0), (0, -.3, -.5)), tail=lambda t: -34 - 9 * math.sin(t * 12))
+    pan(S, lambda t: 1.5 - 3.0 * smooth(t, c - .34, .9), f, lambda t: ((-5.2, -11.0, -3.0), (0, -.3, -.5)), tail=lambda t: -34 - 9 * math.sin(t * 12))
+    K.cross(S, .56, (0, -1.3, 1.5), .85)
 
 
 @shot("s23", "cycles", 32)
