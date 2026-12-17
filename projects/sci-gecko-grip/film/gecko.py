@@ -113,6 +113,19 @@ class Gecko:
             at.data[v.index].value = sum(q.weight for q in v.groups if q.group in toe)
         self.material(glow, eps)
 
+    def crop(self, root):
+        """Keep only the part of the skin that follows `root` and its children (the cut is always out of frame)."""
+        import bmesh
+        names = set(self.under(root))
+        ids = {i for i, v in enumerate(self.mesh.vertex_groups) if v.name in names}
+        bad = [v.index for v in self.mesh.data.vertices if sum(q.weight for q in v.groups if q.group in ids) < .25]
+        bm = bmesh.new()
+        bm.from_mesh(self.mesh.data)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i in bad], context="VERTS")
+        bm.to_mesh(self.mesh.data)
+        bm.free()
+
     def material(self, glow, eps):
         m = self.mesh.data.materials[0]
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")

@@ -1,0 +1,7 @@
+{"replace": [["thirty", "30"]],
+ "cards": [
+  {"shot": "s10", "in": 0.15, "out": "end", "text": "TIP", "x": -330, "y": 330, "size": 84},
+  {"shot": "s10", "in": 0.35, "out": "end", "text": "GLASS", "x": 310, "y": 330, "size": 84},
+  {"shot": "s15", "in": "ten", "out": "end", "count": [1, 10, "×"], "countS": 0.7, "y": 520, "size": 250},
+  {"shot": "s18", "in": "thirty", "out": "end", "text": "30°", "gold": true, "x": -300, "y": 1180, "size": 120}
+ ]}
