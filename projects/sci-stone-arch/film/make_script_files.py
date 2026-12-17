@@ -1,6 +1,7 @@
 """Writes research.json, plan.json, hooks.json, pace.json and script.md. Run from the project folder."""
 import json
 d = json.load(open('research.raw.json'))
+d['topic'] = 'How a stone arch stands with no glue, and what happens when one stone goes'
 PICK = json.load(open('film/hook-pick.json')) if __import__('os').path.exists('film/hook-pick.json') else {'verbal': 'H3', 'visual': 'V1', 'why': 'not judged yet', 'judge': 'pending'}
 OWN = "Our own computer test, projects/sci-stone-arch/film/sim/results.md (Physika 0.2.1 in Blender 5.3.1)"
 def own(i, claim, quote, caveat):

@@ -45,7 +45,7 @@ Line 7 says heavy end blocks stop the ends sliding apart. In the tests above the
 | `bake_gully.py`: the same over a 1.5 m gully | Side pull falls for stones 8 and 11, jams shut for 7, 9, 10 and 12; the thin arch stays up | No: one falling side stone would have been a cherry-pick |
 | **`bake.py`: feet on end blocks that are free to slide (ground friction 0.3)** | see below | **Yes** |
 
-Final set-up, one bake each, 60 fps, 8 pieces a stone, strength 5:
+Final set-up, one bake each, 60 fps, 12 substeps, 60 iterations, 8 pieces a stone, strength 5, stone friction 0.7:
 
 | Case | Bake (s) | Pieces | Breaks | Chips | Result |
 |---|---|---|---|---|---|
@@ -59,4 +59,5 @@ Final set-up, one bake each, 60 fps, 8 pieces a stone, strength 5:
 
 The film uses 0.3 m because a silent viewer couldn't see that 0.4 m was thinner. It too stands by itself before the pull (0.004 mm).
 
-The film pulls stone 9 for the side. A repeat bake of the first set-up matched frame for frame.
+The film pulls stone 9 for the side. A repeat bake of the first set-up matched frame for frame (compared array by array; not in the log).
+In s26 the thick and thin arch run on separate clocks, so their relative timing means nothing.

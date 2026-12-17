@@ -858,3 +858,17 @@ def beam(S, gap, top=(0, 0, 7.5), bottom=(0, 0, -.5), depth=.42, strength=.55):
         B.track(q, "location", lambda t, x=x, y=y, z=z, v=v, ph=ph: (x + .03 * sin(t * 1.3 + ph), y + .03 * cos(t * 1.1 + ph), z - v * t), S, step=3)
         B.visible(q, lambda t, x=x: abs(x) < gap(t) / 2 - .01, S)
     return o
+
+
+def opening(case, T=.6):
+    """f(j, bake seconds since the pull) -> how far joint j has opened (m, mean of its inner and outer edge), from the bake."""
+    d = np.load(os.path.join(HERE, "out/sim", f"{case}.npz"))
+    P, own = d["poses"], d["stone"]
+    rel = P @ np.linalg.inv(P[0].astype(np.float64))
+    pull = 0 if case == "slide" else int(d["pull"])
+    tab = {}
+    for j in range(1, N):
+        a, b = (int(np.where(own == i)[0][0]) for i in (j - 1, j))
+        q = [np.array([r * cos(pi * j / N), 0, r * sin(pi * j / N) + Z0, 1]) for r in (RI, RI + T)]
+        tab[j] = np.mean([np.linalg.norm((rel[:, a] @ c - rel[:, b] @ c)[:, :3], axis=1) for c in q], axis=0)
+    return lambda j, s: float(np.interp(pull + s * 60, np.arange(len(P)), tab[j])) if j in tab else 0.0

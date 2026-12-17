@@ -194,7 +194,7 @@ def s06(S):
         o.location = (x, 0, z)
         return o
     for sd in (-1, 1):
-        o = straight(L_ + sd * .56, zc, .46, .2 + .3 * (sd > 0))
+        o = straight(L_ + sd * .52, zc, .46, .2 + .3 * (sd > 0))
         post(o.location.x, 0, zc - .31, .40)
     a = S.cue("pulls") - .10
     drop = lambda t: .5 * 5.2 * max(0, t - a) ** 2
@@ -341,7 +341,8 @@ def s12(S):
     for sd in (-1, 1):
         puff(S, (sd * 2.6, -.9, .6), swap - .02, 7, .42, .6, .8, .3, .35, 4 + sd)
         puff(S, (sd * 3.3, -.7, .05), go + .75, 6, .3, 1.0, .7, .12, .4, 9 + sd)
-    g = lambda j, t: .85 if j not in (0, 13) else .85 + .7 * sm(t, swap, go)
+    op = opening("slide")
+    g = lambda j, t: (.85 if j not in (0, 13) else .85 + .7 * sm(t, swap, go)) * (1 - sm(op(j, fr(t)), .012, .07))   # an open joint goes dark
     gold(S, s.st, g)
     for sd in (-1, 1):
         l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .6, .18))
@@ -353,17 +354,14 @@ def s12(S):
 @B.shot("s14", "cycles", 24)
 def s14(S):
     meadow(S, dusk=True, power=1.5)
-    thud = .26
-    s = Sim(S, "slide", path((0, SLIDE * .9), (thud - .06, 0)), box=True, chips=False)
-    for b in s.blocks:
-        show(b, lambda t: t < thud, S)
+    thud = .05
+    st = arch()
     for b in blocks():
-        show(b, lambda t: t >= thud, S)
         B.track(b, "scale", lambda t: (1 + .10 * math.exp(-max(0, t - thud) * 14), 1 + .10 * math.exp(-max(0, t - thud) * 14), 1 - .05 * math.exp(-max(0, t - thud) * 14)), S)
     for sd in (-1, 1):
         puff(S, (sd * 2.6, -.3, .02), thud - .02, 14, .55, 1.3, 1.5, .22, .75, 4 + sd)
     h = S.cue("stop")
-    gold(S, s.st, lambda j, t: .9 + (.9 * math.exp(-((t - h) / .3) ** 2) if j in (0, 13) else 0))
+    gold(S, st, lambda j, t: .9 + (.9 * math.exp(-((t - h) / .3) ** 2) if j in (0, 13) else 0))
     for sd in (-1, 1):
         l = B.point("Foot", (sd * 2.2, -1.1, 1.75), 60, .2, (1, .6, .18))
         l.visible_glossy = False
@@ -397,7 +395,7 @@ def s16(S):
     st = arch()
     blocks()
     m = S.cue("missing")
-    gold(S, st, lambda j, t: .75 if j not in (G, G + 1) else .75 * (1 - sm(t, m - .05, m + .12)))
+    gold(S, st, lambda j, t: .75 * (1 - sm(t, m - .05, m + .12)))
     prop(st[G], "ghost", lambda t: sm(t, m - .04, m + .14), S)
     B.visible(st[G], lambda t: t < m + .16, S)
     dashes(S, G, lambda t: t >= m)

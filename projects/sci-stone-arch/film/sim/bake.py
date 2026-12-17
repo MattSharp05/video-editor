@@ -7,7 +7,7 @@ Writes ../out/sim/<case>.npz: verts/faces of every piece, its 4x4 pose per frame
 import json, math, os, random, sys, time
 import bpy, numpy as np, physika
 case, *rest_ = sys.argv[sys.argv.index("--") + 1:]
-MU = float(rest_[0]) if rest_ else .12                                     # ground friction, a setting
+MU = float(rest_[0]) if rest_ else .3                                     # ground friction, a setting
 T, PULLED = {"side": (.6, 9), "top": (.6, 6), "thin": (.3, 6), "slide": (.6, None), "stand": (.6, None)}.get(case) or (float(case.split("-")[0]), int(case.split("-")[1]))        # or RING-STONE, e.g. .6-11      # stone 0 = right foot, 12 = left foot
 N, RI, DEPTH, FPS, PULL, END = 13, 2.0, 1.0, 60, 60, 60 + 60 * 6
 RO, SPEED, FR = RI + T, 40, .7

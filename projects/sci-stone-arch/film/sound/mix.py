@@ -96,7 +96,7 @@ m.sfx(w("sides") + .04, ("synth-feet", chime(NOTE[0] / 2, 1.2)), -13, hi=2000, w
 # the end blocks
 m.sfx(w("ends") + .02, "pop-soft", -13, hi=2000, word="ends", what="blocks turn to cardboard")
 m.sfx(w("pushes", 2) - .05, ("synth-skid", scrape(1.35, 9, 160, 1100)), -13, hi=None, bed=True, what="boxes skid apart")
-m.sfx(c["s14"] + .24, ("synth-heavy", slam(8, 50, 1.2, .8)), -3, hi=2600, what="heavy blocks land")
+m.sfx(c["s14"] + .04, ("synth-heavy", slam(8, 50, 1.2, .8)), -3, hi=2600, what="heavy blocks land")
 # a missing stone
 m.sfx(c["s15"], "rope-or-cable-winch", -22, hi=2400, dur=1.5, bed=True, what="the plunger swings in")
 m.sfx(w("missing"), ("synth-gone", pop(34, 260, .2)), -13, hi=2400, word="missing", what="a stone becomes an outline")
