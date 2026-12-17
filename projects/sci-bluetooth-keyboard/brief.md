@@ -1,6 +1,6 @@
 # How a Bluetooth keyboard sends a letter (sci-bluetooth-keyboard)
 
-Status: in production (2026-12-16). Blender science run 2; read `lab/blender-science-run/run2.md` first. Made
+Status: v1 finished (2026-12-17), not posted. Blender science run 2; read `lab/blender-science-run/run2.md` first. Made
 unsupervised: every decision is logged here with its reason.
 
 ## Goal and format
@@ -64,3 +64,40 @@ Voice: Kokoro am_michael (free, local). "Heard right" is a speech-to-text check,
 ## Render times (Mac mini, M5 Pro, 16 GPU cores; GPU shared with two other films)
 <!--times-->
 <!--/times-->
+Finished frames only, from the last pass of each shot. The first full render was stopped by a two-hour limit on background
+jobs with 1390 of 1905 frames done; the ten unfinished shots ran as a second, smaller job. s20, s31 and s34 were rendered
+again after the sound-off test on the full cut.
+
+## Checks on v1
+**Measured:** @@MEASURED@@
+**Never listened to:** Claude can't hear. Please listen for the key press (0.65 s), the contacts snapping together (15.5 s),
+the wiggle tone (28.5–30.7 s), the message knocked apart (55.3 s) and the rising notes at the end (60.5–62.5 s).
+
+| Check | Result |
+|---|---|
+| Fact check | 41 claims, 29 with a second source. I matched the quotes for 12 in the originals (F01, F02, F06, F07, F12, F13, F14, F18, F21, F26, F27, F29), and A = 4 and the HELLO numbers in the USB key table. The rest rests on the researcher agent. |
+| Script | `qa.py`: no fails, one warning (line 8 has 14 words). Reviewer round 1: 4 major, 6 minor; round 2: 5 major, 4 minor. Acted on both; the final wording had no third review. |
+| Board, fresh judge | Story followed, lost at the secret code. Showpieces 4–7 out of 10. Led to the padlock and key, real pads on the grid, finer sparks, and the finger's nail. |
+| Sound-off test, draft | Takeaway right. Fixed: crowded message shot, unclear wave sources, hidden tiles. |
+| Sound-off test, full cut | Takeaway right: "a keyboard sends numbers, not letters; the computer decides which letter each one means". Showpieces 6–8 out of 10 (detail/light/camera: s03 7/8/6, s07 6/7/7, s09 6/7/8, s19 7/6/7). Fixed afterwards: a pink oval on the speaker (36 s), the broken message turning into a dark smear (56 s), numbers shrinking to specks (61.5 s). I checked those fixes myself; no fresh viewer has seen them. |
+| Its one "must fix" | Without sound, 49.5–53 s can look as if moving the key caps changes the list. The viewer called it a "should" if the captions make the cause clear; they say "Swap in a French list. Now four types Q!", so it stays. |
+| Motion check | Passed: median 24 moving things a second, no still stretches. |
+| Render `qa.py` | Two fails, both explained. `sync.captions`: "A never leaves" is matched to the A in "You press A". `render.flicker`: brightness steps inside moving shots. Four reverse direction; I looked at the three largest frame by frame and all are keys or letters moving. Never more than two large brightness swings in a second. Warnings: cuts inside sentences, two quick lines (172 and 178 words a minute), 4.1 ideas per 10 s at the busiest. |
+
+**Left as is**
+- 2.5 s: the green spark dropping out of the key can look like a drip.
+- 15.5–16.5 s: the pink arm shows on both sides of the gold strip. It sits behind it, as in the patent drawing, but can look as if it cuts through. The spark burst is bigger than a real switch makes.
+- 19.5 s: nothing in the picture says why the key is number four; the voice does.
+- 31–37 s: green and pink patches with hard edges on keys and earbuds where waves pass through them.
+- 42.5–44 s: how the secret code combines with the message isn't explained, only that it does.
+- 49.5–53 s: the key-cap swap, above.
+- The bottom quarter is dark in several shots (4 s, 63 s).
+
+## Blender lessons
+- See-through waves and cut planes run out of transparent bounces and leave black patches. The shared library sets the render options after the scene function, so raise the limit in the `S.after_engine` hook.
+- Close-ups show what drafts hide: faceted bends, flat cut faces, sparks like pills. Look at macro shots at full size before the full render.
+- Blur glow in floats; 8-bit blurs leave square steps.
+- Pieces of one object that fly apart need the same motion, or they stop reading as that object (the message tray and its edge).
+- A material that picks up the waves paints a solid patch where a shell passes through it; turn that off on smooth round objects.
+- Split long renders into jobs well under two hours.
+- Shared tools were not changed; the glow pass, sound and scenes live in `film/`.

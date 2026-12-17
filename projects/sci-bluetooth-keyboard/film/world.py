@@ -524,7 +524,7 @@ def watch(loc, yaw=0, s=1.0):
 def speaker(loc, yaw=0, s=1.0):
     R = B.empty("Speaker", loc)
     R.rotation_euler, R.scale = (0, 0, math.radians(yaw)), (s,) * 3
-    b = slab("SpkB", 8, 8, 0, 11.5, M("SpkM", (.30, .12, .36), .75, clip=False, bump=(30, .5)), 3.9, .7); b.parent = R
+    b = slab("SpkB", 8, 8, 0, 11.5, M("SpkM", (.30, .12, .36), .75, clip=False, wash=False, bump=(30, .5)), 3.9, .7); b.parent = R
     t = slab("SpkT", 6.6, 6.6, 11.4, 11.62, M("SpkTop", (.05, .045, .055), .35, clip=False), 3.2, .08); t.parent = R
     r = B.prim("torus", "SpkR", glow("SpkGlow", (.65, .20, 1.0), 3, clip=False), (0, 0, 11.6), major_radius=2.6, minor_radius=.10, major_segments=64); r.parent = R
     return R

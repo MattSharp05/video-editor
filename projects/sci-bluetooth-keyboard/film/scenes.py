@@ -1004,15 +1004,15 @@ def s31(S):
         v = Vector((r.uniform(-9, -1), r.uniform(-7, 3), r.uniform(3, 11)))
         ax = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1)))
         B.track(e, "location", lambda t, x=x, v=v: tuple(Vector((x, 0, 0)) + (v * (t - t0) + Vector((0, 0, -16)) * (t - t0) ** 2 if t > t0 else Vector())), S)
-        B.track(e, "rotation_euler", lambda t, ax=ax: tuple(ax * 5 * max(0, t - t0)), S)
+        B.track(e, "rotation_euler", lambda t, ax=ax: tuple(ax * 1.5 * max(0, t - t0)), S)
     for nm in ("GBd", "GEdge", "GTag"):
         o = bpy.data.objects[nm]
         l0, r0 = o.location.copy(), o.rotation_euler.copy()
-        v = Vector((r.uniform(-6, -2), r.uniform(-3, 2), r.uniform(1, 5)))
+        v = Vector((-5, 1, 4)) if nm == "GTag" else Vector((-2.5, 0, 2))   # the tray and its glowing edge stay together
         B.track(o, "location", lambda t, l0=l0, v=v: tuple(l0 + (v * (t - t0) + Vector((0, 0, -15)) * (t - t0) ** 2 if t > t0 else Vector())), S)
-        B.track(o, "rotation_euler", lambda t, r0=r0: (r0[0] + .30 * max(0, t - t0), r0[1] - .75 * max(0, t - t0), r0[2]), S)
+        B.track(o, "rotation_euler", lambda t, r0=r0: (r0[0] + .10 * max(0, t - t0), r0[1] - .55 * max(0, t - t0), r0[2]), S)
     sh = bpy.data.materials["GRim"]
-    B.track(strength_of(sh), "default_value", lambda t: 2.6 if t < t0 else max(0, 2.6 - 9 * (t - t0)), S)
+    B.track(strength_of(sh), "default_value", lambda t: 2.6 if t < t0 else max(.8, 2.6 - 9 * (t - t0)), S)
     src = [dict(origin=(9.2, 28, 3), color=YEL, front=lambda t: 12.2 + 30 * (t - t0 + .05), gap=9, k=1.6, count=3)]
     w3 = Waves.__new__(Waves)
     w3.S, w3.src = S, src
@@ -1084,7 +1084,7 @@ def s34(S):
         b = Vector((xs[i], 42.6, 10.2))
         a = Vector((-6 + i * 3.2, 17 + i * .8, 8.5 + (i % 2) * 1.2))
         B.track(g, "location", lambda t, a=a, b=b, i=i: tuple(fly(a, b, B.smooth(t, at[i] - 1.15, at[i]), 4.5) + Vector((0, 0, .35 * sin(t * 4 + i)))), S)
-        B.track(g, "scale", lambda t, i=i: (max(.001, 1 - B.smooth(t, at[i] - .10, at[i] + .02)),) * 3, S)
+        B.track(g, "scale", lambda t, i=i: (max(.001, 1 - B.smooth(t, at[i] - .035, at[i] + .02)),) * 3, S)
     sl = B.point("SL", (0, 37, 9), 0, 3, (.9, .8, 1))
     B.track(sl.data, "energy", lambda t: 1400 * sum(math.exp(-6 * (t - a)) for a in at if t >= a) ** .7 * .5 if t >= at[0] else 0, S)
     c0, c1 = Vector((0, 40, 8.2)), Vector((0, 22, 3.8))
