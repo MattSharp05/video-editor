@@ -525,14 +525,14 @@ def lathe(prof, m, name, n=48):
 def plunger(S, grip, rope, squash=lambda t: 1.0):
     """A red sink plunger on a rope. grip(t) -> (point on the stone's face, direction it points away from the stone); rope(t) -> far end."""
     rub = B.CACHE.get("Rub") or B.mat("Rub", RED, .32, coat=.4)
-    wood = B.CACHE.get("Wood") or B.mat("Wood", (.50, .30, .13), .5, noise=(6, (.38, .21, .09), .7))
+    wood = B.CACHE.get("Wood") or B.mat("Wood", (.72, .52, .28), .5, noise=(6, (.38, .21, .09), .7))
     cord = B.CACHE.get("Cord") or B.mat("Cord", (.80, .77, .70), .9)
     B.CACHE.update(Rub=rub, Wood=wood, Cord=cord)
     e = B.empty("Plunger")
     e.rotation_mode = "QUATERNION"
-    cup = lathe([(0, .16), (.05, .20), (.07, .19), (.11, .165), (.19, .10), (.225, .03), (.225, 0), (.19, .0), (.15, .07), (0, .12)], rub, "Cup")
-    stick = B.prim("cylinder", "Stick", wood, (0, 0, .52), radius=.034, depth=.68, vertices=24)
-    knob = B.prim("uv_sphere", "Knob", wood, (0, 0, .87), radius=.052)
+    cup = lathe([(0, .24), (.06, .27), (.085, .26), (.12, .21), (.21, .14), (.25, .05), (.26, 0), (.22, .0), (.17, .08), (0, .14)], rub, "Cup")
+    stick = B.prim("cylinder", "Stick", wood, (0, 0, .58), radius=.05, depth=.84, vertices=24)
+    knob = B.prim("uv_sphere", "Knob", wood, (0, 0, 1.0), radius=.075)
     for o in (cup, stick, knob):
         o.parent = e
     for f in range(-1, S.n + 2):
@@ -541,7 +541,7 @@ def plunger(S, grip, rope, squash=lambda t: 1.0):
         e.location, e.rotation_quaternion = p, Vector(d).to_track_quat("Z", "Y")
         cup.scale = (1.06 - .06 * s, 1.06 - .06 * s, s)
         e.keyframe_insert("location", frame=f); e.keyframe_insert("rotation_quaternion", frame=f); cup.keyframe_insert("scale", frame=f)
-    tip = lambda t: Vector(grip(t)[0]) + Vector(grip(t)[1]).normalized() * .88
+    tip = lambda t: Vector(grip(t)[0]) + Vector(grip(t)[1]).normalized() * 1.05
     cd = rod(S, tip, rope, .016, cord, "Rope")
     return [cup, stick, knob, cd]
 

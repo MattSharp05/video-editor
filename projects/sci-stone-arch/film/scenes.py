@@ -221,7 +221,7 @@ def s07(S):
     for sd in (-1, 1):
         for q, z in enumerate((.2, -.05)):
             puff(S, (sd * .27, -.5, zc + z), j, 5, .13, .8, .22, .06, .75, 5 + q + sd)
-    cam(S, lambda t: (lerp((.95, -2.75, 2.35), (.70, -2.35, 2.15), sm(t, 0, S.dur)), (0, 0, zc - .02)), 35, 5.6, lambda t: (0, -.5, zc), jolts=[(j, .022)])
+    cam(S, lambda t: (lerp((.95, -3.2, 2.45), (.70, -2.8, 2.25), sm(t, 0, S.dur)), (0, 0, zc - .02)), 35, 5.6, lambda t: (0, -.5, zc), jolts=[(j, .022)])
 
 
 # ---------------------------------------------------------------- 5 pushes and pushes back
@@ -264,7 +264,7 @@ def s09(S):
         l.visible_glossy = False
         B.track(l.data, "energy", lambda t, j=j: 26 * lv(j, t), S)
     bloom(S, .5, .4)
-    cam(S, lambda t: (lerp((-.25, -3.4, cz + .75), (-.62, -2.05, cz + .42), B.out(t, 0, .7, 3)), lerp((0, 0, cz), (-.06, -.2, cz), B.out(t, 0, .7, 3))), 35)
+    cam(S, lambda t: (lerp((-.25, -3.7, cz + .75), (-.50, -2.65, cz + .46), B.out(t, 0, .7, 3)), lerp((0, 0, cz), (-.06, -.2, cz), B.out(t, 0, .7, 3))), 35)
 
 
 # ---------------------------------------------------------------- 6 stone to stone
@@ -589,10 +589,10 @@ THIN0 = .40
 def s25(S):
     lab(S, 1.15, at=(0, 2, 0))
     shut, p = S.cue("always") + .02, S.cue("work") - .02
-    e = closing(-.5, shut, .7)
+    e = closing(-.12, shut, 1.0)
     on0, on1 = (lambda t: t < shut + .05), (lambda t: t >= shut + .05)
     fr = path((p, 0), (S.dur, THIN0))
-    for T, case, at in ((.4, "thin", (0, 0, 0)), (.6, "top", TK)):
+    for T, case, at in ((.3, "thin", (0, 0, 0)), (.6, "top", TK)):
         st = arch(T=T)
         explode(S, st, e, at, T)
         for o in st.values():
@@ -612,9 +612,9 @@ def s25(S):
 def s26(S):
     lab(S, 1.15, at=(0, 2, 0))
     fell = S.cue("fell")
-    fr = path((0, THIN0), (S.cue("thinner") - .1, .86), (fell, 1.66), (S.dur, 2.25))
-    a = Sim(S, "thin", fr, T=.4, pulled=yank())
-    g = grip_on(a, 6, .4)
+    fr = path((0, THIN0), (S.cue("thinner") - .1, .68), (fell, 1.32), (S.dur, 1.95))
+    a = Sim(S, "thin", fr, T=.3, pulled=yank())
+    g = grip_on(a, 6, .3)
     plunger(S, g, rope_to(g, (1.0, -4, 9)))
     k = Sim(S, "top", path((0, THIN0), (.55, TOUCH + .05), (S.dur, 2.2)), at=TK, pulled=yank())
     g2 = grip_on(k, 6)
@@ -637,7 +637,9 @@ def s27(S):
         random.seed(q)
         for i, o in st.items():
             o["tint"] = random.random()
-            o["gL"] = o["gR"] = .62
+            x = 5.2 * q + centre(i, .6).x                              # a pulse runs along the row from "stand"
+            for nm in ("gL", "gR"):
+                prop(o, nm, lambda t, x=x: .55 + 1.5 * math.exp(-((x + 5 - 9.5 * (t - S.cue("stand") + .1)) / 1.1) ** 2), S)
     for q in range(-4, 4):
         block(1, at=(5.2 * q, 0, 0))
     bloom(S, .5, .35)

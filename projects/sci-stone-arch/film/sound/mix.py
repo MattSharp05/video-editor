@@ -121,7 +121,7 @@ m.sfx(w("held") - .02, ("synth-held", chime(NOTE[0], 1.3)), -12, hi=3000, word="
 # thinner
 m.sfx(c["s25"] + .05, "tile-clicks", -17, hi=2600, dur=.8, what="two arches shut")
 m.sfx(w("work") - .02, ("synth-slide-out-3", scrape(.6, 16)), -13, hi=2200, word="work", what="both top stones slide out")
-wp = warp((0, .40), (w("thinner") - .1 - c["s26"], .86), (w("fell") - c["s26"], 1.66), (c["s27"] - c["s26"], 2.25))
+wp = warp((0, .40), (w("thinner") - .1 - c["s26"], .68), (w("fell") - c["s26"], 1.32), (c["s27"] - c["s26"], 1.95))
 m.sfx(c["s26"], ("synth-crash-2", collapse(IMP["thin"], wp, c["s27"] - c["s26"] + .7, 90)), -3, hi=4600, what="the thin arch falls, from the bake", bed=True)
 m.sfx(w("fell") - .01, ("synth-fell", slam(17, 52, 1.1)), -5, hi=3600, word="fell", what="the first big hit")
 # the answer

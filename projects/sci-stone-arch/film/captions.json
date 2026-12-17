@@ -1,5 +1,63 @@
-{"replace": [], "cards": [
- {"shot": "s18", "in": 0.75, "out": "end", "text": "COMPUTER TEST", "y": 300, "size": 104},
- {"shot": "s23", "in": 0.1, "out": "leaned", "text": "SLOW MOTION", "y": 300, "size": 104},
- {"shot": "s26", "in": 0.1, "out": "fell", "text": "THINNER", "y": 1335, "size": 104}
-]}
+{
+ "replace": [],
+ "cards": [
+  {
+   "shot": "s18",
+   "in": 0.75,
+   "out": "end",
+   "text": "COMPUTER TEST",
+   "y": 300,
+   "size": 104
+  },
+  {
+   "shot": "s21",
+   "in": 0,
+   "out": "it",
+   "text": "REWIND",
+   "y": 300,
+   "size": 104
+  },
+  {
+   "shot": "s23",
+   "in": 0.1,
+   "out": "leaned",
+   "text": "SLOW MOTION",
+   "y": 300,
+   "size": 104
+  },
+  {
+   "shot": "s25",
+   "in": "always",
+   "out": "end",
+   "text": "THICK",
+   "y": 560,
+   "size": 92,
+   "x": 250
+  },
+  {
+   "shot": "s25",
+   "in": "always",
+   "out": "end",
+   "text": "THIN",
+   "y": 1250,
+   "size": 92
+  },
+  {
+   "shot": "s26",
+   "in": 0,
+   "out": "end",
+   "text": "THICK",
+   "y": 560,
+   "size": 92,
+   "x": 250
+  },
+  {
+   "shot": "s26",
+   "in": 0,
+   "out": "it",
+   "text": "THIN",
+   "y": 1250,
+   "size": 92
+  }
+ ]
+}

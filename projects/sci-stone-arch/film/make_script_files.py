@@ -17,7 +17,7 @@ d['claims'] += [
         "| Pull the top stone | 2.6 | 99 | 5 | 98 | Halves drop 0.4 m, meet 0.6 s later and hold; one corner breaks off |",
         "A simulation, one arch shape. Never present it as what every arch does."),
     own('F43', "With a thinner arch, pulling the top stone did bring it down.",
-        "| Ring 0.4 m instead of 0.6 m, pull the top stone | 2.1 | 99 | 8 | 302 | Falls |", "A simulation. Wider gaps (fewer stones) also fell."),
+        "| Ring 0.3 m instead of 0.6 m, pull the top stone (used in the film) | 2.4 | 98 | 8 | 326 | Falls |", "A simulation. Wider gaps (fewer stones) also fell."),
     own('F44', "In our computer test the loose stones stood by themselves with no glue.",
         "| Nothing pulled, stone blocks (9,200 kg each) | 2.3 | 106 | 0 | 0 | Stands 7 s; nothing moves 0.1 mm |", "A simulation; friction 0.5 slid apart."),
 ]

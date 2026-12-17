@@ -55,5 +55,8 @@ Final set-up, one bake each, 60 fps, 8 pieces a stone, strength 5:
 | Pull stone 12 (the foot) | 2.7 | 99 | 6 | 108 | Drops up to 0.6 m and jams; does not fall |
 | Pull the top stone | 2.6 | 99 | 5 | 98 | Halves drop 0.4 m, meet 0.6 s later and hold; one corner breaks off |
 | Ring 0.4 m instead of 0.6 m, pull the top stone | 2.1 | 99 | 8 | 302 | Falls |
+| Ring 0.3 m instead of 0.6 m, pull the top stone (used in the film) | 2.4 | 98 | 8 | 326 | Falls |
+
+The film uses 0.3 m because a silent viewer couldn't see that 0.4 m was thinner. It too stands by itself before the pull (0.004 mm).
 
 The film pulls stone 9 for the side. A repeat bake of the first set-up matched frame for frame.
