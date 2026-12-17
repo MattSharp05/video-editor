@@ -1,0 +1,291 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "objective": "After watching, the viewer can explain how an arch stands with no glue, and why a missing stone can bring it down.",
+ "misconception": "The top stone holds the whole arch up.",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "each wedge is too wide to drop through, though its weight pulls it down",
+   "claims": [
+    "F45"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "so it pushes on its neighbours and they push back",
+   "claims": [
+    "F02"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the squeeze passes from stone to stone down both sides",
+   "claims": [
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the ends push outward as well as down and must be held",
+   "claims": [
+    "F19"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "a gap breaks the path of the squeeze",
+   "claims": [
+    "F24"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SHOW",
+   "reason": "the gold line stays inside the stones"
+  },
+  {
+   "claim": "F04",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F05",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SHOW",
+   "reason": "stones grip, none slides"
+  },
+  {
+   "claim": "F07",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F08",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F09",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F10",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F12",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F13",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F14",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F15",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F17",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F18",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F19",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F20",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F21",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F22",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F23",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F24",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F25",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F27",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F28",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F29",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F33",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F34",
+   "outcome": "SHOW",
+   "reason": "the arch is drawn thick enough"
+  },
+  {
+   "claim": "F35",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F36",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F37",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F38",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F39",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F40",
+   "outcome": "CUT",
+   "reason": "not needed for the objective, or rests on a source not opened twice"
+  },
+  {
+   "claim": "F45",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F41",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F42",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  },
+  {
+   "claim": "F43",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff",
+   "qualification": true
+  },
+  {
+   "claim": "F44",
+   "outcome": "SAY",
+   "reason": "on the chain, the hook, the test or the payoff"
+  }
+ ],
+ "analogies": [],
+ "post_caption": [
+  "F07",
+  "F08",
+  "F15",
+  "F28",
+  "F29",
+  "F30",
+  "F31",
+  "F35",
+  "F38",
+  "F39"
+ ],
+ "check_question": "Why can an arch stand without glue, and why is a gap a problem?"
+}

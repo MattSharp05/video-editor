@@ -1,0 +1,152 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "This old Roman arch in Spain has no glue. But it stands!",
+   "card": "NO GLUE. STILL STANDING.",
+   "facts": [
+    "The Roman aqueduct of Segovia in Spain is built of big granite blocks with no mortar. (F07)"
+   ],
+   "promise": "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "counter-intuitive",
+   "spoken": "Pull out this arch's top stone. It might not fall!",
+   "card": "PULL THIS STONE. NO CRASH?",
+   "facts": [
+    "In the same test, pulling the top stone did not bring the arch down: the two sides leaned in and locked together. (F42)"
+   ],
+   "promise": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "gap-question",
+   "spoken": "This stone arch has no glue. So why doesn't it fall down?",
+   "card": "NO GLUE. WHY NO CRASH?",
+   "facts": [
+    "In our computer test the loose stones stood by themselves with no glue. (F44)"
+   ],
+   "promise": "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "familiar-seen-differently",
+   "frame0": "A toy exploded view: the whole arch and both end blocks, thirteen wedge stones with small even gaps between them, already closing.",
+   "moves": "Every gap is shut by the end of 'no glue'; the arch then stands still through the question.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "subject-alive",
+   "frame0": "The arch fills the frame; its top stone is already sliding out towards us, lit gold.",
+   "moves": "The stone clears the arch and the two sides start to lean. Cut before the outcome.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "unusual-framing",
+   "frame0": "A tall Roman-style arch seen from below, its wedge stones already easing apart along their joints, sky between them.",
+   "moves": "The stones drift apart so you see nothing joins them, then snap home.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "Loose stones prove 'no glue'.",
+   "risk": "A single toy arch isn't the Roman one the line names."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "None: a stone leaves as the line says they still stand.",
+   "risk": "Picture fights the words."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Roman arch, visible joints, then solid on 'still stand'.",
+   "risk": "Needs a convincing aqueduct in the first second."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "Shows separate stones.",
+   "risk": "Nothing is pulled, so the claim has no picture."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The stone slides out as it is named.",
+   "risk": "Viewer may expect the outcome at once."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Every stone moves.",
+   "risk": "Hides which stone is the top one."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Gaps close on 'no glue' and the arch holds: the question is visible.",
+   "risk": "Floating stones could look like magic if held too long."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Threatens the fall the line asks about.",
+   "risk": "Starts the test before the question."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Open joints show there's no glue.",
+   "risk": "Two ideas, Roman and glue, at once."
+  }
+ ],
+ "selected": {
+  "verbal": "H3",
+  "visual": "V1",
+  "why": "The closing gaps show 'no glue' as it is said and the standing arch then raises the very question the last line answers, without showing the squeeze or giving away the top-stone twist.",
+  "judge": "fresh agent, 2026-12-17 (H1 7, H2 10, H3 11)",
+  "fixes": [
+   "Frame 0: make the gaps read as a toy exploded view, not stones hovering by magic: the whole arch and both end blocks in frame, small even gaps, already closing at frame 0.",
+   "Have every gap shut by the end of 'no glue' (about 1.5 s), then hold the arch completely still through 'So why doesn't it fall down?'. The closing is animation; the standing arch must match the computer test (F44).",
+   "No arrows, glow, squeeze cue or highlighted top stone in the hook: those belong to the explanation.",
+   "Sound-off: H3 has a card but V1 says none. Either show the card at frame 0, reworded to 'NO GLUE. WHY DOESN'T IT FALL?', or set the card to none and have the first caption on screen at frame 0. Don't show both.",
+   "Relabel V1's approach as familiar-seen-differently (an exploded object): apparent-impossibility requires something physically real, and floating stones aren't. Then give V3 another approach so the three stay different.",
+   "H3's facts: rest the line on F44 only; F07 is about Segovia, not this arch. Keep the spoken line as written."
+  ]
+ }
+}

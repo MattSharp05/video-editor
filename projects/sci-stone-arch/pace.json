@@ -1,0 +1,233 @@
+{
+ "target_s": 60,
+ "pauseScale": 0.5,
+ "structure": "mystery-explanation-payoff",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "This stone arch has no glue. So why doesn't it fall down?",
+   "caption": "This stone arch has no glue. So why doesn't it fall down?",
+   "stress": [
+    "no glue",
+    "fall down"
+   ],
+   "direction": "Lean in, half a smile, as if daring them to look closer; land both stressed ideas.",
+   "ideas": 1,
+   "claims": [
+    "F44"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "misconception",
+   "tone": "explain",
+   "text": "You might think the top stone holds it up. But no stone does it alone.",
+   "caption": "You might think the top stone holds it up. But no stone does it alone.",
+   "stress": [
+    "top stone",
+    "alone"
+   ],
+   "direction": "Agree kindly on the first half, then shake your head and set \"alone\" down firmly.",
+   "ideas": 1,
+   "claims": [
+    "F26",
+    "F16"
+   ]
+  },
+  {
+   "id": "3",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Each stone is a wedge. Wide at the top, narrow at the bottom.",
+   "caption": "Each stone is a wedge. Wide at the top, narrow at the bottom.",
+   "stress": [
+    "wedge"
+   ],
+   "direction": "Quieter, as if holding one up between you; draw out \"wide\", pinch \"narrow\".",
+   "ideas": 1,
+   "claims": [
+    "F45"
+   ]
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Its weight pulls it down. But it jams between its neighbours.",
+   "caption": "Its weight pulls it down. But it jams between its neighbours.",
+   "stress": [
+    "weight",
+    "jams"
+   ],
+   "direction": "Sink a little on \"down\"; stop it dead on \"jams\".",
+   "ideas": 1,
+   "claims": [
+    "F45"
+   ],
+   "say": "Its weight pulls it down. But it jams between its neighbors.",
+   "link": "L1"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "It pushes on them, and they push back. That's a squeeze!",
+   "caption": "It pushes on them, and they push back. That's a squeeze!",
+   "stress": [
+    "push back",
+    "squeeze"
+   ],
+   "direction": "Press into \"pushes\"; answer it, just as strong, on \"push back\"; name the squeeze with a grin.",
+   "ideas": 1,
+   "claims": [
+    "F02"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The squeeze passes from stone to stone, down both sides.",
+   "caption": "The squeeze passes from stone to stone, down both sides.",
+   "stress": [
+    "stone to stone",
+    "both sides"
+   ],
+   "direction": "Let it travel: even steps on \"stone to stone\", then slide down.",
+   "ideas": 1,
+   "claims": [
+    "F02"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "At the ends, it pushes outward. Heavy blocks stop them sliding apart.",
+   "caption": "At the ends, it pushes outward. Heavy blocks stop them sliding apart.",
+   "stress": [
+    "outward",
+    "heavy blocks"
+   ],
+   "direction": "Open out on \"outward\"; plant \"heavy blocks\" like setting them down.",
+   "ideas": 2,
+   "claims": [
+    "F19"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "8",
+   "role": "rest",
+   "tone": "question",
+   "text": "So what if one stone goes missing?",
+   "caption": "So what if one stone goes missing?",
+   "stress": [
+    "missing"
+   ],
+   "direction": "Mischievous and slow; lift on \"missing\", then let it hang.",
+   "ideas": 0,
+   "claims": []
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The squeeze can't cross a gap. So we tested this arch on a computer.",
+   "caption": "The squeeze can't cross a gap. So we tested this arch on a computer.",
+   "stress": [
+    "gap",
+    "computer"
+   ],
+   "direction": "Firm on \"gap\"; then brighten, rolling up your sleeves.",
+   "ideas": 2,
+   "claims": [
+    "F24",
+    "F44"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "10",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "First, we pulled a side stone. Crash!",
+   "caption": "First, we pulled a side stone. Crash!",
+   "stress": [
+    "side stone",
+    "Crash"
+   ],
+   "direction": "Calm set-up, a short held breath, then a big round \"Crash\".",
+   "ideas": 1,
+   "claims": [
+    "F41"
+   ]
+  },
+  {
+   "id": "11",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "caption": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "stress": [
+    "top one",
+    "closed the gap"
+   ],
+   "direction": "Expect the same again; slow down on \"leaned in\"; then real surprise on \"closed the gap\".",
+   "ideas": 2,
+   "claims": [
+    "F42"
+   ]
+  },
+  {
+   "id": "12",
+   "role": "limit",
+   "tone": "explain",
+   "text": "That doesn't always work. When the arch was thinner, it fell.",
+   "caption": "That doesn't always work. When the arch was thinner, it fell.",
+   "stress": [
+    "thinner"
+   ],
+   "direction": "Honest and level, a small shake of the head, no drama.",
+   "ideas": 1,
+   "claims": [
+    "F43"
+   ]
+  },
+  {
+   "id": "13",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.",
+   "caption": "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.",
+   "stress": [
+    "no glue",
+    "weight squeezes",
+    "blocks"
+   ],
+   "direction": "A beat first. Slow and sure; give each stressed idea its own step, and settle on \"hold them in\".",
+   "ideas": 1,
+   "claims": [
+    "F02",
+    "F19"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "13"
+  },
+  {
+   "kind": "mid",
+   "opens": "8",
+   "closes": "11",
+   "question": "What happens if one stone goes missing?"
+  }
+ ]
+}

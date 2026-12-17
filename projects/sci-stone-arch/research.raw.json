@@ -1,0 +1,795 @@
+{
+  "topic": "How a mortarless stone arch stands up, and why taking out one stone brings it down",
+  "researched": "researcher subagent, 2026-12-17; fact-check pass not yet done",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "What carries the load in a masonry arch, and why does stone suit that?",
+      "answer": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "Why does no mortar or glue need to hold it, and which real, still-standing arches were built without mortar?",
+      "answer": [
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F39",
+        "F40",
+        "F04",
+        "F31"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "How are arches built, what is the centring, and when does the arch begin to stand on its own?",
+      "answer": [
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "What do the ends push on, and what happens if they spread?",
+      "answer": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "What exactly happens if one stone is removed? Is the keystone special? Can an arch survive losing a stone?",
+      "answer": [
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F16"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "Does adding weight on top make an arch stronger or more stable, and what are the limits?",
+      "answer": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "Which popular beliefs are false, and where do the sayings come from?",
+      "answer": [
+        "F37",
+        "F38",
+        "F26",
+        "F11",
+        "F13"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "An arch is a hanging chain turned upside down: the chain is all pull, the arch is all squeeze.",
+      "quote": "The chain can support only tension, and the masonry arch acts in compression.",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The idea is Robert Hooke's, 1675. The chain's curve and the stones' outline need not match: the line only has to fit inside the stones.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1)",
+        "url": "https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+        "quote": "the shape of the chain hanging in tension loaded by its own weight is the same as that of the arch which will carry the loads in compression"
+      }
+    },
+    {
+      "id": "F02",
+      "claim": "The squeezing force runs from stone to stone along a path called the line of thrust.",
+      "quote": "This is a theoretical line, which represents the path of the resultants of the compressive forces through the stone structure.",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "A calculated line, not something visible. Many such lines are possible in one arch; a drawing shows one of them.",
+      "verification": "primary",
+      "second_source": {
+        "title": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge",
+        "url": "https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+        "quote": "The line of thrust represents the line of forces within the arch due to the applied loads"
+      }
+    },
+    {
+      "id": "F03",
+      "claim": "An arch stands as long as a line of thrust fits inside its stones.",
+      "quote": "For a pure compression structure to be in equilibrium with the applied loads there must be a line of thrust that lies entirely within the masonry section.",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Assumes stone has no pulling strength, does not crush and does not slide (Heyman's three assumptions).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1)",
+        "url": "https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+        "quote": "thrusts must lie within the boundaries of the construction"
+      }
+    },
+    {
+      "id": "F04",
+      "claim": "Stone is very weak when pulled, so a shape that only squeezes it suits it.",
+      "quote": "Stone is very weak in tension, and mortar joints do not provide significant tensile resistance between stones.",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "'Suits it' is our inference; the quote covers the weakness in tension and the mortar.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arch Bridges, NOVA Online: Super Bridge, PBS/WGBH, 2000",
+        "url": "https://www.pbs.org/wgbh/nova/bridge/meetarch.html",
+        "quote": "arch bridges must be made of materials that are strong under compression"
+      }
+    },
+    {
+      "id": "F05",
+      "claim": "The squeeze in an old stone building is usually far below what would crush the stone; shape matters more than strength.",
+      "quote": "stresses are typically an order of magnitude below the failure stress of the masonry",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "'Typically': very large spans or cracked edges can differ. 'An order of magnitude' means about ten times.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Ochsendorf, Lecture 3, Analysis of Historic Structures (4.448), MIT OpenCourseWare, 2004",
+        "url": "https://ocw.mit.edu/courses/4-448-analysis-of-historic-structures-fall-2004/6447591f54b88d0e92df0476fb040b73_lec3_masonry2.pdf",
+        "quote": "stability, not strength, governs the safety"
+      }
+    },
+    {
+      "id": "F06",
+      "claim": "Friction between the squeezed stones is usually enough to stop them sliding.",
+      "quote": "the very high friction between stones is sufficient to prevent sliding in most cases",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "'In most cases'; the source says there are exceptions. Wedge shape and squeeze work together with friction.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Prusias ad Hypium dry-joint Roman bridge study, Buildings 11(7):313, MDPI, 2021",
+        "url": "https://www.mdpi.com/2075-5309/11/7/313/htm",
+        "quote": "The thrust between stone blocks due to the arching effect and the corresponding friction forces are the main components maintaining the structural stability"
+      }
+    },
+    {
+      "id": "F07",
+      "claim": "The Roman aqueduct of Segovia in Spain is built of big granite blocks with no mortar.",
+      "quote": "Constructed using large granite blocks set ‘dry’ (without mortar)",
+      "source": "Aqueduct, Turismo de Segovia (city tourist office), https://turismodesegovia.com/en/monuments/1-acueduct",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Some arches were rebuilt in later centuries (not checked here). The water channel on top is a separate part.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Acueducto de Segovia, American Society of Civil Engineers historic landmarks",
+        "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia",
+        "quote": "carefully fitted together to support themselves without the use of mortar"
+      }
+    },
+    {
+      "id": "F08",
+      "claim": "Segovia's aqueduct dates from the early 2nd century AD, under Emperor Trajan.",
+      "quote": "Early 2nd century AD (reign of Emperor Trajan ).",
+      "source": "Aqueduct, Turismo de Segovia (city tourist office), https://turismodesegovia.com/en/monuments/1-acueduct",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "Sources disagree: ASCE prints 'Completion Date 1-99 AD' but also says Trajan (who ruled from 98); Spain.info says from the second half of the 1st to the early 2nd century. 'About 1,900 years old' or 'nearly 2,000' is the safe wording.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Segovia aqueduct, Spain's official tourism site",
+        "url": "https://www.spain.info/en/places-of-interest/segovia-aqueduct/",
+        "quote": "from the second half of the first century to the early 2nd century CE"
+      }
+    },
+    {
+      "id": "F09",
+      "claim": "Segovia's aqueduct holds together about 20,400 stone blocks without mortar or cement.",
+      "quote": "There is no mortar or cement between the 20,400 blocks of stone, which remain standing solidly in a perfect balance of forces.",
+      "source": "Segovia aqueduct, Spain's official tourism site, https://www.spain.info/en/places-of-interest/segovia-aqueduct/",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "Counts conflict: ASCE says 'over 24,000'. Say 'more than 20,000'. This is the whole aqueduct's blocks, not the stones in one arch.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Acueducto de Segovia, American Society of Civil Engineers historic landmarks",
+        "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia",
+        "quote": "using over 24,000 Guadarrama granite blocks"
+      }
+    },
+    {
+      "id": "F10",
+      "claim": "The biggest arch of the Roman Prusias ad Hypium bridge in Turkey is a ring of 17 stones spanning 5.81 metres.",
+      "quote": "Property Main Arch Northern Arch Southern Arch Span 5.81 m 4.71 m 4.89 m Rise 2.41 m 1.89 m 1.86 m Thickness 0.577 m 0.527 m 0.546 m Angle of embrace 159 o 157 o 150 o Number of stones 17 14 15",
+      "source": "Prusias ad Hypium dry-joint Roman bridge study, Buildings 11(7):313, MDPI, 2021, https://www.mdpi.com/2075-5309/11/7/313/htm",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Table 1, read across: Main, Northern, Southern arch. 17 counts stones along the curve; the bridge is also two to four stones wide. Out of use since a 1963 flood.",
+      "verification": "primary"
+    },
+    {
+      "id": "F11",
+      "claim": "That Roman bridge (Prusias ad Hypium) has no mortar and no clamps between its stones.",
+      "quote": "Clamp binders or mortar were not used between the adjacent blocks.",
+      "source": "Prusias ad Hypium dry-joint Roman bridge study, Buildings 11(7):313, MDPI, 2021, https://www.mdpi.com/2075-5309/11/7/313/htm",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The study judged it unsafe in a strong earthquake and proposed strengthening.",
+      "verification": "primary"
+    },
+    {
+      "id": "F12",
+      "claim": "Each stone in that bridge's arches weighs around 0.5 to 1.5 tons.",
+      "quote": "each stone weighs around 0.5 to 1.5 tons",
+      "source": "Prusias ad Hypium dry-joint Roman bridge study, Buildings 11(7):313, MDPI, 2021, https://www.mdpi.com/2075-5309/11/7/313/htm",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Prusias ad Hypium bridge only.",
+      "verification": "primary"
+    },
+    {
+      "id": "F13",
+      "claim": "At the Pont du Gard in France the stones stand without mortar; only the top tier, which carried the water, uses it.",
+      "quote": "the bridge is held together by mortar only in its top tier; the stones in the rest of the structure stay together by the sheer force of their own weight",
+      "source": "Arch Bridges, NOVA Online: Super Bridge, PBS/WGBH, 2000, https://www.pbs.org/wgbh/nova/bridge/meetarch.html",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "So 'no mortar at all' is false for this bridge. NOVA's date ('before the birth of Christ') is out of date: the site itself says 1st century AD.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Site du Pont du Gard, France.fr (official tourism site, in French)",
+        "url": "https://www.france.fr/fr/article/site-du-pont-du-gard/",
+        "quote": "Seule la partie la plus élevée, à la hauteur du canal, est faite de moellons liés au mortier."
+      }
+    },
+    {
+      "id": "F14",
+      "claim": "In New Hampshire, USA, 19th-century builders also made stone arch bridges without mortar, from carefully cut stones.",
+      "quote": "the stones used for these bridges had to be carefully cut and fitted in order to create structures without the need for mortar",
+      "source": "Five Stone Arch Bridges, American Society of Civil Engineers historic landmarks, https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/five-stone-arch-bridges",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Five bridges; the landmark listing at inventionandtech.com dates them from about 1830 to about 1866. The stated reason was that the lime mortar of the day was unsuitable.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Citto & Woodham, Evaluating Existing and Historic Stone Arch Bridges, STRUCTURE magazine, May 2015",
+        "url": "https://www.structuremag.org/article/evaluating-existing-and-historic-stone-arch-bridges/",
+        "quote": "Dry-laid construction was likely used for most of the early bridges"
+      }
+    },
+    {
+      "id": "F15",
+      "claim": "Builders set the arch stones on a temporary wooden support called centring, put the top stone in last, then took the wood away.",
+      "quote": "once the arch was finished, the wooden centring was carefully removed.",
+      "source": "Amazing Arches, Richborough teachers' kit KS2, English Heritage, https://www.english-heritage.org.uk/siteassets/home/learn/teaching-resources/cross-curricular-learning/amazing-arches-pages-55-59-richborough-teachers-kit-ks2.pdf",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Spelled 'centring' (UK) or 'centering' (US). The keystone-last order is in the preceding sentence of the same source.",
+      "verification": "primary",
+      "second_source": [
+        {
+          "title": "Amazing Arches, Richborough teachers' kit KS2, English Heritage",
+          "url": "https://www.english-heritage.org.uk/siteassets/home/learn/teaching-resources/cross-curricular-learning/amazing-arches-pages-55-59-richborough-teachers-kit-ks2.pdf",
+          "quote": "the keystone (centre stone) was placed last"
+        },
+        {
+          "title": "Arches and Vaults, ARTH 109 course page, SUNY Oneonta",
+          "url": "https://www.oneonta.edu/faculty/farberas/arth/arth109/Arch_Vaults.html",
+          "quote": "When the voussoirs have been fitted, the centering is removed and the arch stands unaided."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "claim": "A wedge-stone arch cannot stand until every stone is in place.",
+      "quote": "Since an arch depends on the interdependence of its parts, it will not stand until each of its parts is in place.",
+      "source": "Arches and Vaults, ARTH 109 course page, SUNY Oneonta, https://www.oneonta.edu/faculty/farberas/arth/arth109/Arch_Vaults.html",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "A university art-history page, not an engineering test. Applies to a wedge-stone arch built on centring, not to domes or corbelled arches.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arch Bridges, NOVA Online: Super Bridge, PBS/WGBH, 2000",
+        "url": "https://www.pbs.org/wgbh/nova/bridge/meetarch.html",
+        "quote": "the structure is completely unstable until the two spans meet in the middle"
+      }
+    },
+    {
+      "id": "F17",
+      "claim": "When the centring is lowered, the arch starts carrying itself and the stones press on each other.",
+      "quote": "From that moment onwards, piers were supporting the weight of the vaults, and the vaults were properly working in compression.",
+      "source": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023, https://www.bridgeweb.com/Arch-mastery/9037",
+      "source_type": "press",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Deba Bridge, Spain (completed 1866, rebuilt after a 2018 collapse). Its rebuilt arches were grouted, so use it for the moment of lowering, not as a dry arch.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023",
+        "url": "https://www.bridgeweb.com/Arch-mastery/9037",
+        "quote": "It was possible to observe the gradual detachment of the vault from the centring."
+      }
+    },
+    {
+      "id": "F18",
+      "claim": "Once an arch carries itself, small gaps can open between some stones; that is normal.",
+      "quote": "cracking is the natural way that masonry adjusts to small and inevitable changes in the boundary conditions",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "'Cracks' here are joints opening slightly between stones, not stones breaking.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Philippe Block, Equilibrium Systems: Studies in Masonry Structure (SMArchS thesis), MIT, 2005",
+        "url": "http://web.mit.edu/masonry/papers/block_SMArchS_2005.pdf",
+        "quote": "from the moment a masonry arch is being de-centered it can be assumed to be in a cracked state"
+      }
+    },
+    {
+      "id": "F19",
+      "claim": "An arch pushes outwards at its ends, and something heavy has to push back.",
+      "quote": "Traditional masonry structures consist of arches that thrust, and buttresses which resist the thrust.",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The ends also carry the weight straight down: the push is down and out together. In a row of arches neighbours push against each other; the end ones need the solid support.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arch Bridges, NOVA Online: Super Bridge, PBS/WGBH, 2000",
+        "url": "https://www.pbs.org/wgbh/nova/bridge/meetarch.html",
+        "quote": "These supports, called the abutments, carry the load and keep the ends of the bridge from spreading out."
+      }
+    },
+    {
+      "id": "F20",
+      "claim": "In one worked example, a half-circle arch pushes sideways with at least 16 percent of its own weight.",
+      "quote": "16% and 25% for the semicircular arch",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "Calculated, for one shape only (thickness 18% of the radius, own weight only). 16% is the minimum and 25% the maximum sideways push; flatter arches push harder.",
+      "verification": "primary"
+    },
+    {
+      "id": "F21",
+      "claim": "If the ends spread, the top of the arch sinks and the outward push grows.",
+      "quote": "Moving the supports apart causes the crown of the arch to descend and increases the thrust of the arch.",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The wall below can then lean further, so it can feed on itself; the source calls this typical of old masonry.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006",
+        "url": "https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+        "quote": "the deforming arch becomes more and more shallow, resulting in an increase of horizontal thrust"
+      }
+    },
+    {
+      "id": "F22",
+      "claim": "A spreading arch cracks into pieces that turn like hinges; three hinges still stand, a fourth brings it down.",
+      "quote": "Failure occurs when there are more than three hinges",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Simplified; the hinge idea assumes stones do not slide.",
+      "verification": "primary",
+      "second_source": [
+        {
+          "title": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006",
+          "url": "https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+          "quote": "three hinges create a statically determinate structure"
+        },
+        {
+          "title": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1)",
+          "url": "https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+          "quote": "for an arch this is the basic mechanism of collapse"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "claim": "In a lab test, two small model arches fell when their feet had moved apart by 7.8 and 15.4 percent of the gap.",
+      "quote": "16.9% 15.4% -8.9% 8.8% 7.8% -11.4%",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Table 5.4, row '% Span increase just before collapse': predicted, test, difference for each arch. 15.4% was the thicker arch. Models of separate concrete blocks, not real bridges.",
+      "verification": "primary",
+      "second_source": {
+        "title": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge",
+        "url": "https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+        "quote": "Both arches were tested to collapse by spreading the supports"
+      }
+    },
+    {
+      "id": "F24",
+      "claim": "The squeeze needs stone to travel through: it cannot jump a gap.",
+      "quote": "compressive forces cannot travel through the air",
+      "source": "Block, DeJong & Ochsendorf, 'As Hangs the Flexible Line: Equilibrium of Masonry Arches', Nexus Network Journal 8(2), 2006, https://web.mit.edu/masonry/papers/block_dejong_ochs_NNJ.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The authors say this about hinges in a cracked arch, not about a missing stone. Using it to explain a missing stone is our inference, and the collapse that follows is too: no source read tests removing a stone.",
+      "verification": "primary"
+    },
+    {
+      "id": "F25",
+      "claim": "The Roman writer Seneca wrote that a stone arch would collapse if its stones did not hold each other up.",
+      "quote": "Our relations with one another are like a stone arch, which would collapse if the stones did not mutually support each other, and which is upheld in this very way.",
+      "source": "Seneca, Moral Letters to Lucilius, Letter 95.53, transl. R. M. Gummere, Wikisource, https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_95",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "A Roman philosopher's comparison with people, not engineering. Letter date (about 1st century AD) is not on the page quoted.",
+      "verification": "primary"
+    },
+    {
+      "id": "F26",
+      "claim": "The top stone is not doing a special job: every stone in the ring is needed.",
+      "quote": "all voussoirs are equally necessary and substantial",
+      "source": "Elements: the arch, dormakaba blog, https://blog.dormakaba.com/elements-the-arch",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "A door-maker's blog, in general terms. No engineering source read says this in so many words; it follows from the line of thrust running through every stone. 'Needed' holds for a ring one stone thick and one stone wide.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arches and Vaults, ARTH 109 course page, SUNY Oneonta",
+        "url": "https://www.oneonta.edu/faculty/farberas/arth/arth109/Arch_Vaults.html",
+        "quote": "it will not stand until each of its parts is in place"
+      }
+    },
+    {
+      "id": "F27",
+      "claim": "To take a real arch apart, engineers first moved its weight onto a steel support, then lifted out the top stones.",
+      "quote": "The bridge disassembly process began with the transfer of the self-weight load from the vault to the supporting steel structure.",
+      "source": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023, https://www.bridgeweb.com/Arch-mastery/9037",
+      "source_type": "press",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Deba Bridge, Spain, a wide vault already badly damaged. The start with the keystone is in the second quote.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023",
+        "url": "https://www.bridgeweb.com/Arch-mastery/9037",
+        "quote": "The vaults disassembly started with the keystone of V2 and V3, followed by two to three adjacent rows."
+      }
+    },
+    {
+      "id": "F28",
+      "claim": "A wide, thick bridge arch can lose part of itself and still stand: Spain's Deba Bridge partly collapsed in 2018 but stayed up long enough to be propped and saved.",
+      "quote": "This happened to Deba Bridge on 5 July 2018, when a 0.8m sudden settlement of the central pier provoked a partial collapse of the adjacent vaults, leaving the structure in a precarious condition and exposing it to a global collapse",
+      "source": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023, https://www.bridgeweb.com/Arch-mastery/9037",
+      "source_type": "press",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "The cause was a pier sinking 0.8 m, not a removed stone, and it needed emergency support. Shows that a wide vault has spare paths a one-stone-wide ring does not have (our inference).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Javier Leon, Arch mastery (Deba Bridge restoration), Bridge Design & Engineering, 21 Feb 2023",
+        "url": "https://www.bridgeweb.com/Arch-mastery/9037",
+        "quote": "Although the vault was severely damaged, it still worked under no negligible compressive forces."
+      }
+    },
+    {
+      "id": "F29",
+      "claim": "A stone that only slips a little does not always mean collapse: some stones drop slightly when the centring comes out.",
+      "quote": "It is not uncommon for individual stone blocks to drop slightly at that time.",
+      "source": "Bob Wright, Great Musgrave bridge lessons learned, Rail Engineer, 27 Oct 2022, https://www.railengineer.co.uk/?p=46041",
+      "source_type": "press",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "UK railway bridges with mortar joints. The same article says dropping of voussoirs after mortar loss is a cause for concern. Slipping is different from removal.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Arches, Dry Stone Walling handbook, The Conservation Volunteers (UK)",
+        "url": "https://conservationhandbooks.com/dry-stone-walling-introduction/dry-stone-features/arches/",
+        "quote": "even if a stone slips slightly it should not fall out"
+      }
+    },
+    {
+      "id": "F30",
+      "claim": "Weight on top locks a mortarless arch together.",
+      "quote": "The weight on the arch locks it together and strengthens it.",
+      "source": "Arches, Dry Stone Walling handbook, The Conservation Volunteers (UK), https://conservationhandbooks.com/dry-stone-walling-introduction/dry-stone-features/arches/",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Small dry stone arches in walls. True for spread-out weight, up to a limit (see the next claims).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Callaway, Gilbert & Smith, Influence of backfill on the capacity of masonry arch bridges, ICE Bridge Engineering 165(3), 2012",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/78781/1/Callaway_et_al_2012.pdf",
+        "quote": "‘pre-stressing’ effect arising from the self-weight of the soil"
+      }
+    },
+    {
+      "id": "F31",
+      "claim": "An arch with little weight above it may need mortar after all.",
+      "quote": "the lack of weight means that the arch must be mortared to hold it together",
+      "source": "Arches, Dry Stone Walling handbook, The Conservation Volunteers (UK), https://conservationhandbooks.com/dry-stone-walling-introduction/dry-stone-features/arches/",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Practical advice for garden and gateway arches; careful model arches do stand dry. Narrows the 'no glue' premise.",
+      "verification": "primary"
+    },
+    {
+      "id": "F32",
+      "claim": "Keep adding weight and at some point the arch suddenly gives way, though the stones themselves are not crushed.",
+      "quote": "stresses remain low but an unstable mechanism of collapse is formed",
+      "source": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1), https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Heyman's example is a single load P on a half-circle arch; the failure is four hinges opening.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1)",
+        "url": "https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+        "quote": "However, at a certain value ofPa sudden change puts an end to this stability."
+      }
+    },
+    {
+      "id": "F33",
+      "claim": "A single heavy load a quarter of the way across is the classic way to break an arch: four hinges open.",
+      "quote": "the four hinges collapse mechanism is the collapse mode for an arch loaded with a vertical concentrated force in the quarter-span of the arch",
+      "source": "Betti, Drosopoulos & Stavroulakis, Two non-linear finite element models developed for the assessment of failure of masonry arches, C. R. Mecanique 336, 2008, https://comptes-rendus.academie-sciences.fr/mecanique/item/10.1016/j.crme.2007.10.014.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Engineers load bridges there in tests because the lowest failure load is expected there (same paper, Prestwood bridge). It compares with loads at other points, not with even loads.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Betti, Drosopoulos & Stavroulakis, Two non-linear finite element models developed for the assessment of failure of masonry arches, C. R. Mecanique 336, 2008",
+        "url": "https://comptes-rendus.academie-sciences.fr/mecanique/item/10.1016/j.crme.2007.10.014.pdf",
+        "quote": "where the lower load value leading to failure was expected"
+      }
+    },
+    {
+      "id": "F34",
+      "claim": "A half-circle arch has to be thick enough: a little over a tenth of its radius, or it cannot hold even itself.",
+      "quote": "the critical thickness ratio is found to be 0.1075 for an arch subtending 180°",
+      "source": "John Ochsendorf, Collapse of Masonry Structures (PhD thesis), University of Cambridge, https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Exactly 0.1075 of the radius in theory, for an even half-circle under its own weight; real arches need more. A drawn or modelled arch thinner than this would not stand.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Philippe Block, Equilibrium Systems: Studies in Masonry Structure (SMArchS thesis), MIT, 2005",
+        "url": "http://web.mit.edu/masonry/papers/block_SMArchS_2005.pdf",
+        "quote": "The arch with a thickness to radius (t/R) ratio of 0.08 is too thin to contain a thrust line and therefore, would not stand under its own weight"
+      }
+    },
+    {
+      "id": "F35",
+      "claim": "In Wales in the mid-1700s, a bridge at Pontypridd stood for about six weeks, then its badly balanced weight forced the top stones out and it fell.",
+      "quote": "stood for a period of about six weeks before collapsing. Edward's inexperience in this type of construction had become apparent with the finished bridge being ill balanced forcing it's keystones out",
+      "source": "History of the Old Bridge, Pontypridd heritage trail, Rhondda Cynon Taf council, https://webapps.rctcbc.gov.uk/heritagetrail/english/taf/historyoldbridge.html",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "The council page cites 'contemporary reports' for six weeks and an old article for the cause; attempts and dates vary by source (Cadw: collapsed in 1751).",
+      "verification": "primary",
+      "second_source": {
+        "title": "Pontypridd Bridge, listed building 13497, Cadw",
+        "url": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=13497",
+        "quote": "The second bridge, of a single span, collapsed in 1751."
+      }
+    },
+    {
+      "id": "F36",
+      "claim": "The builder, William Edwards, fixed it by cutting three round holes through each side to lighten it.",
+      "quote": "he lessened the pressure on the haunches of the arch by providing three cylindrical holes in each of them",
+      "source": "William Edwards, Dictionary of Welsh Biography, https://biography.wales/article/s-EDWA-WIL-1719",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Cadw dates the finished bridge to 1756 and it is a Grade I listed structure today; the Dictionary of Welsh Biography gives 1746-54 for the attempts. A rubble stone bridge, not a dry wedge-stone one.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Pontypridd Bridge, listed building 13497, Cadw",
+        "url": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=13497",
+        "quote": "Pontypridd Bridge was completed in 1756"
+      }
+    },
+    {
+      "id": "F37",
+      "claim": "'An arch never sleeps' was printed by a 19th-century architecture writer, James Fergusson, who said it was a Hindu saying.",
+      "quote": "As they quaintly express it, \" An arch never sleeps,\" and it is true that by its thrust and pressure it is always tending to tear a building to pieces",
+      "source": "James Fergusson, The Illustrated Handbook of Architecture, vol. 1, London, 1855, https://archive.org/details/illustratedhandb01ferguoft",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "Book dated 1855. Earliest printing found, not proven first. Only Fergusson's word that it is a Hindu saying; no Indian source found. The page number (xxxv) is from a secondary report. His wording about Hindus is a 19th-century European view.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Dominic d'Angelo, Borrowed knowledge: 'The arch never sleeps', 2026",
+        "url": "https://greekthomson.substack.com/p/borrowed-knowledge-the-arch-never",
+        "quote": "wrote of the Hindus that"
+      }
+    },
+    {
+      "id": "F38",
+      "claim": "The outward push really never stops, but old stone buildings are still very stable.",
+      "quote": "the mere survival of ancient buildings implies an extreme stability of their structure",
+      "source": "Jacques Heyman, The Stone Skeleton, Cambridge University Press (publisher's excerpt of chapter 1), https://assets.cambridge.org/97810096/82367/excerpt/9781009682367_excerpt.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "The quote supports the second half; the constant push is F19 (an arch thrusts as long as it has weight).",
+      "verification": "primary"
+    },
+    {
+      "id": "F39",
+      "claim": "Segovia's aqueduct has 167 arches and is 28.10 metres tall at its highest.",
+      "quote": "Maximum height: 28.10 m. Total number of arches: 167.",
+      "source": "Aqueduct, Turismo de Segovia (city tourist office), https://turismodesegovia.com/en/monuments/1-acueduct",
+      "source_type": "other",
+      "accessed": "2026-12-17",
+      "confidence": "high",
+      "caveat": "A search report (page not read) says the regional tourism site counts 166 arches. 'About 28 metres' is safe.",
+      "verification": "primary",
+      "second_source": {
+        "title": "Segovia aqueduct, Spain's official tourism site",
+        "url": "https://www.spain.info/en/places-of-interest/segovia-aqueduct/",
+        "quote": "where it is 28.10 m high, with a total of 167 arches"
+      }
+    },
+    {
+      "id": "F40",
+      "claim": "The Prusias ad Hypium bridge was probably built by the Romans between 69 and 96 AD.",
+      "quote": "the bridge was likely built between 69–96 AC during the Roman period",
+      "source": "Prusias ad Hypium dry-joint Roman bridge study, Buildings 11(7):313, MDPI, 2021, https://www.mdpi.com/2075-5309/11/7/313/htm",
+      "source_type": "academic",
+      "accessed": "2026-12-17",
+      "confidence": "medium",
+      "caveat": "The paper cites another work for the date; 'likely'.",
+      "verification": "primary"
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "The keystone holds the whole arch up.",
+      "where_seen": "Washoe County Library activity sheet: 'This keystone keeps the rest of the arch from falling down.'",
+      "verdict": "misleading",
+      "evidence": "It is normally set last, so the arch cannot stand before it, but the same is true of every other stone (F16, F26). No engineering source read gives the keystone a bigger load role."
+    },
+    {
+      "belief": "The Romans always used mortar.",
+      "where_seen": "common assumption; no specific source traced",
+      "verdict": "false",
+      "evidence": "F07, F11, F13. They also used mortar and concrete widely, so 'the Romans never used mortar' is false too."
+    },
+    {
+      "belief": "The Pont du Gard has no mortar at all.",
+      "where_seen": "popular articles found in search",
+      "verdict": "false",
+      "evidence": "F13: the top tier is mortared."
+    },
+    {
+      "belief": "An arch never sleeps.",
+      "where_seen": "Fergusson 1855; architecture teaching; an Open University podcast title",
+      "verdict": "partly true",
+      "evidence": "The thrust is constant, but the idea that it is always tearing the building apart is not how Heyman describes surviving masonry (F19, F37, F38)."
+    },
+    {
+      "belief": "More weight always makes an arch stronger.",
+      "where_seen": "implied by 'weight locks it together' explanations",
+      "verdict": "partly true",
+      "evidence": "Spread weight helps (F30); a concentrated or lopsided load can open four hinges (F32, F33)."
+    },
+    {
+      "belief": "A cracked arch is about to fall.",
+      "where_seen": "named and corrected in Block, DeJong & Ochsendorf 2006",
+      "verdict": "mostly false",
+      "evidence": "'large cracks do not necessarily signify that the structure is in immediate danger of collapse'; but cracks do need checking by an engineer."
+    },
+    {
+      "belief": "If an arch stands for five minutes after the forms come out, it will stand 500 years.",
+      "where_seen": "'an old saying' in Lienhard, Engines of Our Ingenuity 1169",
+      "verdict": "overstated",
+      "evidence": "Pontypridd's earlier bridge is said to have stood about six weeks and then fallen (F35)."
+    }
+  ],
+  "excluded": [
+    {
+      "item": "A documented test of pulling one stone out of a dry single-ring arch",
+      "reason": "Not found. The collapse is explained by F24 and F16 as an inference, not by a measured experiment."
+    },
+    {
+      "item": "'Removing any stone from an arch without preparing the entire arch will cause it to fail' (old Wikipedia 'Bald arch' article)",
+      "reason": "Seen only in search summaries; the article has been merged away and no reliable source was found behind it."
+    },
+    {
+      "item": "The keystone carries the least stress of any stone",
+      "reason": "Wikipedia marks it 'citation needed'; no source found."
+    },
+    {
+      "item": "Number of stones in one Segovia or Pont du Gard arch",
+      "reason": "No primary or heritage source found. Use Prusias ad Hypium (F10) if a count is needed."
+    },
+    {
+      "item": "Severan (Cendere) bridge, Turkey: 92 stones of 10 tons, no mortar",
+      "reason": "None of the pages found support the count, weight or lack of mortar."
+    },
+    {
+      "item": "Arkadiko bridge, Greece, as the oldest mortarless arch",
+      "reason": "Off topic: it is a corbelled arch (stones stepped inwards), not a ring of wedge stones."
+    },
+    {
+      "item": "Alcantara bridge, Spain, as a mortarless example",
+      "reason": "A University of Chicago-hosted page says it is held together without mortar, but it was restored in the 19th century and a search report mentions mortar in the joints from restoration."
+    },
+    {
+      "item": "UNESCO's own pages for Segovia and the Pont du Gard",
+      "reason": "The site refused automated access, so nothing from it is quoted."
+    },
+    {
+      "item": "Japanese stone bridges standing with fallen stones (Kumamoto)",
+      "reason": "Only the English abstract was readable ('stone bridges with damaged stones, gaps and falls'); it does not say which stones were lost or that the bridges stayed safe."
+    },
+    {
+      "item": "English Heritage kit's line that an arch spreads the load 'evening out the tension'",
+      "reason": "Conflicts with the engineering sources: a stone arch works by compression and has almost no tension strength."
+    },
+    {
+      "item": "How fast an arch falls once a stone is out",
+      "reason": "No source found."
+    }
+  ]
+}

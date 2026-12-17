@@ -1,0 +1,251 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "This stone arch has no glue. So why doesn't it fall down?",
+   "stress": [
+    "no glue",
+    "fall down"
+   ],
+   "direction": "Lean in, half a smile, as if daring them to look closer; land both stressed ideas.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.12,
+   "wpm": 172,
+   "seconds": 4.19,
+   "start": 0.0,
+   "heard": "This stone arch has no glue, so why doesn't it fall down?",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "misconception",
+   "text": "You might think the top stone holds it up. But no stone does it alone.",
+   "stress": [
+    "top stone",
+    "alone"
+   ],
+   "direction": "Agree kindly on the first half, then shake your head and set \"alone\" down firmly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 169,
+   "seconds": 5.31,
+   "start": 4.34,
+   "heard": "You might think the top stone holds it up, but no stone does it alone.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Each stone is a wedge. Wide at the top, narrow at the bottom.",
+   "stress": [
+    "wedge"
+   ],
+   "direction": "Quieter, as if holding one up between you; draw out \"wide\", pinch \"narrow\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 9.8,
+   "heard": "Each stone is a wedge, wide at the top, narrow at the bottom.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Its weight pulls it down. But it jams between its neighbours.",
+   "stress": [
+    "weight",
+    "jams"
+   ],
+   "direction": "Sink a little on \"down\"; stop it dead on \"jams\".",
+   "speed": 0.87,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 166,
+   "seconds": 3.98,
+   "start": 14.67,
+   "heard": "It's weight pulls it down, but it jams between its neighbors.",
+   "wordsOk": false
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "It pushes on them, and they push back. That's a squeeze!",
+   "stress": [
+    "push back",
+    "squeeze"
+   ],
+   "direction": "Press into \"pushes\"; answer it, just as strong, on \"push back\"; name the squeeze with a grin.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 3.99,
+   "start": 18.8,
+   "heard": "It pushes on them and they push back. That's a squeeze.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The squeeze passes from stone to stone, down both sides.",
+   "stress": [
+    "stone to stone",
+    "both sides"
+   ],
+   "direction": "Let it travel: even steps on \"stone to stone\", then slide down.",
+   "speed": 0.964,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 161,
+   "seconds": 3.73,
+   "start": 22.94,
+   "heard": "The squeeze passes from stone to stone, down both sides.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "At the ends, it pushes outward. Heavy blocks stop them sliding apart.",
+   "stress": [
+    "outward",
+    "heavy blocks"
+   ],
+   "direction": "Open out on \"outward\"; plant \"heavy blocks\" like setting them down.",
+   "speed": 0.94,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 4.36,
+   "start": 26.82,
+   "heard": "At the ends, it pushes outward, heavy blocks stop them sliding apart.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "question",
+   "role": "rest",
+   "text": "So what if one stone goes missing?",
+   "stress": [
+    "missing"
+   ],
+   "direction": "Mischievous and slow; lift on \"missing\", then let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.05,
+   "pauseAfterS": 0.25,
+   "wpm": 165,
+   "seconds": 2.54,
+   "start": 31.38,
+   "heard": "So what if one stone goes missing?",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The squeeze can't cross a gap. So we tested this arch on a computer.",
+   "stress": [
+    "gap",
+    "computer"
+   ],
+   "direction": "Firm on \"gap\"; then brighten, rolling up your sleeves.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 5.09,
+   "start": 34.175,
+   "heard": "The squeeze can't cross a gap, so we tested this arch on a computer.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "First, we pulled a side stone. Crash!",
+   "stress": [
+    "side stone",
+    "Crash"
+   ],
+   "direction": "Calm set-up, a short held breath, then a big round \"Crash\".",
+   "speed": 0.918,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 161,
+   "seconds": 2.62,
+   "start": 39.415,
+   "heard": "First, we pulled a side stone, crash.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "We rebuilt it, and pulled the top one. The two sides leaned in, and closed the gap!",
+   "stress": [
+    "top one",
+    "closed the gap"
+   ],
+   "direction": "Expect the same again; slow down on \"leaned in\"; then real surprise on \"closed the gap\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 165,
+   "seconds": 6.17,
+   "start": 42.18,
+   "heard": "We rebuilt it and pulled the top one. The two sides leaned in and closed the gap.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "limit",
+   "text": "That doesn't always work. When the arch was thinner, it fell.",
+   "stress": [
+    "thinner"
+   ],
+   "direction": "Honest and level, a small shake of the head, no drama.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 169,
+   "seconds": 3.9,
+   "start": 48.5,
+   "heard": "That doesn't always work, when the arch was thinner, it fell.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So an arch can stand with no glue. Its weight squeezes the stones, and the blocks hold them in.",
+   "stress": [
+    "no glue",
+    "weight squeezes",
+    "blocks"
+   ],
+   "direction": "A beat first. Slow and sure; give each stressed idea its own step, and settle on \"hold them in\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.23,
+   "pauseAfterS": 0.2,
+   "wpm": 152,
+   "seconds": 7.51,
+   "start": 52.775,
+   "heard": "So an arch can stand with no glue. It's weight squeezes the stones and the blocks hold them in.",
+   "wordsOk": true
+  }
+ ]
+}

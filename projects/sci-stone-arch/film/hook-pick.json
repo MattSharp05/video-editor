@@ -1,0 +1,14 @@
+{
+ "verbal": "H3",
+ "visual": "V1",
+ "why": "The closing gaps show 'no glue' as it is said and the standing arch then raises the very question the last line answers, without showing the squeeze or giving away the top-stone twist.",
+ "judge": "fresh agent, 2026-12-17 (H1 7, H2 10, H3 11)",
+ "fixes": [
+  "Frame 0: make the gaps read as a toy exploded view, not stones hovering by magic: the whole arch and both end blocks in frame, small even gaps, already closing at frame 0.",
+  "Have every gap shut by the end of 'no glue' (about 1.5 s), then hold the arch completely still through 'So why doesn't it fall down?'. The closing is animation; the standing arch must match the computer test (F44).",
+  "No arrows, glow, squeeze cue or highlighted top stone in the hook: those belong to the explanation.",
+  "Sound-off: H3 has a card but V1 says none. Either show the card at frame 0, reworded to 'NO GLUE. WHY DOESN'T IT FALL?', or set the card to none and have the first caption on screen at frame 0. Don't show both.",
+  "Relabel V1's approach as familiar-seen-differently (an exploded object): apparent-impossibility requires something physically real, and floating stones aren't. Then give V3 another approach so the three stay different.",
+  "H3's facts: rest the line on F44 only; F07 is about Segovia, not this arch. Keep the spoken line as written."
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "line": "4",
+  "rule": "simplification",
+  "severity": "major",
+  "fix": "The jam is the first cause in the chain (L1), but its only claim, F16, says an arch can't stand until every stone is in place; it doesn't say a wedge can't drop through. The nearest approved support is F06 (its caveat: wedge shape, squeeze and friction work together). Cite F06 here and add a source for the wedge to research.json. No words change."
+ },
+ {
+  "line": "11",
+  "rule": "chain",
+  "severity": "major",
+  "fix": "Line 9 says the squeeze can't cross a gap and that a gap is the problem, then this arch survives one. 'Closed the gap' implies the reason, but nothing says the squeeze has a path again, so a 12-year-old may hear a contradiction. Let the picture carry it: the gold squeeze line breaks when the top stone leaves and rejoins as the two sides touch. No words added."
+ },
+ {
+  "line": "12",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'That' is loose, and 'when the arch was thinner, it fell' can be heard as a thin arch falling by itself. F43 is about pulling the top stone from a thinner arch. Show the thin arch standing first, then its top stone being pulled, then the fall. No words added."
+ },
+ {
+  "line": "13",
+  "rule": "chain",
+  "severity": "minor",
+  "fix": "Line 7 has the ends pushing outward and the heavy blocks stopping them; here 'the ends hold them in', so the part that pushes becomes the part that holds. Say 'the blocks hold them in' (same word count) and show the same end blocks as in line 7."
+ },
+ {
+  "line": "7",
+  "rule": "simplification",
+  "severity": "minor",
+  "fix": "'Pushes outward' leaves out the downward half of the push (F19 caveat: down and out together). Draw the arrow at each end slanting down and out, not flat. No words added."
+ },
+ {
+  "line": "9",
+  "rule": "ear",
+  "severity": "minor",
+  "fix": "'So we built this arch on a computer' doesn't follow from 'can't cross a gap'; the missing step is that the arch should fall, and we tested it. Swapping 'built' for 'tested' ('So we tested this arch on a computer') makes the 'so' work with no added words."
+ }
+]
