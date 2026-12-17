@@ -68,3 +68,46 @@ frames with the film's own motion blur; use amber for hot water, because AgX tur
 shot at full size before the full render.
 
 The skill itself has not been changed. The three branches have not been merged.
+
+# Run 2: gecko, Bluetooth keyboard, thunder (2026-12-17)
+
+Scripts and hooks came from the Explainer Playbook pages of `video-script`; brief in `run2.md`. Free tools only, nothing posted.
+**Nobody has listened to these either.**
+
+> **Licence problem, gecko film:** its gecko model (DigitalLife3D, Sketchfab) is CC BY-NC 4.0, non-commercial only. The brief allowed only CC0
+> and CC BY. Don't use the film on a monetised or promotional account until the model is replaced or licensed.
+
+| | Gecko | Bluetooth keyboard | Thunder |
+|---|---|---|---|
+| Project and branch | `sci-gecko-grip`, `claude/sci-gecko-grip` | `sci-bluetooth-keyboard`, `claude/sci-bluetooth-keyboard` | `sci-thunder-boom`, `claude/sci-thunder-boom` |
+| Length | 61.9 s | 63.5 s (aim was 62 at most) | 63.4 s (aim was 62 at most) |
+| Logged rendering, repeats included | 75 min | 104 min | 170 min |
+| Seconds a frame | 2.42 | 2.90 | 3.45 |
+| Loudness / peak | -14.0 LUFS / -1.7 dB | -14.1 / -1.7 | -14.0 / -1.9 |
+| Hook technique (judge's score) | `contradiction` (11/12) | `counter-intuitive` (11/12) | `contradiction` (10) |
+| Structure | `question-investigation-mechanism` | `unexpected-fact-cause-implication` | `mystery-explanation-payoff` |
+| Technique | Thousands of branched hairs; one dive from toe to hairs; gold light computed from contact | Cut-open keys and switch, circuit board, waves that light what they pass | Thousands of beads of air, a shock wave over a landscape, a steady bolt that passes the flashing check |
+| Showpieces, by fresh judges | The dive: yes. The other three: partly, then reworked | 6-8 out of 10 | Two of four confirmed; the others reworked and not judged again |
+| Sound-off test, full cut | Story followed, nothing blocking | Takeaway right; small fix afterwards | Whole chain recalled; three shots fixed afterwards |
+| Render `qa.py` | 13 pass, 7 warn, 4 fail | 2 fail | 20 pass, 3 warn, 1 fail |
+
+The briefs explain each fail. One is real: the gecko's lines 1 and 10 are spoken faster than the limit (179 and 200 words a minute, limit 180).
+
+## What worked
+- **The book's script pages:** each film has a different structure and an opening that sets two facts against each other. In every film a viewer without sound could say the main idea back.
+- **The retelling check:** the thunder script's first version lost the 12-year-old reader in five lines, which were rewritten.
+- **Light that carries the meaning:** gold where the gecko grips, green for the signal, gold for the push of air.
+
+## What didn't
+- **Gecko:** hairs can look like flowers (18-20 s, 36-38 s); the slip on the pan is slow to read; it ends on "lets go" with all four feet gripping.
+- **Keyboard:** the French list swap (49.5-53 s) is hard to follow without sound; hard-edged colour patches where waves cross keys (31-37 s).
+- **Thunder:** the tube of beads (27.5-29.5 s) is the hardest shot to follow; the thunder is synthesized; "millionths" may be heard as "millions".
+- **The run:** the gecko session waited about 3.5 h on a permission prompt for deleting temporary files. One GPU shared by three films made each wait.
+
+## Additions to the recommendation
+1. Compute meaning from the scene where possible (glow from real contact, waves that light surfaces). It shows up wrong poses; glows placed by hand were wrong three times.
+2. Geometry-nodes instances for hair, beads and parts: thousands of pieces at 1-4 s for most frames.
+3. Judge showpieces at full size before the full render: drafts hid faceted bends, rock-like clouds and a mangled foot.
+4. Avoid close-up clouds. Many small puffs work at a distance; a volume was a blurry slab and a single mesh looked like rock.
+5. Check a model's licence against the brief before building on it.
+6. For unattended runs, don't put file deletions in commands, and render in batches well under two hours.
