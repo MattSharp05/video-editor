@@ -49,7 +49,7 @@
    "word": "tube"
   },
   {
-   "t": 8.32,
+   "t": 8.52,
    "src": "synth-whirr",
    "gain": -23,
    "note": "electrons whirl",
@@ -64,27 +64,9 @@
    "word": "gaps"
   },
   {
-   "t": 13.935,
+   "t": 14.225,
    "src": "synth-ping-1",
    "gain": -26.911541549408096,
-   "note": "gap glows"
-  },
-  {
-   "t": 14.125,
-   "src": "synth-ping-2",
-   "gain": -27.26008966690384,
-   "note": "gap glows"
-  },
-  {
-   "t": 14.315,
-   "src": "synth-ping-3",
-   "gain": -26.79215992280761,
-   "note": "gap glows"
-  },
-  {
-   "t": 14.505,
-   "src": "synth-ping-4",
-   "gain": -26.748559391783893,
    "note": "gap glows"
   },
   {
@@ -109,23 +91,10 @@
    "word": "walls"
   },
   {
-   "t": 22.7,
-   "src": "glass-ting.flac",
-   "gain": -22,
-   "note": "tiny holes",
-   "word": "holes"
-  },
-  {
    "t": 25.07,
    "src": "synth-thud-1",
    "gain": -12,
    "note": "wave meets the sheet"
-  },
-  {
-   "t": 25.09,
-   "src": "synth-ting-2",
-   "gain": -20,
-   "note": "and turns back"
   },
   {
    "t": 29.367,
@@ -183,13 +152,6 @@
    "word": "tugs"
   },
   {
-   "t": 41.335,
-   "src": "synth-swish-t1",
-   "gain": -17,
-   "note": "tug",
-   "word": "opposite"
-  },
-  {
    "t": 42.917,
    "src": "synth-swish x3",
    "gain": -21,
@@ -211,17 +173,17 @@
    "bed": true
   },
   {
-   "t": 48.14,
-   "src": "synth-warm",
-   "gain": -15,
-   "note": "heat swells",
-   "word": "heat"
-  },
-  {
    "t": 48.49,
    "src": "synth-sizzle",
    "gain": -27,
    "note": "sizzle",
+   "word": "heat"
+  },
+  {
+   "t": 48.54,
+   "src": "synth-warm",
+   "gain": -15,
+   "note": "heat swells",
    "word": "heat"
   },
   {
@@ -239,7 +201,7 @@
    "word": "inch"
   },
   {
-   "t": 53.115,
+   "t": 53.315,
    "src": "synth-creep",
    "gain": -22,
    "note": "heat creeps in",
@@ -265,7 +227,7 @@
    "note": "oven beeps"
   },
   {
-   "t": 59.33,
+   "t": 59.47,
    "src": "padlock-open.flac",
    "gain": -18,
    "note": "door latch",
@@ -273,13 +235,13 @@
    "after": 59.48
   },
   {
-   "t": 59.43,
+   "t": 59.57,
    "src": "ship-creak.flac",
    "gain": -27,
    "note": "door swings"
   },
   {
-   "t": 59.58,
+   "t": 59.72,
    "src": "synth-steam-2",
    "gain": -22,
    "note": "steam rolls out"

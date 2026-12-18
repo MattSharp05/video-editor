@@ -1,0 +1,418 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  2.367,
+  4.833,
+  7.6,
+  10.267,
+  11.967,
+  15.1,
+  16.9,
+  20.133,
+  23.6,
+  26.5,
+  28.167,
+  30.533,
+  33.367,
+  35.467,
+  39.667,
+  42.867,
+  44.967,
+  47.333,
+  49.133,
+  52.967,
+  56.767
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.84,
+   "text": "Your microwave"
+  },
+  {
+   "in": 0.84,
+   "out": 2.33,
+   "text": "has no burner"
+  },
+  {
+   "in": 2.42,
+   "out": 3.34,
+   "text": "It heats your soup"
+  },
+  {
+   "in": 3.34,
+   "out": 4.895,
+   "text": "by shaking its water"
+  },
+  {
+   "in": 4.895,
+   "out": 6.555,
+   "text": "Inside is a tube"
+  },
+  {
+   "in": 6.555,
+   "out": 7.64,
+   "text": "with a magnet"
+  },
+  {
+   "in": 7.64,
+   "out": 8.52,
+   "text": "The magnet swings"
+  },
+  {
+   "in": 8.52,
+   "out": 9.16,
+   "text": "tiny bits"
+  },
+  {
+   "in": 9.16,
+   "out": 10.19,
+   "text": "of electricity"
+  },
+  {
+   "in": 10.3,
+   "out": 11.0,
+   "text": "called electrons"
+  },
+  {
+   "in": 11.0,
+   "out": 12.005,
+   "text": "in circles"
+  },
+  {
+   "in": 12.005,
+   "out": 12.765,
+   "text": "The electrons"
+  },
+  {
+   "in": 12.765,
+   "out": 14.125,
+   "text": "whirl past gaps"
+  },
+  {
+   "in": 14.125,
+   "out": 15.095,
+   "text": "in the metal"
+  },
+  {
+   "in": 15.145,
+   "out": 15.825,
+   "text": "making waves"
+  },
+  {
+   "in": 15.825,
+   "out": 16.95,
+   "text": "you can't see"
+  },
+  {
+   "in": 16.95,
+   "out": 17.95,
+   "text": "The waves bounce"
+  },
+  {
+   "in": 17.95,
+   "out": 19.45,
+   "text": "off the microwave's"
+  },
+  {
+   "in": 19.45,
+   "out": 20.19,
+   "text": "metal walls"
+  },
+  {
+   "in": 20.19,
+   "out": 21.11,
+   "text": "The door has"
+  },
+  {
+   "in": 21.11,
+   "out": 21.99,
+   "text": "a metal sheet"
+  },
+  {
+   "in": 21.99,
+   "out": 23.66,
+   "text": "with tiny holes"
+  },
+  {
+   "in": 23.66,
+   "out": 24.72,
+   "text": "The waves are"
+  },
+  {
+   "in": 24.72,
+   "out": 25.3,
+   "text": "too big"
+  },
+  {
+   "in": 25.3,
+   "out": 26.49,
+   "text": "for the holes"
+  },
+  {
+   "in": 26.56,
+   "out": 28.225,
+   "text": "so they stay inside"
+  },
+  {
+   "in": 28.225,
+   "out": 29.265,
+   "text": "Then the waves"
+  },
+  {
+   "in": 29.265,
+   "out": 30.575,
+   "text": "reach the soup"
+  },
+  {
+   "in": 30.575,
+   "out": 31.615,
+   "text": "The waves push"
+  },
+  {
+   "in": 31.615,
+   "out": 32.515,
+   "text": "one way"
+  },
+  {
+   "in": 32.515,
+   "out": 33.415,
+   "text": "then the other"
+  },
+  {
+   "in": 33.415,
+   "out": 34.615,
+   "text": "billions of times"
+  },
+  {
+   "in": 34.615,
+   "out": 35.505,
+   "text": "a second"
+  },
+  {
+   "in": 35.505,
+   "out": 36.565,
+   "text": "Each water bit"
+  },
+  {
+   "in": 36.565,
+   "out": 37.925,
+   "text": "has a plus end"
+  },
+  {
+   "in": 37.925,
+   "out": 39.705,
+   "text": "and a minus end"
+  },
+  {
+   "in": 39.705,
+   "out": 40.825,
+   "text": "The push tugs"
+  },
+  {
+   "in": 40.825,
+   "out": 41.385,
+   "text": "the ends"
+  },
+  {
+   "in": 41.385,
+   "out": 42.755,
+   "text": "opposite ways"
+  },
+  {
+   "in": 42.785,
+   "out": 43.385,
+   "text": "so the bits"
+  },
+  {
+   "in": 43.385,
+   "out": 44.125,
+   "text": "twist back"
+  },
+  {
+   "in": 44.125,
+   "out": 45.03,
+   "text": "and forth"
+  },
+  {
+   "in": 45.03,
+   "out": 45.97,
+   "text": "The twisting bits"
+  },
+  {
+   "in": 45.97,
+   "out": 47.37,
+   "text": "bump their neighbors"
+  },
+  {
+   "in": 47.37,
+   "out": 48.19,
+   "text": "All that shaking"
+  },
+  {
+   "in": 48.19,
+   "out": 49.175,
+   "text": "is heat!"
+  },
+  {
+   "in": 49.175,
+   "out": 50.635,
+   "text": "The waves only"
+  },
+  {
+   "in": 50.635,
+   "out": 51.435,
+   "text": "reach about"
+  },
+  {
+   "in": 51.435,
+   "out": 51.975,
+   "text": "one inch"
+  },
+  {
+   "in": 51.975,
+   "out": 53.015,
+   "text": "into the soup"
+  },
+  {
+   "in": 53.015,
+   "out": 53.595,
+   "text": "The middle"
+  },
+  {
+   "in": 53.595,
+   "out": 54.475,
+   "text": "warms later"
+  },
+  {
+   "in": 54.475,
+   "out": 55.695,
+   "text": "as heat spreads"
+  },
+  {
+   "in": 55.695,
+   "out": 56.61,
+   "text": "toward it"
+  },
+  {
+   "in": 56.83,
+   "out": 57.87,
+   "text": "So a microwave"
+  },
+  {
+   "in": 57.87,
+   "out": 59.13,
+   "text": "heats food"
+  },
+  {
+   "in": 59.13,
+   "out": 59.89,
+   "text": "by shaking"
+  },
+  {
+   "in": 59.89,
+   "out": 61.015,
+   "text": "its water"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "NO BURNER.",
+   "in": 0.0,
+   "next": 2.367
+  },
+  {
+   "text": "JUST SHAKING WATER.",
+   "in": 0.0,
+   "next": 2.367
+  },
+  {
+   "text": "JUST SHAKING WATER.",
+   "in": 2.367,
+   "next": 4.833
+  },
+  {
+   "text": "MAGNET",
+   "in": 7.86,
+   "next": 10.267
+  },
+  {
+   "text": "ELECTRONS",
+   "in": 10.44,
+   "next": 11.967
+  },
+  {
+   "text": "WAVES DRAWN PINK",
+   "in": 15.145,
+   "next": 16.9
+  },
+  {
+   "text": "TINY HOLES",
+   "in": 22.39,
+   "next": 23.6
+  },
+  {
+   "text": "TINY HOLES, BIG WAVES",
+   "in": 23.9,
+   "next": 26.5
+  },
+  {
+   "text": "PUSH",
+   "in": 31.615,
+   "next": 33.367
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 30.533,
+   "next": 33.367
+  },
+  {
+   "text": "2.45 BILLION",
+   "in": 33.415,
+   "next": 35.467
+  },
+  {
+   "text": "TIMES A SECOND",
+   "in": 33.415,
+   "next": 35.467
+  },
+  {
+   "text": "WATER BIT",
+   "in": 35.667,
+   "next": 39.667
+  },
+  {
+   "text": "HEAT",
+   "in": 47.63,
+   "next": 49.133
+  },
+  {
+   "text": "ABOUT ONE INCH",
+   "in": 51.435,
+   "next": 52.967
+  },
+  {
+   "text": "HEAT SPREADS IN",
+   "in": 53.595,
+   "next": 56.767
+  },
+  {
+   "text": "SHAKING WATER MAKES HEAT",
+   "in": 59.53,
+   "next": 61.3
+  },
+  {
+   "text": "PINK = WAVES",
+   "in": 49.333,
+   "next": 52.967
+  },
+  {
+   "text": "ORANGE = HEAT",
+   "in": 53.167,
+   "next": 56.767
+  }
+ ],
+ "keyed": []
+}

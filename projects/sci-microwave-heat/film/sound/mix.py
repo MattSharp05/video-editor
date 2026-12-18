@@ -81,20 +81,18 @@ m.sfx(w("shaking") - .1, ("synth-steam-1", noise(1.8, 3, 900, 3800, .1, 1.0)), -
 m.sfx(c["s03"] + .1, "whoosh-deep", -18, hi=2500, dur=1.6, what="cut sweeps through")
 m.sfx(w("tube") - .02, "relay-click", -18, hi=3000, word="tube", what="tube appears")
 # electrons start, whirl, pass the gaps
-d = c["s08"] - (w("tiny") - .2)
-m.sfx(w("tiny") - .2, ("synth-whirr", whirr(d, 7)), -23, hi=5000, word="tiny", bed=True, what="electrons whirl")
+d = c["s08"] - w("tiny")
+m.sfx(w("tiny"), ("synth-whirr", whirr(d, 7)), -23, hi=5000, word="tiny", bed=True, what="electrons whirl")
 r = random.Random(3)
-for k in range(5):
-    m.sfx(w("gaps") + k * .19, (f"synth-ping-{k}", tone(.35, 1500 + 90 * k, k)), -27 + r.uniform(-1, 1), hi=None, word="gaps" if k == 0 else None, what="gap glows")
+for k in range(2):
+    m.sfx(w("gaps") + k * .48, (f"synth-ping-{k}", tone(.35, 1500 + 90 * k, k)), -27 + r.uniform(-1, 1), hi=None, word="gaps" if k == 0 else None, what="gap glows")
 m.sfx(w("making") - .05, "whoosh-fast", -19, hi=3500, word="making", what="waves leave")
 # bounce off the walls
 for k, (word, nth) in enumerate((("bounce", 1), ("walls", 1))):
     m.sfx(w(word, nth), (f"synth-ting-{k}", tone(.5, 1180 + 140 * k, 10 + k)), -20, hi=None, word=word, what="wave meets metal")
 # the door's sheet
-m.sfx(w("holes") - .03, "glass-ting", -22, hi=5000, word="holes", what="tiny holes")
 hit = c["s10"] + 1.12 + .35
 m.sfx(hit, ("synth-thud-1", pop(21, 140, .22)), -12, hi=1200, what="wave meets the sheet")
-m.sfx(hit + .02, ("synth-ting-2", tone(.6, 980, 12)), -20, hi=None, what="and turns back")
 m.sfx(w("inside") - .05, "padlock-close", -21, hi=2500, word="inside", what="kept inside")
 # into the soup
 m.sfx(c["s12"] + 1.2, "underwater-deep", -20, hi=1500, dur=1.5, what="dive into the soup")
@@ -112,7 +110,7 @@ while t < c["s15"] - .1:
 m.cues.append({"t": round(c["s14"] + .1, 3), "src": f"synth-swish x{k}", "gain": -21, "note": "push keeps swinging", "bed": True})
 m.sfx(w("plus") - .02, ("synth-plink-1", tone(.3, 1600, 60)), -25, hi=None, word="plus", what="plus end lights")
 m.sfx(w("minus") - .02, ("synth-plink-2", tone(.3, 700, 61)), -23, hi=None, word="minus", what="minus end lights")
-for k, word in enumerate(("tugs", "opposite")):
+for k, word in enumerate(("tugs",)):
     m.sfx(w(word) - .05, (f"synth-swish-t{k}", swish(.5, 70 + k, k == 0)), -17, hi=None, word=word, what="tug")
 t, k = c["s17"] + .05, 0
 while t < c["s18"]:
@@ -130,15 +128,15 @@ for k in range(16):
     at = c["s19"] + r.uniform(0, c["s20"] - c["s19"])
     m.put(at, pop(110 + k, r.uniform(420, 700), .07), r.uniform(-28, -22), r.uniform(-.6, .6))
 m.cues.append({"t": round(c["s19"], 3), "src": "synth-knock x16", "gain": -25, "note": "bits jostle", "bed": True})
-m.sfx(w("heat") - .45, ("synth-warm", rumble(1.6, 12, 82, .45, .9)), -15, hi=None, word="heat", what="heat swells")
+m.sfx(w("heat") - .05, ("synth-warm", rumble(1.4, 12, 82, .25, .9)), -15, hi=None, word="heat", what="heat swells")
 m.sfx(w("heat") - .1, ("synth-sizzle", noise(1.5, 13, 1800, 6000, .2, .9)), -27, hi=None, word="heat", what="sizzle")
 # one inch; heat creeps in
 m.sfx(w("inch") - .05, "relay-click", -20, hi=3000, word="inch", what="ruler snaps")
-m.sfx(w("middle") - .2, ("synth-creep", rumble(2.8, 14, 70, 1.0, 1.0)), -22, hi=None, word="middle", bed=True, what="heat creeps in")
+m.sfx(w("middle"), ("synth-creep", rumble(2.8, 14, 70, 1.0, 1.0)), -22, hi=None, word="middle", bed=True, what="heat creeps in")
 # done: the beep, the door, the steam
 for k in range(3):
     m.sfx(c["s22"] - .62 + k * .2, (f"synth-beep-{k}", beep()), -24, hi=None, what="oven beeps")
-op = w("shaking", 3) - .2
+op = w("shaking", 3) - .06
 m.sfx(op, "padlock-open", -18, hi=3000, word="shaking", what="door latch")
 m.sfx(op + .1, "ship-creak", -27, hi=1800, dur=.8, what="door swings")
 m.sfx(op + .25, ("synth-steam-2", noise(m.dur - op - .25, 5, 900, 3800, .2, .8)), -22, hi=None, what="steam rolls out")

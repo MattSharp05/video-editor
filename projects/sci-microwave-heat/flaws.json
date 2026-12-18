@@ -294,10 +294,230 @@
    "what": "s09 door mesh reads as moire at draft size",
    "found_by": "art judge 1",
    "severity": "minor",
+   "status": "fixed",
+   "fix": "moire was a draft-size artefact; holes clean at full size",
+   "checked_by": "full-size frame s09",
+   "why_left": ""
+  },
+  {
+   "id": "F29",
+   "time_s": 24.0,
+   "what": "s10: wave seemed to pass the sheet (it parked at the sheet: its position was clamped at 0) and the echo overlapped it",
+   "found_by": "fresh viewer 1",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "wave slides into the sheet; one-wavelength trains with arrowheads (in toward the sheet, echo away); sheet edge placed so both end on its face; side-on camera",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F30",
+   "time_s": 8.0,
+   "what": "MAGNET card sat on the whole tube; nothing showed which part is the magnet",
+   "found_by": "fresh viewer 1, sound-off judge 2",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "the magnet rings light up on 'magnet'",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F31",
+   "time_s": 20.0,
+   "what": "s09: pink waves read as on top of the door mesh (outside)",
+   "found_by": "fresh viewer 1",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "waves seen through the door dimmed so they sit behind the mesh",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F32",
+   "time_s": 49.5,
+   "what": "Pink means waves, then the soup turns orange: two colours with no key",
+   "found_by": "fresh viewer 1, sound-off judge 2",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "small cards PINK = WAVES (s20) and ORANGE = HEAT (s21)",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F33",
+   "time_s": 5.0,
+   "what": "Caption 'Inside is a' alone for 1.5 s (chunker ended a caption on 'a')",
+   "found_by": "fresh viewer 1",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "assemble.py: a 3-word caption ending on a small word takes the next word when it fits",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F34",
+   "time_s": 23.5,
+   "what": "Stray pink wave fragment at the start of s10",
+   "found_by": "sound-off judge 2, fresh viewer 1",
+   "severity": "nice",
+   "status": "fixed",
+   "fix": "the wave slides in from out of frame",
+   "checked_by": "refix renders",
+   "why_left": ""
+  },
+  {
+   "id": "F35",
+   "time_s": 51.0,
+   "what": "Half-bowl outline faceted (the bowl profile has few points)",
+   "found_by": "fresh viewer 1",
+   "severity": "should",
    "status": "left",
-   "fix": "the holes are 37 px apart at full size; to recheck on the full render",
+   "fix": "",
    "checked_by": "",
-   "why_left": "the holes are 37 px apart at full size; to recheck on the full render"
+   "why_left": "a smoother profile changes every bowl shot (a 2.5 h re-render); the facets read as a toy bowl in the rest of the film"
+  },
+  {
+   "id": "F36",
+   "time_s": 12.0,
+   "what": "s06 close-up busy (rings, glows, fins, electrons)",
+   "found_by": "fresh viewer 1",
+   "severity": "should",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "it is the shot that shows waves being made; the sound-off judge 2 read it correctly"
+  },
+  {
+   "id": "F37",
+   "time_s": 31.0,
+   "what": "Push arrow changes place and size between shots",
+   "found_by": "fresh viewer 1",
+   "severity": "should",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "each shot's arrow sits in its own frame's safe area; it always flips in time with the push"
+  },
+  {
+   "id": "F38",
+   "time_s": 42.0,
+   "what": "ASR (base.en, whole mix) hears 'opposite ways' as 'opposite waves'",
+   "found_by": "main session ASR",
+   "severity": "minor",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "the voice stem and a 3.6 s cut of the mix are heard as 'ways'; the raw take is borderline; caption shows 'ways'. Re-voicing shifts every later cut"
+  },
+  {
+   "id": "F39",
+   "time_s": 5.33,
+   "what": "Door disappears in ~3 frames as the cut plane passes it (qa render.flicker)",
+   "found_by": "qa.py",
+   "severity": "minor",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "the door is parallel to the cutting plane; it is the slice's reveal, under the whoosh"
+  },
+  {
+   "id": "F40",
+   "time_s": 30.6,
+   "what": "qa sync.captions 'fail': 3 lines 'late'",
+   "found_by": "qa.py",
+   "severity": "none",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "false positive: each line starts at its own first word (30.575, 40.825, 53.015); the check matched an earlier 'the' within 1.5 s"
+  },
+  {
+   "id": "F41",
+   "time_s": 8.0,
+   "what": "MAGNET card still read as naming the copper tube: the magnet rings' glow never showed, because the camera sees their cut faces, which finish() paints with a flat emission",
+   "found_by": "fresh viewer 2",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "s04 also keys the cut-face emission colour of MagnetM to magnet red on 'magnet'; push-in ends at 16.5 instead of 12.5 so the rings stay in frame",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F42",
+   "time_s": 24.5,
+   "what": "s10: the wave seems to pass through the sheet: from the old camera the sheet's near edge was on screen right, so the wave crossed the whole sheet on screen; the in and out waves crossed in a tangle; the echo blipped through the holes while scaling in",
+   "found_by": "fresh viewer 2",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "camera moved just off the sheet's plane on the far side (no line of sight to a wave crosses the sheet); wave in high, echo out low; echo always on and hidden by clip_y; echo delayed by its arrowhead's length; face light added",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F43",
+   "time_s": 49.5,
+   "what": "PINK = WAVES / ORANGE = HEAT keys small, and not shown together during the switch",
+   "found_by": "fresh viewer 2",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "keys 76 px; PINK = WAVES stays on through s21 above ORANGE = HEAT",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F44",
+   "time_s": 13.5,
+   "what": "pink appears in s06 before the WAVES DRAWN PINK card",
+   "found_by": "fresh viewer 2",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "the card now comes in on 'gaps' in s06 and carries through s07",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F45",
+   "time_s": 0,
+   "what": "caption chunks broke mid-phrase ('end' alone, 'has a plus | end and a minus | end')",
+   "found_by": "self (caption check)",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "assemble.py takes hand breaks per line from captions.json 'breaks'; ten lines broken by phrase",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F46",
+   "time_s": 55.0,
+   "what": "fully heated soup turns nearly the bowl's orange-yellow at 55-56.5 s",
+   "found_by": "fresh viewer 2",
+   "severity": "should",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "the soup stays redder than the bowl and the heat story is told by then; a colour change would need s21 re-rendered (~9 min) and another viewer"
+  },
+  {
+   "id": "F47",
+   "time_s": 51.5,
+   "what": "the one-inch bracket is a thin white bar",
+   "found_by": "fresh viewer 2",
+   "severity": "nit",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "the ABOUT ONE INCH card names it at the same moment"
+  },
+  {
+   "id": "F48",
+   "time_s": 60.5,
+   "what": "last caption word sits over the door handle",
+   "found_by": "fresh viewer 2",
+   "severity": "nit",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "readable; moving it would change only the last second"
   }
  ]
 }

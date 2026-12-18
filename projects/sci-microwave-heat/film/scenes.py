@@ -355,9 +355,19 @@ def s04(S):
     on = lambda t: B.smooth(t, S.cue("tiny") - .2, S.cue("electricity") + .2)
     kitchen()
     mw = Microwave(S, tube_S=S, spin=lambda t: 2.6 * t, on=on, panel=False)
+    # the magnet rings light up as "magnet" is said, so the card points at them and not at the whole tube
+    mb = B.bsdf(B.CACHE["M:MagnetM"])
+    mb.inputs["Emission Color"].default_value = (1.0, .86, .62, 1)
+    mg = S.cue("magnet")
+    lit = lambda t: B.smooth(t, mg - .1, mg + .15) * (1 - .55 * B.smooth(t, mg + 1.6, mg + 2.4))
+    B.track(mb.inputs["Emission Strength"], "default_value", lambda t: 2.2 * lit(t), S)
+    # the camera sees the rings' cut faces, which finish() paints with a flat emission: light those too
+    for e in [n for n in B.CACHE["M:MagnetM"].node_tree.nodes if n.type == "EMISSION"]:
+        base = e.inputs["Color"].default_value[:3]
+        B.track(e.inputs["Color"], "default_value", lambda t, base=base: (*B.lerp(base, (1.0, .30, .22), lit(t)), 1), S)
     lights(MAG, 26, key=.8, fill=1.0, rim=1.0)
     card_light("TubeFill", (MAG[0] - 6, -14, MAG[2] + 6), MAG, 3500, 8, (1.0, .9, .8))
-    cam(S, lambda t: (B.lerp(orbit(MAG, 30, 18, 16), orbit((MAG[0] - .3, 0, MAG[2]), 12.5, 6, 6), B.smooth(t, 0, S.dur)),
+    cam(S, lambda t: (B.lerp(orbit(MAG, 30, 18, 16), orbit((MAG[0] - .3, 0, MAG[2]), 16.5, 6, 6), B.smooth(t, 0, S.dur)),
                       B.lerp(MAG, (MAG[0] - .3, 0, MAG[2]), B.smooth(t, 0, S.dur))), 45, 6.0)
 
 
@@ -442,7 +452,7 @@ def s09(S):
     kitchen()
     mw = Microwave(S)
     root, soup = oven_bowl(mw, S, 20)
-    fronts(S, MOUTH, (X0, X1, Y0, Y1, Z0, Z1), -1.0, .42, 10, C_WAVE, 5, 55, name="Dr")
+    fronts(S, MOUTH, (X0, X1, Y0, Y1, Z0, Z1), -1.0, .42, 10, C_WAVE, 2.6, 55, name="Dr")
     lights((-7, -20, 15), 40, key=.6, fill=.7, rim=.6)
     cam(S, lambda t: (B.lerp((2, -52, 19), (-3.5, -26.5, 17.2), B.out(t, 0, S.dur, 2)), B.lerp((-5, -19.4, 15), (-5.5, -19.4, 16.2), B.smooth(t, 0, S.dur))), 40, 4.0,
         focus=lambda t: (-5.5, -19.35, 16))
@@ -451,12 +461,12 @@ def s09(S):
 def mesh_patch(pitch=.55, hole=.19):
     """A patch of the door's sheet at macro size: the holey metal (both faces) with a thin frame of solid metal."""
     m = mesh_mat(pitch, hole, "MacroMeshM", 1.15)
-    a = quad_xz("SheetA", -11, 11, -11, 11, 0, m)
-    b = quad_xz("SheetB", -11, 11, -11, 11, .04, m)
+    a = quad_xz("SheetA", -4.6, 24, -11, 11, 0, m)
+    b = quad_xz("SheetB", -4.6, 24, -11, 11, .04, m)
     return a, b
 
 
-def sine_wave(S, name, y_of, length=26, amp=2.6, wl=12.0, x=0.0, z0=0.0, mirror=False, on=lambda t: 1.0):
+def sine_wave(S, name, y_of, length=26, amp=2.6, wl=12.0, x=0.0, z0=0.0, mirror=False, on=lambda t: 1.0, head=None):
     """A pink wave drawn as the classic curve: a glowing line, a soft sheet under it, and push arrows.
     y_of(t) -> where its front edge is; it travels along y. mirror: the echo, reflected at y = 0, travelling back."""
     R = B.empty(name)
@@ -487,6 +497,12 @@ def sine_wave(S, name, y_of, length=26, amp=2.6, wl=12.0, x=0.0, z0=0.0, mirror=
             continue
         a = B.prim("cylinder", f"{name}Ar{k}", pm, (p[0], p[1], z0 + h / 2), radius=.035, depth=abs(h) * .82, vertices=8)
         a.parent = R
+    if head:                                  # an arrowhead at the leading end: "start" points -y, "end" points +y
+        hy = 0.0 if head == "start" else pts[-1][1]
+        hz = z0 + amp * math.sin(2 * pi * hy / wl)
+        ah = B.prim("cone", name + "Head", pm, (x, hy + (-.35 if head == "start" else .35), hz), radius1=.42, radius2=0, depth=.9, vertices=24)
+        ah.rotation_euler = (pi / 2 if head == "start" else -pi / 2, 0, 0)
+        ah.parent = R
     if mirror:
         R.scale = (1, -1, 1)
     B.track(R, "location", lambda t: (0, y_of(t), 0), S)
@@ -501,16 +517,18 @@ def s10(S):
     a, b = mesh_patch()
     # behind the sheet (inside the oven): warm lamp light; in front: the kitchen
     card_light("InsideL", (0, 16, 4), (0, 0, 0), 2600, 12, (1.0, .86, .66))
+    # the camera sits just off the sheet's plane on the far side (so no line of sight to a wave crosses the sheet): light that face
+    card_light("FaceL", (-8, -14, 6), (4, 0, 0), 2600, 12, (1.0, .94, .86))
     hit = S.cue("too") + .35
     v = 5.5
     # incoming wave: its front edge reaches the sheet at `hit`; the echo leaves from the sheet as the front arrives
-    inc = sine_wave(S, "In", lambda t: max(0.0, (hit - t) * v), length=16, amp=2.6, wl=9.0, x=0.0, z0=0)
+    inc = sine_wave(S, "In", lambda t: (hit - t) * v + 6 * (1 - B.smooth(t, 0, .7)), length=9, amp=2.6, wl=9.0, x=-5.0, z0=2.0, head="start")
     clip_y(inc, 0.06)
-    # the echo: a wave whose leading edge leaves the sheet at `hit`; only the part already back out (y > 0) shows
-    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 16, length=16, amp=2.6, wl=9.0, x=-2.0, z0=0, mirror=False, on=lambda t: B.smooth(t, hit - .05, hit + .1))
+    # in high, out low, so the two never cross over the sheet. the echo: a wave whose leading edge leaves the sheet at `hit`; only the part already back out (y > 0) shows
+    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 9.85, length=9, amp=2.6, wl=9.0, x=-5.0, z0=-3.6, mirror=False, head="end")   # always on: clip_y hides it until it comes back out (scaling it in pulled it toward x=0, behind the sheet)
     clip_y(ech, 0.06)
     lights((0, 0, 0), 20, key=.7, fill=.8, rim=1.0)
-    cam(S, lambda t: (B.lerp((-15, 9.5, 4.5), (-14, 8.5, 3.8), B.smooth(t, 0, S.dur)), (0, 3.6, 0)), 28, 8.0, focus=lambda t: (-.8, 3, 0))
+    cam(S, lambda t: (B.lerp((-17, -7.5, 4.0), (-16, -7.0, 3.4), B.smooth(t, 0, S.dur)), (-2.5, 3.6, -.6)), 28, 8.0, focus=lambda t: (-5.0, 3, 0))
 
 
 def clip_y(R, y0):
@@ -625,7 +643,7 @@ def s16(S):
     """'The push tugs the ends opposite ways': the big bit beside the arrow; plus ends swing towards its tip, minus end away."""
     soup_world()
     E = push_of(S, S.cue("tugs"), S.cue("opposite") + .4)
-    R = water("Hero", (1.3, 0, 0), 1.9)
+    R = water("Hero", (.7, 0, 0), 1.9)
     ang, th = {}, -1.4
     for f in range(-1, S.n + 2):
         t = f / B.FPS
