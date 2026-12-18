@@ -1,0 +1,354 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain how a watch lets a wound spring's push out in equal little steps, and why all that stopping makes it keep time.",
+ "misconception": "a watch runs on a battery (F48)",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "a wound spring pushes to open again",
+   "claims": [
+    "F01",
+    "F02",
+    "F03"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the push turns gear after gear",
+   "claims": [
+    "F03",
+    "F10"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "a fork blocks the last gear, so every gear stops",
+   "claims": [
+    "F13",
+    "F27"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "a swinging wheel bumps the fork and frees one tooth",
+   "claims": [
+    "F14"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the freed tooth pushes back, and the fork catches the gear again",
+   "claims": [
+    "F15",
+    "F16",
+    "F20",
+    "F22"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "a hair-thin spring makes the swings take almost the same time",
+   "claims": [
+    "F28",
+    "F29",
+    "F30"
+   ]
+  }
+ ],
+ "counterfactual": [
+  {
+   "id": "C1",
+   "link": "with nothing in the way, the spring would spend its push in moments",
+   "claims": [
+    "F06"
+   ]
+  }
+ ],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F04",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F07",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F08",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F11",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F18",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F19",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F20",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F21",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F23",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F24",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F26",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F30",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F31",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F34",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F35",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F36",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F37",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F38",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F39",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F40",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F41",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F42",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F43",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F44",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F45",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F46",
+   "outcome": "SHOW",
+   "reason": "the picture can carry it"
+  },
+  {
+   "claim": "F47",
+   "outcome": "CUT",
+   "reason": "not needed at this length"
+  },
+  {
+   "claim": "F48",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  },
+  {
+   "claim": "F49",
+   "outcome": "SAY",
+   "reason": "on the chain, its evidence, or the limit"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "an orange glow for the push",
+   "card": [
+    {
+     "part": "the glow starts in the spring and runs along the gears",
+     "real": "the spring's turning force passes from tooth to tooth",
+     "maps": true
+    },
+    {
+     "part": "the glow reaches the last gear and waits there",
+     "real": "the force keeps pressing on the blocked tooth",
+     "maps": true
+    },
+    {
+     "part": "the push can be seen, and it travels slowly",
+     "real": "force is invisible and acts through the whole train almost at once",
+     "maps": false,
+     "breaks": "colour and speed are ours; the post caption says so"
+    }
+   ],
+   "decision": "on screen only",
+   "why": "force cannot be seen; one colour from spring to hand lets the eye follow it"
+  }
+ ],
+ "post_caption": [
+  "F04",
+  "F08",
+  "F23",
+  "F26",
+  "F34",
+  "F36",
+  "F38"
+ ],
+ "check_question": "Why does a watch have to keep stopping its gears?"
+}

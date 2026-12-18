@@ -1,0 +1,232 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "This watch hand stops five times a second. Those stops help the watch keep time.",
+   "stress": [
+    "stops",
+    "keep time"
+   ],
+   "direction": "Quick and bright, then land on \"stops\" as if it were bad news. Small smile on the second sentence.",
+   "speed": 0.994,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.14,
+   "wpm": 170,
+   "seconds": 5.28,
+   "start": 0.0,
+   "heard": "This watch hand stops five times a second, those stops help the watch keep time.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "There is no battery. You wind a long spring, and it tries to unwind.",
+   "stress": [
+    "no battery",
+    "unwind"
+   ],
+   "direction": "Plain on the first sentence. Turn the knob with your voice on \"wind\", then let \"unwind\" spring open.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 5.08,
+   "start": 5.43,
+   "heard": "There is no battery. You wind a long spring and it tries to unwind.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The spring turns gear after gear, so fast it would run down in moments.",
+   "stress": [
+    "gear after gear",
+    "in moments"
+   ],
+   "direction": "Let it roll along, one gear at a time, speeding up, then drop low on \"moments\" like a warning.",
+   "speed": 0.837,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 162,
+   "seconds": 5.2,
+   "start": 10.685,
+   "heard": "The spring turns gear after gear, so fast it would run down in moments.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "So a tiny fork catches a tooth, and every gear stops.",
+   "stress": [
+    "tiny fork",
+    "stops"
+   ],
+   "direction": "Small voice on \"tiny fork\", then a firm full stop on \"stops\".",
+   "speed": 0.857,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 161,
+   "seconds": 4.09,
+   "start": 16.055,
+   "heard": "So a tiny fork catches a tooth, and every gear stops.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then a swinging wheel bumps the fork and frees the gears.",
+   "stress": [
+    "swinging wheel",
+    "frees"
+   ],
+   "direction": "Swing into it, a light tap on \"bumps\", and let go on \"frees\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 166,
+   "seconds": 3.98,
+   "start": 20.315,
+   "heard": "Then a swinging wheel bumps the fork and frees the gears.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "That tooth kicks the fork, and the kick keeps the wheel swinging.",
+   "stress": [
+    "kicks",
+    "keeps the wheel swinging"
+   ],
+   "direction": "Pleased, like showing a clever trade: a light kick, then let \"swinging\" sway.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 4.36,
+   "start": 24.47,
+   "heard": "That tooth kicks the fork, and the kick keeps the wheel swinging.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The fork catches the gear again, and you hear a tick.",
+   "stress": [
+    "catches",
+    "tick"
+   ],
+   "direction": "Snap on \"catches\", then crisp and clean on \"tick\".",
+   "speed": 0.78,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 166,
+   "seconds": 3.98,
+   "start": 29.0,
+   "heard": "The fork catches the gear again and you hear a tick.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "rest",
+   "text": "Each swing lets the gears move one small step.",
+   "stress": [
+    "one small step"
+   ],
+   "direction": "Slower and lower, almost tiptoeing on \"one small step\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 3.27,
+   "start": 33.155,
+   "heard": "Each swing lets the gears move one small step.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A hair-thin spring pulls the wheel back, so the swings keep a steady beat.",
+   "stress": [
+    "hair-thin",
+    "steady beat"
+   ],
+   "direction": "Soft and careful on \"hair-thin\", then even and steady, like the swing itself.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 5.08,
+   "start": 36.59,
+   "heard": "A hair thin spring pulls the wheel back, so the swings keep a steady beat.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "Three hundred ticks move the orange hand around in one minute.",
+   "stress": [
+    "three hundred ticks",
+    "one minute"
+   ],
+   "direction": "Count it out with pride, and settle on \"one minute\".",
+   "speed": 0.85,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 160,
+   "seconds": 4.12,
+   "start": 41.845,
+   "heard": "300 ticks move the orange hand around in one minute.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Even a good watch can gain or lose several seconds a day.",
+   "stress": [
+    "gain or lose"
+   ],
+   "direction": "Honest and easy, a small shrug.",
+   "speed": 0.81,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 169,
+   "seconds": 4.26,
+   "start": 46.13,
+   "heard": "Even a good watch can gain or lose several seconds a day.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping.",
+   "stress": [
+    "sets the beat",
+    "keep stopping"
+   ],
+   "direction": "A beat before it. Slow and sure, and drop on \"keep stopping\" like the end of a story.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.25,
+   "pauseAfterS": 0.22,
+   "wpm": 142,
+   "seconds": 8.01,
+   "start": 50.815,
+   "heard": "So the spring pushes and the wheel sets the beat. A watch keeps time because its gears keep stopping.",
+   "wordsOk": true
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "target_s": 60,
+ "structure": "unexpected-fact-cause-implication",
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "This watch hand stops five times a second. Those stops help the watch keep time.",
+   "caption": "This watch hand stops five times a second. Those stops help the watch keep time.",
+   "stress": [
+    "stops",
+    "keep time"
+   ],
+   "direction": "Quick and bright, then land on \"stops\" as if it were bad news. Small smile on the second sentence.",
+   "ideas": 1,
+   "claims": [
+    "F25",
+    "F27",
+    "F49"
+   ]
+  },
+  {
+   "id": "2",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "There is no battery. You wind a long spring, and it tries to unwind.",
+   "caption": "There is no battery. You wind a long spring, and it tries to unwind.",
+   "stress": [
+    "no battery",
+    "unwind"
+   ],
+   "direction": "Plain on the first sentence. Turn the knob with your voice on \"wind\", then let \"unwind\" spring open.",
+   "ideas": 2,
+   "claims": [
+    "F48",
+    "F01",
+    "F02",
+    "F03"
+   ],
+   "link": "L1",
+   "myth": true
+  },
+  {
+   "id": "3",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The spring turns gear after gear, so fast it would run down in moments.",
+   "caption": "The spring turns gear after gear, so fast it would run down in moments.",
+   "stress": [
+    "gear after gear",
+    "in moments"
+   ],
+   "direction": "Let it roll along, one gear at a time, speeding up, then drop low on \"moments\" like a warning.",
+   "ideas": 2,
+   "claims": [
+    "F03",
+    "F10",
+    "F06"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "So a tiny fork catches a tooth, and every gear stops.",
+   "caption": "So a tiny fork catches a tooth, and every gear stops.",
+   "stress": [
+    "tiny fork",
+    "stops"
+   ],
+   "direction": "Small voice on \"tiny fork\", then a firm full stop on \"stops\".",
+   "ideas": 2,
+   "claims": [
+    "F13",
+    "F27"
+   ],
+   "link": "L3"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Then a swinging wheel bumps the fork and frees the gears.",
+   "caption": "Then a swinging wheel bumps the fork and frees the gears.",
+   "stress": [
+    "swinging wheel",
+    "frees"
+   ],
+   "direction": "Swing into it, a light tap on \"bumps\", and let go on \"frees\".",
+   "ideas": 2,
+   "claims": [
+    "F14"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "That tooth kicks the fork, and the kick keeps the wheel swinging.",
+   "caption": "That tooth kicks the fork, and the kick keeps the wheel swinging.",
+   "stress": [
+    "kicks",
+    "keeps the wheel swinging"
+   ],
+   "direction": "Pleased, like showing a clever trade: a light kick, then let \"swinging\" sway.",
+   "ideas": 1,
+   "claims": [
+    "F15",
+    "F20"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The fork catches the gear again, and you hear a tick.",
+   "caption": "The fork catches the gear again, and you hear a tick.",
+   "stress": [
+    "catches",
+    "tick"
+   ],
+   "direction": "Snap on \"catches\", then crisp and clean on \"tick\".",
+   "ideas": 1,
+   "claims": [
+    "F16",
+    "F22"
+   ],
+   "link": "L5",
+   "speed": 0.78
+  },
+  {
+   "id": "8",
+   "role": "rest",
+   "tone": "explain",
+   "text": "Each swing lets the gears move one small step.",
+   "caption": "Each swing lets the gears move one small step.",
+   "stress": [
+    "one small step"
+   ],
+   "direction": "Slower and lower, almost tiptoeing on \"one small step\".",
+   "ideas": 1,
+   "claims": [
+    "F17",
+    "F18"
+   ]
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A hair-thin spring pulls the wheel back, so the swings keep a steady beat.",
+   "caption": "A hair-thin spring pulls the wheel back, so the swings keep a steady beat.",
+   "stress": [
+    "hair-thin",
+    "steady beat"
+   ],
+   "direction": "Soft and careful on \"hair-thin\", then even and steady, like the swing itself.",
+   "ideas": 2,
+   "claims": [
+    "F28",
+    "F29",
+    "F30",
+    "F41"
+   ],
+   "link": "L6"
+  },
+  {
+   "id": "10",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "Three hundred ticks move the orange hand around in one minute.",
+   "caption": "300 ticks move the orange hand around in one minute.",
+   "stress": [
+    "three hundred ticks",
+    "one minute"
+   ],
+   "direction": "Count it out with pride, and settle on \"one minute\".",
+   "ideas": 2,
+   "claims": [
+    "F24",
+    "F09"
+   ]
+  },
+  {
+   "id": "11",
+   "role": "limit",
+   "tone": "explain",
+   "text": "Even a good watch can gain or lose several seconds a day.",
+   "caption": "Even a good watch can gain or lose several seconds a day.",
+   "stress": [
+    "gain or lose"
+   ],
+   "direction": "Honest and easy, a small shrug.",
+   "ideas": 1,
+   "claims": [
+    "F37"
+   ],
+   "speed": 0.81
+  },
+  {
+   "id": "12",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping.",
+   "caption": "So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping.",
+   "stress": [
+    "sets the beat",
+    "keep stopping"
+   ],
+   "direction": "A beat before it. Slow and sure, and drop on \"keep stopping\" like the end of a story.",
+   "ideas": 1,
+   "claims": [
+    "F20",
+    "F27"
+   ]
+  }
+ ],
+ "pauseScale": 0.55,
+ "heardNumbers": {
+  "5": "five",
+  "300": "three hundred",
+  "1": "one"
+ },
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "12"
+  },
+  {
+   "kind": "mid",
+   "opens": "8",
+   "closes": "9",
+   "question": "What keeps every step the same?"
+  }
+ ]
+}

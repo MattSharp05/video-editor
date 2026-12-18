@@ -1,0 +1,1133 @@
+{
+ "topic": "How a wind-up (hand-wound mechanical) watch keeps time",
+ "researched": "researcher subagent, 2026-12-18 (fact-check pass still to do)",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "What stores the energy, how does winding load it, and how long does one full wind last?",
+   "answer": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What would happen if nothing held the gears back?",
+   "answer": [
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "What does the gear train do, and which wheels carry the hands?",
+   "answer": [
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "How does the lever escapement work step by step?",
+   "answer": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F27"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "What exactly makes the tick sound?",
+   "answer": [
+    "F21",
+    "F22",
+    "F23"
+   ]
+  },
+  {
+   "id": "Q6",
+   "question": "How many beats per second, and does the escape wheel really stop between beats?",
+   "answer": [
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F49"
+   ]
+  },
+  {
+   "id": "Q7",
+   "question": "What makes the swings take the same time, how exactly, and how is the rate adjusted?",
+   "answer": [
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F46"
+   ]
+  },
+  {
+   "id": "Q8",
+   "question": "Why are there jewels, what are they made of, what do they do?",
+   "answer": [
+    "F33",
+    "F34",
+    "F35"
+   ]
+  },
+  {
+   "id": "Q9",
+   "question": "How accurate are such watches, and what makes them drift?",
+   "answer": [
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "How thin is a hairspring, how big is the balance, other size facts?",
+   "answer": [
+    "F32",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "What popular beliefs are wrong?",
+   "answer": [
+    "F47",
+    "F48",
+    "F49"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "A long, thin strip of steel called the mainspring, coiled inside a round box (the barrel), gives the watch its power.",
+   "quote": "The mainspring is made of a long thin strip of steel, hardened to give the desired resiliency. […] The mainspring furnishes the power to run the watch. It is coiled around the arbor and is contained in the mainspring barrel",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary",
+   "second_source": {
+    "title": "Power Source, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/motor-organ-power-source/",
+    "quote": "It is a spring coiled inside a cylinder that stores the energy accumulated during the winding of the watch (manual or automatic) and gradually releases it to the movement"
+   }
+  },
+  {
+   "id": "F02",
+   "claim": "Turning the crown winds the mainspring tightly around a post in the middle of the barrel.",
+   "quote": "By turning the crown clockwise, the barrel arbor is rotated and the mainspring is wound around it.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary",
+   "second_source": {
+    "title": "Testing methods for mechanical watches, Witschi Electronic AG, 2025",
+    "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+    "quote": "Turning the crown winds the mainspring manually"
+   }
+  },
+  {
+   "id": "F03",
+   "claim": "As the mainspring uncoils, it turns the barrel, and the barrel turns the gears.",
+   "quote": "As the mainspring uncoils, it causes the mainspring barrel to revolve. The barrel is meshed with the pinion on the center wheel, and as it revolves it sets the train wheels in motion.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary"
+  },
+  {
+   "id": "F04",
+   "claim": "A standard mechanical watch runs about 38 to 48 hours on one full wind.",
+   "quote": "Standard watches (single barrel) 38 – 48 hours",
+   "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "covers standard single-barrel mechanical watches, not hand-wound ones alone. The same document elsewhere says the reserve 'typically ranges from 48 to 70 hours'. Safest spoken wording: 'about a day and a half to two days'",
+   "verification": "primary",
+   "org": "Witschi",
+   "second_source": {
+    "title": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945",
+    "url": "https://archive.org/details/TM9-1575",
+    "quote": "Pocket and wrist watches, in most cases, will run up to 36 hours on one winding."
+   }
+  },
+  {
+   "id": "F05",
+   "claim": "A small catch (the click) stops the wound spring from turning the post straight back.",
+   "quote": "The mainspring barrel arbor is held stationary after winding by means of the ratchet wheel and click.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary"
+  },
+  {
+   "id": "F06",
+   "claim": "With only a wound spring and gears, the gears would run at full speed and the power would be gone in a few moments.",
+   "quote": "If a movement consisted only of the mainspring and a train of wheels, such as that already described, and the mainspring were wound up, the train would run at full speed resulting in the power being spent in a few moments.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary",
+   "second_source": {
+    "title": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+    "quote": "if the escapement did not exist, all the energy from the barrel would dissipate within a few seconds through the finishing train, which would then run away uncontrollably"
+   }
+  },
+  {
+   "id": "F07",
+   "claim": "If the spring's push went straight to the hands, they would turn at an uncontrollable speed.",
+   "quote": "If the force from the mainspring were transmitted directly to the hands, they would rotate at an uncontrollable speed, making accurate timekeeping impossible.",
+   "source": "Mechanical (9S), Grand Seiko, https://www.grand-seiko.com/in-en/about/movement/mechanical",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "org": "Grand Seiko"
+  },
+  {
+   "id": "F08",
+   "claim": "The center wheel turns once each hour; the minute hand rides on it.",
+   "quote": "As the mainspring drives the barrel, the center wheel is rotated once each hour.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; classic layout, some watches drive the minute hand another way",
+   "verification": "primary",
+   "second_source": {
+    "title": "Counting and Transmission Mechanism, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/counting-and-transmission-mechanism/",
+    "quote": "The train is therefore calculated so that the Centre wheel makes one revolution in 60 minutes."
+   }
+  },
+  {
+   "id": "F09",
+   "claim": "The fourth wheel turns once each minute and can carry the second hand.",
+   "quote": "The third wheel meshes with the fourth wheel pinion causing it to rotate once each minute. The fourth wheel also has a long arbor which projects above the dial to receive the second hand.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; only in watches built to show seconds (Kelly, Horopedia)",
+   "verification": "primary",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "the fourth wheel must make 60 turns to one of the center wheel"
+   }
+  },
+  {
+   "id": "F10",
+   "claim": "Each big wheel drives a small gear (a pinion) on the next wheel, so each wheel turns faster than the one before it.",
+   "quote": "each wheel rotates faster than the one preceding it according to the driving wheel-driven pinion principle; each wheel driving the pinion of the following wheel",
+   "source": "Counting and Transmission Mechanism, Horopedia watchmaking encyclopedia, https://horopedia.org/counting-and-transmission-mechanism/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "second source is a scanned book; a stray OCR character in 'number' was removed",
+   "verification": "primary",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "In order to obtain the number of turns of a pinion into which a wheel is geared, we divide the number of teeth in the wheel by the number of leaves in the pinion."
+   }
+  },
+  {
+   "id": "F11",
+   "claim": "A wheel with 100 teeth turns a pinion with 10 teeth ten times faster: one-tenth of a turn of the wheel is one full turn of the pinion.",
+   "quote": "When 10 teeth of the wheel have meshed with the 10 leaves of the pinion, the wheel will have made one-tenth of a turn, while the pinion will have made one full turn.",
+   "source": "Counting and Transmission Mechanism, Horopedia watchmaking encyclopedia, https://horopedia.org/counting-and-transmission-mechanism/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "the 100-tooth wheel is stated in the sentence just before; illustrative numbers, not a real watch",
+   "verification": "primary"
+  },
+  {
+   "id": "F12",
+   "claim": "Small extra gears under the dial slow the hour hand: the minute hand makes 12 turns for one turn of the hour hand.",
+   "quote": "The minute hand, of course, makes 12 turns to one of the hour hand.",
+   "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945",
+    "url": "https://archive.org/details/TM9-1575",
+    "quote": "The ratio between the cannon pinion and the hour wheel is 12 to 1; therefore, the hand affixed to the hour wheel is used to denote the hours."
+   }
+  },
+  {
+   "id": "F13",
+   "claim": "A jewel on the fork blocks a tooth of the escape wheel, and that stops the gears.",
+   "quote": "During this phase, the entire finishing train (wheel train) is stopped, blocked by the escapement.",
+   "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945",
+    "url": "https://archive.org/details/TM9-1575",
+    "quote": "The right pallet stone intercepts a tooth of the escape wheel to lock it, as the fork moves toward the banking pin."
+   }
+  },
+  {
+   "id": "F14",
+   "claim": "The swinging balance wheel comes back and its pin knocks the fork, and that frees the tooth.",
+   "quote": "This impulse is great enough to push the fork away from its position against the banking pin. As the fork is pushed away, it causes the pallet stone to slide on the toe of the escape wheel tooth. When the pallet stone has slid down to its edge, it frees the escape wheel tooth, thereby unlocking the escape wheel.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed (one garbled 'wheel' corrected)",
+   "verification": "primary",
+   "second_source": {
+    "title": "Regulators pt. IV, Suzanne Wong, WorldTempus, 2022",
+    "url": "https://en.worldtempus.com/article/industry-news/business/everything-you-need-to-know-regulators-pt-iv-31131.html",
+    "quote": "As the balance swings clockwise, the impulse jewel strikes the pallet fork, causing it to pivot anti-clockwise."
+   }
+  },
+  {
+   "id": "F15",
+   "claim": "The freed tooth pushes the fork's jewel aside, and the fork passes that push on to the balance wheel.",
+   "quote": "As the escape wheel turns, the tooth glides along the impulse face of the pallet jewel, forcing it to move out of the way. The moving pallet carries the fork with it and imparts the impulse to the roller jewel.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; the roller jewel is the pin fixed under the balance wheel",
+   "verification": "primary",
+   "second_source": {
+    "title": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+    "quote": "It is during this phase that the escapement transmits the energy received from the barrel via the finishing train (wheel train) to the regulating organ"
+   }
+  },
+  {
+   "id": "F16",
+   "claim": "Then the fork's other jewel catches another tooth, and the wheel is stopped again.",
+   "quote": "The right pallet stone intercepts a tooth of the escape wheel to lock it, as the fork moves toward the banking pin.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; the figure shown locks on the right stone, the sides alternate",
+   "verification": "primary",
+   "second_source": {
+    "title": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+    "quote": "until another tooth comes into contact with the resting plane of the other pallet stone"
+   }
+  },
+  {
+   "id": "F17",
+   "claim": "The job of the escapement is to let the teeth of the escape wheel pass at regular intervals.",
+   "quote": "The duty of the escapement is to allow each tooth of the escape wheel to pass at a regulated interval.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary"
+  },
+  {
+   "id": "F18",
+   "claim": "The escape wheel in most watches has 15 teeth, and each tooth gives two pushes, one on each jewel of the fork.",
+   "quote": "The escape wheel in most watches contains 15 teeth and delivers twice as many impulses to the balance, since each tooth delivers two impulses, first to the receiving pallet and later to the discharging pallet.",
+   "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; some modern high-beat wheels have other counts",
+   "verification": "primary",
+   "second_source": {
+    "title": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/cache/epub/21978/pg21978.txt",
+    "quote": "While nearly all have 15 teeth, we might make them of 14 or 16"
+   }
+  },
+  {
+   "id": "F19",
+   "claim": "On each beat a 15-tooth escape wheel moves on by half the space between two teeth: half of 24 degrees.",
+   "quote": "the escape wheel will have turned through exactly one half of the 24-degree angle between two teeth",
+   "source": "Lever escapement, Wikipedia, https://en.wikipedia.org/wiki/Lever_escapement",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "12° is our arithmetic (360/15/2). It agrees with The Keystone's 10.5° of impulse plus 1.5° of drop. Do NOT say 'one tooth per tick': it takes two ticks for one tooth to pass",
+   "verification": "secondary",
+   "second_source": {
+    "title": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/cache/epub/21978/pg21978.txt",
+    "quote": "15 teeth divide evenly into 360° leaving an interval of 24° from tooth to tooth"
+   }
+  },
+  {
+   "id": "F20",
+   "claim": "The push from the escape wheel is what keeps the balance wheel swinging; without it friction would stop it.",
+   "quote": "Through the motion of the escapement, the mainspring keeps the balance vibrating, and the balance regulates the train.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; the friction half comes from Horopedia, 'Impulse'",
+   "verification": "primary",
+   "second_source": {
+    "title": "Impulse (Escapement), Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/impulse/",
+    "quote": "Without this regular input, the balance- Hairspring (balance spring) , like any real oscillator, would eventually stop due to friction."
+   }
+  },
+  {
+   "id": "F21",
+   "claim": "The tick is the sound of parts of the escapement hitting each other.",
+   "quote": "The different impacts of the Swiss lever escapement are perceptible to the ear. This is the “tick-tock” of mechanical watches.",
+   "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Regulators pt. IV, Suzanne Wong, WorldTempus, 2022",
+    "url": "https://en.worldtempus.com/article/industry-news/business/everything-you-need-to-know-regulators-pt-iv-31131.html",
+    "quote": "each tick is a combination of the three near-simultaneous sounds produced when the impulse jewel hits the pallet fork (unlocking), pallet fork hits the impulse jewel back (impulse) and the escape wheel hits either of the pallets (locking)"
+   }
+  },
+  {
+   "id": "F22",
+   "claim": "The loudest part of each tick comes when a tooth of the escape wheel lands on the fork's jewel and is stopped, as the fork hits its stop.",
+   "quote": "The third and most powerful noise is created when a tooth of the escape-wheel meets the locking-plane of the pallet-stone and the lever hits the banking-pin.",
+   "source": "Training Course: Measuring Technology and Troubleshooting for Watches, Witschi Electronic Ltd, 2010 (copy on a third-party site), https://www.javiergutierrezchamorro.com/wp-content/uploads/2022/06/amplitud_lift_angle_beat_error_witschi_training_course.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "read in a copy hosted on a third-party site; Witschi's own 2025 paper says the same but misprints 'escape wheel strikes the banking pin'",
+   "verification": "primary",
+   "org": "Witschi",
+   "second_source": {
+    "title": "Testing methods for mechanical watches, Witschi Electronic AG, 2025",
+    "url": "https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+    "quote": "The third and loudest sound occurs when a tooth of the escape wheel drops onto the locking face of the pallet"
+   }
+  },
+  {
+   "id": "F23",
+   "claim": "One tick is really several tiny knocks, so close together that we hear one sound.",
+   "quote": "These sounds are so close together that the ear only hears one (a tick or a tock).",
+   "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "sources count differently: Witschi three main pulses, Horopedia five impacts. Avoid giving a number, or say 'at least three'",
+   "verification": "primary"
+  },
+  {
+   "id": "F24",
+   "claim": "A classic watch makes 300 beats a minute.",
+   "quote": "The gliding of the escape wheel teeth over the impulse faces of the pallet stones will cause the balance to vibrate 300 vibrations or beats per minute.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; that is 18,000 an hour (second source) and, by arithmetic, five a second",
+   "verification": "primary",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "18,000 beats per hour"
+   }
+  },
+  {
+   "id": "F25",
+   "claim": "A watch with 18,000 beats an hour ticks five times a second.",
+   "quote": "The drum on which the chart is wrapped rotates exactly five times per second. The recording mechanism produces a dot on the chart paper every time the watch \"ticks.\"",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed; the passage describes a watch-timing machine; the rate itself is arithmetic: 18,000/3,600 = 5. Say it only of an 18,000-beat watch",
+   "verification": "primary",
+   "second_source": {
+    "title": "Training Course: Measuring Technology and Troubleshooting for Watches, Witschi Electronic Ltd, 2010 (copy on a third-party site)",
+    "url": "https://www.javiergutierrezchamorro.com/wp-content/uploads/2022/06/amplitud_lift_angle_beat_error_witschi_training_course.pdf",
+    "quote": "18’000 A/h"
+   }
+  },
+  {
+   "id": "F26",
+   "claim": "Usual rates are 18,000, 21,600, 28,800 and 36,000 beats an hour.",
+   "quote": "18’000 A/h […] 21’600 A/h […] 28’800 A/h […] 36’000 A/h",
+   "source": "Training Course: Measuring Technology and Troubleshooting for Watches, Witschi Electronic Ltd, 2010 (copy on a third-party site), https://www.javiergutierrezchamorro.com/wp-content/uploads/2022/06/amplitud_lift_angle_beat_error_witschi_training_course.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "that is 5, 6, 8 and 10 beats a second (arithmetic)",
+   "verification": "primary",
+   "org": "Witschi",
+   "second_source": {
+    "title": "Instruction manual Cal. 9183/9184, Citizen",
+    "url": "https://www.citizenwatch-global.com/support/pdf/9183/e.pdf",
+    "quote": "Beats 28,800 times per hour (8 beats)"
+   }
+  },
+  {
+   "id": "F27",
+   "claim": "The escape wheel moves in small jumps and is stopped most of the time.",
+   "quote": "the escape wheel advances in small jumps, but is stopped most of the time",
+   "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "so 'an 18,000-beat watch stops and starts five times a second' is supported for the escape wheel and gears, not for the balance wheel, which swings on. Strictly, the wheel also recoils slightly as it is unlocked (about 0.15-0.25°)",
+   "verification": "primary",
+   "second_source": {
+    "title": "Lever escapement, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lever_escapement",
+    "quote": "Despite being locked at rest most of the time, the escape wheel rotates typically at an average of 10 rpm or more."
+   }
+  },
+  {
+   "id": "F28",
+   "claim": "A thin coiled spring, the hairspring, keeps pulling the balance wheel back to the middle of its swing.",
+   "quote": "Their role is to constantly bring the oscillator (balance or pendulum) back to the middle point of each of its vibrations",
+   "source": "Hairspring, Horopedia watchmaking encyclopedia, https://horopedia.org/hairspring-balance-spring/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945",
+    "url": "https://archive.org/details/TM9-1575",
+    "quote": "The rotation of the balance wheel is controlled by the hairspring."
+   }
+  },
+  {
+   "id": "F29",
+   "claim": "In an ideal watch, big swings and small swings take the same time.",
+   "quote": "In an ideal isochronous system, the balance oscillates with the same period whether the amplitude is large or small.",
+   "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "ideal only: pair with the next claim, or say 'almost the same time'",
+   "verification": "primary",
+   "org": "Witschi",
+   "second_source": {
+    "title": "Isochronism, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/isochronism/",
+    "quote": "Isochronism is the property of an oscillator to maintain a constant Period — the duration of its oscillations — regardless of its Amplitude"
+   }
+  },
+  {
+   "id": "F30",
+   "claim": "In a real watch the match is very close but never perfect: the rate changes slightly with the size of the swing.",
+   "quote": "In practice, perfect isochronism does not exist: the rate varies slightly depending on the amplitude",
+   "source": "Isochronism, Horopedia watchmaking encyclopedia, https://horopedia.org/isochronism/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "In every balance spring there is a certain length in which the long and short vibrations are practically isochronal."
+   }
+  },
+  {
+   "id": "F31",
+   "claim": "A shorter working length of hairspring makes the watch run faster; a longer one makes it run slower.",
+   "quote": "If the hairspring (balance spring) is too short, the watch runs fast; if it is too long, the watch runs slow.",
+   "source": "Hairspring, Horopedia watchmaking encyclopedia, https://horopedia.org/hairspring-balance-spring/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945",
+    "url": "https://archive.org/details/TM9-1575",
+    "quote": "moving the regulator causes the pins to move, thereby shortening or lengthening the active length of the hairspring"
+   }
+  },
+  {
+   "id": "F32",
+   "claim": "To correct a watch that loses 10 seconds a day, a watchmaker shortens the working hairspring by only about 0.02 mm.",
+   "quote": "If a medium-sized wristwatch is running 10 s/day slow, the active length of the hairspring (balance spring) must be shortened by about 0.02 mm",
+   "source": "Correction of the daily rate, Horopedia watchmaking encyclopedia, https://horopedia.org/correction-of-the-daily-rate/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "approximate; the source's example is a 100 mm spring and an 11 mm balance at 28,800 beats/hour. Our arithmetic (rate goes with 1/sqrt of length) gives about 0.023 mm, so it agrees",
+   "verification": "primary"
+  },
+  {
+   "id": "F33",
+   "claim": "Jewels are bearings: they cut down metal rubbing on metal, which causes friction and wear.",
+   "quote": "Jewels are used as bearings to reduce metal-to-metal contacts which produce friction and wear.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "quote from a scanned book; OCR line-break hyphens removed",
+   "verification": "primary",
+   "second_source": {
+    "title": "Ruby / Jewel, Horopedia watchmaking encyclopedia",
+    "url": "https://horopedia.org/ruby-jewel/",
+    "quote": "Significant reduction in friction"
+   }
+  },
+  {
+   "id": "F34",
+   "claim": "The jewels in today's watches are man-made ruby.",
+   "quote": "Nowadays, its presence in Movements occurs exclusively in the form of synthetic Ruby / Jewel",
+   "source": "Ruby / Jewel, Horopedia watchmaking encyclopedia, https://horopedia.org/ruby-jewel/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "The Number Of Jewels In A Watch Movement Indicates Value, Or Does It? A Myth Debunked, Ashton Tracy, Quill & Pad, 2020",
+    "url": "https://quillandpad.com/2020/06/20/the-number-of-jewels-in-a-watch-movement-indicates-value-or-does-it-it-a-myth-debunked-reprise/",
+    "quote": "The jewels that we use in watches today and decades past are synthetic, the most common being synthetic ruby."
+   }
+  },
+  {
+   "id": "F35",
+   "claim": "Ruby is very hard: 9 on the Mohs scale, just below diamond.",
+   "quote": "characterized by very high hardness (9 on the Mohs scale) and excellent wear resistance",
+   "source": "Ruby / Jewel, Horopedia watchmaking encyclopedia, https://horopedia.org/ruby-jewel/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "The Number Of Jewels In A Watch Movement Indicates Value, Or Does It? A Myth Debunked, Ashton Tracy, Quill & Pad, 2020",
+    "url": "https://quillandpad.com/2020/06/20/the-number-of-jewels-in-a-watch-movement-indicates-value-or-does-it-it-a-myth-debunked-reprise/",
+    "quote": "On the Mohs scale of hardness both synthetic and natural rubies rate at 9."
+   }
+  },
+  {
+   "id": "F36",
+   "claim": "To be certified as a Swiss chronometer, a mechanical watch movement must average between 4 seconds slow and 6 seconds fast per day.",
+   "quote": "The watch must maintain an average daily rate between -4 and +6 seconds per day.",
+   "source": "Chronometer Certified, COSC, https://www.cosc.swiss/certified-chronometer",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "an elite certificate, not the ordinary watch; COSC tests movements; small movements have -5/+8 (Witschi table)",
+   "verification": "primary",
+   "second_source": {
+    "title": "FAQ, COSC",
+    "url": "https://www.cosc.swiss/cosc-faq",
+    "quote": "The precision of a COSC-certified chronometer must be between -4 and +6 seconds per day."
+   }
+  },
+  {
+   "id": "F37",
+   "claim": "A well-working ordinary men's watch, fully wound, typically runs between 5 seconds slow and 15 seconds fast a day.",
+   "quote": "Men's watch -5 … +15",
+   "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "test-bench range for well-functioning movements; varies by maker",
+   "verification": "primary",
+   "org": "Witschi"
+  },
+  {
+   "id": "F38",
+   "claim": "Gravity, temperature and shocks change how fast a mechanical watch runs.",
+   "quote": "Fragile metal parts of a mechanical watch are easily influenced by external environment such as temperature, gravity, and shock.",
+   "source": "Cautions for accuracy of mechanical watch, Grand Seiko 9S manual, https://www.grand-seiko.com/instructions/html/gs_9s_en/AGFISYdxjctuxj.html",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "org": "Grand Seiko",
+   "second_source": {
+    "title": "Instruction manual Cal. 9183/9184, Citizen",
+    "url": "https://www.citizenwatch-global.com/support/pdf/9183/e.pdf",
+    "quote": "Accuracy of mechanical watches varies affected by gravity."
+   }
+  },
+  {
+   "id": "F39",
+   "claim": "A watch usually loses time when hot and gains time when cold.",
+   "quote": "Normally, under high temperatures, it tends to lose time, and under low temperatures, it tends to gain time.",
+   "source": "Cautions for accuracy of mechanical watch, Grand Seiko 9S manual, https://www.grand-seiko.com/instructions/html/gs_9s_en/AGFISYdxjctuxj.html",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "org": "Grand Seiko"
+  },
+  {
+   "id": "F40",
+   "claim": "Magnets can make a watch gain time, lose time or even stop.",
+   "quote": "Magnetism will cause a watch to gain time, to lose time, or if heavily magnetized to stop.",
+   "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "1945 text; many modern hairsprings resist magnets",
+   "verification": "primary",
+   "second_source": {
+    "title": "Instruction manual Cal. 9183/9184, Citizen",
+    "url": "https://www.citizenwatch-global.com/support/pdf/9183/e.pdf",
+    "quote": "Magnetism affects them and accuracy of the watches in consequence."
+   }
+  },
+  {
+   "id": "F41",
+   "claim": "A hairspring is often thinner than a human hair: typically 0.02 to 0.05 mm thick.",
+   "quote": "typically measuring between just 0.02 mm and 0.05 mm in thickness — often thinner than a human hair",
+   "source": "The thread of life: the secretive craft of creating the hairspring, Europa Star, https://www.europastar.com/the-watch-files/craftsmanship/1004116192-the-thread-of-life-the-secretive-craft-of.html",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "press source; keep 'often'. It is a flat ribbon about 0.15 mm wide. Rolex's page ('thinner than a single strand of hair') could not be opened",
+   "verification": "primary",
+   "second_source": {
+    "title": "The hairspring: What is it for? What does it do?, David Chokron, WorldTempus, 2015",
+    "url": "https://en.worldtempus.com/article/watches/innovation-and-technology/hairsprings-the-hairspring-what-is-it-for-what-does-it-do-20285.html",
+    "quote": "weighs around 1 milligram and is 0.03 millimetres thick"
+   }
+  },
+  {
+   "id": "F42",
+   "claim": "A hairspring usually has 12 to 15 turns.",
+   "quote": "generally has between 12 and 15 turns",
+   "source": "Hairspring, Horopedia watchmaking encyclopedia, https://horopedia.org/hairspring-balance-spring/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "usually consists of about 13 coils"
+   }
+  },
+  {
+   "id": "F43",
+   "claim": "A hairspring weighs around 1 milligram.",
+   "quote": "weighs around 1 milligram",
+   "source": "The hairspring: What is it for? What does it do?, David Chokron, WorldTempus, 2015, https://en.worldtempus.com/article/watches/innovation-and-technology/hairsprings-the-hairspring-what-is-it-for-what-does-it-do-20285.html",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "press; another article (Chronos Japan) says 2.5 mg",
+   "verification": "primary"
+  },
+  {
+   "id": "F44",
+   "claim": "A hairspring just one micrometer (a thousandth of a millimeter) too thick or thin can change a watch's rate by 30 minutes a day.",
+   "quote": "a variation of just one micrometer in the thickness of a spring can make a change of 30 minutes on the daily rate",
+   "source": "A Technical Perspective: A Guide To The Hairspring, Monochrome Watches, https://monochrome-watches.com/technical-perspective-hairspring-technology-manufacturing-process-developments/",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "press; physically plausible (stiffness goes with thickness cubed)",
+   "verification": "primary",
+   "second_source": {
+    "title": "The thread of life: the secretive craft of creating the hairspring, Europa Star",
+    "url": "https://www.europastar.com/the-watch-files/craftsmanship/1004116192-the-thread-of-life-the-secretive-craft-of.html",
+    "quote": "The slightest deviation in thickness can cause a watch to gain or lose 30 minutes a day."
+   }
+  },
+  {
+   "id": "F45",
+   "claim": "The balance wheel of a wristwatch can be about 11 mm across.",
+   "quote": "a balance of 11 mm diameter oscillating at 28,800 A/h",
+   "source": "Correction of the daily rate, Horopedia watchmaking encyclopedia, https://horopedia.org/correction-of-the-daily-rate/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "one worked example, not an average",
+   "verification": "primary"
+  },
+  {
+   "id": "F46",
+   "claim": "When fully wound, the balance wheel typically swings 270 to 310 degrees to each side, about three quarters of a turn.",
+   "quote": "In most modern mechanical movements, the amplitude typically ranges between 270° and 310° when fully wound.",
+   "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "amplitude is measured from the middle to one end; 'three quarters of a turn' is arithmetic for 270°",
+   "verification": "primary",
+   "org": "Witschi",
+   "second_source": {
+    "title": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944",
+    "url": "https://archive.org/details/practicalcoursei00kellrich",
+    "quote": "The proper arc of motion of the balance is 540 degrees when the watch is fully wound and lying in a horizontal position."
+   }
+  },
+  {
+   "id": "F47",
+   "claim": "Watch jewels are worth almost nothing as gems; they are there to fight friction.",
+   "quote": "the reality is that watch jewels are (practically) economically worthless",
+   "source": "The Number Of Jewels In A Watch Movement Indicates Value, Or Does It? A Myth Debunked, Ashton Tracy, Quill & Pad, 2020, https://quillandpad.com/2020/06/20/the-number-of-jewels-in-a-watch-movement-indicates-value-or-does-it-it-a-myth-debunked-reprise/",
+   "source_type": "press",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "press, by a working watchmaker; friction half backed by the jewels-as-bearings claim (TM 9-1575)",
+   "verification": "primary"
+  },
+  {
+   "id": "F48",
+   "claim": "A mechanical watch does not rely on a battery.",
+   "quote": "a mechanical watch doesn’t rely on a battery",
+   "source": "What is a Mechanical Watch?, Timex, https://timex.com/blogs/the-timex-blog/what-is-a-mechanical-watch",
+   "source_type": "company page",
+   "accessed": "2026-12-18",
+   "confidence": "high",
+   "caveat": "none",
+   "verification": "primary",
+   "org": "Timex",
+   "second_source": {
+    "title": "Mechanical Watch, Bartosz Ciechanowski, 2022",
+    "url": "https://ciechanow.ski/mechanical-watch/",
+    "quote": "mechanical watches can run without using any batteries or other electronic components"
+   }
+  },
+  {
+   "id": "F49",
+   "claim": "A mechanical watch's second hand looks smooth but moves in many tiny steps each second.",
+   "quote": "they all do a tiny turn of the second hand many times per second, which gives mechanical watches the illusion of a very smooth hand motion",
+   "source": "Mechanical Watch, Bartosz Ciechanowski, 2022, https://ciechanow.ski/mechanical-watch/",
+   "source_type": "other",
+   "accessed": "2026-12-18",
+   "confidence": "medium",
+   "caveat": "expert explainer, not a maker; follows from the stepwise escape wheel",
+   "verification": "primary",
+   "second_source": {
+    "title": "You Asked Us: Why Do Watches Tick?, Rob Nudds, Fratello, 2020",
+    "url": "https://www.fratellowatches.com/you-asked-us-why-do-watches-tick/",
+    "quote": "Generally, you will hear people saying that quartz watches tick and mechanical watches sweep. While this appears true on the surface, it isn’t technically correct."
+   }
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "The jewels are there for show or make the watch valuable.",
+   "where_seen": "Quill & Pad, 'A Myth Debunked'",
+   "verdict": "false",
+   "claims": [
+    "F33",
+    "F47"
+   ]
+  },
+  {
+   "belief": "The ticking is the second hand.",
+   "where_seen": "named in the brief; no source found that records it as a common belief",
+   "verdict": "false for mechanical watches: the sound comes from the escapement",
+   "claims": [
+    "F21",
+    "F22"
+   ]
+  },
+  {
+   "belief": "It runs on a battery.",
+   "where_seen": "named in the brief; no source found that records it as a common belief",
+   "verdict": "false",
+   "claims": [
+    "F48"
+   ]
+  },
+  {
+   "belief": "Mechanical watches sweep smoothly; only quartz watches tick.",
+   "where_seen": "Fratello, 'Why Do Watches Tick?'",
+   "verdict": "false: it moves in many small steps a second",
+   "claims": [
+    "F27",
+    "F49"
+   ]
+  },
+  {
+   "belief": "One tick is one knock.",
+   "where_seen": "implied by Horopedia and Witschi",
+   "verdict": "false: several knocks heard as one",
+   "claims": [
+    "F23"
+   ]
+  },
+  {
+   "belief": "The swings are always exactly equal in time.",
+   "where_seen": "common simplification",
+   "verdict": "only in the ideal case",
+   "claims": [
+    "F29",
+    "F30"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "item": "The escape wheel moves one whole tooth per tick",
+   "reason": "wrong: each tooth gives two impulses, so one tick is half a tooth space. Wikipedia's 'drop of one tooth (called a beat)' is loosely worded"
+  },
+  {
+   "item": "More jewels always means a better watch",
+   "reason": "the belief as stated has no support; TM 9-1575 lists 7 to 21 jewels by where they sit"
+  },
+  {
+   "item": "You can break a hand-wound watch by overwinding it",
+   "reason": "no authoritative source found for hand-wound watches; Citizen's 'no damage' statement covers an automatic"
+  },
+  {
+   "item": "Hairspring 0.3 mm thick (Chronos Japan)",
+   "reason": "contradicts the 0.046 mm and 0.018 mm in the same article; evident misprint"
+  },
+  {
+   "item": "A hairspring oscillates 500 million times a year (WorldTempus 2015)",
+   "reason": "does not add up: 28,800 beats/hour gives about 252 million beats a year"
+  },
+  {
+   "item": "Rolex: hairspring 'thinner than a single strand of hair'",
+   "reason": "seen only in a search summary; Rolex's page refused access, so no verbatim quote was read"
+  },
+  {
+   "item": "Omega silicon spring 'three times finer than a human hair'",
+   "reason": "seen only in a search summary; not traced to Omega"
+  },
+  {
+   "item": "Only 30% of the barrel's energy reaches the balance (Horopedia)",
+   "reason": "the page's own figures (30% + 30% lost) do not sum to it"
+  },
+  {
+   "item": "Exact number of sounds in a tick",
+   "reason": "sources disagree: three (Witschi) or five (Horopedia)"
+  },
+  {
+   "item": "Tooth counts of one named production calibre",
+   "reason": "no maker's technical sheet could be read; the train given is a textbook example"
+  }
+ ],
+ "geometry": {
+  "units": "degrees unless stated",
+  "items": [
+   {
+    "item": "train, 18,000 vph, seconds on fourth wheel",
+    "value": "barrel 72; centre pinion 12; centre wheel 80; third pinion 10; third wheel 75; fourth pinion 10; fourth wheel 80; escape pinion 8; escape wheel 15",
+    "quote": "we get 3,600, which represents the number of turns of the escape wheel to one of the barrel. Dividing 3,600 by 6 (turns of center wheel to one of the barrel) we get 600.",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich",
+    "note": "printed fraction table is garbled by OCR; the ratios 6, 8, 7.5, 10 follow in the text. The centre pinion's 12 leaves is inferred from 72/6 and the book's '72 teeth gears into a pinion of 12 leaves' example. Another example in the book uses a 78-tooth barrel with a 12-leaf centre pinion (6.5 h per barrel turn)"
+   },
+   {
+    "item": "train check: beats",
+    "value": "80x75x80x2x15/(10x10x8) = 18,000 per hour",
+    "quote": "18,000 beats per hour",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich"
+   },
+   {
+    "item": "escape wheel speed",
+    "value": "600 turns an hour = 10 per minute",
+    "quote": "This number (600) represents the turns made by the escape wheel in one hour",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich"
+   },
+   {
+    "item": "third wheel speed",
+    "value": "8 turns an hour",
+    "quote": "The center wheel meshes with the third pinion causing it to rotate eight times each hour",
+    "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575",
+    "note": "one turn in 7.5 minutes"
+   },
+   {
+    "item": "barrel turns for a 36 h run",
+    "value": "5.5 turns at 6.5 h per turn",
+    "quote": "has 78 teeth and",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich",
+    "note": "worked example: 36/6.5 = 5.5; with the 72/12 barrel, 6 h per turn and 6 turns"
+   },
+   {
+    "item": "mainspring coils",
+    "value": "11 to 13",
+    "quote": "A spring of the proper length contains from eleven to thirteen coils.",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich"
+   },
+   {
+    "item": "motion work",
+    "value": "cannon pinion 12, minute wheel 36, minute pinion 10, hour wheel 40",
+    "quote": "In the regular the ratio of cannon pinion to minute wheel is 3 to 1 and the ratio of the minute pinion to the hour wheel is 4 to 1.",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich"
+   },
+   {
+    "item": "escape wheel",
+    "value": "15 club-shaped teeth, 24° apart; 12° per beat",
+    "quote": "15 teeth divide evenly into 360° leaving an interval of 24° from tooth to tooth, which is also the angle at which the locking faces of the teeth are inclined from the center",
+    "source": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg), https://www.gutenberg.org/cache/epub/21978/pg21978.txt",
+    "note": "12° per beat is arithmetic"
+   },
+   {
+    "item": "club teeth",
+    "value": "impulse faces on the tooth ends",
+    "quote": "The teeth are \"club-shaped\" because of the addition of impulse faces to the end of the teeth.",
+    "source": "TM 9-1575, Ordnance Maintenance: Wrist Watches, Pocket Watches, Stop Watches, and Clocks, US War Department, 1945, https://archive.org/details/TM9-1575"
+   },
+   {
+    "item": "escape wheel spokes",
+    "value": "4 (train wheels usually 5)",
+    "quote": "escape wheels generally have only four spokes (compared to five for the wheels of the finishing train)",
+    "source": "Escape wheel, Horopedia watchmaking encyclopedia, https://horopedia.org/escape-wheel/"
+   },
+   {
+    "item": "pallet span",
+    "value": "2.5 tooth spaces = 60° at the wheel centre (locking to locking)",
+    "quote": "From locking to locking on the pallet scaping over three teeth, the angle is 60°, which is equal to 2½ spaces of the wheel.",
+    "source": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg), https://www.gutenberg.org/cache/epub/21978/pg21978.txt"
+   },
+   {
+    "item": "wheel travel during impulse",
+    "value": "10.5",
+    "quote": "after the escape wheel has moved through ten and one-half degrees of angular motion, the tooth drops from the impulse face of the pallet and falls through one and one-half degrees of arc",
+    "source": "Watch and Clock Escapements, The Keystone, 1904 (Project Gutenberg), https://www.gutenberg.org/cache/epub/17021/pg17021.txt"
+   },
+   {
+    "item": "drop",
+    "value": "1.5 (club tooth)",
+    "quote": "Authorities on the subject allow 1½° drop for the club and 2° for the ratchet tooth.",
+    "source": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg), https://www.gutenberg.org/cache/epub/21978/pg21978.txt"
+   },
+   {
+    "item": "lever movement, drop to drop",
+    "value": "10 total = 1.5 lock + 8.5 lift",
+    "quote": "We will suppose that from drop to drop we allow 10°; if the lock is 1½° then the actual lift by means of the inclined planes on teeth and pallets will be 8½°.",
+    "source": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg), https://www.gutenberg.org/cache/epub/21978/pg21978.txt"
+   },
+   {
+    "item": "split of the 10° fork action in a club-tooth escapement",
+    "value": "4.5 tooth impulse face + 1.5 lock + 4 pallet plane",
+    "quote": "Of the ten degrees of fork action, four and a half degrees relate to the impulse face of the teeth, one and a half degrees to lock, and four degrees to the driving plane of the pallets.",
+    "source": "Watch and Clock Escapements, The Keystone, 1904 (Project Gutenberg), https://www.gutenberg.org/cache/epub/17021/pg17021.txt"
+   },
+   {
+    "item": "lever, banking pin to banking pin",
+    "value": "classic design: 10 plus run of 1/4 to 1/2, so about 5-5.5 each side of centre",
+    "quote": "from ¼° to ½° is sufficient",
+    "source": "H. R. Playtner, An Analysis of the Lever Escapement, 1910 (Project Gutenberg), https://www.gutenberg.org/cache/epub/21978/pg21978.txt",
+    "note": "10° plus the run; the total is our sum. Modern range is the next item"
+   },
+   {
+    "item": "lever total angle, modern range",
+    "value": "12 to 20",
+    "quote": "its value is generally between 12° and 20°",
+    "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/",
+    "note": "sum of unlocking, impulse and run to the banking; larger than the 10° of the 1904-1944 textbooks. Pick one design and stay with it"
+   },
+   {
+    "item": "draw",
+    "value": "about 12 on each pallet",
+    "quote": "It is generally conceded that 12 degrees draw on each pallet is satisfactory.",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich",
+    "note": "Horopedia gives 13-16 and, inconsistently, 9"
+   },
+   {
+    "item": "escape wheel recoil at unlocking",
+    "value": "about 0.15-0.25",
+    "quote": "geometric recoil, approx. 0.15-0.25°",
+    "source": "Swiss Lever Escapement, Horopedia watchmaking encyclopedia, https://horopedia.org/distribution-mechanism-swiss-lever-escapement/"
+   },
+   {
+    "item": "balance lift angle (pin in contact with fork)",
+    "value": "about 51",
+    "quote": "In most modern movements, the lift angle is approximately 51°.",
+    "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf",
+    "note": "older design: 10° of lever to 40° of roller, 4 to 1"
+   },
+   {
+    "item": "fork to roller ratio",
+    "value": "4 to 1",
+    "quote": "the lever moves 10 degrees and the roller jewel remains in contact with the fork slot for a space of 40 degrees",
+    "source": "Harold C. Kelly, A Practical Course in Horology, Manual Arts Press, 1944, https://archive.org/details/practicalcoursei00kellrich"
+   },
+   {
+    "item": "balance amplitude",
+    "value": "270-310 each side, fully wound, lying flat",
+    "quote": "In most modern mechanical movements, the amplitude typically ranges between 270° and 310° when fully wound.",
+    "source": "Testing methods for mechanical watches, Witschi Electronic AG, 2025, https://www.witschi.com/wp-content/uploads/firmwares/o0kUcAHH/20250717_witschi_testing-methods-for-mechanical-watches_en.pdf"
+   },
+   {
+    "item": "amplitude ceiling",
+    "value": "280-300",
+    "quote": "maximum 280°-300° depending on the lift angle",
+    "source": "Amplitude, Horopedia watchmaking encyclopedia, https://horopedia.org/amplitude/",
+    "note": "above this the pin hits the back of the fork (knocking); differs a little from Witschi's 310"
+   },
+   {
+    "item": "hairspring coils",
+    "value": "12-15",
+    "quote": "generally has between 12 and 15 turns",
+    "source": "Hairspring, Horopedia watchmaking encyclopedia, https://horopedia.org/hairspring-balance-spring/"
+   },
+   {
+    "item": "hairspring section",
+    "value": "0.02-0.05 mm thick, about 0.15 mm wide",
+    "quote": "approximately 0.15 mm in width",
+    "source": "The thread of life: the secretive craft of creating the hairspring, Europa Star, https://www.europastar.com/the-watch-files/craftsmanship/1004116192-the-thread-of-life-the-secretive-craft-of.html"
+   },
+   {
+    "item": "hairspring length and balance diameter (example)",
+    "value": "100 mm active length, 11 mm balance, 28,800 vph",
+    "quote": "a hairspring with a length of 100 mm at the counting point and a balance of 11 mm diameter oscillating at 28,800 A/h",
+    "source": "Correction of the daily rate, Horopedia watchmaking encyclopedia, https://horopedia.org/correction-of-the-daily-rate/"
+   },
+   {
+    "item": "regulator position",
+    "value": "pins 60-70 from the stud",
+    "quote": "generally between 60° and 70° relative to the stud",
+    "source": "Regulating Organ, Horopedia watchmaking encyclopedia, https://horopedia.org/regulating-organ-balance-hairspring/"
+   }
+  ]
+ }
+}

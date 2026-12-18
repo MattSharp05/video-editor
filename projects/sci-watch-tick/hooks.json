@@ -1,0 +1,146 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "counter-intuitive",
+   "spoken": "This watch hand stops five times a second. Those stops help the watch keep time.",
+   "card": "STOPS 5 TIMES A SECOND",
+   "facts": [
+    "A watch with 18,000 beats an hour ticks five times a second. (F25)",
+    "The escape wheel moves in small jumps and is stopped most of the time. (F27)"
+   ],
+   "promise": "A watch keeps time because its gears keep stopping.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "contradiction",
+   "spoken": "The spring in this watch could run out in moments. It lasts more than a day.",
+   "card": "MOMENTS OR A DAY",
+   "facts": [
+    "With only a wound spring and gears, the power would be gone in a few moments. (F06)",
+    "A standard mechanical watch runs about 38 to 48 hours on one full wind. (F04)"
+   ],
+   "promise": "So a tiny fork catches a tooth, and every gear stops.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "hidden-mechanism",
+   "spoken": "Every time this watch ticks, a tiny red jewel is catching a gear.",
+   "card": "A JEWEL MAKES THE TICK",
+   "facts": [
+    "The loudest part of each tick comes when a tooth of the escape wheel lands on the fork's jewel and is stopped. (F22)"
+   ],
+   "promise": "The fork catches the gear again, and you hear a tick.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Low, close view across a teal watch face: the orange second hand is already jumping along its small ring in tiny steps, five a second.",
+   "moves": "On 'stops' the camera drops through the dial and the last gear is seen jerking from stop to stop.",
+   "card_place": "none (captions only)"
+  },
+  {
+   "id": "V2",
+   "approach": "extreme-close-up",
+   "frame0": "Macro inside the watch: a violet gear with hooked teeth, stopped dead against a red jewel, then jumping on and stopping again.",
+   "moves": "The gear jumps and stops five times a second.",
+   "card_place": "none"
+  },
+  {
+   "id": "V3",
+   "approach": "familiar-seen-differently",
+   "frame0": "The watch hangs in the air and its face is already lifting off, with gold gears, a blue swinging wheel and an orange spring running underneath.",
+   "moves": "Face, hands and gears float apart in layers while everything keeps ticking.",
+   "card_place": "none"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "A watch everyone knows, and its hand really stops and starts as the line says so.",
+   "risk": "The steps are tiny; the fall through the dial must come by the word stops."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "The gear visibly stops on the word stops.",
+   "risk": "Nobody can tell it is a watch in the first second."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Opens the thing the line talks about.",
+   "risk": "Everything moves at once, so the stopping is hard to see."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The watch is running.",
+   "risk": "No spring in the picture."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Shows what holds the spring back.",
+   "risk": "Gives the answer before the gap opens."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The orange spring is among the layers.",
+   "risk": "The spring is one part among many."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The tick is seen on the hand.",
+   "risk": "The jewel is out of sight."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "Jewel and gear meet on the words.",
+   "risk": "Tells and shows the whole answer in one line, so nothing is left open."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "The jewel is in there somewhere.",
+   "risk": "Too small to find among the layers."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "Everyone knows a watch, and its hand visibly stops as the words say so; it leaves 'why would stopping help?' open for the payoff.",
+  "judge": "fresh agent, 2026-12-18 (H1 9 as written, 11 reworded; H2 7, sent back; H3 11 with V2 but gives the answer away). Its changes, both made: 'This watch hand stops...' and 'Those stops help the watch keep time'; start tight on the small seconds ring with only the orange hand moving, drop through the dial on 'Those stops'."
+ }
+}
