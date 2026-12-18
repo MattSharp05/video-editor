@@ -17,7 +17,7 @@ HOLD = {"index": [(38, 6), (52, 0), (30, 0)], "middle": [(62, 2), (70, 0), (38, 
 class Hand:
     """side 'R' or 'L' (mirrored). grip: matrix of the hand in the controller's space. The thumb tip follows `thumb(t)` (controller space) by IK."""
 
-    def __init__(self, S, side="R", parent=None, pose=None, loc=None, rot=None, thumb=None, pole=None, skin=None):
+    def __init__(self, S, side="R", parent=None, pose=None, loc=None, rot=None, thumb=None, pole=None, skin=None, scale=1.0):
         with bpy.data.libraries.load(HAND) as (a, b):
             b.objects = ["Hand", "HandRig"]
         self.mesh, self.rig = b.objects
@@ -30,6 +30,7 @@ class Hand:
         G = B.empty("HandG"); G.parent = E
         G.location = loc
         G.rotation_mode, G.rotation_quaternion = "QUATERNION", rot
+        G.scale = (scale,) * 3
         self.rig.parent = G
         sk = skin or M("HandSkin", (.62, .27, .145), .46, sss=.45, sss_radius=(1, .32, .16), sss_scale=.25, fast_sss=True, noise=(.45, (.66, .20, .115), .55), bump=(9, .10), coat=.06)
         self.mesh.data.materials.clear(); self.mesh.data.materials.append(sk)
@@ -60,10 +61,29 @@ def hand_frame(fingers, palm):
     return m.to_quaternion()
 
 
-def both(S, pad, thumbL=None, thumbR=None, only=None):
-    """Right and left hands round the handles of `pad`, thumbs on top of the sticks (or where thumbX(t) says)."""
+GRIP = {"loc": [11.518, -5.646, -3.494], "rot": [1.515, -0.152, 0.857], "k": 1.256, "ki": 0.916, "spread": 0.877, "thumb": [49.588, 73.08, -86.554], "scale": 0.88}          # found by hopt.py (score: no skin in the plastic, fingers under, thumb on top)
+
+
+def grip_pose(g):
+    """Finger angles for a grip found by hopt.py: k curls the three outer fingers, ki the index, spread scales the side angles."""
+    P = {f: [(fl * (g.get("ki", 1) if f == "index" else g.get("k", 1)), sp * g.get("spread", 1)) for fl, sp in js] for f, js in HOLD.items()}
+    if "thumb" in g:
+        P["thumb"] = [(g["thumb"][0], 10), (g["thumb"][1], 0), (g["thumb"][2], 0)]
+    return P
+
+
+def grip_rot(g):
+    if "rot" in g:
+        from mathutils import Euler
+        return Euler(g["rot"]).to_quaternion()
+    return hand_frame(g["fingers"], g["palm"])
+
+
+def both(S, pad, thumbL=None, thumbR=None, only=None, grip=None):
+    """Right and left hands round the handles of `pad` (the left one mirrored); thumbs posed by the grip, or following thumbX(t) by IK."""
+    g = grip or GRIP
     out = {}
     for side in only or "RL":
         th = thumbR if side == "R" else thumbL
-        out[side] = Hand(S, side, pad.root, None, (9.6, -8.2, -2.4), hand_frame((-.42, .90, .12), (-.80, -.25, .50)), th)
+        out[side] = Hand(S, side, pad.root, grip_pose(g), g["loc"], grip_rot(g), th, scale=g.get("scale", 1.0))
     return out

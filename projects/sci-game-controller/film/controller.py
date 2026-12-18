@@ -45,7 +45,7 @@ def tilt_q(tx, ty):
 class Stick:
     """Blue thumbstick on its pivot. push(t) -> (x, y) in -1..1. inside=True adds the module under it."""
 
-    def __init__(self, S, at, push=None, parent=None, inside=True, cap=True, cut=False, lift=None, cover=True):
+    def __init__(self, S, at, push=None, parent=None, inside=True, cap=True, cut=False, lift=None, cover=True, sensors=True):
         self.S, self.push = S, push or (lambda t: (0, 0))
         R = self.root = B.empty("Stick", (at[0], at[1], PIV))
         R.parent = parent
@@ -61,13 +61,13 @@ class Stick:
             sk = solid("stick_skirt", M("SkirtM", (.008, .05, .40), .34, coat=.3), C, (0, 0, PIV - CAP))
             self.skirt = sk
         if inside:
-            self.module(cut, cover)
+            self.module(cut, cover, sensors)
 
     def angles(self, t):
         d = tilt_q(*self.push(t))[1]
         return math.atan2(d.x, d.z), math.atan2(d.y, d.z)
 
-    def module(self, cut, cover):
+    def module(self, cut, cover, sensors=True):
         S, R, T = self.S, self.root, self.tilt
         white = M("ShaftM", (.80, .80, .76), .30, spec=.5, coat=.2)
         steel = M("SteelM", (.74, .75, .80), .24, metal=1.0, bump=(40, .03))
@@ -107,7 +107,8 @@ class Stick:
         put(slab("Plate", .98, .98, -.25, -.19, white, .45, .015))
         self.sensors = {}
         for nm, ang, col, f in (("LR", 0, "lime", lambda t: self.angles(t)[0]), ("UD", pi / 2, "cyan", lambda t: self.angles(t)[1])):
-            self.sensors[nm] = Slider(S, f, R, ang, cover=cover)
+            if sensors:
+                self.sensors[nm] = Slider(S, f, R, ang, cover=cover)
 
 
 def coil(name, r, z0, z1, turns, wire, mat, loc=(0, 0, 0)):
