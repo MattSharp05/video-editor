@@ -4,10 +4,10 @@
 # The toilet film's own parts
 # ====================================================================================================================
 PORCELAIN = (.94, .945, .95)
-PEACH_CUT = (1.0, .42, .24)          # the porcelain's cut face
+PEACH_CUT = (1.0, .30, .17)          # the porcelain's cut face
 WATER = (.03, .45, 1.0)
 WATER_CUT = (.10, .52, 1.0)
-RED = (.95, .07, .09)
+RED = (.85, .01, .03)
 GOLD = (1.0, .62, .08)
 CHROME = (.86, .88, .92)
 YELLOW = (1.0, .80, .02)
@@ -390,7 +390,7 @@ class TankParts:
         rt = rounded([(fx + 4.0, fy, 75.4), (fx + 6.5, fy + .4, 76.3), (-3.6, OVER[1] - .2, 76.0), (-.2, OVER[1], 76.0), (0, OVER[1], 74.8)], 1.8, 8)
         self.refill = tube("Refill", rt, .45, tm2, 12)
         self.refill_pts = rt
-        box("RefillClip", -.5, .5, OVER[1] - 1.9, OVER[1] - 1.45, 70.4, 75.6, tm2, .2, .1)
+        box("RefillClip", -.5, .5, OVER[1] - 1.9, OVER[1] - 1.45, 70.4, 72.4, tm2, .2, .1)
 
     def chain(self, S, handle, flap, n=34):
         gm = M("ChainM", GOLD, .25, metal=1.0, coat=.2, clip=False)
@@ -442,7 +442,7 @@ def tank_water(S, level, mat=None, y0=None):
     """Water in the tank: a box from the tank floor to level(t). y0: start it there (front cut away), not clipped."""
     a0, a1, b0, b1, c0, c1 = TANK_IN
     if y0 is not None:
-        m = mat or M("TankWaterNC", WATER, .04, clip=False, alpha=.24, spec=.8, coat=.6, emit=(.10, .45, 1.0), emit_strength=.12)
+        m = mat or M("TankWaterNC", WATER, .04, clip=False, alpha=.18, spec=.5, coat=.15, emit=(.10, .45, 1.0), emit_strength=.06)
         b0 = y0
     else:
         m = mat or water_mat("TankWaterM", .42)
@@ -473,7 +473,8 @@ def shot(name, samples=24):
         def run(S):
             State.cut, State.axis, State.wash = None, "X", None
             S.after_engine = [lambda s, e: setattr(s.cycles, "transparent_max_bounces", 160),
-                              lambda s, e: setattr(s.view_settings, "exposure", -.45)]
+                              lambda s, e: setattr(s.view_settings, "exposure", -.35),
+                              lambda s, e: setattr(s.view_settings, "look", "AgX - Punchy")]
             fn(S)
         B.SHOTS[name] = (run, "cycles", samples)
         return fn
@@ -559,7 +560,7 @@ class Flush:
 FL = Flush()
 
 
-def flow_water_mat(name, S, efn, uc=None, kind="pipe", alpha=.62):
+def flow_water_mat(name, S, efn, uc=None, kind="pipe", alpha=.62, streak=.7):
     """Water in a tube (u along it): shown where the flush says, with streaks running along u while it flows.
     kind: 'pipe' (the bent pipe, masked by Flush.pipe), 'stream' (head/tail along u from efn -> (tail, head, flow))."""
     m = B.mat(name, WATER, .05, alpha=alpha, spec=.8, coat=.5, emit=(.10, .45, 1.0), emit_strength=.12)
@@ -592,7 +593,7 @@ def flow_water_mat(name, S, efn, uc=None, kind="pipe", alpha=.62):
     mix = N(nt, "Mix", data_type="RGBA")
     mix.inputs["A"].default_value = (*WATER, 1)
     mix.inputs["B"].default_value = (.80, .95, 1.0, 1)
-    nt.links.new(math_(nt, "MULTIPLY", band, .7), mix.inputs["Factor"])
+    nt.links.new(math_(nt, "MULTIPLY", band, streak), mix.inputs["Factor"])
     nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
     tr, mx = N(nt, "BsdfTransparent"), N(nt, "MixShader")
     nt.links.new(show, mx.inputs[0])
@@ -703,7 +704,7 @@ def pour_stream(name, S, p0, v0, efn, r0=.5, r1=.8, g=981.0, dt=.32, n=24, wob=.
     for i in range(n + 1):
         t = dt * i / n
         P.append(Vector(p0) + Vector(v0) * t + Vector((0, 0, -.5 * g * t * t)))
-    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=.72)
+    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=.72, streak=.12)
     rs = [r0 + (r1 - r0) * i / n for i in range(n + 1)]
     return tube(name, P, rs, m, 14)
 

@@ -1,0 +1,125 @@
+{
+ "film": "sci-toilet-flush",
+ "flaws": [
+  {
+   "id": "F1",
+   "time_s": 1.5,
+   "what": "Whole film washed out: pale milky colours, grey world light",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board 2 + look test",
+   "why_left": ""
+  },
+  {
+   "id": "F2",
+   "time_s": 1.0,
+   "what": "s01 cup a pink blob at the frame edge; its stream invisible",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board 2",
+   "why_left": ""
+  },
+  {
+   "id": "F3",
+   "time_s": 4.0,
+   "what": "s02 bucket mostly off frame; its stream started in mid-air and read as a striped candy tube",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "s02 strip",
+   "why_left": ""
+  },
+  {
+   "id": "F4",
+   "time_s": 9.5,
+   "what": "s04 bent pipe hard to pick out from the porcelain section",
+   "found_by": "board (main session)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "board 2 (liner glow 6.0)",
+   "why_left": ""
+  },
+  {
+   "id": "F5",
+   "time_s": 13.5,
+   "what": "s06 framed too low; the chain and handle arm cut off",
+   "found_by": "board (main session)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "board 2",
+   "why_left": ""
+  },
+  {
+   "id": "F6",
+   "time_s": 16.0,
+   "what": "s07 flap seen through a hazy milky layer of tank water",
+   "found_by": "board (main session)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "look test 5",
+   "why_left": ""
+  },
+  {
+   "id": "F7",
+   "time_s": 43.4,
+   "what": "s18 refill stream hidden inside the clip and tube; brown lid band filled the top third",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "look test 6",
+   "why_left": ""
+  },
+  {
+   "id": "F8",
+   "time_s": 50.0,
+   "what": "s21 cup small at the edge of frame",
+   "found_by": "board (main session)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "board 2",
+   "why_left": ""
+  },
+  {
+   "id": "F9",
+   "time_s": 53.7,
+   "what": "s22 trickle over the hump invisible (clipped by the cut plane)",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board 2",
+   "why_left": ""
+  },
+  {
+   "id": "F10",
+   "time_s": 20.0,
+   "what": "Cut faces read muddy brown",
+   "found_by": "board (main session)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "look test 4 (coral, gain 4.2)",
+   "why_left": ""
+  },
+  {
+   "id": "F11",
+   "time_s": 14.2,
+   "what": "Raised seat lid cut by the tank's Y plane showed as a grey dish under the flap (s06, s07, s14-s20)",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "look test 5",
+   "why_left": ""
+  },
+  {
+   "id": "F12",
+   "time_s": 14.5,
+   "what": "Flap reads pink rather than red under the tank water",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "look test 4 (deeper red)",
+   "why_left": ""
+  }
+ ]
+}

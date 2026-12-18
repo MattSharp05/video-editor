@@ -1,0 +1,221 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-room",
+   "gain": -40,
+   "note": "quiet bathroom",
+   "bed": true
+  },
+  {
+   "t": 0.0,
+   "src": "bus",
+   "gain": 3.0,
+   "note": "every effect above raised by this much",
+   "bed": true
+  },
+  {
+   "t": 0.25,
+   "src": "synth-trickle-1",
+   "gain": -27,
+   "note": "cup pours",
+   "bed": true
+  },
+  {
+   "t": 3.63,
+   "src": "water-plunge.flac",
+   "gain": -15,
+   "note": "bucket water lands",
+   "word": "dump"
+  },
+  {
+   "t": 3.88,
+   "src": "synth-rush-1",
+   "gain": -21,
+   "note": "bowl swirls",
+   "bed": true
+  },
+  {
+   "t": 6.433,
+   "src": "synth-gurgle-1",
+   "gain": -18,
+   "note": "bowl gurgles empty"
+  },
+  {
+   "t": 6.833,
+   "src": "whoosh-deep.flac",
+   "gain": -18,
+   "note": "cut sweeps through"
+  },
+  {
+   "t": 8.55,
+   "src": "glass-ting.flac",
+   "gain": -26,
+   "note": "bent pipe lights",
+   "word": "bent"
+  },
+  {
+   "t": 11.275,
+   "src": "vault-clank.flac",
+   "gain": -22,
+   "note": "handle goes down",
+   "word": "push"
+  },
+  {
+   "t": 13.655,
+   "src": "rope-or-cable-winch.flac",
+   "gain": -25,
+   "note": "chain pulls tight",
+   "word": "lifts"
+  },
+  {
+   "t": 14.875,
+   "src": "pop-soft.flac",
+   "gain": -20,
+   "note": "flap comes up",
+   "word": "flap"
+  },
+  {
+   "t": 16.215,
+   "src": "synth-rush-2",
+   "gain": -21,
+   "note": "tank water rushes",
+   "word": "floats",
+   "bed": true
+  },
+  {
+   "t": 17.4,
+   "src": "synth-rain",
+   "gain": -27,
+   "note": "rim holes rain",
+   "bed": true
+  },
+  {
+   "t": 23.55,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "over the hump",
+   "word": "over"
+  },
+  {
+   "t": 24.667,
+   "src": "synth-pull",
+   "gain": -20,
+   "note": "water falls down the far side",
+   "bed": true
+  },
+  {
+   "t": 25.695,
+   "src": "whoosh-deep.flac",
+   "gain": -19,
+   "note": "the pull starts",
+   "word": "falling"
+  },
+  {
+   "t": 27.567,
+   "src": "underwater-deep.flac",
+   "gain": -26,
+   "note": "bowl spins away"
+  },
+  {
+   "t": 31.41,
+   "src": "synth-gurgle-2",
+   "gain": -14,
+   "note": "air gurgles in",
+   "word": "air"
+  },
+  {
+   "t": 31.51,
+   "src": "bubbles-burst.flac",
+   "gain": -22,
+   "note": "bubbles",
+   "word": "air"
+  },
+  {
+   "t": 36.315,
+   "src": "synth-thunk",
+   "gain": -14,
+   "note": "flap drops shut",
+   "word": "closes"
+  },
+  {
+   "t": 37.515,
+   "src": "synth-sink",
+   "gain": -30,
+   "note": "float sinks",
+   "word": "sinks"
+  },
+  {
+   "t": 40.61,
+   "src": "relay-click.flac",
+   "gain": -18,
+   "note": "valve opens",
+   "word": "on"
+  },
+  {
+   "t": 40.63,
+   "src": "synth-hiss",
+   "gain": -27,
+   "note": "refill hisses",
+   "word": "on",
+   "bed": true
+  },
+  {
+   "t": 40.83,
+   "src": "synth-fill",
+   "gain": -27,
+   "note": "tank fills",
+   "bed": true
+  },
+  {
+   "t": 42.867,
+   "src": "synth-trickle-2",
+   "gain": -26,
+   "note": "refill tube pours",
+   "bed": true
+  },
+  {
+   "t": 46.21,
+   "src": "synth-rise",
+   "gain": -30,
+   "note": "float rises",
+   "word": "rises"
+  },
+  {
+   "t": 48.73,
+   "src": "relay-click.flac",
+   "gain": -16,
+   "note": "valve shuts",
+   "word": "off"
+  },
+  {
+   "t": 49.633,
+   "src": "synth-trickle-3",
+   "gain": -26,
+   "note": "cup trickles over",
+   "bed": true
+  },
+  {
+   "t": 56.715,
+   "src": "vault-clank.flac",
+   "gain": -22,
+   "note": "handle goes down",
+   "word": "bucket",
+   "after": 56.865
+  },
+  {
+   "t": 57.015,
+   "src": "synth-rush-3",
+   "gain": -19,
+   "note": "the flush",
+   "bed": true
+  },
+  {
+   "t": 59.8,
+   "src": "synth-gurgle-3",
+   "gain": -20,
+   "note": "last gurgle"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

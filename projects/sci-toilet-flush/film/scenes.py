@@ -113,19 +113,21 @@ def s02(S):
     eb = lambda t: e0(t) if t > td + .25 else REST
     build(S, et=const(REST), eb=eb, rim=False, swirl=spin_of(eb))
     bk = bucket()
-    piv = Vector((19.0, -22.0, 60.0))
+    piv = Vector((12.0, -16.0, 66.0))
     tip = lambda t: B.out(t, td - .1, td + .45, 2)
     B.track(bk, "location", lambda t: tuple(piv + Vector((10 * (1 - B.smooth(t, 0, td)), 0, 4 * (1 - B.smooth(t, 0, td))))), S)
-    B.track(bk, "rotation_euler", lambda t: (0, math.radians(-25 - 92 * tip(t)), math.radians(-10)), S)
+    B.track(bk, "rotation_euler", lambda t: (0, math.radians(-20 - 75 * tip(t)), math.radians(-10)), S)
     flow = lambda t: B.smooth(t, td + .15, td + .35) * (1 - B.smooth(t, td + 1.0, td + 1.4))
-    p0 = piv + Vector((-12.5, 0, -2.0))
+    from mathutils import Euler
+    R = Euler((0, math.radians(-95), math.radians(-10))).to_matrix()
+    p0 = min((piv + R @ Vector((14.3 * math.cos(a), 14.3 * math.sin(a), 0)) for a in [k * math.pi / 36 for k in range(72)]), key=lambda v: v.z)
     v0, dt = pour_to(p0, LAND + Vector((-2, 0, 0)))
     pour_stream("BucketStream", S, p0, v0,
                 lambda t: (B.smooth(t, td + 1.0, td + 1.4) * 1.02, 1.02 * B.smooth(t, td + .12, td + .3), 1.0), 2.4, 3.6, dt=dt)
     splash("BucketDrop", S, (LAND.x - 2, LAND.y, W_LEVEL + 2), lambda t: (t, flow(t)), 30, 4, .45, 10, 70)
     ripples("BucketRip", S, (LAND.x - 2, LAND.y, W_LEVEL + 1.0), flow, 4, 10.0)
     section_lights((0, -10, 30), 110)
-    cam(S, lambda t: (orbit((2, -14, 38), 126 + 10 * B.smooth(t, 0, S.dur), -16 - 6 * B.smooth(t, 0, S.dur), 36), (3, -14, 38), 40), fstop=5.0)
+    cam(S, lambda t: (orbit((7, -14, 42), 124 + 10 * B.smooth(t, 0, S.dur), -10 - 6 * B.smooth(t, 0, S.dur), 30), (7, -14, 42), 40), fstop=5.0)
 
 
 # ====================================================================================================================
@@ -172,7 +174,7 @@ def s06(S):
     """Showpiece 'inside the tank': the front wall cut away; the arm rises, the gold chain pulls tight and lifts the red flap."""
     tl = S.cue("lifts")
     et = lambda t: t - tl + .25
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     section_lights((-3, 27, 58), 75)
     cam(S, lambda t: (B.lerp((-12, -40, 86), (-8, -32, 80), B.smooth(t, 0, S.dur)), (-3, 27, 61), 40))
 
@@ -184,7 +186,7 @@ def s06(S):
 def s07(S):
     """Macro at the flush valve: the flap floats on up, the water spins down into the hole."""
     et = lambda t: .32 + t * .95
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     vortex("Vortex", S, (VALVE[0], VALVE[1], 44.8), et)
     section_lights((0, 27, 47), 40, key=1.1)
     cam(S, lambda t: (B.lerp((-9, -10, 58), (-7, -4, 55), B.smooth(t, 0, S.dur)), (0, 27, 47.5), 40), fstop=4.0)
@@ -277,7 +279,7 @@ def s14(S):
     """Inside the tank: the water drains low, the flap drops onto its seat."""
     tc = S.cue("closes")
     et = lambda t: FL.E_SHUT[0] - (tc - t) * .75
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     vortex("Vortex", S, (VALVE[0], VALVE[1], 44.8), et)
     section_lights((-4, 27, 52), 70)
     cam(S, lambda t: (B.lerp((-8, -36, 66), (-6, -26, 60), B.smooth(t, 0, S.dur)), (-3, 27, 50), 40))
@@ -288,7 +290,7 @@ def s15(S):
     """Close on the yellow float riding down its purple post with the water."""
     ts = S.cue("sinks")
     et = lambda t: 1.6 + t * .75
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     fx, fy = FILL
     section_lights((fx, fy, 58), 45)
     cam(S, lambda t: (B.lerp((fx + 14, -14, 66), (fx + 12, -10, 60), B.smooth(t, 0, S.dur)), (fx, fy, 57 - 4 * B.smooth(t, 0, S.dur)), 40))
@@ -301,7 +303,7 @@ def s15(S):
 def s16(S):
     """The fill valve: its cap lever tips down, fresh water spurts from its foot into the tank."""
     et = lambda t: 3.2 + t * 1.6
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, refill=True)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False, refill=True)
     fx, fy = FILL
     section_lights((fx, fy, 58), 55)
     cam(S, lambda t: (B.lerp((fx - 6, -22, 74), (fx - 4, -18, 66), B.smooth(t, 0, S.dur)), (fx + 2, fy, 58 - 6 * B.smooth(t, .4, S.dur)), 40))
@@ -311,7 +313,7 @@ def s16(S):
 def s17(S):
     """Wider inside the tank: the water climbs, the float with it (sped up)."""
     et = lambda t: 8.0 + t * 7.0
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, refill=True)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False, refill=True)
     section_lights((-3, 27, 58), 80)
     cam(S, lambda t: ((-6, -46, 70 - 2 * t), (-3, 27, 59), 40))
 
@@ -323,9 +325,9 @@ def s17(S):
 def s18(S):
     """Close on the teal refill tube pouring into the overflow pipe."""
     et = lambda t: 12.0 + t * 3
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, refill=True)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False, refill=True)
     section_lights((-3, OVER[1], 72), 35)
-    cam(S, lambda t: (B.lerp((-14, 2, 82), (-12, 6, 80), B.smooth(t, 0, S.dur)), (-3, OVER[1], 72.5), 40), fstop=4.5)
+    cam(S, lambda t: (B.lerp((-13, 6, 77.5), (-11, 9, 77), B.smooth(t, 0, S.dur)), (-1.5, OVER[1], 73.2), 45), fstop=5.0)
 
 
 @shot("s19", 24)
@@ -345,7 +347,7 @@ def s20(S):
     """The float climbs back up; at 'off' the cap lever closes and the spurts stop."""
     to = S.cue("off")
     et = lambda t: FL.E_REFILL[1] - (to - t) * 2.6
-    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, refill=True)
+    build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False, refill=True)
     fx, fy = FILL
     section_lights((fx, fy, 66), 55)
     cam(S, lambda t: (B.lerp((fx + 4, -26, 70), (fx + 2, -20, 76), B.smooth(t, 0, S.dur)), (fx + 1, fy, 66 + 4 * B.smooth(t, 0, S.dur)), 40))
