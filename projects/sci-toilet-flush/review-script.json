@@ -1,0 +1,18 @@
+[
+  {"line": "6", "rule": "chain", "severity": "major",
+   "fix": "Line 6 cites F09 but never says the pull lasts only while water fills the bent pipe all the way across. Without that, line 12's cup water also 'falls down past the hump', so by line 6 it should pull the bowl empty too, and the reason a cup fails rests on an unsaid link. Say it in line 6 or 7, e.g. that the pull works only while the pipe is full of water with no air."},
+  {"line": "12", "rule": "simplification", "severity": "major",
+   "fix": "'A cup can't fill the pipe fast enough' blames speed only. F31 says a cup is too little water (a couple of gallons works); F32 is the slow-versus-fast point. Say the cup is too small to fill the pipe (and add 'or too slow' if wanted), so the answer to the check question matches the research and the bucket payoff."},
+  {"line": "2", "rule": "simplification", "severity": "minor",
+   "fix": "'Under the bowl': F05 and F06 put the bent pipe at the back of the bowl, curving up behind it. Say 'At the back of the bowl' or 'Behind the bowl'."},
+  {"line": "7", "rule": "chain", "severity": "minor",
+   "fix": "'When air gets in' doesn't say what lets the air in. F10 says it happens when the bowl water drops low enough. Add 'When the bowl gets low, air gets in...'."},
+  {"line": "1", "rule": "ear", "severity": "minor",
+   "fix": "'dump a bucket in fast, and it flushes': the nearest noun for 'it' is the bucket. Say 'the toilet flushes'."},
+  {"line": "8", "rule": "ear", "severity": "minor",
+   "fix": "13 words carrying two ideas (the flap shuts, the float sinks). Split it into two sentences."},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "13 words, over the 12-word soft limit. Trim it, e.g. 'The low float turns the water on. The tank fills again.'"},
+  {"line": "12", "rule": "ear", "severity": "minor",
+   "fix": "'the pipe' comes right after line 10's 'thin tube' and three lines after the bent pipe was last named. Say 'the bent pipe'."}
+]

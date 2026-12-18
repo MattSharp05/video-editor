@@ -1,0 +1,24 @@
+"""Models for the toilet film. 1 unit = 1 cm. x right, y away from the viewer (toward the wall), z up; the floor is z = 0.
+
+Colour language, kept all film: white porcelain with a peach cut face; clear blue water; red = the flapper; gold = the chain;
+chrome = the handle and its arm; yellow = the float; purple = the fill valve; teal = the refill tube and the overflow pipe;
+the bent pipe's walls glow orange only when it is named. The bathroom (mint floor, lemon wall) carries no meaning.
+Cuts are done in the materials (shader helpers copied from the keyboard and microwave films): every solid is closed, so where
+the cutting plane removes its front, the back faces seen inside it are painted as a flat cut face (see `finish`).
+The porcelain is one closed solid made with booleans (outer body minus bowl, bent pipe, rim channel and tank passage).
+"""
+import math
+import os
+import random
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector, noise
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../lab/blender-science-run"))
+import bsci as B   # noqa: E402
+
+sin, cos, pi = math.sin, math.cos, math.pi
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.venv/fonts/Montserrat-ExtraBold.ttf")
+

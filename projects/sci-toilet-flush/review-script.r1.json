@@ -1,0 +1,18 @@
+[
+  {"line": "8", "rule": "promise", "severity": "major",
+   "fix": "The hook asks why a cup fails but a bucket 'poured in fast' works. Line 8 ('A cup is too small to fill the pipe, so it just spills over.') answers the size half only; nothing says why speed matters (F32: poured slowly, even a lot of water only fills the bowl). Add the speed half to line 8 or join it to line 5 (water must rush in fast enough to fill the pipe over the hump before it spills away), so the bucket half of the hook is answered too."},
+  {"line": "13", "rule": "simplification", "severity": "major",
+   "fix": "'the bent pipe does the pulling' gives the pull to the pipe. Line 6 and F11/F12 (caveat: the falling water does it, by gravity) say the falling water pulls. Make the payoff name the falling water in the bent pipe, so it matches line 6."},
+  {"line": "9", "rule": "chain", "severity": "major",
+   "fix": "L5 is not explained by the line before it. Line 8 (the cup) sits between the gurgle and 'The flap drops shut', and no line says why the flap shuts: the tank is empty (F04). Open line 9 with the cause, e.g. that the tank is now empty, so the flap drops shut."},
+  {"line": "8", "rule": "order", "severity": "minor",
+   "fix": "The evidence line breaks the mechanism run (L4, then the cup, then L5). Either move it after line 12, next to the payoff, or add a clear return to the toilet at line 9 (see the chain finding on line 9)."},
+  {"line": "8", "rule": "ear", "severity": "minor",
+   "fix": "'so it just spills over': 'it' grammatically means the cup, and 'over' has no object. Say the water spills over the hump."},
+  {"line": "6", "rule": "ear", "severity": "minor",
+   "fix": "'the far side' of what? Name it ('the far side of the hump') so a 3rd grader can follow without the picture."},
+  {"line": "4", "rule": "picture-first", "severity": "minor",
+   "fix": "'the tank' is used for the first time here with no introduction, and line 13 hangs the payoff on it. Name the tank (the box of water behind the seat) as it appears on screen, at line 3 or 4."},
+  {"line": "11", "rule": "check-question", "severity": "minor",
+   "fix": "The check question can be answered (lines 5, 6 and 8), but line 11 could close the loop line 2 opened by saying the bowl refills up to the hump (F06, F17). That reminds the viewer why a cup only spills over."}
+]

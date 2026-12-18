@@ -1,0 +1,148 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "A cup of water won't flush a toilet. But dump a bucket in fast, and the toilet flushes!",
+   "card": "A CUP WON'T FLUSH IT",
+   "facts": [
+    "A cup of water poured into the bowl won't flush a toilet, but a couple of gallons will (F31)",
+    "Poured in slowly, the water only fills the bowl; poured in fast, it flushes (F32)"
+   ],
+   "promise": "So your tank is the bucket, and the falling water does the pulling!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   },
+   "spoken_as_judged": "Pour a cup of water into a toilet, and it won't flush. Pour a bucket in fast, and it flushes!"
+  },
+  {
+   "id": "H2",
+   "technique": "counter-intuitive",
+   "spoken": "Your toilet doesn't just push the water down. A bent pipe pulls the bowl empty!",
+   "card": "IT PULLS, NOT PUSHES",
+   "facts": [
+    "A siphon draws the bowl water out through the bent pipe (F26)",
+    "The siphon pulls the rest of the water from the bowl (F11)"
+   ],
+   "promise": "Then the water falling down the far side pulls the bowl empty.",
+   "scores": {
+    "specificity": 1,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 1,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "hidden-mechanism",
+   "spoken": "Every flush ends with a gurgle. That sound is air breaking a pull inside a hidden pipe.",
+   "card": "WHY THE GURGLE?",
+   "facts": [
+    "When air gets into the pipe, the siphon breaks and makes the gurgle (F10)"
+   ],
+   "promise": "When air gets into the pipe, the pull stops with a gurgle.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "A bright bathroom, low over the open toilet: a small cup already tipping, a thin stream falling into the still blue bowl water.",
+   "moves": "The water just ripples and settles. On 'Pour a bucket', a big orange bucket tips fast and the bowl swirls away.",
+   "card_place": "upper third, above the tank"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "The toilet sliced in half in place, side on: clear blue water sits in the bowl and up the bent pipe to its hump.",
+   "moves": "A slow push toward the hump; the water's surface shimmers.",
+   "card_place": "upper third"
+  },
+  {
+   "id": "V3",
+   "approach": "extreme-close-up",
+   "frame0": "Macro of the bent pipe's hump in section, blue water lapping at its lip.",
+   "moves": "A drop spills over the lip and falls down the far side.",
+   "card_place": "upper third"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The cup and the bucket are poured on the words, so muted and sound-on viewers see the same contrast.",
+   "risk": "Two pours in four seconds; the bucket's flush must read fast."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "The cut shows where the answer lies.",
+   "risk": "No cup or bucket on screen while the line names them."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "The hump is the reason a cup fails.",
+   "risk": "Unreadable without context; answers before asking."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "A real flush on screen.",
+   "risk": "Pull and push can't be seen from above."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The bent pipe is visible as it is named.",
+   "risk": "'Pull' isn't visible until the flush."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Water tips over the hump as 'pulls' is said.",
+   "risk": "Tiny context; macro too early."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "A flush ends on screen.",
+   "risk": "A gurgle needs sound; muted viewers lose it."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The hidden pipe is shown as named.",
+   "risk": "Sound-led hook; picture is still."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Close on the pipe the gurgle comes from.",
+   "risk": "Air and sound are hard to show at frame 0."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The only hook with full marks: the cup and then the bucket are poured on screen as they are named, so muted and sound-on viewers see the same contrast, and the payoff 'your tank is the bucket' closes the gap the hook opens.",
+  "judge": "fresh agent, 2026-12-18 (12/12; H2 9, H3 7 sent back)",
+  "reworded_after": "Shortened after the pick so the first sentence ends by about 3 s and the script fits 60 s; same technique, same facts (F31, F32)."
+ }
+}

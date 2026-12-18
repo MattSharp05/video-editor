@@ -1,0 +1,256 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "A cup of water won't flush a toilet. But dump a bucket in fast, and the toilet flushes!",
+   "stress": [
+    "won't flush",
+    "bucket",
+    "fast",
+    "flushes"
+   ],
+   "direction": "Cheeky, like showing a magic trick. Flat and a little let down on \"won't flush\", then a quick lift and a grin on \"bucket\", hurry \"in fast\", and land bright on \"flushes\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.15,
+   "wpm": 163,
+   "seconds": 6.62,
+   "start": 0.0,
+   "heard": "A cup of water won't flush a toilet, but dump a bucket in fast and the toilet flushes.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Behind the bowl, a bent pipe holds water up to a hump.",
+   "stress": [
+    "bent pipe",
+    "hump"
+   ],
+   "direction": "Like letting a friend in on a hiding place: lower and slower on \"Behind the bowl\", then trace the shape with your voice, up on \"bent pipe\" and over on \"hump\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 166,
+   "seconds": 4.34,
+   "start": 6.77,
+   "heard": "Behind the bowl, a bent pipe holds water up to a hump.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Push the handle, and a little chain lifts a red flap.",
+   "stress": [
+    "chain",
+    "red flap"
+   ],
+   "direction": "Brisk and clear, one step after another: a small press on \"Push\", then pull upward on \"lifts\" and name \"red flap\" crisply.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 162,
+   "seconds": 4.08,
+   "start": 11.295,
+   "heard": "Push the handle, and a little chain lifts a red flap.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The flap floats up, so the tank water rushes into the bowl.",
+   "stress": [
+    "floats up",
+    "rushes"
+   ],
+   "direction": "Light and easy on \"floats up\", like something drifting, then speed up and pour out \"rushes into the bowl\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 160,
+   "seconds": 4.5,
+   "start": 15.555,
+   "heard": "The flap floats up, so the tank water rushes into the bowl.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The rush fills the bent pipe, all the way over the hump.",
+   "stress": [
+    "rush",
+    "over the hump"
+   ],
+   "direction": "Rising excitement: push on \"rush\", build through \"fills the bent pipe\" and tip over the top on \"over the hump\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 168,
+   "seconds": 4.29,
+   "start": 20.23,
+   "heard": "The rush fills the bent pipe all the way over the hump.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then the water falling down the other side pulls the bowl empty.",
+   "stress": [
+    "falling",
+    "pulls the bowl empty"
+   ],
+   "direction": "The big moment, said with wonder: let \"falling down the other side\" drop in pitch, then lean hard on \"pulls\" and finish firm on \"empty\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 160,
+   "seconds": 4.5,
+   "start": 24.705,
+   "heard": "Then the water falling down the other side pulls the bowl empty.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "When the bowl gets low, air sneaks in and stops the pulling.",
+   "stress": [
+    "air sneaks in",
+    "stops"
+   ],
+   "direction": "Playful: a little sneaky on \"air sneaks in\", with a smile, then set down \"stops the pulling\" plainly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 161,
+   "seconds": 4.46,
+   "start": 29.39,
+   "heard": "When the bowl gets low, air sneaks in and stops the pulling.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "As the tank empties, the flap closes and a yellow float sinks.",
+   "stress": [
+    "closes",
+    "yellow float",
+    "sinks"
+   ],
+   "direction": "Calmer now, the tidy-up part: a soft tap on \"closes\", then let your voice sink with \"sinks\".",
+   "speed": 0.827,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 162,
+   "seconds": 4.46,
+   "start": 34.035,
+   "heard": "As the tank empties, the flap closes and a yellow float sinks.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The low float switches the water on, so the tank refills.",
+   "stress": [
+    "switches the water on",
+    "refills"
+   ],
+   "direction": "Like flipping a light switch: bright on \"switches the water on\", then rise steadily through \"refills\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 163,
+   "seconds": 4.06,
+   "start": 38.67,
+   "heard": "The low float switches the water on, so the tank refills.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A thin tube refills the bowl too.",
+   "stress": [
+    "thin tube",
+    "bowl"
+   ],
+   "direction": "A quick side note, light and friendly; point at \"thin tube\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 160,
+   "seconds": 2.62,
+   "start": 42.91,
+   "heard": "A thin tube refills the bowl too.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then the float rises and switches the water off.",
+   "stress": [
+    "float rises",
+    "off"
+   ],
+   "direction": "Satisfied and neat: rise on \"float rises\", then a crisp, final \"off\", like closing a lid.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 155,
+   "seconds": 3.48,
+   "start": 45.71,
+   "heard": "Then the float rises and switches the water off.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "A cup is too small to fill the bent pipe. It just trickles over.",
+   "stress": [
+    "too small",
+    "trickles over"
+   ],
+   "direction": "Back to the trick, a little knowing: shrink your voice on \"a cup\", lean on \"too small\", then let it dribble gently on \"trickles over\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.18,
+   "wpm": 166,
+   "seconds": 5.05,
+   "start": 49.37,
+   "heard": "A cup is too small to fill the bent pipe. It just trickles over.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So your tank is the bucket, and falling water does the pulling!",
+   "stress": [
+    "tank is the bucket",
+    "pulling"
+   ],
+   "direction": "A beat before it. Slow and sure, the whole trick in one line; smile on \"tank is the bucket\" and drop the pitch on \"pulling\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.27,
+   "pauseAfterS": 0.24,
+   "wpm": 154,
+   "seconds": 4.67,
+   "start": 54.87,
+   "heard": "So your tank is the bucket and falling water does the pulling.",
+   "wordsOk": true
+  }
+ ]
+}

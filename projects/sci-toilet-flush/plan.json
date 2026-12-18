@@ -1,0 +1,252 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "why_structure": "The viewer brings no belief about flushing; the cup-and-bucket fact creates one, the tank and bent pipe are the cause, and the payoff turns the tank into the bucket.",
+ "objective": "After watching, the viewer can explain that a toilet flushes because a fast rush of water fills the bent pipe, the water falling down its far side pulls the bowl empty until air gets in, and a float then refills the tank and turns the water off.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "pushing the handle makes a chain lift the red flap",
+   "claims": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the flap floats open, so the tank water rushes into the bowl through the rim holes",
+   "claims": [
+    "F03",
+    "F13"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "the rush fills the bent pipe all the way over its hump",
+   "claims": [
+    "F08"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "the water falling down the far side pulls the bowl empty, until air gets in and the pull stops with a gurgle",
+   "claims": [
+    "F11",
+    "F12",
+    "F09",
+    "F10"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "the flap drops shut, the float sinks and turns on the water, so the tank and bowl refill",
+   "claims": [
+    "F04",
+    "F15",
+    "F17"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "the rising float turns the water off",
+   "claims": [
+    "F16"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "link one"
+  },
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "the chain is what the viewer sees lifting the flap"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "link two: the flap floats open"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "the flap drops shut"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "names the bent pipe"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "the hump sets the bowl's water; why a cup only spills over"
+  },
+  {
+   "claim": "F07",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain; the brief asks for nothing gross"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "link three"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SHOW",
+   "reason": "the pipe stays full while the pull lasts"
+  },
+  {
+   "claim": "F10",
+   "outcome": "SAY",
+   "reason": "the gurgle ends the pull"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "link four: the falling water pulls the bowl empty"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "qualification": true,
+   "reason": "keeps 'pull' honest: the falling water, not suction"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SHOW",
+   "reason": "the rim holes pour the water in and set it swirling"
+  },
+  {
+   "claim": "F14",
+   "outcome": "CUT",
+   "reason": "not on every toilet; one more hole would crowd the picture"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "link five"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "link six"
+  },
+  {
+   "claim": "F17",
+   "outcome": "SAY",
+   "reason": "the bowl refills up to the hump"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "true, off the chain"
+  },
+  {
+   "claim": "F19",
+   "outcome": "POST CAPTION",
+   "reason": "a number for the caption"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "a number for the caption"
+  },
+  {
+   "claim": "F21",
+   "outcome": "POST CAPTION",
+   "reason": "a number for the caption"
+  },
+  {
+   "claim": "F24",
+   "outcome": "POST CAPTION",
+   "reason": "the film shows the refill faster than life; the caption gives half a minute"
+  },
+  {
+   "claim": "F25",
+   "outcome": "POST CAPTION",
+   "reason": "a myth worth a line in the caption"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SHOW",
+   "reason": "the film shows the pull, not a push"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SHOW",
+   "reason": "fresh water comes in through the supply line"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SHOW",
+   "reason": "why the film shows a flapper"
+  },
+  {
+   "claim": "F29",
+   "outcome": "POST CAPTION",
+   "reason": "some toilets differ"
+  },
+  {
+   "claim": "F30",
+   "outcome": "CUT",
+   "reason": "off the chain"
+  },
+  {
+   "claim": "F31",
+   "outcome": "SAY",
+   "reason": "the hook and the payoff"
+  },
+  {
+   "claim": "F32",
+   "outcome": "SAY",
+   "reason": "the evidence line: slow or small only fills the bowl"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "the tank is a bucket",
+   "card": [
+    {
+     "part": "a bucket poured in fast",
+     "real": "the tank's water rushing in when the flap opens",
+     "maps": true
+    },
+    {
+     "part": "the bucket's size",
+     "real": "the tank holds enough to fill the bent pipe",
+     "maps": true
+    },
+    {
+     "part": "you tip the bucket by hand",
+     "real": "the flap floats open by itself once lifted, and closes by itself",
+     "maps": false,
+     "breaks": "a bucket has no float or flap; the tank also refills itself"
+    }
+   ],
+   "decision": "narration",
+   "why": "it is not a stand-in: F31 says pouring water in does the tank's job, and the film shows both"
+  }
+ ],
+ "post_caption": [
+  "F07",
+  "F18",
+  "F19",
+  "F20",
+  "F21",
+  "F25",
+  "F29",
+  "F24"
+ ],
+ "check_question": "Why does a cup of water poured into a toilet not flush it?"
+}
