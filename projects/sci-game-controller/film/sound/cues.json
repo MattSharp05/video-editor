@@ -1,0 +1,382 @@
+{
+ "cues": [
+  {
+   "t": 1.98,
+   "src": "impact-deep.flac",
+   "gain": -9,
+   "note": "the toy car hits the blocks (on the TV)",
+   "word": "crash"
+  },
+  {
+   "t": 2.0,
+   "src": "phone-vibrate-wood.flac",
+   "gain": -8,
+   "note": "the controller shakes in the hands"
+  },
+  {
+   "t": 2.0,
+   "src": "rumble motor",
+   "gain": -16,
+   "note": "rumble motors under the shake"
+  },
+  {
+   "t": 2.01,
+   "src": "block clatter",
+   "gain": -10,
+   "note": "orange blocks tumble"
+  },
+  {
+   "t": 6.215,
+   "src": "relay-click.flac",
+   "gain": -20,
+   "note": "the stick tips",
+   "word": "starts"
+  },
+  {
+   "t": 7.055,
+   "src": "glass-ting.flac",
+   "gain": -22,
+   "note": "pink glow wakes under the stick",
+   "word": "message"
+  },
+  {
+   "t": 7.305,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "the shell turns see-through"
+  },
+  {
+   "t": 8.55,
+   "src": "servo-arm.flac",
+   "gain": -24,
+   "note": "the cap lifts away"
+  },
+  {
+   "t": 9.16,
+   "src": "tile-clicks.flac",
+   "gain": -24,
+   "note": "both arms turn",
+   "word": "turns"
+  },
+  {
+   "t": 11.28,
+   "src": "arm tick",
+   "gain": -24,
+   "note": "lime arm swings",
+   "word": "left"
+  },
+  {
+   "t": 11.9,
+   "src": "arm tick",
+   "gain": -24,
+   "note": "lime arm swings back",
+   "word": "right"
+  },
+  {
+   "t": 13.08,
+   "src": "arm tick",
+   "gain": -24,
+   "note": "cyan arm rocks",
+   "word": "up"
+  },
+  {
+   "t": 13.54,
+   "src": "arm tick",
+   "gain": -24,
+   "note": "cyan arm rocks back",
+   "word": "down"
+  },
+  {
+   "t": 14.88,
+   "src": "finger scrape",
+   "gain": -30,
+   "note": "gold finger slides on the strip",
+   "word": "slides"
+  },
+  {
+   "t": 17.867,
+   "src": "electrical-hum.flac",
+   "gain": -28,
+   "note": "electricity in the strip"
+  },
+  {
+   "t": 21.465,
+   "src": "level up",
+   "gain": -27,
+   "note": "the finger brightens",
+   "word": "lot"
+  },
+  {
+   "t": 22.195,
+   "src": "level down",
+   "gain": -28,
+   "note": "the finger dims",
+   "word": "little"
+  },
+  {
+   "t": 23.1,
+   "src": "whoosh-fast.flac",
+   "gain": -24,
+   "note": "pink light races over the board"
+  },
+  {
+   "t": 24.565,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 24.788,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 25.011,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 25.234,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 25.457,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 25.68,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 25.903,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 26.126,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 26.349,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 26.572,
+   "src": "count tick",
+   "gain": -26,
+   "note": "the number counts up"
+  },
+  {
+   "t": 26.915,
+   "src": "sonar-ping.flac",
+   "gain": -22,
+   "note": "rings leave the radio",
+   "word": "game",
+   "after": 27.015
+  },
+  {
+   "t": 27.733,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "pink lights fly to the TV"
+  },
+  {
+   "t": 31.83,
+   "src": "impact-deep.flac",
+   "gain": -8,
+   "note": "the car smashes into the blocks",
+   "word": "crash",
+   "after": 31.68
+  },
+  {
+   "t": 31.86,
+   "src": "block clatter",
+   "gain": -9,
+   "note": "blocks fly"
+  },
+  {
+   "t": 33.08,
+   "src": "whoosh-deep.flac",
+   "gain": -18,
+   "note": "orange lights fly back to the handles",
+   "word": "sends"
+  },
+  {
+   "t": 36.0,
+   "src": "motor wakes",
+   "gain": -20,
+   "note": "right motor wakes and spins up",
+   "word": "motor"
+  },
+  {
+   "t": 37.9,
+   "src": "motor spin",
+   "gain": -21,
+   "note": "weight spinning"
+  },
+  {
+   "t": 40.652,
+   "src": "tug",
+   "gain": -18,
+   "note": "a tug as the heavy side goes round"
+  },
+  {
+   "t": 41.843,
+   "src": "tug",
+   "gain": -18,
+   "note": "a tug as the heavy side goes round"
+  },
+  {
+   "t": 43.033,
+   "src": "tug",
+   "gain": -18,
+   "note": "a tug as the heavy side goes round"
+  },
+  {
+   "t": 43.71,
+   "src": "phone-vibrate-wood.flac",
+   "gain": -10,
+   "note": "the whole controller shakes",
+   "word": "feel"
+  },
+  {
+   "t": 43.71,
+   "src": "fast spin",
+   "gain": -18,
+   "note": "weights speed up"
+  },
+  {
+   "t": 46.067,
+   "src": "slow rumble",
+   "gain": -12,
+   "note": "big weight: slow rumble"
+  },
+  {
+   "t": 48.633,
+   "src": "quick buzz",
+   "gain": -20,
+   "note": "small weight: quick buzz"
+  },
+  {
+   "t": 51.433,
+   "src": "whoosh-deep.flac",
+   "gain": -24,
+   "note": "the motor slides out"
+  },
+  {
+   "t": 52.8,
+   "src": "whoosh-fast.flac",
+   "gain": -24,
+   "note": "the flat buzzer slides in",
+   "word": "parts"
+  },
+  {
+   "t": 53.45,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 53.606,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 53.762,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 53.919,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 54.075,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 54.231,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 54.387,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 54.544,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 54.7,
+   "src": "bar click",
+   "gain": -26,
+   "note": "the bar slides back and forth"
+  },
+  {
+   "t": 55.185,
+   "src": "relay-click.flac",
+   "gain": -20,
+   "note": "the stick tips",
+   "word": "push",
+   "after": 55.185
+  },
+  {
+   "t": 55.495,
+   "src": "whoosh-fast.flac",
+   "gain": -22,
+   "note": "pink lights run to the TV"
+  },
+  {
+   "t": 57.765,
+   "src": "impact-deep.flac",
+   "gain": -13,
+   "note": "the car crashes again"
+  },
+  {
+   "t": 57.795,
+   "src": "block clatter",
+   "gain": -14,
+   "note": "blocks fly"
+  },
+  {
+   "t": 58.495,
+   "src": "whoosh-deep.flac",
+   "gain": -20,
+   "note": "orange comes back",
+   "word": "back",
+   "after": 58.745
+  },
+  {
+   "t": 58.595,
+   "src": "phone-vibrate-wood.flac",
+   "gain": -10,
+   "note": "the controller shakes in the hands"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

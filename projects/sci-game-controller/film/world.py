@@ -180,7 +180,9 @@ def toy_car(name="Car", color=PINK):
     body = slab("Body", 7.4, 14, 1.2, 4.2, M("CarM", color, .30, coat=.6), 2.0, .8)
     cab = slab("Cabin", 6.2, 7, 4.0, 7.0, M("CarM", color, .30, coat=.6), 2.0, .8, (0, -1.2, 0))
     wm = M("Win", (.70, .90, 1.0), .08, coat=1.0)
-    win = [slab("Win", 5.6, .3, 4.6, 6.4, wm, .4, .1, (0, y, 0)) for y in (2.35, -4.75)]
+    win = [slab("Win", 5.6, .3, 4.6, 6.4, wm, .4, .1, (0, 2.35, 0)), slab("WinR", 5.6, .3, 4.6, 6.4, M("WinRM", (.10, .20, .45), .1, coat=1.0), .4, .1, (0, -4.75, 0))]
+    for sx in (-1, 1):                                 # red tail lights: this end is the back
+        win.append(slab("Tail", 1.4, .4, 2.6, 3.4, glow("TailM", (1, .05, .03), 5), .2, .05, (sx * 2.4, -7.0, 0)))
     for sx in (-1, 1):
         win.append(slab("WinS", .3, 5.4, 4.6, 6.4, wm, .1, .05, (sx * 3.12, -1.2, 0)))
         win.append(slab("Lamp", 1.4, .4, 2.6, 3.4, glow("CarLamp", (1, .95, .7), 4), .2, .05, (sx * 2.4, 7.0, 0)))

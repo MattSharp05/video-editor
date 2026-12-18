@@ -74,17 +74,21 @@ def evaluate(p):
     c += max(0, wrist[1] + 9) * .5 + max(0, 4.5 - wrist[0]) * .5 + max(0, wrist[2] + 1) * .4 + max(0, -7 - wrist[2]) * .6    # wrist behind, outside, low
     c += float(np.linalg.norm(th - np.array([4.35, 1.6, 2.75]))) * 1.5                          # thumb pad resting on the stick top (mirrored: left stick)
     c -= touch * 4
+    rr = np.hypot(v[:, 0] - 4.35, v[:, 1] - 1.75)                                       # the stick cap (mirrored: the left stick)
+    inside_cap = (rr < 1.12) & (v[:, 2] > 1.3) & (v[:, 2] < 2.34)
+    c += float(inside_cap.mean()) * 400
+    c += float(np.linalg.norm(tips[0] - np.array([4.75, 3.7, 1.2]))) * .5                # index finger resting on the trigger
     c += max(0, palm[2] + 1.2) * 1.5                                                     # palm under the handle
     c += sum(max(0, t[2] + .6) for t in tips[1:]) * 1.0                                  # fingers wrap underneath
     c += float((v[:, 2] > 2.3).mean()) * 40 + float(((v[:, 2] > 1.2) & (np.abs(v[:, 0]) < 5.2) & (v[:, 1] > -1.5)).mean()) * 30   # don't cover the face
-    return c, dict(pen=round(pen, 3), touch=round(touch, 3), tips=[round(x, 2) for x in dt], palm=round(dpalm, 2), thumb=[round(float(x), 2) for x in th], thd=round(dth, 2), wrist=[round(float(x), 1) for x in wrist])
+    return c, dict(capfrac=round(float(inside_cap.mean()), 4), idx=[round(float(x), 1) for x in tips[0]], pen=round(pen, 3), touch=round(touch, 3), tips=[round(x, 2) for x in dt], palm=round(dpalm, 2), thumb=[round(float(x), 2) for x in th], thd=round(dth, 2), wrist=[round(float(x), 1) for x in wrist])
 
 
 rng = random.Random(1)
-best = dict(loc=[8.6, -6.6, -3.6], rot=[float(x) for x in hands.hand_frame((-.2, .95, .2), (-.85, 0, .5)).to_euler()], k=1.0, ki=.8, spread=1.0, thumb=[10, 10, 10])
+best = {k: v for k, v in hands.GRIP.items() if k != "scale"} if os.environ.get("FROM_GRIP") else dict(loc=[8.6, -6.6, -3.6], rot=[float(x) for x in hands.hand_frame((-.2, .95, .2), (-.85, 0, .5)).to_euler()], k=1.0, ki=.8, spread=1.0, thumb=[10, 10, 10])
 bc, info = evaluate(best)
 print("start", round(bc, 3), info, flush=True)
-step = 1.0
+step = .5 if os.environ.get("FROM_GRIP") else 1.0
 for it in range(iters):
     p = json.loads(json.dumps(best))
     s = step * (1 - .8 * it / iters)
@@ -100,5 +104,6 @@ for it in range(iters):
         print(it, round(bc, 3), info, flush=True)
 evaluate(best)
 best["scale"] = .88
+info["cap"] = int(evaluate(best)[1] is None)
 json.dump(dict(best=best, cost=bc, info=info), open(out, "w"), indent=1)
 print("BEST", json.dumps(best))

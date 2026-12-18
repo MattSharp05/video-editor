@@ -87,7 +87,7 @@ def finish(m, color=(.5, .5, .5), clip=False, wash=False, clear=None):
     gl.inputs["Color"].default_value = (1, .93, .72, 1)
     gl.inputs["Roughness"].default_value = .12
     em.inputs["Color"].default_value = (*color, 1)
-    em.inputs["Strength"].default_value = .9
+    em.inputs["Strength"].default_value = .5
     rim = math_(nt, "ADD", math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 3.0), .45), .012)
     surf, glass, mix, ad, ln = N(nt, "AddShader"), N(nt, "MixShader"), N(nt, "MixShader"), N(nt, "AddShader"), N(nt, "Emission")
     nt.links.new(gl.outputs[0], surf.inputs[0]); nt.links.new(em.outputs[0], surf.inputs[1])

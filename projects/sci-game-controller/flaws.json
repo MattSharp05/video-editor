@@ -1,0 +1,292 @@
+[
+ {
+  "id": "F01",
+  "time_s": 0.0,
+  "what": "Game world on the TV hidden behind the room's back wall: the screen shows pale teal, the track is a thin strip",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F02",
+  "time_s": 31.0,
+  "what": "Shot inside the game (s12) shows only empty teal",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F03",
+  "time_s": 9.0,
+  "what": "White sensor plates hide the lime and cyan arms in s04-s06",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F04",
+  "time_s": 28.0,
+  "what": "Pink and orange message lights too small to see in the room shots",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F05",
+  "time_s": 35.0,
+  "what": "See-through plastic foggy green; a reflected light reads as a white rod in the handle shots",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F06",
+  "time_s": 35.0,
+  "what": "Motor and weight small in frame in s14 and s18-s20; red buttons dominate",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F07",
+  "time_s": 0.0,
+  "what": "Hands first posed with palms on top of the controller, fingers over the face",
+  "found_by": "me (look stills / board 1)",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, board 2 and 3 stills",
+  "why_left": ""
+ },
+ {
+  "id": "F08",
+  "time_s": 6.4,
+  "what": "s03: the thumb sinks into the back of the stick cap as the stick tips (the hand followed the cap's centre)",
+  "found_by": "me, draft strip s03",
+  "severity": "important",
+  "status": "fixed",
+  "checked_by": "me, draft_b s03 strip",
+  "why_left": ""
+ },
+ {
+  "id": "F09",
+  "time_s": 5.5,
+  "what": "s03: the left index finger sticks up in the air above the trigger in the close-up",
+  "found_by": "me, draft strip s03",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "me, hand point plots",
+  "why_left": "The curled left index rests on the shoulder above the trigger, a normal resting place; a new grip would need every hand shot rechecked and re-rendered for a barely visible change."
+ },
+ {
+  "id": "F10",
+  "time_s": 59.0,
+  "what": "Ending: no shake on the last line and the film stops mid-action",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F11",
+  "time_s": 0.5,
+  "what": "Hook: the controller shake and the game crash are hard to see",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F12",
+  "time_s": 8.0,
+  "what": "s03: the hand shows through the see-through shell at the end of the shot",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F13",
+  "time_s": 33.0,
+  "what": "Orange return light tiny on its way back from the TV",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F14",
+  "time_s": 52.0,
+  "what": "s20: the 'other parts' buzzer is unreadable (reads as a box), white smoke-like trails",
+  "found_by": "sound-off viewer (draft1); art judge (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F15",
+  "time_s": 44.0,
+  "what": "s17: hands tangled and the shot cluttered and cut off",
+  "found_by": "sound-off viewer (draft1); art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F16",
+  "time_s": 35.0,
+  "what": "s14/s18/s19: haze, hard to read and alike",
+  "found_by": "art judge (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F17",
+  "time_s": 40.0,
+  "what": "s16: the arrow showing the heavy side's pull is tiny",
+  "found_by": "art judge (draft1); sound-off viewer (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F18",
+  "time_s": 31.5,
+  "what": "s12: the car seems to pass into the wall and to face the camera",
+  "found_by": "art judge (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F19",
+  "time_s": 28.0,
+  "what": "Sparks invisible in the room shots; s21 beam passes through the cabinet",
+  "found_by": "art judge (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F20",
+  "time_s": 21.0,
+  "what": "s09: the metal finger never reaches the ends of the strip",
+  "found_by": "art judge (draft1)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F21",
+  "time_s": 15.0,
+  "what": "s07/s08: the sensor housing reads as a speedometer",
+  "found_by": "art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F22",
+  "time_s": 24.0,
+  "what": "s10: blue blob at the frame edge (right stick cap)",
+  "found_by": "art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F23",
+  "time_s": 9.0,
+  "what": "s04: stick cap cropped by the frame",
+  "found_by": "art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F24",
+  "time_s": 11.0,
+  "what": "s05/s06: the arm that moves is not marked",
+  "found_by": "art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F25",
+  "time_s": 38.0,
+  "what": "s15: cut off at the edge, teal wedge",
+  "found_by": "art judge (draft1)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F26",
+  "time_s": 27.0,
+  "what": "TV game small in frame in the room shots",
+  "found_by": "art judge (draft1)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F27",
+  "time_s": 24.5,
+  "what": "s10: the number appears before its caption",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F28",
+  "time_s": 48.0,
+  "what": "Big weight does not look lopsided",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F29",
+  "time_s": 20.0,
+  "what": "White captions on pale backgrounds hard to read",
+  "found_by": "sound-off viewer (draft1)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ }
+]

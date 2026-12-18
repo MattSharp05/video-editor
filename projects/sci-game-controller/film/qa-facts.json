@@ -1,0 +1,352 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  3.5,
+  5.4,
+  8.5,
+  10.733,
+  12.533,
+  14.033,
+  17.867,
+  20.3,
+  23.0,
+  27.533,
+  30.967,
+  32.567,
+  34.8,
+  37.9,
+  39.7,
+  43.467,
+  46.067,
+  48.633,
+  50.933,
+  54.767,
+  57.0
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.94,
+   "text": "Your controller"
+  },
+  {
+   "in": 0.94,
+   "out": 1.76,
+   "text": "shakes when"
+  },
+  {
+   "in": 1.76,
+   "out": 2.6,
+   "text": "you crash in"
+  },
+  {
+   "in": 2.6,
+   "out": 3.54,
+   "text": "a game"
+  },
+  {
+   "in": 3.54,
+   "out": 4.08,
+   "text": "But it never"
+  },
+  {
+   "in": 4.08,
+   "out": 5.435,
+   "text": "feels the crash"
+  },
+  {
+   "in": 5.435,
+   "out": 6.795,
+   "text": "Your thumb starts"
+  },
+  {
+   "in": 6.795,
+   "out": 7.695,
+   "text": "a message to"
+  },
+  {
+   "in": 7.695,
+   "out": 8.54,
+   "text": "the game"
+  },
+  {
+   "in": 8.54,
+   "out": 9.48,
+   "text": "Your push turns"
+  },
+  {
+   "in": 9.48,
+   "out": 10.69,
+   "text": "two arms"
+  },
+  {
+   "in": 10.8,
+   "out": 11.66,
+   "text": "One goes left"
+  },
+  {
+   "in": 11.66,
+   "out": 12.6,
+   "text": "and right"
+  },
+  {
+   "in": 12.6,
+   "out": 13.28,
+   "text": "one goes up"
+  },
+  {
+   "in": 13.28,
+   "out": 14.1,
+   "text": "and down"
+  },
+  {
+   "in": 14.1,
+   "out": 15.26,
+   "text": "Each arm slides"
+  },
+  {
+   "in": 15.26,
+   "out": 16.34,
+   "text": "a metal finger"
+  },
+  {
+   "in": 16.34,
+   "out": 17.34,
+   "text": "along a dark"
+  },
+  {
+   "in": 17.34,
+   "out": 17.905,
+   "text": "strip"
+  },
+  {
+   "in": 17.905,
+   "out": 18.905,
+   "text": "The strip carries"
+  },
+  {
+   "in": 18.905,
+   "out": 20.055,
+   "text": "electricity"
+  },
+  {
+   "in": 20.345,
+   "out": 20.725,
+   "text": "The sliding"
+  },
+  {
+   "in": 20.725,
+   "out": 21.525,
+   "text": "finger picks"
+  },
+  {
+   "in": 21.525,
+   "out": 22.205,
+   "text": "up a lot"
+  },
+  {
+   "in": 22.205,
+   "out": 23.065,
+   "text": "or a little"
+  },
+  {
+   "in": 23.065,
+   "out": 24.385,
+   "text": "A tiny chip"
+  },
+  {
+   "in": 24.385,
+   "out": 25.745,
+   "text": "turns that amount"
+  },
+  {
+   "in": 25.745,
+   "out": 26.585,
+   "text": "into a number"
+  },
+  {
+   "in": 26.585,
+   "out": 27.595,
+   "text": "for the game"
+  },
+  {
+   "in": 27.595,
+   "out": 28.735,
+   "text": "So far"
+  },
+  {
+   "in": 28.735,
+   "out": 29.195,
+   "text": "the message"
+  },
+  {
+   "in": 29.195,
+   "out": 30.335,
+   "text": "has gone one"
+  },
+  {
+   "in": 30.335,
+   "out": 31.02,
+   "text": "way"
+  },
+  {
+   "in": 31.03,
+   "out": 32.58,
+   "text": "Then you crash"
+  },
+  {
+   "in": 32.63,
+   "out": 33.33,
+   "text": "and the game"
+  },
+  {
+   "in": 33.33,
+   "out": 34.17,
+   "text": "sends a message"
+  },
+  {
+   "in": 34.17,
+   "out": 34.84,
+   "text": "back"
+  },
+  {
+   "in": 34.84,
+   "out": 35.48,
+   "text": "The message"
+  },
+  {
+   "in": 35.48,
+   "out": 36.42,
+   "text": "tells a motor"
+  },
+  {
+   "in": 36.42,
+   "out": 37.38,
+   "text": "in each handle"
+  },
+  {
+   "in": 37.38,
+   "out": 38.44,
+   "text": "to spin a"
+  },
+  {
+   "in": 38.44,
+   "out": 39.75,
+   "text": "lopsided weight"
+  },
+  {
+   "in": 39.75,
+   "out": 40.89,
+   "text": "The heavy side"
+  },
+  {
+   "in": 40.89,
+   "out": 41.87,
+   "text": "tugs the handle"
+  },
+  {
+   "in": 41.87,
+   "out": 42.55,
+   "text": "as it goes"
+  },
+  {
+   "in": 42.55,
+   "out": 43.53,
+   "text": "around"
+  },
+  {
+   "in": 43.53,
+   "out": 44.23,
+   "text": "You feel the"
+  },
+  {
+   "in": 44.23,
+   "out": 45.45,
+   "text": "fast tugs as"
+  },
+  {
+   "in": 45.45,
+   "out": 46.105,
+   "text": "shaking"
+  },
+  {
+   "in": 46.105,
+   "out": 46.885,
+   "text": "A big weight"
+  },
+  {
+   "in": 46.885,
+   "out": 47.765,
+   "text": "makes slow"
+  },
+  {
+   "in": 47.765,
+   "out": 48.615,
+   "text": "rumbles"
+  },
+  {
+   "in": 48.685,
+   "out": 49.365,
+   "text": "and a small"
+  },
+  {
+   "in": 49.365,
+   "out": 50.185,
+   "text": "one makes quick"
+  },
+  {
+   "in": 50.185,
+   "out": 51.0,
+   "text": "buzzes"
+  },
+  {
+   "in": 51.0,
+   "out": 51.92,
+   "text": "Some controllers"
+  },
+  {
+   "in": 51.92,
+   "out": 53.2,
+   "text": "use other parts"
+  },
+  {
+   "in": 53.2,
+   "out": 53.86,
+   "text": "for the same"
+  },
+  {
+   "in": 53.86,
+   "out": 54.675,
+   "text": "jobs"
+  },
+  {
+   "in": 54.815,
+   "out": 56.135,
+   "text": "Your push goes"
+  },
+  {
+   "in": 56.135,
+   "out": 57.055,
+   "text": "in as numbers"
+  },
+  {
+   "in": 57.055,
+   "out": 58.315,
+   "text": "and a message"
+  },
+  {
+   "in": 58.315,
+   "out": 59.595,
+   "text": "comes back as"
+  },
+  {
+   "in": 59.595,
+   "out": 60.465,
+   "text": "a shake"
+  }
+ ],
+ "numbers": [],
+ "labels": [],
+ "keyed": []
+}

@@ -99,7 +99,7 @@ def shell(x, y, z, top):
             R = .57 if c in BTNS else .40
             d = np.minimum(d, np.maximum(np.maximum(r - R - .12, R - r), np.maximum(.55 - z, z - 1.2)))
     for sx in (-1, 1):                                                   # screw posts, ribs
-        for px, py in ((6.45, -3.9), (6.1, 2.4), (1.3, 3.1)):
+        for px, py in ((6.1, 2.4), (1.3, 3.1)):        # no post at the motor, so the weight stands clear
             r = L((x - sx * px) ** 2 + (y - py) ** 2)
             post = np.maximum(np.maximum(r - .26, .10 - r), o + .06)
             post = np.maximum(post, (s - z) + .03 if top else (z - s) + .03)

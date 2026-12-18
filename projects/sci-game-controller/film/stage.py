@@ -5,7 +5,7 @@ from kit import B, N, M, math_, cam, orbit, Vector, shared_value   # noqa: F401
 
 AQUA = ((.03, .44, .50), (.22, .70, .70))             # outside: floor colour, sky colour
 INNER = ((.36, .20, .72), (.62, .46, .90))            # in among the parts: lilac
-WARM = ((.03, .46, .44), (.30, .72, .62))             # the motors: peach
+WARM = ((.30, .18, .66), (.70, .58, .95))             # the motors: lilac, so the copper weight stands out
 
 
 def studio(col=AQUA, z=-2.35, k=1.0, floor=True, horizon=26):

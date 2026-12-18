@@ -124,7 +124,7 @@ def coil(name, r, z0, z1, turns, wire, mat, loc=(0, 0, 0)):
     return o
 
 
-TR, TA = .64, math.radians(27)            # the dark strip: radius of its arc, half its angle
+TR, TA = .64, math.radians(21)            # the dark strip: radius of its arc, half its angle
 
 
 class Slider:
