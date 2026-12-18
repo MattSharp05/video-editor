@@ -110,16 +110,16 @@
    "note": "plug turns"
   },
   {
-   "t": 30.933,
+   "t": 31.233,
    "src": "servo-arm.flac",
-   "gain": -20,
+   "gain": -24,
    "note": "bar turns the arm"
   },
   {
-   "t": 33.5,
+   "t": 33.8,
    "src": "relay-click.flac",
    "gain": -14,
-   "note": "bolt back"
+   "note": "bolt back (turn ends T17+1.15)"
   },
   {
    "t": 34.0,

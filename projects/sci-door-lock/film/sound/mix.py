@@ -87,8 +87,8 @@ m.sfx(w("push") - .1, ("synth-line-up", run([(.16 * i, chime(f), 0) for i, f in 
 # 8 it turns
 m.sfx(w("turns", 2) - .1, "padlock-open", -13, hi=6000, what="plug turns")
 # 9 bar and bolt
-m.sfx(c["s16"] + .9, "servo-arm", -20, hi=4000, dur=1.2, what="bar turns the arm")
-m.sfx(33.5, "relay-click", -14, hi=4000, what="bolt back")
+m.sfx(c["s16"] + 1.2, "servo-arm", -24, hi=4000, dur=1.2, what="bar turns the arm")
+m.sfx(c["s17"] + 1.1, "relay-click", -14, hi=4000, what="bolt back (turn ends T17+1.15)")
 # 10-11 wrong keys
 air(c["s18"], 1.9, 3, -22, 1500, 6000, "wrong key slides in")
 m.sfx(c["s19"] + 1.35, "relay-click", -17, hi=5000, what="wrong key home")

@@ -114,7 +114,7 @@ class Bolt:
         pk = M("BarM", PINK, .26, .06, metal=.3, coat=.6)
         bar = slab("Bar", .34, 1.3, LP - .3, BX + .9, pk, .12, .05)
         bar.rotation_euler = (pi / 2, 0, pi / 2)
-        hub = lathe("Hub", [(0, 6.05), (1.15, 6.05), (1.2, 6.1), (1.2, 6.62), (1.15, 6.67), (0, 6.67)], pk, 96, "x")
+        hub = lathe("Hub", [(0, 6.05), (.75, 6.05), (.8, 6.1), (.8, 6.62), (.75, 6.67), (0, 6.67)], pk, 96, "x")   # small, so the gold plug end shows round it (fresh viewer 2)
         ar = prism("Arm", [(-.78, 0), (.78, 0), (.50, -ARM)] + [(.50 * cos(k), -ARM - .50 * sin(k)) for k in [pi * i / 12 for i in range(1, 12)]] + [(-.50, -ARM)], "x", 6.1, 6.62, pk)
         pin = lathe("ArmP", [(0, 6.5), (.33, 6.5), (.33, 7.42), (.28, 7.47), (0, 7.47)], mt["steel"], 64, "x")
         pin.location = (0, 0, -ARM)

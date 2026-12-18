@@ -500,8 +500,8 @@
   "what": "Picture frozen 0.6 s (static camera before the plug starts turning).",
   "found_by": "qa.py --stage render",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "qa.py render.dead: 0 frozen runs",
   "why_left": "",
   "fix": "Slow camera push; s14 re-rendered."
  },
@@ -578,8 +578,8 @@
   "what": "A blue pin is still flying in at 11.67 s; it looks like it floats.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 2: blue pin held, then pushed down (jump at cut logged separately)",
   "why_left": ""
  },
  {
@@ -589,8 +589,8 @@
   "what": "'INSIDE THE DOOR' card cut off at the top of the frame.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 2: card readable, not cut off",
   "why_left": ""
  },
  {
@@ -611,8 +611,8 @@
   "what": "The wrong key seems not to enter the keyhole; the blade looks flat, seen from the side.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 2: key slides cleanly into the keyhole",
   "why_left": ""
  },
  {
@@ -644,8 +644,8 @@
   "what": "The plug is solid, so no pins show; pin 4 is still above the line at 54.0 s.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 2: all five pins line up at the green line",
   "why_left": ""
  },
  {
@@ -655,8 +655,8 @@
   "what": "Shot opens on a key too close to read.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "low",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 18.1 s: opens wide on key and lock",
   "why_left": ""
  },
  {
@@ -680,5 +680,170 @@
   "status": "left",
   "checked_by": "",
   "why_left": "Checked v1 at 8.5/9.0/9.5 s: the half turn does show (the cut face rolls away and the round side comes up); s14-s15 then show the turn with the pins. A sharper turn would ghost under motion blur (F13)."
+ },
+ {
+  "id": "F60",
+  "time_s": 10.1,
+  "shot": "s06",
+  "what": "Springs and pins arc in over the housing's front; pins overlap on the way.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F61",
+  "time_s": 11.75,
+  "shot": "s06-s07",
+  "what": "Jump at the cut: every blue pin is down at the end of s06, pin 5's is held up at the start of s07.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F62",
+  "time_s": 18.05,
+  "shot": "s10",
+  "what": "At first sight the key is a pale grey shape on pale blue; reads like a mountain outline.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The silver key on the light interior world is the film's fixed part colour; it reads as a key once the lock comes into the same frame (18.3 s). Changing the key or world colour now would drift colours across 20 shots."
+ },
+ {
+  "id": "F63",
+  "time_s": 20.1,
+  "shot": "s10-s11",
+  "what": "The key jumps back at the cut (deep in at the end of s10, barely in at the start of s11).",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F64",
+  "time_s": 31.0,
+  "shot": "s16",
+  "what": "The plug end still reads pink: the pink hub covers it; plug and bar read as one part.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F65",
+  "time_s": 32.8,
+  "shot": "s17",
+  "what": "The camera follows the bolt, so it barely moves on screen when it goes back.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F66",
+  "time_s": 34.5,
+  "shot": "s18",
+  "what": "Nothing marks the key as wrong except its grey head.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F67",
+  "time_s": 34.05,
+  "shot": "s18",
+  "what": "Door changes from peach (inside) to yellow (outside); the gold plug face blends into the yellow door.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Peach is the inside of the door and yellow its outside all film (s01-s02, s27-s28); the cut changes sides. The rose's silver ring separates the plug face from the door."
+ },
+ {
+  "id": "F68",
+  "time_s": 34.5,
+  "shot": "s18",
+  "what": "A kinked dark shadow streak down the door.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The key's own shadow in the sun, the same as s01; it moves with the key."
+ },
+ {
+  "id": "F69",
+  "time_s": 47.0,
+  "shot": "s22-s23",
+  "what": "Background jumps from pale blue to saturated blue at the cut to the paper set.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The paper set is a separate studio from the lock interior; a hard cut between sets is intended."
+ },
+ {
+  "id": "F70",
+  "time_s": 47.5,
+  "shot": "s23",
+  "what": "The wide shot creeps; only a tiny cyan dash marks the bump.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F71",
+  "time_s": 50.3,
+  "shot": "s24",
+  "what": "Sheets float in front of the key and overlap the valley's walls; the red line touches no bump; 'the next' bump is not visible.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F72",
+  "time_s": 53.1,
+  "shot": "s25",
+  "what": "Green guides land on slopes, and the two keys' bumps don't look the same.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Both keys are built from the same cut list, so their bumps are identical; the guides run from each cut's floor. The second key sits lower and is partly blurred by depth of field."
+ },
+ {
+  "id": "F73",
+  "time_s": 53.83,
+  "shot": "s26",
+  "what": "Shot opens with pins out of line; they snap into line within 0.2 s.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F74",
+  "time_s": 55.6,
+  "shot": "s27",
+  "what": "Pale cream panel fills the bottom of the frame at the push-in.",
+  "found_by": "fresh viewer round 2 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "That is the cut door round the lock; s27 pulls back and shows the door within 1.5 s."
  }
 ]
