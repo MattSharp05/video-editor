@@ -26,8 +26,8 @@ def spin_plate(mw, S, t0=0.0, rate=.30):
     B.track(mw.plate_root, "rotation_euler", lambda t: (0, 0, rate * (t + t0)), S)
 
 
-def oven_bowl(mw, S, t0=0.0):
-    root, soup = bowl((0, 0, PLATE[2]))
+def oven_bowl(mw, S, t0=0.0, cut=False):
+    root, soup = bowl((0, 0, PLATE[2]), cut)
     root.parent = mw.plate_root
     spin_plate(mw, S, t0)
     return root, soup
@@ -106,8 +106,8 @@ def front_mat(name, box, k=6.0):
     nt = m.node_tree
     nt.nodes.clear()
     lw = N(nt, "LayerWeight")
-    lw.inputs["Blend"].default_value = .22
-    rim = math_(nt, "POWER", lw.outputs["Facing"], 3.2)
+    lw.inputs["Blend"].default_value = .30
+    rim = math_(nt, "POWER", lw.outputs["Facing"], 2.6)
     geo, sp = N(nt, "NewGeometry"), N(nt, "SeparateXYZ")
     nt.links.new(geo.outputs["Position"], sp.inputs[0])
     inside = None
@@ -136,7 +136,7 @@ def mirror_sources(p, walls=("x0", "y0", "y1", "z0", "z1")):
     return out
 
 
-def fronts(S, src, box, t0=0.0, every=.42, n=8, c=C_WAVE, k=3.0, rmax=60, walls=("x0", "y0", "y1", "z0", "z1"), on=lambda t: 1.0, name="F", echo=.5):
+def fronts(S, src, box, t0=0.0, every=.42, n=8, c=C_WAVE, k=5.0, rmax=60, walls=("x0", "y0", "y1", "z0", "z1"), on=lambda t: 1.0, name="F", echo=.5):
     """Trains of pink fronts leaving src at t0, t0+every...; with their echoes from the walls (weaker). Shown only inside box."""
     for i in range(n):
         tb = t0 + i * every
@@ -151,6 +151,19 @@ def fronts(S, src, box, t0=0.0, every=.42, n=8, c=C_WAVE, k=3.0, rmax=60, walls=
             ob.visible_shadow = False
             ob.visible_diffuse = ob.visible_glossy = False
             B.track(ob, "scale", lambda t, tb=tb: ((max(.01, (t - tb) * c) if tb < t < tb + rmax / c else .001),) * 3, S)
+
+
+def glow_add(name, color):
+    """Light that adds to what is behind it and fades to nothing (an emission-only glow goes dark as it dims).
+    Returns (material, strength socket)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    em, tr, ad, o = N(nt, "Emission"), N(nt, "BsdfTransparent"), N(nt, "AddShader"), N(nt, "OutputMaterial")
+    em.inputs["Color"].default_value = (*color, 1)
+    nt.links.new(em.outputs[0], ad.inputs[0]); nt.links.new(tr.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], o.inputs["Surface"])
+    return m, em.inputs["Strength"]
 
 
 def card_light(name, loc, target, power, size, color=(1, 1, 1)):
@@ -211,7 +224,7 @@ class Crowd:
             p = Vector((r.uniform(box[0], box[1]), r.uniform(box[2], box[3]), r.uniform(box[4], box[5])))
             if keep and not keep(p):
                 continue
-            if all((p - q).length > 1.9 * size for q in pts):
+            if all((p - q).length > 2.4 * size for q in pts):
                 pts.append(p)
         dt = 1 / B.FPS / 4
         for i, p in enumerate(pts):
@@ -237,8 +250,11 @@ class Crowd:
             B.track(b.inputs["Emission Strength"], "default_value", lambda t: .8 * heat(t), S)
             wm = next((n for n in bpy.context.scene.world.node_tree.nodes if n.type == "MIX"), None)
             if wm:
-                B.track(wm.inputs["A"], "default_value", lambda t: (*B.lerp((.10, .42, .04), (.62, .30, .02), .75 * heat(t)), 1), S)
-                B.track(wm.inputs["B"], "default_value", lambda t: (*B.lerp((.42, .86, .16), (1.0, .72, .18), .75 * heat(t)), 1), S)
+                def path(h, c0, c1, c2):          # green -> lemon -> orange (a straight mix goes olive)
+                    h = h ** .7
+                    return B.lerp(c0, c1, h / .5) if h < .5 else B.lerp(c1, c2, (h - .5) / .5)
+                B.track(wm.inputs["A"], "default_value", lambda t: (*path(heat(t), (.10, .42, .04), (.70, .62, .02), (.85, .25, .02)), 1), S)
+                B.track(wm.inputs["B"], "default_value", lambda t: (*path(heat(t), (.42, .86, .16), (1.0, .92, .25), (1.0, .62, .12)), 1), S)
         self.heatL = B.point("HeatL", ((box[0] + box[1]) / 2, box[2] + 2, 0), 0, 4, ORANGE)
         B.track(self.heatL.data, "energy", lambda t: 900 * heat(t), S)
 
@@ -268,8 +284,8 @@ def heat_soup_mat(S, wave, front, pinkband=1.0):
     d_top = math_(nt, "SUBTRACT", SOUP_TOP, sp.outputs["Z"])
     d = math_(nt, "MINIMUM", math_(nt, "MINIMUM", d_side, d_bot), d_top)
     wv, fv = N(nt, "Value"), N(nt, "Value")
-    pink = math_(nt, "MULTIPLY", math_(nt, "EXPONENT", math_(nt, "MULTIPLY", d, -1.15)), wv.outputs[0])
     hot = math_(nt, "SUBTRACT", 1, math_(nt, "DIVIDE", math_(nt, "SUBTRACT", d, fv.outputs[0]), .9), clamp=True)
+    pink = math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", math_(nt, "EXPONENT", math_(nt, "MULTIPLY", d, -1.15)), wv.outputs[0]), math_(nt, "SUBTRACT", 1, hot))
     mp_ = N(nt, "Mix", data_type="RGBA")
     mp_.inputs["A"].default_value, mp_.inputs["B"].default_value = (*SOUP, 1), (*MAGENTA, 1)
     nt.links.new(math_(nt, "MULTIPLY", pink, .75, clamp=True), mp_.inputs["Factor"])
@@ -283,7 +299,7 @@ def heat_soup_mat(S, wave, front, pinkband=1.0):
     ratio = math_(nt, "DIVIDE", pink, math_(nt, "ADD", math_(nt, "ADD", pink, math_(nt, "MULTIPLY", hot, .6)), .001), clamp=True)
     nt.links.new(ratio, em.inputs["Factor"])
     nt.links.new(em.outputs["Result"], b.inputs["Emission Color"])
-    nt.links.new(math_(nt, "ADD", math_(nt, "MULTIPLY", pink, 1.1 * pinkband), math_(nt, "MULTIPLY", hot, .6)), b.inputs["Emission Strength"])
+    nt.links.new(math_(nt, "ADD", math_(nt, "MULTIPLY", pink, 1.1 * pinkband), math_(nt, "MULTIPLY", hot, .9)), b.inputs["Emission Strength"])
     B.track(wv.outputs[0], "default_value", wave, S)
     B.track(fv.outputs[0], "default_value", front, S)
     return finish(m, (.20, .55, .06), clip=False)
@@ -328,7 +344,7 @@ def s03(S):
     shimmer(soup, S)
     steam(S, 4, 3, lambda i: i * .5, 2.4, (0, 0, 4.0), .7, 3.0, lambda i: (BOWL_AT[0] + (i - 1.5) * 1.6, 0, BOWL_AT[2] + 5.8), .8, .35)
     lights((0, 0, 15), 70, key=.8, fill=.7, rim=.9)
-    cam(S, lambda t: (B.lerp(orbit((2, 0, 15), 96, -10, 14), orbit((14, 0, 19), 52, -4, 8), B.smooth(t, .2, S.dur)),
+    cam(S, lambda t: (B.lerp(orbit((4, 0, 15), 96, -10, 14), orbit((14, 0, 19), 52, -4, 8), B.smooth(t, .2, S.dur)),
                       B.lerp((2, 0, 15), (15, 0, 19), B.smooth(t, .2, S.dur))), 40)
 
 
@@ -351,7 +367,8 @@ def s05(S):
     State.cut, sock = shared_value("Cut", -.02)
     B.world((1.0, .62, .42), .55, (1.0, .80, .60))
     Core(S, lambda t: 2.6 * (t + 2.6))
-    lights((0, 0, 0), 9, key=.7, fill=1.2)
+    lights((0, 0, 0), 9, key=1.4, fill=2.0, rim=1.5)
+    card_light("CoreFace", (0, -9, 2), (0, 0, 0), 900, 6, (1.0, .92, .82))
     cam(S, lambda t: (B.lerp(orbit((0, 0, 0), 8.2, 12, 10), orbit((0, 0, 0), 6.6, 4, 4), B.smooth(t, 0, S.dur)), (0, 0, 0)), 50, 5.6)
 
 
@@ -365,7 +382,7 @@ def s06(S):
     gm = []
     for j in range(NV):
         a = 2 * pi * (j + .5) / NV
-        m = glow(f"Gap{j}", MAGENTA, 1.0, clip=False)
+        m, gs = glow_add(f"Gap{j}", MAGENTA)
         o = B.prim("uv_sphere", f"GapGlow{j}", m, (1.08 * cos(a), .5, 1.08 * sin(a)), radius=.21, segments=24, ring_count=12)
         o.scale = (1, 1.5, 1)
         o.visible_shadow = False
@@ -375,9 +392,19 @@ def s06(S):
                 d = (a - (2 * pi * k / (NV // 2) + 1.25 + spin(t)) + pi) % (2 * pi) - pi
                 v += math.exp(-d * d / .06)
             return v * B.smooth(t, S.cue("gaps") - .6, S.cue("gaps") - .1)
-        B.track(strength_of(m), "default_value", lambda t, pulse=pulse: 9 * pulse(t), S)
+        B.track(gs, "default_value", lambda t, pulse=pulse: 9 * pulse(t), S)
         B.track(o, "scale", lambda t, pulse=pulse: (max(.001, .4 + .8 * pulse(t)), 1.5, max(.001, .4 + .8 * pulse(t))), S)
-    lights((0, 0, 0), 9, key=.7, fill=1.2)
+        # a pink ring leaves the gap each time a spoke passes: a wave being made
+        per = 2 * pi / (NV // 2) / 2.6
+        age = lambda t, a=a: (2 * pi / (NV // 2) - (a - 1.25 - spin(t)) % (2 * pi / (NV // 2))) / 2.6
+        on_ = lambda t: B.smooth(t, S.cue("gaps") - .4, S.cue("gaps"))
+        rm, rs = glow_add(f"Ring{j}", MAGENTA)
+        rg = torus(f"GapRing{j}", 1, .05, rm, (1.08 * cos(a), .62, 1.08 * sin(a)), (pi / 2, 0, 0), 48, 8)
+        rg.visible_shadow = False
+        B.track(rg, "scale", lambda t, age=age, on_=on_: ((max(.001, (.12 + 1.0 * age(t) / per) * (on_(t) > .05)),) * 2 + (1,)), S)
+        B.track(rs, "default_value", lambda t, age=age, on_=on_: 6.0 * on_(t) * (1 - age(t) / per) ** 1.5, S)
+    lights((0, 0, 0), 9, key=1.4, fill=2.0, rim=1.5)
+    card_light("CoreFace", (0, -9, 2), (0, 0, 0), 900, 6, (1.0, .92, .82))
     cam(S, lambda t: (B.lerp(orbit((.6, 0, .55), 4.6, 22, 18), orbit((.9, 0, .7), 3.6, 10, 10), B.smooth(t, 0, S.dur)), B.lerp((.6, 0, .55), (.9, 0, .7), B.smooth(t, 0, S.dur))), 50, 4.0)
 
 
@@ -390,8 +417,8 @@ def s07(S):
     mw = Microwave(S, tube_S=S, spin=lambda t: 2.6 * (t + 6), panel=False)
     root, soup = oven_bowl(mw, S, 15)
     tip = (MAG[0] - 7.2, 0, MAG[2])
-    fronts(S, tip, (X1 - .2, 13.6, 0.02, 5.0, 15.5, 24.5), 0, .36, 6, 11, 5, 40, walls=(), name="Wg")
-    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), .55, .36, 5, 13, 5, 40, walls=(), name="Mo")
+    fronts(S, tip, (X1 - .2, 13.6, 0.02, 5.0, 15.5, 24.5), 0, .36, 6, 11, 8, 40, walls=(), name="Wg")
+    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), .55, .36, 5, 13, 8, 40, walls=(), name="Mo")
     lights((MAG[0] - 4, 0, 20), 30, key=.8, fill=1.0, rim=1.0)
     cam(S, lambda t: (B.lerp(orbit((MAG[0] - 3, 0, 20), 26, -8, 10), orbit((MAG[0] - 7, 0, 19.5), 34, -14, 8), B.smooth(t, 0, S.dur)),
                       B.lerp((MAG[0] - 3, 0, 20), (MAG[0] - 9, 0, 19), B.smooth(t, 0, S.dur))), 40)
@@ -404,8 +431,8 @@ def s08(S):
     kitchen()
     mw = Microwave(S, tube_S=S, spin=lambda t: 2.6 * (t + 8))
     root, soup = oven_bowl(mw, S, 17)
-    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), -1.4, .42, 11, C_WAVE, 6, 55, name="Bo")
-    lights((-7, 0, 15), 60, key=.8, fill=.8, rim=.9)
+    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), -1.4, .42, 11, C_WAVE, 7, 55, name="Bo")
+    lights((-7, 0, 15), 60, key=.45, fill=.6, rim=.9)
     cam(S, lambda t: (B.lerp(orbit((-6, 0, 14), 70, -6, 8), orbit((-6, 0, 14), 58, 8, 12), B.smooth(t, 0, S.dur)), (-6, 0, 14)), 40)
 
 
@@ -415,7 +442,7 @@ def s09(S):
     kitchen()
     mw = Microwave(S)
     root, soup = oven_bowl(mw, S, 20)
-    fronts(S, MOUTH, (X0, X1, Y0, Y1, Z0, Z1), -1.0, .42, 10, C_WAVE, 3, 55, name="Dr")
+    fronts(S, MOUTH, (X0, X1, Y0, Y1, Z0, Z1), -1.0, .42, 10, C_WAVE, 5, 55, name="Dr")
     lights((-7, -20, 15), 40, key=.6, fill=.7, rim=.6)
     cam(S, lambda t: (B.lerp((2, -52, 19), (-3.5, -26.5, 17.2), B.out(t, 0, S.dur, 2)), B.lerp((-5, -19.4, 15), (-5.5, -19.4, 16.2), B.smooth(t, 0, S.dur))), 40, 4.0,
         focus=lambda t: (-5.5, -19.35, 16))
@@ -477,7 +504,7 @@ def s10(S):
     hit = S.cue("too") + .35
     v = 5.5
     # incoming wave: its front edge reaches the sheet at `hit`; the echo leaves from the sheet as the front arrives
-    inc = sine_wave(S, "In", lambda t: max(0.0, (hit - t) * v), length=16, amp=2.6, wl=9.0, x=0.0, z0=0, on=lambda t: 1 - B.smooth(t, hit + .25, hit + .8))
+    inc = sine_wave(S, "In", lambda t: max(0.0, (hit - t) * v), length=16, amp=2.6, wl=9.0, x=0.0, z0=0)
     clip_y(inc, 0.06)
     # the echo: a wave whose leading edge leaves the sheet at `hit`; only the part already back out (y > 0) shows
     ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 16, length=16, amp=2.6, wl=9.0, x=-2.0, z0=0, mirror=False, on=lambda t: B.smooth(t, hit - .05, hit + .1))
@@ -534,7 +561,7 @@ def s11(S):
     kitchen()
     mw = Microwave(S, lamp=1.6)
     root, soup = oven_bowl(mw, S, 26)
-    fronts(S, MOUTH, (X0, X1, Y0 - 2.2, Y1, Z0, Z1), -2.0, .42, 9, C_WAVE, 5, 55, name="Ou")
+    fronts(S, MOUTH, (X0, X1, Y0 - 2.2, Y1, Z0, Z1), -2.0, .42, 9, C_WAVE, 7, 55, name="Ou")
     lights((-6, -20, 15), 50, key=.55, fill=.7, rim=.8)
     cam(S, lambda t: (B.lerp((10, -70, 21), (6, -60, 19), B.smooth(t, 0, S.dur)), (-6, -19, 16)), 40)
 
@@ -547,11 +574,11 @@ def s12(S):
     mw = Microwave(S, tube_S=S, spin=lambda t: 2.6 * (t + 12))
     root, soup = oven_bowl(mw, S, 28)
     shimmer(soup, S)
-    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), -2.0, .42, 11, C_WAVE, 6, 55, name="Sp")
-    lights((-7, 0, 12), 45, key=.8, fill=.8, rim=.9)
+    fronts(S, MOUTH, (X0, X1, 0.02, Y1, Z0, Z1), -2.0, .42, 11, C_WAVE, 7, 55, name="Sp")
+    lights((-7, 0, 12), 45, key=.45, fill=.6, rim=.9)
     def cm(t):
         u = B.smooth(t, .2, S.dur) ** 1.4
-        return (B.lerp(orbit(SOUP_C, 48, -8, 18), (SOUP_C[0] + .3, 1.5, SOUP_C[2] + 2.6), u), B.lerp(SOUP_C, (SOUP_C[0], 2.4, SOUP_C[2] - .5), u))
+        return (B.lerp(orbit(SOUP_C, 48, -8, 18), (SOUP_C[0] + .3, -4.0, SOUP_C[2] + 6.5), u), B.lerp(SOUP_C, (SOUP_C[0], 1.0, SOUP_C[2] + 1.6), u))
     cam(S, cm, 40)
 
 
@@ -561,7 +588,7 @@ def s13(S):
     soup_world()
     E = push_of(S, S.cue("one"), S.cue("other"))
     Crowd(S, E, n=34, box=(-6, 6, 1, 10, -8, 8), signs=False)
-    arrow(S, E, (-2.2, -5, -1.6), 1.1)
+    arrow(S, E, (-1.5, -5, -1.8), 1.3)
     cam(S, lambda t: (B.lerp((0, -17, .5), (0, -14.5, .2), B.smooth(t, 0, S.dur)), (0, 3, 0)), 40, 3.2, focus=lambda t: (0, 0, 0))
 
 
@@ -572,7 +599,7 @@ def s14(S):
     t1 = -S.cue("billions") * 0 - .85
     E = push_of(S, t1, t1 + .95)
     Crowd(S, E, n=60, box=(-9, 9, 0, 14, -11, 11), signs=False, seed=6)
-    arrow(S, E, (-2.6, -6, -1.8), 1.2)
+    arrow(S, E, (-1.8, -6, -2.0), 1.4)
     cam(S, lambda t: (B.lerp((0, -22, 1), (1.2, -25, 1.5), B.smooth(t, 0, S.dur)), (0, 4, 0)), 38, 4.0, focus=lambda t: (0, 0, 0))
 
 
@@ -582,7 +609,7 @@ def s15(S):
     soup_world()
     R = water("Hero", (0, 0, 0), 2.2)
     B.track(R, "rotation_euler", lambda t: (0, -.35 + .25 * B.smooth(t, 0, S.dur), 0), S)
-    for i, (x, z) in enumerate(((-5.5, 4), (5.2, -3.5), (4.6, 5.0), (-4.8, -4.6))):
+    for i, (x, z) in enumerate(((-3.6, 5.2), (3.4, -4.6), (3.2, 6.0), (-3.4, -5.8))):
         w = water(f"Bg{i}", (x, 7 + i, z), 1.3, signs=False)
         w.rotation_euler = (0, i * 1.3, 0)
     pl, mi = S.cue("plus"), S.cue("minus")
@@ -609,7 +636,7 @@ def s16(S):
     arrow(S, E, (-2.4, -.5, -1.9), 1.25)
     for i, (x, z) in enumerate(((5.5, 5.5), (6.4, -4.2), (-1.5, -6.5))):
         water(f"Bg{i}", (x, 8 + i, z), 1.3, signs=False).rotation_euler = (0, i * 1.7, 0)
-    cam(S, lambda t: (B.lerp((-.4, -17, .5), (-.2, -15.5, .3), B.smooth(t, 0, S.dur)), (-.3, 0, 0)), 40, 4.0, focus=lambda t: (0, -1, 0))
+    cam(S, lambda t: (B.lerp((-.4, -14, .5), (-.2, -12.8, .3), B.smooth(t, 0, S.dur)), (-.4, 0, 0)), 40, 4.0, focus=lambda t: (0, -1, 0))
 
 
 @shot("s17", 24)
@@ -618,8 +645,8 @@ def s17(S):
     soup_world()
     E = push_of(S, .05, 1.0)
     Crowd(S, E, n=44, box=(-8, 8, 0, 11, -10, 10), kappa=2.6, seed=7)
-    arrow(S, E, (-2.6, -5.5, -1.8), 1.2)
-    cam(S, lambda t: (B.lerp((1.5, -19, 2), (0, -18, 1), B.smooth(t, 0, S.dur)), (0, 3, 0)), 40, 4.0, focus=lambda t: (0, 0, 0))
+    arrow(S, E, (-1.2, -5.5, -2.0), 1.4)
+    cam(S, lambda t: (B.lerp((.5, -19, 2), (0, -18, 1), B.smooth(t, 0, S.dur)), (0, 3, 0)), 40, 4.0, focus=lambda t: (0, 0, 0))
 
 
 @shot("s18", 24)
@@ -677,7 +704,7 @@ def half_bowl(S, wave, front, t_spin):
     State.cut, sock = shared_value("Cut", 0.0)
     kitchen()
     mw = Microwave(S, tube_S=S, spin=lambda t: 2.6 * (t + 30))
-    root, soup = oven_bowl(mw, S, 0)
+    root, soup = oven_bowl(mw, S, 0, cut=True)
     B.track(mw.plate_root, "rotation_euler", lambda t: (0, 0, 0), S)          # held still: the cut stays on the section
     soup.hide_render = True
     hs = half_soup(heat_soup_mat(S, wave, front), root)
@@ -695,11 +722,13 @@ def s20(S):
     xo = PLATE[0] - 5.8
     for nm, a_, b_ in (("BrBar", (xo, -.15, z), (xo + 2.54, -.15, z)),):
         bar = B.prim("cube", nm, br, ((a_[0] + b_[0]) / 2, -.2, z), size=1)
-        B.track(bar, "scale", lambda t: (max(.001, 2.54 * B.smooth(t, oi - .3, oi + .3)), .2, .2), S)
+        B.track(bar, "scale", lambda t: (max(.001, 2.54 * B.smooth(t, oi - .3, oi + .3)),) + ((.2, .2) if t > oi - .3 else (.001, .001)), S)
         bar.location.x = xo + 1.27
+        B.visible(bar, lambda t: t > oi - .15, S)
         for k, xx in enumerate((xo, xo + 2.54)):
             tk = B.prim("cube", f"BrTick{k}", br, (xx, -.2, z), size=1)
-            B.track(tk, "scale", lambda t: (.2, .2, max(.001, 1.1 * B.smooth(t, oi - .3, oi + .1))), S)
+            B.visible(tk, lambda t: t > oi - .15, S)
+            B.track(tk, "scale", lambda t: ((.2, .2) if t > oi - .3 else (.001, .001)) + (max(.001, 1.1 * B.smooth(t, oi - .3, oi + .1)),), S)
     lights((-7, 0, 10), 30, key=.7, fill=.8, rim=.8)
     cam(S, lambda t: (B.lerp((-6, -30, 12.5), (-6.5, -25, 11), B.smooth(t, 0, S.dur)), (-7.5, 0, 7.6)), 45, 8.0)
 
@@ -722,7 +751,7 @@ def s22(S):
     shimmer(soup, S, lambda t: 2)
     steam(S, 12, 22, lambda i: -.6 + i * .32, 2.6, (0, -1.2, 4.2), .9, 4.6, lambda i: (BOWL_AT[0] + (i % 3 - 1) * 2.2, (i % 2 - .5) * 2, BOWL_AT[2] + 6.0), 1.0, .6)
     lights((0, 0, 15), 70, key=.8, fill=.7, rim=.9)
-    cam(S, lambda t: (B.lerp(orbit((-2, 0, 14), 92, -14, 12), orbit((-2, 0, 15), 122, -18, 14), B.smooth(t, 0, S.dur)), B.lerp((-3, 0, 13), (-1, 0, 15), B.smooth(t, 0, S.dur))), 40)
+    cam(S, lambda t: (B.lerp(orbit((-2, 0, 14), 92, -14, 12), orbit((-2, 0, 15), 122, -18, 14), B.smooth(t, 0, S.dur)), B.lerp((0, 0, 13), (1.5, 0, 15), B.smooth(t, 0, S.dur))), 40)
 
 
 B.main(os.path.dirname(os.path.abspath(__file__)))

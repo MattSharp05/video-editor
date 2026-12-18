@@ -223,13 +223,13 @@ class Microwave:
         pl = lathe("Plate", [(0, pz - .5), (12.2, pz - .5), (13, pz - .15), (13.1, pz + .3), (12.6, pz + .35), (11.8, pz), (0, pz)], gl, 96)
         pl.parent = self.plate_root
         self.plate = pl
-        rr = M("RollerM", (.25, .25, .27), .5)
+        rr = M("RollerM", (.45, .46, .48), .5)
         torus("RollerRing", 7, .25, rr, (px, py, z0 + .5))
         for k in range(3):
             a = 2 * pi * k / 3
             w = B.prim("cylinder", f"Roller{k}", rr, (px + 7 * cos(a), py + 7 * sin(a), z0 + .75), radius=.7, depth=.6, vertices=20)
             w.rotation_euler = (pi / 2, 0, a)
-        disc("Coupler", 1.5, z0, pz - .5, M("CouplerM", (.15, .15, .16), .4), (px, py, 0), 6, .1)
+        disc("Coupler", 1.5, z0, pz - .5, M("CouplerM", (.42, .43, .46), .4, metal=.6), (px, py, 0), 6, .1)
         # door
         self.door_root = B.empty("DoorHinge", (-25, -19, 0))
         D = []
@@ -350,17 +350,17 @@ def bowl(loc, cut=True):
     rt = 7.62 - .35 * (SOUP_TOP - 5.2) / .99         # inside radius at the surface (between 6.0/3.4 and 7.3/6.2)
     rt = 6.0 + (7.3 - 6.0) * (SOUP_TOP - 3.4) / (6.2 - 3.4) - .03
     sp += [(rt, SOUP_TOP - .05), (rt - .25, SOUP_TOP), (0, SOUP_TOP)]
-    s = lathe("Soup", sp, soup_mat(), 96)
+    s = lathe("Soup", sp, soup_mat(cut), 96)
     for o in (b, s):
         o.parent = root
     return root, s
 
 
-def soup_mat(heat=None):
-    key = "M:SoupM"
+def soup_mat(cut=True):
+    key = "M:SoupM" + ("" if cut else "Whole")
     if key not in B.CACHE:
         B.CACHE[key] = finish(B.mat("SoupM", SOUP, .18, sss=.25, sss_radius=(.6, 1.0, .3), sss_scale=.4, fast_sss=True,
-                                    noise=(3, (.30, .70, .08), .5), bump=(9, .12), coat=.6), SOUP)
+                                    noise=(3, (.30, .70, .08), .5), bump=(9, .12), coat=.6), SOUP, cut)
     return B.CACHE[key]
 
 
