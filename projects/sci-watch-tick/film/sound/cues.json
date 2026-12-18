@@ -4,97 +4,113 @@
    "t": 0.107,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 0.308,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 0.507,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 0.708,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 0.907,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 1.108,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 1.307,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 1.508,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 1.707,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 1.908,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 2.107,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 2.308,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 2.507,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 2.708,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 2.907,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "s01 catch"
+   "note": "s01 catch",
+   "bed": true
   },
   {
    "t": 3.083,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 3.083,
@@ -107,67 +123,78 @@
    "t": 3.283,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 3.483,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 3.683,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 3.883,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 4.083,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 4.283,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 4.483,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 4.683,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 4.883,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 5.083,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 5.283,
    "src": "synth-tick-3400",
    "gain": -13,
-   "note": "s02 catch"
+   "note": "s02 catch",
+   "bed": true
   },
   {
    "t": 5.417,
@@ -180,367 +207,428 @@
    "t": 5.567,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 5.766,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 5.967,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 6.166,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 6.367,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 6.566,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 6.767,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 6.966,
    "src": "synth-tick-3400",
    "gain": -18,
-   "note": "s03 catch"
+   "note": "s03 catch",
+   "bed": true
   },
   {
    "t": 7.261,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 7.367,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.456,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.46,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 7.519,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.572,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.619,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.661,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 7.661,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.701,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.739,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.775,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.809,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.842,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.86,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 7.875,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.906,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.937,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.968,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 7.998,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.027,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.057,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.061,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 8.086,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.115,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.144,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.173,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.202,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.231,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.26,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 8.26,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.29,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.32,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.35,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.381,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.412,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.444,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.461,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 8.477,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.511,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.546,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.583,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.622,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.66,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 8.663,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.708,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.758,
    "src": "synth-click-2",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.816,
    "src": "synth-click-0",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 8.861,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 8.891,
    "src": "synth-click-1",
    "gain": -21,
-   "note": "ratchet click"
+   "note": "ratchet click",
+   "bed": true
   },
   {
    "t": 9.06,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 9.261,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 9.46,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 9.61,
@@ -553,43 +641,50 @@
    "t": 9.661,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 9.86,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 10.061,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 10.26,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 10.461,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s04 catch"
+   "note": "s04 catch",
+   "bed": true
   },
   {
    "t": 10.743,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 10.943,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 11.045,
@@ -603,13 +698,15 @@
    "t": 11.143,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 11.343,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 11.365,
@@ -622,13 +719,15 @@
    "t": 11.543,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 11.743,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 11.905,
@@ -641,13 +740,15 @@
    "t": 11.943,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 12.143,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 12.265,
@@ -660,13 +761,15 @@
    "t": 12.343,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 12.543,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 12.665,
@@ -680,25 +783,29 @@
    "t": 12.743,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 12.943,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 13.143,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 13.343,
    "src": "synth-tick-3400",
    "gain": -20,
-   "note": "s05 catch"
+   "note": "s05 catch",
+   "bed": true
   },
   {
    "t": 13.367,
@@ -754,19 +861,22 @@
    "t": 32.66,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "tick, true speed"
+   "note": "tick, true speed",
+   "bed": true
   },
   {
    "t": 32.86,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "tick, true speed"
+   "note": "tick, true speed",
+   "bed": true
   },
   {
    "t": 33.06,
    "src": "synth-tick-3400",
    "gain": -9,
-   "note": "tick, true speed"
+   "note": "tick, true speed",
+   "bed": true
   },
   {
    "t": 33.54,
@@ -802,7 +912,8 @@
    "t": 37.54,
    "src": "synth-note-0",
    "gain": -18,
-   "note": "push runs along"
+   "note": "push runs along (a quick run, heard as one sweep)",
+   "bed": true
   },
   {
    "t": 37.723,
@@ -814,25 +925,29 @@
    "t": 37.76,
    "src": "synth-note-1",
    "gain": -18,
-   "note": "push runs along"
+   "note": "push runs along (a quick run, heard as one sweep)",
+   "bed": true
   },
   {
    "t": 37.98,
    "src": "synth-note-2",
    "gain": -18,
-   "note": "push runs along"
+   "note": "push runs along (a quick run, heard as one sweep)",
+   "bed": true
   },
   {
    "t": 38.2,
    "src": "synth-note-3",
    "gain": -18,
-   "note": "push runs along"
+   "note": "push runs along (a quick run, heard as one sweep)",
+   "bed": true
   },
   {
    "t": 38.42,
    "src": "synth-note-4",
    "gain": -18,
-   "note": "push runs along"
+   "note": "push runs along (a quick run, heard as one sweep)",
+   "bed": true
   },
   {
    "t": 38.718,
@@ -871,10 +986,11 @@
    "note": "steady beat"
   },
   {
-   "t": 42.03,
+   "t": 42.0,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 42.088,
@@ -883,827 +999,920 @@
    "note": "steady beat"
   },
   {
-   "t": 42.28,
+   "t": 42.2,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 42.5,
+   "t": 42.4,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 42.67,
+   "t": 42.6,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 42.8,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 42.87,
+   "t": 42.81,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 42.82,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 42.85,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 42.88,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 42.91,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 42.99,
+   "t": 42.94,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 42.97,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 43.0,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 43.03,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 43.06,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.11,
+   "t": 43.09,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 43.12,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 43.15,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.2,
+   "t": 43.18,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.23,
+   "t": 43.21,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
+  },
+  {
+   "t": 43.24,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 43.27,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 43.3,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.34,
+   "t": 43.33,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.37,
+   "t": 43.36,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.4,
+   "t": 43.39,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.43,
+   "t": 43.42,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.46,
+   "t": 43.45,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.49,
+   "t": 43.48,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.52,
+   "t": 43.51,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.55,
+   "t": 43.54,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.58,
+   "t": 43.57,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.61,
+   "t": 43.6,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.64,
+   "t": 43.63,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.67,
+   "t": 43.66,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.7,
+   "t": 43.69,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.73,
+   "t": 43.72,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.76,
+   "t": 43.75,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.79,
+   "t": 43.78,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.82,
+   "t": 43.81,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.85,
+   "t": 43.84,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.88,
+   "t": 43.87,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.91,
+   "t": 43.9,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.94,
+   "t": 43.93,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 43.97,
+   "t": 43.96,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.0,
+   "t": 43.99,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.03,
+   "t": 44.02,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.06,
+   "t": 44.05,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.09,
+   "t": 44.08,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.12,
+   "t": 44.11,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.15,
+   "t": 44.14,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.18,
+   "t": 44.17,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.21,
+   "t": 44.2,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.24,
+   "t": 44.23,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.27,
+   "t": 44.26,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.3,
+   "t": 44.29,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.33,
+   "t": 44.32,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.36,
+   "t": 44.35,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.39,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.42,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.45,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.48,
+   "t": 44.49,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.51,
+   "t": 44.52,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.54,
+   "t": 44.56,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 44.57,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.6,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.63,
+   "t": 44.64,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.66,
+   "t": 44.68,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 44.69,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.72,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.75,
+   "t": 44.76,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 44.78,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
    "t": 44.81,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.84,
+   "t": 44.86,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.87,
+   "t": 44.91,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.9,
+   "t": 44.97,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.93,
+   "t": 45.03,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.96,
+   "t": 45.1,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 44.99,
+   "t": 45.17,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 45.02,
+   "t": 45.26,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 45.05,
+   "t": 45.37,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 45.08,
+   "t": 45.54,
    "src": "synth-tick-3600",
    "gain": -17,
-   "note": "hand steps"
+   "note": "hand steps",
+   "bed": true
   },
   {
-   "t": 45.11,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.15,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.18,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.21,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.25,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.29,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.33,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.38,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.44,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.5,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 45.61,
-   "src": "synth-tick-3600",
-   "gain": -17,
-   "note": "hand steps"
-  },
-  {
-   "t": 46.367,
+   "t": 46.7,
    "src": "synth-day",
    "gain": -23,
    "note": "a day spins by",
    "bed": true
   },
   {
-   "t": 49.717,
+   "t": 50.05,
    "src": "synth-land",
    "gain": -17,
    "note": "hands land, five seconds apart"
   },
   {
-   "t": 50.947,
+   "t": 51.28,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 51.147,
+   "t": 51.48,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 51.347,
+   "t": 51.68,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 51.547,
+   "t": 51.88,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 51.747,
+   "t": 52.08,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 51.947,
+   "t": 52.28,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 52.147,
+   "t": 52.48,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 52.347,
+   "t": 52.68,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 52.547,
+   "t": 52.88,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 52.747,
+   "t": 53.08,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 52.947,
+   "t": 53.28,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 53.147,
+   "t": 53.48,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 53.347,
+   "t": 53.68,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 53.547,
+   "t": 53.88,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 53.747,
+   "t": 54.08,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 53.947,
+   "t": 54.28,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 54.147,
+   "t": 54.48,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 54.347,
+   "t": 54.68,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 54.547,
+   "t": 54.88,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 54.747,
+   "t": 55.08,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 54.947,
+   "t": 55.28,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 55.147,
+   "t": 55.48,
    "src": "synth-tick-3400",
    "gain": -19,
-   "note": "s16 catch"
+   "note": "s16 catch",
+   "bed": true
   },
   {
-   "t": 55.236,
+   "t": 55.569,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 55.437,
+   "t": 55.77,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 55.636,
+   "t": 55.969,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 55.837,
+   "t": 56.17,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 56.036,
+   "t": 56.369,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 56.237,
+   "t": 56.57,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 56.436,
+   "t": 56.769,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 56.637,
+   "t": 56.97,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 56.836,
+   "t": 57.169,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 57.037,
+   "t": 57.37,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 57.236,
+   "t": 57.569,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 57.437,
+   "t": 57.77,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 57.636,
+   "t": 57.969,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 57.837,
+   "t": 58.17,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 58.036,
+   "t": 58.369,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 58.237,
+   "t": 58.57,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 58.436,
+   "t": 58.769,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 58.637,
+   "t": 58.97,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 58.836,
+   "t": 59.169,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 59.037,
+   "t": 59.37,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 59.236,
+   "t": 59.569,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 59.437,
+   "t": 59.77,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 59.636,
+   "t": 59.969,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 59.837,
+   "t": 60.17,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 60.036,
+   "t": 60.369,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 60.237,
+   "t": 60.57,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 60.436,
+   "t": 60.769,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 60.637,
+   "t": 60.97,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   },
   {
-   "t": 60.836,
+   "t": 61.169,
    "src": "synth-tick-3400",
    "gain": -14,
-   "note": "s17 catch"
+   "note": "s17 catch",
+   "bed": true
   }
  ],
  "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"

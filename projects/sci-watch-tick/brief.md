@@ -70,10 +70,25 @@ counter-intuitive fact.
 
 ## Direction, line by line
 <!--direction-->
+| # | Tone | Role | Line | Stress | Direction | Speed | Pause before / after (s) | Length (s) | wpm | Heard right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | hook | hook | This watch hand stops five times a second. Those stops help the watch keep time. | stops, keep time | Quick and bright, then land on "stops" as if it were bad news. Small smile on the second sentence. | 0.994 | 0.0 / 0.14 | 5.28 | 170 | yes |
+| 2 | explain | mechanism | There is no battery. You wind a long spring, and it tries to unwind. | no battery, unwind | Plain on the first sentence. Turn the knob with your voice on "wind", then let "unwind" spring open. | 0.82 | 0.0 / 0.17 | 5.08 | 165 | yes |
+| 3 | explain | mechanism | The spring turns gear after gear, so fast it would run down in moments. | gear after gear, in moments | Let it roll along, one gear at a time, speeding up, then drop low on "moments" like a warning. | 0.837 | 0.0 / 0.17 | 5.2 | 162 | yes |
+| 4 | explain | mechanism | So a tiny fork catches a tooth, and every gear stops. | tiny fork, stops | Small voice on "tiny fork", then a firm full stop on "stops". | 0.857 | 0.0 / 0.17 | 4.09 | 161 | yes |
+| 5 | explain | mechanism | Then a swinging wheel bumps the fork and frees the gears. | swinging wheel, frees | Swing into it, a light tap on "bumps", and let go on "frees". | 0.82 | 0.0 / 0.17 | 3.98 | 166 | yes |
+| 6 | explain | mechanism | That tooth kicks the fork, and the kick keeps the wheel swinging. | kicks, keeps the wheel swinging | Pleased, like showing a clever trade: a light kick, then let "swinging" sway. | 0.82 | 0.0 / 0.17 | 4.36 | 165 | yes |
+| 7 | explain | mechanism | The fork catches the gear again, and you hear a tick. | catches, tick | Snap on "catches", then crisp and clean on "tick". | 0.78 | 0.0 / 0.17 | 3.98 | 166 | yes |
+| 8 | explain | rest | Each swing lets the gears move one small step. | one small step | Slower and lower, almost tiptoeing on "one small step". | 0.82 | 0.0 / 0.17 | 3.27 | 165 | yes |
+| 9 | explain | mechanism | A hair-thin spring pulls the wheel back, so the swings keep a steady beat. | hair-thin, steady beat | Soft and careful on "hair-thin", then even and steady, like the swing itself. | 0.82 | 0.0 / 0.17 | 5.08 | 165 | yes |
+| 10 | explain | evidence | Three hundred ticks move the orange hand around in one minute. | three hundred ticks, one minute | Count it out with pride, and settle on "one minute". | 0.85 | 0.0 / 0.5 | 4.12 | 160 | yes |
+| 11 | explain | limit | Even a good watch can gain or lose several seconds a day. | gain or lose | Honest and easy, a small shrug. | 0.81 | 0.0 / 0.17 | 4.26 | 169 | yes |
+| 12 | payoff | payoff | So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping. | sets the beat, keep stopping | A beat before it. Slow and sure, and drop on "keep stopping" like the end of a story. | 0.82 | 0.25 / 0.22 | 8.01 | 142 | yes |
 <!--/direction-->
 
 ## Render times
 <!--times-->
+
 <!--/times-->
 
 ## Checks

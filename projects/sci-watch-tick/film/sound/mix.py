@@ -61,7 +61,7 @@ def whirr(dur, f0, f1, seed=3):
     return np.stack([x, x], 1) / np.abs(x).max() * .6
 
 
-ticks = lambda times, at0, g, f=3400, seed=0, what="tick": [m.sfx(at0 + x, (f"synth-tick-{f}", tick(seed + i % 3, f)), g, hi=None, what=what)
+ticks = lambda times, at0, g, f=3400, seed=0, what="tick": [m.sfx(at0 + x, (f"synth-tick-{f}", tick(seed + i % 3, f)), g, hi=None, what=what, bed=True)   # the watch's own running sound: a bed, not one-shot effects
                                                             for i, x in enumerate(times) if at0 + x < m.dur]
 air = lambda at, d, s, g, lo=160, hi=1400, what="": m.sfx(at, (f"synth-air-{s}", noise(d, s, lo, hi, d * .3, d * .6)), g, hi=None, bed=True, what=what)
 
@@ -81,7 +81,7 @@ tt = np.linspace(.15, 1.95, 2000)
 kk = np.array([.30 + .58 * (3 * u * u - 2 * u ** 3) for u in np.clip((tt - .15) / 1.8, 0, 1)])
 cl = [float(np.interp(.30 + q, kk, tt)) for q in teeth]
 for i, x in enumerate(cl[::2]):
-    m.sfx(c["s04"] + x, (f"synth-click-{i % 3}", tick(20 + i % 3, 2600, .03, .4)), -21, hi=6000, what="ratchet click")
+    m.sfx(c["s04"] + x, (f"synth-click-{i % 3}", tick(20 + i % 3, 2600, .03, .4)), -21, hi=6000, what="ratchet click", bed=True)
 m.sfx(w("unwind") - .1, ("synth-strain", whirr(.8, 60, 75, 5)), -24, hi=900, bed=True, what="the spring strains")
 # the push along the train
 for i, (word, nth) in enumerate((("spring", 2), ("turns", 1), ("gear", 1), ("after", 1), ("gear", 2))):
@@ -123,5 +123,5 @@ m.sfx(c["s15"] + .3, ("synth-day", whirr(3.3, 140, 300, 9)), -23, hi=2500, bed=T
 m.sfx(c["s15"] + 3.65, ("synth-land", tock(36, 880, .6)), -17, hi=None, what="hands land, five seconds apart")
 # the push again, the beat
 for i, k_ in enumerate(range(5)):
-    m.sfx(c["s16"] + w("spring", 3) - c["s16"] + .05 + .22 * i, (f"synth-note-{i}", note(392 * 2 ** (i * 2 / 12))), -18, hi=2600, what="push runs along")
+    m.sfx(c["s16"] + w("spring", 3) - c["s16"] + .05 + .22 * i, (f"synth-note-{i}", note(392 * 2 ** (i * 2 / 12))), -18, hi=2600, bed=True, what="push runs along (a quick run, heard as one sweep)")
 m.render()

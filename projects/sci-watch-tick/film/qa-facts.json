@@ -15,9 +15,9 @@
   36.533,
   39.433,
   41.8,
-  46.067,
-  50.767,
-  55.167
+  46.4,
+  51.1,
+  55.5
  ],
  "captions": [
   {
@@ -257,67 +257,67 @@
   },
   {
    "in": 45.805,
-   "out": 46.13,
+   "out": 46.27,
    "text": "minute"
   },
   {
-   "in": 46.13,
-   "out": 46.91,
+   "in": 46.46,
+   "out": 47.24,
    "text": "Even a good"
   },
   {
-   "in": 46.91,
-   "out": 48.01,
+   "in": 47.24,
+   "out": 48.34,
    "text": "watch can gain"
   },
   {
-   "in": 48.01,
-   "out": 49.43,
+   "in": 48.34,
+   "out": 49.76,
    "text": "or lose several"
   },
   {
-   "in": 49.43,
-   "out": 50.705,
+   "in": 49.76,
+   "out": 51.035,
    "text": "seconds a day"
   },
   {
-   "in": 50.815,
-   "out": 51.715,
+   "in": 51.145,
+   "out": 52.045,
    "text": "So the spring"
   },
   {
-   "in": 51.715,
-   "out": 52.255,
+   "in": 52.045,
+   "out": 52.585,
    "text": "pushes"
   },
   {
-   "in": 52.255,
-   "out": 53.555,
+   "in": 52.585,
+   "out": 53.885,
    "text": "and the wheel"
   },
   {
-   "in": 53.555,
-   "out": 55.045,
+   "in": 53.885,
+   "out": 55.375,
    "text": "sets the beat"
   },
   {
-   "in": 55.215,
-   "out": 56.055,
+   "in": 55.545,
+   "out": 56.385,
    "text": "A watch keeps"
   },
   {
-   "in": 56.055,
-   "out": 57.015,
+   "in": 56.385,
+   "out": 57.345,
    "text": "time because"
   },
   {
-   "in": 57.015,
-   "out": 58.235,
+   "in": 57.345,
+   "out": 58.565,
    "text": "its gears keep"
   },
   {
-   "in": 58.235,
-   "out": 59.13,
+   "in": 58.565,
+   "out": 59.46,
    "text": "stopping"
   }
  ],
@@ -325,10 +325,21 @@
   {
    "text": "300 TICKS",
    "in": 42.8,
-   "next": 46.067,
+   "next": 46.4,
    "key": true
   }
  ],
- "labels": [],
+ "labels": [
+  {
+   "text": "+5 SECONDS",
+   "in": 50.1,
+   "next": 51.1
+  },
+  {
+   "text": "TICK!",
+   "in": 32.663,
+   "next": 33.263
+  }
+ ],
  "keyed": []
 }

@@ -462,7 +462,8 @@ def s17(S):
     light((0, -2, 2), 40, .9)
     a = Vector((0, -7.0, 1.8)); b = Vector((1.5, 1.0, 1.5))
     m = lambda t: B.smooth(t, .2, S.dur - 1.3)
-    cam(S, lambda t: (orbit(a.lerp(b, m(t)), 20 + 100 * m(t), 2 + 4 * m(t), 32 + 26 * m(t)), a.lerp(b, m(t))), 60, 4.0,
+    d = lambda t: t / S.dur   # a slow, even drift under the pull-back, so the last second is never a frozen frame
+    cam(S, lambda t: (orbit(a.lerp(b, m(t)), 20 + 100 * m(t) + 6 * d(t), 2 + 4 * m(t) + 8 * d(t), 32 + 26 * m(t)), a.lerp(b, m(t))), 60, 4.0,
         focus=lambda t: a.lerp(b, m(t)))
 
 
