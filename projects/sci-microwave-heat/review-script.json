@@ -1,0 +1,22 @@
+[
+  {"line": "11", "rule": "chain", "severity": "major",
+   "fix": "L4: 'Each push tugs the ends' never says the push pulls the plus end and the minus end opposite ways, which is why the bit turns (pulling both ends the same way would just slide it). Say the two ends get pulled opposite ways, so the bit turns one way, then back (F14); keep it under 14 words."},
+  {"line": "10", "rule": "picture-first", "severity": "minor",
+   "fix": "'tiny bits' already named the electrons in line 3; lines 10-12 reuse 'bits' for water. Keep 'bits' for water only ('water bits', matching the balls on screen) and name electrons without 'bits' in line 3."},
+  {"line": "9", "rule": "picture-first", "severity": "minor",
+   "fix": "The waves 'push' before the thing pushed is named (water bits come in line 10). Make sure the water balls are already on screen from the soup dive at line 8, or say what is pushed in line 9."},
+  {"line": "7", "rule": "chain", "severity": "minor",
+   "fix": "L2's result, 'so they stay inside', is only implied by 'bounce back'. Add the consequence in a short sentence, or let line 8 carry it (the waves stay in the box and end up in the soup)."},
+  {"line": "12", "rule": "chain", "severity": "minor",
+   "fix": "'All that shaking' refers to a 'shaking' the body never names; line 11 says 'twist' and line 12 says 'bump'. Tie the words: call the twisting and bumping 'shaking/jiggling' once in line 11 or 12 so it lands on the hook's word."},
+  {"line": "15", "rule": "order", "severity": "minor",
+   "fix": "'So...' comes straight after the limit lines (13-14), so it reads as a conclusion of 'the middle warms later'. Give the payoff a turn back to the main idea (a beat or a word that marks the return), or check that the cut makes the return clear."},
+  {"line": "4", "rule": "picture-first", "severity": "minor",
+   "fix": "'little pockets' is a new part with no setup. Have the pockets visibly lit in the copper-block shot on the word, or name them in line 2 with the tube."},
+  {"line": "2", "rule": "simplification", "severity": "minor",
+   "fix": "'strong' magnet is not in research.json (F03/F04 say only 'a magnet's field'). Drop 'strong' or source it."},
+  {"line": "1", "rule": "ear", "severity": "minor",
+   "fix": "'the water inside' is ambiguous: inside the microwave or inside the soup. Say the water is in the soup (the first draft had 'the water in it')."},
+  {"line": "7", "rule": "ear", "severity": "minor",
+   "fix": "Card 'HOLE ~1 MM · WAVE ~12 CM': '~' and 'MM' are hard at a 3rd-grade level and in one second sound-off. Use words like 'HOLE: ABOUT 1 MM / WAVE: ABOUT 12 CM' or show the size difference in the picture."}
+]

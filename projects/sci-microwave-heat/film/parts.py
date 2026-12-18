@@ -113,7 +113,7 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
         nt.links.new(geo.outputs["Position"], sep.inputs[0])
         gone = math_(nt, "LESS_THAN", sep.outputs[State.axis], use_value(nt, State.cut))
         e = N(nt, "Emission")
-        c = [min(1, x * 1.25 + .035) for x in color]
+        c = [min(1, x * .9 + .01) for x in color]                       # the cut face keeps the part's own colour
         e.inputs["Color"].default_value = (*c, 1)
         iy = N(nt, "SeparateXYZ")
         nt.links.new(geo.outputs["Incoming"], iy.inputs[0])
@@ -128,7 +128,7 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
             nt.links.new(ad.outputs[0], q.inputs["Vector"])
         grain = math_(nt, "ADD", math_(nt, "MULTIPLY", fine.outputs[0], .22), math_(nt, "ADD", math_(nt, "MULTIPLY", wide.outputs[0], .34), .38))
         lamp = math_(nt, "EXPONENT", math_(nt, "MULTIPLY", math_(nt, "ABSOLUTE", math_(nt, "ADD", pz.outputs["Z"], -.10)), -.02))     # nearly even over the cut face
-        nt.links.new(math_(nt, "MULTIPLY", grain, math_(nt, "ADD", math_(nt, "MULTIPLY", lamp, .62), .50)), e.inputs["Strength"])
+        nt.links.new(math_(nt, "MULTIPLY", grain, math_(nt, "ADD", math_(nt, "MULTIPLY", lamp, .30), .30)), e.inputs["Strength"])
         back, hole, tr = N(nt, "MixShader"), N(nt, "MixShader"), N(nt, "BsdfTransparent")
         nt.links.new(geo.outputs["Backfacing"], back.inputs[0])
         nt.links.new(src, back.inputs[1])
@@ -692,3 +692,83 @@ def shot(name, samples=24):
         B.SHOTS[name] = (run, "cycles", samples)
         return fn
     return deco
+
+
+# ---------- inside the tube ----------
+NV = 10                      # vanes in the copper block; 5 spokes of electrons (half the vanes)
+
+
+def vane_ring(name, R0, R1, r_in, depth, mat, n=NV, t_root=.30, t_tip=.13):
+    """The copper block seen end-on: an outer ring and n vanes pointing at the centre. Axis along y, from y = -depth/2 to +depth/2.
+    Built as one closed outline extruded along y, so a cut plane shows one clean copper face."""
+    pts = []
+    m = 18                                                           # points along each outer arc between vanes
+    for i in range(n):
+        a0 = 2 * pi * i / n
+        hw_root = t_root / 2 / R0
+        hw_tip = t_tip / 2 / r_in
+        # vane: up one side to the tip, across, down the other side
+        pts += [(R0 * cos(a0 - hw_root), R0 * sin(a0 - hw_root)), (r_in * cos(a0 - hw_tip), r_in * sin(a0 - hw_tip)),
+                (r_in * cos(a0 + hw_tip), r_in * sin(a0 + hw_tip)), (R0 * cos(a0 + hw_root), R0 * sin(a0 + hw_root))]
+        a1 = 2 * pi * (i + 1) / n
+        for k in range(1, m):                                         # the pocket's round back wall
+            a = a0 + hw_root + (a1 - hw_root - a0 - hw_root) * k / m
+            pts.append((R0 * cos(a), R0 * sin(a)))
+    outer = [(R1 * cos(2 * pi * j / len(pts) + .0001), R1 * sin(2 * pi * j / len(pts) + .0001)) for j in range(len(pts))]
+    outer = [(R1 * cos(math.atan2(y, x)), R1 * sin(math.atan2(y, x))) for x, y in pts]   # same angles, so quads stay tidy
+    L = len(pts)
+    vs = []
+    for y in (-depth / 2, depth / 2):
+        vs += [(x, y, z) for x, z in pts] + [(x, y, z) for x, z in outer]
+    fs = []
+    for j in range(L):
+        k = (j + 1) % L
+        fs.append((j, k, L + k, L + j)[::-1])                                       # front face (y-), inner outline to outer
+        fs.append((2 * L + j, 2 * L + k, 3 * L + k, 3 * L + j))                     # back face
+        fs.append((j, k, 2 * L + k, 2 * L + j))                                     # inner walls (vanes, pockets)
+        fs.append((L + j, L + k, 3 * L + k, 3 * L + j)[::-1])                       # outside of the block
+    ob = B.mesh(name, vs, fs, mat, False)
+    ob.modifiers.new("WN", "WEIGHTED_NORMAL")
+    return ob
+
+
+class Core:
+    """The tube opened up, axis along y: copper block with vanes, the centre rod, iron end pieces, and the electron spokes.
+    spin(t) -> angle of the spokes in radians. glow(t) -> 0..1 electrons on."""
+
+    def __init__(self, S, spin, on=lambda t: 1.0, depth=2.2, n_e=650, seed=4):
+        self.root = B.empty("Core")
+        cu = M("CopperM", COPPER, .30, metal=1.0, bump=(80, .04))
+        self.block = vane_ring("Block", 1.55, 2.25, .62, depth, cu)
+        straps = M("StrapM", (1.0, .55, .30), .25, metal=1.0)
+        for s, r in ((-1, .95), (1, 1.18)):
+            torus(f"Strap{s}", r, .045, straps, (0, s * (depth / 2 + .05), 0), (pi / 2, 0, 0), 96, 10)
+        fe = M("PoleM", (.30, .31, .34), .35, metal=.9)
+        for s in (-1, 1):
+            p = lathe(f"Pole{s}", [(0, 0), (2.25, 0), (2.25, .3), (.9, 1.2), (.45, 1.25), (0, 1.25)], fe, 64)
+            p.rotation_euler = (s * pi / 2, 0, 0)
+            p.location = (0, s * (depth / 2 + .25), 0)
+        rod = M("RodM", (.86, .86, .90), .25, metal=1.0)
+        disc("Rod", .17, -depth / 2 - 1.3, depth / 2 + 1.3, rod, n=24, b=.03).rotation_euler = (pi / 2, 0, 0)
+        # electrons: five curved spokes from the rod to the vane tips, as one mesh of little balls
+        r = random.Random(seed)
+        bm_ = bmesh.new()
+        for i in range(n_e):
+            k = i % (NV // 2)
+            u = r.random() ** .8
+            rad = .22 + u * (.60 - .22) + r.gauss(0, .015)
+            a = 2 * pi * k / (NV // 2) + 1.25 * u + r.gauss(0, .025 + .045 * u)   # trailing curve, wider at the tips
+            y = r.uniform(-depth / 2 + .08, depth / 2 - .08)
+            m_ = Matrix.Translation((rad * cos(a), y, rad * sin(a)))
+            bmesh.ops.create_icosphere(bm_, subdivisions=1, radius=.016 + .010 * r.random(), matrix=m_)
+        me = bpy.data.meshes.new("Electrons")
+        bm_.to_mesh(me)
+        bm_.free()
+        self.el = B.link(bpy.data.objects.new("Electrons", me))
+        em = glow("ElecM", GOLD, 5.0, clip=False)
+        self.el.data.materials.append(em)
+        self.el.visible_shadow = False
+        B.track(self.el, "rotation_euler", lambda t: (0, -spin(t), 0), S)
+        B.track(self.el, "scale", lambda t: (max(.001, on(t)),) * 3, S)
+        L = B.point("ElecLight", (0, -depth / 2 + .2, 0), 0, .4, (1.0, .70, .20))
+        B.track(L.data, "energy", lambda t: 2.5 * on(t), S)

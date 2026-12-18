@@ -40,4 +40,13 @@ def d(S):
     cam(S, lambda t: (orbit((0, 0, 10), 30, 30, 20), (0, 0, 10)), 50)
 
 
+@shot("core", 48)
+def e(S):
+    State.cut, sock = shared_value("Cut", -.02)
+    B.world((.95, .55, .40), .6, (1.0, .75, .55))
+    Core(S, lambda t: 2.0 * t)
+    lights((0, 0, 0), 9, key=.7, fill=1.2)
+    cam(S, lambda t: (orbit((0, 0, 0), 7.5, 16, 14), (0, 0, 0)), 50, 5.6)
+
+
 B.main(os.path.dirname(os.path.abspath(__file__)))

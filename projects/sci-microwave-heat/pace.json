@@ -1,38 +1,39 @@
 {
  "target_s": 60,
  "structure": "unexpected-fact-cause-implication",
- "pauseScale": 0.8,
+ "pauseScale": 0.7,
  "lines": [
   {
    "id": "1",
    "role": "hook",
    "tone": "hook",
-   "text": "Your microwave has no hot burner inside. It heats your soup by shaking the water in it.",
-   "caption": "Your microwave has no hot burner inside. It heats your soup by shaking the water in it.",
+   "text": "Your microwave has no burner. It heats your soup by shaking its water.",
+   "caption": "Your microwave has no burner. It heats your soup by shaking its water.",
    "stress": [
-    "no hot burner",
+    "no burner",
     "shaking"
    ],
-   "direction": "Friendly and a little sly. Plain on the first sentence, a tiny stop after \"inside\", then lean on \"shaking\" like a surprise.",
+   "direction": "Friendly and a little sly. Plain on \"no burner\", a tiny stop, then lean on \"shaking\" like a surprise.",
    "ideas": 1,
    "claims": [
     "F21",
     "F13",
     "F01"
    ],
-   "card": "NO BURNER. JUST SHAKING WATER."
+   "card": "NO BURNER. JUST SHAKING WATER.",
+   "wpm": 158
   },
   {
    "id": "2",
    "role": "parts",
    "tone": "explain",
-   "text": "Hidden inside is a tube with a strong magnet.",
-   "caption": "Hidden inside is a tube with a strong magnet.",
+   "text": "Inside is a tube with a magnet.",
+   "caption": "Inside is a tube with a magnet.",
    "stress": [
     "tube",
     "magnet"
    ],
-   "direction": "Like opening a secret door: hush a little on \"Hidden\", then set \"tube\" and \"magnet\" down clearly.",
+   "direction": "Like opening a secret door: hush a little on \"Inside\", then set \"tube\" and \"magnet\" down clearly.",
    "ideas": 1,
    "claims": [
     "F01",
@@ -43,8 +44,8 @@
    "id": "3",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The magnet swings tiny electrons around in circles.",
-   "caption": "The magnet swings tiny electrons around in circles.",
+   "text": "The magnet swings tiny bits of electricity, called electrons, in circles.",
+   "caption": "The magnet swings tiny bits of electricity, called electrons, in circles.",
    "stress": [
     "electrons",
     "circles"
@@ -61,13 +62,13 @@
    "id": "4",
    "role": "mechanism",
    "tone": "explain",
-   "text": "As they whirl past little pockets, they make waves you can't see.",
-   "caption": "As they whirl past little pockets, they make waves you can't see.",
+   "text": "The electrons whirl past gaps in the metal, making waves you can't see.",
+   "caption": "The electrons whirl past gaps in the metal, making waves you can't see.",
    "stress": [
-    "pockets",
+    "gaps",
     "can't see"
    ],
-   "direction": "Curious and careful; a small hush on \"can't see\", as if you wish you could.",
+   "direction": "Curious and careful; point at \"gaps\", then a small hush on \"can't see\", as if you wish you could.",
    "ideas": 1,
    "claims": [
     "F03",
@@ -81,17 +82,18 @@
    "id": "5",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The waves bounce around inside the metal box.",
-   "caption": "The waves bounce around inside the metal box.",
+   "text": "The waves bounce off the microwave's metal walls.",
+   "caption": "The waves bounce off the microwave's metal walls.",
    "stress": [
     "bounce",
-    "metal box"
+    "metal walls"
    ],
-   "direction": "Bouncy on \"bounce\", then firm and solid on \"metal box\".",
+   "direction": "Bouncy on \"bounce\", then firm and solid on \"metal walls\".",
    "ideas": 1,
    "claims": [
     "F27",
-    "F12"
+    "F12",
+    "F04"
    ],
    "link": "L2"
   },
@@ -116,21 +118,21 @@
    "id": "7",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The waves are too big to fit, so they bounce back.",
-   "caption": "The waves are too big to fit, so they bounce back.",
+   "text": "The waves are too big for the holes, so they stay inside.",
+   "caption": "The waves are too big for the holes, so they stay inside.",
    "stress": [
     "too big",
-    "bounce back"
+    "stay inside"
    ],
-   "direction": "Matter of fact, a little pleased; land \"bounce back\" like a ball off a wall.",
+   "direction": "Matter of fact, a little pleased; close the door with your voice on \"stay inside\".",
    "ideas": 1,
    "claims": [
     "F25",
     "F28",
-    "F07"
+    "F27"
    ],
    "link": "L2",
-   "card": "HOLE 1 MM. WAVE 12 CM."
+   "card": "TINY HOLES, BIG WAVES"
   },
   {
    "id": "8",
@@ -151,27 +153,28 @@
    "id": "9",
    "role": "mechanism",
    "tone": "explain",
-   "text": "There, the waves flip back and forth, billions of times every second.",
-   "caption": "There, the waves flip back and forth, billions of times every second.",
+   "text": "The waves push one way, then the other, billions of times a second.",
+   "caption": "The waves push one way, then the other, billions of times a second.",
    "stress": [
-    "flip",
+    "one way",
+    "the other",
     "billions"
    ],
-   "direction": "Brisk on \"flip back and forth\", then open wide and amazed on \"billions\".",
+   "direction": "Rock with the push on \"one way\" and \"the other\", then open wide and amazed on \"billions\".",
    "ideas": 1,
    "claims": [
     "F05",
     "F45"
    ],
    "link": "L3",
-   "card": "2.45 BILLION FLIPS A SECOND"
+   "card": "2.45 BILLION TIMES A SECOND"
   },
   {
    "id": "10",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Each bit of water has a plus end and a minus end.",
-   "caption": "Each bit of water has a plus end and a minus end.",
+   "text": "Each water bit has a plus end and a minus end.",
+   "caption": "Each water bit has a plus end and a minus end.",
    "stress": [
     "plus end",
     "minus end"
@@ -188,13 +191,13 @@
    "id": "11",
    "role": "mechanism",
    "tone": "explain",
-   "text": "So every flip twists the water bits one way, then back.",
-   "caption": "So every flip twists the water bits one way, then back.",
+   "text": "The push tugs the ends opposite ways, so the bits twist back and forth.",
+   "caption": "The push tugs the ends opposite ways, so the bits twist back and forth.",
    "stress": [
-    "twists",
-    "then back"
+    "opposite ways",
+    "twist"
    ],
-   "direction": "Rock with it: a lean on \"one way\", a short stop, then \"then back\".",
+   "direction": "Pull the words apart on \"opposite ways\", then rock them on \"back and forth\".",
    "ideas": 1,
    "claims": [
     "F14",
@@ -206,8 +209,8 @@
    "id": "12",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The bits bump their neighbors. All that jiggling is heat!",
-   "caption": "The bits bump their neighbors. All that jiggling is heat!",
+   "text": "The twisting bits bump their neighbors. All that shaking is heat!",
+   "caption": "The twisting bits bump their neighbors. All that shaking is heat!",
    "stress": [
     "bump",
     "heat"
@@ -241,13 +244,13 @@
    "id": "14",
    "role": "limit",
    "tone": "explain",
-   "text": "So the middle warms as heat spreads inward.",
-   "caption": "So the middle warms as heat spreads inward.",
+   "text": "The middle warms later, as heat spreads toward it.",
+   "caption": "The middle warms later, as heat spreads toward it.",
    "stress": [
-    "middle",
-    "spreads inward"
+    "later",
+    "spreads"
    ],
-   "direction": "Warm and unhurried, letting \"spreads inward\" drift in like the heat.",
+   "direction": "Warm and unhurried, letting \"spreads toward it\" drift in like the heat.",
    "ideas": 1,
    "claims": [
     "F21"
@@ -279,6 +282,7 @@
  ],
  "heardNumbers": {
   "2": "two",
-  "1": "one"
+  "1": "one",
+  "neighbours": "neighbors"
  }
 }

@@ -1,0 +1,288 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "Your microwave has no burner. It heats your soup by shaking its water.",
+   "stress": [
+    "no burner",
+    "shaking"
+   ],
+   "direction": "Friendly and a little sly. Plain on \"no burner\", a tiny stop, then lean on \"shaking\" like a surprise.",
+   "speed": 0.888,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.17,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 0.0,
+   "heard": "Your microwave has no burner, it heats your soup by shaking its water.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Inside is a tube with a magnet.",
+   "stress": [
+    "tube",
+    "magnet"
+   ],
+   "direction": "Like opening a secret door: hush a little on \"Inside\", then set \"tube\" and \"magnet\" down clearly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 166,
+   "seconds": 2.54,
+   "start": 4.895,
+   "heard": "Inside is a tube with a magnet.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The magnet swings tiny bits of electricity, called electrons, in circles.",
+   "stress": [
+    "electrons",
+    "circles"
+   ],
+   "direction": "Light and quick, as if tracing a circle in the air; round off \"circles\".",
+   "speed": 1.2,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 159,
+   "seconds": 4.16,
+   "start": 7.64,
+   "heard": "The magnet swings tiny bits of electricity, called electrons in circles.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The electrons whirl past gaps in the metal, making waves you can't see.",
+   "stress": [
+    "gaps",
+    "can't see"
+   ],
+   "direction": "Curious and careful; point at \"gaps\", then a small hush on \"can't see\", as if you wish you could.",
+   "speed": 0.867,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 165,
+   "seconds": 4.74,
+   "start": 12.005,
+   "heard": "The electrons whirl past gaps in the metal, making waves you can't see.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The waves bounce off the microwave's metal walls.",
+   "stress": [
+    "bounce",
+    "metal walls"
+   ],
+   "direction": "Bouncy on \"bounce\", then firm and solid on \"metal walls\".",
+   "speed": 1.0,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 158,
+   "seconds": 3.03,
+   "start": 16.95,
+   "heard": "The waves bounce off the microwave's metal walls.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The door has a metal sheet with tiny holes.",
+   "stress": [
+    "tiny holes"
+   ],
+   "direction": "Pointing something out: slow a touch and shrink your voice on \"tiny holes\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 166,
+   "seconds": 3.26,
+   "start": 20.19,
+   "heard": "The door has a metal sheet with tiny holes.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The waves are too big for the holes, so they stay inside.",
+   "stress": [
+    "too big",
+    "stay inside"
+   ],
+   "direction": "Matter of fact, a little pleased; close the door with your voice on \"stay inside\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 165,
+   "seconds": 4.36,
+   "start": 23.66,
+   "heard": "The waves are too big for the holes, so they stay inside.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "rest",
+   "text": "Then the waves reach the soup.",
+   "stress": [
+    "soup"
+   ],
+   "direction": "A turn in the story: slower, a breath before \"soup\", as the camera dives in.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 168,
+   "seconds": 2.14,
+   "start": 28.225,
+   "heard": "Then the waves reach the soup.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The waves push one way, then the other, billions of times a second.",
+   "stress": [
+    "one way",
+    "the other",
+    "billions"
+   ],
+   "direction": "Rock with the push on \"one way\" and \"the other\", then open wide and amazed on \"billions\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 165,
+   "seconds": 4.72,
+   "start": 30.575,
+   "heard": "The waves push one way, then the other, billions of times a second.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Each water bit has a plus end and a minus end.",
+   "stress": [
+    "plus end",
+    "minus end"
+   ],
+   "direction": "Clear and even, like naming two sides of a magnet; tap \"plus\" and \"minus\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 165,
+   "seconds": 3.99,
+   "start": 35.505,
+   "heard": "Each water bit has a plus end and a minus end.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The push tugs the ends opposite ways, so the bits twist back and forth.",
+   "stress": [
+    "opposite ways",
+    "twist"
+   ],
+   "direction": "Pull the words apart on \"opposite ways\", then rock them on \"back and forth\".",
+   "speed": 0.828,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 164,
+   "seconds": 5.12,
+   "start": 39.705,
+   "heard": "The push tugs the ends opposite ways, so the bits twist back and forth.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The twisting bits bump their neighbors. All that shaking is heat!",
+   "stress": [
+    "bump",
+    "heat"
+   ],
+   "direction": "Busy and bumpy on the first sentence, then a happy little reveal on \"heat\".",
+   "speed": 0.858,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 168,
+   "seconds": 3.94,
+   "start": 45.03,
+   "heard": "The twisting bits bump their neighbours. All that shaking is heat.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "limit",
+   "text": "The waves only reach about one inch into the soup.",
+   "stress": [
+    "one inch"
+   ],
+   "direction": "Calmer, a small \"but\" feeling; measure out \"one inch\" slowly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 165,
+   "seconds": 3.63,
+   "start": 49.175,
+   "heard": "The waves only reach about one inch into the soup.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "explain",
+   "role": "limit",
+   "text": "The middle warms later, as heat spreads toward it.",
+   "stress": [
+    "later",
+    "spreads"
+   ],
+   "direction": "Warm and unhurried, letting \"spreads toward it\" drift in like the heat.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.21,
+   "wpm": 164,
+   "seconds": 3.29,
+   "start": 53.015,
+   "heard": "The middle warms later as heat spreads toward it.",
+   "wordsOk": true
+  },
+  {
+   "id": "15",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So a microwave heats food by shaking its water.",
+   "stress": [
+    "shaking its water"
+   ],
+   "direction": "A beat before it. Slow and certain, the whole film in one line; drop the pitch on \"water\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.32,
+   "pauseAfterS": 0.28,
+   "wpm": 139,
+   "seconds": 3.88,
+   "start": 56.83,
+   "heard": "So a microwave heats food by shaking its water.",
+   "wordsOk": true
+  }
+ ]
+}
