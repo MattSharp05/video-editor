@@ -291,10 +291,10 @@ class Module:
         car.parent = P
         cm = B.mat("CoilM", COPPER, .28, metal=1.0)
         b = B.bsdf(cm)
-        b.inputs["Emission Color"].default_value = (1.0, .72, .25, 1)
+        b.inputs["Emission Color"].default_value = (1.0, .42, .08, 1)
         self.coil_glow = b.inputs["Emission Strength"]
         if glow_coil:
-            B.track(self.coil_glow, "default_value", lambda t: 1.6 * glow_coil(t), self.S)
+            B.track(self.coil_glow, "default_value", lambda t: .9 * glow_coil(t), self.S)
         turns, layers = 22, 3
         for L_ in range(layers):
             r = 4.88 + L_ * .19

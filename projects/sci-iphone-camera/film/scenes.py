@@ -269,9 +269,8 @@ def s09(S):
 
 def field_lines(S, mod, fn):
     """Pink magnetic push: glowing arcs from each magnet into the coil, brightening with fn(t)."""
-    m = B.emission("FieldM", (1.0, .35, .7), 1.0)
-    e = next(n for n in m.node_tree.nodes if n.type == "EMISSION")
-    B.track(e.inputs["Strength"], "default_value", lambda t: 4 * fn(t), S)
+    m, v = beam_mat("FieldM", (1.0, .35, .7), 4)
+    B.track(v, "default_value", lambda t: 1.02 * fn(t), S)
     for ang in (0, pi / 2, pi):
         for z in (2.9, 3.9, 4.9):
             pts = []
@@ -296,7 +295,7 @@ def s10(S):
     # power: gold beads running along a trace on the flex and up a lead into the coil
     m, head = beam_mat("PowerM", (1.0, .78, .2), 9)
     path = [(4.0, -14, -1.1), (4.0, -7.4, -1.1), (5.6, -5.6, -.9), (5.6, -5.0, 1.2), (5.05, 0.6, 2.4)]
-    tube("Lead", dense(path, .2), .08, m, 8)
+    tube("Lead", dense(path, .2), .05, m, 8)
     B.track(head, "default_value", lambda t: 1.02 * B.smooth(t, pw - .5, pw + .15), S)
     light((0, 0, 4), 45)
     k = lambda t: B.smooth(t, 0, S.dur)
@@ -373,13 +372,13 @@ def fill_mat(mode):
     for k in ("Red", "Green", "Blue"):
         nt.links.new(bw.outputs[0], gray.inputs[k])
     m1, m2 = N(nt, "Mix", data_type="RGBA"), N(nt, "Mix", data_type="RGBA")
-    m1.inputs["A"].default_value = (1.0, .70, .16, 1)
+    m1.inputs["A"].default_value = (1.0, .50, .04, 1)
     nt.links.new(gray.outputs[0], m1.inputs["B"])
     nt.links.new(m1.outputs["Result"], m2.inputs["A"])
     nt.links.new(oi.outputs["Color"], m2.inputs["B"])
     e, o = N(nt, "Emission"), N(nt, "OutputMaterial")
     nt.links.new(m2.outputs["Result"], e.inputs["Color"])
-    e.inputs["Strength"].default_value = 3.5
+    e.inputs["Strength"].default_value = 1.6
     nt.links.new(e.outputs[0], o.inputs["Surface"])
     cv = N(nt, "Value")
     own = math_(nt, "SUBTRACT", 1.0, oi.outputs["Alpha"])          # an object colour with alpha 0 always shows its own colour
@@ -393,7 +392,7 @@ class Field:
     windows with microlens domes. Parent empty `root` sets the scale (pitch)."""
 
     def __init__(self, S, pitch=1.0, loc=(0, 0, 0), fill=lambda t: 1.0, gray=lambda t: 0.0, color=lambda t: 0.0,
-                 windows=None, span=None, k=lambda t: 3.5):
+                 windows=None, span=None, k=lambda t: 1.6, tiles=None):
         self.S = S
         g = grid()
         self.root = B.empty("Field", loc)
@@ -404,7 +403,7 @@ class Field:
         w = (nx + 2) * 1.0, (ny + 2) * 1.0
         fl = slab("Silicon", nx + 1.2, ny + 1.2, -1.2, 0, B.mat("SiM", (.30, .14, .78), .35, coat=.3, noise=(3, (.42, .22, .92), .4)), .3, .1)
         fl.parent = self.root
-        cup_m = B.mat("CupM", (.97, .97, 1.0), .25, coat=.6)
+        cup_m = B.mat("CupM", (.86, .86, .96), .3, coat=.5, emit=(1, 1, 1), emit_strength=.12)
         prof = [(.30, .06), (.36, .06), (.40, CUP_H), (.42, CUP_H + .04), (.34, CUP_H + .04), (.30, CUP_H - .02), (.27, .10), (.001, .10), (.001, .0), (.30, .0)]
         cup = revolve("Cup", [(.001, 0), (.36, 0), (.40, CUP_H), (.43, CUP_H + .035), (.35, CUP_H + .035), (.31, CUP_H - .02), (.25, .12), (.001, .12)], cup_m, False, 32)
         cup.parent = self.root
@@ -422,7 +421,11 @@ class Field:
         self.fills.parent = self.root
         self.fills.location = (0, 0, .12)
         B.track(self.fills, "scale", lambda t: (1, 1, max(.002, fill(t))), S)
-        self.cells = {}
+        self.cells, self.tiles = {}, {}
+        if tiles:
+            tile_src = slab("Tile", .97, .97, 0, .06, fm, .06, .02)
+            tile_src.hide_render = True
+            tile_src.location = (0, 0, -100)
         for j in range(span[2], span[3]):
             for i in range(span[0], span[1]):
                 x, y = cell_xy(i, j)
@@ -435,6 +438,13 @@ class Field:
                 rgb = g["rgb"][j][i]
                 f.color = (min(1, rgb[0] * 1.15), min(1, rgb[1] * 1.15), min(1, rgb[2] * 1.15), 1)
                 self.cells[(i, j)] = (c, f)
+                if tiles:
+                    tl = tile_src.copy(); tl.data = tile_src.data; B.link(tl); tl.parent = self.root; tl.hide_render = False
+                    tl.color = f.color
+                    d = .04 * ((i * 7 + j * 5) % 9)
+                    B.track(tl, "location", lambda t, x=x, y=y, d=d: (x, y, CUP_H + .08 + 3 * (1 - B.out(t - d, 0, 1, 2) if False else 0)), S, step=30)
+                    B.track(tl, "scale", lambda t, d=d: (max(.001, tiles(t - d)),) * 2 + (1,), S, step=2)
+                    self.tiles[(i, j)] = tl
         self.windows = {}
         if windows:
             self.add_windows(windows)
@@ -476,7 +486,7 @@ def s13(S):
     pitch = 9.8 * (u1 - u0) / g["nx"]
     cx = -4.9 + 9.8 * (u0 + u1) / 2
     cy = -3.7 + 7.4 * (1 - (v0 + v1) / 2)
-    F = Field(S, pitch, (cx, cy, -.012), fill=lambda t: 0.0, k=lambda t: 0)
+    F = Field(S, pitch, (cx, cy, -.012), fill=lambda t: .12)
     F.root.scale = (pitch, pitch, pitch * .5)
     B.track(F.root, "scale", lambda t: (pitch, pitch, pitch * (.05 + .95 * B.smooth(t, .8, 1.9))), S)
     light((0, 0, 0), 40)
@@ -494,7 +504,7 @@ def s14(S):
     cue = S.cue("each", default=2.6)
     rnd = random.Random(4)
     pm = glow("PhotonM", (1.0, .95, .55), 12, clip=False)
-    em = glow("ElecM", (1.0, .62, .08), 9, clip=False)
+    em = glow("ElecM", (1.0, .45, .03), 4, clip=False)
     near = [(i, j) for (i, j) in F.cells if 4 <= i < 16 and 6 <= j < 18]
     for n in range(130):
         i, j = rnd.choice(near)
@@ -550,7 +560,7 @@ def s16(S):
     """Numbers rise over the buckets (fuller bucket, bigger number); then the field becomes a gray picture."""
     studio((.42, .70, 1.0), (1.0, .78, .90))
     no = S.cue("no", default=2.8)
-    F = Field(S, 1.0, gray=lambda t: B.smooth(t, no - .5, no + .2))
+    F = Field(S, 1.0, gray=lambda t: B.smooth(t, no - .5, no + .2), tiles=lambda t: B.out(t, no + .2, no + .7, 2))
     nm = number_mat()
     for (i, j), (c, f) in F.cells.items():
         if 5 <= i < 15 and 8 <= j < 20:
@@ -653,7 +663,8 @@ def s20(S):
     gr, bl, nb = S.cue("green", default=1.6), S.cue("blue", default=2.5), S.cue("nearby", default=3.2)
     lift = lambda t: B.smooth(t, nb + .3, S.dur)
     F = Field(S, 1.0, gray=lambda t: 1.0, color=lambda t: B.smooth(t, nb + .2, nb + .9),
-              windows=lambda t, i, j, k: 6 * B.smooth(t, nb + .3 + .02 * ((i * 7 + j * 3) % 11), nb + 1.0 + .02 * ((i * 7 + j * 3) % 11)))
+              tiles=lambda t: B.out(t, nb + .8, nb + 1.3, 2),
+              windows=lambda t, i, j, k: 30 * B.smooth(t, nb + .3 + .02 * ((i * 7 + j * 3) % 11), nb + 1.0 + .02 * ((i * 7 + j * 3) % 11)))
     x, y = hero_xy()
     hm = F.cells[RED_AT][1]
     g = grid()
@@ -678,14 +689,13 @@ def s20(S):
 
 @shot("s21", 32)
 def s21(S):
-    """So the chip only measures light: high over the field the buckets glow gray (just light); the windows settle back on
-    and the picture fills with colour as the camera rises to show the upside-down duck."""
+    """So the chip only measures light: high over the field, every bucket glows its colour and the buckets make the
+    duck's picture, upside down, as the camera rises."""
     studio((.42, .70, 1.0), (1.0, .78, .90))
-    F = Field(S, 1.0, gray=lambda t: 1.0, color=lambda t: B.smooth(t, 1.4, 2.4),
-              windows=lambda t, i, j, k: 7 * (1 - B.smooth(t, .9 + .015 * ((i * 5 + j * 3) % 13), 1.8 + .015 * ((i * 5 + j * 3) % 13))))
+    F = Field(S, 1.0, gray=lambda t: 1.0, color=lambda t: 1.0, k=lambda t: 1.6, tiles=lambda t: 1.0)
     field_light(40)
     k = lambda t: B.smooth(t, 0, S.dur)
-    cam(S, lambda t: (Vector((-14 * 0 - 2, -20 - 10 * k(t), 18 + 16 * k(t))), Vector((0, 0, 0)), 40), 40, None)
+    cam(S, lambda t: (Vector((1.5, -14 + 6 * k(t), 22 + 14 * k(t))), Vector((.5, 0, 0)), 40, 90), 40, None)
 
 
 @shot("s22", 32)

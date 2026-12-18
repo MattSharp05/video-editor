@@ -1,0 +1,403 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  2.4,
+  4.4,
+  8.533,
+  11.0,
+  13.433,
+  16.7,
+  18.167,
+  20.167,
+  21.933,
+  24.667,
+  27.133,
+  28.567,
+  31.333,
+  35.133,
+  38.467,
+  42.067,
+  46.133,
+  49.0,
+  51.0,
+  55.5,
+  58.167
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 0.78,
+   "text": "Your iPhone"
+  },
+  {
+   "in": 0.78,
+   "out": 1.64,
+   "text": "takes color"
+  },
+  {
+   "in": 1.64,
+   "out": 2.41,
+   "text": "photos"
+  },
+  {
+   "in": 2.44,
+   "out": 3.0,
+   "text": "But its camera"
+  },
+  {
+   "in": 3.0,
+   "out": 4.0,
+   "text": "chip can't see"
+  },
+  {
+   "in": 4.0,
+   "out": 4.44,
+   "text": "color!"
+  },
+  {
+   "in": 4.44,
+   "out": 5.36,
+   "text": "Behind the clear"
+  },
+  {
+   "in": 5.36,
+   "out": 6.87,
+   "text": "cover are lenses"
+  },
+  {
+   "in": 7.14,
+   "out": 7.54,
+   "text": "a motor"
+  },
+  {
+   "in": 7.54,
+   "out": 8.58,
+   "text": "and a chip"
+  },
+  {
+   "in": 8.58,
+   "out": 9.481,
+   "text": "In an iPhone"
+  },
+  {
+   "in": 9.481,
+   "out": 11.01,
+   "text": "14 Pro"
+  },
+  {
+   "in": 11.04,
+   "out": 11.68,
+   "text": "seven lenses"
+  },
+  {
+   "in": 11.68,
+   "out": 12.6,
+   "text": "bend light from"
+  },
+  {
+   "in": 12.6,
+   "out": 13.08,
+   "text": "this little"
+  },
+  {
+   "in": 13.08,
+   "out": 13.48,
+   "text": "duck"
+  },
+  {
+   "in": 13.48,
+   "out": 14.44,
+   "text": "The light lands"
+  },
+  {
+   "in": 14.44,
+   "out": 15.04,
+   "text": "on the chip"
+  },
+  {
+   "in": 15.04,
+   "out": 15.8,
+   "text": "as a tiny"
+  },
+  {
+   "in": 15.8,
+   "out": 16.65,
+   "text": "picture"
+  },
+  {
+   "in": 16.74,
+   "out": 17.36,
+   "text": "It's upside"
+  },
+  {
+   "in": 17.36,
+   "out": 18.23,
+   "text": "down!"
+  },
+  {
+   "in": 18.23,
+   "out": 18.93,
+   "text": "If the picture"
+  },
+  {
+   "in": 18.93,
+   "out": 20.08,
+   "text": "is blurry"
+  },
+  {
+   "in": 20.23,
+   "out": 20.99,
+   "text": "the motor moves"
+  },
+  {
+   "in": 20.99,
+   "out": 21.99,
+   "text": "the lenses"
+  },
+  {
+   "in": 21.99,
+   "out": 22.91,
+   "text": "A coil gets"
+  },
+  {
+   "in": 22.91,
+   "out": 23.87,
+   "text": "power and pushes"
+  },
+  {
+   "in": 23.87,
+   "out": 24.73,
+   "text": "on magnets"
+  },
+  {
+   "in": 24.73,
+   "out": 25.73,
+   "text": "so the lens"
+  },
+  {
+   "in": 25.73,
+   "out": 26.98,
+   "text": "stack moves"
+  },
+  {
+   "in": 27.19,
+   "out": 27.73,
+   "text": "Now the duck"
+  },
+  {
+   "in": 27.73,
+   "out": 28.615,
+   "text": "is sharp"
+  },
+  {
+   "in": 28.615,
+   "out": 29.3,
+   "text": "This chip has"
+  },
+  {
+   "in": 29.3,
+   "out": 30.755,
+   "text": "48 million tiny"
+  },
+  {
+   "in": 30.755,
+   "out": 31.37,
+   "text": "buckets"
+  },
+  {
+   "in": 31.37,
+   "out": 32.11,
+   "text": "Light knocks"
+  },
+  {
+   "in": 32.11,
+   "out": 32.55,
+   "text": "bits of"
+  },
+  {
+   "in": 32.55,
+   "out": 32.95,
+   "text": "electricity"
+  },
+  {
+   "in": 32.95,
+   "out": 33.8,
+   "text": "loose"
+  },
+  {
+   "in": 33.97,
+   "out": 34.29,
+   "text": "Each bucket"
+  },
+  {
+   "in": 34.29,
+   "out": 35.185,
+   "text": "catches them"
+  },
+  {
+   "in": 35.185,
+   "out": 35.865,
+   "text": "The phone"
+  },
+  {
+   "in": 35.865,
+   "out": 36.745,
+   "text": "measures how"
+  },
+  {
+   "in": 36.745,
+   "out": 37.605,
+   "text": "full each bucket"
+  },
+  {
+   "in": 37.605,
+   "out": 38.525,
+   "text": "is"
+  },
+  {
+   "in": 38.525,
+   "out": 39.345,
+   "text": "More light makes"
+  },
+  {
+   "in": 39.345,
+   "out": 40.475,
+   "text": "a bigger number"
+  },
+  {
+   "in": 40.485,
+   "out": 41.005,
+   "text": "but numbers"
+  },
+  {
+   "in": 41.005,
+   "out": 42.12,
+   "text": "have no color"
+  },
+  {
+   "in": 42.12,
+   "out": 42.9,
+   "text": "So each bucket"
+  },
+  {
+   "in": 42.9,
+   "out": 43.9,
+   "text": "gets a tiny"
+  },
+  {
+   "in": 43.9,
+   "out": 44.68,
+   "text": "red"
+  },
+  {
+   "in": 44.68,
+   "out": 45.0,
+   "text": "green"
+  },
+  {
+   "in": 45.0,
+   "out": 46.185,
+   "text": "or blue window"
+  },
+  {
+   "in": 46.185,
+   "out": 47.125,
+   "text": "A red window"
+  },
+  {
+   "in": 47.125,
+   "out": 48.245,
+   "text": "lets only red"
+  },
+  {
+   "in": 48.245,
+   "out": 49.045,
+   "text": "light in"
+  },
+  {
+   "in": 49.045,
+   "out": 49.885,
+   "text": "That bucket's"
+  },
+  {
+   "in": 49.885,
+   "out": 50.525,
+   "text": "number means"
+  },
+  {
+   "in": 50.525,
+   "out": 51.055,
+   "text": "red"
+  },
+  {
+   "in": 51.055,
+   "out": 51.995,
+   "text": "The phone guesses"
+  },
+  {
+   "in": 51.995,
+   "out": 52.735,
+   "text": "that bucket's"
+  },
+  {
+   "in": 52.735,
+   "out": 53.995,
+   "text": "green and blue"
+  },
+  {
+   "in": 53.995,
+   "out": 54.575,
+   "text": "from nearby"
+  },
+  {
+   "in": 54.575,
+   "out": 55.51,
+   "text": "buckets"
+  },
+  {
+   "in": 55.54,
+   "out": 56.34,
+   "text": "So the chip"
+  },
+  {
+   "in": 56.34,
+   "out": 57.22,
+   "text": "only measures"
+  },
+  {
+   "in": 57.22,
+   "out": 58.19,
+   "text": "light"
+  },
+  {
+   "in": 58.22,
+   "out": 58.64,
+   "text": "The windows"
+  },
+  {
+   "in": 58.64,
+   "out": 59.8,
+   "text": "tell your phone"
+  },
+  {
+   "in": 59.8,
+   "out": 60.995,
+   "text": "the colors"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "THE CHIP SEES GRAY",
+   "in": 0.0,
+   "next": 2.4
+  },
+  {
+   "text": "THE CHIP SEES GRAY",
+   "in": 2.4,
+   "next": 4.4
+  }
+ ],
+ "keyed": []
+}

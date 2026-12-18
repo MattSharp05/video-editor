@@ -1,0 +1,6 @@
+[
+ {"id": "F01", "time_s": 5.5, "what": "s03 exploded camera sits small in the middle of the frame with empty sky above and below", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
+ {"id": "F02", "time_s": 17.0, "what": "s07/s08/s12 the picture on the chip looks hazy and low in contrast (glossy coat reflects the bright sweep)", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
+ {"id": "F03", "time_s": 20.2, "what": "s09 opens on a blurred extreme close-up inside the lens before the pull-back", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
+ {"id": "F04", "time_s": 56.5, "what": "s21 the colour duck mosaic fills the frame; the camera should pull back far enough to see the whole duck", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""}
+]
