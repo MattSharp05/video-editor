@@ -148,10 +148,13 @@ def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32, spring_after=.5):
 
 @shot("s06")
 def s06(S):
-    """'Springs push blue pins': the pins fly into their holes, the springs after them."""
+    """'Springs push blue pins down': every part in place, each blue pin held up under a squashed spring; on "push" the
+    springs stretch and drive the blue pins down onto the red pins, one after another. No fly-in: flying parts crossed
+    each other and the plug (fresh viewers 2-4)."""
     inside(*WARM)
-    L = Lock(S, None, fly=fly_in(-.6, .1, d=.35, blue_after=.2, spring_after=.35),
-             bluez=lambda t, i: REST + LEN[i] + (HELD if i == 4 else 0))     # pin 5's blue pin waits up, as s07 opens (jump at the cut, fresh viewer 2)   # built by ~0.7 s: a slow build was still going under "push blue pins" (fresh viewer 1)
+    p0 = S.cue("push") - .1
+    down = lambda t, i: 1 - out_(t, p0 + .08 * i, p0 + .08 * i + .2, 3)
+    L = Lock(S, None, bluez=lambda t, i: REST + LEN[i] + .9 * down(t, i))       # .9 up leaves every spring over half its length
     c = Vector(C) + Vector((0, 0, .1))
     cam(S, lambda t: (orbit(c, 22 - 3 * sm(t, 0, S.dur), 16 - 10 * t, 10), c), 50, .25)
 
@@ -162,7 +165,7 @@ def s07(S):
     inside(*WARM)
     t1 = S.cue("red") - .2
     bounce = lambda t: .10 * math.exp(-7 * max(0, t - t1)) * sin(22 * max(0, t - t1)) if t > t1 else 0
-    held = lambda t: HELD * (1 - out_(t, t1 - .3, t1, 3))           # no fly-in: parts flying past each other read as broken (fresh viewer 1)
+    held = lambda t: 0                                       # s06's springs already pushed the pins down (fresh viewer 3: a gap under "onto")           # no fly-in: parts flying past each other read as broken (fresh viewer 1)
     tip = lambda t, i: REST + (bounce(t) if i == 4 else 0)
     L = Lock(S, None, lift=tip, bluez=lambda t, i: tip(t, i) + LEN[i] + (held(t) if i == 4 else 0))
     hl(L.mt["spring"], lambda t: sm(t, t1, t1 + .2) * (1 - sm(t, t1 + .6, t1 + 1.0)), S, LIME, .8)
@@ -298,7 +301,7 @@ def s17(S):
     Bolt(S, an)
     Lock(S, Key(RIGHT), lambda t: 0, an, cut=None, pins=False)
     c = lambda t: Vector((BX - .5, -8.2, -.6))      # still: a camera following the bolt hid it going back (fresh viewer 2)
-    cam(S, lambda t: (c(t) + Vector((19 - 1.0 * t, 3.5, 6.0)), c(t)), 50, .4)
+    cam(S, lambda t: (c(t) + Vector((27 - 1.2 * t, 5.5, 8.5)), c(t)), 50, .4)          # wider: the bolt clearing the door edge reads (fresh viewer 3)
 
 
 # ---------- 10-11: wrong keys ----------

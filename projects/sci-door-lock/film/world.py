@@ -96,7 +96,7 @@ class Bolt:
         self.root = b
         if parent:
             b.parent = parent
-        body = slab("BoltB", 2.7, 4.4, -14.45, -8.2, pm, .38, .22)       # local z = y
+        body = slab("BoltB", 2.7, 4.4, -13.85, -8.2, pm, .38, .22)          # drawn back, its front sits .6 inside the door edge (fresh viewer 3)       # local z = y
         rot = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))
         body.matrix_local = rot.to_4x4()
         tail = prism("BoltT", [(-8.5, -4.15), (-1.55, -4.15), (-1.55, -2.05), (-6.6, -2.05), (-7.2, -1.4), (-7.2, 1.6), (-8.5, 1.6)], "x", BX - .28, BX + .28, pm)

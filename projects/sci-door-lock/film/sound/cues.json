@@ -52,16 +52,16 @@
    "note": "plug back in"
   },
   {
-   "t": 10.15,
-   "src": "synth-pins-land",
-   "gain": -18,
-   "note": "the last pins land, red then blue"
-  },
-  {
    "t": 10.56,
    "src": "synth-line-up",
    "gain": -17,
    "note": "each gap meets the line, rising"
+  },
+  {
+   "t": 10.76,
+   "src": "synth-pins-land",
+   "gain": -18,
+   "note": "five blue pins pushed down onto the red pins"
   },
   {
    "t": 12.24,

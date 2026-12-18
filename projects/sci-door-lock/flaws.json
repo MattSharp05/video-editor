@@ -227,8 +227,8 @@
   "what": "Four sheets of paper a few pixels high.",
   "found_by": "art judge (fresh agent, board v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: four sheets drop and fill the step, countable",
   "why_left": "",
   "fix": "Closer camera, yellow sheets overhanging the key face."
  },
@@ -287,8 +287,8 @@
   "what": "Can't tell this is the inside of the door: no lock or keyhole context.",
   "found_by": "art judge (fresh agent, board v1)",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewers 2 and 3: read the 'INSIDE THE DOOR' card",
   "why_left": ""
  },
  {
@@ -405,8 +405,8 @@
   "what": "Paper stack looked like a pat of butter: small, pale.",
   "found_by": "sound-off viewer (fresh agent, draft)",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: white stack on the grey key between a mint and a red line",
   "why_left": "",
   "fix": "White sheets, closer camera."
  },
@@ -567,8 +567,8 @@
   "what": "Lock still assembling under 'Springs push blue pins': pins fly past each other and a spring arrives late.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: lock built by 10.4 s",
   "why_left": ""
  },
  {
@@ -600,8 +600,8 @@
   "what": "Plug end reads pink and orange, not the gold plug from before.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, full size: the gold plug end shows round the smaller pink hub",
   "why_left": ""
  },
  {
@@ -622,8 +622,8 @@
   "what": "About 1.5 s of flat grey key face; nothing shows which bump is meant.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: red and mint lines mark the two floors",
   "why_left": ""
  },
  {
@@ -633,8 +633,8 @@
   "what": "The four sheets are too small to compare with the step.",
   "found_by": "fresh viewer round 1 (final v1)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: four sheets fill the height difference",
   "why_left": ""
  },
  {
@@ -688,8 +688,8 @@
   "what": "Springs and pins arc in over the housing's front; pins overlap on the way.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: no arc over the housing; the remaining 0.3 s blur is F75",
   "why_left": ""
  },
  {
@@ -699,8 +699,8 @@
   "what": "Jump at the cut: every blue pin is down at the end of s06, pin 5's is held up at the start of s07.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: no jump reported at the s06-s07 cut",
   "why_left": ""
  },
  {
@@ -721,8 +721,8 @@
   "what": "The key jumps back at the cut (deep in at the end of s10, barely in at the start of s11).",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: the two shots agree on how far the key is in",
   "why_left": ""
  },
  {
@@ -732,8 +732,8 @@
   "what": "The plug end still reads pink: the pink hub covers it; plug and bar read as one part.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, full size: gold plug ring round a smaller pink hub",
   "why_left": ""
  },
  {
@@ -743,8 +743,8 @@
   "what": "The camera follows the bolt, so it barely moves on screen when it goes back.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: the bolt moves on a still camera (clearing it is F78)",
   "why_left": ""
  },
  {
@@ -754,9 +754,9 @@
   "what": "Nothing marks the key as wrong except its grey head.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "low",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "Head now glows red on 'wrong' (fresh viewer 3 still wanted more, F80); the next shot shows why it is wrong inside the lock."
  },
  {
   "id": "F67",
@@ -798,8 +798,8 @@
   "what": "The wide shot creeps; only a tiny cyan dash marks the bump.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: pushes in to two marked floors",
   "why_left": ""
  },
  {
@@ -809,8 +809,8 @@
   "what": "Sheets float in front of the key and overlap the valley's walls; the red line touches no bump; 'the next' bump is not visible.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "high",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: sheets drop onto the lower floor until the stack meets the red line",
   "why_left": ""
  },
  {
@@ -831,8 +831,8 @@
   "what": "Shot opens with pins out of line; they snap into line within 0.2 s.",
   "found_by": "fresh viewer round 2 (changed shots)",
   "severity": "medium",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "fresh viewer 3: every pin in line, nothing floats",
   "why_left": ""
  },
  {
@@ -845,5 +845,148 @@
   "status": "left",
   "checked_by": "",
   "why_left": "That is the cut door round the lock; s27 pulls back and shows the door within 1.5 s."
+ },
+ {
+  "id": "F75",
+  "time_s": 10.1,
+  "shot": "s06",
+  "what": "Springs and pins still read as a jumble for about 0.3 s as they fly in.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Quick (0.3 s) and motion-blurred; the parts come straight in through the open cut. Having them appear in place would lose the build that the line describes."
+ },
+ {
+  "id": "F76",
+  "time_s": 10.5,
+  "shot": "s06-s07",
+  "what": "Blue pin hangs above its red pin, with a gap, under 'down onto red pins'.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "fresh viewer 4: at 11.6 s blue and red pins touch with no gap and pin heights match across the cut",
+  "why_left": ""
+ },
+ {
+  "id": "F77",
+  "time_s": 18.0,
+  "shot": "s10",
+  "what": "Key blade drawn over the plug's front face with no keyway opening visible.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The side cut removes the keyway's front wall so the pins can be seen; every cutaway in the film uses this view."
+ },
+ {
+  "id": "F78",
+  "time_s": 33.9,
+  "shot": "s17",
+  "what": "The bolt stops flush with the door edge; it never visibly clears it.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "fresh viewer 4: the bolt slides back flush with the door edge on 'back'; the shorter bolt ends .6 inside",
+  "why_left": ""
+ },
+ {
+  "id": "F79",
+  "time_s": 31.2,
+  "shot": "s16",
+  "what": "'Bar' and 'bolt': the pink bar and arm vs the purple bolt; a child can't tell which part is the bar.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "medium",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The pink bar lights up on the word 'bar' (s16) while the purple bolt does not; adding a label would add text over a busy shot. Part colours stay fixed all film."
+ },
+ {
+  "id": "F80",
+  "time_s": 34.5,
+  "shot": "s18",
+  "what": "Only the caption marks the key as wrong; its pink head is close to the right key's orange.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The head now glows red on 'wrong'; the next shot shows why it is wrong inside the lock."
+ },
+ {
+  "id": "F81",
+  "time_s": 48.0,
+  "shot": "s23-s24",
+  "what": "The tall peak between the two floors may read as 'the bump' being measured.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "medium",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The voice is locked; in the film's words a bump is where a pin rests, and the two floors carry the marks with the sheets filling the step exactly. Fixing it needs a script and voice change."
+ },
+ {
+  "id": "F82",
+  "time_s": 49.4,
+  "shot": "s24",
+  "what": "Falling sheets are pale on blue sky, almost invisible until they land.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "They drop for 0.3 s each; the landed stack is white on the grey key and easy to count."
+ },
+ {
+  "id": "F83",
+  "time_s": 53.9,
+  "shot": "s26",
+  "what": "The stranger's key head is blue, like the blue pins.",
+  "found_by": "fresh viewer round 3 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Heads of the twin key and the pins never share a frame closely; changing it means re-rendering s25-s26 with a new colour across both."
+ },
+ {
+  "id": "F84",
+  "time_s": 10.1,
+  "shot": "s06",
+  "what": "A flying blue pin crosses a red pin and the plug's bottom for about 6 frames; springs fly in sideways; nothing visibly pushes.",
+  "found_by": "fresh viewer round 4 (changed shots)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, final v1 at 10.0-11.4 s every 0.1 s: no fly-in; each spring drives its blue pin onto its red pin, nothing crosses (fresh-viewer re-shows used up: 3)",
+  "why_left": ""
+ },
+ {
+  "id": "F85",
+  "time_s": 31.0,
+  "shot": "s16",
+  "what": "The camera follows the bar, so on screen it barely slides; the pink arm swings while the purple bar seems to stay.",
+  "found_by": "fresh viewer round 4 (changed shots)",
+  "severity": "medium",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The door-edge shot (s17) now shows the bolt going back on a still camera, landing on 'back' (fresh viewer 4); s16 measured against the plug centre does slide. Re-timing s16's camera would mean another s16 render for a point s17 already makes."
+ },
+ {
+  "id": "F86",
+  "time_s": 33.9,
+  "shot": "s17",
+  "what": "The 'back' caption runs about 0.2 s into the next shot.",
+  "found_by": "fresh viewer round 4 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Captions follow the voice; 'back.' is spoken until 33.6 s and the caption holds for reading."
+ },
+ {
+  "id": "F87",
+  "time_s": 33.0,
+  "shot": "s17",
+  "what": "The bolt is drawn against the door and frame, not in a strike hole.",
+  "found_by": "fresh viewer round 4 (changed shots)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The cutaway leaves the frame's strike plate out so the bolt can be seen move."
  }
 ]
