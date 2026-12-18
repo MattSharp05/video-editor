@@ -515,9 +515,9 @@
   "what": "s03: during the x-ray fade the palm under the half-clear band turns milky, so the hand looks like it dissolves",
   "found_by": "fresh viewer (final v1, round 2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "round-3 viewer: band narrower (front 4 -> 2 units) but still seen at 7.65-7.75 s",
+  "why_left": "The band is the half-clear moment of the fade itself and now lasts about 0.1 s (3 frames). A steeper front brought back the white bar across the thumb (an earlier fault), and the three viewer rounds are used up, so a further change could not be checked by a fresh viewer."
  },
  {
   "id": "F53",
@@ -555,8 +555,8 @@
   "what": "s22: orange spark blobs land on the hands and look like blobs",
   "found_by": "fresh viewer (final v1, round 2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, frames 34-58 of frames_r4/s22 at full size: smooth streaks that fade before reaching the controller, no glow on the hands (not seen by a fresh viewer: the three rounds were used)",
   "why_left": ""
  },
  {
@@ -565,8 +565,8 @@
   "what": "s22: the shell turns solid in the last moment with no hold",
   "found_by": "fresh viewer (final v1, round 2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "round-3 viewer: ends on a calm solid controller held about 1.2 s",
   "why_left": ""
  },
  {
@@ -618,5 +618,45 @@
   "status": "left",
   "checked_by": "",
   "why_left": "The stick's pink glow seen out of focus while the camera pushes to the TV; it ties the shot to the push."
+ },
+ {
+  "id": "F63",
+  "time_s": 7.8,
+  "what": "s03: after the fade the lower-left grip reads strong orange with the motor on it; hard to tell skin from shell",
+  "found_by": "fresh viewer (final v1, round 3)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The orange is the solid bottom shell (yellow) seen through the clear top, which is the fix for F41/F42 (skin no longer shows through). Re-colouring the bottom shell would break one colour per part."
+ },
+ {
+  "id": "F64",
+  "time_s": 7.9,
+  "what": "s03: a faint glassy outline of the clear shell's top edge beside the stick",
+  "found_by": "fresh viewer (final v1, round 3)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "It is the rim light on the clear shell's edge, which shows where the shell still is; intended."
+ },
+ {
+  "id": "F65",
+  "time_s": 58.4,
+  "what": "s22: the returning light reads as broken dashes",
+  "found_by": "fresh viewer (final v1, round 3)",
+  "severity": "minor",
+  "status": "fixed",
+  "checked_by": "me, same frames: tail spacing .03 -> .012 with 14 grains reads as one streak",
+  "why_left": ""
+ },
+ {
+  "id": "F66",
+  "time_s": 60.25,
+  "what": "s22: a short smear at the bottom left as the shell turns solid",
+  "found_by": "fresh viewer (final v1, round 3)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Motion blur of the last shake as the shell settles, under 0.2 s."
  }
 ]

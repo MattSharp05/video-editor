@@ -477,9 +477,9 @@ def s22(S):
                 move=lambda t: tuple(rumble(t, back - .2, end, .26, 11, 5)))
     for i, s in enumerate((-1, 1)):
         a = TV + Vector((s * 6, -3, 0))
-        bb = pad_world(P, (s * 5.6, -1.5, .2))
-        spark(S, f"O{i}", lambda t, a=a, bb=bb, i=i: tuple(fly(a, bb, B.smooth(t, hit + .15 + .08 * i, back - .15 + .08 * i), 5)), ORANGE, .85, 500, 30,
-              on=lambda t, i=i: B.out(t, hit + .15 + .08 * i, hit + .25 + .08 * i) * (1 - B.smooth(t, back - .2 + .08 * i, back - .05 + .08 * i)), tail=10, gap=.03)
+        bb = pad_world(P, (s * 5.78, -1.15, 1.6))                     # over the motor, above the shell, clear of the hands
+        spark(S, f"O{i}", lambda t, a=a, bb=bb, i=i: tuple(fly(a, bb, B.smooth(t, hit + .15 + .08 * i, back - .15 + .08 * i), 5)), ORANGE, .85, 200, 30,
+              on=lambda t, i=i: B.out(t, hit + .15 + .08 * i, hit + .25 + .08 * i) * (1 - B.smooth(t, back - .32 + .08 * i, back - .14 + .08 * i)), tail=14, gap=.012)
     room_light()
     over_shoulder(S, .05, -.12, fstop=8, focus=lambda t: Vector((0, 120, 10)).lerp(Vector((0, 0, 0)), B.smooth(t, hit + .3, back)))
 

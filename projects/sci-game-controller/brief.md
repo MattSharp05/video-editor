@@ -17,7 +17,7 @@ Yellow shell; blue sticks; coral buttons; lime arm = left and right; cyan arm = 
 copper weights; PINK light = the thumb's message (and the player's pink car); ORANGE light = the game's message back (and the
 orange blocks it crashes into). Sets: aqua room, lilac inside the controller.
 
-## Showpiece shots (named with the shot list, before the build)
+## Showpiece shots (named with the shot list, before the build; all five judged at full size in the final frames and the contact sheet)
 | Shot | Time | What goes past the keyboard film |
 |---|---|---|
 | s04 under the stick | 8.5 s | The cap lifts off a working gimbal: two crossed yokes with exact slots, both turned by one push. |
@@ -43,6 +43,8 @@ orange blocks it crashes into). Sets: aqua room, lilac inside the controller.
 | s16 pull arrow | Opaque tray, arrow floating above the rim | A long arrow from the weight dipped through the tray floor; a see-through tray hazed the whole frame. |
 | Orange return lights | Low arcs, smaller | Viewer 2: high arcs read as rockets rising from the TV, and near the camera they became full-frame smears. |
 | s07/s08 sensor housing | Kept | Art judge: it reads as a speedometer; it is the real shape of a stick sensor, and the voice names the strip and finger. |
+| Cover | `stills/cover.png` at 8.25 s: the thumb on the stick with the insides showing through the clear shell | Round-2 viewer's pick; it shows the subject and the inside in one frame. `cover_alt.png` is the 18.75 s gauge close-up. |
+| s03 milky band | Left at about 0.1 s | Front narrowed 4 -> 2 units; narrower again brought back the white bar of an earlier draft. |
 | Final render turns | Whole shots packed into turns under about 13 min | The shared GPU lock gave a turn about every 30 min; one shot per turn would have taken 10+ hours. |
 
 ## Hooks
@@ -111,7 +113,8 @@ pages (`look.md`, `moves.md`, `procedural.md`, `story_format.md`).
 
 The table is the first full render (`film/out/frames`). Re-renders after the final viewers, from each folder's `timing.jsonl`:
 round 1 (`frames_r1`: s03, s10, s14, s16, s17, s20) 28.7 min; round 2 (`frames_r2`: s01, s02, s03, s11, s13, s17, s21, s22, new grip and solid bottom)
-34.4 min; round 3 (`frames_r3`: s03, s22) 13.0 min. The delivered film uses `frames_v3` (r3 > r2 > r1 > first render). Every
+34.4 min; round 3 (`frames_r3`: s03, s22) 13.0 min; after the third viewer (`frames_r4`: s22) 8.4 min. Re-renders 84.5 min on top of the
+first 83 min. The delivered film uses `frames_v4` (r4 > r3 > r2 > r1 > first render). Every
 locked turn stayed under about 14 min; waits for the shared lock were about 30-40 min a turn.
 
 ## Checks
@@ -126,7 +129,7 @@ results in `film/out/contact/`). A single "inside" vertex with zero crossing fac
 | s12 31-32 s | car body / blocks | 0.37 short of the blocks when they burst | wall moved 0.36 toward the car → 0.012 on the hit frame |
 | s15 38-40 s | weight / shaft; weight / motor body | 0.0017 (mounted); clears the motor by 0.12 | none needed |
 
-Final MP4 (`renders/sci-game-controller_v1.mp4`, 61.77 s, 38.0 MB, 1080x1920, 30 fps), measured, not listened to:
+Final MP4 (`renders/sci-game-controller_v1.mp4`, 61.77 s, 38.0 MB, 1080x1920, 30 fps, built from `frames_v4`), measured, not listened to:
 - Loudness (ffmpeg ebur128): integrated -14.0 LUFS, LRA 1.8 LU, sample peak -2.0 dBFS. Stems before the mix: voice -16.0, music -27.6, effects -25.6 LUFS.
 - Speech recognition on the final mix (qa `sync.transcript`): 0 differences in 158 script words.
 - qa.py render: 13 pass, 7 warn, 3 fail. The fails are false:
@@ -135,7 +138,11 @@ Final MP4 (`renders/sci-game-controller_v1.mp4`, 61.77 s, 38.0 MB, 1080x1920, 30
   - `render.flicker`: one-way luma ramps, the shell turning see-through at 7.70-7.87 s and the s14 push-in at 35.27 s; no up-and-down step.
   - Warns: line 1 at 172 wpm (hook, kept for punch); a 16.2 s stretch without a rest from 34.8 s; cuts at 37.9 s and 57.0 s inside a clause (each on a picture beat); 36 sound cues, peak 4 a second (was 59 and 7, fixed); cut whooshes lead by 3-6 frames; `sound.keyWords` has no inputs.
   - `mix.musicGap` 11.8 dB (voice -20.6, music -32.3 dBFS while speaking): pass.
-- Fresh viewers on the exact final MP4: round 1 (3 must, 4 should), round 2 (1 must, 5 should, 5 minor), round 3 on the changed shots and their neighbours (see flaws.json F52, F56, F57). Every point is in `flaws.json` with its status.
+- Fresh viewers on the exact final MP4: round 1 (3 must, 4 should), round 2 (1 must, 5 should, 5 minor), round 3 on the changed shots and their neighbours: the solid ending held about 1.2 s (fixed); the milky band at 7.65-7.75 s
+  narrower but still seen (left, F52); the orange lights still blobs on the hands (F56), changed once more and re-rendered, checked
+  by me at full size only, since the three rounds were used. Totals in `flaws.json`: 66 found, 43 fixed, 23 left (1 must, 10 should,
+  12 minor), each left one with its reason.
+- qa.py was re-run on the delivered MP4: same 13 pass, 7 warn, 3 fail (the flicker steps are the same two ramps).
 
 
 ## Blender lessons

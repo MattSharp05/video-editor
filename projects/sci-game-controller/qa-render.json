@@ -164,9 +164,9 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "35 luma step(s) > 3.0 over 1853 frames, 19 away from a cut",
+   "measured": "36 luma step(s) > 3.0 over 1853 frames, 20 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
-   "note": "frame 231 (7.70s) -3.1; frame 232 (7.73s) -4.8; frame 233 (7.77s) -4.9; frame 234 (7.80s) -5.2; frame 235 (7.83s) -5.9; frame 236 (7.87s) -3.0; frame 406 (13.53s) -3.1; frame 1058 (35.27s) -3.2; frame 1059 (35.30s) -3.6; frame 1060 (35.33s) -3.4; frame 1061 (35.37s) -3.1; frame 1144 (38.13s) +3.2; …"
+   "note": "frame 231 (7.70s) -3.1; frame 232 (7.73s) -4.8; frame 233 (7.77s) -4.8; frame 234 (7.80s) -5.2; frame 235 (7.83s) -5.9; frame 236 (7.87s) -3.0; frame 406 (13.53s) -3.1; frame 1058 (35.27s) -3.2; frame 1059 (35.30s) -3.6; frame 1060 (35.33s) -3.4; frame 1061 (35.37s) -3.0; frame 1062 (35.40s) -3.0; …"
   },
   {
    "id": "rights.sfx",
