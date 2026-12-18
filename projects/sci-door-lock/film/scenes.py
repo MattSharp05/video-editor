@@ -134,10 +134,10 @@ def s05(S):
 
 
 # ---------- 4: the pins ----------
-def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32):
+def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32, spring_after=.5):
     """Pins slide into their holes from the open side, red first, then blue, then the springs."""
     def f(t, i, k):
-        s = t0 + i * gap + (0 if k == "red" else blue_after if k == "blue" else blue_after + .5)   # springs after their pins land
+        s = t0 + i * gap + (0 if k == "red" else blue_after if k == "blue" else blue_after + spring_after)   # springs after their pins land
         u = 1 - out_(t, s, s + d, 3)
         return (0, -7 * u, 1.6 * u * u)
     return f
@@ -147,25 +147,20 @@ def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32):
 def s06(S):
     """'Springs push blue pins': the pins fly into their holes, the springs after them."""
     inside(*WARM)
-    L = Lock(S, None, fly=fly_in(-.15, .15))
+    L = Lock(S, None, fly=fly_in(-.6, .1, d=.35, blue_after=.2, spring_after=.35))   # built by ~0.7 s: a slow build was still going under "push blue pins" (fresh viewer 1)
     c = Vector(C) + Vector((0, 0, .1))
     cam(S, lambda t: (orbit(c, 22 - 3 * sm(t, 0, S.dur), 16 - 10 * t, 10), c), 50, .25)
 
 
 @shot("s07")
 def s07(S):
-    """'down onto red pins': macro on the last stack; its spring snaps in and bounces the pair down."""
+    """'down onto red pins': macro on the last stack, already built; the blue pin is held up, then its spring pushes it down onto the red pin."""
     inside(*WARM)
-    f0 = fly_in(-1.6, .15)
     t1 = S.cue("red") - .2
-
-    def f(t, i, k):
-        if i < 4:
-            return (0, 0, 0)
-        u = 1 - out_(t, t1 - .55, t1, 3) if k != "spring" else 1 - out_(t, t1 - .35, t1, 3)
-        return (0, -7 * u, 1.4 * u * u) if k != "red" else (0, 0, 0)
     bounce = lambda t: .10 * math.exp(-7 * max(0, t - t1)) * sin(22 * max(0, t - t1)) if t > t1 else 0
-    L = Lock(S, None, fly=f, lift=lambda t, i: REST + (bounce(t) if i == 4 else 0))
+    held = lambda t: .4 * (1 - out_(t, t1 - .3, t1, 3))           # no fly-in: parts flying past each other read as broken (fresh viewer 1)
+    tip = lambda t, i: REST + (bounce(t) if i == 4 else 0)
+    L = Lock(S, None, lift=tip, bluez=lambda t, i: tip(t, i) + LEN[i] + (held(t) if i == 4 else 0))
     hl(L.mt["spring"], lambda t: sm(t, t1, t1 + .2) * (1 - sm(t, t1 + .6, t1 + 1.0)), S, LIME, .8)
     c = Vector((XP[4] - .1, 0, 1.6))
     cam(S, lambda t: (orbit(c, 9.5 - 1.5 * sm(t, 0, S.dur), -16 + 6 * t, 9), c), 50, .12)
@@ -208,7 +203,8 @@ def s10(S):
     L = Lock(S, Key(RIGHT), o)
     tip = lambda t: Key.TIP - o(t)
     c = lambda t: Vector((tip(t) - 1.6, 0, .3))
-    cam(S, lambda t: (c(t) + Vector((-2.6, -6.4, 1.1)), c(t) + Vector((.5, 0, .35)), 40), 40, .3)
+    w = lambda t: 1 - sm(t, 0, 1.2)                     # opens wide on key and lock, then dives in: the close start was unreadable (fresh viewer 1)
+    cam(S, lambda t: (c(t) + Vector((-2.6 - 2 * w(t), -6.4 - 6 * w(t), 1.1 + 1.2 * w(t))), c(t) + Vector((.5 + 1.5 * w(t), 0, .35)), 40), 40, .3)
 
 
 @shot("s11")
@@ -277,7 +273,8 @@ def s16(S):
     an = lambda t: TURN(t + T16)
     Door(S, cut=5.72, wall=False, back=True)
     Bolt(S, an)
-    Lock(S, Key(RIGHT), lambda t: 0, an, cut=None, pins=False)
+    L = Lock(S, Key(RIGHT), lambda t: 0, an, cut=None, pins=False)
+    hl(L.mt["plug"], lambda t: sm(t, S.cue("plug") - .1, S.cue("turns")) * (1 - .6 * sm(t, S.cue("bar") - .1, S.cue("bar") + .3)), S, GOLD, 1.6)   # the plug read pink/orange here (fresh viewer 1)
     hl(M("BarM", PINK, .26, .06), lambda t: sm(t, S.cue("bar") - .1, S.cue("bar") + .2), S, PINK, .9)
     c = lambda t: Vector((4.5, -3.2, -.4)).lerp(Vector((7, -4.4, -.8)), sm(t, 0, S.dur))
     cam(S, lambda t: (c(t) + Vector((40 - 14 * sm(t, 0, S.dur), 9 - 5 * sm(t, 0, S.dur), 11 - 4.5 * sm(t, 0, S.dur))), c(t)), 50, .6)
@@ -303,9 +300,11 @@ def s18(S):
     outside()
     Door(S)
     k = Key(WRONG, head="wrong")
-    Lock(S, k, lambda t: 10 - 6.5 * sm(t, -.6, S.dur + .2), cut=None)
-    c = Vector((-3, -.3, .2))
-    cam(S, lambda t: (orbit(c, 17 - 2 * sm(t, 0, S.dur), -58, 12), c), 50, .3)
+    o = lambda t: 9 - 6.6 * sm(t, -.3, S.dur)                  # the blade really goes in (out 2.4 = s19's start)
+    Lock(S, k, o, cut=None)
+    c = lambda t: Vector((-2.4, 0, .15)).lerp(Vector((-1.4, 0, .1)), sm(t, 0, S.dur))
+    cam(S, lambda t: (c(t) + Vector((-5.6 + .6 * sm(t, 0, S.dur), -14.5 + 1.0 * sm(t, 0, S.dur), 2.4)), c(t)), 50, 1.2,
+        focus=lambda t: (Key.TIP - o(t) - 2.4, 0, .2))      # s01's angle: from the side the blade read flat and outside the hole (fresh viewer 1)
 
 
 def wrong_set(S, o=lambda t: 0):
@@ -366,13 +365,22 @@ def paper_set(S):
     box("Back", -40, 40, 6, 7, -40, 40, M("BackM", hexc("#6FC3FF"), .55, 0, grain=(5, .15)))
 
 
+def low_line(S, fn):
+    """A mint line along the lower cut (pin 2's bump), flush with the key face."""
+    lo = H(RIGHT[1])
+    ln = box("LowLine", XP[1] - .3, XP[1] + .3, -.21, -.19, lo - .006, lo + .006, glow("LowG", MINT, 6))
+    B.track(ln, "scale", lambda t: (max(.001, fn(t)), 1, 1), S)
+    return ln
+
+
 @shot("s23")
 def s23(S):
     """'One bump can be about': the camera glides along the key's bumps to the first two, one step apart."""
     paper_set(S)
     Key(RIGHT)
-    c = lambda t: Vector((1.2, 0, -.3)).lerp(Vector((1.38, 0, .2)), sm(t, .1, S.dur + .2))
-    cam(S, lambda t: (c(t) + Vector((-.6, -17 + 10 * sm(t, .1, S.dur + .2), .8)), c(t)), 50, .4)
+    low_line(S, lambda t: sm(t, S.cue("bump") - .15, S.cue("bump") + .25))       # the one bump, marked: a bare grey key face read as nothing (fresh viewer 1)
+    c = lambda t: Vector((1.2, 0, -.3)).lerp(Vector((1.38, 0, .1)), sm(t, .1, S.dur + .2))
+    cam(S, lambda t: (c(t) + Vector((-.6, -17 + 8 * sm(t, .1, S.dur + .2), .8)), c(t)), 50, .4)
 
 
 @shot("s24")
@@ -389,8 +397,9 @@ def s24(S):
         B.track(o, "location", lambda t, i=i, tA=tA: (.01 * (i % 2), 0, lo + i * th + 2.5 * (1 - out_(t, tA, tA + .3, 3))), S)
     ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.21, -.19, hi - .006, hi + .006, glow("StepG", RED_HOT, 6))   # flush with the key face: no parallax
     B.track(ln, "scale", lambda t: (max(.001, sm(t, S.cue("taller") - .2, S.cue("taller") + .2)), 1, 1), S)
-    c = Vector((XP[1] - .1, 0, lo + .08))
-    cam(S, lambda t: (c + Vector((-.1 + .08 * t, -5.2 + .35 * t, .3)), c), 50)          # no depth of field: the sheets must be sharp
+    low_line(S, lambda t: 1)
+    c = Vector((XP[1] - .1, 0, lo + .1))
+    cam(S, lambda t: (c + Vector((-.1 + .08 * t, -3.4 + .25 * t, .25)), c), 50)          # closer: the sheets were too small to compare (fresh viewer 1)          # no depth of field: the sheets must be sharp
 
 
 # ---------- 13: twins ----------
@@ -415,10 +424,10 @@ def s25(S):
 def s26(S):
     """'key fits your lock too': the twin key in the cut lock; the line goes green and the plug starts to turn."""
     inside(*AQUA)
-    o = lambda t: 2.5 * (1 - sm(t, -.3, .9))
-    L = Lock(S, Key(RIGHT, head="twin", name="Twin"), o, lambda t: 40 * sm(t, 1.3, S.dur + .4), plugcut=False)
+    o = lambda t: 2.5 * (1 - sm(t, -.6, .5))                   # home sooner: pin 4 was still above the line at 54.0 s (fresh viewer 1)
+    L = Lock(S, Key(RIGHT, head="twin", name="Twin"), o, lambda t: 40 * sm(t, 1.0, S.dur + .4))   # cut plug: the pins show
     ln, st = L.line(color=GREEN, k=7)
-    B.track(st, "default_value", lambda t: 1.5 + 5.5 * sm(t, .85, 1.1) * (1 - sm(t, 1.3, 1.5)), S)
+    B.track(st, "default_value", lambda t: 1.5 + 5.5 * sm(t, .5, .75) * (1 - sm(t, 1.0, 1.2)), S)
     c = Vector(C) + Vector((-1.3, 0, -.4))
     cam(S, lambda t: (orbit(c, 21 - 2 * sm(t, 0, S.dur), -14 + 5 * t, 10), c), 50, .25)
 

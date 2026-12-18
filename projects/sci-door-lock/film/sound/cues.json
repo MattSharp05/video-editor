@@ -52,10 +52,10 @@
    "note": "plug back in"
   },
   {
-   "t": 10.4,
+   "t": 10.15,
    "src": "synth-pins-land",
    "gain": -18,
-   "note": "ten pins land, red then blue"
+   "note": "the last pins land, red then blue"
   },
   {
    "t": 10.56,
@@ -179,7 +179,7 @@
    "note": "the bumps match"
   },
   {
-   "t": 55.1,
+   "t": 54.8,
    "src": "padlock-open.flac",
    "gain": -15,
    "note": "the stranger's key turns it"

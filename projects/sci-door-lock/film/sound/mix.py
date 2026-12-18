@@ -70,9 +70,9 @@ m.sfx(w("gold") - .05, "pop-soft", -16, hi=5000, word="gold", what="plug glows")
 m.sfx(c["s05"] - .13, "whoosh-fast", -19, hi=5000, what="plug slides out")
 m.sfx(c["s06"] - .25, "relay-click", -18, hi=5000, what="plug back in")
 # 4 pins fly in, springs settle
-t6 = c["s06"] + .3
-parts = [(.15 * i, tick(10 + i, 2100 + 60 * i), 0) for i in range(5)] + [(.15 * i + .32, tick(20 + i, 1700 + 50 * i), 0) for i in range(5)]
-m.sfx(t6, ("synth-pins-land", run(parts)), -18, hi=8000, what="ten pins land, red then blue")
+t6 = c["s06"] + .05                     # the pins that land after the cut (fly_in(-.6, .1, d=.35, blue_after=.2)): red 4-5, blue 2-5
+parts = [(.1 * i, tick(10 + i, 2100 + 60 * i), 0) for i in range(2)] + [(.1 * i + .03, tick(20 + i, 1700 + 50 * i), 0) for i in range(4)]
+m.sfx(t6, ("synth-pins-land", run(parts)), -18, hi=8000, what="the last pins land, red then blue")
 m.sfx(w("red") - .2, ("synth-boing-1", boing(1)), -14, hi=3000, word="red", what="the spring pushes")
 # 5 blocked
 for k, d in enumerate((.5, 1.2)):
@@ -101,7 +101,7 @@ m.sfx(c["s24"] + .15, ("synth-sheets", run([(.2 * i, pop(60 + i, 520 + 40 * i, .
 # 13 the stranger's key
 m.sfx(c["s25"] - .13, "whoosh-fast", -20, hi=5000, what="second key slides in")
 m.sfx(c["s25"] + .85, "glass-ting", -21, hi=6000, dur=1.2, what="the bumps match")
-m.sfx(c["s26"] + 1.3, "padlock-open", -15, hi=6000, what="the stranger's key turns it")
+m.sfx(c["s26"] + 1.0, "padlock-open", -15, hi=6000, what="the stranger's key turns it")
 # 14 payoff: the key turns, the door swings open
 t0 = w("feels") - .3
 m.sfx(t0 + .35, "padlock-open", -12, hi=6000, what="key turns, bolt back")

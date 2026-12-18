@@ -1,9 +1,9 @@
 {
  "stage": "render",
  "summary": {
-  "pass": 17,
+  "pass": 18,
   "warn": 5,
-  "fail": 2
+  "fail": 1
  },
  "checks": [
   {
@@ -154,10 +154,9 @@
   {
    "id": "render.dead",
    "category": "visual",
-   "status": "fail",
-   "measured": "0 black, 1 frozen, 0 silent run(s)",
-   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)",
-   "note": "frozen 27.13s–27.73s"
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s)",
+   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
   },
   {
    "id": "frame0.alive",
@@ -170,9 +169,9 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "26 luma step(s) > 3.0 over 1858 frames, 5 away from a cut",
+   "measured": "25 luma step(s) > 3.0 over 1858 frames, 4 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
-   "note": "frame 181 (6.03s) -6.4; frame 182 (6.07s) +5.6; frame 186 (6.20s) -3.8; frame 187 (6.23s) -3.7; frame 354 (11.80s) -5.4 (look at a strip around it: a state switching early, a flash, a camera clipping)"
+   "note": "frame 181 (6.03s) -6.4; frame 182 (6.07s) +5.6; frame 186 (6.20s) -3.8; frame 187 (6.23s) -3.7 (look at a strip around it: a state switching early, a flash, a camera clipping)"
   },
   {
    "id": "rights.sfx",

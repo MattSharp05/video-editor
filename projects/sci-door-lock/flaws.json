@@ -17,8 +17,8 @@
   "what": "Ride-along macro: depth of field so shallow the key and pins blurred; key reads pale blue.",
   "found_by": "self (board v0)",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 18.6 s: key and pins sharp",
   "why_left": ""
  },
  {
@@ -143,8 +143,8 @@
   "what": "Draft: full-turn spin smeared into a see-through ghost under motion blur; lock sat in the top corner.",
   "found_by": "self (draft strip)",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 8.5-9.5 s: half turn, no ghost",
   "why_left": "",
   "fix": "Half turn, slower slide, centred framing."
  },
@@ -251,8 +251,8 @@
   "what": "Once home, the orange key head fills half the frame for about a second.",
   "found_by": "self (draft strip)",
   "severity": "low",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 2.4 s: camera has eased back, head a third of the frame",
   "why_left": "",
   "fix": "Camera eases back after the key is home."
  },
@@ -275,8 +275,8 @@
   "what": "The shear line shows as a thin black stroke before it lights (emission at 0 renders black); same in s09 and s26.",
   "found_by": "self (draft strip)",
   "severity": "med",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 22.25 s: line lights from a dim floor, no black stroke",
   "why_left": "",
   "fix": "Dim glow floor (1.5) instead of 0."
  },
@@ -429,8 +429,8 @@
   "what": "Dark blobs at the left edge (unlit bore around the lock in the cut door). Full size showed the cause: the rose's lathe profile was open, so the live cut left it hollow and dark inside.",
   "found_by": "sound-off viewer (fresh agent, draft)",
   "severity": "low",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "self, v1 at 7.1 s: no dark blobs",
   "why_left": "",
   "fix": "Rose profile closed; s03 re-rendered (refix)."
  },
@@ -559,5 +559,126 @@
   "status": "left",
   "checked_by": "",
   "why_left": "Reads as the pins clicking; syncing each hop would need the per-pin motion exported from Blender. Nobody hears the difference at this density."
+ },
+ {
+  "id": "F49",
+  "time_s": 10.1,
+  "shot": "s06",
+  "what": "Lock still assembling under 'Springs push blue pins': pins fly past each other and a spring arrives late.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F50",
+  "time_s": 11.7,
+  "shot": "s07",
+  "what": "A blue pin is still flying in at 11.67 s; it looks like it floats.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F51",
+  "time_s": 30.2,
+  "shot": "s16",
+  "what": "'INSIDE THE DOOR' card cut off at the top of the frame.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F52",
+  "time_s": 31.0,
+  "shot": "s16",
+  "what": "Plug end reads pink and orange, not the gold plug from before.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F53",
+  "time_s": 36.0,
+  "shot": "s18",
+  "what": "The wrong key seems not to enter the keyhole; the blade looks flat, seen from the side.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "high",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F54",
+  "time_s": 47.3,
+  "shot": "s23",
+  "what": "About 1.5 s of flat grey key face; nothing shows which bump is meant.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F55",
+  "time_s": 50.0,
+  "shot": "s24",
+  "what": "The four sheets are too small to compare with the step.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F56",
+  "time_s": 54.0,
+  "shot": "s26",
+  "what": "The plug is solid, so no pins show; pin 4 is still above the line at 54.0 s.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "medium",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F57",
+  "time_s": 18.0,
+  "shot": "s10",
+  "what": "Shot opens on a key too close to read.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "low",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F58",
+  "time_s": 44.0,
+  "shot": "s22",
+  "what": "No visible attempt to turn with the wrong key.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "s22 jerks the plug twice on 'can't' (45.5 s) with a red ring and a shake; the viewer's 43.3-45 s window is s21's comparison, before the line about turning."
+ },
+ {
+  "id": "F59",
+  "time_s": 9.0,
+  "shot": "s05",
+  "what": "The plug never visibly turns in its housing.",
+  "found_by": "fresh viewer round 1 (final v1)",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Checked v1 at 8.5/9.0/9.5 s: the half turn does show (the cut face rolls away and the round side comes up); s14-s15 then show the turn with the pins. A sharper turn would ghost under motion blur (F13)."
  }
 ]
