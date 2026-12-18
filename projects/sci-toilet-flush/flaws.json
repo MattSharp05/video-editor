@@ -390,6 +390,136 @@
    "status": "fixed",
    "checked_by": "full-size test 17: camera inside the tank on the other side; the red flap shows beside the pipe as the hole opens",
    "why_left": ""
+  },
+  {
+   "id": "F40",
+   "time_s": 16.0,
+   "what": "The red flap looked smashed and torn in the close-up: the rig turned it the wrong way, so it swung DOWN into the drain hole instead of up, and its back edge sat inside the overflow pipe",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "test 18: flap lifts up on its hinge; pipe moved back 1.4 cm, cap a little smaller, two arms either side of the pipe; s06-s10, s14, s19, s24 re-rendered",
+   "why_left": ""
+  },
+  {
+   "id": "F41",
+   "time_s": 14.0,
+   "what": "The chain seemed to run down inside the overflow pipe (it hung in front of it, lined up with it)",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "test 18: camera from the right, chain hangs clear; the chain's top also now follows the arm's real 22-degree lift (it used 26)",
+   "why_left": ""
+  },
+  {
+   "id": "F42",
+   "time_s": 9.5,
+   "what": "The bent pipe looks dry while the voice says it holds water up to a hump",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "must",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Checked against the model: water fills the bowl side of the pipe exactly to the hump's floor (the weir, 26 cm), and the pipe's crown above it is air. That is the real resting state; the arch above the water is the part of the pipe the flush fills later (s09)."
+  },
+  {
+   "id": "F43",
+   "time_s": 29.0,
+   "what": "The last of the draining water from above looks like a blue ball with blocky marks",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "swirl bands fade out before the bowl is down to its last puddle; s11 re-rendered",
+   "why_left": ""
+  },
+  {
+   "id": "F44",
+   "time_s": 13.0,
+   "what": "The flap is pink in the tank shots and red in the close-ups",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "test 18: a small red glow keeps it red under the tank water",
+   "why_left": ""
+  },
+  {
+   "id": "F45",
+   "time_s": 36.3,
+   "what": "The flap jumps shut in one step",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "s14 now runs the close half a second earlier, so it shuts on 'closes' inside the shot",
+   "why_left": ""
+  },
+  {
+   "id": "F46",
+   "time_s": 43.0,
+   "what": "'A thin tube' opens on a big blurry purple valve; the tube is hard to find",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "s19 opens from the front-left, over the valve, onto the tube and the pipe's mouth",
+   "why_left": ""
+  },
+  {
+   "id": "F47",
+   "time_s": 4.5,
+   "what": "The bucket is cut off by the frame's right edge for most of the pour",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "s02 framed 3 cm further right; re-rendered",
+   "why_left": ""
+  },
+  {
+   "id": "F48",
+   "time_s": 11.2,
+   "what": "BENT PIPE / THE HUMP card still up on the first frame of the handle shot",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "One frame (the card's out-time equals the cut); invisible at 30 fps."
+  },
+  {
+   "id": "F49",
+   "time_s": 37.5,
+   "what": "The float barely moves on 'a yellow float sinks'",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "It rides down about 6 cm in s15 (checked at full size); the tank is already part-drained, which is true to the flush."
+  },
+  {
+   "id": "F50",
+   "time_s": 20.0,
+   "what": "SHOWN SLOWED DOWN stays up for about 20 s under the caption",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The label is the honest note on those shots; small and below the caption."
+  },
+  {
+   "id": "F51",
+   "time_s": 60.0,
+   "what": "The film ends mid-flush on a small wide cut-away",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Ends on the flush the film explained, with the payoff card; a hold would push past 61 s."
+  },
+  {
+   "id": "F52",
+   "time_s": 50.0,
+   "what": "The cup appears out of thin air above the cut-away",
+   "found_by": "fresh viewer 1 (final v1)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "It pours from frame 0 of the shot, as in the hook."
   }
  ]
 }

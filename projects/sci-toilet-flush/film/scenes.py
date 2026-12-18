@@ -63,7 +63,7 @@ def build(S, et=const(REST), eb=None, cut=None, axis="X", tank_front=None, rim=T
 
 def spin_of(eb, k=1.0):
     """Swirl on the bowl's water: (phase, strength) while the bowl drains."""
-    return lambda t: (-9.0 * t, k * .9 * (ss(eb(t), FL.E_RISE[0], FL.E_RISE[1]) * (1 - ss(eb(t), FL.E_AIR[1] - .4, FL.E_AIR[1] + .4))))
+    return lambda t: (-9.0 * t, k * .9 * (ss(eb(t), FL.E_RISE[0], FL.E_RISE[1]) * (1 - ss(eb(t), FL.E_AIR[0] - .7, FL.E_AIR[0]))))      # gone before the bowl is down to its last puddle
 
 
 def section_lights(target, r, key=1.0):
@@ -129,7 +129,7 @@ def s02(S):
     splash("BucketDrop", S, (LAND.x - 2, LAND.y, W_LEVEL + 2), lambda t: (t, flow(t)), 30, 4, .45, 10, 70)
     ripples("BucketRip", S, (LAND.x - 2, LAND.y, W_LEVEL + 1.0), flow, 4, 10.0)
     section_lights((0, -10, 30), 110)
-    cam(S, lambda t: (orbit((7, -14, 42), 124 + 10 * t / S.dur, -10 - 6 * t / S.dur, 30), (7, -14, 42), 40), fstop=5.0)      # even move: an ease-out froze the last half second
+    cam(S, lambda t: (orbit((10, -14, 42), 124 + 10 * t / S.dur, -10 - 6 * t / S.dur, 30), (10, -14, 42), 40), fstop=5.0)      # even move: an ease-out froze the last half second
 
 
 # ====================================================================================================================
@@ -178,7 +178,7 @@ def s06(S):
     et = lambda t: t - tl + .25
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     section_lights((-3, 27, 58), 75)
-    cam(S, lambda t: (B.lerp((-12, -40, 86), (-8, -32, 80), B.smooth(t, 0, S.dur)), (-3, 27, 61), 40))
+    cam(S, lambda t: (B.lerp((22, -36, 86), (20, -29, 80), B.smooth(t, 0, S.dur)), (-3, 27, 61), 40))      # from the right, so the chain hangs clear of the overflow pipe
 
 
 # ====================================================================================================================
@@ -280,11 +280,11 @@ def s13(S):
 def s14(S):
     """Inside the tank: the water drains low, the flap drops onto its seat."""
     tc = S.cue("closes")
-    et = lambda t: FL.E_SHUT[0] - (tc - t) * .75
+    et = lambda t: FL.E_SHUT[0] - (tc - .4 - t) * .75          # the flap is shut as "closes" is said
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     vortex("Vortex", S, (VALVE[0], VALVE[1], 44.8), et)
     section_lights((-4, 27, 52), 70)
-    cam(S, lambda t: (B.lerp((-8, -36, 66), (-6, -26, 60), B.smooth(t, 0, S.dur)), (-3, 27, 50), 40))
+    cam(S, lambda t: (B.lerp((18, -34, 66), (16, -25, 60), B.smooth(t, 0, S.dur)), (-3, 27, 50), 40))
 
 
 @shot("s15", 24)
@@ -343,7 +343,7 @@ def s19(S):
     tgt = lambda t: Vector((0, OVER[1] - 2, 71)).lerp(Vector((0, 6, 36)), k(t))
     arrow("DownArrow", [Vector((-1.0, OVER[1] - 4.2, 69)), Vector((-1.0, OVER[1] - 4.2, 50))], .45, (1.0, 1.0, 1.0), S,
           lambda t: B.smooth(t, .25, .9) * (1 - B.smooth(t, S.dur - .5, S.dur - .2)), 4.0)
-    cam(S, lambda t: (orbit(tgt(t), 50 + 100 * k(t), -72, 46 - 38 * k(t)), tuple(tgt(t)), 40))
+    cam(S, lambda t: (orbit(tgt(t), 50 + 100 * k(t), -40 - 32 * k(t), 46 - 38 * k(t)), tuple(tgt(t)), 40))
 
 
 # ====================================================================================================================

@@ -448,7 +448,7 @@ TRAP_PATH = [(-7, 13), (-3, 12.4), (0.8, 13.2), (3.6, 15.8), (5.6, 20), (7.2, 24
              (14.6, 25), (15.4, 19), (15.5, 9), (15.5, -3)]          # (y, z) of its centre line, x = 0
 VALVE = (0.0, 27.0)                  # the flush valve's hole in the tank floor (x, y)
 FILL = (-14.5, 27.5)                 # the fill valve (x, y)
-OVER = (0.0, 31.6)                   # the overflow pipe (x, y)
+OVER = (0.0, 33.0)                   # the overflow pipe (x, y)
 HANDLE = (-16.5, 17.5, 72.0)         # the handle's pivot on the tank's front face
 TANK = (-23, 23, 17.5, 37.5, 41.0, 79.0)
 TANK_IN = (-21.6, 21.6, 18.9, 36.1, 42.4, 80.5)
@@ -748,17 +748,17 @@ class TankParts:
         for sx in (-1, 1):
             box(f"Ear{sx}", sx * 2.6 - .5, sx * 2.6 + .5, 30.0, 32.3, 44.0, 46.6, tm, .3, .15)
         # flapper: red rubber cap with a dome under it, hinged at the ears
-        rm = M("FlapM", RED, .45, coat=.2, clip=cp)
+        rm = M("FlapM", RED, .45, coat=.2, clip=cp, emit=RED, emit_strength=.35)      # a little glow keeps it red under the tank water
         self.flap_root = B.empty("FlapHinge", (0, 31.0, 45.6))
-        cap = lathe("FlapCap", [(0, -.55), (4.4, -.55), (4.7, -.2), (4.5, .45), (3.6, .8), (0, .9)], rm, 64)
+        cap = lathe("FlapCap", [(0, -.55), (3.75, -.55), (4.0, -.2), (3.85, .45), (3.1, .8), (0, .9)], rm, 64)        # back edge stays in front of the overflow pipe
         dome = lathe("FlapDome", [(0, -2.6), (1.8, -2.4), (2.85, -1.6), (3.1, -.5), (3.0, -.3), (0, -.3)], rm, 48)
         tab = box("FlapTab", -.8, .8, -5.8, -3.8, 0, .5, rm, .3, .15)
-        arm = box("FlapArm", -2.6, 2.6, 2.0, 4.2, -.1, .7, rm, .4, .2)
+        arm = join([box(f"FlapArm{sx}", sx * 2.0 - .45, sx * 2.0 + .45, -3.2, 1.0, -.1, .7, rm, .3, .15) for sx in (-1, 1)], "FlapArm")     # two arms, either side of the pipe
         for o in (cap, dome):
             o.location = (0, y - 31.0, 0)
             o.parent = self.flap_root
         tab.parent = arm.parent = self.flap_root
-        B.track(self.flap_root, "rotation_euler", lambda t: (math.radians(flap(t)), 0, 0), S)
+        B.track(self.flap_root, "rotation_euler", lambda t: (-math.radians(flap(t)), 0, 0), S)      # negative about x: the front lifts
         # handle and arm: they turn about the handle's axis (along y)
         cm = chrome_mat()
         hx, hy, hz = HANDLE
@@ -824,11 +824,11 @@ class TankParts:
         L = 26.6                                               # chain length, a little slack
 
         def ends(t):
-            a = -math.radians(26) * handle(t)
+            a = -math.radians(ARM_DEG) * handle(t)
             r = Vector((tip0.x - hx, 0, tip0.z - hz))
             rot = Matrix.Rotation(a, 3, "Y")
             top = Vector((hx, tip0.y, hz)) + rot @ r
-            ang = math.radians(flap(t))
+            ang = -math.radians(flap(t))
             v = Vector((0, -4.8, .25))
             v = Matrix.Rotation(ang, 3, "X") @ v
             bot = Vector((0, 31.0, 45.6)) + v
