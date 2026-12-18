@@ -218,7 +218,7 @@
    "id": "12",
    "tone": "explain",
    "role": "evidence",
-   "text": "A cup is too small to fill the bent pipe. It just trickles over.",
+   "text": "A cup is too small to fill the bent pipe. Its water just trickles over.",
    "stress": [
     "too small",
     "trickles over"
@@ -227,10 +227,10 @@
    "speed": 0.82,
    "pauseBeforeS": 0.0,
    "pauseAfterS": 0.18,
-   "wpm": 166,
-   "seconds": 5.05,
+   "wpm": 160,
+   "seconds": 5.62,
    "start": 49.37,
-   "heard": "A cup is too small to fill the bent pipe. It just trickles over.",
+   "heard": "A cup is too small to fill the bent pipe. It's water just trickles over.",
    "wordsOk": true
   },
   {
@@ -248,7 +248,7 @@
    "pauseAfterS": 0.24,
    "wpm": 154,
    "seconds": 4.67,
-   "start": 54.87,
+   "start": 55.435,
    "heard": "So your tank is the bucket and falling water does the pulling.",
    "wordsOk": true
   }

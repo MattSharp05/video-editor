@@ -220,8 +220,8 @@
    "id": "12",
    "role": "evidence",
    "tone": "explain",
-   "text": "A cup is too small to fill the bent pipe. It just trickles over.",
-   "caption": "A cup is too small to fill the bent pipe. It just trickles over.",
+   "text": "A cup is too small to fill the bent pipe. Its water just trickles over.",
+   "caption": "A cup is too small to fill the bent pipe. Its water just trickles over.",
    "stress": [
     "too small",
     "trickles over"

@@ -24,7 +24,7 @@ L = [
   ["thin tube", "bowl"], "A quick side note, light and friendly; point at \"thin tube\".", 1, ["L5"], ["F17"], None),
  ("11", "mechanism", "explain", "Then the float rises and switches the water off.", None,
   ["float rises", "off"], "Satisfied and neat: rise on \"float rises\", then a crisp, final \"off\", like closing a lid.", 1, ["L6"], ["F16"], None),
- ("12", "evidence", "explain", "A cup is too small to fill the bent pipe. It just trickles over.", None,
+ ("12", "evidence", "explain", "A cup is too small to fill the bent pipe. Its water just trickles over.", None,
   ["too small", "trickles over"], "Back to the trick, a little knowing: shrink your voice on \"a cup\", lean on \"too small\", then let it dribble gently on \"trickles over\".", 1, [], ["F31", "F32", "F06"], None),
  ("13", "payoff", "payoff", "So your tank is the bucket, and falling water does the pulling!", None,
   ["tank is the bucket", "pulling"], "A beat before it. Slow and sure, the whole trick in one line; smile on \"tank is the bucket\" and drop the pitch on \"pulling\".", 1, [], ["F31", "F11", "F12"], None),
