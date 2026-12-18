@@ -64,7 +64,7 @@ class Door:
             r_.parent = R_
         if frame:
             wm = wood("FrameM", hexc("#FFFFFF"), .4)
-            wc = M("FrameCut", hexc("#FFF1DA"), .55, .03, brushed=((3, 3, .22), 4, .25))
+            wc = M("FrameCut", hexc("#CFE2FA"), .55, .03, brushed=((3, 3, .22), 4, .25))
             y1 = EDGE - .35
             fr = box("Frame", -.6, DX1 + 1, y1 - 9, y1, -60, 60, wm)
             cs = [box("SH", BX - 1.6, BX + 1.6, y1 - 6.2, y1 + 1, -2.45, 2.45, wc)]

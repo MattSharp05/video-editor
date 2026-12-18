@@ -1,0 +1,127 @@
+[
+ {
+  "id": "F01",
+  "time_s": 117,
+  "shot": "s03",
+  "what": "The slicing light sheet (a full glowing plane) hid the door and lock while it swept.",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ },
+ {
+  "id": "F02",
+  "time_s": 540,
+  "shot": "s10",
+  "what": "Ride-along macro: depth of field so shallow the key and pins blurred; key reads pale blue.",
+  "found_by": "self (board v0)",
+  "severity": "med",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F03",
+  "time_s": 981,
+  "shot": "s17",
+  "what": "Bolt seen against two flat beige slabs: a purple block with no context.",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": "",
+  "fix": "Now the s16 inside view continued, pushing in on the bolt."
+ },
+ {
+  "id": "F04",
+  "time_s": 1173,
+  "shot": "s20",
+  "what": "Glow meant for one top pin lit all five, and the red glow turned blue pins magenta (colour rule).",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ },
+ {
+  "id": "F05",
+  "time_s": 1229,
+  "shot": "s21",
+  "what": "Glow meant for one bottom pin lit all five.",
+  "found_by": "self (board v0)",
+  "severity": "med",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ },
+ {
+  "id": "F06",
+  "time_s": 1338,
+  "shot": "s22",
+  "what": "Shot crashed: cue word \"can't\" (cues drop punctuation, so \"cant\").",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ },
+ {
+  "id": "F07",
+  "time_s": 1412,
+  "shot": "s23",
+  "what": "Key lying flat on a white table on a lime-white world: silver key almost invisible.",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": "",
+  "fix": "Side view on coral, like the cutaways."
+ },
+ {
+  "id": "F08",
+  "time_s": 1478,
+  "shot": "s24",
+  "what": "Paper sheets far from the key's cuts; step line under the key from parallax; cue 'four' is in s23 (crash).",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": "",
+  "fix": "Sheets now fill the lower cut to the next cut's height."
+ },
+ {
+  "id": "F09",
+  "time_s": 1566,
+  "shot": "s25",
+  "what": "Twin key covered the orange key, so the two heads and bumps could not be compared.",
+  "found_by": "self (board v1)",
+  "severity": "med",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": "",
+  "fix": "Keys now one above the other, joined by green guides."
+ },
+ {
+  "id": "F10",
+  "time_s": 1760,
+  "shot": "s28",
+  "what": "Door swung outward toward the viewer (hinge sign).",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ },
+ {
+  "id": "F11",
+  "time_s": 0,
+  "shot": "s01",
+  "what": "Hook: key head filled the frame; bumps not readable in the first second.",
+  "found_by": "self (board v0)",
+  "severity": "high",
+  "status": "fixed",
+  "checked_by": "self, board v1",
+  "why_left": ""
+ }
+]

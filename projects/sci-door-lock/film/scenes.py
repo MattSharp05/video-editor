@@ -19,9 +19,17 @@ def shot(name, samples=24):
     return deco
 
 
-def inside(c1="#FFD29A", c2="#FF9E6B", target=C, r=12, az=-35, k=1.0):
+def inside(c1="#FFE2B8", c2="#FFC58F", target=C, r=12, az=-35, k=1.0):
     studio(c1, c2, .95)
     lights(target, r, k, 1.0, 1.0, az)
+
+
+# one soft world per chapter: light enough that the silver key and gold plug keep their colour (board v1 judge)
+WARM = ("#FFE2B8", "#FFC58F")       # meeting the parts
+SKY = ("#D2ECFF", "#9FD3FF")        # blocked
+AQUA = ("#BDEFFF", "#6FCFEA")       # the right key
+LILAC = ("#ECE2FF", "#CDB8FF")      # wrong keys
+BOLT = ("#FFF1E0", "#FFD9B8")       # bar and bolt
 
 
 def outside(top="#4DB8FF", low="#E9F8FF"):
@@ -64,10 +72,10 @@ def s01(S):
     """Frame 0: the key already sliding towards the keyhole of a yellow front door, in the sun."""
     outside(); Door(S)
     k = Key(RIGHT)
-    L = Lock(S, k, lambda t: 6.2 * (1 - out_(t, -.25, 1.55, 2.4)), cut=None)
-    o = lambda t: 6.2 * (1 - out_(t, -.25, 1.55, 2.4))
+    o = lambda t: 6.2 * (1 - sm(t, -.7, 1.75))           # already moving at frame 0, gently (no ghosting)
+    L = Lock(S, k, o, cut=None)
     c = lambda t: Vector((-2.2, 0, .2)).lerp(Vector((-1.2, 0, .1)), sm(t, 0, S.dur))
-    cam(S, lambda t: (c(t) + Vector((-5.5 + 1.0 * sm(t, 0, S.dur), -12.5, 2.2)), c(t)), 50, 1.4, focus=lambda t: (Key.TIP - o(t) - 2.6, 0, .2))
+    cam(S, lambda t: (c(t) + Vector((-4.2 + .8 * sm(t, 0, S.dur), -12, 2.2)), c(t)), 50, 1.4, focus=lambda t: (Key.TIP - o(t) - 2.6, 0, .2))
 
 
 @shot("s02", 28)
@@ -89,6 +97,11 @@ def s03(S):
     a = .45
     pos = lambda t: -11 + 11 * sm(t, a, S.dur - .55)
     sl = slicer(S, pos, sheet=False)
+    gm = glow("RimG", MINT, 9)                      # a glowing frame rides the cut, so the slicing reads
+    for nm, (x0, x1, z0, z1) in dict(T=(-3, 11, 6.9, 7.1), Bo=(-3, 11, -7.1, -6.9), L=(-3.1, -2.9, -7, 7), R=(10.9, 11.1, -7, 7)).items():
+        r_ = box("Rim" + nm, x0, x1, -.06, .06, z0, z1, gm); r_.visible_shadow = False
+        B.track(r_, "location", lambda t: (0, pos(t) - .08, 0), S)
+        B.visible(r_, lambda t: .2 < t < S.dur - .45, S)
     Door(S, live=sl)
     Lock(S, Key(RIGHT), lambda t: 0, cut=sl)
     lights((2.6, 0, .5), 16, .8, .7, .9, -20)
@@ -100,9 +113,9 @@ def s03(S):
 @shot("s04")
 def s04(S):
     """'The gold part': the cut lock alone; the plug lights up."""
-    inside()
+    inside(*WARM)
     L = Lock(S, Key(RIGHT), lambda t: 6.5)
-    hl(L.mt["plug"], lambda t: sm(t, S.cue("gold") - .1, S.cue("part")), S, GOLD, 1.2)
+    hl(L.mt["plug"], lambda t: sm(t, S.cue("gold") - .1, S.cue("part")), S, GOLD, 2.0)
     hl(L.mt["plugcut"], lambda t: sm(t, S.cue("gold") - .1, S.cue("part")), S, GOLD, .8)
     c = Vector(C) + Vector((-.2, 0, -.5))
     cam(S, lambda t: (orbit(c, 21 - 2 * sm(t, 0, S.dur), -18 + 8 * t, 14), c), 50, .25)
@@ -111,15 +124,15 @@ def s04(S):
 @shot("s05")
 def s05(S):
     """'that turns is the plug': the plug slides out of its housing, spins, and slides back."""
-    inside()
-    L = Lock(S, None, cut=None, pins=False)
+    inside(*WARM)
+    L = Lock(S, None, pins=False, springs=False)          # the cutaway from s04, emptied so the plug can come out
     hl(L.mt["plug"], lambda t: 1, S, GOLD, .9)
     t0 = .05
     B.track(L.turner, "location", lambda t: (-6.2 * sm(t, t0, t0 + .6) * (1 - sm(t, S.dur - .55, S.dur - .05)), 0, 0), S)
     L.turn = lambda t: 360 * sm(t, t0 + .35, S.dur - .5)
     B.track(L.turner, "rotation_euler", lambda t: (math.radians(L.turn(t)), 0, 0), S)
-    c = Vector((-1, 0, .3))
-    cam(S, lambda t: (orbit(c, 26, -38 + 6 * t, 18), c), 50, .25)
+    c = Vector((1.0, 0, .9))
+    cam(S, lambda t: (orbit(c, 27, -22 + 5 * t, 14), c), 50, .25)
 
 
 # ---------- 4: the pins ----------
@@ -135,7 +148,7 @@ def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32):
 @shot("s06")
 def s06(S):
     """'Springs push blue pins': the pins fly into their holes, the springs after them."""
-    inside("#FFE59A", "#FFB45C")
+    inside(*WARM)
     L = Lock(S, None, fly=fly_in(-.15, .15))
     c = Vector(C) + Vector((0, 0, .1))
     cam(S, lambda t: (orbit(c, 22 - 3 * sm(t, 0, S.dur), 16 - 10 * t, 10), c), 50, .25)
@@ -144,7 +157,7 @@ def s06(S):
 @shot("s07")
 def s07(S):
     """'down onto red pins': macro on the last stack; its spring snaps in and bounces the pair down."""
-    inside("#FFE59A", "#FFB45C")
+    inside(*WARM)
     f0 = fly_in(-1.6, .15)
     t1 = S.cue("red") - .2
 
@@ -164,18 +177,21 @@ def s07(S):
 @shot("s08")
 def s08(S):
     """'Without a key': end view through the middle pin; the plug tries to turn and stops against the blue pin."""
-    inside("#BFE9FF", "#7FC8FF", (2.5, 0, 1.2), 12, -120)
+    inside(*SKY, (2.5, 0, 1.2), 12, -120)
     tries = lambda t: 2.2 * (sm(t, .35, .55) * (1 - sm(t, .7, .95)) + sm(t, 1.05, 1.25) * (1 - sm(t, 1.4, 1.65)))
     L = Lock(S, None, None, tries, cut=("x", 2))
-    hl(L.mt["blue"], lambda t: sm(t, .45, .55) * (1 - sm(t, .7, .9)) + sm(t, 1.15, 1.25) * (1 - sm(t, 1.4, 1.6)), S, hexc("#7FA8FF"), 1.4)
+    jam = lambda t: sm(t, .5, .56) * (1 - sm(t, .62, .9)) + sm(t, 1.2, 1.26) * (1 - sm(t, 1.32, 1.6))
+    hl(own(L.blue[2]), jam, S, hexc("#7FA8FF"), 1.4)
+    ring((XP[2] - .4, 0, R), RED_HOT, lambda t: .3 + .9 * jam(t), S, .85, 9, axis="x")
+    shake = lambda t: .05 * jam(t) * sin(70 * t)                       # the jolt when the plug hits the pin
     c = Vector((XP[2], 0, 1.0))
-    cam(S, lambda t: (c + Vector((-10 - .8 * t, -2.2, 1.4)), c, 50), 50)
+    cam(S, lambda t: (c + Vector((-10 - .8 * t, -2.2 + shake(t), 1.4)), c + Vector((0, shake(t), 0)), 50), 50)
 
 
 @shot("s09")
 def s09(S):
     """'blue pins poke into the plug and block it': side cut; the line lights where every blue pin crosses it."""
-    inside("#BFE9FF", "#7FC8FF")
+    inside(*SKY)
     L = Lock(S, None)
     o, st = L.line(color=RED_HOT, k=8)
     B.track(st, "default_value", lambda t: 8 * sm(t, S.cue("poke") - .1, S.cue("into")), S)
@@ -189,20 +205,18 @@ def s09(S):
 @shot("s10", 28)
 def s10(S):
     """SHOWPIECE: ride along the key. Low macro beside the teeth as the key slides in; the red pins hop over the bumps."""
-    inside("#B6F0FF", "#58C9F5")
-    key_wall(S, y=16)
+    inside(*AQUA)
     o = lambda t: 5.8 * (1 - sm(t, 0, S.dur + .9))
     L = Lock(S, Key(RIGHT), o)
     tip = lambda t: Key.TIP - o(t)
     c = lambda t: Vector((tip(t) - 1.6, 0, .3))
-    cam(S, lambda t: (c(t) + Vector((-2.3, -5.4, .9)), c(t) + Vector((.4, 0, .25)), 40), 40, .06)
+    cam(S, lambda t: (c(t) + Vector((-2.6, -6.4, 1.1)), c(t) + Vector((.5, 0, .35)), 40), 40, .3)
 
 
 @shot("s11")
 def s11(S):
     """'red pins ride over its bumps': the whole cut lock; every stack bobs up and down until the key is home."""
-    inside("#B6F0FF", "#58C9F5")
-    key_wall(S, y=16)
+    inside(*AQUA)
     o = lambda t: 5.8 * (1 - sm(t, -.9, S.dur - .25))
     L = Lock(S, Key(RIGHT), o)
     c = Vector(C) + Vector((-.6, 0, -.3))
@@ -213,8 +227,7 @@ def s11(S):
 @shot("s12", 28)
 def s12(S):
     """SHOWPIECE: the line. The key settles home; each gap meets the line along the plug's edge and the line turns green."""
-    inside("#B6F0FF", "#58C9F5")
-    key_wall(S, y=16)
+    inside(*AQUA)
     L = Lock(S, Key(RIGHT), lambda t: .35 * (1 - sm(t, 0, .5)))
     o, st = L.line(color=GREEN, k=7)
     B.track(st, "default_value", lambda t: 7 * sm(t, .45, .8), S)
@@ -227,7 +240,7 @@ def s12(S):
 @shot("s13")
 def s13(S):
     """'just out of the plug': end view at a pin; the gap sits exactly on the plug's edge."""
-    inside("#B6F0FF", "#58C9F5", (2.5, 0, 1.2), 12, -120)
+    inside(*AQUA, (2.5, 0, 1.2), 12, -120)
     L = Lock(S, Key(RIGHT), lambda t: 0, cut=("x", 1))
     o, st = L.line(color=GREEN, k=7, y=-.0, w=.03, x0=XP[1] - .2, x1=XP[1] + .2)
     ring((XP[1] - .3, 0, R), GREEN, lambda t: out_(t, S.cue("out") - .15, S.cue("out") + .2, 2), S, .5, 8, axis="x")
@@ -239,7 +252,7 @@ def s13(S):
 @shot("s14")
 def s14(S):
     """'Now nothing blocks the plug': end view; the plug turns a quarter, the red pin rides with it, the blue pin stays."""
-    inside("#C9FFD8", "#6EE59A", (2.5, 0, 1.2), 12, -120)
+    inside(*AQUA, (2.5, 0, 1.2), 12, -120)
     t0 = S.cue("nothing")
     L = Lock(S, Key(RIGHT), lambda t: 0, lambda t: 90 * sm(t, t0 + .1, S.dur + .9), cut=("x", 2))
     c = Vector((XP[2], 0, .7))
@@ -249,7 +262,7 @@ def s14(S):
 @shot("s15")
 def s15(S):
     """'so it turns': three-quarter view, whole plug in the cut housing; the red pins swing round with it."""
-    inside("#C9FFD8", "#6EE59A")
+    inside(*AQUA)
     L = Lock(S, Key(RIGHT), lambda t: 0, lambda t: 25 + 65 * sm(t, -.4, S.dur - .2), plugcut=False)
     c = Vector(C) + Vector((-.5, 0, -.3))
     cam(S, lambda t: (orbit(c, 19, -30 + 5 * t, 22), c), 50, .25)
@@ -261,27 +274,27 @@ TURN = lambda T: 90 * sm(T, T16 + .9, 33.55)  # the plug's turn, film time: bar 
 @shot("s16", 28)
 def s16(S):
     """SHOWPIECE: from inside the house, the back half of the door cut away; the pink bar turns the arm, the purple bolt slides back."""
-    sky("#FFB0D6", "#FFF0F6")
+    studio(*BOLT, .95)
     lights((7, -4, 0), 22, 1.0, 1.0, 1.0, 125)
     an = lambda t: TURN(t + T16)
     Door(S, cut=5.72, wall=False, back=True)
     Bolt(S, an)
     Lock(S, Key(RIGHT), lambda t: 0, an, cut=None, pins=False)
     hl(M("BarM", PINK, .26, .06), lambda t: sm(t, S.cue("bar") - .1, S.cue("bar") + .2), S, PINK, .9)
-    c = Vector((7, -4.4, -.8))
-    cam(S, lambda t: (c + Vector((26 - 3 * sm(t, 0, S.dur), 4, 6.5)), c), 50, .4)
+    c = lambda t: Vector((4.5, -3.2, -.4)).lerp(Vector((7, -4.4, -.8)), sm(t, 0, S.dur))
+    cam(S, lambda t: (c(t) + Vector((40 - 14 * sm(t, 0, S.dur), 9 - 5 * sm(t, 0, S.dur), 11 - 4.5 * sm(t, 0, S.dur))), c(t)), 50, .6)
 
 
 @shot("s17")
 def s17(S):
     """'the bolt back': at the door's edge, seen from the gap; the bolt leaves the frame and the door is free."""
-    sky("#FFB0D6", "#FFF0F6")
+    studio(*BOLT, .95)
     lights((7, -9, 0), 18, 1.0, 1.0, 1.0, 125)
     an = lambda t: TURN(t + T17)
     Door(S, cut=5.72, wall=False, back=True)
     Bolt(S, an)
     Lock(S, Key(RIGHT), lambda t: 0, an, cut=None, pins=False)
-    c = lambda t: Vector((7, -4.4, -.8)).lerp(Vector((BX, -7.6, -.6)), sm(t, 0, S.dur))
+    c = lambda t: Vector((7, -4.4, -.8)).lerp(Vector((BX, -9.0, -.6)), sm(t, 0, S.dur))
     cam(S, lambda t: (c(t) + Vector((22 - 4 * sm(t, 0, S.dur), 4, 6.5)), c(t)), 50, .4)
 
 
@@ -289,17 +302,16 @@ def s17(S):
 @shot("s18", 28)
 def s18(S):
     """'Your lock must stop wrong keys too': a grey-headed key glides towards the keyhole."""
-    outside("#FF8FC4", "#FFE6F2")
+    outside()
     Door(S)
     k = Key(WRONG, head="wrong")
-    Lock(S, k, lambda t: 10 - 6.5 * out_(t, -.1, S.dur, 2), cut=None)
+    Lock(S, k, lambda t: 10 - 6.5 * sm(t, -.6, S.dur + .2), cut=None)
     c = Vector((-3, -.3, .2))
     cam(S, lambda t: (orbit(c, 17 - 2 * sm(t, 0, S.dur), -58, 12), c), 50, .3)
 
 
 def wrong_set(S, o=lambda t: 0):
-    inside("#FFC2E0", "#FF77B6")
-    key_wall(S, y=16, board="#FF5FA8")
+    inside(*LILAC)
     return Lock(S, Key(WRONG, head="wrong"), o)
 
 
@@ -336,21 +348,24 @@ def s21(S):
 @shot("s22")
 def s22(S):
     """'Either way, the plug can't turn': end view at pin 4; the plug jerks, jams on the red pin, jerks again."""
-    inside("#FFC2E0", "#FF77B6", (2.5, 0, 1.2), 12, -120)
+    inside(*LILAC, (2.5, 0, 1.2), 12, -120)
     t1 = S.cue("cant")
-    tries = lambda t: 1.6 * (sm(t, t1 - .3, t1 - .15) * (1 - sm(t, t1, t1 + .2)) + sm(t, t1 + .45, t1 + .6) * (1 - sm(t, t1 + .8, t1 + 1.0)))
+    jam = lambda t: sm(t, t1 - .3, t1 - .22) * (1 - sm(t, t1 - .12, t1 + .15)) + sm(t, t1 + .45, t1 + .52) * (1 - sm(t, t1 + .62, t1 + .9))
+    tries = lambda t: 2.0 * jam(t)
     L = Lock(S, Key(WRONG, head="wrong"), lambda t: 0, tries, cut=("x", 3))
-    hl(own(L.red[3]), lambda t: sm(t, t1 - .2, t1), S, RED_HOT, .8)
+    hl(own(L.red[3]), jam, S, RED_HOT, .9)
+    ring((XP[3] - .4, 0, R), RED_HOT, lambda t: .3 + .9 * jam(t), S, .85, 9, axis="x")
+    shake = lambda t: .05 * jam(t) * sin(70 * t)
     c = Vector((XP[3], 0, 1.0))
-    cam(S, lambda t: (c + Vector((-10 + .8 * t, -2.0, 1.5)), c), 50)
+    cam(S, lambda t: (c + Vector((-10 + .8 * t, -2.0 + shake(t), 1.5)), c + Vector((0, shake(t), 0))), 50)
 
 
 # ---------- 12: four sheets of paper ----------
 def paper_set(S):
-    """The key alone, side on, on a warm coral backdrop (same view as the cutaways); a silver key needs a coloured world to read."""
-    studio("#FFB8A0", "#FF7A5C", .8)
+    """The key alone, side on (same view as the cutaways), on a sky-blue backdrop: coral tinted the key pink (judge, board v1)."""
+    studio("#EAF6FF", "#C2E5FF", .9)
     lights((1.5, 0, 0), 12, 1.1, .8, 1.2, -30)
-    box("Back", -40, 40, 6, 7, -40, 40, M("BackM", hexc("#FF8466"), .55, 0, grain=(5, .15)))
+    box("Back", -40, 40, 6, 7, -40, 40, M("BackM", hexc("#6FC3FF"), .55, 0, grain=(5, .15)))
 
 
 @shot("s23")
@@ -372,12 +387,12 @@ def s24(S):
     x = XP[1]
     for i in range(4):
         tA = -.15 + .2 * i
-        o = box(f"Sheet{i}", x - .12, x + .12, -.32, .32, 0, th * .92, M(f"Pap{i % 2}", hexc("#FFFFFF" if i % 2 == 0 else "#DCEBFF"), .7, 0))
+        o = box(f"Sheet{i}", x - .12, x + .12, -.75, .32, 0, th * .92, M(f"Pap{i % 2}", hexc("#FFF6C2" if i % 2 == 0 else "#FFE27A"), .7, 0))
         B.track(o, "location", lambda t, i=i, tA=tA: (.01 * (i % 2), 0, lo + i * th + 2.5 * (1 - out_(t, tA, tA + .3, 3))), S)
-    ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.34, -.31, hi - .008, hi + .008, glow("StepG", RED_HOT, 6))
+    ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.78, -.75, hi - .008, hi + .008, glow("StepG", RED_HOT, 6))
     B.track(ln, "scale", lambda t: (max(.001, sm(t, S.cue("taller") - .2, S.cue("taller") + .2)), 1, 1), S)
     c = Vector(((XP[0] + XP[1]) / 2, 0, lo + .05))
-    cam(S, lambda t: (c + Vector((-.1 + .1 * t, -6.6 + .4 * t, .06)), c), 50, .3)
+    cam(S, lambda t: (c + Vector((-.1 + .1 * t, -4.4 + .3 * t, .06)), c), 50, .3)
 
 
 # ---------- 13: twins ----------
@@ -401,8 +416,7 @@ def s25(S):
 @shot("s26")
 def s26(S):
     """'key fits your lock too': the twin key in the cut lock; the line goes green and the plug starts to turn."""
-    inside("#B6F0FF", "#58C9F5")
-    key_wall(S, y=16)
+    inside(*AQUA)
     o = lambda t: 2.5 * (1 - sm(t, -.3, .9))
     L = Lock(S, Key(RIGHT, head="twin", name="Twin"), o, lambda t: 40 * sm(t, 1.3, S.dur + .4), plugcut=False)
     ln, st = L.line(color=GREEN, k=7)
@@ -415,7 +429,7 @@ def s26(S):
 @shot("s27")
 def s27(S):
     """'So your lock doesn't know you': the cut lock in the door, the orange key home; every pin rests on its bump; slow pull back."""
-    outside("#FFD29A", "#FFF4E0")
+    outside()
     lights((2.6, 0, .5), 16, .8, .7, .9, -20)
     sl = slicer(S, lambda t: 0, sheet=False)
     Door(S, live=sl)
@@ -432,7 +446,7 @@ def s28(S):
     t0 = S.cue("feels") - .3
     an = lambda t: 90 * sm(t, t0, t0 + .9)
     hinge = B.empty("Hinge", (0, 30, 0))
-    sw = lambda t: 34 * sm(t, t0 + 1.1, S.dur + 1.0)
+    sw = lambda t: 72 * sm(t, t0 + .95, S.dur - .25)          # opens fully before the end: no stop mid-swing
     B.track(hinge, "rotation_euler", lambda t: (0, 0, math.radians(sw(t))), S)
     d = Door(S, frame=False, wall=False)
     d.root.parent = hinge
@@ -443,8 +457,11 @@ def s28(S):
     fr.door.hide_render = True
     hall = B.area("Hall", (14, -12, 4), (0, -6, 0), 9000, 20, (1, .86, .6))
     hall.visible_camera = False
-    c = lambda t: Vector((0, -3, -2)).lerp(Vector((0, -6, -4)), sm(t, 0, S.dur))
-    cam(S, lambda t: (c(t) + Vector((-22 - 8 * sm(t, 0, S.dur), -9, 5)), c(t)), 50, .6)
+    box("HallWall", 34, 36, -80, 60, -70, 50, M("HallM", hexc("#FFB86B"), .6, 0, grain=(4, .15)))    # a warm room behind the door
+    box("HallFloor", 9, 36, -80, 60, -62, -60, M("HallF", hexc("#E58B4E"), .5, 0, grain=(3, .2)))
+    lk = lambda t: Vector((30 * sin(math.radians(sw(t))), 30 - 30 * cos(math.radians(sw(t))), 0))   # the lock, riding the door
+    c = lambda t: lk(t) * .55 + Vector((0, -3, -2)).lerp(Vector((0, -9, -4)), sm(t, 0, S.dur))
+    cam(S, lambda t: (c(t) + Vector((-22 - 8 * sm(t, 0, S.dur), -9 - 6 * sm(t, 0, S.dur), 5)), c(t)), 50, .6)
 
 
 if __name__ == "__main__":

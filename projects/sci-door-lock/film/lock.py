@@ -21,7 +21,7 @@ H = lambda d: TOP - STEP * d              # height of a cut
 LEN = [R - H(d) for d in RIGHT]           # bottom pins are made for this key
 
 TEAL, GOLD, RED, BLUE = hexc("#12A99B"), hexc("#FFB726"), hexc("#FF2E3E"), hexc("#1E63FF")
-LIME, SILVER, ORANGE, VIOLET = hexc("#A8E61D"), hexc("#E9EEF5"), hexc("#FF7A1A"), hexc("#7A4DFF")
+LIME, SILVER, ORANGE, VIOLET = hexc("#A8E61D"), hexc("#BCC6D6"), hexc("#FF7A1A"), hexc("#7A4DFF")
 MINT = hexc("#B9FFE9")
 
 
@@ -29,12 +29,12 @@ def mats():
     return dict(
         shell=M("Shell", TEAL, .34, .05, grain=(38, .10), coat=.35),
         shellcut=M("ShellCut", hexc("#6FE3D3"), .42, .03, brushed=((1, 1, 14), 5, .22)),
-        plug=M("Plug", GOLD, .26, .04, metal=.75, brushed=((.6, 9, 9), 6, .16)),
+        plug=M("Plug", GOLD, .28, .04, metal=.45, brushed=((.6, 9, 9), 6, .16)),
         plugcut=M("PlugCut", hexc("#FFD36B"), .36, .03, metal=.35, brushed=((1, 1, 14), 5, .20)),
         red=M("RedPin", RED, .22, .03, metal=.25, coat=.6), blue=M("BluePin", BLUE, .22, .03, metal=.25, coat=.6),
-        spring=M("Spring", LIME, .22, 0, metal=.35, coat=.5), key=M("KeyM", SILVER, .23, .022, metal=.85, brushed=((.5, 10, 10), 7, .10)),
+        spring=M("Spring", LIME, .22, 0, metal=.35, coat=.5), key=M("KeyM", SILVER, .24, .022, metal=.65, brushed=((.5, 10, 10), 7, .10)),
         keycut=M("KeyCut", hexc("#FFFFFF"), .18, .022, metal=.6), head=M("KeyHead", ORANGE, .32, .06, coat=.5, grain=(60, .05)),
-        wrong=M("WrongHead", hexc("#4A4F5C"), .32, .06, coat=.5, grain=(60, .05)), twin=M("TwinHead", hexc("#2FB7E8"), .32, .06, coat=.5, grain=(60, .05)), steel=M("Steel", hexc("#C9D2E0"), .28, .03, metal=.9))
+        wrong=M("WrongHead", hexc("#8E95A6"), .32, .06, coat=.5, grain=(60, .05)), twin=M("TwinHead", hexc("#2FB7E8"), .32, .06, coat=.5, grain=(60, .05)), steel=M("Steel", hexc("#C9D2E0"), .28, .03, metal=.9))
 
 
 # ---------- solids ----------
