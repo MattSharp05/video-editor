@@ -195,8 +195,8 @@
   "what": "At two frames a second the hand doesn't visibly step (it steps 1.2 degrees, five times a second)",
   "found_by": "sound-off viewer, draft",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "hook camera now held still (s01 refix); round-2 viewer still finds 1.2-degree steps small: see W29",
   "why_left": ""
  },
  {
@@ -215,8 +215,8 @@
   "what": "Gold fourth wheel sits in front of the fork's left jewel from the s07-s10 cameras, so the jewel looks caught in the wrong gear (in the model they are 1.36 apart in plan and 0.9 apart in height)",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, s10 refix frames 18-26 and test5 sheet: the gold wheel in front of the jewel was the centre wheel (teeth 0.3 above the entry jewel, overlapping it in plan by 0.15); it is left out of s08-s10. Round-2 viewer saw no wrong-gear clash",
   "why_left": ""
  },
  {
@@ -225,8 +225,8 @@
   "what": "The catch in s10 happens at the left jewel, which the gold wheel hides: 'the fork catches the gear again' shows no catch",
   "found_by": "round-1 viewer, v1 frames; me, s10 frames 12-60",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "round-2/3 viewers: the catch is now at an unhidden jewel (centre wheel out of s08-s10); its size is W44",
   "why_left": ""
  },
  {
@@ -235,8 +235,8 @@
   "what": "Day spin shows hands whirling, which reads as hours wrong; the card says only +5 (gain), the voice says gain or lose",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "card now '+5 or -5 SECONDS' with 'A DAY' under it (round-2 viewer asked for 'a day')",
   "why_left": ""
  },
  {
@@ -245,9 +245,9 @@
   "what": "s08 bump of the pin on the fork is tucked under the blue rim",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "The pin meets the fork under the balance rim in every real watch; s08's camera was lowered (elevation 52 to 30) and the round-2 viewer still calls it hidden. A shot under the rim needs a new camera move and a 7.5 min re-render of s08 and would lose the wide view that shows wheel, fork and gear together, which the round-1 viewer needed to follow the beat."
  },
  {
   "id": "W27",
@@ -255,8 +255,8 @@
   "what": "Push glow washes violet and blue parts out to pale pink or white at the pulses (27.3, 30.0, 32.8, 33.8, 35.8, 40.5-41, 52 s): reads as a glitch",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "glow now mixes to saturated orange; whole-part pulses in s10, s11, s13 replaced by small glows at the touch (round-2 refix). Remaining look: W45, W47, W48",
   "why_left": ""
  },
  {
@@ -265,8 +265,8 @@
   "what": "'around in one minute' runs in 3 s; a child may take a minute to be 3 s",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "'SPED UP' tag over the counter in s14",
   "why_left": ""
  },
  {
@@ -275,9 +275,9 @@
   "what": "Hook: the hand's stops are hard to see while the camera pushes in",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "Camera now held still so the stops are the only motion; each stop is a real 1.2 degrees of the seconds hand. A slowed hook would contradict 'five times a second'; s11 later shows each step at a fifth of true speed."
  },
  {
   "id": "W31",
@@ -285,9 +285,9 @@
   "what": "s02 reveal frame dim and brownish, unlike the film's bright look",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "A fill light was added (s02 refix): from 3.6 s on the reveal is bright. For about 0.4 s while the plate lifts overhead the gold wheels mirror its dark underside; more light does not reach a mirror reflection. Round-2 viewer did not raise it."
  },
  {
   "id": "W32",
@@ -295,8 +295,8 @@
   "what": "Hairspring read as a thick cone of coils",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "no change needed: v1 frames 147-157 show thin coils; round-2 viewer called the hairspring close-up a strongest moment",
   "why_left": ""
  },
  {
@@ -305,9 +305,9 @@
   "what": "Fork enters s07 as a blur from the top of the frame on 'fork'",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "minor",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "Minor; the fork drops in on 'fork' with motion blur and is sharp from 17.0 s. Round-2 viewer did not raise it."
  },
  {
   "id": "W34",
@@ -315,8 +315,8 @@
   "what": "TICK! card runs about 1 s into s11",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "TICK! now from 'and' (31.42 s) to the cut at 33.1 s",
   "why_left": ""
  },
  {
@@ -325,8 +325,158 @@
   "what": "Caption 'around in one' drawn smaller than its neighbours (shrunk to fit the width)",
   "found_by": "round-1 viewer, v1 frames",
   "severity": "minor",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
+  "why_left": "The caption shrinks to fit the phone's safe width for that one 3-word line; splitting would flash a 1-word caption. Minor."
+ },
+ {
+  "id": "W36",
+  "time_s": 29.4,
+  "what": "s10: the wheel had already stopped when the shot opens, so the catch shows no movement; the tooth tip looks tucked under the jewel",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "me, measure_contact.py on s10: the tooth closes its last 0.0087 gap on frame 24 (29.73 s, on 'catches') and holds; the size of the move is W44",
   "why_left": ""
+ },
+ {
+  "id": "W37",
+  "time_s": 30.0,
+  "what": "s10: the catch pulse tinted the whole violet wheel salmon for a moment: reads as a glitch",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "round-3 viewer: no whole-wheel tint; the glow now sits at the touching tooth (its look is W45)",
+  "why_left": ""
+ },
+ {
+  "id": "W38",
+  "time_s": 25.5,
+  "what": "s09: the kick barely shows; fork moves little",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The fork really swings only a few degrees on a kick (the simulated swing); a bigger swing would show a wrong mechanism. The orange front running up the fork marks the kick; three viewer rounds used."
+ },
+ {
+  "id": "W39",
+  "time_s": 34.0,
+  "what": "s11: steel bridges over the escape wheel and fork",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "bridges off in s11 (round-2 refix); round-3 viewer did not raise them",
+  "why_left": ""
+ },
+ {
+  "id": "W40",
+  "time_s": 19.5,
+  "what": "s07: pull-back leaves half the frame empty orange; can't tell the gears stopped",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The pull-back ends on the whole train standing still beside the barrel; reframing needs a 6.6 min re-render of s07 with no viewer round left to check it. Should-level."
+ },
+ {
+  "id": "W41",
+  "time_s": 43.0,
+  "what": "s14: 'SPED UP' small and on the hand's path",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Moved above the counter (y 200) so the hand no longer crosses it; round-3 viewer would like it larger (70-80 px). Minor; no viewer round left."
+ },
+ {
+  "id": "W42",
+  "time_s": 52.0,
+  "what": "s16: orange glow on the already-orange spring barely shows",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Minor: the travelling front runs from the spring through the gears; on the orange barrel it shows least. Recolouring needs an s16 re-render."
+ },
+ {
+  "id": "W43",
+  "time_s": 59.0,
+  "what": "s17: about 3 s of a still watch at the end drags",
+  "found_by": "round-2 viewer, final frames",
+  "severity": "minor",
+  "status": "fixed",
+  "checked_by": "tail cut from 1.5 s to 1.0 s and s17 drifts to the last frame; round-3 viewer: 'the ending is clean and readable'",
+  "why_left": ""
+ },
+ {
+  "id": "W44",
+  "time_s": 29.4,
+  "what": "s10: the violet wheel moves only a little before it stops on 'catches'",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The real drop is 2.5 degrees of the last gear; the tooth now travels those 2.5 degrees inside s10 and stops on frame 24 (29.73 s) against the jewel, measured. Turning it 10 degrees would show a wrong escapement. Three viewer rounds are used, so a bigger staging change (a new close camera) could not be checked."
+ },
+ {
+  "id": "W45",
+  "time_s": 29.8,
+  "what": "s10: the glow at the catch is a soft gradient on half the tooth, spilling onto the jewel and fork; reads as a smear",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "It starts on the contact frame and stays at the touch (round 2 asked for exactly that). A hard flash would need another s10 render that no viewer round is left to check; the TICK! card and the slowed tock mark the catch too."
+ },
+ {
+  "id": "W46",
+  "time_s": 25.0,
+  "what": "s09 (and 23.75 s in s08): a tooth tip looks inside the lower half of a red jewel",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "me, measure_contact.py on s09 and s10 (every 3rd frame): the deepest tooth vertex inside a jewel is 0.0002 (a tooth is 0.22 thick); the jewel is taller than the tooth, so the tooth butts its face below the top edge. No change needed",
+  "why_left": ""
+ },
+ {
+  "id": "W47",
+  "time_s": 25.5,
+  "what": "s09: the whole fork turns orange on 'kicks the fork'; orange over lime looks muddy",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The kick's push runs through the whole fork into the wheel; the viewer called it a working highlight. Changing the colour rule needs s09 re-rendered with no review left."
+ },
+ {
+  "id": "W48",
+  "time_s": 27.5,
+  "what": "s09: balance rim turns salmon while its spiral stays blue",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The push reaching the wheel on 'keeps the wheel swinging'; same reason as W47."
+ },
+ {
+  "id": "W49",
+  "time_s": 31.4,
+  "what": "TICK! card comes in on 'and', 0.7 s before 'tick'",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Starting on 'tick' would hold it 0.45 s; qa asks for at least 1.5 s on screen for a card."
+ },
+ {
+  "id": "W50",
+  "time_s": 47.0,
+  "what": "s15: hands whirl with heavy blur and are cropped at the top: suggests a large error",
+  "found_by": "round-3 viewer, final frames",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The whirl is a whole day passing; the ghost hand lands 5 s ahead and the card now says '+5 or -5 SECONDS / A DAY'. A side-by-side drift shot is a new shot with no review left."
  }
 ]

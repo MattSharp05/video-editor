@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1837,
+ "total": 1822,
  "shots": [
   {
    "id": "s01",
@@ -693,7 +693,7 @@
   {
    "id": "s17",
    "start": 1665,
-   "frames": 172,
+   "frames": 157,
    "words": [
     {
      "w": "A",
@@ -734,5 +734,5 @@
    ]
   }
  ],
- "tail_frames": 45
+ "tail_frames": 30
 }

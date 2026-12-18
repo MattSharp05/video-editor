@@ -331,14 +331,24 @@
  ],
  "labels": [
   {
-   "text": "+5 SECONDS",
-   "in": 50.1,
+   "text": "+5 or -5 SECONDS",
+   "in": 49.6,
    "next": 51.1
   },
   {
    "text": "TICK!",
-   "in": 32.663,
-   "next": 33.263
+   "in": 31.42,
+   "next": 33.1
+  },
+  {
+   "text": "SPED UP",
+   "in": 42.1,
+   "next": 46.4
+  },
+  {
+   "text": "A DAY",
+   "in": 49.6,
+   "next": 51.1
   }
  ],
  "keyed": []

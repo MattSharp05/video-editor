@@ -61,6 +61,18 @@ def front(t0, v=14.0):
     return lambda t: (t - t0) * v if t > t0 else -1.0
 
 
+def flash(times, r=.6, life=.35):
+    """A small glow (radius r) round the push point at each time: marks a touch without tinting the whole part."""
+    ts = sorted(times)
+
+    def f(t):
+        past = [x for x in ts if x <= t]
+        if not past or t - past[-1] > life:
+            return -1.0
+        return r * min(1.0, (t - past[-1]) / .06)
+    return f
+
+
 def pulses(times, v=10.0, life=.9):
     """A fresh front at every time in times (one per beat)."""
     ts = sorted(times)
@@ -110,8 +122,10 @@ def at(tau):
 
 # film time -> real time for s08-s10 (the beat from tau .0933: the pin meets the fork; .0967 the jewel slips off the tooth;
 # .0967-.1056 the tooth pushes; .1058 the other jewel catches it; next catch at .3058, back at true speed)
+# The tooth's last 2.5 degrees run into s10 and stop dead on "catches" (29.74 = tau .1056, where the gear stops):
+# with the stop at .1059 the gear had already stopped at 29.1, so the catch showed no movement (round-2 viewer).
 WARP = pchip([20.27, 21.84, 23.21, 25.23, 28.15, 29.74, 31.0, 32.66, 33.30],
-             [.0433, .0935, .0967, .0990, .1050, .1059, .1066, .3058, .9458])
+             [.0433, .0935, .0967, .0990, .1030, .1056, .1062, .3058, .9458])
 
 
 def warped(S):
@@ -349,7 +363,9 @@ def s10(S):
     beta, phi, th = warped(S)
     t0 = start(S)
     tc = 29.74 - t0
-    push("esc", E, pulses([tc, 32.66 - t0], 9.0, 1.2), S)
+    cp = loc2world(X.ENTRY[0])                                          # where the tooth meets the jewel
+    push("esc", cp, flash([tc], .7, .45), S)
+    push("fork", cp, flash([tc], .9, .45), S)
     Watch(S, th, beta, phi, cock=False, bridges=False, hide=("CentreW", "CentreH"))
     light((*P, 3), 18)
     a = Vector((*PM, 2.4)); b = Vector((*(E.lerp(P, .5)), 2.6))
@@ -365,8 +381,8 @@ def s11(S):
     slow = 5.0
     e = real(0, S.dur / slow + .5, phase=.3)
     tick = beats(e, 0, S.dur / slow + .1, slow)
-    push("esc", E, pulses(tick, 9.0, .8), S)
-    Watch(S, lambda t: e.gear(t / slow), lambda t: e.beta(t / slow), lambda t: e.phi(t / slow), cock=False)
+    push("fork", PM, flash(tick, 1.4, .3), S)
+    Watch(S, lambda t: e.gear(t / slow), lambda t: e.beta(t / slow), lambda t: e.phi(t / slow), cock=False, bridges=False)
     light((*P, 3), 26)
     c = Vector((*(E.lerp(BAL, .45)), 2.6))
     cam(S, lambda t: (orbit(c, 30 - 4 * B.smooth(t, 0, S.dur), -50 + 8 * B.smooth(t, 0, S.dur), 50), c), 62, 4.5)
@@ -393,8 +409,7 @@ def s13(S):
     bfn = lambda tau: A(tau) * math.cos(2 * math.pi * HZ * tau + .4)
     e = Esc(bfn, -.2, S.dur / slow + .3, key=("s13",))
     tick = beats(e, 0, S.dur / slow + .1, slow)
-    push("bal", BAL, pulses(tick, 8.0, .6), S)
-    push("esc", E, pulses(tick, 9.0, .6), S)
+    push("fork", PM, flash(tick, 1.4, .3), S)
     Watch(S, lambda t: e.gear(t / slow), lambda t: bfn(t / slow), lambda t: e.phi(t / slow), cock=False)
     light((*P, 3), 26)
     c = Vector((*(E.lerp(BAL, .6)), 3.0))

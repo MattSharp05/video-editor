@@ -1892,27 +1892,6 @@
    "gain": -14,
    "note": "s17 catch",
    "bed": true
-  },
-  {
-   "t": 60.769,
-   "src": "synth-tick-3400",
-   "gain": -14,
-   "note": "s17 catch",
-   "bed": true
-  },
-  {
-   "t": 60.97,
-   "src": "synth-tick-3400",
-   "gain": -14,
-   "note": "s17 catch",
-   "bed": true
-  },
-  {
-   "t": 61.169,
-   "src": "synth-tick-3400",
-   "gain": -14,
-   "note": "s17 catch",
-   "bed": true
   }
  ],
  "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"

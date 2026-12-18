@@ -42,8 +42,17 @@
    "in": 0.3,
    "out": "end",
    "text": "SPED UP",
-   "y": 470,
+   "y": 200,
    "size": 56
+  },
+  {
+   "shot": "s15",
+   "in": 3.2,
+   "out": "end",
+   "text": "A DAY",
+   "y": 440,
+   "size": 80,
+   "gold": true
   }
  ]
 }
