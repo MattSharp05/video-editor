@@ -1,0 +1,161 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "counter-intuitive",
+   "spoken": "Your microwave has no hot burner inside. It heats your soup by shaking the water in it.",
+   "card": "NO BURNER. JUST SHAKING WATER.",
+   "facts": [
+    "The microwaves reflect off the metal interior of the oven and cause the water molecules in food to vibrate; this vibration produces heat (F13)",
+    "Heat is produced directly in the food (F21)",
+    "A magnetron inside the oven produces microwaves (F01); nothing in the oven is a burner or heating element: heat is produced directly in the food (F21)"
+   ],
+   "promise": "So a microwave heats food by shaking its water.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   },
+   "spoken_first_draft": "Your microwave has no fire inside. It heats your soup by shaking the water in it.",
+   "judge_scores": {
+    "as written": 10,
+    "reworded": 12
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "contradiction",
+   "spoken": "Your microwave's window is full of holes. But the waves inside can't get out.",
+   "card": "FULL OF HOLES. NO WAY OUT.",
+   "facts": [
+    "The holes in the door's metal screen are about 1 mm across, while the waves are about 120 mm long, so the waves can't get out (F25)",
+    "The metal screen in the door's glass lets you see the food but stops the microwaves (F27)"
+   ],
+   "promise": "The waves are too big to get through.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   },
+   "judge_scores": {
+    "total": 10
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "hidden-mechanism",
+   "spoken": "Press start, and a tube behind the buttons makes waves. They flip over two billion times a second.",
+   "card": "2,000,000,000+ FLIPS A SECOND",
+   "facts": [
+    "A magnetron inside the oven produces microwaves (F01)",
+    "Microwave ovens operate at 2,450 MHz: the push flips 2,450 million times a second (F05)"
+   ],
+   "promise": "So a microwave heats food by shaking its water.",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   },
+   "judge_scores": {
+    "total": 8,
+    "note": "sound-off 0: the long number card can't be read in a second"
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "Inside the lit oven, low at the turning plate: a yellow bowl of green soup turns past; its surface trembles and the first wisp of steam lifts. Mint door frame and window holes soft in the foreground.",
+   "moves": "The bowl turns and the steam rises; the camera pushes in slowly toward the soup.",
+   "card_place": "upper third, above the bowl"
+  },
+  {
+   "id": "V2",
+   "approach": "familiar-seen-differently",
+   "frame0": "The mint microwave on a peach kitchen counter, already sliced open from the front in place: the tube behind the buttons and pink waves bouncing round the metal box over the bowl.",
+   "moves": "The cut sweeps on through the oven while the pink waves bounce.",
+   "card_place": "upper third, above the oven"
+  },
+  {
+   "id": "V3",
+   "approach": "extreme-close-up",
+   "frame0": "Macro on the door's holey metal sheet, the soup glowing gold behind it; a pink wave front slides across the holes and bounces back.",
+   "moves": "The wave front hits and turns back; the camera pulls back to show the door.",
+   "card_place": "upper third"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The soup heats on the words, with no flame anywhere in the lit box.",
+   "risk": "The shaking water can't be seen yet: the steam has to carry 'heats'."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Shows the inside straight away.",
+   "risk": "Pink waves and a tube before the words name them; the cutaway answers before the hook asks."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Mysterious and close.",
+   "risk": "The mesh is not what the line is about; sound-off viewers get a different story."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "The door's holes sit in the foreground.",
+   "risk": "The eye is on the soup, the words on the holes."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "Waves visibly bounce inside.",
+   "risk": "The window is small in a wide shot."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "The holes and a bouncing wave are on screen as the words say them.",
+   "risk": "The hook promises the window, not the heating, which is the film's real payoff."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "The soup starts to heat as start is pressed.",
+   "risk": "The tube is not in frame when named."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "The tube behind the buttons is visible as it is named.",
+   "risk": "A big number before the soup appears; heating is not shown."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Close and dramatic.",
+   "risk": "The mesh shows neither the tube nor the number."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "It says the film's payoff up front, and the soup heats in the picture at the same moment the words say 'heats'.",
+  "judge": "fresh agent, 2026-12-18; its wording 'no hot coils' changed to 'no hot burner' because the wave-making tube has a heated filament, which an expert would call a hot coil",
+  "frame0": "The soup's surface is the one point of change: a fine shimmer, the first wisp of steam on 'shaking'. Turntable nearly still, slow push. Nothing glowing or coil-like. No pink waves yet. Door holes soft in the foreground. Card upper third, clear of the steam."
+ }
+}

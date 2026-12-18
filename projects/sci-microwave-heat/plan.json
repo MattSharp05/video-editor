@@ -1,0 +1,311 @@
+{
+ "structure": "unexpected-fact-cause-implication",
+ "objective": "After watching, the viewer can explain that a tube makes invisible waves, the metal box and the door's holey sheet keep them in, and the waves twist the water in food back and forth until it is hot.",
+ "misconception": "none",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "a magnet swings electrons past pockets in a tube, and that makes the waves",
+   "claims": [
+    "F01",
+    "F03",
+    "F04"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "metal walls and the door's sheet of tiny holes bounce the waves back, so they stay inside",
+   "claims": [
+    "F12",
+    "F27",
+    "F28",
+    "F25"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "in the soup, the waves flip back and forth billions of times a second",
+   "claims": [
+    "F05",
+    "F45"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "each water bit has a plus end and a minus end, so each flip twists it one way, then back",
+   "claims": [
+    "F14",
+    "F09"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "twisting water bits bump their neighbours, and that jiggling is heat",
+   "claims": [
+    "F15",
+    "F13"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 58,
+  "wpm": 160,
+  "words": 155
+ },
+ "facts": [
+  {
+   "claim": "F01",
+   "outcome": "SAY",
+   "reason": "the tube is named and makes the waves (L1)"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "electrons swung round by a magnet past pockets (L1)"
+  },
+  {
+   "claim": "F04",
+   "outcome": "SAY",
+   "reason": "pockets make the waves; waves leave along the metal pipe (L1)"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "the waves can't be seen: why they are drawn pink"
+  },
+  {
+   "claim": "F12",
+   "outcome": "SAY",
+   "reason": "metal reflects the waves (L2)"
+  },
+  {
+   "claim": "F27",
+   "outcome": "SAY",
+   "reason": "the waves keep bouncing off the metal walls; door screen (L2)"
+  },
+  {
+   "claim": "F28",
+   "outcome": "SAY",
+   "reason": "fine metal mesh reflects them (L2)"
+  },
+  {
+   "claim": "F25",
+   "outcome": "SAY",
+   "reason": "holes about 1 mm, waves about 120 mm: too big to get out (L2)"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "2,450 million flips a second (L3)"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "plus end and minus end; it keeps turning to follow the flipping push (L4)"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "its jiggling spreads to neighbours when they bump (L5)"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "the vibration makes the heat (L5)"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "water molecules made to rotate; heat (L4, L5)"
+  },
+  {
+   "claim": "F23",
+   "outcome": "SAY",
+   "reason": "about one inch in (limit)"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SAY",
+   "reason": "the middle heats by heat spreading in (limit)"
+  },
+  {
+   "claim": "F26",
+   "outcome": "SHOW",
+   "reason": "light passing through the holes to the eye, in the mesh shot"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SHOW",
+   "reason": "the wave's length against a hole, as a card (12 cm)"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SHOW",
+   "reason": "the pink band fading within the soup's outer layer"
+  },
+  {
+   "claim": "F36",
+   "outcome": "SHOW",
+   "reason": "the waves stop when the timer ends"
+  },
+  {
+   "claim": "F17",
+   "outcome": "POST CAPTION",
+   "reason": "proteins absorb too"
+  },
+  {
+   "claim": "F18",
+   "outcome": "POST CAPTION",
+   "reason": "sugars and fats"
+  },
+  {
+   "claim": "F20",
+   "outcome": "POST CAPTION",
+   "reason": "ice barely absorbs: thawing"
+  },
+  {
+   "claim": "F30",
+   "outcome": "POST CAPTION",
+   "reason": "hot and cold spots: why the plate turns"
+  },
+  {
+   "claim": "F41",
+   "outcome": "POST CAPTION",
+   "reason": "the turntable evens heating"
+  },
+  {
+   "claim": "F31",
+   "outcome": "POST CAPTION",
+   "reason": "hot spots half a wave apart"
+  },
+  {
+   "claim": "F33",
+   "outcome": "POST CAPTION",
+   "reason": "chocolate test: spots about 6 cm apart"
+  },
+  {
+   "claim": "F34",
+   "outcome": "POST CAPTION",
+   "reason": "not radioactive"
+  },
+  {
+   "claim": "F35",
+   "outcome": "POST CAPTION",
+   "reason": "not radioactive"
+  },
+  {
+   "claim": "F37",
+   "outcome": "POST CAPTION",
+   "reason": "no waves left once it is off"
+  },
+  {
+   "claim": "F24",
+   "outcome": "POST CAPTION",
+   "reason": "let it stand: heat spreads"
+  },
+  {
+   "claim": "F19",
+   "outcome": "POST CAPTION",
+   "reason": "watery foods cook faster"
+  },
+  {
+   "claim": "F38",
+   "outcome": "POST CAPTION",
+   "reason": "door switches stop the waves"
+  },
+  {
+   "claim": "F39",
+   "outcome": "POST CAPTION",
+   "reason": "door switches"
+  },
+  {
+   "claim": "F16",
+   "outcome": "POST CAPTION",
+   "reason": "the twist is the usual picture; models differ in detail"
+  },
+  {
+   "claim": "F06",
+   "outcome": "POST CAPTION",
+   "reason": "a frequency set aside for heating"
+  },
+  {
+   "claim": "F10",
+   "outcome": "POST CAPTION",
+   "reason": "a kind of radio wave"
+  },
+  {
+   "claim": "F02",
+   "outcome": "CUT",
+   "reason": "same as F01; 'electron tube' adds a term"
+  },
+  {
+   "claim": "F08",
+   "outcome": "CUT",
+   "reason": "F07 is enough"
+  },
+  {
+   "claim": "F29",
+   "outcome": "CUT",
+   "reason": "F25 says it more simply"
+  },
+  {
+   "claim": "F32",
+   "outcome": "CUT",
+   "reason": "detail of F33"
+  },
+  {
+   "claim": "F40",
+   "outcome": "CUT",
+   "reason": "safety detail off the chain"
+  },
+  {
+   "claim": "F42",
+   "outcome": "CUT",
+   "reason": "secondary; history off the chain"
+  },
+  {
+   "claim": "F43",
+   "outcome": "CUT",
+   "reason": "secondary"
+  },
+  {
+   "claim": "F44",
+   "outcome": "CUT",
+   "reason": "secondary"
+  },
+  {
+   "claim": "F45",
+   "outcome": "SAY",
+   "reason": "the number of flips a second (L3), with F05"
+  }
+ ],
+ "analogies": [],
+ "post_caption": [
+  "F17",
+  "F18",
+  "F20",
+  "F30",
+  "F41",
+  "F31",
+  "F33",
+  "F34",
+  "F35",
+  "F37",
+  "F24",
+  "F19",
+  "F38",
+  "F39",
+  "F16",
+  "F06",
+  "F10"
+ ],
+ "check_question": "What does a microwave shake to heat your soup?",
+ "showpieces_planned": [
+  "the slice: the oven's front cut away in place to the tube",
+  "the electron pinwheel inside the tube's copper block",
+  "the dive through the door's holey sheet: pink waves bounce, light passes",
+  "the dive into the soup to the twisting water bits",
+  "the soup cut in half: pink only in the outer inch, orange heat creeping inward"
+ ]
+}

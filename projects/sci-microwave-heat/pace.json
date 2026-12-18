@@ -1,0 +1,284 @@
+{
+ "target_s": 60,
+ "structure": "unexpected-fact-cause-implication",
+ "pauseScale": 0.8,
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "Your microwave has no hot burner inside. It heats your soup by shaking the water in it.",
+   "caption": "Your microwave has no hot burner inside. It heats your soup by shaking the water in it.",
+   "stress": [
+    "no hot burner",
+    "shaking"
+   ],
+   "direction": "Friendly and a little sly. Plain on the first sentence, a tiny stop after \"inside\", then lean on \"shaking\" like a surprise.",
+   "ideas": 1,
+   "claims": [
+    "F21",
+    "F13",
+    "F01"
+   ],
+   "card": "NO BURNER. JUST SHAKING WATER."
+  },
+  {
+   "id": "2",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Hidden inside is a tube with a strong magnet.",
+   "caption": "Hidden inside is a tube with a strong magnet.",
+   "stress": [
+    "tube",
+    "magnet"
+   ],
+   "direction": "Like opening a secret door: hush a little on \"Hidden\", then set \"tube\" and \"magnet\" down clearly.",
+   "ideas": 1,
+   "claims": [
+    "F01",
+    "F04"
+   ]
+  },
+  {
+   "id": "3",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The magnet swings tiny electrons around in circles.",
+   "caption": "The magnet swings tiny electrons around in circles.",
+   "stress": [
+    "electrons",
+    "circles"
+   ],
+   "direction": "Light and quick, as if tracing a circle in the air; round off \"circles\".",
+   "ideas": 1,
+   "claims": [
+    "F03",
+    "F04"
+   ],
+   "link": "L1"
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "As they whirl past little pockets, they make waves you can't see.",
+   "caption": "As they whirl past little pockets, they make waves you can't see.",
+   "stress": [
+    "pockets",
+    "can't see"
+   ],
+   "direction": "Curious and careful; a small hush on \"can't see\", as if you wish you could.",
+   "ideas": 1,
+   "claims": [
+    "F03",
+    "F04",
+    "F11"
+   ],
+   "link": "L1",
+   "card": "WAVES DRAWN PINK"
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The waves bounce around inside the metal box.",
+   "caption": "The waves bounce around inside the metal box.",
+   "stress": [
+    "bounce",
+    "metal box"
+   ],
+   "direction": "Bouncy on \"bounce\", then firm and solid on \"metal box\".",
+   "ideas": 1,
+   "claims": [
+    "F27",
+    "F12"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The door has a metal sheet with tiny holes.",
+   "caption": "The door has a metal sheet with tiny holes.",
+   "stress": [
+    "tiny holes"
+   ],
+   "direction": "Pointing something out: slow a touch and shrink your voice on \"tiny holes\".",
+   "ideas": 1,
+   "claims": [
+    "F27",
+    "F25"
+   ],
+   "link": "L2"
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The waves are too big to fit, so they bounce back.",
+   "caption": "The waves are too big to fit, so they bounce back.",
+   "stress": [
+    "too big",
+    "bounce back"
+   ],
+   "direction": "Matter of fact, a little pleased; land \"bounce back\" like a ball off a wall.",
+   "ideas": 1,
+   "claims": [
+    "F25",
+    "F28",
+    "F07"
+   ],
+   "link": "L2",
+   "card": "HOLE 1 MM. WAVE 12 CM."
+  },
+  {
+   "id": "8",
+   "role": "rest",
+   "tone": "explain",
+   "text": "Then the waves reach the soup.",
+   "caption": "Then the waves reach the soup.",
+   "stress": [
+    "soup"
+   ],
+   "direction": "A turn in the story: slower, a breath before \"soup\", as the camera dives in.",
+   "ideas": 0,
+   "claims": [
+    "F13"
+   ]
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "There, the waves flip back and forth, billions of times every second.",
+   "caption": "There, the waves flip back and forth, billions of times every second.",
+   "stress": [
+    "flip",
+    "billions"
+   ],
+   "direction": "Brisk on \"flip back and forth\", then open wide and amazed on \"billions\".",
+   "ideas": 1,
+   "claims": [
+    "F05",
+    "F45"
+   ],
+   "link": "L3",
+   "card": "2.45 BILLION FLIPS A SECOND"
+  },
+  {
+   "id": "10",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Each bit of water has a plus end and a minus end.",
+   "caption": "Each bit of water has a plus end and a minus end.",
+   "stress": [
+    "plus end",
+    "minus end"
+   ],
+   "direction": "Clear and even, like naming two sides of a magnet; tap \"plus\" and \"minus\".",
+   "ideas": 1,
+   "claims": [
+    "F14",
+    "F15"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "So every flip twists the water bits one way, then back.",
+   "caption": "So every flip twists the water bits one way, then back.",
+   "stress": [
+    "twists",
+    "then back"
+   ],
+   "direction": "Rock with it: a lean on \"one way\", a short stop, then \"then back\".",
+   "ideas": 1,
+   "claims": [
+    "F14",
+    "F09"
+   ],
+   "link": "L4"
+  },
+  {
+   "id": "12",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The bits bump their neighbors. All that jiggling is heat!",
+   "caption": "The bits bump their neighbors. All that jiggling is heat!",
+   "stress": [
+    "bump",
+    "heat"
+   ],
+   "direction": "Busy and bumpy on the first sentence, then a happy little reveal on \"heat\".",
+   "ideas": 2,
+   "claims": [
+    "F15",
+    "F13"
+   ],
+   "link": "L5"
+  },
+  {
+   "id": "13",
+   "role": "limit",
+   "tone": "explain",
+   "text": "The waves only reach about one inch into the soup.",
+   "caption": "The waves only reach about one inch into the soup.",
+   "stress": [
+    "one inch"
+   ],
+   "direction": "Calmer, a small \"but\" feeling; measure out \"one inch\" slowly.",
+   "ideas": 1,
+   "claims": [
+    "F23",
+    "F22"
+   ],
+   "card": "ABOUT ONE INCH"
+  },
+  {
+   "id": "14",
+   "role": "limit",
+   "tone": "explain",
+   "text": "So the middle warms as heat spreads inward.",
+   "caption": "So the middle warms as heat spreads inward.",
+   "stress": [
+    "middle",
+    "spreads inward"
+   ],
+   "direction": "Warm and unhurried, letting \"spreads inward\" drift in like the heat.",
+   "ideas": 1,
+   "claims": [
+    "F21"
+   ]
+  },
+  {
+   "id": "15",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So a microwave heats food by shaking its water.",
+   "caption": "So a microwave heats food by shaking its water.",
+   "stress": [
+    "shaking its water"
+   ],
+   "direction": "A beat before it. Slow and certain, the whole film in one line; drop the pitch on \"water\".",
+   "ideas": 1,
+   "claims": [
+    "F13",
+    "F09"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "15"
+  }
+ ],
+ "heardNumbers": {
+  "2": "two",
+  "1": "one"
+ }
+}

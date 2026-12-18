@@ -1,0 +1,672 @@
+{
+  "topic": "How a microwave oven heats food",
+  "researched": "researcher subagent, 2026-12-18 (fact-check pending)",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "What makes the waves inside a microwave oven (the magnetron), roughly how does it work, and how do the waves get into the cooking box (waveguide, stirrer, turntable)?",
+      "answer": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F27",
+        "F41",
+        "F30"
+      ],
+      "note": "waveguide only in F04 (one informal source); mode stirrer: no non-patent primary source found"
+    },
+    {
+      "id": "Q2",
+      "question": "What kind of waves: frequency, wavelength, a kind of radio wave / light we cannot see?",
+      "answer": [
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "How do the waves heat food (water dipoles twisting, bumping neighbours)? Do fats, sugar, ice heat the same way? Why does ice heat slowly?",
+      "answer": [
+        "F09",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Do microwaves cook from the inside out? How deep do the waves reach, and how does the middle get hot?",
+      "answer": [
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "Why the metal box, and why does the door window have a metal mesh with small holes? Hole sizes.",
+      "answer": [
+        "F12",
+        "F13",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "Why hot and cold spots, and why does the plate turn (standing waves, nodes half a wavelength apart)? The melted-chocolate spot measurement.",
+      "answer": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F41"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "Common beliefs: radioactive food; inside-out cooking; only water heats; waves stay in food after the oven stops; Percy Spencer melted chocolate bar story.",
+      "answer": [
+        "F34",
+        "F35",
+        "F21",
+        "F17",
+        "F18",
+        "F09",
+        "F36",
+        "F37",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "Q8",
+      "question": "Safety in plain words: the oven stops making waves when the door opens.",
+      "answer": [
+        "F38",
+        "F39",
+        "F37",
+        "F40"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "F01",
+      "claim": "A part inside the oven called a magnetron makes the microwaves.",
+      "quote": "A device called a magnetron inside the oven produces microwaves.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F02",
+      "claim": "The magnetron is an electron tube.",
+      "quote": "Microwaves are produced inside the oven by an electron tube called a magnetron.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F03",
+      "claim": "In a magnetron, electrons leave a hot centre, a magnet's field sweeps them around in a circle past cavities, and the charges sloshing around those cavities send out the waves.",
+      "quote": "Electrons are released at the center hot cathode by the process of thermionic emission and have an accelerating field which moves them outward toward the anode. The axial magnetic field exerts a magnetic force on these charges which is perpendicular to their initially radial motion, and they tend to be swept around the circle. In this way, work is done on the charges and therefore energy from the power supply is given to them. As these electrons sweep toward a point where there is excess negative charge, that charge tends to be pushed back around the cavity, imparting energy to the oscillation at the natural frequency of the cavity. This driven oscillation of the charges around the cavities leads to radiation of electromagnetic waves, the output of the magnetron.",
+      "source": "Magnetron Operation, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/magnetron.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "physics-education page; 'sloshing' is a plain-words simplification of 'driven oscillation of the charges'",
+      "verification": "primary"
+    },
+    {
+      "id": "F04",
+      "claim": "A magnet makes the electrons circle; as they pass the magnetron's cavities, microwaves are made there and travel out along a metal pipe called a waveguide; the size of the cavities sets the wave's frequency.",
+      "quote": "A vertical magnetic field causes the electrons to circle in the evacuated space as shown by the blue arrows. On passing the resonant cavities microwaves are generated in them which can then pass out along a wave-guide. The dimension of the cavities determine the frequency of the EM waves.",
+      "source": "What Makes a Microwave Oven Work?, U.H. Kurzweg, University of Florida (Dept. of Mechanical and Aerospace Engineering), Dec. 12, 2019, https://web.mae.ufl.edu/uhk/MICROWAVE-OVENS.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "an engineering professor's own explainer note, not peer reviewed; 'metal pipe' for the waveguide is not in the quote",
+      "verification": "primary"
+    },
+    {
+      "id": "F05",
+      "claim": "Home microwave ovens work at 2,450 MHz: the waves' electric field goes back and forth about 2,450 million (2.45 billion) times every second.",
+      "quote": "Modern microwave ovens operate at the frequency 2,450 MHz.",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "'2,450 million times a second' is a unit conversion of MHz (millions of cycles per second), not printed in the source; one cycle = the field pointing one way then the other",
+      "verification": "primary"
+    },
+    {
+      "id": "F06",
+      "claim": "In the US, 2450 MHz is one of the frequencies set aside by law for heating equipment (industrial, scientific and medical), allowed to vary by 50 MHz.",
+      "quote": "2450 MHz ± 50.0 MHz",
+      "source": "47 CFR 18.301 Operating frequencies (ISM equipment), eCFR, U.S. Federal Communications Commission rules, https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18/subpart-C/section-18.301",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "US rule (FCC Part 18); table lists ISM frequencies, it does not say microwave ovens by name",
+      "verification": "primary"
+    },
+    {
+      "id": "F07",
+      "claim": "The waves in a microwave oven are about 12 cm long.",
+      "quote": "Considering the frequency of 2,450 MHz, the wavelength of microwave oven radiation is about 12 cm",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F08",
+      "claim": "At 2.45 GHz the wavelength is 12.24 cm.",
+      "quote": "2.45 GHz (wavenumber 0.0817 cm −1 , wavelength 12.24 cm) produced by most microwave ovens",
+      "source": "Water and Microwaves, Water Structure and Science, Martin Chaplin, London South Bank University (last updated 9 October 2021; read via Wayback Machine copy, live site did not respond), https://water.lsbu.ac.uk/water/microwave_water.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "read from an archived copy (live site down at access)",
+      "verification": "primary"
+    },
+    {
+      "id": "F09",
+      "claim": "Microwave ovens use microwaves about 12 centimetres long that make water and fat molecules in food rotate, and that makes heat.",
+      "quote": "Microwave ovens work by using microwave about 12 centimeters in length to force water and fat molecules in food to rotate. The interaction of these molecules undergoing forced rotation creates heat, and the food is cooked.",
+      "source": "Microwaves, Tour of the Electromagnetic Spectrum, NASA Science, https://science.nasa.gov/ems/06_microwaves/",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F10",
+      "claim": "Microwaves are a kind of radio wave: the high-frequency end of the radio spectrum.",
+      "quote": "Microwaves are a portion or \"band\" found at the higher frequency end of the radio spectrum, but they are commonly distinguished from radio waves because of the technologies used to access them.",
+      "source": "Microwaves, Tour of the Electromagnetic Spectrum, NASA Science, https://science.nasa.gov/ems/06_microwaves/",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "NASA says they are 'commonly distinguished from radio waves'; say 'a kind of radio wave', not 'just radio'",
+      "verification": "primary"
+    },
+    {
+      "id": "F11",
+      "claim": "Our eyes can see only a small part of the electromagnetic spectrum, called visible light; radio waves and microwaves are parts we cannot see.",
+      "quote": "Electromagnetic energy travels in waves and spans a broad spectrum from very long radio waves to very short gamma rays. The human eye can only detect only a small portion of this spectrum called visible light.",
+      "source": "Introduction to the Electromagnetic Spectrum, NASA Science, https://science.nasa.gov/ems/01_intro/",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "the quote does not name microwaves as invisible; that follows from F10 + this quote",
+      "verification": "primary"
+    },
+    {
+      "id": "F12",
+      "claim": "Microwaves are a form of electromagnetic radiation similar to radio waves; metal reflects them, glass, paper and plastic let them through, and food absorbs them.",
+      "quote": "Microwave ovens heat food using microwaves, a form of electromagnetic radiation similar to radio waves. Microwaves have three characteristics that allow them to be used in cooking: they are reflected by metal; they pass through glass, paper, plastic, and similar materials; and they are absorbed by foods.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F13",
+      "claim": "The microwaves bounce around the oven's metal inside and make the water molecules in food vibrate; that vibration makes the heat that cooks the food.",
+      "quote": "The microwaves reflect off the metal interior of the oven and cause the water molecules in food to vibrate. This vibration results in friction between molecules, which produces heat that cooks the food.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "'friction between molecules' is FDA's simplification; physics sources describe it as molecules trying to turn with the flipping field and bumping neighbours (F14, F15)",
+      "verification": "primary"
+    },
+    {
+      "id": "F14",
+      "claim": "A water molecule is a tiny dipole (a plus end and a minus end) that keeps trying to turn to follow the waves' back-and-forth electric field; because it lags behind the field, energy is lost as heat.",
+      "quote": "The water dipole a attempts to continuously reorient in electromagnetic radiation's oscillating electric field (see external applet ). Dependent on the frequency, the dipole may move in time to the field, lag behind it or remain apparently unaffected. When the dipole lags behind the field, interactions between the dipole and the field lead to an energy loss by heating, which depends on the phase difference of these fields; heating is maximal twice each cycle",
+      "source": "Water and Microwaves, Water Structure and Science, Martin Chaplin, London South Bank University (last updated 9 October 2021; read via Wayback Machine copy, live site did not respond), https://water.lsbu.ac.uk/water/microwave_water.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "'plus end and minus end' is the plain meaning of 'dipole', not printed here; archived copy",
+      "verification": "primary"
+    },
+    {
+      "id": "F15",
+      "claim": "The water molecule has a plus-and-minus (dipole) shape that lets the microwaves push it; its jiggling spreads as heat to neighbouring molecules when they bump.",
+      "quote": "The molecule has a dipole moment causing it to interact with incoming microwaves. Typically the microwaves can cause a periodic stretching and bending of the bonds without breaking them. This will be felt as heat as the movements equilibrate with neighboring molecules. Although the molecules other than water will not directly be affected by the 2450MHz waves, collision of the heated water molecules will transmit this heat directly to non-exited neighboring molecules.",
+      "source": "What Makes a Microwave Oven Work?, U.H. Kurzweg, University of Florida (Dept. of Mechanical and Aerospace Engineering), Dec. 12, 2019, https://web.mae.ufl.edu/uhk/MICROWAVE-OVENS.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "informal professor's note; its 'stretching and bending of the bonds' picture differs from the rotation picture in F09/F14, and 'molecules other than water will not directly be affected' conflicts with F09 (fat), F17 (proteins), F18 (sugars, fats); use only the 'bump neighbours' idea",
+      "verification": "primary"
+    },
+    {
+      "id": "F16",
+      "claim": "The usual explanation is that microwaves twist water molecules (dielectric heating), though detailed modelling suggests much of the energy goes into pushing on the hydrogens rather than turning whole molecules.",
+      "quote": "The microwaves exert torques exerted on the molecular dipole moments of the water molecules and other molecules and that would be expected to cause some heating. However, the detailed modeling of water heating described in Chaplin suggests that the major effect of the microwaves is from work done on the hydrogens rather than invested in the reorientation of the molecular dipoles of the water molecules.",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "nuance for the fact-checker: the 'twist' picture is the standard simplification, not the whole story; keep kid wording to 'wiggle/twist back and forth'",
+      "verification": "primary"
+    },
+    {
+      "id": "F17",
+      "claim": "Microwaves mostly heat the water in food, but other molecules such as proteins absorb them too and help heat the food.",
+      "quote": "Microwaves work by energising the water molecules in food. The water molecules vibrate, and this causes the food to heat up. (Nearly all foods contain water.) Other molecules, such as proteins, also absorb microwaves. They help heat your food too.",
+      "source": "Microwave ovens, Health New Zealand | Te Whatu Ora (info.health.nz), https://info.health.nz/keeping-healthy/household-items-and-electronics/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F18",
+      "claim": "Sugars behave much like water in the waves; fats are affected less, but heat up fast because they need less energy to warm.",
+      "quote": "Hydroxyl groups in sugars and polysaccharides behave similarly, creating a high shear environment. Fats exhibit a lesser effect, but their lower specific heat gives rise to rapid heating.",
+      "source": "Water and Microwaves, Water Structure and Science, Martin Chaplin, London South Bank University (last updated 9 October 2021; read via Wayback Machine copy, live site did not respond), https://water.lsbu.ac.uk/water/microwave_water.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "a footnote; 'need less energy to warm' is the plain meaning of 'lower specific heat'; archived copy",
+      "verification": "primary"
+    },
+    {
+      "id": "F19",
+      "claim": "Foods with lots of water, like fresh vegetables, cook faster in a microwave.",
+      "quote": "That's why foods that are high in water content, like fresh vegetables, can be cooked more quickly than other foods.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F20",
+      "claim": "Ice barely absorbs microwaves, so when thawing, the melted parts can get very hot while frozen parts stay frozen.",
+      "quote": "is almost transparent, absorbing little energy. This is particularly noticed on thawing, where the thawed material may get very hot while unthawed material stays frozen.",
+      "source": "Water and Microwaves, Water Structure and Science, Martin Chaplin, London South Bank University (last updated 9 October 2021; read via Wayback Machine copy, live site did not respond), https://water.lsbu.ac.uk/water/microwave_water.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "the subject of the quoted sentence is 'bound water and ice' at microwave-oven frequency; archived copy",
+      "verification": "primary"
+    },
+    {
+      "id": "F21",
+      "claim": "Microwave ovens do not cook food from the inside out: in thick food the microwaves heat the outer layers, and the middle cooks mainly by heat spreading inward from them.",
+      "quote": "Although heat is produced directly in the food, microwave ovens do not cook food from the \"inside out.\" When thick foods are cooked, the outer layers are heated and cooked primarily by microwaves while the inside is cooked mainly by the conduction of heat from the hot outer layers.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F22",
+      "claim": "In water at 25 °C, microwave power drops to about a third (63% absorbed) within about 1.4 cm.",
+      "quote": "For water at 25°C, this penetration depth is approximately 1.4 cm according to Chaplin.",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "pure water, one temperature; food varies; '63% absorbed' is in the preceding sentence of the same page",
+      "verification": "primary"
+    },
+    {
+      "id": "F23",
+      "claim": "Microwaves reach only about an inch (a few centimetres) into food before their energy has all turned into heat.",
+      "quote": "Microwaves hitting the food typically can penetrate about one inch into the food before they have converted all their energy into heat.",
+      "source": "What Makes a Microwave Oven Work?, U.H. Kurzweg, University of Florida (Dept. of Mechanical and Aerospace Engineering), Dec. 12, 2019, https://web.mae.ufl.edu/uhk/MICROWAVE-OVENS.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "informal professor's note; a rule of thumb, varies by food; pair with F22",
+      "verification": "primary"
+    },
+    {
+      "id": "F24",
+      "claim": "Letting microwaved food stand for a few minutes lets the heat spread evenly through it.",
+      "quote": "If you've got a recipe which says to leave food standing for a few minutes after it's been cooked, this is just to let heat dissipate evenly through the food.",
+      "source": "Microwave ovens, Health New Zealand | Te Whatu Ora (info.health.nz), https://info.health.nz/keeping-healthy/household-items-and-electronics/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F25",
+      "claim": "The holes in the door's metal screen are about 1 mm across, while the waves are about 120 mm long, so the waves can't get out, but light, with far smaller waves, passes through and we can see in.",
+      "quote": "the microwaves are effectively blocked from getting out into the room because the holes in the metal screen on the microwave oven door are about 1 mm in diameter compared to a 120 mm wavelength for the microwaves.",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "'about 1 mm' is a typical figure, not a measurement of every oven",
+      "verification": "primary"
+    },
+    {
+      "id": "F26",
+      "claim": "Visible light waves are about 2000 times smaller than the door's holes, which is why we can see through them.",
+      "quote": "You can see through the holes because at 500 nm wavelength, the visible light wavelengths are about 2000 times smaller than the holes.",
+      "source": "Microwave Ovens, HyperPhysics, R. Nave, Georgia State University, http://hyperphysics.phy-astr.gsu.edu/hbase/Waves/mwoven.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F27",
+      "claim": "The metal screen in the door's glass lets you see the food but stops the microwaves; inside, the waves keep bouncing off the metal walls.",
+      "quote": "pumped 2450 MHz microwaves which reflect continually off of the metal walls except for those penetrating the food sitting on top of a rotating plate. The front door is transparent to visible light so the food can be seen from the outside, however, a metal screen built into the glass wall of the front door makes it opaque to microwaves.",
+      "source": "What Makes a Microwave Oven Work?, U.H. Kurzweg, University of Florida (Dept. of Mechanical and Aerospace Engineering), Dec. 12, 2019, https://web.mae.ufl.edu/uhk/MICROWAVE-OVENS.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "informal professor's note; pairs with F12, F25, F28",
+      "verification": "primary"
+    },
+    {
+      "id": "F28",
+      "claim": "Microwaves bounce off metal and fine metal mesh.",
+      "quote": "They bounce off metal or fine metal meshes.",
+      "source": "Microwave ovens, Health New Zealand | Te Whatu Ora (info.health.nz), https://info.health.nz/keeping-healthy/household-items-and-electronics/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F29",
+      "claim": "Holes must be much smaller than about 7 cm to stop 2450 MHz microwaves well enough to be safe.",
+      "quote": "holes smaller than approximately 7 cm are too small for microwaves (@ 2450 MHz) to pass through without being diminished in intensity (attenuated). Near 7 cm the rate of attenuation is very little, while attenuation increases as the holes get smaller. The key is that they have to be MUCH smaller than 7 cm (or the thickness of the mesh screen MUCH greater) for the microwaves passing through to be reduced to a safe level.",
+      "source": "Letter to the editor: evaluate and validate the procedures described by Ford and Mason (Microwaving a chocolate bar), John F. Gerling, Chem 13 News, April 2018, University of Waterloo Centre for Advanced Science Education, https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "letter by a microwave-applications consultant in a university-published teachers' magazine; not peer reviewed",
+      "verification": "primary"
+    },
+    {
+      "id": "F30",
+      "claim": "The oven's waves form a standing pattern: at some spots (nodes) the food isn't heated and at others (antinodes) heating is strongest, so the food has to turn to heat more evenly.",
+      "quote": "The dimensions of the microwave are chosen so that standing waves of microwave radiation occur. In the nodes, the food is not heated, and in the antinodes, the heating is maximal. To achieve somewhat even heating, the food must rotate.",
+      "source": "15.15 Hot spots in the microwave, W. Spaan, in Show the Physics (eds F. Pols, P. Dekkers), TU Delft interactive textbook, https://interactivetextbooks.tudelft.nl/showthephysics/demos/demo49/demo49.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "'somewhat even': the turntable reduces, not removes, cold spots",
+      "verification": "primary"
+    },
+    {
+      "id": "F31",
+      "claim": "Hot spots sit half a wavelength apart, and ovens usually run at 2450 MHz.",
+      "quote": "the distance between two antinodes is equal to half the wavelength, and the used frequency is listed on the type plate (usually 2450 MHz).",
+      "source": "15.15 Hot spots in the microwave, W. Spaan, in Show the Physics (eds F. Pols, P. Dekkers), TU Delft interactive textbook, https://interactivetextbooks.tudelft.nl/showthephysics/demos/demo49/demo49.html",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "the same page's own attempt gave a speed of light far off; spacing in a real oven is irregular (F32)",
+      "verification": "primary"
+    },
+    {
+      "id": "F32",
+      "claim": "In free space, hot spots for 2450 MHz would be 6.1 cm apart, but inside a real oven the spacing between melted spots varies widely.",
+      "quote": "While the theoretical distance between standing wave peaks for 2450 MHz microwave energy in free space is 6.1 cm, Figure 1 illustrates a wide variation of distances between hot spots within a microwave oven cavity.",
+      "source": "Letter to the editor: evaluate and validate the procedures described by Ford and Mason (Microwaving a chocolate bar), John F. Gerling, Chem 13 News, April 2018, University of Waterloo Centre for Advanced Science Education, https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "consultant's letter in a university-published teachers' magazine; the oven is a 3-D cavity, so a chocolate bar's melted spots are not a clean 6 cm row",
+      "verification": "primary"
+    },
+    {
+      "id": "F33",
+      "claim": "In the classic chocolate test, the closest melted spots came out roughly 6 cm apart.",
+      "quote": "By measuring the distances between melt spots it can be seen that the minimum distances are roughly in the neighborhood of 6 cm.",
+      "source": "Letter to the editor: evaluate and validate the procedures described by Ford and Mason (Microwaving a chocolate bar), John F. Gerling, Chem 13 News, April 2018, University of Waterloo Centre for Advanced Science Education, https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "one person's test with a large chocolate disc on a non-rotating turntable; not peer reviewed",
+      "verification": "primary"
+    },
+    {
+      "id": "F34",
+      "claim": "Microwave cooking does not make food radioactive.",
+      "quote": "The microwave energy is changed to heat as it is absorbed by food, and does not make food “radioactive” or \"contaminated.\"",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F35",
+      "claim": "Microwaves do not make food radioactive.",
+      "quote": "Microwaves do not make food radioactive.",
+      "source": "Non-Ionizing Radiation Used in Microwave Ovens, RadTown, U.S. Environmental Protection Agency, https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F36",
+      "claim": "Microwaves are made only while the oven is on, and the food soaks them up as heat.",
+      "quote": "Microwaves are only produced when the oven is operating. The microwaves produced inside the oven are absorbed by food and produce the heat that cooks the food.",
+      "source": "Non-Ionizing Radiation Used in Microwave Ovens, RadTown, U.S. Environmental Protection Agency, https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F37",
+      "claim": "Once the oven turns off, no microwaves are left in the food or the oven, like a dark room when the light goes off.",
+      "quote": "There are no microwaves left in the food or the oven cavity once the oven's off. It's like turning off the light in a windowless room – it gets dark straight away.",
+      "source": "Microwave ovens, Health New Zealand | Te Whatu Ora (info.health.nz), https://info.health.nz/keeping-healthy/household-items-and-electronics/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F38",
+      "claim": "Every oven must have two separate safety switches that stop making microwaves the moment the door opens.",
+      "quote": "The standard also requires all ovens to have two independent interlock systems that stop the production of microwaves the moment the latch is released or the door is opened.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "US federal standard",
+      "verification": "primary"
+    },
+    {
+      "id": "F39",
+      "claim": "Safety switches turn the oven off any time the door is opened.",
+      "quote": "Microwave ovens are constructed to ensure the electromagnetic radiation does not leave the oven. This includes safety interlocks which ensure that the oven turns off anytime the door is opened.",
+      "source": "Non-Ionizing Radiation Used in Microwave Ovens, RadTown, U.S. Environmental Protection Agency, https://www.epa.gov/radtown/non-ionizing-radiation-used-microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "none",
+      "verification": "primary"
+    },
+    {
+      "id": "F40",
+      "claim": "Microwaves are non-ionizing, so they don't carry the risks of X-rays, but they can heat the body the same way they heat food.",
+      "quote": "Microwaves are non-ionizing radiation, so they do not have the same risks as x-rays or other types of ionizing radiation. But, microwave radiation can heat body tissues the same way it heats food.",
+      "source": "Microwave Ovens, U.S. Food and Drug Administration (FDA), https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+      "source_type": "other",
+      "accessed": "2026-12-18",
+      "confidence": "high",
+      "caveat": "FDA's next sentence: high levels 'can cause skin burns or cataracts'",
+      "verification": "primary"
+    },
+    {
+      "id": "F41",
+      "claim": "The turntable helps the food heat evenly.",
+      "quote": "Fortunately, most food placed into these ovens have small enough dimension so that uniform heating will result, especially when aided by the rotating table.",
+      "source": "What Makes a Microwave Oven Work?, U.H. Kurzweg, University of Florida (Dept. of Mechanical and Aerospace Engineering), Dec. 12, 2019, https://web.mae.ufl.edu/uhk/MICROWAVE-OVENS.pdf",
+      "source_type": "academic",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "informal professor's note; pair with F30",
+      "verification": "primary"
+    },
+    {
+      "id": "F42",
+      "claim": "As told in a 1958 Reader's Digest article, Raytheon engineer Percy Spencer felt a peanut bar start to cook in his pocket near magnetrons being tested, then tried popcorn.",
+      "quote": "One day a dozen years ago [Spencer] was visiting a lab where magnetrons, the power tubes of radar sets, were being tested. Suddenly, he felt a peanut bar start to cook in his pocket. Other scientists had noticed this phenomenon, but Spencer itched to know more about it. He sent a boy out for a package of popcorn.",
+      "source": "A Brief History of the Microwave Oven, Evan Ackerman, IEEE Spectrum, 2016-09-30, https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven",
+      "source_type": "press",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "Reader's Digest 1958 seen only as quoted in IEEE Spectrum; a popular account written about 12 years after; the bar is a 'peanut bar', not chocolate; 'Other scientists had noticed this phenomenon'",
+      "verification": "secondary"
+    },
+    {
+      "id": "F43",
+      "claim": "Raytheon's own researcher John Osepchuk wrote in 1984 that Spencer's colleagues remember the discovery as a gradual process by many people, though Spencer was key to getting the company to use it.",
+      "quote": "Legends exist about a serendipitous discovery of microwave cooking by Percy Spencer… [Spence’s subordinates] all remember the discovery as a gradual process involving chance and deliberate observations by many individuals, e.g., feelings of warmth near radiating tubes, experimenting with pop corn, etc. Still, Percy Spencer was in a position to trigger the company into exploiting the discovery and his participation was a key contribution.",
+      "source": "A Brief History of the Microwave Oven, Evan Ackerman, IEEE Spectrum, 2016-09-30, https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven",
+      "source_type": "press",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "Osepchuk 1984 (IEEE Trans. MTT) seen only as quoted in IEEE Spectrum; Osepchuk was a Raytheon researcher recalling colleagues",
+      "verification": "secondary"
+    },
+    {
+      "id": "F44",
+      "claim": "Raytheon filed a patent for microwave cooking on October 8, 1945.",
+      "quote": "Raytheon filed a patent for a microwave cooking process on October 8, 1945, and the Radarange hit the market in 1946.",
+      "source": "1945: First Patent for the Microwave, Emily Conover, APS News (This Month in Physics History), American Physical Society, Oct. 1, 2015, https://www.aps.org/publications/apsnews/201510/physicshistory.cfm",
+      "source_type": "press",
+      "accessed": "2026-12-18",
+      "confidence": "medium",
+      "caveat": "APS News history column; the patent itself (filed 1945, granted 1950 per UF note) was not read",
+      "verification": "secondary"
+    }
+  ],
+  "misconceptions": [
+    {
+      "belief": "Microwaving makes food radioactive.",
+      "where_seen": "common worry; addressed directly by FDA and EPA",
+      "verdict": "false (F34, F35)"
+    },
+    {
+      "belief": "Microwaves cook food from the inside out.",
+      "where_seen": "common belief; addressed directly by FDA",
+      "verdict": "false: the waves heat the outer few centimetres and the middle heats by conduction (F21, F22, F23)"
+    },
+    {
+      "belief": "Microwaves only heat water.",
+      "where_seen": "common simplification, also in some explainers (UF note says other molecules are 'not directly' affected)",
+      "verdict": "mostly false: water does most of the heating, but fats, sugars and proteins also absorb (F09, F17, F18); ice barely absorbs (F20)"
+    },
+    {
+      "belief": "The waves stay in the food after the oven stops.",
+      "where_seen": "common worry; addressed by Health NZ and EPA",
+      "verdict": "false (F36, F37)"
+    },
+    {
+      "belief": "Percy Spencer invented the microwave oven when a chocolate bar melted in his pocket.",
+      "where_seen": "many retellings (APS News, history and news sites)",
+      "verdict": "partly supported: the earliest account found (1958 Reader's Digest, via IEEE Spectrum) says a peanut bar, not chocolate; Raytheon's Osepchuk (1984) says colleagues recall a gradual discovery by many people (F42, F43, F44)"
+    },
+    {
+      "belief": "The turntable makes heating perfectly even.",
+      "where_seen": "implied in many explainers",
+      "verdict": "false: it evens heating 'somewhat'; standing-wave hot and cold spots remain (F30, F32)"
+    },
+    {
+      "belief": "2.45 GHz is the frequency water absorbs best (resonance).",
+      "where_seen": "common explanation",
+      "verdict": "false: water's maximum loss is about 20 GHz, higher than 2.45 GHz (LSBU, Chaplin); 2450 MHz is a legal ISM band (F06)"
+    },
+    {
+      "belief": "The heat comes from friction between molecules.",
+      "where_seen": "FDA consumer page wording (F13)",
+      "verdict": "a simplification: physics sources describe dipoles lagging the flipping field and energy shared by collisions (F14, F15, F16)"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Spencer's bar was a chocolate bar",
+      "reason": "the earliest account found (1958 Reader's Digest via IEEE Spectrum) says 'a peanut bar'; chocolate appears only in later retellings (APS says 'candy bar', UF says 'supposedly ... chocolate bar' and doubts it)"
+    },
+    {
+      "item": "Spencer discovered microwave cooking in a single accidental moment",
+      "reason": "Osepchuk (1984, via IEEE Spectrum) reports colleagues recall a gradual process by many individuals; only secondary sources read"
+    },
+    {
+      "item": "2.45 GHz matches water's natural resonance frequency",
+      "reason": "contradicted by LSBU: maximum dielectric loss is about 20 GHz, and the lower frequency is used so waves penetrate further"
+    },
+    {
+      "item": "How a mode stirrer works",
+      "reason": "no non-patent primary source found; only patents and Wikipedia surfaced"
+    },
+    {
+      "item": "Microwaves only heat water",
+      "reason": "contradicted by NASA (fat), Health NZ (proteins), LSBU (sugars, fats)"
+    },
+    {
+      "item": "Exact hole size of door meshes in current ovens",
+      "reason": "only 'about 1 mm' (HyperPhysics, a typical figure) found; no standard specifying hole size was found"
+    },
+    {
+      "item": "Leakage limit (5 mW per square centimetre at about 2 inches)",
+      "reason": "found on HyperPhysics but off the learning objective; would need the FDA standard text (21 CFR 1030.10) checked before use"
+    },
+    {
+      "item": "The chocolate test measures the speed of light accurately",
+      "reason": "TU Delft's own result was far off (4.9*10^6 m/s) and Gerling shows spot spacing varies widely; needs a caveat longer than the video"
+    }
+  ]
+}
