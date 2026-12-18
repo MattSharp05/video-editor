@@ -69,7 +69,7 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
         wide.inputs["Scale"].default_value = 2.2
         for q in (fine, wide, pz):
             nt.links.new(ad.outputs[0], q.inputs["Vector"])
-        grain = math_(nt, "ADD", math_(nt, "MULTIPLY", fine.outputs[0], .22), math_(nt, "ADD", math_(nt, "MULTIPLY", wide.outputs[0], .34), .38))
+        grain = math_(nt, "ADD", math_(nt, "MULTIPLY", fine.outputs[0], .05), math_(nt, "ADD", math_(nt, "MULTIPLY", wide.outputs[0], .10), .62))      # this film: smooth (grain read as sand and clay)
         lamp = math_(nt, "EXPONENT", math_(nt, "MULTIPLY", math_(nt, "ABSOLUTE", math_(nt, "ADD", pz.outputs["Z"], -.10)), -.02))     # nearly even over the cut face
         nt.links.new(math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", grain, math_(nt, "ADD", math_(nt, "MULTIPLY", lamp, .30), .30)), State.cut_gain), e.inputs["Strength"])
         back, hole, tr = N(nt, "MixShader"), N(nt, "MixShader"), N(nt, "BsdfTransparent")

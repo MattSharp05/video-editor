@@ -1,30 +1,227 @@
-{"replace": [], "cards": [
-  {"shot": "s01", "in": 0, "out": "end", "text": "A CUP WON'T FLUSH IT", "y": 300, "size": 104},
-  {"shot": "s02", "in": "dump", "out": "end", "text": "A BUCKET WILL!", "y": 300, "size": 118, "gold": true},
-  {"shot": "s04", "in": "bent", "out": "end", "text": "BENT PIPE", "y": 300, "size": 120},
-  {"shot": "s04", "in": "hump", "out": "end", "text": "THE HUMP", "y": 430, "size": 92, "gold": true},
-  {"shot": "s06", "in": "flap", "out": "end", "text": "FLAP", "y": 300, "size": 120, "gold": true},
-  {"shot": "s10", "in": "falling", "out": "end", "text": "THE PULL", "y": 300, "size": 124, "gold": true},
-  {"shot": "s11", "in": 0, "out": "end", "text": "THE PULL", "y": 300, "size": 124, "gold": true},
-  {"shot": "s13", "in": "air", "out": "end", "text": "GURGLE!", "y": 300, "size": 130, "gold": true},
-  {"shot": "s15", "in": "float", "out": "end", "text": "FLOAT", "y": 300, "size": 120, "gold": true},
-  {"shot": "s16", "in": "on", "out": "end", "text": "WATER ON", "y": 300, "size": 116},
-  {"shot": "s20", "in": "off", "out": "end", "text": "WATER OFF", "y": 300, "size": 116},
-  {"shot": "s21", "in": "small", "out": "end", "text": "TOO SMALL", "y": 300, "size": 120, "gold": true},
-  {"shot": "s23", "in": "bucket", "out": "end", "text": "TANK = BUCKET", "y": 300, "size": 112, "gold": true},
-  {"shot": "s24", "in": 0, "out": "end", "text": "FALLING WATER PULLS", "y": 300, "size": 100, "gold": true},
-  {"shot": "s08", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s09", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s10", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s11", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s12", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s13", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s14", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s15", "in": 0, "out": "end", "text": "SHOWN SLOWED DOWN", "y": 1780, "size": 56},
-  {"shot": "s16", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56},
-  {"shot": "s17", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56},
-  {"shot": "s18", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56},
-  {"shot": "s19", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56},
-  {"shot": "s20", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56},
-  {"shot": "s24", "in": 0, "out": "end", "text": "SHOWN SPED UP", "y": 1780, "size": 56}],
- "keyed": [], "breaks": {}}
+{
+ "replace": [],
+ "cards": [
+  {
+   "shot": "s01",
+   "in": 0,
+   "out": "end",
+   "text": "A CUP WON'T FLUSH IT",
+   "y": 300,
+   "size": 104
+  },
+  {
+   "shot": "s02",
+   "in": "dump",
+   "out": "end",
+   "text": "A BUCKET WILL!",
+   "y": 300,
+   "size": 118,
+   "gold": true
+  },
+  {
+   "shot": "s04",
+   "in": "bent",
+   "out": "end",
+   "text": "BENT PIPE",
+   "y": 300,
+   "size": 120
+  },
+  {
+   "shot": "s04",
+   "in": "up",
+   "out": "end",
+   "text": "THE HUMP",
+   "y": 430,
+   "size": 92,
+   "gold": true
+  },
+  {
+   "shot": "s10",
+   "in": "falling",
+   "out": "end",
+   "text": "THE PULL",
+   "y": 300,
+   "size": 124,
+   "gold": true
+  },
+  {
+   "shot": "s11",
+   "in": 0,
+   "out": "end",
+   "text": "THE PULL",
+   "y": 300,
+   "size": 124,
+   "gold": true
+  },
+  {
+   "shot": "s13",
+   "in": "air",
+   "out": "end",
+   "text": "GURGLE!",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s16",
+   "in": "on",
+   "out": "end",
+   "text": "LOW FLOAT = WATER ON",
+   "y": 300,
+   "size": 92
+  },
+  {
+   "shot": "s20",
+   "in": "off",
+   "out": "end",
+   "text": "HIGH FLOAT = WATER OFF",
+   "y": 300,
+   "size": 86
+  },
+  {
+   "shot": "s21",
+   "in": "small",
+   "out": "end",
+   "text": "TOO SMALL",
+   "y": 300,
+   "size": 120,
+   "gold": true
+  },
+  {
+   "shot": "s23",
+   "in": "bucket",
+   "out": "end",
+   "text": "TANK = BUCKET",
+   "y": 300,
+   "size": 112,
+   "gold": true
+  },
+  {
+   "shot": "s24",
+   "in": 0,
+   "out": "end",
+   "text": "FALLING WATER PULLS",
+   "y": 300,
+   "size": 100,
+   "gold": true
+  },
+  {
+   "shot": "s08",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s09",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s10",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s11",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s12",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s13",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s14",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s16",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SPED UP",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s17",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SPED UP",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s19",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SPED UP",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s20",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SPED UP",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s24",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SPED UP",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s07",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  }
+ ],
+ "keyed": [],
+ "breaks": {
+  "9": [
+   "The low float",
+   "switches the water on,",
+   "so the tank refills."
+  ],
+  "12": [
+   "A cup is too small",
+   "to fill the bent pipe.",
+   "Its water",
+   "just trickles over."
+  ]
+ }
+}

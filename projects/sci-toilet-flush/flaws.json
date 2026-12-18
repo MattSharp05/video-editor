@@ -120,6 +120,256 @@
    "status": "fixed",
    "checked_by": "look test 4 (deeper red)",
    "why_left": ""
+  },
+  {
+   "id": "F13",
+   "time_s": 40.0,
+   "what": "Refill jets at the fill valve's foot read as wriggling worms (s16, s17, s20)",
+   "found_by": "art judge 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "test board 3: short straight spurts, faint streaks",
+   "why_left": ""
+  },
+  {
+   "id": "F14",
+   "time_s": 32.0,
+   "what": "Air bubbles read as white popcorn or tissue lumps (s13)",
+   "found_by": "art judge 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "test board 3: clear pale-blue bubbles",
+   "why_left": ""
+  },
+  {
+   "id": "F15",
+   "time_s": 9.5,
+   "what": "Water edges jagged and torn with white shards (s04, s12, s22)",
+   "found_by": "art judge 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "full-size test s22: clean at full size; the third-size draft aliased them",
+   "why_left": ""
+  },
+  {
+   "id": "F16",
+   "time_s": 4.0,
+   "what": "Bucket pour read as a ribbed hose",
+   "found_by": "art judge 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "streams have no streak bands now",
+   "why_left": ""
+  },
+  {
+   "id": "F17",
+   "time_s": 43.4,
+   "what": "Refill tube close-up unreadable: grey, a rod across it, no subject (s18)",
+   "found_by": "art judge 1 (draft); sound-off viewer 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "s18 cut; s19 now starts over the tank on the tube at the overflow mouth, a white arrow runs down the pipe, and the camera follows the water down to the bowl",
+   "why_left": ""
+  },
+  {
+   "id": "F18",
+   "time_s": 20.0,
+   "what": "Cut faces read as brown clay or dirt",
+   "found_by": "art judge 1 (draft); sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "test board 3: smooth coral-pink, grain almost gone",
+   "why_left": ""
+  },
+  {
+   "id": "F19",
+   "time_s": 20.0,
+   "what": "Water and cut faces speckled like sand or denim",
+   "found_by": "art judge 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "grain cut from .22/.34 to .05/.10",
+   "why_left": ""
+  },
+  {
+   "id": "F20",
+   "time_s": 37.0,
+   "what": "Tank water grey and murky (s06, s15, s20)",
+   "found_by": "art judge 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "test board 3: alpha .30, saturated, no clear coat",
+   "why_left": ""
+  },
+  {
+   "id": "F21",
+   "time_s": 28.0,
+   "what": "Top view of the draining bowl reads as a blue ball (s11)",
+   "found_by": "art judge 1 (draft); sound-off viewer 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "test board 3: light spiral bands turn with the drain",
+   "why_left": ""
+  },
+  {
+   "id": "F22",
+   "time_s": 22.0,
+   "what": "Grey block over the section (seat hinges and the raised seat cut by the plane) reads as a placeholder (s08-s13, s22)",
+   "found_by": "art judge 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "hinges removed; seat left out of still-cut sections",
+   "why_left": ""
+  },
+  {
+   "id": "F23",
+   "time_s": 10.9,
+   "what": "THE HUMP card appears on 'hump' and lasts under half a second before the cut",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "card in on 'up'",
+   "why_left": ""
+  },
+  {
+   "id": "F24",
+   "time_s": 11.8,
+   "what": "The handle barely moves on 'Push'",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "handle turns 40 degrees instead of 26",
+   "why_left": ""
+  },
+  {
+   "id": "F25",
+   "time_s": 16.0,
+   "what": "Flap already up before 'The flap floats up'; it floats during the line now",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "s07 runs the flush clock at .45 speed from the chain lift, side view from the right",
+   "why_left": ""
+  },
+  {
+   "id": "F26",
+   "time_s": 37.5,
+   "what": "Float already at the bottom on 'float sinks'",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "test board 3: s15 starts at a full tank and the float rides down",
+   "why_left": ""
+  },
+  {
+   "id": "F27",
+   "time_s": 46.5,
+   "what": "Float hardly rises on 'rises'",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "test board 3: s20 runs refill 6x",
+   "why_left": ""
+  },
+  {
+   "id": "F28",
+   "time_s": 56.5,
+   "what": "'Your tank is the bucket': the bucket just sits on the floor",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "matching lime outlines pop round the tank on 'tank' and the bucket's rim on 'bucket'",
+   "why_left": ""
+  },
+  {
+   "id": "F29",
+   "time_s": 15.0,
+   "what": "Cards FLAP, FLOAT, WATER ON, WATER OFF repeat the caption word for word",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "FLAP and FLOAT cut; the others now LOW FLOAT = WATER ON and HIGH FLOAT = WATER OFF",
+   "why_left": ""
+  },
+  {
+   "id": "F30",
+   "time_s": 40.0,
+   "what": "Captions split 'switches the / water on' and 'fill the bent / pipe' across cuts",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "could",
+   "status": "fixed",
+   "checked_by": "hand breaks for lines 9 and 12",
+   "why_left": ""
+  },
+  {
+   "id": "F31",
+   "time_s": 1.5,
+   "what": "The cup's failure is told by the card, not shown: the water just pours in",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "must",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The bowl level staying put while ripples spread is the true picture of a cup not flushing; a cartoon 'fail' would add something the film then has to explain. The bucket flush right after makes the contrast."
+  },
+  {
+   "id": "F32",
+   "time_s": 6.2,
+   "what": "'flushes!' shows no clear swirl or drain",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "the bowl's spiral bands now show the swirl as it drains (same material as s11)",
+   "why_left": ""
+  },
+  {
+   "id": "F33",
+   "time_s": 1.0,
+   "what": "Cup and bucket float with no hand",
+   "found_by": "art judge 1 (draft)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "A hand is a character the film doesn't otherwise need; the pour reads without one."
+  },
+  {
+   "id": "F34",
+   "time_s": 7.5,
+   "what": "The cut-away colour appears without explanation; a kid might read it as dirt",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "could",
+   "status": "fixed",
+   "checked_by": "colour now coral-pink and smooth; the slice in s03 shows the cut happening",
+   "why_left": ""
+  },
+  {
+   "id": "F35",
+   "time_s": 26.0,
+   "what": "Why falling water 'pulls' is taken on faith",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The arrows show the water moving both legs together; the force itself is the script's line, and the third-grade level keeps it to that."
+  },
+  {
+   "id": "F36",
+   "time_s": 17.5,
+   "what": "'so the tank' plays over a bowl shot with no tank in frame (s08)",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The tank's outflow is in frame at the top-left of s08 (passage into the rim); the line's point is the rush into the bowl."
+  },
+  {
+   "id": "F37",
+   "time_s": 59.5,
+   "what": "Final cut-away small and busy for a closing frame",
+   "found_by": "sound-off viewer 1 (draft)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "It ends on the flush the film explained; checked again by the fresh viewers on the final."
   }
  ]
 }

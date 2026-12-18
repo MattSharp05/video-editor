@@ -4,7 +4,7 @@
 # The toilet film's own parts
 # ====================================================================================================================
 PORCELAIN = (.94, .945, .95)
-PEACH_CUT = (1.0, .30, .17)          # the porcelain's cut face
+PEACH_CUT = (1.0, .36, .32)          # the porcelain's cut face
 WATER = (.03, .45, 1.0)
 WATER_CUT = (.10, .52, 1.0)
 RED = (.85, .01, .03)
@@ -223,7 +223,7 @@ def seat():
     lid.rotation_euler = (math.radians(-78), 0, 0)
     lid.location = (0, 13.8, RIM_Z + 24.5)
     for sx in (-1, 1):
-        box(f"Hinge{sx}", sx * 7.5 - 1.6, sx * 7.5 + 1.6, 6.5, 11, RIM_Z, RIM_Z + 3.2, sm, .9, .5)
+        pass                                    # no hinge blocks: cut in section shots they read as grey placeholders
     return outer, lid
 
 
@@ -359,7 +359,7 @@ class TankParts:
         esc.parent = None
         esc.location = (hx, hy - .35, hz)
         self.handle = handle
-        B.track(self.h_root, "rotation_euler", lambda t: (0, -math.radians(26) * handle(t), 0), S)
+        B.track(self.h_root, "rotation_euler", lambda t: (0, -math.radians(40) * handle(t), 0), S)
         # chain: arm tip to flapper tab
         self.chain(S, handle, flap)
         # fill valve with float cup
@@ -442,7 +442,7 @@ def tank_water(S, level, mat=None, y0=None):
     """Water in the tank: a box from the tank floor to level(t). y0: start it there (front cut away), not clipped."""
     a0, a1, b0, b1, c0, c1 = TANK_IN
     if y0 is not None:
-        m = mat or M("TankWaterNC", WATER, .04, clip=False, alpha=.18, spec=.5, coat=.15, emit=(.10, .45, 1.0), emit_strength=.06)
+        m = mat or M("TankWaterNC", WATER, .04, clip=False, alpha=.30, spec=.3, coat=0.0, emit=(.05, .40, 1.0), emit_strength=.22)
         b0 = y0
     else:
         m = mat or water_mat("TankWaterM", .42)
@@ -704,7 +704,7 @@ def pour_stream(name, S, p0, v0, efn, r0=.5, r1=.8, g=981.0, dt=.32, n=24, wob=.
     for i in range(n + 1):
         t = dt * i / n
         P.append(Vector(p0) + Vector(v0) * t + Vector((0, 0, -.5 * g * t * t)))
-    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=.72, streak=.12)
+    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=.72, streak=0.0)
     rs = [r0 + (r1 - r0) * i / n for i in range(n + 1)]
     return tube(name, P, rs, m, 14)
 
@@ -739,7 +739,7 @@ def splash(name, S, center, fn, n=26, seed=3, r=.32, spread=9.0, up=60.0):
 def bubbles(name, S, path, efn, n=14, seed=5, r=(.5, 1.4)):
     """White air bubbles riding along a path (list of Vector). efn(t) -> head along the path 0..1, or -1 (hidden)."""
     rnd = random.Random(seed)
-    m = M("BubbleM", (.95, .98, 1.0), .05, clip=False, coat=1.0, alpha=.85, spec=1.0)
+    m = M("BubbleM", (.70, .90, 1.0), .02, clip=False, coat=1.0, alpha=.30, spec=1.0)
     L = [0.0]
     for a, b in zip(path, path[1:]):
         L.append(L[-1] + (b - a).length)
@@ -856,6 +856,11 @@ def swirl_water_mat(S, spin_fn, name="BowlWaterM"):
     bp.inputs["Distance"].default_value = .3
     nt.links.new(wave, bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    mix = N(nt, "Mix", data_type="RGBA")             # light spiral bands, so the turning reads from above
+    mix.inputs["A"].default_value = (*WATER, 1)
+    mix.inputs["B"].default_value = (.62, .90, 1.0, 1)
+    nt.links.new(math_(nt, "MULTIPLY", math_(nt, "ADD", wave, amp), .6), mix.inputs["Factor"])
+    nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
     finish(m, WATER_CUT, True, False)
     B.track(v.outputs[0], "default_value", lambda t: spin_fn(t)[0], S)
     B.track(k.outputs[0], "default_value", lambda t: spin_fn(t)[1], S)
@@ -864,7 +869,7 @@ def swirl_water_mat(S, spin_fn, name="BowlWaterM"):
 
 def flow_tube(name, S, pts, r, efn, alpha=.7):
     """Water running along a path; efn(t) -> (tail, head, flow)."""
-    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=alpha)
+    m = flow_water_mat(name + "M", S, efn, kind="stream", alpha=alpha, streak=.15)
     return tube(name, pts, r, m, 14)
 
 
@@ -895,10 +900,9 @@ def refill_flow(S, efn, tp):
     outs = []
     for k in range(6):
         a = 2 * pi * k / 6 + .3
-        p0 = Vector((fx + 2.7 * cos(a), fy + 2.7 * sin(a), 42.4))
-        P = [p0 + Vector((cos(a), sin(a), 0)) * (s * 4.5) + Vector((0, 0, 1.6 * sin(min(pi, s * 2.2))))
-             for s in [i / 10 for i in range(11)]]
-        outs.append(flow_tube(f"FootJet{k}", S, P, .38, lambda t: (0.0, 1.02 if on(t) > .2 else 0.0, 1.0)))
+        p0 = Vector((fx + 2.7 * cos(a), fy + 2.7 * sin(a), 43.2))
+        P = [p0 + Vector((cos(a), sin(a), 0)) * (s * 3.2) + Vector((0, 0, -1.0 * s * s)) for s in [i / 6 for i in range(7)]]
+        outs.append(flow_tube(f"FootJet{k}", S, P, .55, lambda t: (0.0, 1.02 if on(t) > .2 else 0.0, 1.0), alpha=.75))
     rt = tp.refill_pts
     tube_w = flow_tube("RefillWater", S, rt, .3, lambda t: (0.0, 1.02 if on(t) > .2 else 0.0, 1.0), alpha=.9)
     drop = flow_tube("OverDrop", S, [Vector((0, OVER[1], 74.8)), Vector((0, OVER[1], 72.0)), Vector((0, OVER[1], 44.5)), Vector((0, OVER[1] - 1.2, 43.6)), Vector((0, VALVE[1] + 1.0, 43.0)), Vector((0, VALVE[1], 41.0))],

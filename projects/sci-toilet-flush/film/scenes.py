@@ -24,10 +24,12 @@ def const(v):
 
 
 def build(S, et=const(REST), eb=None, cut=None, axis="X", tank_front=None, rim=True, outflow=False, refill=False,
-          liner=None, swirl=None, seat_on=True, tank_parts=True):
+          liner=None, swirl=None, seat_on=None, tank_parts=True):
     """The whole bathroom and toilet. et: shot seconds -> event time for the tank side; eb: for the bowl side (default et).
     cut: None, a number, or fn(t) (cut-away plane, axis X or Y). tank_front: cut the tank's front off at this y (tank shots)."""
     eb = eb or et
+    if seat_on is None:          # a still cut leaves the raised seat as a grey slab over the section: leave it out
+        seat_on = cut is None or callable(cut)
     State.axis = axis
     if cut is not None:
         g, sock = shared_value("Cut", cut if not callable(cut) else cut(0))
@@ -147,7 +149,7 @@ def s03(S):
 def s04(S):
     """Push to the bent pipe in section; it glows orange on 'bent', the water sits level with its hump."""
     tb = S.cue("bent")
-    build(S, cut=0.0, liner=lambda t: 6.0 * B.smooth(t, tb - .1, tb + .35) * (1 - .45 * B.smooth(t, S.dur - .9, S.dur)))
+    build(S, cut=0.0, liner=lambda t: 2.6 * B.smooth(t, tb - .1, tb + .35) * (1 - .45 * B.smooth(t, S.dur - .9, S.dur)))
     section_lights((0, 6, 24), 90)
     a, b = orbit((0, 4, 24), 130, -88, 6), orbit((0, 7, 25), 78, -92, 3)
     cam(S, lambda t: (B.lerp(a, b, B.smooth(t, 0, S.dur + .3)), B.lerp((0, 3, 24), (0, 7, 25), B.smooth(t, 0, S.dur)), 40))
@@ -185,11 +187,11 @@ def s06(S):
 @shot("s07", 24)
 def s07(S):
     """Macro at the flush valve: the flap floats on up, the water spins down into the hole."""
-    et = lambda t: .32 + t * .95
+    et = lambda t: .28 + t * .45
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     vortex("Vortex", S, (VALVE[0], VALVE[1], 44.8), et)
     section_lights((0, 27, 47), 40, key=1.1)
-    cam(S, lambda t: (B.lerp((-9, -10, 58), (-7, -4, 55), B.smooth(t, 0, S.dur)), (0, 27, 47.5), 40), fstop=4.0)
+    cam(S, lambda t: (B.lerp((20, 15, 57), (17, 17, 55), B.smooth(t, 0, S.dur)), (0, 29.5, 47.5), 40), fstop=4.0)
 
 
 @shot("s08", 24)
@@ -289,7 +291,7 @@ def s14(S):
 def s15(S):
     """Close on the yellow float riding down its purple post with the water."""
     ts = S.cue("sinks")
-    et = lambda t: 1.6 + t * .75
+    et = lambda t: .85 + t * 1.0
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     fx, fy = FILL
     section_lights((fx, fy, 58), 45)
@@ -332,11 +334,16 @@ def s18(S):
 
 @shot("s19", 24)
 def s19(S):
-    """Section: the water runs down the overflow pipe into the bowl, which rises back to the hump (sped up)."""
+    """'A thin tube refills the bowl too': close on the teal tube at the overflow pipe's mouth, then follow the water down the pipe into the bowl, which rises back to the hump (sped up)."""
     et = lambda t: 8.0 + t * 7.5
     build(S, et=et, cut=0.0, refill=True)
     section_lights((0, 6, 34), 120)
-    cam(S, lambda t: (orbit((0, 6, 38), 150 - 8 * t, -88, 8), (0, 6, 36), 40))
+    # starts on the refill tube at the overflow pipe's mouth, follows the water down to the bowl
+    k = lambda t: B.smooth(t, .35, S.dur - .2)
+    tgt = lambda t: Vector((0, OVER[1] - 2, 71)).lerp(Vector((0, 6, 36)), k(t))
+    arrow("DownArrow", [Vector((-1.0, OVER[1] - 4.2, 69)), Vector((-1.0, OVER[1] - 4.2, 50))], .45, (1.0, 1.0, 1.0), S,
+          lambda t: B.smooth(t, .25, .9) * (1 - B.smooth(t, S.dur - .5, S.dur - .2)), 4.0)
+    cam(S, lambda t: (orbit(tgt(t), 50 + 100 * k(t), -72, 46 - 38 * k(t)), tuple(tgt(t)), 40))
 
 
 # ====================================================================================================================
@@ -346,7 +353,7 @@ def s19(S):
 def s20(S):
     """The float climbs back up; at 'off' the cap lever closes and the spurts stop."""
     to = S.cue("off")
-    et = lambda t: FL.E_REFILL[1] - (to - t) * 2.6
+    et = lambda t: FL.E_REFILL[1] - (to - t) * 6.0
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False, refill=True)
     fx, fy = FILL
     section_lights((fx, fy, 66), 55)
@@ -368,7 +375,7 @@ def s21(S):
     v0, dt = pour_to(p0, (2.0, -13.0, W_LEVEL))
     pour_stream("CupStream", S, p0, v0, const((0.0, 1.02, .6)), .42, .30, dt=dt)
     trick = lambda t: B.smooth(t, 1.0, 1.6)
-    flow_tube("Trickle", S, [Vector((.9, p.y, p.z - TRAP_R + .55)) for p in trap_pts(.5) if 9 < p.y and p.z > 2],
+    flow_tube("Trickle", S, [Vector((.9, p.y, p.z - TRAP_R + .55)) for p in trap_pts(.5) if 7 < p.y and p.z > 2],
               .42, lambda t: (0.0, trick(t) * 1.02, .8))
     section_lights((0, -2, 28), 110)
     cam(S, lambda t: (orbit((0, -4, 30), 138 - 6 * t / S.dur, -86, 10), (0, -4, 28), 40))
@@ -378,7 +385,7 @@ def s21(S):
 def s22(S):
     """Close on the hump: a thin trickle runs over it and down the far side; the pipe never fills."""
     build(S, cut=0.0, liner=lambda t: .0)
-    flow_tube("Trickle", S, [Vector((.9, p.y, p.z - TRAP_R + .55)) for p in trap_pts(.5) if 8.5 < p.y and p.z > 2],
+    flow_tube("Trickle", S, [Vector((.9, p.y, p.z - TRAP_R + .55)) for p in trap_pts(.5) if 7 < p.y and p.z > 2],
               .42, lambda t: (B.smooth(t, S.dur - .2, S.dur) * 0.0, 1.02 * B.smooth(t, 0, .6) + .0, .8))
     section_lights((0, 10, 24), 55)
     cam(S, lambda t: (B.lerp(orbit((0, 10, 25), 52, -90, 6), orbit((0, 12, 20), 60, -92, 4), B.smooth(t, 0, S.dur)), B.lerp((0, 10, 25), (0, 13, 19), B.smooth(t, .8, S.dur)), 40))
@@ -395,6 +402,17 @@ def s23(S):
     build(S, et=et, swirl=spin_of(et))
     bk = bucket()
     bk.location = (-44, -14, 24)
+    # 'tank' and 'bucket': both get the same lime outline, so the eye matches them
+    lm = glow("MatchGlow", (.30, 1.0, .05), 2.2, clip=False)
+    tk = S.cue("tank")
+    ctr = Vector((0, 17.0, 61.0))
+    hw, hh = 24.4, 21.6
+    rect = tube("TankRing", rounded([ctr + Vector(v) - ctr for v in [(-hw, 0, -hh), (hw, 0, -hh), (hw, 0, hh), (-hw, 0, hh), (-hw, 0, -hh), (hw, 0, -hh)]], 2.5, 6), .8, lm, 10)
+    rect.location = ctr
+    ring = torus("BucketRing", 15.0, .8, lm, (-44, -14, 24.2))
+    pop_in = lambda t0: (lambda t: (max(.001, B.out(t, t0, t0 + .35, 2)),) * 3)
+    B.track(rect, "scale", pop_in(tk - .05), S)
+    B.track(ring, "scale", pop_in(tb - .05), S)
     section_lights((0, 0, 40), 180)
     cam(S, lambda t: (B.lerp(orbit((-20, -4, 36), 190, -34, 12), orbit((-8, 0, 42), 200, -26, 14), B.smooth(t, 0, S.dur)), (-12, 0, 38), 40))
 
