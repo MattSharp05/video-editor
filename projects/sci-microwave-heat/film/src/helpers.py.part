@@ -14,8 +14,6 @@ sin, cos, pi = math.sin, math.cos, math.pi
 U = 1.905                                   # key spacing
 GREEN = (.02, 1.0, .22)
 AMBER = (1.0, .40, .06)
-BERRY, CORAL, CREAM = (.170, .006, .050), (.80, .085, .055), (.80, .62, .47)
-GOLD = (1.0, .62, .20)
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.venv/fonts/Montserrat-ExtraBold.ttf")
 
 

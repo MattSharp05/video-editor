@@ -180,7 +180,7 @@ MAG = (18.5, 0, 20)                     # centre of the tube's block; its axis r
 class Microwave:
     """The whole oven. door(t) -> 0 shut .. 1 open (degrees 0..100). Parts are reachable as attributes."""
 
-    def __init__(self, S, door=None, panel=True, lamp=1.0, inside=True, mag=True, door_on=True):
+    def __init__(self, S, door=None, panel=True, lamp=1.0, inside=True, mag=True, door_on=True, tube_S=None, spin=lambda t: 0.0, on=lambda t: 1.0, digits="1:00"):
         bm, ln = body_mat(), liner_mat()
         x0, x1, y0, y1, z0, z1 = CAV
         self.root = B.empty("Oven")
@@ -215,7 +215,7 @@ class Microwave:
                    box("WgFront", x1 + .6, 13.5, -5.6, -5, 14.8, 25.2, wg, .1, .05), box("WgBack", x1 + .6, 13.5, 5, 5.6, 14.8, 25.2, wg, .1, .05),
                    box("WgEnd", 13.5, 14.1, -5.6, 5.6, 14.8, 25.2, wg, .1, .05)]
         if mag:
-            self.tube = Tube(MAG)
+            self.tube = Tube(MAG, tube_S, spin, on) if tube_S else Tube(MAG)
         # turning plate on its roller ring
         px, py, pz = PLATE
         self.plate_root = B.empty("PlateRoot", (px, py, 0))
@@ -256,7 +256,7 @@ class Microwave:
             pm = M("PanelM", (.10, .13, .14), .25, coat=.8)
             box("Panel", 13.4, 23.4, -19.6, -19, 2.8, 28.2, pm, .7, .25)
             box("Display", 14.6, 22.2, -19.8, -19.5, 22.4, 26.2, M("DispM", (.01, .02, .02), .1, coat=1), .4, .1)
-            self.digits = text("Digits", "1:00", glow("DigitM", (.30, 1.0, .85), 6), 2.6, (18.4, -19.85, 24.3), (pi / 2, 0, 0), .02)
+            self.digits = text("Digits", digits, glow("DigitM", (.30, 1.0, .85), 6), 2.6, (18.4, -19.85, 24.3), (pi / 2, 0, 0), .02)
             km = M("KeyM", (.93, .90, .84), .35, coat=.4)
             for i in range(3):
                 for j in range(4):
@@ -270,10 +270,27 @@ class Microwave:
         lb.visible_shadow = False
 
 
+def fin_plate(name, x0, x1, h, r, mat, n=64):
+    """A square cooling fin (half-size h) in the yz plane with a round hole (radius r) for the copper block."""
+    sq = []
+    for j in range(n):
+        a = 2 * pi * j / n + pi / 4
+        c, s = cos(a), sin(a)
+        k = h / max(abs(c), abs(s))
+        sq.append((k * c, k * s))
+    ci = [(r * cos(2 * pi * j / n + pi / 4), r * sin(2 * pi * j / n + pi / 4)) for j in range(n)]
+    vs = [(x0, y, z) for y, z in sq] + [(x0, y, z) for y, z in ci] + [(x1, y, z) for y, z in sq] + [(x1, y, z) for y, z in ci]
+    fs = []
+    for j in range(n):
+        k = (j + 1) % n
+        fs += [(j, n + j, n + k, k), (2 * n + j, 2 * n + k, 3 * n + k, 3 * n + j), (j, k, 2 * n + k, 2 * n + j), (n + j, 3 * n + j, 3 * n + k, n + k)]
+    return B.mesh(name, vs, fs, mat, False)
+
+
 class Tube:
     """The wave-making tube (magnetron), outside the cooking box. Axis along x, antenna pointing to -x into the waveguide."""
 
-    def __init__(self, c, detail=1):
+    def __init__(self, c, S=None, spin=lambda t: 0.0, on=lambda t: 1.0):
         cx, cy, cz = c
         self.root = B.empty("TubeRoot", c)
         mag = M("MagnetM", (.12, .12, .13), .6, bump=(40, .2))
@@ -284,9 +301,10 @@ class Tube:
         # stacked cooling fins round the copper block
         for i in range(9):
             x = -2.0 + i * .5
-            P.append(box(f"Fin{i}", x - .06, x + .06, -4.4, 4.4, -4.4, 4.4, fin, .4, .03, 2))
-        P.append(lathe("Block", [(0, -2.6), (2.0, -2.6), (2.0, 2.6), (0, 2.6)], cu, 48))
-        P[-1].rotation_euler = (0, pi / 2, 0)
+            P.append(fin_plate(f"Fin{i}", x - .06, x + .06, 4.4, 2.3, fin))
+        if S is None:
+            P.append(lathe("Block", [(0, -2.6), (2.0, -2.6), (2.0, 2.6), (0, 2.6)], cu, 48))
+            P[-1].rotation_euler = (0, pi / 2, 0)
         for s, nm in ((-1, "MagTop"), (1, "MagBot")):
             r = lathe(nm, [(1.2, -.55), (3.5, -.55), (3.5, .55), (1.2, .55), (1.2, -.55)], mag, 64)
             r.rotation_euler, r.location = (0, pi / 2, 0), (s * 3.3, 0, 0)
@@ -306,6 +324,11 @@ class Tube:
         for p in P:
             p.parent = self.root
         self.parts = P
+        self.core = None
+        if S is not None:
+            self.core = Core(S, spin, on, depth=4.4, n_e=900)
+            self.core.root.parent = self.root
+            self.core.root.rotation_euler = (0, 0, pi / 2)      # its axis (y) along the tube's axis (x)
 
 
 # ---------- the soup ----------
@@ -372,7 +395,7 @@ def shot(name, samples=24):
     def deco(fn):
         def run(S):
             State.cut, State.axis, State.wash = None, "Y", None
-            S.after_engine = [lambda s, e: setattr(s.cycles, "transparent_max_bounces", 64)]
+            S.after_engine = [lambda s, e: setattr(s.cycles, "transparent_max_bounces", 160)]
             fn(S)
         B.SHOTS[name] = (run, "cycles", samples)
         return fn
@@ -423,6 +446,7 @@ class Core:
 
     def __init__(self, S, spin, on=lambda t: 1.0, depth=2.2, n_e=650, seed=4):
         self.root = B.empty("Core")
+        n0 = set(bpy.data.objects.keys())
         cu = M("CopperM", COPPER, .30, metal=1.0, bump=(80, .04))
         self.block = vane_ring("Block", 1.55, 2.25, .62, depth, cu)
         straps = M("StrapM", (1.0, .55, .30), .25, metal=1.0)
@@ -450,10 +474,15 @@ class Core:
         bm_.to_mesh(me)
         bm_.free()
         self.el = B.link(bpy.data.objects.new("Electrons", me))
-        em = glow("ElecM", GOLD, 5.0, clip=False)
+        em = glow("ElecM", GOLD, 1.2, clip=False)
         self.el.data.materials.append(em)
         self.el.visible_shadow = False
         B.track(self.el, "rotation_euler", lambda t: (0, -spin(t), 0), S)
         B.track(self.el, "scale", lambda t: (max(.001, on(t)),) * 3, S)
         L = B.point("ElecLight", (0, -depth / 2 + .2, 0), 0, .4, (1.0, .70, .20))
         B.track(L.data, "energy", lambda t: 2.5 * on(t), S)
+        self.light = L
+        for k in set(bpy.data.objects.keys()) - n0:
+            o = bpy.data.objects[k]
+            if o.parent is None and o is not self.root:
+                o.parent = self.root
