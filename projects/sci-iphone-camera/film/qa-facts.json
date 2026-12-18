@@ -22,7 +22,8 @@
   49.0,
   51.0,
   55.5,
-  58.167
+  58.167,
+  59.4
  ],
  "captions": [
   {
@@ -389,7 +390,7 @@
  "numbers": [],
  "labels": [
   {
-   "text": "THE CHIP SEES GRAY",
+   "text": "INSIDE A PHONE CAMERA",
    "in": 0.0,
    "next": 2.4
   },

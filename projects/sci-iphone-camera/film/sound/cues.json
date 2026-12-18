@@ -4,8 +4,8 @@
    "t": 1.37,
    "src": "screen-tap.flac",
    "gain": -16,
-   "note": "finger taps the shutter",
-   "word": "photos"
+   "note": "finger taps the shutter (on 'color', 0.25 s before 'photos')",
+   "word": "color"
   },
   {
    "t": 1.41,
@@ -69,46 +69,10 @@
   },
   {
    "t": 11.04,
-   "src": "synth-note-523",
+   "src": "synth-run-seven",
    "gain": -21,
-   "note": "lens counts",
+   "note": "lens counts (one run of seven plucks)",
    "word": "seven"
-  },
-  {
-   "t": 11.11,
-   "src": "synth-note-587",
-   "gain": -21,
-   "note": "lens counts"
-  },
-  {
-   "t": 11.18,
-   "src": "synth-note-659",
-   "gain": -21,
-   "note": "lens counts"
-  },
-  {
-   "t": 11.25,
-   "src": "synth-note-698",
-   "gain": -21,
-   "note": "lens counts"
-  },
-  {
-   "t": 11.32,
-   "src": "synth-note-784",
-   "gain": -21,
-   "note": "lens counts"
-  },
-  {
-   "t": 11.39,
-   "src": "synth-note-880",
-   "gain": -21,
-   "note": "lens counts"
-  },
-  {
-   "t": 11.46,
-   "src": "synth-note-988",
-   "gain": -21,
-   "note": "lens counts"
   },
   {
    "t": 15.75,
@@ -163,9 +127,8 @@
    "t": 25.82,
    "src": "servo-arm.flac",
    "gain": -20,
-   "note": "the lens stack slides",
-   "word": "moves",
-   "after": 26.02
+   "note": "the lens stack slides (starts on 'stack', done by 'moves')",
+   "word": "stack"
   },
   {
    "t": 28.01,
@@ -188,202 +151,11 @@
    "word": "buckets"
   },
   {
-   "t": 31.716,
-   "src": "synth-plink-2",
+   "t": 31.333,
+   "src": "synth-plink-rain",
    "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.724,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.781,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.891,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.893,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.928,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 31.949,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.016,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.062,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.096,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.19,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.477,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.61,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.624,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 32.681,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.09,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.184,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.216,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.341,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.555,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.574,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.777,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.779,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.781,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.879,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 33.886,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.253,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.289,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.444,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.447,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.47,
-   "src": "synth-plink-2",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.665,
-   "src": "synth-plink-1",
-   "gain": -31,
-   "note": "light knocks a bit loose"
-  },
-  {
-   "t": 34.775,
-   "src": "synth-plink-0",
-   "gain": -31,
-   "note": "light knocks a bit loose"
+   "note": "light knocks bits loose (a rain of plinks, one texture)",
+   "bed": true
   },
   {
    "t": 35.333,
@@ -407,12 +179,6 @@
    "word": "no"
   },
   {
-   "t": 43.6,
-   "src": "glass-ting.flac",
-   "gain": -21,
-   "note": "red windows land"
-  },
-  {
    "t": 43.85,
    "src": "synth-note-523",
    "gain": -19,
@@ -420,23 +186,11 @@
    "word": "red"
   },
   {
-   "t": 44.38,
-   "src": "glass-ting.flac",
-   "gain": -21,
-   "note": "green windows land"
-  },
-  {
    "t": 44.63,
    "src": "synth-note-659",
    "gain": -19,
    "note": "green windows",
    "word": "green"
-  },
-  {
-   "t": 45.06,
-   "src": "glass-ting.flac",
-   "gain": -21,
-   "note": "blue windows land"
   },
   {
    "t": 45.31,
@@ -454,15 +208,9 @@
   },
   {
    "t": 47.583,
-   "src": "synth-note-523",
+   "src": "synth-red-in",
    "gain": -16,
-   "note": "red goes in"
-  },
-  {
-   "t": 47.683,
-   "src": "synth-note-1046",
-   "gain": -24,
-   "note": "green and blue bounce"
+   "note": "red goes in, green and blue bounce"
   },
   {
    "t": 50.425,
@@ -484,25 +232,7 @@
   },
   {
    "t": 53.525,
-   "src": "synth-note-523",
-   "gain": -17,
-   "note": "the red bucket takes its true colour"
-  },
-  {
-   "t": 53.625,
-   "src": "synth-note-659",
-   "gain": -17,
-   "note": "the red bucket takes its true colour"
-  },
-  {
-   "t": 53.725,
-   "src": "synth-note-784",
-   "gain": -17,
-   "note": "the red bucket takes its true colour"
-  },
-  {
-   "t": 53.825,
-   "src": "synth-note-1046",
+   "src": "synth-chord-true",
    "gain": -17,
    "note": "the red bucket takes its true colour"
   },
@@ -527,22 +257,10 @@
   },
   {
    "t": 60.06,
-   "src": "synth-note-523",
+   "src": "synth-chord-colors",
    "gain": -15,
    "note": "the phone shows the colour duck",
    "word": "colors"
-  },
-  {
-   "t": 60.16,
-   "src": "synth-note-659",
-   "gain": -15,
-   "note": "the phone shows the colour duck"
-  },
-  {
-   "t": 60.26,
-   "src": "synth-note-784",
-   "gain": -15,
-   "note": "the phone shows the colour duck"
   }
  ],
  "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"

@@ -233,7 +233,8 @@ def s05(S):
     studio((.18, .50, 1.0), (.55, .85, 1.0))
     seven = S.cue("seven", default=.04)
     mod = Module(S, half=True, shift=lambda t: SHARP, image=die_mat(S, "chip_gray.png", "chip_gray_blur.png", k_fn=lambda t: 1.05 * B.smooth(t, .9, 1.6)), can=False)
-    on = lambda t, i: down_up(t, seven + .09 * i, seven + .09 * i + .12, seven + .09 * i + .5, seven + .09 * i + .8)
+    # a .25 s attack and a dimmer glow on the two big bottom lenses: a 4-frame attack popped the frame's brightness (qa flicker +12)
+    on = lambda t, i: (.55 if i >= 5 else 1) * down_up(t, seven + .09 * i, seven + .09 * i + .25, seven + .09 * i + .55, seven + .09 * i + .9)
     lens_glow(S, mod, on)
     for i, e in enumerate(O.ELEMENTS):
         z = e[0] - e[1] / 2 + SHARP
@@ -598,6 +599,7 @@ def s16(S):
     no = S.cue("no", default=2.8)
     F = Field(S, 1.0, gray=lambda t: B.smooth(t, no - .5, no + .2), tiles=lambda t: B.out(t, no + .1, no + .6, 2))
     nm = number_mat()
+    nums = []
     for (i, j), (c, f) in F.cells.items():
         if 6 <= i < 12 and 9 <= j < 14:
             x, y = cell_xy(i, j)
@@ -606,9 +608,21 @@ def s16(S):
             o = text("N", str(v), nm, .42, (x, y - .2, 0), (math.radians(62), 0, 0), .05)
             B.track(o, "location", lambda t, x=x, y=y, t0=t0: (x, y - .2, CUP_H + .25 + .25 * B.out(t, t0, t0 + .4, 2)), S)
             B.track(o, "scale", lambda t, t0=t0: (max(.001, B.out(t, t0, t0 + .35, 2) * (1 - B.smooth(t, no, no + .4))),) * 3, S)
+            nums.append((o, x, y))
     field_light(40)
     up = lambda t: B.smooth(t, no - .2, S.dur)
-    cam(S, lambda t: (Vector((-3 + 4 * up(t), -7.5 + 2.5 * up(t), 5.0 + 39 * up(t))), Vector((-3 + 4 * up(t), 1.5 - 1.5 * up(t), .8 - .8 * up(t))), 32 + 8 * up(t), 90 * up(t)), 32, None)
+    # a slow push while the numbers hold (qa found the picture frozen for 1 s before "no")
+    push = lambda t: .9 * B.smooth(t, 0, no)
+    cam(S, lambda t: (Vector((-3 + 4 * up(t), -7.5 + push(t) + 2.5 * up(t), 5.0 - .35 * push(t) + 39 * up(t))), Vector((-3 + 4 * up(t), 1.5 - 1.5 * up(t), .8 - .8 * up(t))), 32 + 8 * up(t), 90 * up(t)), 32, None)
+    # keep only numbers that sit wholly inside the frame while they show (the edge ones were cut in half, F19)
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
+    sc.frame_set(int((no - .3) * S.fps) if hasattr(S, "fps") else int((no - .3) * 30))
+    for o, x, y in nums:
+        q = [world_to_camera_view(sc, sc.camera, Vector((x + dx, y - .2, CUP_H + .5))) for dx in (-.45, .45)]
+        if min(v.x for v in q) < .06 or max(v.x for v in q) > .94 or not all(.1 < v.y < .9 for v in q):
+            bpy.data.objects.remove(o)
+    sc.frame_set(0)
 
 
 @shot("s17", 32)
