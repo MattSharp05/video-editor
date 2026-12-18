@@ -77,8 +77,8 @@ def finish(m, color=(.5, .5, .5), clip=False, wash=False, clear=None):
     nt.links.new(geo.outputs["Object"], sep.inputs[0])
     along = math_(nt, "DIVIDE", math_(nt, "ADD", sep.outputs["X"], 8.4), 16.8)                     # 0 left .. 1 right
     f = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", use_value(nt, clear), 1.3), along)
-    k = math_(nt, "MULTIPLY", f, 14, clamp=True)
-    edge = math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", k, math_(nt, "SUBTRACT", 1, k)), 4)          # a bright line where it changes
+    k = math_(nt, "MULTIPLY", f, 4, clamp=True)                                                     # a soft front about 4 units wide (a hard one read as a white bar)
+    edge = math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", k, math_(nt, "SUBTRACT", 1, k)), 4)          # a faint glow where it changes
     tr, gl, em = N(nt, "BsdfTransparent"), N(nt, "BsdfGlossy"), N(nt, "Emission")
     lw = N(nt, "LayerWeight")
     lw.inputs["Blend"].default_value = .5
@@ -96,7 +96,7 @@ def finish(m, color=(.5, .5, .5), clip=False, wash=False, clear=None):
     nt.links.new(rim, glass.inputs[0]); nt.links.new(tr.outputs[0], glass.inputs[1]); nt.links.new(half.outputs[0], glass.inputs[2])
     nt.links.new(k, mix.inputs[0]); nt.links.new(src, mix.inputs[1]); nt.links.new(glass.outputs[0], mix.inputs[2])
     ln.inputs["Color"].default_value = (1, .95, .75, 1)
-    nt.links.new(math_(nt, "MULTIPLY", edge, 1.6), ln.inputs["Strength"])
+    nt.links.new(math_(nt, "MULTIPLY", edge, .3), ln.inputs["Strength"])
     nt.links.new(mix.outputs[0], ad.inputs[0]); nt.links.new(ln.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], out.inputs["Surface"])
     return m

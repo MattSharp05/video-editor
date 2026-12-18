@@ -74,7 +74,7 @@ def tv(glow_k=1.0):
 G0 = Vector((0, TV.y + 4, TV.z - SH / 2 + 3))       # game floor, front middle (before the tilt)
 GTILT = math.radians(17)                             # the game's ground leans back so the track faces the player, like a game camera looking down
 BEND = [(-34, 4), (-20, 11), (-6, 23), (2, 40), (6, 58)]     # road centre line (x, y from G0), front left to the wall
-WALL = Vector((6, 68, 0))                            # the wall of orange blocks across the road's end (from G0)
+WALL = Vector((6, 67.64, 0))                           # the wall of orange blocks across the road's end (from G0)
 GAME = {}
 
 

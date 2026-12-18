@@ -95,8 +95,8 @@
   "what": "Ending: no shake on the last line and the film stops mid-action",
   "found_by": "sound-off viewer (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -105,8 +105,8 @@
   "what": "Hook: the controller shake and the game crash are hard to see",
   "found_by": "sound-off viewer (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -135,8 +135,8 @@
   "what": "s20: the 'other parts' buzzer is unreadable (reads as a box), white smoke-like trails",
   "found_by": "sound-off viewer (draft1); art judge (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -165,8 +165,8 @@
   "what": "s16: the arrow showing the heavy side's pull is tiny",
   "found_by": "art judge (draft1); sound-off viewer (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -175,8 +175,8 @@
   "what": "s12: the car seems to pass into the wall and to face the camera",
   "found_by": "art judge (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -185,8 +185,8 @@
   "what": "Sparks invisible in the room shots; s21 beam passes through the cabinet",
   "found_by": "art judge (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -195,8 +195,8 @@
   "what": "s09: the metal finger never reaches the ends of the strip",
   "found_by": "art judge (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c strip; contact.py s09 gap 0.014",
   "why_left": ""
  },
  {
@@ -205,8 +205,8 @@
   "what": "s07/s08: the sensor housing reads as a speedometer",
   "found_by": "art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c s12 strip; contact.py car/blocks 0.012 on the hit frame",
   "why_left": ""
  },
  {
@@ -215,8 +215,8 @@
   "what": "s10: blue blob at the frame edge (right stick cap)",
   "found_by": "art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -225,9 +225,9 @@
   "what": "s04: stick cap cropped by the frame",
   "found_by": "art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "The sensor housing with its arc strip is what a real thumbstick sensor looks like, and the voice names it as a strip with a finger; reshaping it would make it less true."
  },
  {
   "id": "F24",
@@ -245,8 +245,8 @@
   "what": "s15: cut off at the edge, teal wedge",
   "found_by": "art judge (draft1)",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_c/d/e strips",
   "why_left": ""
  },
  {
@@ -284,6 +284,116 @@
   "time_s": 20.0,
   "what": "White captions on pale backgrounds hard to read",
   "found_by": "sound-off viewer (draft1)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F30",
+  "time_s": 7.75,
+  "what": "s03: a hard white band where the shell turns see-through crosses the thumb (hard-edged see-through wave)",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F31",
+  "time_s": 33.75,
+  "what": "s13 and s22: orange lights seem to rise from the TV instead of coming down into the handles; near the camera they become full-frame smears",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F32",
+  "time_s": 35.25,
+  "what": "s14: no establishing shot; the cut into the handle does not say where we are",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F33",
+  "time_s": 40.0,
+  "what": "s16: ghost handle outline hazes the frame; arrows float loose and get cut off; the tug does not visibly move the handle",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F34",
+  "time_s": 46.25,
+  "what": "s18/s19: big weight soft and cut off at the bottom; small weight barely smaller",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F35",
+  "time_s": 51.75,
+  "what": "s20: the motor flies off as a blurry smear that reads as a glitch",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F36",
+  "time_s": 51.0,
+  "what": "s20: 'other parts for the same jobs' only shows the shaking part replaced, not a different stick sensor",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F37",
+  "time_s": 44.75,
+  "what": "s17: the controller small in frame; fingers behind the clear shell look orange and see-through",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F38",
+  "time_s": 27.25,
+  "what": "s10: '255' cut off at the top edge",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F39",
+  "time_s": 23.0,
+  "what": "s09 to s10: the finger ends on 'a little', then the number climbs to 255",
+  "found_by": "fresh viewer (draft2)",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F40",
+  "time_s": 52.0,
+  "what": "s20: the orange tray rim on lilac looks like a water slide",
+  "found_by": "fresh viewer (draft2)",
   "severity": "minor",
   "status": "open",
   "checked_by": "",

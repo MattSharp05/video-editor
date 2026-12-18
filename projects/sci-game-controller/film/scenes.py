@@ -51,6 +51,9 @@ def rumble(T, t0, t1, amp=.22, f=11.0, seed=0, fade=.35):
                    sin(2 * pi * f * 1.19 * T + 4 + p) * .55)) * amp * e
 
 
+RIDE_DROP = -.42      # +z in the hand root is away from the cap (the root sits under the left hand's mirror), so the drop is negative
+
+
 def held(S, move=None, clear=None, inside=False, spinL=None, spinR=None, stick=None, rot=None, hands_on=HANDS, thumb_follow=True):
     """The controller in two hands. move(t) -> offset; the left hand follows the stick top so the thumb rides it."""
     P = Pad(S, clear=clear, inside=inside, spinL=spinL, spinR=spinR, stick=stick, move=move, rot=rot or (lambda t: TILT))
@@ -61,8 +64,10 @@ def held(S, move=None, clear=None, inside=False, spinL=None, spinR=None, stick=N
             def ride(t):
                 q, d = tilt_q(*stick(t))
                 p0 = Vector((0, -.75, CAP - PIV + .05))  # the cap's back edge, under the thumb pad: it rises as the stick tips forward
-                return tuple(q @ p0 - p0)              # in the controller's space (the hand's mirror lives below this)
+                return tuple(q @ p0 - p0 + Vector((0, 0, -RIDE_DROP)))   # in the controller's space; RIDE_DROP sets the thumb pad down onto the cap (measured by contact.py)
             B.track(H["L"].root, "location", ride, S)
+        else:
+            H["L"].root.location = (0, 0, -RIDE_DROP)
     return P, H
 
 
@@ -119,7 +124,7 @@ def s01(S):
     room_set(S, hit, car_to_wall(hit))
     held(S, move=lambda t: tuple(rumble(S.T0 + t, HIT1, HIT1 + 1.9, .45)))
     room_light()
-    over_shoulder(S, 0, .18, fstop=5.6, focus=lambda t: (0, 120 if t < hit + .2 else 0, 10 if t < hit + .2 else 0))
+    over_shoulder(S, .22, .42, fstop=5.6, focus=lambda t: (0, 120 if t < hit + .2 else 0, 10 if t < hit + .2 else 0))
 
 
 @shot("s02")
@@ -250,10 +255,10 @@ def s10(S):
     o = slab("ChipLit", 1.0, 1.0, BZ + .17, BZ + .175, cm, .05, .002, (0, .75, 0))
     B.track(next(n for n in cm.node_tree.nodes if n.type == "EMISSION").inputs["Strength"], "default_value",
             lambda t: 6 * B.smooth(t, chip - .05, chip + .2) * (1 - .6 * B.smooth(t, game, game + .4)), S)
-    vals = [128, 140, 153, 167, 181, 196, 210, 225, 240, 255]
+    vals = [128, 117, 104, 92, 80, 69, 58, 47, 37, 30]     # counts down: the finger has just slid to 'a little'
     t1 = num + .45
     on = lambda t: B.out(t, chip + .5, chip + .8, 2) * (1 - B.smooth(t, game + .1, game + .45))
-    cn = counter(S, vals, (0, .75, BZ + 1.3), .9, chip + .6, t1, rot=(pi / 2 - .5, 0, 0), k=3.2, on=on)
+    cn = counter(S, vals, (0, .75, BZ + 1.0), .8, chip + .6, t1, rot=(pi / 2 - .5, 0, 0), k=3.2, on=on)
     B.track(cn, "location", lambda t: (0, .75 + 1.6 * B.smooth(t, game - .1, game + .45), BZ + 1.3 + .4 * B.smooth(t, chip + .5, chip + .9) + 1.2 * B.smooth(t, game - .1, game + .45)), S)
     rings(S, (0, 2.45, BZ + .35), game - .15, PINK, n=3, every=.22, grow=3.2, life=.9, axis=(0, 0, 1), k=7, thick=.05)
     light((0, .9, 0), 10)
@@ -299,7 +304,7 @@ def s13(S):
     for i, s in enumerate((-1, 1)):
         a = TV + Vector((s * 6, -3, 0))
         b = pad_world(P, (s * 5.6, -1.5, .2))
-        spark(S, f"O{i}", lambda t, a=a, b=b, i=i: tuple(fly(a, b, B.smooth(t, t0 + .1 * i, t0 + 1.2 + .1 * i), 30)), ORANGE, 2.6, 1800, 30,
+        spark(S, f"O{i}", lambda t, a=a, b=b, i=i: tuple(fly(a, b, B.smooth(t, t0 + .1 * i, t0 + 1.2 + .1 * i), 5)), ORANGE, 1.3, 700, 30,
               on=lambda t, i=i: B.out(t, t0 + .1 * i, t0 + .1 * i + .1) * (1 - B.smooth(t, t0 + 1.15 + .1 * i, t0 + 1.3 + .1 * i)), tail=10, gap=.03)
     room_light()
     over_shoulder(S, -.15, .25, fstop=8, focus=lambda t: Vector((0, 120, 10)).lerp(Vector((0, 0, 0)), B.smooth(t, t0 + .4, t0 + 1.2)))
@@ -326,7 +331,8 @@ def s14(S):
     l = B.point("MotorL", tuple(b), 0, .4, ORANGE)
     B.track(l.data, "energy", lambda t: 4 * B.smooth(t, msg + .35, msg + .5) * (1 - .5 * B.smooth(t, msg + .5, motor + .5)), S)
     c = pad_world(P, (MOTOR["R"][0] - .2, MOTOR["R"][1] + 1.0, MOTOR["R"][2]))
-    cam(S, lambda t: (orbit(c, 8.0 - 1.5 * B.smooth(t, 0, S.dur), 20 - 4 * t, 58 - 4 * t), c), 50, 5.6)
+    k = lambda t: B.smooth(t, .1, msg + .6)
+    cam(S, lambda t: (orbit(c.lerp(pad_world(P, (2.5, 0, 0)), 1 - k(t)), 24 - 17.5 * k(t), 20 - 4 * t, 58 - 4 * t), c.lerp(pad_world(P, (2.5, 0, 0)), 1 - k(t))), 50, 5.6)     # where we are first: the open controller, then into the right handle
 
 
 @shot("s15", 28)
@@ -350,21 +356,20 @@ def s16(S):
     sp = lambda t: .42 * t + .10
     studio(WARM)
     R = B.empty("Handle")
-    B.track(R, "location", lambda t: tuple(heavy_dir(sp(t)) * .32), S)
-    g, sock = shared_value("Clear", 1)                  # see-through tray: the arrow stays in view where it passes the plastic
-    P = Pad(S, clear=g, inside=True, spinR=sp, rot=lambda t: (.0, 0, 0), top=False)
+    B.track(R, "location", lambda t: tuple(heavy_dir(sp(t)) * .5), S)
+    P = Pad(S, inside=True, spinR=sp, rot=lambda t: (.0, 0, 0), top=False)
     P.root.parent = R
     am = glow("PullM", ORANGE, 1.4)
     A = B.empty("Arrow"); A.parent = R
-    A.location = Vector(MOTOR["R"]) + Vector((0, -1.6, 0))
+    A.location = Vector(MOTOR["R"]) + Vector((0, -1.6, 3.4))      # the pull arrow floats above the tray rim, pointing where the heavy side is
     B.track(A, "rotation_euler", lambda t: (0, -2 * pi * sp(t), 0), S)
-    shaft = tube("ArrowS", [(0, 0, -.9), (0, 0, -2.6)], .30, am, 12); shaft.parent = A
-    tip = B.prim("cone", "ArrowT", am, (0, 0, -3.15), radius1=.72, radius2=0, depth=1.1, vertices=24); tip.rotation_euler = (pi, 0, 0); tip.parent = A
+    shaft = tube("ArrowS", [(0, 0, -.25), (0, 0, -1.6)], .24, am, 12); shaft.parent = A
+    tip = B.prim("cone", "ArrowT", am, (0, 0, -2.05), radius1=.6, radius2=0, depth=.9, vertices=24); tip.rotation_euler = (pi, 0, 0); tip.parent = A
     B.track(A, "scale", lambda t: (max(.001, B.smooth(t, -.2, .25)),) * 3, S)
     for o in light((MOTOR["R"][0], MOTOR["R"][1], 0), 14):
         o.visible_glossy = o.name == "Fill"
-    c = Vector(MOTOR["R"]) + Vector((0, -.6, .5))         # aimed a little above the motor's end, so the arrow's whole sweep stays in frame
-    cam(S, lambda t: (c + Vector((-.3, -8.0, 3.6)), c), 45, 6)
+    c = Vector(MOTOR["R"]) + Vector((0, -.6, 1.6))        # between the motor's end and the arrow above it
+    cam(S, lambda t: (c + Vector((-.3, -12.5, 4.6)), c), 45, 8)
 
 
 @shot("s17")
@@ -385,7 +390,7 @@ def s18(S):
     """The big weight in the left handle: slow, deep swings, and the handle rumbles with it."""
     sp = lambda t: 2.3 * t + .3
     P = handle_set(S, spinL=sp, spinR=lambda t: 0, move=lambda t: tuple(heavy_dir(sp(t)) * .30))
-    c = pad_world(P, Vector(MOTOR["L"]) + Vector((.2, 1.3, 0)))
+    c = pad_world(P, Vector(MOTOR["L"]) + Vector((.2, .4, 0)))
     cam(S, lambda t: (orbit(c, 7.2, -18 + 3 * t, 42), c), 50, 5.6)
 
 
@@ -394,7 +399,7 @@ def s19(S):
     """The small weight in the right handle whirls: quick, light buzzing."""
     sp = lambda t: 9.5 * t
     P = handle_set(S, spinL=lambda t: 0, spinR=sp, move=lambda t: tuple(heavy_dir(sp(t)) * .07))
-    c = pad_world(P, Vector(MOTOR["R"]) + Vector((-.2, 1.3, 0)))
+    c = pad_world(P, Vector(MOTOR["R"]) + Vector((-.2, .4, 0)))
     cam(S, lambda t: (orbit(c, 7.2, 18 - 3 * t, 42), c), 50, 5.6)
 
 
@@ -407,8 +412,8 @@ def s20(S):
     P = Pad(S, inside=False, rot=lambda t: TILT, top=False)
     main_board(P.root)
     mpos = pad_world(None, MOTOR["R"])
-    m = Motor(S, (0, 0, 0), runup(5, -1), False, None, .20, .16)
-    B.track(m.root, "location", lambda t: tuple(mpos + Vector((7 * B.smooth(t, out_t, out_t + .8), 0, 3 * B.smooth(t, out_t, out_t + .8)))), S)
+    m = Motor(S, (0, 0, 0), runup(5, -1, out_t - .3, .4, .3), False, None, .20, .16)
+    B.track(m.root, "location", lambda t: tuple(mpos + Vector((7 * B.smooth(t, out_t, out_t + 1.3), 0, 3 * B.smooth(t, out_t, out_t + 1.3)))), S)
     lra = linear_buzzer(S, lambda t: B.smooth(t, in_t + .4, in_t + .6) * sin(2 * pi * 3.2 * (t - in_t)))
     B.track(lra, "location", lambda t: tuple(mpos + Vector((-7 * (1 - B.smooth(t, in_t - .6, in_t + .3)), 0, 2.4 * (1 - B.smooth(t, in_t - .6, in_t + .3))))), S)
     light((mpos.x, mpos.y, 0), 16)
@@ -473,7 +478,7 @@ def s22(S):
     for i, s in enumerate((-1, 1)):
         a = TV + Vector((s * 6, -3, 0))
         bb = pad_world(P, (s * 5.6, -1.5, .2))
-        spark(S, f"O{i}", lambda t, a=a, bb=bb, i=i: tuple(fly(a, bb, B.smooth(t, hit + .15 + .08 * i, back - .15 + .08 * i), 30)), ORANGE, 2.6, 1800, 30,
+        spark(S, f"O{i}", lambda t, a=a, bb=bb, i=i: tuple(fly(a, bb, B.smooth(t, hit + .15 + .08 * i, back - .15 + .08 * i), 5)), ORANGE, 1.3, 700, 30,
               on=lambda t, i=i: B.out(t, hit + .15 + .08 * i, hit + .25 + .08 * i) * (1 - B.smooth(t, back - .2 + .08 * i, back - .05 + .08 * i)), tail=10, gap=.03)
     room_light()
     over_shoulder(S, .05, -.12, fstop=8, focus=lambda t: Vector((0, 120, 10)).lerp(Vector((0, 0, 0)), B.smooth(t, hit + .3, back)))

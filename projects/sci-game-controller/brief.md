@@ -64,7 +64,16 @@ pages (`look.md`, `moves.md`, `procedural.md`, `story_format.md`).
 <!--/times-->
 
 ## Checks
-(filled in as they run)
+Contact, measured on the built scenes with no render (`film/contact.py`: BVH gap, crossing faces, ray-parity inside test;
+results in `film/out/contact/`). A single "inside" vertex with zero crossing faces is a ray artifact and is ignored.
+| Where | Pair | Measured | Change |
+|---|---|---|---|
+| s03 5.4-8.5 s | left thumb / stick cap | gap 0.35-0.44 (hovering), never inside | Hand drop `RIDE_DROP` → gap 0.09-0.11 all shot, nothing inside |
+| s03 | left hand / shell | 455-460 vertices up to 0.13 deep | The grip's squeeze where fingers wrap the handle (was 580 before the thumb drop); left |
+| s09 20-23 s | metal finger / strip (open surface, unsigned) | gap 0.014 every frame, 0 crossing | none needed |
+| s12 31-32 s | car body / blocks | 0.37 short of the blocks when they burst | wall moved 0.36 toward the car → 0.012 on the hit frame |
+| s15 38-40 s | weight / shaft; weight / motor body | 0.0017 (mounted); clears the motor by 0.12 | none needed |
+(further checks filled in as they run)
 
 ## Blender lessons
 - Pose a rigged hand by scoring, not by eye: evaluate the posed mesh against the object's own distance function (skin inside the
