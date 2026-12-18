@@ -1,0 +1,289 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-hum-1",
+   "gain": -30,
+   "note": "oven runs",
+   "bed": true
+  },
+  {
+   "t": 0.0,
+   "src": "bus",
+   "gain": 4.0,
+   "note": "every effect above raised by this much",
+   "bed": true
+  },
+  {
+   "t": 0.3,
+   "src": "bubbles-burst.flac",
+   "gain": -29,
+   "note": "soup simmers",
+   "bed": true
+  },
+  {
+   "t": 3.56,
+   "src": "synth-steam-1",
+   "gain": -24,
+   "note": "steam lifts",
+   "word": "shaking"
+  },
+  {
+   "t": 4.845,
+   "src": "padlock-close.flac",
+   "gain": -21,
+   "note": "kept inside",
+   "word": "inside"
+  },
+  {
+   "t": 4.933,
+   "src": "whoosh-deep.flac",
+   "gain": -18,
+   "note": "cut sweeps through"
+  },
+  {
+   "t": 6.215,
+   "src": "relay-click.flac",
+   "gain": -18,
+   "note": "tube appears",
+   "word": "tube"
+  },
+  {
+   "t": 8.32,
+   "src": "synth-whirr",
+   "gain": -23,
+   "note": "electrons whirl",
+   "word": "tiny",
+   "bed": true
+  },
+  {
+   "t": 13.745,
+   "src": "synth-ping-0",
+   "gain": -27.524070745816218,
+   "note": "gap glows",
+   "word": "gaps"
+  },
+  {
+   "t": 13.935,
+   "src": "synth-ping-1",
+   "gain": -26.911541549408096,
+   "note": "gap glows"
+  },
+  {
+   "t": 14.125,
+   "src": "synth-ping-2",
+   "gain": -27.26008966690384,
+   "note": "gap glows"
+  },
+  {
+   "t": 14.315,
+   "src": "synth-ping-3",
+   "gain": -26.79215992280761,
+   "note": "gap glows"
+  },
+  {
+   "t": 14.505,
+   "src": "synth-ping-4",
+   "gain": -26.748559391783893,
+   "note": "gap glows"
+  },
+  {
+   "t": 15.095,
+   "src": "whoosh-fast.flac",
+   "gain": -19,
+   "note": "waves leave",
+   "word": "making"
+  },
+  {
+   "t": 17.53,
+   "src": "synth-ting-0",
+   "gain": -20,
+   "note": "wave meets metal",
+   "word": "bounce"
+  },
+  {
+   "t": 19.51,
+   "src": "synth-ting-1",
+   "gain": -20,
+   "note": "wave meets metal",
+   "word": "walls"
+  },
+  {
+   "t": 22.7,
+   "src": "glass-ting.flac",
+   "gain": -22,
+   "note": "tiny holes",
+   "word": "holes"
+  },
+  {
+   "t": 25.07,
+   "src": "synth-thud-1",
+   "gain": -12,
+   "note": "wave meets the sheet"
+  },
+  {
+   "t": 25.09,
+   "src": "synth-ting-2",
+   "gain": -20,
+   "note": "and turns back"
+  },
+  {
+   "t": 29.367,
+   "src": "underwater-deep.flac",
+   "gain": -20,
+   "note": "dive into the soup"
+  },
+  {
+   "t": 30.533,
+   "src": "synth-soup",
+   "gain": -33,
+   "note": "inside the soup",
+   "bed": true
+  },
+  {
+   "t": 31.515,
+   "src": "synth-swish-0",
+   "gain": -16,
+   "note": "push swings",
+   "word": "one"
+  },
+  {
+   "t": 32.695,
+   "src": "synth-swish-1",
+   "gain": -16,
+   "note": "push swings",
+   "word": "other"
+  },
+  {
+   "t": 33.467,
+   "src": "synth-swish x2",
+   "gain": -21,
+   "note": "push keeps swinging",
+   "bed": true
+  },
+  {
+   "t": 37.065,
+   "src": "synth-plink-1",
+   "gain": -25,
+   "note": "plus end lights",
+   "word": "plus"
+  },
+  {
+   "t": 38.605,
+   "src": "synth-plink-2",
+   "gain": -23,
+   "note": "minus end lights",
+   "word": "minus"
+  },
+  {
+   "t": 40.295,
+   "src": "synth-swish-t0",
+   "gain": -17,
+   "note": "tug",
+   "word": "tugs"
+  },
+  {
+   "t": 41.335,
+   "src": "synth-swish-t1",
+   "gain": -17,
+   "note": "tug",
+   "word": "opposite"
+  },
+  {
+   "t": 42.917,
+   "src": "synth-swish x3",
+   "gain": -21,
+   "note": "bits twist back and forth",
+   "bed": true
+  },
+  {
+   "t": 45.92,
+   "src": "synth-knock x10",
+   "gain": -23,
+   "note": "bits bump",
+   "word": "bump"
+  },
+  {
+   "t": 47.333,
+   "src": "synth-knock x16",
+   "gain": -25,
+   "note": "bits jostle",
+   "bed": true
+  },
+  {
+   "t": 48.14,
+   "src": "synth-warm",
+   "gain": -15,
+   "note": "heat swells",
+   "word": "heat"
+  },
+  {
+   "t": 48.49,
+   "src": "synth-sizzle",
+   "gain": -27,
+   "note": "sizzle",
+   "word": "heat"
+  },
+  {
+   "t": 49.133,
+   "src": "synth-hum-2",
+   "gain": -32,
+   "note": "oven runs",
+   "bed": true
+  },
+  {
+   "t": 51.665,
+   "src": "relay-click.flac",
+   "gain": -20,
+   "note": "ruler snaps",
+   "word": "inch"
+  },
+  {
+   "t": 53.115,
+   "src": "synth-creep",
+   "gain": -22,
+   "note": "heat creeps in",
+   "word": "middle",
+   "bed": true
+  },
+  {
+   "t": 56.147,
+   "src": "synth-beep-0",
+   "gain": -24,
+   "note": "oven beeps"
+  },
+  {
+   "t": 56.347,
+   "src": "synth-beep-1",
+   "gain": -24,
+   "note": "oven beeps"
+  },
+  {
+   "t": 56.547,
+   "src": "synth-beep-2",
+   "gain": -24,
+   "note": "oven beeps"
+  },
+  {
+   "t": 59.33,
+   "src": "padlock-open.flac",
+   "gain": -18,
+   "note": "door latch",
+   "word": "shaking",
+   "after": 59.48
+  },
+  {
+   "t": 59.43,
+   "src": "ship-creak.flac",
+   "gain": -27,
+   "note": "door swings"
+  },
+  {
+   "t": 59.58,
+   "src": "synth-steam-2",
+   "gain": -22,
+   "note": "steam rolls out"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

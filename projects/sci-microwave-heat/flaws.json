@@ -1,0 +1,12 @@
+{"film": "sci-microwave-heat", "flaws": [
+ {"id": "F1", "time_s": 16.9, "what": "Pink wave shells piled into a pink fog over the whole oven (s08, s09, s11, s12, s20, s21)", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 2", "why_left": ""},
+ {"id": "F2", "time_s": 20.0, "what": "Black jagged patches in s08's last frames: rays ran out of transparent bounces crossing dead wave shells", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 3", "why_left": ""},
+ {"id": "F3", "time_s": 20.13, "what": "s09 from inside the oven read as a pink mush; moved outside, pushing in on the door's holes", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 3", "why_left": ""},
+ {"id": "F4", "time_s": 23.6, "what": "s10: sheet seen edge-on and the wave passed behind the camera; the size comparison didn't read", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "s10 strip", "why_left": ""},
+ {"id": "F5", "time_s": 26.5, "what": "s11: white cone 'light rays' looked like props", "found_by": "board (main session)", "severity": "minor", "status": "fixed", "checked_by": "board 2", "why_left": ""},
+ {"id": "F6", "time_s": 30.53, "what": "Push arrow outside the vertical frame in s13, s14, s16, s17", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 2", "why_left": ""},
+ {"id": "F7", "time_s": 47.33, "what": "Heat went blue -> lilac (linear mix of cobalt and orange); now plus ends go white -> orange and the soup warms", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 2", "why_left": ""},
+ {"id": "F8", "time_s": 49.13, "what": "Half-bowl section couldn't carry the heat pattern (the cut face was a flat colour); and the whole section read peach at once", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 3", "why_left": ""},
+ {"id": "F9", "time_s": 0.0, "what": "s01 framed only the bowl: nothing said 'microwave'", "found_by": "board (main session)", "severity": "major", "status": "fixed", "checked_by": "board 3", "why_left": ""},
+ {"id": "F10", "time_s": 7.6, "what": "Electrons read cream, not gold: the keyboard helpers redefined GOLD after the palette, and the glow was too strong for AgX", "found_by": "look stills (main session)", "severity": "minor", "status": "fixed", "checked_by": "board 2", "why_left": ""}
+]}

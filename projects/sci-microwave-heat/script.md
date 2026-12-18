@@ -19,25 +19,25 @@ twist the water in food back and forth until it is hot. Goal: reach. 1080×1920,
 - **Device names on screen, first time only:** TUBE, MAGNET, ELECTRONS, WATER BIT, PLUS / MINUS signs on the bits.
 - **Safe areas:** lead between y 520 and 1500; captions at 78 % height; cards in the upper third.
 
-## Lines and pictures (times are estimates until the voice exists)
+## Lines and pictures (times from the recorded voice; 22 shots, `film/shots.json`)
 
-| # | Time | Spoken line (role) | Card | Picture |
+| # | Time | Spoken line (role) | Cards | Picture |
 |---|---|---|---|---|
-| 1 | 0.0 | Your microwave has no burner. It heats soup by shaking its water. (hook) | NO BURNER. JUST SHAKING WATER. | **s01** Inside the lit oven, low at the plate: the yellow bowl turns slowly, the soup surface shimmers; the first wisp of steam lifts on "shaking". Door holes soft in the foreground. Slow push. **s02** pull back out through the door to the mint oven on the counter, display counting down. |
-| 2 | 5.4 | Hidden inside is a tube with a strong magnet. (parts) | | **s03 showpiece "the slice":** a cutting plane sweeps through the oven from the front; the camera falls toward the right bay as the tube appears. Label TUBE. **s04** closer on the tube: fins, the dark ring magnets lit; label MAGNET. |
-| 3 | 8.4 | The magnet swings tiny electrons around in circles. (L1) | | **s05 showpiece "the pinwheel":** the tube cut open along its axis; inside the copper block, gold electrons stream out from the centre and whirl round in five curved spokes. Label ELECTRONS. |
-| 4 | 11.5 | The electrons whirl past gaps in the metal, making waves you can't see. (mechanism) | WAVES DRAWN PINK | **s06** tight on the copper vanes and the pockets between them: each time a spoke sweeps past, a pink pulse blooms in the pocket; pink rings travel up the antenna. |
-| 5 | 15.3 | The waves bounce around inside the metal box. (L2) | | **s07 showpiece "the bounce":** the cut oven, wide: pink wave fronts pour out of the duct through the mica and bounce off walls, floor and ceiling, criss-crossing over the soup. |
-| 6 | 18.4 | The door has a metal sheet with tiny holes. (L2) | | **s08** the camera turns to the door from inside; the holey sheet fills the frame; a wave front heads for it. |
-| 7 | 21.4 | The waves are too big for the holes, so they stay inside. (mechanism) | TINY HOLES, BIG WAVES | **s09 showpiece "the mesh":** macro of the holes, big as coins; a pink wave front much wider than a hole strikes the sheet and turns back; warm light streams out through the holes toward the camera. |
-| 8 | 25.5 | Then the waves reach the soup. (rest) | | **s10** back inside, the pink fronts sweep over the bowl; the camera dives at the soup surface. |
-| 9 | 27.6 | The waves push one way, then the other, billions of times a second. (mechanism) | 2.45 BILLION TIMES A SECOND | **s11 showpiece "inside the soup":** through the surface into green liquid; a big pink arrow (the push) swings up, down, up. |
-| 10 | 32.0 | Each bit of water has a plus end and a minus end. (L4) | | **s12** one water bit, big: cobalt minus end, two white plus ends, signs on them. Label WATER BIT. |
-| 11 | 35.7 | So every flip twists the water bits one way, then back. (L4) | | **s13** many bits; as the arrow flips, every bit's plus side turns to follow it, then back: a crowd rocking together. |
-| 12 | 39.6 | The bits bump their neighbors. All that jiggling is heat! (L5) | | **s14** the bits knock into each other; where they bump, orange warmth glows and spreads until the crowd glows orange. Label HEAT. |
-| 13 | 43.8 | The waves only reach about one inch into the soup. (limit) | ABOUT ONE INCH | **s15 showpiece "the half bowl":** the bowl and soup cut in half; pink waves come in from the sides and top and fade within the outer inch; a ruler mark shows one inch. |
-| 14 | 47.2 | So the middle warms as heat spreads inward. (limit) | | **s16** same cut: orange creeps from the outer layer to the middle. |
-| 15 | 50.6 | So a microwave heats food by shaking its water. (payoff) | | **s17** back to the s02 view: the oven on the counter, display reaching 0:00, light off, steam rising from the bowl seen through the window; slow pull back while the steam keeps rising. |
+| 1 | 0.0 | Your microwave has no burner. It heats your soup by shaking its water. (hook) | JUST SHAKING WATER., NO BURNER. | **s01** Hook: inside the lit oven, low at the plate. The soup shimmers; no pink yet. **s02** 'It heats your soup by shaking its water': close over the soup; steam lifts on 'shaking'. |
+| 2 | 4.8 | Inside is a tube with a magnet. (parts) |  | **s03** showpiece "the slice": The slice: a cut sweeps through the closed oven from the front; the camera falls towards the tube's bay. |
+| 3 | 7.6 | The magnet swings tiny bits of electricity, called electrons, in circles. (mechanism) | ELECTRONS, MAGNET | **s04** 'The magnet swings tiny bits of electricity': the tube, cut along its axis; push into the copper block as the electrons start. **s05** showpiece "the pinwheel": 'called electrons, in circles': end-on into the copper block; gold spokes whirl round the rod. |
+| 4 | 12.0 | The electrons whirl past gaps in the metal, making waves you can't see. (mechanism) | WAVES DRAWN PINK | **s06** showpiece "the gaps": 'The electrons whirl past gaps in the metal': close on the vanes; each gap glows pink as a spoke tip sweeps past it. **s07** 'making waves you can't see': the tube and its metal pipe cut open; pink fronts leave the antenna, run down the pipe and out through the mica into the box. |
+| 5 | 16.9 | The waves bounce off the microwave's metal walls. (mechanism) |  | **s08** showpiece "the bounce": The bounce: the cut oven; pink fronts pour from the mouth and bounce off every metal wall (mirror sources). |
+| 6 | 20.1 | The door has a metal sheet with tiny holes. (mechanism) | TINY HOLES | **s09** 'The door has a metal sheet with tiny holes': from inside the box, looking at the door's holey sheet; fronts head for it. |
+| 7 | 23.6 | The waves are too big for the holes, so they stay inside. (mechanism) | TINY HOLES, BIG WAVES | **s10** showpiece "the mesh": 'The waves are too big for the holes': macro of the sheet. A pink wave many holes wide comes in and turns back. **s11** 'so they stay inside': outside the door. Warm light streams out through the holes; pink stays behind the sheet. |
+| 8 | 28.2 | Then the waves reach the soup. (rest) |  | **s12** 'Then the waves reach the soup': the cut oven; fronts sweep over the bowl; the camera dives at the soup. |
+| 9 | 30.5 | The waves push one way, then the other, billions of times a second. (mechanism) | 2.45 BILLION TIMES A SECOND, PUSH, SLOWED DOWN | **s13** showpiece "inside the soup": 'The waves push one way, then the other': inside the soup. The pink push swings up, then down; the bits turn to follow. **s14** 'billions of times a second': wider in the soup, the push keeps swinging; many bits rock with it. |
+| 10 | 35.5 | Each water bit has a plus end and a minus end. (mechanism) | WATER BIT | **s15** 'Each water bit has a plus end and a minus end': one bit, big; its plus and minus signs; slow turn to show both. |
+| 11 | 39.7 | The push tugs the ends opposite ways, so the bits twist back and forth. (mechanism) |  | **s16** 'The push tugs the ends opposite ways': the big bit beside the arrow; plus ends swing towards its tip, minus end away. **s17** 'so the bits twist back and forth': the crowd, all rocking with each swing. |
+| 12 | 45.0 | The twisting bits bump their neighbors. All that shaking is heat! (mechanism) | HEAT | **s18** 'The twisting bits bump their neighbors': closer, the bits jostle and knock; the first orange warmth where they meet. **s19** 'All that shaking is heat!': the whole crowd shakes and glows orange as 'heat' is said. |
+| 13 | 49.1 | The waves only reach about one inch into the soup. (limit) | ABOUT ONE INCH | **s20** showpiece "the half bowl": 'The waves only reach about one inch into the soup': the bowl cut in half; pink only in the outer inch. |
+| 14 | 53.0 | The middle warms later, as heat spreads toward it. (limit) |  | **s21** 'The middle warms later, as heat spreads toward it': same cut; orange creeps from the outer layer to the middle. |
+| 15 | 56.8 | So a microwave heats food by shaking its water. (payoff) |  | **s22** 'So a microwave heats food by shaking its water': the oven on the counter; 0:00; the door swings open, steam rolls out. |
 
 Claims per line: see `pace.json`. Post caption facts: `plan.json` → `post_caption`.
 

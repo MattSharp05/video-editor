@@ -292,7 +292,7 @@ def heat_soup_mat(S, wave, front, pinkband=1.0):
 # ---------- shots ----------
 @shot("s01", 28)
 def s01(S):
-    """Hook: inside the lit oven, low at the plate. The soup shimmers; no pink yet."""
+    """Hook: the lit oven with its door away; the bowl turns on its plate, the soup shimmers, a wisp of steam. No pink yet."""
     kitchen()
     mw = Microwave(S, door_on=False)
     root, soup = oven_bowl(mw, S)
@@ -477,10 +477,11 @@ def s10(S):
     hit = S.cue("too") + .35
     v = 5.5
     # incoming wave: its front edge reaches the sheet at `hit`; the echo leaves from the sheet as the front arrives
-    inc = sine_wave(S, "In", lambda t: max(0.0, (hit - t) * v), length=16, amp=2.6, wl=9.0, x=-.8, z0=0, on=lambda t: 1 - B.smooth(t, hit + 1.4, hit + 2.0))
+    inc = sine_wave(S, "In", lambda t: max(0.0, (hit - t) * v), length=16, amp=2.6, wl=9.0, x=0.0, z0=0, on=lambda t: 1 - B.smooth(t, hit + .25, hit + .8))
     clip_y(inc, 0.06)
-    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v + .06, length=16, amp=2.6, wl=9.0, x=.8, z0=0, mirror=False, on=lambda t: B.smooth(t, hit - .05, hit + .1))
-    clip_back(ech, S, hit, v)
+    # the echo: a wave whose leading edge leaves the sheet at `hit`; only the part already back out (y > 0) shows
+    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 16, length=16, amp=2.6, wl=9.0, x=-2.0, z0=0, mirror=False, on=lambda t: B.smooth(t, hit - .05, hit + .1))
+    clip_y(ech, 0.06)
     lights((0, 0, 0), 20, key=.7, fill=.8, rim=1.0)
     cam(S, lambda t: (B.lerp((-15, 9.5, 4.5), (-14, 8.5, 3.8), B.smooth(t, 0, S.dur)), (0, 3.6, 0)), 28, 8.0, focus=lambda t: (-.8, 3, 0))
 
@@ -588,7 +589,7 @@ def s15(S):
     for nm, tc in (("HydM", pl), ("OxyM", mi)):
         b = B.bsdf(B.CACHE["M:" + nm])
         b.inputs["Emission Color"].default_value = (1, 1, 1, 1) if nm == "HydM" else (*COBALT, 1)
-        B.track(b.inputs["Emission Strength"], "default_value", lambda t, tc=tc, nm=nm: (.45 if nm == "HydM" else 1.6) * B.smooth(t, tc - .15, tc + .1) * (1 - B.smooth(t, tc + .9, tc + 1.3)), S)
+        B.track(b.inputs["Emission Strength"], "default_value", lambda t, tc=tc, nm=nm: (.45 if nm == "HydM" else .55) * B.smooth(t, tc - .15, tc + .1) * (1 - B.smooth(t, tc + .9, tc + 1.3)), S)
     cam(S, lambda t: (B.lerp((0, -11.5, .6), (.4, -9.6, .4), B.smooth(t, 0, S.dur)), (0, 0, .2)), 45, 4.0, focus=lambda t: (0, -1, 0))
 
 

@@ -14,25 +14,25 @@ and `run4.md` first. Made unsupervised: every decision is logged here with its r
 A tube makes invisible waves, the metal box and the door's holey sheet keep them in, and the waves twist the water in food
 back and forth until it is hot.
 
-## Showpiece shots (named 2026-12-18, before the build)
+## Showpiece shots (named 2026-12-18 before the build; numbers are the final 22-shot list)
 | Shot | What |
 |---|---|
 | s03 the slice | A cutting plane sweeps through the closed oven in place; the camera falls toward the tube in its bay. |
-| s05 the pinwheel | The tube cut along its axis: gold electrons whirl in five curved spokes inside the copper block, between the vanes. |
-| s07 the bounce | The cut oven: pink wave fronts pour from the duct and bounce off every metal wall over the soup. |
-| s09 the mesh | Macro of the door's holes: a pink wave far wider than a hole strikes the sheet and turns back while warm light streams out. |
-| s11-s14 inside the soup | Through the surface to the water bits: the pink push flips, every bit rocks to follow, bumps its neighbours and glows orange. |
-| s15-s16 the half bowl | The bowl cut in half: pink only in the outer inch, orange heat creeping to the middle. |
+| s05-s06 the pinwheel and the gaps | Inside the tube's copper block: gold electrons whirl in five curved spokes; each gap between the vanes glows pink as a spoke tip passes. |
+| s08 the bounce | The cut oven: pink wave fronts pour from the duct and bounce off every metal wall over the soup. Echoes are computed from mirror-image sources, not placed by hand. |
+| s10 the mesh | Macro of the door's sheet: a pink wave many holes wide meets it and turns back. |
+| s13-s19 inside the soup | Through the surface to the water bits: the pink push swings, every bit turns to follow (integrated turn equation), they bump and the plus ends and the soup turn orange. |
+| s20-s21 the half bowl | The soup cut in half (a real half mesh with a flat section): pink only in the outer inch, orange heat creeping to the middle. |
 
 ## Decisions (each with its reason)
 | Decision | Chosen | Why |
 |---|---|---|
 | Structure | `unexpected-fact-cause-implication` | The hook is a true fact that upsets a guess (no burner, yet it heats); the chain is the cause; the outer inch is the implication. |
 | Hook | H1 × V1 (see Hooks) | Fresh hook judge. |
-| Hook wording | "no hot burner", not the judge's "no hot coils" | The tube has a heated filament, which an expert would call a hot coil; a burner is the heating part of a stove or oven. |
+| Hook wording | "no burner", not the judge's "no hot coils" | The tube has a heated filament, which an expert would call a hot coil; a burner is the heating part of a stove or oven. |
 | Misconception | none named | "Inside out" is answered by the limit lines (the waves reach about an inch, the middle warms as heat spreads) without saying the myth. |
 | Colours | mint oven; silver metal; magenta-pink waves; gold electrons; copper block; cobalt minus end and white plus ends; orange heat; green soup; yellow bowl; peach and cream kitchen | One colour per part, all film. Pink stands for the invisible waves (card "WAVES DRAWN PINK"). Orange is kept for heat only. |
-| The number | "billions of times every second", card "2.45 BILLION FLIPS A SECOND" | F05 (2,450 MHz) and F45 (McGill: "flipping back and forth some 2.45 billion times a second"). "Over two billion" had no quote with that number. |
+| The number | spoken "billions of times a second", card "2.45 BILLION TIMES A SECOND" | F05 (2,450 MHz) and F45 (McGill: "flipping back and forth some 2.45 billion times a second"). "Over two billion" had no quote with that number. |
 | Not said | hot spots and the turning plate, other molecules (fat, sugar, protein), not radioactive, no waves left after it stops, the inventor story | Post caption (true, off the chain), except the inventor story, which rests on secondary sources only. |
 | Sources | Fact checks in the main session on FDA, HyperPhysics, NASA, TU Delft and McGill pages; the UF course PDF and Health NZ pages couldn't be opened here, so their claims rest on the researcher | `research.json` → `checked` on each claim. |
 
