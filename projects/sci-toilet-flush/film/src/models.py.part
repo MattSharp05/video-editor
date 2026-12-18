@@ -8,6 +8,7 @@ PEACH_CUT = (1.0, .36, .32)          # the porcelain's cut face
 WATER = (.03, .45, 1.0)
 WATER_CUT = (.10, .52, 1.0)
 RED = (.85, .01, .03)
+ARM_DEG = 22                         # the handle arm's lift; more and its tip leaves the tank (s05 used 40 before this was set)
 GOLD = (1.0, .62, .08)
 CHROME = (.86, .88, .92)
 YELLOW = (1.0, .80, .02)
@@ -359,7 +360,7 @@ class TankParts:
         esc.parent = None
         esc.location = (hx, hy - .35, hz)
         self.handle = handle
-        B.track(self.h_root, "rotation_euler", lambda t: (0, -math.radians(40) * handle(t), 0), S)
+        B.track(self.h_root, "rotation_euler", lambda t: (0, -math.radians(ARM_DEG) * handle(t), 0), S)
         # chain: arm tip to flapper tab
         self.chain(S, handle, flap)
         # fill valve with float cup

@@ -64,7 +64,7 @@
   },
   {
    "shot": "s16",
-   "in": "on",
+   "in": "low",
    "out": "end",
    "text": "LOW FLOAT = WATER ON",
    "y": 300,
@@ -72,7 +72,7 @@
   },
   {
    "shot": "s20",
-   "in": "off",
+   "in": "rises",
    "out": "end",
    "text": "HIGH FLOAT = WATER OFF",
    "y": 300,
@@ -80,7 +80,7 @@
   },
   {
    "shot": "s21",
-   "in": "small",
+   "in": "cup",
    "out": "end",
    "text": "TOO SMALL",
    "y": 300,
@@ -89,7 +89,7 @@
   },
   {
    "shot": "s23",
-   "in": "bucket",
+   "in": "tank",
    "out": "end",
    "text": "TANK = BUCKET",
    "y": 300,

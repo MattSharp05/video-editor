@@ -76,7 +76,7 @@ m.sfx(0.0, ("synth-room", noise(m.dur, 1, 120, 900, .5, 1.0)), -40, hi=None, bed
 # hook: the cup trickles in; then the bucket lands, the bowl swirls and gurgles empty
 m.sfx(.25, ("synth-trickle-1", trickle(2.6, 2)), -27, hi=None, bed=True, what="cup pours")
 land = w("dump") + .35
-m.sfx(land, "water-plunge", -15, hi=5000, word="dump", what="bucket water lands")
+m.sfx(land, "water-plunge", -15, hi=5000, what="bucket water lands (on the picture: the stream reaches the bowl)")
 m.sfx(land + .25, ("synth-rush-1", rush(2.6, 3, 200, 2600)), -21, hi=None, bed=True, what="bowl swirls")
 m.sfx(c["s03"] - .3, ("synth-gurgle-1", gurgle(.7, 4, 6)), -18, hi=None, what="bowl gurgles empty")
 # the slice; the bent pipe glows
@@ -84,7 +84,7 @@ m.sfx(c["s03"] + .1, "whoosh-deep", -18, hi=2500, dur=1.6, what="cut sweeps thro
 m.sfx(w("bent") - .02, "glass-ting", -26, hi=6000, word="bent", what="bent pipe lights")
 # push, chain, flap
 m.sfx(w("push") - .02, "vault-clank", -22, hi=2500, dur=.5, word="push", what="handle goes down")
-m.sfx(w("lifts") - .3, "rope-or-cable-winch", -25, hi=4000, dur=.6, word="lifts", what="chain pulls tight")
+m.sfx(w("lifts") - .3, "rope-or-cable-winch", -25, hi=4000, dur=.6, what="chain pulls tight (on the picture)")
 m.sfx(w("flap") - .02, "pop-soft", -20, hi=None, word="flap", what="flap comes up")
 # the rush: tank to bowl, rim rain, the pipe fills
 t0 = w("floats")
@@ -100,20 +100,20 @@ m.sfx(w("air") - .1, ("synth-gurgle-2", gurgle(1.9, 9, 11)), -14, hi=None, word=
 m.sfx(w("air"), "bubbles-burst", -22, hi=4000, dur=1.6, word="air", what="bubbles")
 # flap closes, float sinks
 m.sfx(w("closes") - .02, ("synth-thunk", pop(21, 130, .22)), -14, hi=1500, word="closes", what="flap drops shut")
-m.sfx(w("sinks") - .5, ("synth-sink", slide(.9, 520, 300)), -30, hi=None, word="sinks", what="float sinks")
+m.sfx(w("sinks") - .5, ("synth-sink", slide(.9, 520, 300)), -30, hi=None, what="float sinks (a slide under the line)")
 # water on: the valve clicks, the refill hisses until 'off'
 on, off = w("on"), w("off")
 m.sfx(on - .02, "relay-click", -18, hi=3500, word="on", what="valve opens")
 m.sfx(on, ("synth-hiss", noise(off - on, 11, 1200, 6000, .15, .05)), -27, hi=None, word="on", bed=True, what="refill hisses")
 m.sfx(on + .2, ("synth-fill", rush(off - on - .2, 12, 300, 2200, .4, .05, 1.4)), -27, hi=None, bed=True, what="tank fills")
-m.sfx(c["s18"], ("synth-trickle-2", trickle(c["s20"] - c["s18"], 13, 26)), -26, hi=None, bed=True, what="refill tube pours")
-m.sfx(w("rises") - .4, ("synth-rise", slide(.9, 300, 520)), -30, hi=None, word="rises", what="float rises")
+m.sfx(c["s19"], ("synth-trickle-2", trickle(c["s20"] - c["s19"], 13, 26)), -26, hi=None, bed=True, what="refill tube pours")
+m.sfx(w("rises") - .4, ("synth-rise", slide(.9, 300, 520)), -30, hi=None, what="float rises (a slide under the line)")
 m.sfx(off - .02, "relay-click", -16, hi=3500, word="off", what="valve shuts")
 # the cup again: only a trickle
 m.sfx(c["s21"] + .3, ("synth-trickle-3", trickle(c["s23"] - c["s21"] - .5, 14)), -26, hi=None, bed=True, what="cup trickles over")
 # payoff: a real flush, from the handle to the gurgle
 h = w("bucket", 2) - .2
-m.sfx(h, "vault-clank", -22, hi=2500, dur=.5, word="bucket", what="handle goes down")
+m.sfx(h, "vault-clank", -22, hi=2500, dur=.5, what="handle goes down (on the picture, s23)")
 m.sfx(h + .3, ("synth-rush-3", rush(m.dur - h - .3, 15, 200, 3000, .6, 1.2)), -19, hi=None, bed=True, what="the flush")
 m.sfx(m.dur - .9, ("synth-gurgle-3", gurgle(.8, 16, 6)), -20, hi=None, what="last gurgle")
 FX_UP = 3.0

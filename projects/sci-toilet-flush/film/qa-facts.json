@@ -19,7 +19,6 @@
   38.633,
   41.467,
   42.867,
-  43.967,
   45.667,
   49.333,
   52.033,
@@ -362,13 +361,8 @@
   },
   {
    "text": "THE HUMP",
-   "in": 10.79,
+   "in": 10.07,
    "next": 11.233
-  },
-  {
-   "text": "FLAP",
-   "in": 14.895,
-   "next": 15.5
   },
   {
    "text": "THE PULL",
@@ -386,28 +380,23 @@
    "next": 34.0
   },
   {
-   "text": "FLOAT",
-   "in": 37.675,
-   "next": 38.633
-  },
-  {
-   "text": "WATER ON",
-   "in": 40.63,
+   "text": "LOW FLOAT = WATER ON",
+   "in": 39.03,
    "next": 41.467
   },
   {
-   "text": "WATER OFF",
-   "in": 48.75,
+   "text": "HIGH FLOAT = WATER OFF",
+   "in": 46.61,
    "next": 49.333
   },
   {
    "text": "TOO SMALL",
-   "in": 50.69,
+   "in": 49.71,
    "next": 52.033
   },
   {
    "text": "TANK = BUCKET",
-   "in": 56.915,
+   "in": 56.075,
    "next": 58.0
   },
   {
@@ -451,11 +440,6 @@
    "next": 36.8
   },
   {
-   "text": "SHOWN SLOWED DOWN",
-   "in": 36.8,
-   "next": 38.633
-  },
-  {
    "text": "SHOWN SPED UP",
    "in": 38.633,
    "next": 41.467
@@ -468,11 +452,6 @@
   {
    "text": "SHOWN SPED UP",
    "in": 42.867,
-   "next": 43.967
-  },
-  {
-   "text": "SHOWN SPED UP",
-   "in": 43.967,
    "next": 45.667
   },
   {
@@ -484,6 +463,11 @@
    "text": "SHOWN SPED UP",
    "in": 58.0,
    "next": 60.7
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 15.5,
+   "next": 17.4
   }
  ],
  "keyed": []

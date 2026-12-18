@@ -129,7 +129,7 @@ def s02(S):
     splash("BucketDrop", S, (LAND.x - 2, LAND.y, W_LEVEL + 2), lambda t: (t, flow(t)), 30, 4, .45, 10, 70)
     ripples("BucketRip", S, (LAND.x - 2, LAND.y, W_LEVEL + 1.0), flow, 4, 10.0)
     section_lights((0, -10, 30), 110)
-    cam(S, lambda t: (orbit((7, -14, 42), 124 + 10 * B.smooth(t, 0, S.dur), -10 - 6 * B.smooth(t, 0, S.dur), 30), (7, -14, 42), 40), fstop=5.0)
+    cam(S, lambda t: (orbit((7, -14, 42), 124 + 10 * t / S.dur, -10 - 6 * t / S.dur, 30), (7, -14, 42), 40), fstop=5.0)      # even move: an ease-out froze the last half second
 
 
 # ====================================================================================================================
@@ -191,7 +191,7 @@ def s07(S):
     build(S, et=et, cut=19.4, axis="Y", tank_front=19.4, seat_on=False)
     vortex("Vortex", S, (VALVE[0], VALVE[1], 44.8), et)
     section_lights((0, 27, 47), 40, key=1.1)
-    cam(S, lambda t: (B.lerp((20, 15, 57), (17, 17, 55), B.smooth(t, 0, S.dur)), (0, 29.5, 47.5), 40), fstop=4.0)
+    cam(S, lambda t: (B.lerp((15, 24, 53), (13, 25, 52), B.smooth(t, 0, S.dur)), (0, 28.5, 48.0), 32), fstop=4.0)
 
 
 @shot("s08", 24)

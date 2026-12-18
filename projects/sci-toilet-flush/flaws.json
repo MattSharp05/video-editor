@@ -370,6 +370,26 @@
    "status": "left",
    "checked_by": "",
    "why_left": "It ends on the flush the film explained; checked again by the fresh viewers on the final."
+  },
+  {
+   "id": "F38",
+   "time_s": 14.0,
+   "what": "Handle arm swung up through the top of the tank at 40 degrees (s06)",
+   "found_by": "full-size motion strips (main session)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "full-size test 17: arm lift 22 degrees, tip stays inside; s05 (outside view, arm unseen) keeps the 40-degree handle",
+   "why_left": ""
+  },
+  {
+   "id": "F39",
+   "time_s": 16.3,
+   "what": "Flap floated up behind the overflow pipe, hidden from the camera (s07)",
+   "found_by": "full-size motion strips (main session)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "full-size test 17: camera inside the tank on the other side; the red flap shows beside the pipe as the hole opens",
+   "why_left": ""
   }
  ]
 }

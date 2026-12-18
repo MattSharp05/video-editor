@@ -10,7 +10,7 @@
     "A cup of water poured into the bowl won't flush a toilet, but a couple of gallons will (F31)",
     "Poured in slowly, the water only fills the bowl; poured in fast, it flushes (F32)"
    ],
-   "promise": "So your tank is the bucket, and the falling water does the pulling!",
+   "promise": "So your tank is the bucket, and falling water does the pulling!",
    "scores": {
     "specificity": 2,
     "grounding": 2,

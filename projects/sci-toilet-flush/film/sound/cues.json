@@ -25,8 +25,7 @@
    "t": 3.63,
    "src": "water-plunge.flac",
    "gain": -15,
-   "note": "bucket water lands",
-   "word": "dump"
+   "note": "bucket water lands (on the picture: the stream reaches the bowl)"
   },
   {
    "t": 3.88,
@@ -65,8 +64,7 @@
    "t": 13.655,
    "src": "rope-or-cable-winch.flac",
    "gain": -25,
-   "note": "chain pulls tight",
-   "word": "lifts"
+   "note": "chain pulls tight (on the picture)"
   },
   {
    "t": 14.875,
@@ -142,8 +140,7 @@
    "t": 37.515,
    "src": "synth-sink",
    "gain": -30,
-   "note": "float sinks",
-   "word": "sinks"
+   "note": "float sinks (a slide under the line)"
   },
   {
    "t": 40.61,
@@ -178,8 +175,7 @@
    "t": 46.21,
    "src": "synth-rise",
    "gain": -30,
-   "note": "float rises",
-   "word": "rises"
+   "note": "float rises (a slide under the line)"
   },
   {
    "t": 48.73,
@@ -199,9 +195,7 @@
    "t": 56.715,
    "src": "vault-clank.flac",
    "gain": -22,
-   "note": "handle goes down",
-   "word": "bucket",
-   "after": 56.865
+   "note": "handle goes down (on the picture, s23)"
   },
   {
    "t": 57.015,

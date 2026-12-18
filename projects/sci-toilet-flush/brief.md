@@ -74,7 +74,32 @@ stream falling into the still blue bowl water; card "A CUP WON'T FLUSH IT" from 
 
 ## Render times (full size, Cycles on the GPU with the denoiser)
 <!--times-->
-
+| Shot | Engine | Samples | Frames rendered | s/frame | Scene build (s) | Minutes |
+|---|---|---|---|---|---|---|
+| s01 | cycles | 16 | 88 | 1.96 | 0.7 | 2.9 |
+| s02 | cycles | 16 | 228 | 1.75 | 0.8 | 6.7 |
+| s03 | cycles | 16 | 54 | 2.48 | 0.6 | 2.2 |
+| s04 | cycles | 16 | 81 | 2.61 | 0.7 | 3.5 |
+| s05 | cycles | 16 | 53 | 1.73 | 0.6 | 1.5 |
+| s06 | cycles | 16 | 150 | 4.14 | 0.6 | 10.4 |
+| s07 | cycles | 16 | 114 | 6.25 | 0.6 | 11.9 |
+| s08 | cycles | 16 | 83 | 3.07 | 0.7 | 4.3 |
+| s09 | cycles | 16 | 135 | 2.80 | 0.8 | 6.3 |
+| s10 | cycles | 16 | 87 | 2.77 | 0.7 | 4.0 |
+| s11 | cycles | 16 | 53 | 2.74 | 0.6 | 2.4 |
+| s12 | cycles | 16 | 64 | 2.95 | 0.6 | 3.2 |
+| s13 | cycles | 16 | 76 | 3.53 | 0.7 | 4.5 |
+| s14 | cycles | 16 | 84 | 4.13 | 0.7 | 5.8 |
+| s15 | cycles | 16 | 55 | 5.33 | 0.6 | 4.9 |
+| s16 | cycles | 16 | 85 | 4.46 | 0.8 | 6.3 |
+| s17 | cycles | 16 | 42 | 4.18 | 0.7 | 2.9 |
+| s19 | cycles | 16 | 84 | 3.54 | 0.8 | 5.0 |
+| s20 | cycles | 16 | 110 | 4.44 | 0.9 | 8.2 |
+| s21 | cycles | 16 | 81 | 2.81 | 0.7 | 3.8 |
+| s22 | cycles | 16 | 101 | 2.79 | 0.7 | 4.7 |
+| s23 | cycles | 16 | 78 | 1.78 | 0.7 | 2.3 |
+| s24 | cycles | 16 | 81 | 3.04 | 0.9 | 4.1 |
+| **All** | | | 2067 | 3.24 | | **112** |
 <!--/times-->
 
 ## Guidance read (2026-12-18)
