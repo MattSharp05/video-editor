@@ -182,7 +182,7 @@ def s01(S):
     front_watch(S, sec=lambda t: e.gear(t) / 10 + 214.0, minute=lambda t: 50.0, hour=lambda t: 304.0)
     light((0, -7, 2), 26, .9)
     c = Vector((0, -7.0, 1.8))
-    cam(S, lambda t: (orbit(c, 21 - 4 * B.smooth(t, 0, S.dur), 8 + 4 * B.smooth(t, 0, S.dur), 26), c + Vector((0, .6, 0))), 58, 2.4,
+    cam(S, lambda t: (orbit(c, 19, 10, 26), c + Vector((0, .6, 0))), 58, 2.4,      # held still: the only motion is the hand's stops
         focus=lambda t: c)
 
 
@@ -202,8 +202,9 @@ def s02(S):
     B.track(pg, "location", lambda t: -.5 * up(t, .14), S, index=2)
     B.track(pg, "location", lambda t: 1.4 * up(t, .14), S, index=1)
     light((0, -4, 1), 30, .95)
-    a = Vector((0, -7.0, 1.8))
     b = Vector((-E.x, E.y, -2.2))                                      # the last gear, seen from the dial side
+    light(b, 12, .45, fill=.6, rimk=.3)                                # fill the gears the lifting dial leaves in shadow
+    a = Vector((0, -7.0, 1.8))
     k = lambda t: B.smooth(t, .25, S.dur - .1)
     cam(S, lambda t: (orbit(a.lerp(b, k(t)), 17 - 4 * k(t), 12 - 40 * k(t), 26 + 34 * k(t)), a.lerp(b, k(t))), 58, 2.6,
         focus=lambda t: a.lerp(b, k(t)))
@@ -298,7 +299,7 @@ def s07(S):
     thl = lock_th(ph)
     spd = 900.0                                                       # last-gear degrees a second before the catch
     th = lambda t: thl - spd * (tc - t) if t < tc else thl
-    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False, bridges=False)
+    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False, bridges=False, hide=("CentreW", "CentreH"))
     capped({k: v for k, v in w.w.items() if k != "esc"}, lambda t: th(t) * 60, S, cap=14.0)   # the train above races faster than its ratio: blur
     z0 = w.fork.location.z
     B.track(w.fork, "location", lambda t: z0 + 7.0 * (1 - B.smooth(t, tc - 1.0, tc)) ** 2, S, index=2)
@@ -315,11 +316,11 @@ def s08(S):
     fork, the fork turns, and the jewel slides off the tooth."""
     sky(); room()
     beta, phi, th = warped(S)
-    Watch(S, th, beta, phi, cock=False, bridges=False)
+    Watch(S, th, beta, phi, cock=False, bridges=False, hide=("CentreW", "CentreH"))
     light((*P, 3), 16)
     c0 = Vector((*(E.lerp(BAL, .55)), 3.0)); c1 = Vector((*PM, 2.4))
     m = lambda t: B.smooth(t, S.cue("fork", default=2.2) - .2, S.dur)
-    cam(S, lambda t: (orbit(c0.lerp(c1, m(t)), 25 - 11 * m(t), -38 - 18 * m(t), 52 - 14 * m(t)), c0.lerp(c1, m(t))), 62, 4.0,
+    cam(S, lambda t: (orbit(c0.lerp(c1, m(t)), 25 - 11 * m(t), -38 - 18 * m(t), 52 - 22 * m(t)), c0.lerp(c1, m(t))), 62, 4.0,
         focus=lambda t: c0.lerp(c1, m(t)))
 
 
@@ -333,7 +334,7 @@ def s09(S):
     push("esc", E, lambda t: 40.0, S)
     push("fork", PM, front(tk, 4.5), S)
     push("bal", PIN, front(tk + 1.0, 4.0), S)
-    Watch(S, th, beta, phi, cock=False, bridges=False)
+    Watch(S, th, beta, phi, cock=False, bridges=False, hide=("CentreW", "CentreH"))
     light((*P, 3), 18)
     a = Vector((*PM, 2.4)); b = Vector((*(P + v2(1.8, LINE)), 3.2))
     m = lambda t: B.smooth(t, tk + .4, S.dur)
@@ -349,7 +350,7 @@ def s10(S):
     t0 = start(S)
     tc = 29.74 - t0
     push("esc", E, pulses([tc, 32.66 - t0], 9.0, 1.2), S)
-    Watch(S, th, beta, phi, cock=False, bridges=False)
+    Watch(S, th, beta, phi, cock=False, bridges=False, hide=("CentreW", "CentreH"))
     light((*P, 3), 18)
     a = Vector((*PM, 2.4)); b = Vector((*(E.lerp(P, .5)), 2.6))
     m = lambda t: B.smooth(t, 2.0, S.dur)

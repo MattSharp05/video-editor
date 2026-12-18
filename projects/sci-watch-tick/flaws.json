@@ -45,8 +45,8 @@
   "what": "Violet last gear turns pink (and fork peach, wheel rim salmon) wherever the push glow lingers; flips pink to violet between frames at 30.5-31.0",
   "found_by": "sound-off viewer, draft + art judge, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 frames: ripple only a passing band (base 0); the remaining wash-out at pulses is W27",
   "why_left": ""
  },
  {
@@ -55,8 +55,8 @@
   "what": "Tick counter runs ahead of the hand (162 ticks with the hand at 3 o'clock) and starts at 83",
   "found_by": "sound-off viewer, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "round-1 viewer: counter climbing with the hand named a strongest moment",
   "why_left": ""
  },
  {
@@ -65,8 +65,8 @@
   "what": "Caption 'minute' shows for about 0.27 s: the voice ran straight on into the next line",
   "found_by": "sound-off viewer, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, qa-facts: 'minute' caption held 0.95 s after a 0.5 s pause",
   "why_left": ""
  },
  {
@@ -75,8 +75,8 @@
   "what": "Dial rising past the camera fills a frame with featureless teal blur",
   "found_by": "sound-off viewer, draft + art judge, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 frames 3.0-3.8 s: dial slides up the frame, no full-frame blur; dimness is W31",
   "why_left": ""
  },
  {
@@ -85,8 +85,8 @@
   "what": "Case back reads as a bowl or cake tin; the case melts into the peach room",
   "found_by": "art judge, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "round-1 viewer: case back opening named a strongest moment",
   "why_left": ""
  },
  {
@@ -95,8 +95,8 @@
   "what": "Runaway gears look see-through and ghosted, like a render fault",
   "found_by": "sound-off viewer, draft + art judge, draft",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "round-1 viewer: runaway named a strongest moment",
   "why_left": ""
  },
  {
@@ -105,8 +105,8 @@
   "what": "A bridge arm covers the fork dropping in; the fork only shows at 17.0",
   "found_by": "sound-off viewer, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 frames: bridges off in s07; late, blurred arrival is W33",
   "why_left": ""
  },
  {
@@ -115,8 +115,8 @@
   "what": "'and you hear a tick' has nothing for a viewer with the sound off",
   "found_by": "sound-off viewer, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1: TICK! card on the tick",
   "why_left": ""
  },
  {
@@ -125,8 +125,8 @@
   "what": "'gain or lose several seconds' shown only as spinning hands; the ghost hand looks like a mistake",
   "found_by": "sound-off viewer, draft + art judge, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "+5 SECONDS card; reworded in W29",
   "why_left": ""
  },
  {
@@ -135,8 +135,8 @@
   "what": "'the spring pushes, the wheel sets the beat': wide shot, nothing highlighted",
   "found_by": "sound-off viewer, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 frames 51-55 s: push runs along the train, wheel and fork pulse",
   "why_left": ""
  },
  {
@@ -145,8 +145,8 @@
   "what": "Hairspring fills the frame as thick stacked bands, not hair-thin",
   "found_by": "sound-off viewer, draft + art judge, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 frames 147-157: coils read as thin lines; round-1 viewer still called them thick (W32)",
   "why_left": ""
  },
  {
@@ -155,8 +155,8 @@
   "what": "Ending pale: cream strap on peach, crown cut off at the right edge",
   "found_by": "art judge, draft",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, v1 s17 frames: berry strap, crown in frame",
   "why_left": ""
  },
  {
@@ -165,9 +165,9 @@
   "what": "'There is no battery': nothing shows a missing battery",
   "found_by": "sound-off viewer, draft",
   "severity": "should",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "Nothing on screen can show something missing; the open case back shows springs and gears only, and the next line shows the spring doing the battery's job. Round-1 viewer read s03 as a good 'no battery' reveal."
  },
  {
   "id": "W18",
@@ -175,9 +175,9 @@
   "what": "Crown looks like a mallet; the barrel like a layered cake",
   "found_by": "art judge, draft",
   "severity": "minor",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "Crown and barrel shapes follow the real parts; the round-1 viewer did not raise them. Reshaping means re-rendering s03-s05 for a minor point."
  },
  {
   "id": "W19",
@@ -185,9 +185,9 @@
   "what": "Wide train view too small to read on a phone",
   "found_by": "art judge, draft",
   "severity": "minor",
-  "status": "open",
+  "status": "left",
   "checked_by": "",
-  "why_left": ""
+  "why_left": "The wide train view is held 2.7 s and the push glow points the eye; the round-1 viewer understood this part well."
  },
  {
   "id": "W20",
@@ -204,6 +204,126 @@
   "time_s": 20.3,
   "what": "Blue wheel rim cut off at the top edge in s08",
   "found_by": "art judge, draft",
+  "severity": "minor",
+  "status": "fixed",
+  "checked_by": "me, v1 s08 frames: wide view holds the whole rim at the start",
+  "why_left": ""
+ },
+ {
+  "id": "W22",
+  "time_s": 29.0,
+  "what": "Gold fourth wheel sits in front of the fork's left jewel from the s07-s10 cameras, so the jewel looks caught in the wrong gear (in the model they are 1.36 apart in plan and 0.9 apart in height)",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W23",
+  "time_s": 29.74,
+  "what": "The catch in s10 happens at the left jewel, which the gold wheel hides: 'the fork catches the gear again' shows no catch",
+  "found_by": "round-1 viewer, v1 frames; me, s10 frames 12-60",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W24",
+  "time_s": 47.0,
+  "what": "Day spin shows hands whirling, which reads as hours wrong; the card says only +5 (gain), the voice says gain or lose",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W25",
+  "time_s": 21.8,
+  "what": "s08 bump of the pin on the fork is tucked under the blue rim",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W27",
+  "time_s": 30.0,
+  "what": "Push glow washes violet and blue parts out to pale pink or white at the pulses (27.3, 30.0, 32.8, 33.8, 35.8, 40.5-41, 52 s): reads as a glitch",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W28",
+  "time_s": 43.0,
+  "what": "'around in one minute' runs in 3 s; a child may take a minute to be 3 s",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W29",
+  "time_s": 0.5,
+  "what": "Hook: the hand's stops are hard to see while the camera pushes in",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W31",
+  "time_s": 3.5,
+  "what": "s02 reveal frame dim and brownish, unlike the film's bright look",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W32",
+  "time_s": 36.5,
+  "what": "Hairspring read as a thick cone of coils",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W33",
+  "time_s": 16.75,
+  "what": "Fork enters s07 as a blur from the top of the frame on 'fork'",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W34",
+  "time_s": 32.7,
+  "what": "TICK! card runs about 1 s into s11",
+  "found_by": "round-1 viewer, v1 frames",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W35",
+  "time_s": 44.75,
+  "what": "Caption 'around in one' drawn smaller than its neighbours (shrunk to fit the width)",
+  "found_by": "round-1 viewer, v1 frames",
   "severity": "minor",
   "status": "open",
   "checked_by": "",

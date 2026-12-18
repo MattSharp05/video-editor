@@ -33,7 +33,7 @@ class Watch:
     """The movement. th(t): last gear, clockwise degrees; beta(t): swinging wheel; phi(t): fork (from escapement.run)."""
 
     def __init__(self, S, th=None, beta=None, phi=None, wind=.85, windfn=None, bridges=True, plate=True, bal=True, cock=True, ratchet=True, hair=True, fk=True, winder=True,
-                 train=True, only=None):
+                 train=True, only=None, hide=()):
         self.S = S
         self.root = B.empty("Watch")
         r = self.root
@@ -55,6 +55,12 @@ class Watch:
                 if ch.name.startswith("EscP") and not ch.name.startswith("EscPAr"):
                     ch.rotation_euler = (0, 0, A_EP)
             self.w = {"barrel": self.bar, "centre": c, "third": t3, "fourth": f4, "esc": es}
+            # escapement close-ups: the centre wheel's teeth pass 0.3 above the entry jewel (overlapping it in plan by 0.15),
+            # which from a low camera reads as the jewel caught in the wrong gear, so those shots leave it out
+            for o in (c, t3, f4):
+                for ch in o.children:
+                    if ch.name.startswith(tuple(hide)):
+                        ch.hide_render = ch.hide_viewport = True
             self.turn(th)
         if fk:
             self.fork = fork(r)

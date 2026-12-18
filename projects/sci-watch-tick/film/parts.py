@@ -112,7 +112,7 @@ class State:
     push = {}              # wheel name -> (centre point, front value group): the orange push running over that wheel
 
 
-def ripple(m, who, k=9.0, width=2.6, base=0.0):
+def ripple(m, who, k=2.4, width=2.6, base=0.0):
     """The push as light: an orange band spreading from a wheel's middle to its teeth, leaving a faint glow behind."""
     if who not in State.push:
         return m
@@ -129,11 +129,13 @@ def ripple(m, who, k=9.0, width=2.6, base=0.0):
     on = math_(nt, "MULTIPLY", back, 4.0, clamp=True)
     fade = math_(nt, "POWER", math_(nt, "SUBTRACT", 1, math_(nt, "DIVIDE", back, width), clamp=True), 1.6)
     v = math_(nt, "MULTIPLY", on, math_(nt, "ADD", fade, base))
-    e, ad = N(nt, "Emission"), N(nt, "AddShader")
+    # mix toward a glowing saturated orange (adding bright emission on top washed violet and blue parts out to pale pink)
+    e, mx = N(nt, "Emission"), N(nt, "MixShader")
     e.inputs["Color"].default_value = (1.0, .20, .01, 1)
-    nt.links.new(math_(nt, "MULTIPLY", v, k), e.inputs["Strength"])
-    nt.links.new(src, ad.inputs[0]); nt.links.new(e.outputs[0], ad.inputs[1])
-    nt.links.new(ad.outputs[0], out.inputs["Surface"])
+    e.inputs["Strength"].default_value = k
+    nt.links.new(math_(nt, "MULTIPLY", v, .9, clamp=True), mx.inputs[0])
+    nt.links.new(src, mx.inputs[1]); nt.links.new(e.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs["Surface"])
     return m
 
 

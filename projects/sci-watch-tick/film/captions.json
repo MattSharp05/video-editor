@@ -23,19 +23,27 @@
    "shot": "s15",
    "in": 3.2,
    "out": "end",
-   "text": "+5 SECONDS",
+   "text": "+5 or -5 SECONDS",
    "y": 330,
-   "size": 110,
+   "size": 90,
    "gold": true
   },
   {
    "shot": "s10",
-   "in": 3.73,
-   "out": 5.23,
+   "in": "and",
+   "out": "end",
    "text": "TICK!",
    "y": 330,
    "size": 130,
    "gold": true
+  },
+  {
+   "shot": "s14",
+   "in": 0.3,
+   "out": "end",
+   "text": "SPED UP",
+   "y": 470,
+   "size": 56
   }
  ]
 }

@@ -92,7 +92,28 @@ counter-intuitive fact.
 <!--/times-->
 
 ## Checks
-(filled after the draft and the full render)
+Every flaw, with who found it and what was done, is in `flaws.json`.
+
+- **Script:** review round 2 (0 blocking, 2 major, both fixed); third-grade reader rounds 2 and 3 (no fragments, no
+  questions, hard words swapped); qa script stage: no fails.
+- **Voice:** 59.75 s, every line heard right by tiny.en; line rates 143-172 wpm (hook 170-172, warned, kept: it is the
+  hook and reads clearly).
+- **Mesh:** `check_mesh.py` turns every gear pair through a tooth at the scene ratios: gaps 0.009-0.024, nothing cuts.
+  The escapement is simulated by contact (overlap at most 0.0002); the crown pinion meeting the crown wheel at a right
+  angle is drawn, not simulated.
+- **Draft (1/3 size):** sound-off viewer and art judge → W05-W21.
+- **Full size:** motion strip of s08 frames 78-120: the jewels sit at the gear's height (the lift is foreshortening).
+- **Final mix (v1):** speech recognition (tiny.en on the whole mix; base.en on the last line) hears every word of the
+  script. -14.1 LUFS integrated, LRA 1.7, true peak -2.3 dBTP. Stems: voice -16.0, music -27.7, effects -31.4 LUFS
+  (voice 11.7 LU over the music, 15.4 over the effects).
+- **qa render, false fails explained:**
+  - `sync.captions`: the captions it calls late are on time ("The fork catches" in at 29.00 s, "fork" spoken at
+    29.44 s; "a tooth" in at 17.675 s on the word "a"); the checker matches an earlier "the"/"a".
+  - `render.flicker`: the steps away from cuts are the orange push glow passing through a part and the pulses at
+    each tick (s02 3.4-3.8 s is the dial lifting off a bright plate); checked on frames s04/75-76 and s09/85-86.
+  - Real fails fixed: `timing.sfxDensity` (ticks, ratchet clicks and the quick s16 note run now count as a bed:
+    each is one continuous sound), `render.dead` (the end held a frozen frame for 1 s; s17's camera now keeps
+    drifting to the last frame), `timing.hold` (TICK! and the seconds card now held at least 1.5 s).
 
 ## Blender lessons
 - A fork that wraps the swinging wheel's angle at ±180° flips its banking side whenever a real swing (250°) passes 180°:
