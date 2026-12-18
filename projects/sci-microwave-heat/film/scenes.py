@@ -367,8 +367,21 @@ def s04(S):
         B.track(e.inputs["Color"], "default_value", lambda t, base=base: (*B.lerp(base, (1.0, .30, .22), lit(t)), 1), S)
     lights(MAG, 26, key=.8, fill=1.0, rim=1.0)
     card_light("TubeFill", (MAG[0] - 6, -14, MAG[2] + 6), MAG, 3500, 8, (1.0, .9, .8))
-    cam(S, lambda t: (B.lerp(orbit(MAG, 30, 18, 16), orbit((MAG[0] - .3, 0, MAG[2]), 16.5, 6, 6), B.smooth(t, 0, S.dur)),
-                      B.lerp(MAG, (MAG[0] - .3, 0, MAG[2]), B.smooth(t, 0, S.dur))), 45, 6.0)
+    # two cream arrows point down at the rings while "magnet" is said; the camera holds wide until they go
+    am = glow("MagArrowM", (1.0, .95, .85), 3.0, clip=False)
+    for sx in (-1, 1):
+        A = B.empty(f"MagArrow{sx}", (MAG[0] + sx * 3.3, -1.0, MAG[2] + 6.6))
+        B.prim("cylinder", f"MagArrowShaft{sx}", am, (0, 0, .9), radius=.22, depth=1.8, vertices=24).parent = A
+        hd = B.prim("cone", f"MagArrowHead{sx}", am, (0, 0, -.45), radius1=.62, radius2=0, depth=.9, vertices=24)
+        hd.rotation_euler = (pi, 0, 0)
+        hd.parent = A
+        for c in A.children:
+            c.visible_shadow = False
+            B.visible(c, lambda t: mg - .05 < t < mg + 1.3, S)
+        B.track(A, "location", lambda t, sx=sx: (MAG[0] + sx * 3.3, -1.0, MAG[2] + 6.6 + .35 * math.sin(9 * t)), S)
+    k = lambda t: B.smooth(t, mg + 1.1, S.dur)
+    cam(S, lambda t: (B.lerp(orbit(MAG, 30, 18, 16), orbit((MAG[0] - .3, 0, MAG[2]), 16.5, 6, 6), k(t)),
+                      B.lerp(MAG, (MAG[0] - .3, 0, MAG[2]), k(t))), 45, 6.0)
 
 
 @shot("s05", 32)
@@ -519,16 +532,16 @@ def s10(S):
     card_light("InsideL", (0, 16, 4), (0, 0, 0), 2600, 12, (1.0, .86, .66))
     # the camera sits just off the sheet's plane on the far side (so no line of sight to a wave crosses the sheet): light that face
     card_light("FaceL", (-8, -14, 6), (4, 0, 0), 2600, 12, (1.0, .94, .86))
-    hit = S.cue("too") + .35
+    hit = S.cue("are") + .1        # early, so the bounce holds about 2 s
     v = 5.5
     # incoming wave: its front edge reaches the sheet at `hit`; the echo leaves from the sheet as the front arrives
-    inc = sine_wave(S, "In", lambda t: (hit - t) * v + 6 * (1 - B.smooth(t, 0, .7)), length=9, amp=2.6, wl=9.0, x=-5.0, z0=2.0, head="start")
+    inc = sine_wave(S, "In", lambda t: (hit - t) * v + 6 * (1 - B.smooth(t, 0, .7)), length=9, amp=2.2, wl=9.0, x=-5.0, z0=3.0, head="start")
     clip_y(inc, 0.06)
     # in high, out low, so the two never cross over the sheet. the echo: a wave whose leading edge leaves the sheet at `hit`; only the part already back out (y > 0) shows
-    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 9.85, length=9, amp=2.6, wl=9.0, x=-5.0, z0=-3.6, mirror=False, head="end")   # always on: clip_y hides it until it comes back out (scaling it in pulled it toward x=0, behind the sheet)
+    ech = sine_wave(S, "Echo", lambda t: (t - hit) * v - 9.85, length=9, amp=2.2, wl=9.0, x=-5.0, z0=-1.6, mirror=False, head="end")   # always on: clip_y hides it until it comes back out (scaling it in pulled it toward x=0, behind the sheet)
     clip_y(ech, 0.06)
     lights((0, 0, 0), 20, key=.7, fill=.8, rim=1.0)
-    cam(S, lambda t: (B.lerp((-17, -7.5, 4.0), (-16, -7.0, 3.4), B.smooth(t, 0, S.dur)), (-2.5, 3.6, -.6)), 28, 8.0, focus=lambda t: (-5.0, 3, 0))
+    cam(S, lambda t: (B.lerp((-17, -7.5, 4.0), (-16, -7.0, 3.4), B.smooth(t, 0, S.dur)), (-2.5, 3.6, .6)), 28, 8.0, focus=lambda t: (-5.0, 3, 0))
 
 
 def clip_y(R, y0):
@@ -652,6 +665,15 @@ def s16(S):
         ang[f] = th
     B.track(R, "rotation_euler", lambda t: (0, ang[min(S.n + 1, max(-1, round(t * B.FPS)))], 0), S)
     arrow(S, E, (-2.4, -.5, -1.9), 1.25)
+    # the tug drawn on the bit itself: a small arrow off the plus end along the push, one off the minus end against it
+    th_at = lambda t: ang[min(S.n + 1, max(-1, round(t * B.FPS)))]
+    on = lambda t: B.smooth(t, S.cue("tugs") - .1, S.cue("tugs") + .2)
+    for nm, z, sg in (("TugPlus", 1.05, 1), ("TugMinus", -.95, -1)):
+        tg = arrow(S, lambda t, sg=sg: sg * E(t) * on(t), (0, 0, 0), .5)
+        B.track(tg, "location", lambda t, z=z: (.7 + 1.9 * z * math.sin(th_at(t)), -1.6, 1.9 * z * math.cos(th_at(t))), S)
+        for c in tg.children_recursive:
+            if c.type == "MESH":
+                B.visible(c, lambda t: on(t) > .3 and abs(E(t)) > .2, S)
     for i, (x, z) in enumerate(((5.5, 5.5), (6.4, -4.2), (-1.5, -6.5))):
         water(f"Bg{i}", (x, 8 + i, z), 1.3, signs=False).rotation_euler = (0, i * 1.7, 0)
     cam(S, lambda t: (B.lerp((-.4, -14, .5), (-.2, -12.8, .3), B.smooth(t, 0, S.dur)), (-.4, 0, 0)), 40, 4.0, focus=lambda t: (0, -1, 0))

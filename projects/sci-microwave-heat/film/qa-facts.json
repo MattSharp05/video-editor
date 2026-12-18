@@ -107,18 +107,13 @@
   },
   {
    "in": 16.95,
-   "out": 17.95,
-   "text": "The waves bounce"
+   "out": 18.27,
+   "text": "The waves bounce off"
   },
   {
-   "in": 17.95,
-   "out": 19.45,
-   "text": "off the microwave's"
-  },
-  {
-   "in": 19.45,
+   "in": 18.27,
    "out": 20.19,
-   "text": "metal walls"
+   "text": "the microwave's metal walls"
   },
   {
    "in": 20.19,
@@ -345,7 +340,12 @@
   },
   {
    "text": "WAVES DRAWN PINK",
-   "in": 15.145,
+   "in": 13.745,
+   "next": 15.1
+  },
+  {
+   "text": "WAVES DRAWN PINK",
+   "in": 15.1,
    "next": 16.9
   },
   {
@@ -355,7 +355,7 @@
   },
   {
    "text": "TINY HOLES, BIG WAVES",
-   "in": 23.9,
+   "in": 23.6,
    "next": 26.5
   },
   {
@@ -367,6 +367,31 @@
    "text": "SHOWN SLOWED DOWN",
    "in": 30.533,
    "next": 33.367
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 33.367,
+   "next": 35.467
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 35.467,
+   "next": 39.667
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 39.667,
+   "next": 42.867
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 42.867,
+   "next": 44.967
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 44.967,
+   "next": 47.333
   },
   {
    "text": "2.45 BILLION",
@@ -399,7 +424,12 @@
    "next": 56.767
   },
   {
-   "text": "SHAKING WATER MAKES HEAT",
+   "text": "SHAKING WATER",
+   "in": 59.53,
+   "next": 61.3
+  },
+  {
+   "text": "MAKES HEAT",
    "in": 59.53,
    "next": 61.3
   },
@@ -407,6 +437,11 @@
    "text": "PINK = WAVES",
    "in": 49.333,
    "next": 52.967
+  },
+  {
+   "text": "PINK = WAVES",
+   "in": 52.967,
+   "next": 54.475
   },
   {
    "text": "ORANGE = HEAT",

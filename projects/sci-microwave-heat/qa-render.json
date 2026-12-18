@@ -96,9 +96,9 @@
    "id": "timing.hold",
    "category": "timing",
    "status": "warn",
-   "measured": "0 on-screen numbers, 19 labels",
+   "measured": "0 on-screen numbers, 27 labels",
    "threshold": "≥ 1.5 s before the next element",
-   "note": "\"TINY HOLES\" at 22.4s held 1.21s"
+   "note": "\"WAVES DRAWN PINK\" at 13.7s held 1.36s; \"TINY HOLES\" at 22.4s held 1.21s"
   },
   {
    "id": "sync.keyedEvents",
@@ -111,9 +111,9 @@
    "id": "sync.captions",
    "category": "sync",
    "status": "fail",
-   "measured": "63 caption lines",
+   "measured": "57 caption lines",
    "threshold": "each line on screen no later than its first word",
-   "note": "\"The waves push\" +0.85s late; \"end\" +1.48s late; \"the ends opposite\" +1.12s late; \"The middle warms\" +0.78s late"
+   "note": "\"the microwave's metal walls\" +1.32s late; \"The waves push\" +0.85s late; \"the ends\" +1.12s late; \"The middle\" +0.78s late"
   },
   {
    "id": "timing.sfxDensity",
@@ -169,9 +169,9 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "31 luma step(s) > 3.0 over 1839 frames, 14 away from a cut",
+   "measured": "33 luma step(s) > 3.0 over 1839 frames, 15 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
-   "note": "frame 160 (5.33s) -15.6; frame 161 (5.37s) -4.7; frame 162 (5.40s) +6.6; frame 163 (5.43s) +4.0; frame 406 (13.53s) +3.7; frame 407 (13.57s) +4.0; frame 432 (14.40s) -3.1; frame 446 (14.87s) -3.3; frame 455 (15.17s) +3.7; frame 897 (29.90s) +3.5; frame 1003 (33.43s) -4.6; frame 1544 (51.47s) -5.1; …"
+   "note": "frame 160 (5.33s) -15.6; frame 161 (5.37s) -4.7; frame 162 (5.40s) +6.6; frame 163 (5.43s) +4.0; frame 235 (7.83s) +5.0; frame 236 (7.87s) +3.3; frame 406 (13.53s) +3.7; frame 407 (13.57s) +4.0; frame 432 (14.40s) -3.0; frame 446 (14.87s) -3.2; frame 897 (29.90s) +3.5; frame 1003 (33.43s) -4.6; fra…"
   },
   {
    "id": "rights.sfx",

@@ -91,7 +91,7 @@ m.sfx(w("making") - .05, "whoosh-fast", -19, hi=3500, word="making", what="waves
 for k, (word, nth) in enumerate((("bounce", 1), ("walls", 1))):
     m.sfx(w(word, nth), (f"synth-ting-{k}", tone(.5, 1180 + 140 * k, 10 + k)), -20, hi=None, word=word, what="wave meets metal")
 # the door's sheet
-hit = c["s10"] + 1.12 + .35
+hit = c["s10"] + .80 + .10        # scenes.py s10: hit = cue("are") + .1
 m.sfx(hit, ("synth-thud-1", pop(21, 140, .22)), -12, hi=1200, what="wave meets the sheet")
 m.sfx(w("inside") - .05, "padlock-close", -21, hi=2500, word="inside", what="kept inside")
 # into the soup

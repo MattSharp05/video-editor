@@ -439,7 +439,7 @@
    "severity": "must",
    "status": "fixed",
    "fix": "s04 also keys the cut-face emission colour of MagnetM to magnet red on 'magnet'; push-in ends at 16.5 instead of 12.5 so the rings stay in frame",
-   "checked_by": "",
+   "checked_by": "fresh viewer 3: still unclear, fixed again (F49, F50)",
    "why_left": ""
   },
   {
@@ -450,7 +450,7 @@
    "severity": "must",
    "status": "fixed",
    "fix": "camera moved just off the sheet's plane on the far side (no line of sight to a wave crosses the sheet); wave in high, echo out low; echo always on and hidden by clip_y; echo delayed by its arrowhead's length; face light added",
-   "checked_by": "",
+   "checked_by": "fresh viewer 3: still unclear, fixed again (F49, F50)",
    "why_left": ""
   },
   {
@@ -518,6 +518,127 @@
    "fix": "",
    "checked_by": "",
    "why_left": "readable; moving it would change only the last second"
+  },
+  {
+   "id": "F49",
+   "time_s": 8.0,
+   "what": "MAGNET label still centred over the copper with no pointer; the push-in cropped the red rings",
+   "found_by": "fresh viewer 3",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "two cream arrows point down at the rings from 'magnet' for 1.3 s; the camera holds wide until they go",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F50",
+   "time_s": 24.5,
+   "what": "door bounce short (~1 s), the echo low and under the caption band",
+   "found_by": "fresh viewer 3",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "hit moved to 'are' (echo holds ~2 s); waves smaller (amp 2.2) and raised so both sit between the title and the caption band; thud moved to the new hit",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F51",
+   "time_s": 40.0,
+   "what": "'tugs the ends opposite ways' not drawn: one arrow beside the bit",
+   "found_by": "fresh viewer 3",
+   "severity": "must",
+   "status": "fixed",
+   "fix": "s16: a small pink arrow off the plus end along the push and one off the minus end against it, from 'tugs'; hidden near the zero crossing",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F52",
+   "time_s": 18.5,
+   "what": "caption break 'off the microwave's' / 'metal walls'",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "hand break: 'The waves bounce off' / 'the microwave's metal walls'",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F53",
+   "time_s": 2.2,
+   "what": "'JUST SHAKING WATER.' jumps up at the s01\u2192s02 cut",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "same y (440) in s02",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F54",
+   "time_s": 23.5,
+   "what": "'TINY HOLES' blinks off before 'TINY HOLES, BIG WAVES'",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "s10 card in at 0",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F55",
+   "time_s": 36.5,
+   "what": "'SHOWN SLOWED DOWN' goes off as '2.45 BILLION' comes on, though the motion stays slow",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "the note stays on through s13\u2013s18",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F56",
+   "time_s": 54.0,
+   "what": "'PINK = WAVES' stays up after the pink is gone",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "off on 'as' in s21",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F57",
+   "time_s": 57.0,
+   "what": "closing title smaller than the others",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "fixed",
+   "fix": "two lines at 124 px: SHAKING WATER / MAKES HEAT",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F58",
+   "time_s": 35.0,
+   "what": "the big push arrow runs behind captions in s13\u2013s17",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "re-placing it means re-rendering five shots; the caption stays readable over it"
+  },
+  {
+   "id": "F59",
+   "time_s": 22.5,
+   "what": "pink behind the door mesh makes the holes look pink",
+   "found_by": "fresh viewer 3",
+   "severity": "should",
+   "status": "left",
+   "fix": "",
+   "checked_by": "",
+   "why_left": "s09's point is that the waves are inside, behind the mesh; s10 then shows them turning back"
   }
  ]
 }

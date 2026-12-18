@@ -79,26 +79,26 @@ Opening picture V1 `subject-alive`: inside the lit oven at the plate, the soup s
 | s01 | cycles | 16 | 71 | 3.53 | 0.2 | 4.2 |
 | s02 | cycles | 16 | 74 | 3.79 | 0.3 | 4.7 |
 | s03 | cycles | 16 | 83 | 3.39 | 0.8 | 4.7 |
-| s04 | cycles | 16 | 160 | 4.77 | 0.7 | 12.7 |
+| s04 | cycles | 16 | 320 | 4.70 | 0.7 | 25.1 |
 | s05 | cycles | 16 | 51 | 2.33 | 0.3 | 2.0 |
 | s06 | cycles | 16 | 94 | 3.01 | 0.4 | 4.7 |
 | s07 | cycles | 16 | 54 | 6.45 | 1.0 | 5.8 |
 | s08 | cycles | 16 | 97 | 18.29 | 2.6 | 29.6 |
 | s09 | cycles | 16 | 208 | 9.84 | 1.9 | 34.1 |
-| s10 | cycles | 16 | 174 | 0.78 | 0.1 | 2.3 |
+| s10 | cycles | 16 | 348 | 0.74 | 0.1 | 4.3 |
 | s11 | cycles | 16 | 50 | 11.17 | 1.7 | 9.3 |
 | s12 | cycles | 16 | 71 | 13.29 | 2.6 | 15.8 |
 | s13 | cycles | 16 | 85 | 0.67 | 0.7 | 1.0 |
 | s14 | cycles | 16 | 63 | 0.66 | 1.2 | 0.7 |
 | s15 | cycles | 16 | 126 | 0.67 | 0.2 | 1.4 |
-| s16 | cycles | 16 | 192 | 0.52 | 0.2 | 1.7 |
+| s16 | cycles | 16 | 288 | 0.53 | 0.2 | 2.5 |
 | s17 | cycles | 16 | 63 | 0.68 | 1.3 | 0.7 |
 | s18 | cycles | 16 | 71 | 0.78 | 0.6 | 0.9 |
 | s19 | cycles | 16 | 54 | 0.79 | 1.1 | 0.7 |
 | s20 | cycles | 16 | 115 | 4.41 | 0.8 | 8.5 |
 | s21 | cycles | 16 | 114 | 4.56 | 0.7 | 8.7 |
 | s22 | cycles | 16 | 136 | 2.02 | 0.4 | 4.6 |
-| **All** | | | 2206 | 4.31 | | **159** |
+| **All** | | | 2636 | 3.95 | | **174** |
 <!--/times-->
 
 ## Guidance read (2026-12-18)
@@ -109,5 +109,30 @@ Opening picture V1 `subject-alive`: inside the lit oven at the plate, the soup s
 - Style and film: the 3D science shorts kit SKILL, look, story_format, moves; animated-video SKILL; bsci.py, voice.py and the other shared tools' headers.
 - Voice: lab/voice-picker tones.json.
 
+## Checks on the final (renders/sci-microwave-heat_v1.mp4, 1080×1920, 30 fps, 61.3 s)
+- Measured: loudness −14.1 LUFS, peak −2.0 dBFS; music 11.8 dB under the voice; 0 word differences from the script
+  (qa sync.transcript); every line ≤ 171 wpm (line 8; the rest 141–168).
+- qa render: 16 pass, 6 warn, 2 fail. Both fails were checked by hand. `sync.captions` matches a caption's first word
+  to an earlier "the" in the transcript; the caption in-times in qa-facts.json equal the word starts in words.json.
+  `render.flicker` flags the door being sliced away at 5.33 s (the cut-away's reveal), the gap pulses in s06 and
+  cards appearing.
+- Speech recognition (faster-whisper base.en) on the full mix: 155 of 156 words. "opposite ways" is heard as "waves"
+  under the music; the voice stem alone is heard as "ways".
+- Viewers: two sound-off judges and an art judge on the drafts; fresh viewers 1, 2 and 3 on the final MP4. Every
+  must-fix from viewers 1 and 2 is fixed (flaws.json); viewer 3 checked the fixes (below).
+- Flaws: flaws.json lists every flaw with its time, who found it, and the fix or the reason it was left.
+
+## Blender lessons (for the next films)
+- A cut-away's flat cut face (finish()) is an emission, so emission keyed on the Principled BSDF never shows on it. To make a cut part glow, key the cut-face Emission colour too (s04's magnet).
+- A wave or arrow that approaches a surface the camera sees at a grazing angle crosses that surface on screen. Put the camera just off the surface's plane on the far side, so no line of sight to the wave crosses the surface (s10).
+- Scaling an object in from 0 pulls it toward its parent's origin, which can sit behind a wall. Use a clip (clip_y) or a step instead (s10's echo).
+- Emission-only glows go dark maroon as they dim. Mix the emission with Transparent so a fading glow goes see-through (glow_add).
+- Colour ramps between far hues pass through mud (blue→orange through lilac, green→orange through olive). Route them through a bright middle colour.
+- Dozens of transparent shells use up Cycles' transparent bounces and leave black patches. Hide dead shells (scale .001) and raise transparent_max_bounces.
+- Re-rendering a shot with full.sh's --resume skips frames already on disk. Move the old frames to out/old/ first.
+
 ## For Matthew
-- Nothing yet.
+- Listen for "opposite ways" at about 41 s: the speech recogniser heard "waves" under the music, though the voice alone reads "ways".
+- The bowl's outline in the half-bowl shots (49–57 s) shows its flat facets at full size. It was left because fixing it means re-rendering s20 and s21 (about 17 min) plus another viewer.
+- The shared `lab/blender-science-run/assemble.py` gained an optional captions.json `"breaks"` (hand caption breaks per line). Films without it split exactly as before.
+- One test render (five frames each of s04 and s10 at 40%, 8 s) ran outside gpu.py by mistake, so it is missing from the GPU log.

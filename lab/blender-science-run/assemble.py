@@ -59,7 +59,7 @@ def chunks(words, pace, rep, total, breaks=None):
             text = " ".join(x["w"] for x in cur)
             nxt = ws[i + 1]["w"] if i + 1 < len(ws) else ""
             small = norm(w["w"]) in {"a", "the", "to", "of", "is", "and", "in", "on", "but"}
-            if re.search(r"[.,?!]$", w["w"]) or (len(cur) == 3 and not (small and nxt and len(text) + 1 + len(nxt) <= 17)) or len(text) + 1 + len(nxt) > 17 or (len(cur) == 2 and not small and len(text) >= 11) or not nxt:
+            if re.search(r"[.,?!]$", w["w"]) or len(cur) == 3 or len(text) + 1 + len(nxt) > 17 or (len(cur) == 2 and not small and len(text) >= 11) or not nxt:
                 rows.append({"in": cur[0]["s"], "end": cur[-1]["e"], "words": [(re.sub(r"[.,]$", "", x["w"]), x["gold"]) for x in cur]})
                 cur = []
     for i, r in enumerate(rows):
