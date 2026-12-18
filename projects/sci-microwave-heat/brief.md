@@ -1,6 +1,6 @@
 # How a microwave heats food (sci-microwave-heat)
 
-Status: in production (2026-12-18), not posted. Blender science run 5, film 1 of 10; read `lab/blender-science-run/run5.md`
+Status: finished (2026-12-18), not posted. Blender science run 5, film 1 of 10; read `lab/blender-science-run/run5.md`
 and `run4.md` first. Made unsupervised: every decision is logged here with its reason; fresh judge agents stand in for Matthew.
 
 ## Goal and format
@@ -118,9 +118,12 @@ Opening picture V1 `subject-alive`: inside the lit oven at the plate, the soup s
   cards appearing.
 - Speech recognition (faster-whisper base.en) on the full mix: 155 of 156 words. "opposite ways" is heard as "waves"
   under the music; the voice stem alone is heard as "ways".
-- Viewers: two sound-off judges and an art judge on the drafts; fresh viewers 1, 2 and 3 on the final MP4. Every
-  must-fix from viewers 1 and 2 is fixed (flaws.json); viewer 3 checked the fixes (below).
-- Flaws: flaws.json lists every flaw with its time, who found it, and the fix or the reason it was left.
+- Viewers: two sound-off judges and an art judge on the drafts; fresh viewers 1–4 on the final MP4. Viewers 1–3 each
+  found must-fixes (MAGNET label, door-sheet bounce, the tug drawn on the water bit); all were fixed and re-rendered.
+  Viewer 4 found no must-fix and nothing taught wrong. Its should-fixes are left (flaws.json F60–F64), led by the
+  tug arrows at 40–43 s, which are correct but thin.
+- Flaws: 64 found, 48 fixed, 16 left with reasons.
+- flaws.json lists every flaw with its time, who found it, and the fix or the reason it was left.
 
 ## Blender lessons (for the next films)
 - A cut-away's flat cut face (finish()) is an emission, so emission keyed on the Principled BSDF never shows on it. To make a cut part glow, key the cut-face Emission colour too (s04's magnet).
@@ -132,6 +135,7 @@ Opening picture V1 `subject-alive`: inside the lit oven at the plate, the soup s
 - Re-rendering a shot with full.sh's --resume skips frames already on disk. Move the old frames to out/old/ first.
 
 ## For Matthew
+- Top candidate for a v2: the tug arrows at 40–43 s (F60). They are right but thin, and the big push arrow competes with them.
 - Listen for "opposite ways" at about 41 s: the speech recogniser heard "waves" under the music, though the voice alone reads "ways".
 - The bowl's outline in the half-bowl shots (49–57 s) shows its flat facets at full size. It was left because fixing it means re-rendering s20 and s21 (about 17 min) plus another viewer.
 - The shared `lab/blender-science-run/assemble.py` gained an optional captions.json `"breaks"` (hand caption breaks per line). Films without it split exactly as before.
