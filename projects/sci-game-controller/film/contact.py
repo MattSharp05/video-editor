@@ -22,7 +22,8 @@ fn(S)
 
 
 def grab(prefixes):
-    obs = [o for o in s.objects if o.type == "MESH" and o.name.startswith(prefixes) and not o.hide_render]
+    ok = lambda n: any(n == x[1:] if x.startswith("=") else n.startswith(x) for x in prefixes)     # "=Name" matches one object exactly
+    obs = [o for o in s.objects if o.type == "MESH" and ok(o.name) and not o.hide_render]
     return obs
 
 

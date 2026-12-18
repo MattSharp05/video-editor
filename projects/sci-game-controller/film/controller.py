@@ -424,7 +424,7 @@ class Pad:
             B.track(R, "rotation_euler", rot, S)
         z = spinL or (lambda t: 0)
         ym = plastic("ShellY", color, .30, clear=clear)
-        ym2 = plastic("ShellY2", tuple(c * k for c, k in zip(color, (1.0, .90, .9))), .34, clear=clear)
+        ym2 = plastic("ShellY2", tuple(c * k for c, k in zip(color, (1.0, .90, .9))), .34)      # the bottom stays solid: x-ray through the top only, so the fingers under the handles stay hidden (seen through, they read as orange glitches)
         self.top = B.empty("TopE"); self.top.parent = R
         if lift:
             B.track(self.top, "location", lambda t: (0, 0, lift(t)), S)

@@ -77,17 +77,17 @@ def finish(m, color=(.5, .5, .5), clip=False, wash=False, clear=None):
     nt.links.new(geo.outputs["Object"], sep.inputs[0])
     along = math_(nt, "DIVIDE", math_(nt, "ADD", sep.outputs["X"], 8.4), 16.8)                     # 0 left .. 1 right
     f = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", use_value(nt, clear), 1.3), along)
-    k = math_(nt, "MULTIPLY", f, 4, clamp=True)                                                     # a soft front about 4 units wide (a hard one read as a white bar)
+    k = math_(nt, "MULTIPLY", f, 8, clamp=True)                                                     # a front about 2 units wide: 14 read as a white bar, 4 left a milky band over the palm
     edge = math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", k, math_(nt, "SUBTRACT", 1, k)), 4)          # a faint glow where it changes
     tr, gl, em = N(nt, "BsdfTransparent"), N(nt, "BsdfGlossy"), N(nt, "Emission")
     lw = N(nt, "LayerWeight")
     lw.inputs["Blend"].default_value = .5
-    tint = [c ** .06 for c in color]
+    tint = [c ** .015 for c in color]                                                                # barely tinted: skin seen through two yellow-tinted surfaces read as orange
     tr.inputs["Color"].default_value = (*[.02 + .97 * c for c in tint], 1)
     gl.inputs["Color"].default_value = (1, .93, .72, 1)
     gl.inputs["Roughness"].default_value = .12
     em.inputs["Color"].default_value = (*color, 1)
-    em.inputs["Strength"].default_value = .5
+    em.inputs["Strength"].default_value = .25
     rim = math_(nt, "ADD", math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 3.0), .45), .012)
     surf, glass, mix, ad, ln = N(nt, "AddShader"), N(nt, "MixShader"), N(nt, "MixShader"), N(nt, "AddShader"), N(nt, "Emission")
     nt.links.new(gl.outputs[0], surf.inputs[0]); nt.links.new(em.outputs[0], surf.inputs[1])

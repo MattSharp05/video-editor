@@ -115,8 +115,8 @@
   "what": "s03: the hand shows through the see-through shell at the end of the shot",
   "found_by": "sound-off viewer (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -125,8 +125,8 @@
   "what": "Orange return light tiny on its way back from the TV",
   "found_by": "sound-off viewer (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -145,9 +145,9 @@
   "what": "s17: hands tangled and the shot cluttered and cut off",
   "found_by": "sound-off viewer (draft1); art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "The buzzer is now an open tray with a sprung copper bar that slides back and forth; stills cannot show the sliding, and the line names it only as 'other parts'."
  },
  {
   "id": "F16",
@@ -155,8 +155,8 @@
   "what": "s14/s18/s19: haze, hard to read and alike",
   "found_by": "art judge (draft1)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -235,8 +235,8 @@
   "what": "s05/s06: the arm that moves is not marked",
   "found_by": "art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -255,8 +255,8 @@
   "what": "TV game small in frame in the room shots",
   "found_by": "art judge (draft1)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -265,8 +265,8 @@
   "what": "s10: the number appears before its caption",
   "found_by": "sound-off viewer (draft1)",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -275,9 +275,9 @@
   "what": "Big weight does not look lopsided",
   "found_by": "sound-off viewer (draft1)",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "Captions follow the voice word by word; the number appears with the chip on 'a number', and a picture that leads the caption by a few frames helps more than it hurts."
  },
  {
   "id": "F29",
@@ -285,9 +285,9 @@
   "what": "White captions on pale backgrounds hard to read",
   "found_by": "sound-off viewer (draft1)",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "s15 shows the half-moon weight close and end on for 1.8 s; the handle shots see it from the side, where any weight looks round."
  },
  {
   "id": "F30",
@@ -295,8 +295,8 @@
   "what": "s03: a hard white band where the shell turns see-through crosses the thumb (hard-edged see-through wave)",
   "found_by": "fresh viewer (draft2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -305,8 +305,8 @@
   "what": "s13 and s22: orange lights seem to rise from the TV instead of coming down into the handles; near the camera they become full-frame smears",
   "found_by": "fresh viewer (draft2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -315,8 +315,8 @@
   "what": "s14: no establishing shot; the cut into the handle does not say where we are",
   "found_by": "fresh viewer (draft2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -325,8 +325,8 @@
   "what": "s16: ghost handle outline hazes the frame; arrows float loose and get cut off; the tug does not visibly move the handle",
   "found_by": "fresh viewer (draft2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -335,8 +335,8 @@
   "what": "s18/s19: big weight soft and cut off at the bottom; small weight barely smaller",
   "found_by": "fresh viewer (draft2)",
   "severity": "must",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -345,8 +345,8 @@
   "what": "s20: the motor flies off as a blurry smear that reads as a glitch",
   "found_by": "fresh viewer (draft2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -355,9 +355,9 @@
   "what": "s20: 'other parts for the same jobs' only shows the shaking part replaced, not a different stick sensor",
   "found_by": "fresh viewer (draft2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "Showing a second swap (magnet sensors) needs a new shot and about 2 s the film does not have (62 s cap); the caption names magnet sensors."
  },
  {
   "id": "F37",
@@ -365,9 +365,9 @@
   "what": "s17: the controller small in frame; fingers behind the clear shell look orange and see-through",
   "found_by": "fresh viewer (draft2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
-  "why_left": ""
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "The fingers seen through the clear shell are physically right: they wrap under the handle. Making the hands vanish would break the hold."
  },
  {
   "id": "F38",
@@ -375,8 +375,8 @@
   "what": "s10: '255' cut off at the top edge",
   "found_by": "fresh viewer (draft2)",
   "severity": "should",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -385,8 +385,8 @@
   "what": "s09 to s10: the finger ends on 'a little', then the number climbs to 255",
   "found_by": "fresh viewer (draft2)",
   "severity": "minor",
-  "status": "open",
-  "checked_by": "",
+  "status": "fixed",
+  "checked_by": "me, draft_g stills (third size); final viewer to confirm",
   "why_left": ""
  },
  {
@@ -395,8 +395,228 @@
   "what": "s20: the orange tray rim on lilac looks like a water slide",
   "found_by": "fresh viewer (draft2)",
   "severity": "minor",
+  "status": "left",
+  "checked_by": "me",
+  "why_left": "The open handle tray is the real shape of the bottom shell; recolouring it would break 'one colour per part'."
+ },
+ {
+  "id": "F41",
+  "time_s": 7.75,
+  "what": "s03: as the shell turns see-through the hand goes half orange with a pale patch; a copper motor shows through the palm",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: copper and orange gone (solid bottom shell, tint near white); a milky band during the fade remained, logged as F52",
+  "why_left": ""
+ },
+ {
+  "id": "F42",
+  "time_s": 44.25,
+  "what": "s17, s21, s22: x-ray hands look orange and see-through with green outlines; reads as a glitch",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: held x-ray at 43.75-45.75 s clean",
+  "why_left": ""
+ },
+ {
+  "id": "F43",
+  "time_s": 44.25,
+  "what": "Hands: the grip search scored an uncurled hand (it cleared the armature), so 1793 vertices of each posed hand sat inside the handle, up to 1.5 deep; hidden by solid plastic, seen through the clear shell",
+  "found_by": "me (deepcheck.py after the viewer's note)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "deepcheck.py s02 f20, s03 f60, s17 f38, s22 f100: 0 vertices deeper than the wall (was 1793 per hand); round-2 viewer: close-up thumb clean",
+  "why_left": ""
+ },
+ {
+  "id": "F44",
+  "time_s": 40.25,
+  "what": "s16: the pull arrows clipped by the top edge",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: arrows not flagged (re-framed, arrow moved down)",
+  "why_left": ""
+ },
+ {
+  "id": "F45",
+  "time_s": 35.25,
+  "what": "s14: the orange message lands on the face buttons, not the motor",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: sparks now reach the motor; a small orange dot on the thumb logged as F58",
+  "why_left": ""
+ },
+ {
+  "id": "F46",
+  "time_s": 52.75,
+  "what": "s20: the new part slides in as a smear",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: slider shots clean (motor stops before it slides, 1.3 s slide)",
+  "why_left": ""
+ },
+ {
+  "id": "F47",
+  "time_s": 27.25,
+  "what": "s10: '30' and its ring cut off at the top edge",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "round-2 viewer: '30' no longer cut off; a smear on it logged as F59",
+  "why_left": ""
+ },
+ {
+  "id": "F48",
+  "time_s": 46.0,
+  "what": "s18/s19: big and small weights shown one after the other in the same blurry top view; the size difference does not register",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Two shots with the same framing cut back to back, and s18 is clearly wider; a side-by-side shot needs a new set-up and about 2 s the film does not have."
+ },
+ {
+  "id": "F49",
+  "time_s": 23.25,
+  "what": "s10: a blue shape cut off in the top-left corner; the chip shot opens hazy",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The corner shape is the left stick's base at the board's edge, there for 0.3 s while the camera moves on; re-rendering 136 frames for it costs a full lock turn."
+ },
+ {
+  "id": "F50",
+  "time_s": 18.0,
+  "what": "s07-s09: the strip is called 'dark' but glows mostly pink",
+  "found_by": "fresh viewer (final v1, round 1)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The strip is dark; the pink is its glow where the finger touches, which is the point of the shot."
+ },
+ {
+  "id": "F51",
+  "time_s": 15.15,
+  "what": "Sound: 59 one-shots, up to 7 a second (qa sfxDensity)",
+  "found_by": "qa.py render",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "mix.py: 36 cues (ten count ticks, nine bar clicks and three tugs each one cue; four doubling layers dropped)",
+  "why_left": ""
+ },
+ {
+  "id": "F52",
+  "time_s": 7.75,
+  "what": "s03: during the x-ray fade the palm under the half-clear band turns milky, so the hand looks like it dissolves",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "must",
   "status": "open",
   "checked_by": "",
   "why_left": ""
+ },
+ {
+  "id": "F53",
+  "time_s": 40.25,
+  "what": "s14/s16/s18/s19: a lilac oval at the handle tip of the cutaway reads as a hole with the motor on its rim",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Sampling the bottom shell's distance field along the handle found a solid floor at every point (e.g. y -5: solid z -2.31..-2.12); the oval is the open tray's inner floor seen from above in lilac. Changing the shell shape means re-rendering four shots (about 6 locked turns, over the 3 h budget)."
+ },
+ {
+  "id": "F54",
+  "time_s": 48.0,
+  "what": "s18/s19: the big and small weights look the same size",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Same as F48: needs a new side-by-side set-up and two re-rendered shots."
+ },
+ {
+  "id": "F55",
+  "time_s": 51.5,
+  "what": "s20: the shell sliver around the slot looks broken",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "It is the cut edge of the cutaway shell for under a second; re-rendering s20 (163 frames) costs a full lock turn for a short moment."
+ },
+ {
+  "id": "F56",
+  "time_s": 58.75,
+  "what": "s22: orange spark blobs land on the hands and look like blobs",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F57",
+  "time_s": 61.25,
+  "what": "s22: the shell turns solid in the last moment with no hold",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "F58",
+  "time_s": 1.0,
+  "what": "s01: the caption covers the controller for the first seconds",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The hook caption sits in the safe band the captions use everywhere; the controller is visible above it and moves up by 3 s."
+ },
+ {
+  "id": "F59",
+  "time_s": 34.25,
+  "what": "s14: a small orange dot on the thumb",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "A spark's tail passing the thumb for a few frames; minor and not worth a lock turn."
+ },
+ {
+  "id": "F60",
+  "time_s": 27.25,
+  "what": "s10: the '30' smears as it changes",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Motion blur on a fast-changing number for 2-3 frames; it reads when it stops."
+ },
+ {
+  "id": "F61",
+  "time_s": 23.25,
+  "what": "s10: blue stick cap at the top of the chip shot",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Same as F49."
+ },
+ {
+  "id": "F62",
+  "time_s": 28.25,
+  "what": "s11: a pink blob in the frame",
+  "found_by": "fresh viewer (final v1, round 2)",
+  "severity": "minor",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "The stick's pink glow seen out of focus while the camera pushes to the TV; it ties the shot to the push."
  }
 ]

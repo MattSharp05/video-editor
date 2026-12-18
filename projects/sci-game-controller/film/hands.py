@@ -61,12 +61,12 @@ def hand_frame(fingers, palm):
     return m.to_quaternion()
 
 
-GRIP = {"loc": [11.518, -5.646, -3.494], "rot": [1.515, -0.152, 0.857], "k": 1.256, "ki": 0.916, "spread": 0.877, "thumb": [49.588, 73.08, -86.554], "scale": 0.88}          # found by hopt.py (score: no skin in the plastic, fingers under, thumb on top)
+GRIP = {"loc": [10.633, -7.688, -3.061], "rot": [1.342, -0.452, 0.743], "k": 0.3, "ki": 0.602, "spread": 1.457, "thumb": [24.4, 51.321, 10.12], "scale": 0.88, "kring": 0.65}          # hopt.py on the deformed mesh (the first search scored an uncurled hand), ring curl eased to clear the wall
 
 
 def grip_pose(g):
     """Finger angles for a grip found by hopt.py: k curls the three outer fingers, ki the index, spread scales the side angles."""
-    P = {f: [(fl * (g.get("ki", 1) if f == "index" else g.get("k", 1)), sp * g.get("spread", 1)) for fl, sp in js] for f, js in HOLD.items()}
+    P = {f: [(fl * (g.get("ki", 1) if f == "index" else g.get("k", 1) * (g.get("kring", 1) if f == "ring" else 1)), sp * g.get("spread", 1)) for fl, sp in js] for f, js in HOLD.items()}   # kring: the ring finger alone, checked with the deformed mesh
     if "thumb" in g:
         P["thumb"] = [(g["thumb"][0], 10), (g["thumb"][1], 0), (g["thumb"][2], 0)]
     return P
