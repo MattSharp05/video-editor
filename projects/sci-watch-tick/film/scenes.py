@@ -299,7 +299,7 @@ def s07(S):
     thl = lock_th(ph)
     spd = 900.0                                                       # last-gear degrees a second before the catch
     th = lambda t: thl - spd * (tc - t) if t < tc else thl
-    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False, bridges=False, hide=("CentreW", "CentreH"))
+    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False, bridges=False)
     capped({k: v for k, v in w.w.items() if k != "esc"}, lambda t: th(t) * 60, S, cap=14.0)   # the train above races faster than its ratio: blur
     z0 = w.fork.location.z
     B.track(w.fork, "location", lambda t: z0 + 7.0 * (1 - B.smooth(t, tc - 1.0, tc)) ** 2, S, index=2)
