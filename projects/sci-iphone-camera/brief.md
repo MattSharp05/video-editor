@@ -45,6 +45,20 @@ magnet motor make the picture, and tiny red, green and blue windows let the phon
 - Lens: Apple publishes no prescription, so the seven elements are ours, optimised until a duck 300 mm away focuses to
   a ~0.1–0.2 mm spot with no surfaces touching. Shown as "like" an iPhone 14 Pro main camera, not a copy.
 
+- Draft judging made the film clearer, not just prettier: part labels (COVER/LENSES/MOTOR/CHIP, COIL, MAGNET, lens
+  numbers), the chip shows the duck in gray (it was in colour, contradicting the hook), windows that land without motion
+  blur, a red window that really sits over a red quad, the camera rising to a top view for the mosaic, and a new last
+  shot (s23) where the phone's screen shows the finished colour photo instead of repeating the opening.
+- Post grade (`film/post.py`): bloom, saturation 1.30 and a gentle S-curve on every frame, because AgX alone read milky
+  to the art judge ("haze", F05).
+
+## Deviations (said plainly)
+
+- Nine tiny Eevee dry-run checks of the scene build ran outside `gpu.py` early in the build; they should have gone
+  through it. Two scene-only probes (`out/look/probe*.py`) also ran outside it: they build the scene and measure
+  geometry, and call no renderer. Every other render, stills included, went through it.
+- The draft background job was killed by the 30-minute shell limit once; s16 was rendered separately afterwards.
+
 ## Hooks
 
 See `hooks.json` (3 verbal x 3 visual, scores, promises) and `film/hook_pick.json`.
@@ -66,11 +80,32 @@ Visual: V1 (picked) garden phone, tap, whip inside to the gray duck; V2 extreme 
 ## Direction, line by line
 
 <!--direction-->
+| # | Tone | Role | Line | Stress | Direction | Speed | Pause before / after (s) | Length (s) | wpm | Heard right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | hook | hook | Your iPhone takes color photos. But its camera chip can't see color! | can't see color | Bright and proud on 'color photos'. Take a tiny breath, then lean in on 'can't see color', as if you just found out. | 1.029 | 0.0 / 0.11 | 4.29 | 168 | yes |
+| 2 | explain | parts | Behind the clear cover are lenses, a motor, and a chip. | lenses, motor, chip | Curious, like lifting a lid. Give each part its own small step. | 0.82 | 0.0 / 0.14 | 3.99 | 165 | yes |
+| 3 | explain | mechanism | In an iPhone fourteen Pro, seven lenses bend light from this little duck. | bend light | Warm and steady. Slow down on 'bend', as if drawing the curve with a finger. | 0.996 | 0.0 / 0.14 | 4.75 | 164 | yes |
+| 4 | explain | mechanism | The light lands on the chip as a tiny picture. It's upside down! | upside down | Build a little, then grin on 'upside down'. | 0.82 | 0.0 / 0.14 | 4.6 | 170 | yes |
+| 5 | explain | rest | If the picture is blurry, the motor moves the lenses. | blurry, moves | A small problem, said plainly. Let 'moves' point ahead. | 0.851 | 0.0 / 0.14 | 3.61 | 166 | yes |
+| 6 | explain | mechanism | A coil gets power and pushes on magnets, so the lens stack moves. Now the duck is sharp. | pushes, sharp | Quick and neat, like a machine starting. Press on 'pushes', then land clean and pleased on 'sharp'. | 0.852 | 0.0 / 0.14 | 6.47 | 167 | yes |
+| 7 | explain | mechanism | This chip has forty-eight million tiny buckets. | forty-eight million | Wide eyes. Say the number slowly, as if you can't quite believe it. | 1.038 | 0.0 / 0.14 | 2.6 | 161 | yes |
+| 8 | explain | mechanism | Light knocks bits of electricity loose. Each bucket catches them. | loose, catch | Playful, like marbles dropping into cups. | 1.109 | 0.0 / 0.14 | 3.67 | 164 | yes |
+| 9 | explain | mechanism | The phone measures how full each bucket is. More light makes a bigger number, but numbers have no color. | bigger number, no color | Brisk on 'bigger number'. Then slow and a little let down on 'no color'. | 0.876 | 0.0 / 0.14 | 6.79 | 168 | yes |
+| 10 | explain | mechanism | So each bucket gets a tiny red, green, or blue window. | red, green, blue | Cheer up again. Tap each color like a piano key. | 0.857 | 0.0 / 0.14 | 3.92 | 169 | yes |
+| 11 | explain | mechanism | A red window lets only red light in. That bucket's number means red. | only red, means red | Simple and clear, like showing one card, then a small nod on 'means red'. | 0.883 | 0.0 / 0.14 | 4.72 | 165 | yes |
+| 12 | explain | mechanism | The phone guesses that bucket's green and blue from nearby buckets. | guesses, nearby | Like solving a puzzle: steady, then pleased on 'nearby buckets'. | 0.878 | 0.0 / 0.14 | 4.14 | 159 | yes |
+| 13 | payoff | payoff | So the chip only measures light. The windows tell your phone the colors. | only measures light, the colors | Wait a beat. Go slow and sure, then smile and settle on 'the colors'. | 0.82 | 0.2 / 0.18 | 5.14 | 152 | yes |
 <!--/direction-->
 
 ## Render times
 
 <!--times-->
+| Shot | Engine | Samples | Frames rendered | s/frame | Scene build (s) | Minutes |
+|---|---|---|---|---|---|---|
+| s01 | cycles | 24 | 72 | 1.75 | 0.7 | 2.1 |
+| s02 | cycles | 24 | 60 | 0.98 | 0.1 | 1.0 |
+| s03 | cycles | 24 | 124 | 1.17 | 0.2 | 2.4 |
+| **All** | | | 258 | 1.33 | | **6** |
 <!--/times-->
 
 ## Checks on v1
@@ -79,4 +114,19 @@ Visual: V1 (picked) garden phone, tap, whip inside to the gray duck; V2 extreme 
 
 ## Blender lessons
 
-(filled in as they come)
+- Size first: a glTF from Poly Haven is in metres while our phone is in millimetres; the duck came in 1000x too small.
+  Check `dimensions` on import.
+- Grass from photo-scanned clumps goes black in hard sun; thin procedural blades with a bright translucent material
+  read as lawn at every distance and render fast (70,000 blades, short ones near the camera path).
+- A sign of the tilt is easy to get backwards: render a one-frame still from the camera before animating anything.
+- Motion blur turns falling coloured glass into smoke. Shots where parts land need blur off (s17, s21, s22).
+- White-on-white cups and numbers vanish; put numbers in a dark navy material and give cup interiors a closed bottom
+  and a little emission so they never go black.
+- Measure contact instead of eyeballing it: a probe that builds the scene, steps frames and reports the closest
+  distance (finger pad to glass, barrel to cover, spring to carrier) found two real collisions (F48, F49) and set the
+  finger's aim.
+- Ray-traced optics: freeing only two curvatures per element plus the back gap made a 7-element optimiser finish in
+  ~100 s; freeing everything (28 variables) never converged.
+- `--frames key` stills at a third of full size plus `post.py` are a cheap way to judge colour and framing; motion and
+  contact still need full-size strips of consecutive frames.
+- In zsh, `$G arg` with a multi-word `G` doesn't split; keep render calls in a bash script (`render.sh`, `out/look/go.sh`).
