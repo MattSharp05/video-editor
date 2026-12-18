@@ -111,3 +111,24 @@ The briefs explain each fail. One is real: the gecko's lines 1 and 10 are spoken
 4. Avoid close-up clouds. Many small puffs work at a distance; a volume was a blurry slab and a single mesh looked like rock.
 5. Check a model's licence against the brief before building on it.
 6. For unattended runs, don't put file deletions in commands, and render in batches well under two hours.
+
+# Run 3: the stone arch film, with Physika (2026-12-17/18)
+
+Brief: `run3.md`. Made in the Physika trial session (session_01HgAyCopazxkCcy4fXtbxsq) right after the trial, on `claude/sci-stone-arch` (delivery commit 7a4bc0f).
+
+| | Stone arch |
+|---|---|
+| Film | `projects/sci-stone-arch/renders/sci-stone-arch_v1.mp4`, 60.73 s, 41.8 MB, -14.1 LUFS, peak -1.8 dBFS |
+| Time (git) | first commit 23:00 on 17 Dec, delivery commit 03:42 on 18 Dec: 4 h 42 min, of which 2 h 01 min was a stop on the account usage limit (01:12-03:13) |
+| Cost | $29.44 at list price for the whole session, Physika trial included; the session doesn't split the two |
+| Hook | H3, a gap in what you know: "This stone arch has no glue. So why doesn't it fall down?" (scored 11 against 10 and 7) |
+| Physika | Every fall and break is one seeded bake (13 loose wedge stones, 8 pieces a stone); bakes 1.9-2.7 s. The arch stands by itself, the five side pulls fall, the top pull re-locks, the thin ring falls. Blender's own solver, untuned, sagged 71 mm in the first second and fell |
+| Showpieces, fresh judges at full size | 5/4/5/7, then 6/6/7/7 after reshoots; none reached 8, so "three showpieces" is not met. Last reshoot of s20 and s23 not judged again |
+| Sound-off test | First borderline fail; labels added; a second viewer passed it, just. A "STILL STANDS!" label at 47.4 s was added after that and not retested |
+| Outside models | None: every model built in Blender. Music CC BY 4.0, credited |
+
+**Open flaws:** 5-11 s hard to follow without sound; 22.9-25.5 s overlapping inner edges in the glass stones; 28-29 s no arrow for "PUSHES OUT"; 37.1-39.2 s stones float wide of the end blocks while the arch assembles; blotchy end-block texture at full size; from 47.1 s a V-notch at the closed joint (what the simulation gave). `qa.py`: 2 fails, both false alarms; warnings for 6.8 sound effects per 10 s (limit 5), a 0.87 s shot, three lines at 171-173 wpm.
+
+**Listen for:** lines 4 (14.7 s) and 7 (26.8 s), which speech recognition heard differently; the thuds and "Crash!" near 41 s; music under the voice; whether the effects are too busy.
+
+**Lessons:** Physika earns its place for stack, fall and break shots: real behaviour on the first try and bakes in seconds. It doesn't make rendering faster. The film shows the cost of an honest simulation: three of four set-ups didn't show the line they were meant to, and choosing between them took longer than the bakes.
