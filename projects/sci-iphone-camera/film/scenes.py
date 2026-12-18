@@ -250,6 +250,10 @@ def s06(S):
     studio((.18, .50, 1.0), (.55, .85, 1.0))
     Module(S, half=True, shift=lambda t: SHARP, image=die_mat(S, "chip_gray.png", "chip_gray_blur.png", k_fn=lambda t: 1.15), can=False)
     Rays(S, None, SRC, shift=lambda t: SHARP, n=5, r=.04)
+    for nm in ("Lens6", "IRGlass"):                     # their refraction doubled the rays below the meeting point (viewer: 'rays pass through the chip')
+        mm = bpy.data.materials.get(nm)
+        if mm:
+            B.bsdf(mm).inputs["IOR"].default_value = 1.06
     light((0, 0, 2), 40, key=.8)
     k = lambda t: B.smooth(t, 0, S.dur)
     cam(S, lambda t: (orbit((0, 0, 1.6 - 1.2 * k(t)), 20 - 8 * k(t), -12 - 14 * k(t), 16 + 30 * k(t)), (0, 0, 1.6 - 1.6 * k(t)), 50), 50, 8)
@@ -336,14 +340,16 @@ def s11(S):
     bb = B.bsdf(mod.barrel_obj.active_material)
     bb.inputs["Emission Color"].default_value = (.3, 1.0, .9, 1)
     B.track(bb.inputs["Emission Strength"], "default_value", lambda t: .6 * moving(t), S)
-    am = glow("ArrowM", (1, 1, 1), 5, clip=False)
-    A = B.empty("Arrow", (-4.3, -.6, 3.0))
+    am = glow("ArrowM", (1, .78, .08), 3, clip=False)      # gold and inside the frame (the white one at x -4.3 was cut off)
+    A = B.empty("Arrow", (-3.3, -.6, 3.0))
     shaft = B.prim("cylinder", "ArrowShaft", am, (0, 0, .5), radius=.16, depth=2.0, vertices=24)
     headc = B.prim("cone", "ArrowHead", am, (0, 0, -.85), radius1=.5, radius2=0, depth=.8, vertices=32)
     headc.rotation_euler = (pi, 0, 0)
     shaft.parent = headc.parent = A
+    for ob in (shaft, headc):                            # seen through the glass below, it read as a second arrow pointing up
+        ob.visible_glossy = ob.visible_transmission = False
     B.track(A, "scale", lambda t: (max(.001, moving(t)),) * 3, S)
-    B.track(A, "location", lambda t: (-4.3, -.6, 3.0 - .6 * B.smooth(t, .1, 1.7)), S)
+    B.track(A, "location", lambda t: (-3.3, -.6, 3.0 - .6 * B.smooth(t, .1, 1.7)), S)
     Rays(S, None, SRC, shift=sh, n=5, r=.035)
     light((0, 0, 2), 40, key=.8)
     cam(S, lambda t: (orbit((0, 0, 2.6), 21, -6 + 6 * B.smooth(t, 0, S.dur), 8), (-.6, 0, 2.6), 50), 50, 9)
@@ -455,7 +461,7 @@ class Field:
         self.fills = B.empty("Fills")
         self.fills.parent = self.root
         self.fills.location = (0, 0, .12)
-        B.track(self.fills, "scale", lambda t: (1, 1, max(.002, fill(t))), S)
+        B.track(self.fills, "scale", lambda t: ((min(1, max(.001, 30 * fill(t))),) * 2 + (max(.002, fill(t)),)), S)
         self.cells, self.tiles = {}, {}
         if tiles:
             tile_src = slab("Tile", .97, .97, 0, .06, fm, .06, .02)
@@ -539,17 +545,20 @@ def s14(S):
     studio()
     F = Field(S, 1.0, (0, 0, 0), fill=lambda t: B.smooth(t, .3, S.dur - .2), span=(0, 20, 4, 24))
     rnd = random.Random(4)
-    pm = glow("PhotonM", (1.0, .92, .30), 7, clip=False)
+    pm = glow("PhotonM", (1.0, .80, .10), 3.5, clip=False)
     em = glow("ElecM", (1.0, .45, .03), 4, clip=False)
     near = [(i, j) for (i, j) in F.cells if 4 <= i < 16 and 6 <= j < 18]
     for n in range(130):
         i, j = rnd.choice(near)
         x, y = cell_xy(i, j)
         t0 = rnd.uniform(0, S.dur - .7)
-        for q in range(3):
-            ph = B.prim("uv_sphere", "Photon", pm, (0, 0, 0), radius=.13 * (1 - .28 * q), segments=16, ring_count=8)
-            B.track(ph, "location", lambda t, x=x, y=y, t0=t0, q=q: (x, y, CUP_H + 6 - 6.4 * B.clamp((t - t0 - .025 * q) / .35)), S)
-            B.visible(ph, lambda t, t0=t0, q=q: t0 - .02 < t < t0 + .36 + .025 * q, S)
+        for q in range(3):                                  # q only keeps the random sequence the sound uses
+            if q:
+                continue
+            ph = B.prim("uv_sphere", "Photon", pm, (0, 0, 0), radius=1, segments=16, ring_count=8)
+            ph.scale = (.05, .05, .75)                       # a thin streak of light
+            B.track(ph, "location", lambda t, x=x, y=y, t0=t0: (x, y, CUP_H + .75 + 6 - 6.4 * B.clamp((t - t0) / .35)), S)
+            B.visible(ph, lambda t, t0=t0: t0 - .02 < t < t0 + .36, S)
         for q in range(2):
             el = B.prim("uv_sphere", "Bit", em, (0, 0, 0), radius=.13, segments=16, ring_count=8)
             a = rnd.uniform(0, 2 * pi)
@@ -671,9 +680,9 @@ def s18(S):
         p0 = Vector((x + dx - 1.6, y, 7.5))
         hit = Vector((x + dx, y, top + .3))
         if nm == "R":
-            beam(S, "Ray" + nm, [p0, hit, Vector((x + dx * .5 + .05, y, .25))], col, .2, 1.3, .1, 12)
+            beam(S, "Ray" + nm, [p0, hit, Vector((x + dx * .5 + .05, y, .25))], col, .2, 1.3, .1, 2.6)
         else:
-            beam(S, "Ray" + nm, [p0, hit, hit + Vector((1.4 + dx * 4, -.9 if nm == "G" else .9, 3.0))], col, .2, 1.5, .1, 12)
+            beam(S, "Ray" + nm, [p0, hit, hit + Vector((1.4 + dx * 4, -.9 if nm == "G" else .9, 3.0))], col, .2, 1.5, .1, 2.6)
     rr = F.cells[RED_AT][1]
     B.track(rr, "color", lambda t: (1, .08 + .9 * (1 - B.smooth(t, .9, 1.4)), .05 + .9 * (1 - B.smooth(t, .9, 1.4)), 0), S)
     field_light()
@@ -689,17 +698,12 @@ def s19(S):
     F = Field(S, 1.0, gray=lambda t: 1.0, span=(3, 18, 6, 20), windows=lambda t, i, j, k: 0.0)
     hero_ring(F, S)
     x, y = hero_xy()
-    for (i, j) in F.cells:
-        if abs(i - RED_AT[0]) <= 2 and abs(j - RED_AT[1]) <= 2:
-            cx, cy = cell_xy(i, j)
-            hero = (i, j) == RED_AT
-            k = window_color(i, j)
-            col = (1, .05, .03) if hero else WIN[k]
-            m = glow("Num" + k + ("H" if hero else ""), col, 3.0 if hero else .7, clip=False)
-            o = text("N", str(round(255 * lum(i, j))), m, .75 if hero else .22, (cx, cy, 0), (math.radians(60), 0, 0), .06)
-            t0 = .05 if hero else .5 + .05 * (abs(i - RED_AT[0]) + abs(j - RED_AT[1]))
-            B.track(o, "location", lambda t, cx=cx, cy=cy, t0=t0, hero=hero: (cx, cy, CUP_H + .5 + (.7 if hero else .15) * B.out(t, t0, t0 + .4, 2)), S)
-            B.track(o, "scale", lambda t, t0=t0: (max(.001, B.out(t, t0, t0 + .35, 2)),) * 3, S)
+    # one number only, dark crimson, standing just in front of the ringed window so it projects onto it (fresh viewer: the
+    # high-floating number read as the tile two rows back; the small neighbour numbers clashed with their tiles)
+    m = B.mat("NumHero", (.30, .0, .02), .5, emit=(.6, .0, .03), emit_strength=.15)   # dark maroon: reads on the pale red tile
+    o = text("N", str(round(255 * lum(*RED_AT))), m, .62, (x, y - .55, 0), (math.radians(62), 0, 0), .08)
+    B.track(o, "location", lambda t: (x, y - .55, CUP_H + .55 + .25 * B.out(t, .05, .45, 2)), S)
+    B.track(o, "scale", lambda t: (max(.001, B.out(t, .05, .4, 2)),) * 3, S)
     F.cells[RED_AT][1].color = (1, .08, .05, 0)
     kk = lambda t: B.smooth(t, 0, S.dur)
     field_light()
@@ -727,7 +731,7 @@ def s20(S):
             a = Vector((cx, cy, CUP_H + .45)); b = Vector((x, y, CUP_H + .45))
             mid = (a + b) / 2 + Vector((0, 0, 1.2 + .25 * (a - b).length))
             pts = [a * (1 - u) ** 2 + mid * 2 * u * (1 - u) + b * u * u for u in [q / 24 for q in range(25)]]
-            beam(S, "Lend" + want, pts, WIN[want], t0 + .15 * n, .7, .07, 9)
+            beam(S, "Lend" + want, pts, WIN[want], t0 + .15 * n, .7, .15, 3.0)   # thick and solid (viewer round 2: faint stubs)
     # a soft glow over the red bucket as the colours arrive
     lift = glow("MixM", (1, 1, 1), 3, clip=False)
     puff = B.prim("uv_sphere", "Puff", lift, (x, y, CUP_H + .9), radius=.35, segments=24, ring_count=12)

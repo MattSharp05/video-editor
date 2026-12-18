@@ -1,9 +1,9 @@
 {
  "stage": "render",
  "summary": {
-  "pass": 14,
-  "warn": 5,
-  "fail": 5
+  "pass": 16,
+  "warn": 6,
+  "fail": 2
  },
  "checks": [
   {
@@ -103,10 +103,9 @@
   {
    "id": "sync.keyedEvents",
    "category": "sync",
-   "status": "fail",
-   "measured": "19 keyed events, worst -8 frames",
-   "threshold": "±3 frames of the word",
-   "note": "sound \"finger taps the shutter\" -8 frames from \"photos\"; sound \"the lens stack slides\" -8 frames from \"moves\""
+   "status": "pass",
+   "measured": "19 keyed events, worst +3 frames",
+   "threshold": "±3 frames of the word"
   },
   {
    "id": "sync.captions",
@@ -119,8 +118,8 @@
   {
    "id": "timing.sfxDensity",
    "category": "sound",
-   "status": "fail",
-   "measured": "79 one-shots, peak 15/s, 12.9 per 10 s",
+   "status": "warn",
+   "measured": "31 one-shots, peak 3/s, 5.1 per 10 s",
    "threshold": "≤ 4/s, ≤ 5 per 10 s (explainer), none in sensitive scenes"
   },
   {
@@ -155,10 +154,9 @@
   {
    "id": "render.dead",
    "category": "visual",
-   "status": "fail",
-   "measured": "0 black, 1 frozen, 0 silent run(s)",
-   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)",
-   "note": "frozen 39.43s–40.50s"
+   "status": "pass",
+   "measured": "0 black, 0 frozen, 0 silent run(s)",
+   "threshold": "no black or frozen picture ≥ 0.5 s outside qa-facts holds, no silence ≥ 1 s (below -50 dB)"
   },
   {
    "id": "frame0.alive",
@@ -171,15 +169,15 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "41 luma step(s) > 3.0 over 1839 frames, 23 away from a cut",
+   "measured": "32 luma step(s) > 3.0 over 1839 frames, 15 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
-   "note": "frame 43 (1.43s) +24.3; frame 46 (1.53s) -25.1; frame 69 (2.30s) +3.9; frame 70 (2.33s) +4.0; frame 346 (11.53s) +3.2; frame 347 (11.57s) +3.4; frame 348 (11.60s) +3.9; frame 349 (11.63s) +12.0; frame 350 (11.67s) +5.7; frame 365 (12.17s) -3.3; frame 366 (12.20s) -3.4; frame 367 (12.23s) -3.5; fram…"
+   "note": "frame 43 (1.43s) +24.2; frame 46 (1.53s) -25.1; frame 69 (2.30s) +3.9; frame 70 (2.33s) +4.0; frame 349 (11.63s) +4.4; frame 350 (11.67s) +5.3; frame 351 (11.70s) +4.2; frame 742 (24.73s) +6.9; frame 743 (24.77s) +8.4; frame 744 (24.80s) +6.4; frame 745 (24.83s) +3.3; frame 792 (26.40s) -3.2; frame…"
   },
   {
    "id": "rights.sfx",
    "category": "sound",
    "status": "pass",
-   "measured": "86 cues, none with unverified rights",
+   "measured": "39 cues, none with unverified rights",
    "threshold": "no sfx-01…sfx-28 (unverified rights) unless the render is a draft"
   }
  ]

@@ -105,8 +105,36 @@ Visual: V1 (picked) garden phone, tap, whip inside to the gray duck; V2 extreme 
 | s01 | cycles | 24 | 72 | 1.75 | 0.7 | 2.1 |
 | s02 | cycles | 24 | 60 | 0.98 | 0.1 | 1.0 |
 | s03 | cycles | 24 | 124 | 1.17 | 0.2 | 2.4 |
-| **All** | | | 258 | 1.33 | | **6** |
+| s04 | cycles | 24 | 74 | 2.39 | 0.9 | 3.0 |
+| s05 | cycles | 24 | 73 | 3.00 | 0.4 | 3.7 |
+| s06 | cycles | 24 | 98 | 3.54 | 0.4 | 5.8 |
+| s07 | cycles | 24 | 44 | 1.16 | 0.1 | 0.9 |
+| s08 | cycles | 24 | 60 | 1.17 | 0.1 | 1.2 |
+| s09 | cycles | 24 | 53 | 2.17 | 0.1 | 1.9 |
+| s10 | cycles | 24 | 82 | 2.41 | 0.2 | 3.3 |
+| s11 | cycles | 24 | 74 | 4.23 | 0.4 | 5.2 |
+| s12 | cycles | 24 | 43 | 1.19 | 0.1 | 0.9 |
+| s13 | cycles | 24 | 83 | 2.20 | 0.6 | 3.1 |
+| s14 | cycles | 24 | 114 | 2.60 | 20.2 | 5.3 |
+| s15 | cycles | 24 | 100 | 2.39 | 0.8 | 4.0 |
+| s16 | cycles | 24 | 108 | 2.19 | 2.9 | 4.0 |
+| s17 | cycles | 24 | 122 | 5.25 | 3.3 | 10.7 |
+| s18 | cycles | 24 | 25 | 5.80 | 0.3 | 2.4 |
+| s19 | cycles | 24 | 60 | 5.99 | 0.6 | 6.0 |
+| s20 | cycles | 24 | 135 | 6.04 | 0.3 | 13.6 |
+| s21 | cycles | 24 | 80 | 1.35 | 17.8 | 2.1 |
+| s22 | cycles | 24 | 37 | 2.45 | 18.9 | 1.8 |
+| s23 | cycles | 24 | 57 | 1.63 | 0.9 | 1.6 |
+| **All** | | | 1780 | 2.86 | | **86** |
 <!--/times-->
+
+The table covers the first full render (`out/frames`; s18's first 61 frames came from a run the 2-hour shell limit
+stopped, so they aren't logged). Re-renders after the checks, all at full size and 24 samples through `gpu.py`:
+s16 numbers kept in frame (108 frames, 4.0 min); s05 softer lens glow and s16 push-in (181 frames, 7.6 min); s06, s11,
+s13, s14, s18, s19, s20 after fresh viewer round 1 (650 frames, 46.0 min). Total GPU render ≈ 144 min for 2,719
+full-size frames, s/frame from 1.0 (s02) to 6.0 (s20, glass domes). The GPU lock, shared with four other films, added
+10–25 min of waiting per call, more than the rendering itself; grouping shots into ~10-minute calls
+(`film/render_groups.sh`) cut the number of waits from 23 to 5.
 
 ## Checks on v1
 

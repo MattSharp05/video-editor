@@ -488,5 +488,515 @@
   "status": "fixed",
   "checked_by": "self: spring now rides on the carrier top (z 5.90-5.97, parented to the moving stack); arms clear the magnets (5.845 > 5.6)",
   "why_left": ""
+ },
+ {
+  "id": "F50",
+  "time_s": 0.0,
+  "what": "Opening shot: the phone's screen faces us and shows the duck, which the viewer read as standing beside the phone where the camera can't see it.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "not a flaw as built: the duck stands 330 mm behind the phone on its camera axis; our camera views from the side and front, so parallax puts it beside the phone in frame. Moving our camera behind the phone would hide the screen the hook needs."
+ },
+ {
+  "id": "F51",
+  "time_s": 1.0,
+  "what": "Two ducks on screen and the finger seems to hover without pressing (from frames 0.5 s apart).",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "The finger was aimed 6 mm left after the strip check; a scene probe measured the pad -0.18 mm into the glass over the button at frames 41-45 (touching). Two ducks is the point of the shot (the real one and the phone's view)."
+ },
+ {
+  "id": "F52",
+  "time_s": 8.5,
+  "what": "Grass slab edge visible against the sky; duck cropped behind flowers in s04.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The edge is a far thin line at the horizon; fixing needs a larger lawn and a full s04 re-render for a background detail. The duck's head and the beams leaving it are in frame."
+ },
+ {
+  "id": "F53",
+  "time_s": 15.2,
+  "what": "s06: rays meet above the chip and seem to keep going through it (copies refracted through the bottom lens and IR filter).",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "s06 re-rendered with the bottom lens and IR filter at IOR 1.06 in this shot only; test frame shows both bundles ending on the chip's picture."
+ },
+ {
+  "id": "F54",
+  "time_s": 12.0,
+  "what": "Bottom lens looks like a melted glass blob.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "Same IOR change in s06; in s05 it is the real 7th element's shape (a strong meniscus), kept."
+ },
+ {
+  "id": "F55",
+  "time_s": 22.5,
+  "what": "Power line is a stiff straight rod through the bracket.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "It is a glowing wire on the flex's path, visible for 1 s; a curved routed wire needs a new model and s10 re-render for a small gain."
+ },
+ {
+  "id": "F56",
+  "time_s": 22.0,
+  "what": "Coil shape differs between the exploded view and the close-up; COIL tag sits on the housing.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Both are the same revolved copper band; the close-up sees it edge-on in the half cutaway. The tag sits beside the band at its height."
+ },
+ {
+  "id": "F57",
+  "time_s": 30.0,
+  "what": "Buckets already hold orange 'electricity' before light knocks it loose.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "The fill disc at zero height still drew a gold disc; it is now hidden until the fill rises (s13 and s14 re-rendered); test frame shows empty cups."
+ },
+ {
+  "id": "F58",
+  "time_s": 32.0,
+  "what": "Light drawn as cream capsules, not light.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "Photons are now thin yellow glowing streaks (s14 re-rendered)."
+ },
+ {
+  "id": "F59",
+  "time_s": 12.5,
+  "what": "'this little duck' over a lens interior with no duck in it.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The duck is on screen in the shot before (s04, ending 11.0 s) and the yellow/green rays carry its colours into s05; adding an inset would crowd the lens count."
+ },
+ {
+  "id": "F60",
+  "time_s": 24.5,
+  "what": "'the lens stack moves': the move is hard to see and the arrow is cut off.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "The arrow is gold and inside the frame (s11 re-rendered); the stack moves 0.3 mm, the real travel, which stays small on purpose."
+ },
+ {
+  "id": "F61",
+  "time_s": 23.0,
+  "what": "'pushes on magnets' shown only by faint ticks on the magnet.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Would need a force-arrow rig in s10; the coil glow, the hum and the stack move in the next shot carry the idea."
+ },
+ {
+  "id": "F62",
+  "time_s": 39.5,
+  "what": "Numbers float between cups; front cups have no numbers; 'more light, bigger number' not shown.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Numbers belong to each cup's fill (the numbers are the photo's real brightness); a 3-cup demo would be a new shot past the 62 s limit."
+ },
+ {
+  "id": "F63",
+  "time_s": 50.0,
+  "what": "s19: the big 133 floats over a different tile, a green 134 sits on the ringed tile, number colours clash.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "s19 now shows one dark-maroon number standing just in front of the ringed window so it projects onto it; neighbour numbers removed (re-rendered)."
+ },
+ {
+  "id": "F64",
+  "time_s": 52.0,
+  "what": "Borrowing arcs pastel, green and blue look alike.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "Arc emission 9 -> 2.4 and thicker (s20 re-rendered); test frame shows saturated blue."
+ },
+ {
+  "id": "F65",
+  "time_s": 47.0,
+  "what": "Red/green/blue beams washed out.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: test5 stills (half size) / scene probe",
+  "fix": "Beam emission 12 -> 2.6 (s18 re-rendered); test frame shows saturated red, green and blue."
+ },
+ {
+  "id": "F66",
+  "time_s": 56.0,
+  "what": "Gray pixel duck coarse and upright while the chip image was upside down.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The phone shows pictures upright; the mosaic is the phone's reading of the chip. Finer pixels would hide the buckets idea."
+ },
+ {
+  "id": "F67",
+  "time_s": 5.0,
+  "what": "Cover not labelled and floats out of the top of frame.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The cover is named in the voice as the exploded view opens; a fourth tag at the top would collide with the frame edge."
+ },
+ {
+  "id": "F68",
+  "time_s": 11.5,
+  "what": "Lens tags 1-7 small and at the left edge.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "They sit beside each element at its height; larger tags would overlap each other (the elements are 0.3-1 mm apart)."
+ },
+ {
+  "id": "F69",
+  "time_s": 7.0,
+  "what": "Tags at the right edge, MOTOR small, caption on the chip.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The tags are inside the frame (checked at full size); s03 re-framing needs a 124-frame re-render."
+ },
+ {
+  "id": "F70",
+  "time_s": 23.0,
+  "what": "Cutaway cropped at the left in the coil close-up.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The close-up is on the coil and magnet by design; the whole stack is shown in s09 and s11."
+ },
+ {
+  "id": "F71",
+  "time_s": 42.5,
+  "what": "Windows hover in a messy pile and pass through each other while falling.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "They fall in three colour waves on their own columns; only the far ones overlap in projection."
+ },
+ {
+  "id": "F72",
+  "time_s": 44.0,
+  "what": "Buckets vanish under the windows.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The windows are the buckets' lids; s21 lifts them to show the buckets again."
+ },
+ {
+  "id": "F73",
+  "time_s": 57.0,
+  "what": "Mosaic plate tilted and cut at the sides; empty blue below.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Top-down camera matched to s16's end for continuity."
+ },
+ {
+  "id": "F74",
+  "time_s": 37.5,
+  "what": "Caption 'is' alone.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Same as F41."
+ },
+ {
+  "id": "F75",
+  "time_s": 41.0,
+  "what": "The fade from orange to gray is subtle.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The numbers turning into gray tiles carries the change."
+ },
+ {
+  "id": "F76",
+  "time_s": 60.0,
+  "what": "Ending returns to the opening shot.",
+  "found_by": "fresh viewer round 1 (final MP4 v1 frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "s23 shows the finished colour photo on the phone's screen, which pays off the hook."
+ },
+ {
+  "id": "F77",
+  "time_s": 13.5,
+  "what": "Light reaching the chip is already a gray picture; later the arriving light is red, green and blue, so the lenses seem to turn light gray.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Round 0's sound-off viewer flagged the opposite (F37: a colour chip picture contradicts 'can't see color'), and the hook is built on the gray picture. The chip's picture shows what the chip records; the coloured rays carry the light's colour into it. Showing both would need a new layered effect across s02, s06-s08 and s12 (about 300 frames)."
+ },
+ {
+  "id": "F78",
+  "time_s": 22.0,
+  "what": "Coil close-up: nothing moves; the COIL tag sits on the housing.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "must",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F61/F70: the coil glows and hums, the next shot (s11) shows the stack moving with an arrow. Moving the stack in s10 too would double the beat; re-rigging the tags means a new 82-frame render for a part of the film both viewers did follow."
+ },
+ {
+  "id": "F79",
+  "time_s": 24.5,
+  "what": "s11: a second, upward arrow under the down arrow, and a dark wedge at the left edge.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: full-size frames of the re-render",
+  "fix": "The up 'arrow' was the gold arrow seen through the glass below; the arrow is now hidden from glossy and transmission rays (s11 re-rendered). The dark wedge is the bottom lens's rim seen edge-on; kept."
+ },
+ {
+  "id": "F80",
+  "time_s": 23.0,
+  "what": "Power line runs through the captions.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "It is the flex wire glowing for about a second; the caption sits on top of it, so the caption stays readable."
+ },
+ {
+  "id": "F81",
+  "time_s": 24.0,
+  "what": "A glassy sliver to the right of the COIL tag.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The leaf spring's arm in the half cutaway; a real part."
+ },
+ {
+  "id": "F82",
+  "time_s": 6.0,
+  "what": "LENSES tag sits level with the copper coil band; no leader lines.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The tag sits at the lens barrel's height (the coil wraps the barrel). Leader lines need s03 re-rendered (124 frames)."
+ },
+ {
+  "id": "F83",
+  "time_s": 4.5,
+  "what": "The cover is a faint glass ring with no tag.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F67."
+ },
+ {
+  "id": "F84",
+  "time_s": 7.5,
+  "what": "Caption 'and a chip' covers the chip; the CHIP tag comes late.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The tag pops on the word 'chip'; the caption sits at the house position. Re-framing s03 means a 124-frame re-render."
+ },
+ {
+  "id": "F85",
+  "time_s": 2.5,
+  "what": "The whip lands on an unidentified chip that is already upside down.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F29/F33 (script order); the title card names it: THE CHIP SEES GRAY."
+ },
+ {
+  "id": "F86",
+  "time_s": 0.0,
+  "what": "The opening duck stands beside the phone, not in the camera's line of sight.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F50: the duck is 330 mm behind the phone on its camera axis; parallax puts it beside the phone in our view."
+ },
+ {
+  "id": "F87",
+  "time_s": 9.0,
+  "what": "Lawn edge and flower outlines visible; duck cropped.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F52."
+ },
+ {
+  "id": "F88",
+  "time_s": 12.5,
+  "what": "'this little duck' over the lens interior.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F59."
+ },
+ {
+  "id": "F89",
+  "time_s": 11.0,
+  "what": "Lens tags 1-7 small, at the left edge.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F68."
+ },
+ {
+  "id": "F90",
+  "time_s": 14.5,
+  "what": "The chip's duck looks 3D and the grass looks like quills.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "It is a flat photo of a 3D render on the chip; the grass is the photo's own blades."
+ },
+ {
+  "id": "F91",
+  "time_s": 38.5,
+  "what": "Numbers cut by cup rims and don't track the fills; 'more light, bigger number' not shown.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F62."
+ },
+ {
+  "id": "F92",
+  "time_s": 31.5,
+  "what": "Orange fills appear in cups no streak hits.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Every fill rises with the photo's brightness; only 33 of ~300 cups get a visible streak, to keep the shot readable."
+ },
+ {
+  "id": "F93",
+  "time_s": 37.5,
+  "what": "Caption 'is' alone.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F41."
+ },
+ {
+  "id": "F94",
+  "time_s": 41.5,
+  "what": "Swirl/whip motion blur at 29.5 and 41.5.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The rise to the top view; brief by design."
+ },
+ {
+  "id": "F95",
+  "time_s": 42.0,
+  "what": "Windows pile up at the horizon, rows half covered at 45 s.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F71."
+ },
+ {
+  "id": "F96",
+  "time_s": 47.0,
+  "what": "Green and blue bounce off in a tick shape; real filters absorb.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Filters absorb and reflect some light; the bounce shows that the light is turned away, which a child can see."
+ },
+ {
+  "id": "F97",
+  "time_s": 51.0,
+  "what": "Guess arcs faint, the green one a stub; the ringed bucket shows no result.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: full-size frames of the re-render",
+  "fix": "Arcs thicker (.15) and brighter (s20 re-rendered); the hero window already turns its true colour at 1.9 s after 'guesses' (end of s20)."
+ },
+ {
+  "id": "F98",
+  "time_s": 56.0,
+  "what": "The gray pixel duck is too low in contrast to find.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Raising contrast changes the shared brightness numbers shown in s16 and s19; the gray duck stays readable as a duck shape at full size, and the colour version follows 2 s later."
+ },
+ {
+  "id": "F99",
+  "time_s": 59.0,
+  "what": "The chip duck was upside down; the final mosaic is upright.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "As F66."
+ },
+ {
+  "id": "F100",
+  "time_s": 0.0,
+  "what": "Captions at y 1440-1530 overlap the Reels caption area; wide lines reach x 990.",
+  "found_by": "fresh viewer round 2 (final MP4 after round-1 fixes)",
+  "severity": "should",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The house caption position used by every film in the run (assemble.py, 78%); changing it here alone would break the series' look. Logged for the run's reflection."
  }
 ]
