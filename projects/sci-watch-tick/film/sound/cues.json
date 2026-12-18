@@ -1,0 +1,1710 @@
+{
+ "cues": [
+  {
+   "t": 0.107,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 0.308,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 0.507,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 0.708,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 0.907,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 1.108,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 1.307,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 1.508,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 1.707,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 1.908,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 2.107,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 2.308,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 2.507,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 2.708,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 2.907,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "s01 catch"
+  },
+  {
+   "t": 3.083,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 3.083,
+   "src": "synth-air-41",
+   "gain": -16,
+   "note": "dial and plate lift away",
+   "bed": true
+  },
+  {
+   "t": 3.283,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 3.483,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 3.683,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 3.883,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 4.083,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 4.283,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 4.483,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 4.683,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 4.883,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 5.083,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 5.283,
+   "src": "synth-tick-3400",
+   "gain": -13,
+   "note": "s02 catch"
+  },
+  {
+   "t": 5.417,
+   "src": "synth-air-42",
+   "gain": -19,
+   "note": "case back lifts",
+   "bed": true
+  },
+  {
+   "t": 5.567,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 5.766,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 5.967,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 6.166,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 6.367,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 6.566,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 6.767,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 6.966,
+   "src": "synth-tick-3400",
+   "gain": -18,
+   "note": "s03 catch"
+  },
+  {
+   "t": 7.261,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 7.367,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.456,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.46,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 7.519,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.572,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.619,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.661,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 7.661,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.701,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.739,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.775,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.809,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.842,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.86,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 7.875,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.906,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.937,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.968,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 7.998,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.027,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.057,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.061,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 8.086,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.115,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.144,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.173,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.202,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.231,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.26,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 8.26,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.29,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.32,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.35,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.381,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.412,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.444,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.461,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 8.477,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.511,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.546,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.583,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.622,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.66,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 8.663,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.708,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.758,
+   "src": "synth-click-2",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.816,
+   "src": "synth-click-0",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 8.861,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 8.891,
+   "src": "synth-click-1",
+   "gain": -21,
+   "note": "ratchet click"
+  },
+  {
+   "t": 9.06,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 9.261,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 9.46,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 9.61,
+   "src": "synth-strain",
+   "gain": -24,
+   "note": "the spring strains",
+   "bed": true
+  },
+  {
+   "t": 9.661,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 9.86,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 10.061,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 10.26,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 10.461,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s04 catch"
+  },
+  {
+   "t": 10.743,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 10.943,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 11.045,
+   "src": "synth-note-0",
+   "gain": -15,
+   "note": "push reaches the next gear",
+   "word": "spring",
+   "after": 10.975
+  },
+  {
+   "t": 11.143,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 11.343,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 11.365,
+   "src": "synth-note-1",
+   "gain": -15,
+   "note": "push reaches the next gear",
+   "word": "turns"
+  },
+  {
+   "t": 11.543,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 11.743,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 11.905,
+   "src": "synth-note-2",
+   "gain": -15,
+   "note": "push reaches the next gear",
+   "word": "gear"
+  },
+  {
+   "t": 11.943,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 12.143,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 12.265,
+   "src": "synth-note-3",
+   "gain": -15,
+   "note": "push reaches the next gear",
+   "word": "after"
+  },
+  {
+   "t": 12.343,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 12.543,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 12.665,
+   "src": "synth-note-4",
+   "gain": -15,
+   "note": "push reaches the next gear",
+   "word": "gear",
+   "after": 12.595
+  },
+  {
+   "t": 12.743,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 12.943,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 13.143,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 13.343,
+   "src": "synth-tick-3400",
+   "gain": -20,
+   "note": "s05 catch"
+  },
+  {
+   "t": 13.367,
+   "src": "synth-whirr",
+   "gain": -15,
+   "note": "gears race",
+   "bed": true
+  },
+  {
+   "t": 17.435,
+   "src": "synth-catch",
+   "gain": -9,
+   "note": "the jewel catches a tooth: all stop",
+   "word": "catches"
+  },
+  {
+   "t": 21.835,
+   "src": "synth-bump",
+   "gain": -15,
+   "note": "pin meets fork",
+   "word": "bumps"
+  },
+  {
+   "t": 23.115,
+   "src": "synth-air-43",
+   "gain": -20,
+   "note": "jewel slides off the tooth",
+   "bed": true
+  },
+  {
+   "t": 25.25,
+   "src": "synth-kick",
+   "gain": -13,
+   "note": "tooth kicks the fork",
+   "word": "kicks"
+  },
+  {
+   "t": 27.29,
+   "src": "synth-air-44",
+   "gain": -22,
+   "note": "push runs into the wheel",
+   "bed": true
+  },
+  {
+   "t": 29.74,
+   "src": "synth-catch2",
+   "gain": -9,
+   "note": "other jewel catches, slowed",
+   "word": "catches",
+   "after": 29.69
+  },
+  {
+   "t": 32.66,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "tick, true speed"
+  },
+  {
+   "t": 32.86,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "tick, true speed"
+  },
+  {
+   "t": 33.06,
+   "src": "synth-tick-3400",
+   "gain": -9,
+   "note": "tick, true speed"
+  },
+  {
+   "t": 33.54,
+   "src": "synth-slowtick-s11",
+   "gain": -17,
+   "note": "s11 catch, slowed"
+  },
+  {
+   "t": 34.545,
+   "src": "synth-slowtick-s11",
+   "gain": -17,
+   "note": "s11 catch, slowed"
+  },
+  {
+   "t": 35.54,
+   "src": "synth-slowtick-s11",
+   "gain": -17,
+   "note": "s11 catch, slowed"
+  },
+  {
+   "t": 36.545,
+   "src": "synth-slowtick-s11",
+   "gain": -17,
+   "note": "s11 catch, slowed"
+  },
+  {
+   "t": 36.718,
+   "src": "synth-slowtick-s12",
+   "gain": -22,
+   "note": "s12 catch, slowed"
+  },
+  {
+   "t": 37.54,
+   "src": "synth-note-0",
+   "gain": -18,
+   "note": "push runs along"
+  },
+  {
+   "t": 37.723,
+   "src": "synth-slowtick-s12",
+   "gain": -22,
+   "note": "s12 catch, slowed"
+  },
+  {
+   "t": 37.76,
+   "src": "synth-note-1",
+   "gain": -18,
+   "note": "push runs along"
+  },
+  {
+   "t": 37.98,
+   "src": "synth-note-2",
+   "gain": -18,
+   "note": "push runs along"
+  },
+  {
+   "t": 38.2,
+   "src": "synth-note-3",
+   "gain": -18,
+   "note": "push runs along"
+  },
+  {
+   "t": 38.42,
+   "src": "synth-note-4",
+   "gain": -18,
+   "note": "push runs along"
+  },
+  {
+   "t": 38.718,
+   "src": "synth-slowtick-s12",
+   "gain": -22,
+   "note": "s12 catch, slowed"
+  },
+  {
+   "t": 39.676,
+   "src": "synth-beat",
+   "gain": -15,
+   "note": "steady beat"
+  },
+  {
+   "t": 39.723,
+   "src": "synth-slowtick-s12",
+   "gain": -22,
+   "note": "s12 catch, slowed"
+  },
+  {
+   "t": 40.282,
+   "src": "synth-beat",
+   "gain": -15,
+   "note": "steady beat"
+  },
+  {
+   "t": 40.882,
+   "src": "synth-beat",
+   "gain": -15,
+   "note": "steady beat"
+  },
+  {
+   "t": 41.491,
+   "src": "synth-beat",
+   "gain": -15,
+   "note": "steady beat"
+  },
+  {
+   "t": 42.03,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.088,
+   "src": "synth-beat",
+   "gain": -15,
+   "note": "steady beat"
+  },
+  {
+   "t": 42.28,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.5,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.67,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.8,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.87,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.91,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 42.99,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.06,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.11,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.15,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.2,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.23,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.27,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.3,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.34,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.37,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.4,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.43,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.46,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.49,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.52,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.55,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.58,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.61,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.64,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.67,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.7,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.73,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.76,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.79,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.82,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.85,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.88,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.91,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.94,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 43.97,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.0,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.03,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.06,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.09,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.12,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.15,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.18,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.21,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.24,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.27,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.3,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.33,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.36,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.39,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.42,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.45,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.48,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.51,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.54,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.57,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.6,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.63,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.66,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.69,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.72,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.75,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.78,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.81,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.84,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.87,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.9,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.93,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.96,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 44.99,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.02,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.05,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.08,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.11,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.15,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.18,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.21,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.25,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.29,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.33,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.38,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.44,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.5,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 45.61,
+   "src": "synth-tick-3600",
+   "gain": -17,
+   "note": "hand steps"
+  },
+  {
+   "t": 46.367,
+   "src": "synth-day",
+   "gain": -23,
+   "note": "a day spins by",
+   "bed": true
+  },
+  {
+   "t": 49.717,
+   "src": "synth-land",
+   "gain": -17,
+   "note": "hands land, five seconds apart"
+  },
+  {
+   "t": 50.947,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 51.147,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 51.347,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 51.547,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 51.747,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 51.947,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 52.147,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 52.347,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 52.547,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 52.747,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 52.947,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 53.147,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 53.347,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 53.547,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 53.747,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 53.947,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 54.147,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 54.347,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 54.547,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 54.747,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 54.947,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 55.147,
+   "src": "synth-tick-3400",
+   "gain": -19,
+   "note": "s16 catch"
+  },
+  {
+   "t": 55.236,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 55.437,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 55.636,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 55.837,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 56.036,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 56.237,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 56.436,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 56.637,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 56.836,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 57.037,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 57.236,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 57.437,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 57.636,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 57.837,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 58.036,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 58.237,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 58.436,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 58.637,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 58.836,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 59.037,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 59.236,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 59.437,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 59.636,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 59.837,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 60.036,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 60.237,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 60.436,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 60.637,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  },
+  {
+   "t": 60.836,
+   "src": "synth-tick-3400",
+   "gain": -14,
+   "note": "s17 catch"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

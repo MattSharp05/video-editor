@@ -165,8 +165,8 @@ def strap(parent, length=60):
     """Orange-tan strap running off both ends, dipping away from the viewer (towards +z, the wrist)."""
     m = B.CACHE.get("M:strap")
     if not m:
-        m = B.CACHE["M:strap"] = B.mat("Strap", (.96, .84, .64), .55, bump=(5, .35), noise=(1.4, (.86, .70, .50), .6))   # cream: orange is the push's colour
-    th = B.mat("Thread", (.55, .36, .20), .7)
+        m = B.CACHE["M:strap"] = B.mat("Strap", (.70, .05, .24), .5, bump=(5, .35), noise=(1.4, (.55, .03, .18), .6))   # berry: orange is the push's colour, and cream was pale on peach
+    th = B.mat("Thread", (1, .90, .80), .7)
     for sy in (-1, 1):
         n, w = 44, 8.0
         loops = []

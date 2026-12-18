@@ -1,2 +1,41 @@
-{"replace": [["three hundred", "300"]],
- "cards": [{"shot": "s14", "in": 1.0, "out": "end", "count": [0, 300, " TICKS"], "countS": 2.9, "y": 330, "size": 120}]}
+{
+ "replace": [
+  [
+   "three hundred",
+   "300"
+  ]
+ ],
+ "cards": [
+  {
+   "shot": "s14",
+   "in": 1.0,
+   "out": "end",
+   "count": [
+    5,
+    300,
+    " TICKS"
+   ],
+   "countS": 2.9,
+   "y": 330,
+   "size": 120
+  },
+  {
+   "shot": "s15",
+   "in": 3.7,
+   "out": "end",
+   "text": "+5 SECONDS",
+   "y": 330,
+   "size": 110,
+   "gold": true
+  },
+  {
+   "shot": "s10",
+   "in": 3.73,
+   "out": 4.33,
+   "text": "TICK!",
+   "y": 330,
+   "size": 130,
+   "gold": true
+  }
+ ]
+}

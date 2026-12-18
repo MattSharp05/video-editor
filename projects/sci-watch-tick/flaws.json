@@ -1,6 +1,212 @@
 [
- {"id": "W01", "time_s": 20.3, "what": "s08 first camera low under the wheel: a big blue roller and a red jewel fill the frame; the pin meeting the fork does not read", "found_by": "me, test stills", "severity": "must", "status": "fixed", "checked_by": "me, test stills (wide view of wheel, fork and violet gear)", "why_left": ""},
- {"id": "W02", "time_s": 0.0, "what": "Orange seconds hand reads pale salmon under the bright dial light, not the spring's orange", "found_by": "me, test stills", "severity": "should", "status": "fixed", "checked_by": "me, test stills (own matte orange material)", "why_left": ""},
- {"id": "W03", "time_s": 20.3, "what": "Escapement code flipped the fork's banking side whenever the wheel's swing passed 180 degrees (angle wrapped)", "found_by": "me, simulation printout", "severity": "must", "status": "fixed", "checked_by": "simulation: 12 degrees a beat, 5 beats a second, overlap at most 0.0002 mm", "why_left": ""},
- {"id": "W04", "time_s": 20.3, "what": "Finger bridges cover the pallets and the fork in the slow-motion macros", "found_by": "me, test stills", "severity": "should", "status": "fixed", "checked_by": "me, test stills (bridges off in s08-s10)", "why_left": ""}
+ {
+  "id": "W01",
+  "time_s": 20.3,
+  "what": "s08 first camera low under the wheel: a big blue roller and a red jewel fill the frame; the pin meeting the fork does not read",
+  "found_by": "me, test stills",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "me, test stills (wide view of wheel, fork and violet gear)",
+  "why_left": ""
+ },
+ {
+  "id": "W02",
+  "time_s": 0.0,
+  "what": "Orange seconds hand reads pale salmon under the bright dial light, not the spring's orange",
+  "found_by": "me, test stills",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "me, test stills (own matte orange material)",
+  "why_left": ""
+ },
+ {
+  "id": "W03",
+  "time_s": 20.3,
+  "what": "Escapement code flipped the fork's banking side whenever the wheel's swing passed 180 degrees (angle wrapped)",
+  "found_by": "me, simulation printout",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "simulation: 12 degrees a beat, 5 beats a second, overlap at most 0.0002 mm",
+  "why_left": ""
+ },
+ {
+  "id": "W04",
+  "time_s": 20.3,
+  "what": "Finger bridges cover the pallets and the fork in the slow-motion macros",
+  "found_by": "me, test stills",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "me, test stills (bridges off in s08-s10)",
+  "why_left": ""
+ },
+ {
+  "id": "W05",
+  "time_s": 17.5,
+  "what": "Violet last gear turns pink (and fork peach, wheel rim salmon) wherever the push glow lingers; flips pink to violet between frames at 30.5-31.0",
+  "found_by": "sound-off viewer, draft + art judge, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W06",
+  "time_s": 43.0,
+  "what": "Tick counter runs ahead of the hand (162 ticks with the hand at 3 o'clock) and starts at 83",
+  "found_by": "sound-off viewer, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W07",
+  "time_s": 45.8,
+  "what": "Caption 'minute' shows for about 0.27 s: the voice ran straight on into the next line",
+  "found_by": "sound-off viewer, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W08",
+  "time_s": 3.5,
+  "what": "Dial rising past the camera fills a frame with featureless teal blur",
+  "found_by": "sound-off viewer, draft + art judge, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W09",
+  "time_s": 5.4,
+  "what": "Case back reads as a bowl or cake tin; the case melts into the peach room",
+  "found_by": "art judge, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W10",
+  "time_s": 13.5,
+  "what": "Runaway gears look see-through and ghosted, like a render fault",
+  "found_by": "sound-off viewer, draft + art judge, draft",
+  "severity": "must",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W11",
+  "time_s": 16.0,
+  "what": "A bridge arm covers the fork dropping in; the fork only shows at 17.0",
+  "found_by": "sound-off viewer, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W12",
+  "time_s": 32.3,
+  "what": "'and you hear a tick' has nothing for a viewer with the sound off",
+  "found_by": "sound-off viewer, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W13",
+  "time_s": 46.5,
+  "what": "'gain or lose several seconds' shown only as spinning hands; the ghost hand looks like a mistake",
+  "found_by": "sound-off viewer, draft + art judge, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W14",
+  "time_s": 51.0,
+  "what": "'the spring pushes, the wheel sets the beat': wide shot, nothing highlighted",
+  "found_by": "sound-off viewer, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W15",
+  "time_s": 36.5,
+  "what": "Hairspring fills the frame as thick stacked bands, not hair-thin",
+  "found_by": "sound-off viewer, draft + art judge, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W16",
+  "time_s": 59.0,
+  "what": "Ending pale: cream strap on peach, crown cut off at the right edge",
+  "found_by": "art judge, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W17",
+  "time_s": 6.0,
+  "what": "'There is no battery': nothing shows a missing battery",
+  "found_by": "sound-off viewer, draft",
+  "severity": "should",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W18",
+  "time_s": 7.0,
+  "what": "Crown looks like a mallet; the barrel like a layered cake",
+  "found_by": "art judge, draft",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W19",
+  "time_s": 14.0,
+  "what": "Wide train view too small to read on a phone",
+  "found_by": "art judge, draft",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W20",
+  "time_s": 0.0,
+  "what": "At two frames a second the hand doesn't visibly step (it steps 1.2 degrees, five times a second)",
+  "found_by": "sound-off viewer, draft",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ },
+ {
+  "id": "W21",
+  "time_s": 20.3,
+  "what": "Blue wheel rim cut off at the top edge in s08",
+  "found_by": "art judge, draft",
+  "severity": "minor",
+  "status": "open",
+  "checked_by": "",
+  "why_left": ""
+ }
 ]

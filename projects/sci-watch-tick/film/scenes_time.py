@@ -26,4 +26,9 @@ def pchip(xs, ys):
 
 
 # s14: one minute shown in four seconds (seconds of watch time at each second of the shot)
-tau14 = pchip([0, 1.0, 3.9, 4.27, 6], [0, 1.0, 60.0, 60.0, 60.0])
+def tau14(t):
+    """Real time for 1 s, then the same ease-out the count card uses (assemble.py: 1-(1-u)^2 over 2.9 s) up to 60 s."""
+    if t <= 1.0:
+        return max(0.0, t)
+    u = min(1.0, (t - 1.0) / 2.9)
+    return 1.0 + 59.0 * (1 - (1 - u) ** 2)

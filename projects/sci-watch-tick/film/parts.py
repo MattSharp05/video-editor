@@ -112,7 +112,7 @@ class State:
     push = {}              # wheel name -> (centre point, front value group): the orange push running over that wheel
 
 
-def ripple(m, who, k=4.5, width=2.6, base=.10):
+def ripple(m, who, k=9.0, width=2.6, base=0.0):
     """The push as light: an orange band spreading from a wheel's middle to its teeth, leaving a faint glow behind."""
     if who not in State.push:
         return m

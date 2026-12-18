@@ -13,6 +13,6 @@ Every line is directed: how to say it, what to lean on, how fast, and the pause 
 | 7 | The fork catches the gear again, and you hear a tick. | explain | catches, tick | Snap on "catches", then crisp and clean on "tick". | 160 | 0.17 |  |
 | 8 | Each swing lets the gears move one small step. | explain | one small step | Slower and lower, almost tiptoeing on "one small step". | 160 | 0.17 |  |
 | 9 | A hair-thin spring pulls the wheel back, so the swings keep a steady beat. | explain | hair-thin, steady beat | Soft and careful on "hair-thin", then even and steady, like the swing itself. | 160 | 0.17 |  |
-| 10 | Three hundred ticks move the orange hand around in one minute. | explain | three hundred ticks, one minute | Count it out with pride, and settle on "one minute". | 160 | 0.17 |  |
+| 10 | Three hundred ticks move the orange hand around in one minute. | explain | three hundred ticks, one minute | Count it out with pride, and settle on "one minute". | 160 | 0.5 |  |
 | 11 | Even a good watch can gain or lose several seconds a day. | explain | gain or lose | Honest and easy, a small shrug. | 160 | 0.17 |  |
 | 12 | So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping. | payoff | sets the beat, keep stopping | A beat before it. Slow and sure, and drop on "keep stopping" like the end of a story. | 140 | 0.22 |  |

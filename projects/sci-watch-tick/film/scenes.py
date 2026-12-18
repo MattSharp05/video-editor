@@ -197,10 +197,10 @@ def s02(S):
     pg = B.empty("PlateGroup"); pg.parent = w.root
     make_plate(pg)
     up = lambda t, a: 46 * B.smooth(t, a, a + 1.05) ** 1.6
-    B.track(D, "location", lambda t: -up(t, .12), S, index=2)            # W is turned over: -z here is up in the world
-    B.track(D, "location", lambda t: .4 * up(t, .12), S, index=1)
-    B.track(pg, "location", lambda t: -up(t, .42), S, index=2)
-    B.track(pg, "location", lambda t: .3 * up(t, .42), S, index=1)
+    B.track(D, "location", lambda t: -.5 * up(t, .12), S, index=2)       # W is turned over: -z here is up in the world
+    B.track(D, "location", lambda t: 1.5 * up(t, .12), S, index=1)       # mostly up the frame, so it slides out rather than over the lens
+    B.track(pg, "location", lambda t: -.5 * up(t, .14), S, index=2)
+    B.track(pg, "location", lambda t: 1.4 * up(t, .14), S, index=1)
     light((0, -4, 1), 30, .95)
     a = Vector((0, -7.0, 1.8))
     b = Vector((-E.x, E.y, -2.2))                                      # the last gear, seen from the dial side
@@ -215,12 +215,14 @@ def s03(S):
     sky(); room()
     e = real(0, S.dur + .5, phase=1.7)
     Watch(S, e.gear, e.beta, e.phi)
-    case(B.empty("Case"))
+    cs = B.empty("Case")
+    case(cs)
+    strap(cs)                                                          # lying face down: the strap curls up towards us
     q = lambda t: B.smooth(t, .1, 1.1)
     caseback(S, lambda t: (30 * q(t) ** 1.5, 16 * q(t) ** 2, -14 * q(t)))
     light((0, 0, 3), 36)
     c = Vector((.5, 0, 3))
-    cam(S, lambda t: (orbit(c, 92 - 10 * B.smooth(t, 0, S.dur), 4 + 6 * B.smooth(t, 0, S.dur), 58), c), 70)
+    cam(S, lambda t: (orbit(c, 128 - 40 * B.smooth(t, 0, S.dur), 4 + 6 * B.smooth(t, 0, S.dur), 52), c), 70)
 
 
 @shot("s04", 28)
@@ -277,7 +279,7 @@ def s06(S):
     k = lambda t: .86 - .74 * B.smooth(t, .05, S.dur - .15) ** 1.3
     drum = lambda t: 360 * turns * (.86 - k(t))                          # clockwise degrees the drum has turned
     w = Watch(S, None, None, None, wind=.86, windfn=k, bal=False, fk=False, cock=False)
-    capped(w.w, lambda t: drum(t) * 4800, S)
+    capped(w.w, lambda t: drum(t) * 4800, S, cap=14.0)
     light((0, 0, 2), 34)
     c = Vector((0, 0, 2))
     cam(S, lambda t: (orbit(c, 70 - 8 * B.smooth(t, 0, S.dur), 30 - 10 * B.smooth(t, 0, S.dur), 46), c), 66, 5)
@@ -296,8 +298,8 @@ def s07(S):
     thl = lock_th(ph)
     spd = 900.0                                                       # last-gear degrees a second before the catch
     th = lambda t: thl - spd * (tc - t) if t < tc else thl
-    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False)
-    capped({k: v for k, v in w.w.items() if k != "esc"}, lambda t: th(t) * 60, S)   # the train above races faster than its ratio: blur
+    w = Watch(S, th, None, lambda t: ph, wind=.8, bal=False, cock=False, bridges=False)
+    capped({k: v for k, v in w.w.items() if k != "esc"}, lambda t: th(t) * 60, S, cap=14.0)   # the train above races faster than its ratio: blur
     z0 = w.fork.location.z
     B.track(w.fork, "location", lambda t: z0 + 7.0 * (1 - B.smooth(t, tc - 1.0, tc)) ** 2, S, index=2)
     light((0, 0, 2), 30)
@@ -378,7 +380,7 @@ def s12(S):
     Watch(S, lambda t: e.gear(t / slow), lambda t: e.beta(t / slow), lambda t: e.phi(t / slow), cock=False)
     light((*BAL, 5), 16)
     c = Vector((*BAL, HAIR_Z))
-    cam(S, lambda t: (orbit(c, 13 - 2.5 * B.smooth(t, 0, S.dur), 30 + 25 * B.smooth(t, 0, S.dur), 58), c), 60, 3.0)
+    cam(S, lambda t: (orbit(c, 21 - 4 * B.smooth(t, 0, S.dur), 30 + 25 * B.smooth(t, 0, S.dur), 58), c), 60, 3.5)
 
 
 @shot("s13", 28)
@@ -458,9 +460,9 @@ def s17(S):
     e = real(0, S.dur + .5, phase=.6)
     front_watch(S, sec=lambda t: e.gear(t) / 10 + 300.0, minute=lambda t: 54.0, hour=lambda t: 304.5)
     light((0, -2, 2), 40, .9)
-    a = Vector((0, -7.0, 1.8)); b = Vector((0, 1.0, 1.5))
+    a = Vector((0, -7.0, 1.8)); b = Vector((1.5, 1.0, 1.5))
     m = lambda t: B.smooth(t, .2, S.dur - 1.3)
-    cam(S, lambda t: (orbit(a.lerp(b, m(t)), 20 + 92 * m(t), 2 + 4 * m(t), 32 + 26 * m(t)), a.lerp(b, m(t))), 60, 4.0,
+    cam(S, lambda t: (orbit(a.lerp(b, m(t)), 20 + 100 * m(t), 2 + 4 * m(t), 32 + 26 * m(t)), a.lerp(b, m(t))), 60, 4.0,
         focus=lambda t: a.lerp(b, m(t)))
 
 

@@ -184,7 +184,7 @@
    "direction": "Count it out with pride, and settle on \"one minute\".",
    "speed": 0.85,
    "pauseBeforeS": 0.0,
-   "pauseAfterS": 0.17,
+   "pauseAfterS": 0.5,
    "wpm": 160,
    "seconds": 4.12,
    "start": 41.845,
@@ -205,7 +205,7 @@
    "pauseAfterS": 0.17,
    "wpm": 169,
    "seconds": 4.26,
-   "start": 46.13,
+   "start": 46.46,
    "heard": "Even a good watch can gain or lose several seconds a day.",
    "wordsOk": true
   },
@@ -224,7 +224,7 @@
    "pauseAfterS": 0.22,
    "wpm": 142,
    "seconds": 8.01,
-   "start": 50.815,
+   "start": 51.145,
    "heard": "So the spring pushes and the wheel sets the beat. A watch keeps time because its gears keep stopping.",
    "wordsOk": true
   }

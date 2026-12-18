@@ -7,7 +7,7 @@ l('mechanism', "That tooth kicks the fork, and the kick keeps the wheel swinging
 l('mechanism', "The fork catches the gear again, and you hear a tick.", ["catches", "tick"], "Snap on \"catches\", then crisp and clean on \"tick\".", 1, ['F16', 'F22'], 'L5', speed=.78)
 l('rest', "Each swing lets the gears move one small step.", ["one small step"], "Slower and lower, almost tiptoeing on \"one small step\".", 1, ['F17', 'F18'])
 l('mechanism', "A hair-thin spring pulls the wheel back, so the swings keep a steady beat.", ["hair-thin", "steady beat"], "Soft and careful on \"hair-thin\", then even and steady, like the swing itself.", 2, ['F28', 'F29', 'F30', 'F41'], 'L6')
-l('evidence', "Three hundred ticks move the orange hand around in one minute.", ["three hundred ticks", "one minute"], "Count it out with pride, and settle on \"one minute\".", 2, ['F24', 'F09'], caption="300 ticks move the orange hand around in one minute.")
+l('evidence', "Three hundred ticks move the orange hand around in one minute.", ["three hundred ticks", "one minute"], "Count it out with pride, and settle on \"one minute\".", 2, ['F24', 'F09'], caption="300 ticks move the orange hand around in one minute.", pauseAfterS=.5)
 l('limit', "Even a good watch can gain or lose several seconds a day.", ["gain or lose"], "Honest and easy, a small shrug.", 1, ['F37'], speed=.81)
 l('payoff', "So the spring pushes, and the wheel sets the beat. A watch keeps time because its gears keep stopping.", ["sets the beat", "keep stopping"], "A beat before it. Slow and sure, and drop on \"keep stopping\" like the end of a story.", 1, ['F20', 'F27'])
 PAUSE = .55

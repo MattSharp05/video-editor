@@ -1,0 +1,334 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  3.033,
+  5.367,
+  7.1,
+  10.633,
+  13.367,
+  16.0,
+  20.267,
+  24.433,
+  28.933,
+  33.1,
+  36.533,
+  39.433,
+  41.8,
+  46.067,
+  50.767,
+  55.167
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.08,
+   "text": "This watch hand"
+  },
+  {
+   "in": 1.08,
+   "out": 2.22,
+   "text": "stops five times"
+  },
+  {
+   "in": 2.22,
+   "out": 3.08,
+   "text": "a second"
+  },
+  {
+   "in": 3.08,
+   "out": 3.7,
+   "text": "Those stops"
+  },
+  {
+   "in": 3.7,
+   "out": 4.52,
+   "text": "help the watch"
+  },
+  {
+   "in": 4.52,
+   "out": 5.43,
+   "text": "keep time"
+  },
+  {
+   "in": 5.43,
+   "out": 6.25,
+   "text": "There is no"
+  },
+  {
+   "in": 6.25,
+   "out": 6.94,
+   "text": "battery"
+  },
+  {
+   "in": 7.15,
+   "out": 7.83,
+   "text": "You wind a"
+  },
+  {
+   "in": 7.83,
+   "out": 8.71,
+   "text": "long spring"
+  },
+  {
+   "in": 8.71,
+   "out": 9.39,
+   "text": "and it tries"
+  },
+  {
+   "in": 9.39,
+   "out": 10.685,
+   "text": "to unwind"
+  },
+  {
+   "in": 10.685,
+   "out": 11.885,
+   "text": "The spring turns"
+  },
+  {
+   "in": 11.885,
+   "out": 13.405,
+   "text": "gear after gear"
+  },
+  {
+   "in": 13.405,
+   "out": 14.185,
+   "text": "so fast it"
+  },
+  {
+   "in": 14.185,
+   "out": 15.105,
+   "text": "would run down"
+  },
+  {
+   "in": 15.105,
+   "out": 16.055,
+   "text": "in moments"
+  },
+  {
+   "in": 16.055,
+   "out": 16.815,
+   "text": "So a tiny"
+  },
+  {
+   "in": 16.815,
+   "out": 17.675,
+   "text": "fork catches"
+  },
+  {
+   "in": 17.675,
+   "out": 18.685,
+   "text": "a tooth"
+  },
+  {
+   "in": 18.755,
+   "out": 19.515,
+   "text": "and every gear"
+  },
+  {
+   "in": 19.515,
+   "out": 20.315,
+   "text": "stops"
+  },
+  {
+   "in": 20.315,
+   "out": 21.095,
+   "text": "Then a swinging"
+  },
+  {
+   "in": 21.095,
+   "out": 22.235,
+   "text": "wheel bumps"
+  },
+  {
+   "in": 22.235,
+   "out": 23.215,
+   "text": "the fork and"
+  },
+  {
+   "in": 23.215,
+   "out": 24.47,
+   "text": "frees the gears"
+  },
+  {
+   "in": 24.47,
+   "out": 25.59,
+   "text": "That tooth kicks"
+  },
+  {
+   "in": 25.59,
+   "out": 26.6,
+   "text": "the fork"
+  },
+  {
+   "in": 26.65,
+   "out": 27.13,
+   "text": "and the kick"
+  },
+  {
+   "in": 27.13,
+   "out": 28.15,
+   "text": "keeps the wheel"
+  },
+  {
+   "in": 28.15,
+   "out": 29.0,
+   "text": "swinging"
+  },
+  {
+   "in": 29.0,
+   "out": 30.32,
+   "text": "The fork catches"
+  },
+  {
+   "in": 30.32,
+   "out": 31.42,
+   "text": "the gear again"
+  },
+  {
+   "in": 31.42,
+   "out": 32.34,
+   "text": "and you hear"
+  },
+  {
+   "in": 32.34,
+   "out": 33.155,
+   "text": "a tick"
+  },
+  {
+   "in": 33.155,
+   "out": 34.275,
+   "text": "Each swing lets"
+  },
+  {
+   "in": 34.275,
+   "out": 35.275,
+   "text": "the gears move"
+  },
+  {
+   "in": 35.275,
+   "out": 36.59,
+   "text": "one small step"
+  },
+  {
+   "in": 36.59,
+   "out": 37.49,
+   "text": "A hair-thin"
+  },
+  {
+   "in": 37.49,
+   "out": 38.33,
+   "text": "spring pulls"
+  },
+  {
+   "in": 38.33,
+   "out": 39.49,
+   "text": "the wheel back"
+  },
+  {
+   "in": 39.49,
+   "out": 40.27,
+   "text": "so the swings"
+  },
+  {
+   "in": 40.27,
+   "out": 41.27,
+   "text": "keep a steady"
+  },
+  {
+   "in": 41.27,
+   "out": 41.845,
+   "text": "beat"
+  },
+  {
+   "in": 41.845,
+   "out": 43.625,
+   "text": "300 ticks move"
+  },
+  {
+   "in": 43.625,
+   "out": 44.865,
+   "text": "the orange hand"
+  },
+  {
+   "in": 44.865,
+   "out": 45.805,
+   "text": "around in one"
+  },
+  {
+   "in": 45.805,
+   "out": 46.13,
+   "text": "minute"
+  },
+  {
+   "in": 46.13,
+   "out": 46.91,
+   "text": "Even a good"
+  },
+  {
+   "in": 46.91,
+   "out": 48.01,
+   "text": "watch can gain"
+  },
+  {
+   "in": 48.01,
+   "out": 49.43,
+   "text": "or lose several"
+  },
+  {
+   "in": 49.43,
+   "out": 50.705,
+   "text": "seconds a day"
+  },
+  {
+   "in": 50.815,
+   "out": 51.715,
+   "text": "So the spring"
+  },
+  {
+   "in": 51.715,
+   "out": 52.255,
+   "text": "pushes"
+  },
+  {
+   "in": 52.255,
+   "out": 53.555,
+   "text": "and the wheel"
+  },
+  {
+   "in": 53.555,
+   "out": 55.045,
+   "text": "sets the beat"
+  },
+  {
+   "in": 55.215,
+   "out": 56.055,
+   "text": "A watch keeps"
+  },
+  {
+   "in": 56.055,
+   "out": 57.015,
+   "text": "time because"
+  },
+  {
+   "in": 57.015,
+   "out": 58.235,
+   "text": "its gears keep"
+  },
+  {
+   "in": 58.235,
+   "out": 59.13,
+   "text": "stopping"
+  }
+ ],
+ "numbers": [
+  {
+   "text": "300 TICKS",
+   "in": 42.8,
+   "next": 46.067,
+   "key": true
+  }
+ ],
+ "labels": [],
+ "keyed": []
+}
