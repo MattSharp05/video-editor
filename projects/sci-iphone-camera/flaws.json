@@ -998,5 +998,65 @@
   "status": "left",
   "checked_by": "self",
   "why_left": "The house caption position used by every film in the run (assemble.py, 78%); changing it here alone would break the series' look. Logged for the run's reflection."
+ },
+ {
+  "id": "F101",
+  "time_s": 24.73,
+  "severity": "nice",
+  "what": "qa render.flicker: the s11 lens-barrel highlight ramps in over 4 frames (mean luma +25 over frames 742-745).",
+  "found_by": "qa.py --stage render",
+  "status": "left",
+  "checked_by": "self: frames s11 0-6 at full size",
+  "why_left": "A deliberate 'this part moves' highlight as the stack starts to slide; easing it means another s11 re-render (~30 min with the GPU queue) for a 0.13 s ramp."
+ },
+ {
+  "id": "F102",
+  "time_s": 1.43,
+  "severity": "nice",
+  "what": "qa render.flicker: +24/-25 luma at 1.43-1.53 s.",
+  "found_by": "qa.py --stage render",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The shutter flash: one 0.1 s white flash on the phone screen, the moment the photo is taken; a single flash, under any photosensitivity limit."
+ },
+ {
+  "id": "F103",
+  "time_s": 11.6,
+  "severity": "nice",
+  "what": "qa render.flicker: +4 to +5 luma per frame at 11.63-11.70 s (s05 lens glow).",
+  "found_by": "qa.py --stage render",
+  "status": "fixed",
+  "checked_by": "qa rerun on the final MP4",
+  "fix": "Was +12 in one frame; the glow attack went from .12 s to .25 s and the two big lenses glow at 55% (s05 re-rendered); the remaining steps are a smooth 3-frame ramp."
+ },
+ {
+  "id": "F104",
+  "time_s": 39.4,
+  "severity": "should",
+  "what": "qa render.dead: picture frozen 39.43-40.50 s (s16 numbers holding).",
+  "found_by": "qa.py --stage render",
+  "status": "fixed",
+  "checked_by": "qa rerun: render.dead passes",
+  "fix": "A slow push-in during the hold (s16 re-rendered)."
+ },
+ {
+  "id": "F105",
+  "time_s": 31.3,
+  "severity": "should",
+  "what": "qa timing.sfxDensity: 79 one-shots, peak 15/s (runs of plucks and a rain of plinks).",
+  "found_by": "qa.py --stage render",
+  "status": "fixed",
+  "checked_by": "qa rerun: 31 one-shots, peak 3/s, 5.1 per 10 s (warn)",
+  "fix": "Each run of notes is mixed into one synthesized sound; the s14 plinks are one bed texture; doubled window tings dropped."
+ },
+ {
+  "id": "F106",
+  "time_s": 14.0,
+  "severity": "should",
+  "what": "Line 4 runs at 171 wpm by qa's first-to-last-word measure (169.6 by the take's length); the brief's limit is 170.",
+  "found_by": "qa.py --stage render",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Slowing the line shifts every later word and cut by about 0.1 s, so s06-s23 would need re-rendering (about 3 h with the GPU queue) for 1 wpm."
  }
 ]

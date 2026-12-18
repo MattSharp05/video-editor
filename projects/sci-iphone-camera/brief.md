@@ -136,9 +136,39 @@ full-size frames, s/frame from 1.0 (s02) to 6.0 (s20, glass domes). The GPU lock
 10–25 min of waiting per call, more than the rendering itself; grouping shots into ~10-minute calls
 (`film/render_groups.sh`) cut the number of waits from 23 to 5.
 
+## Delivered
+
+`renders/sci-iphone-camera_v1.mp4`: 61.30 s, 1080x1920, 30 fps, 42.2 MB (H.264 + AAC). Cover `stills/cover.png`
+(the labelled exploded camera, s03), contact sheet `stills/contact_v1.jpg` (6 frames per shot). `caption.md`, `sources.md`.
+The first full assembly before the viewer rounds is kept as `renders/sci-iphone-camera_v1-round0.mp4` (renders are not committed).
+
 ## Checks on v1
 
-(filled in at the checks phase)
+All flaws with times, who found them and why any were left: `flaws.json` (106 rows: 59 fixed, 47 left; F101–F106 are the measured qa items; 21 of 24 "must"
+fixed, the 3 left are F50 and F86 (not flaws as built) and F77 (two viewers asked for opposite things)).
+
+- **Draft (third size)**: art judge (F05–F30) and sound-off viewer (F31–F47); fixed in two rounds of key-frame stills.
+- **Motion and contact**: a scene probe stepped s01 frame by frame and measured the finger pad against the glass
+  (closest -0.18 mm at frames 41–45, over the shutter button after re-aiming it 6 mm); the barrel/cover and spring/carrier
+  collisions were measured and fixed (F48, F49). Full-size strips: s01 tap (f36–46), s16 numbers.
+- **Fresh viewer round 1** on the final MP4's frames (F50–F76): fixed rays doubled through the bottom lens (s06), the
+  hero number off its tile (s19), buckets full before the light, light drawn as capsules (s13, s14), washed-out beams
+  and arcs (s18, s20), the arrow cut off (s11).
+- **Fresh viewer round 2** (F77–F100): fixed the arrow's reflection reading as a second arrow (s11) and faint arcs (s20).
+  Its top item (gray light on the chip) is the opposite of round 0's F37, so the gray chip picture stays. Its summary:
+  a 10-year-old "would probably come away with 'each bucket only counts light, and the coloured window tells the phone
+  which colour that count means'".
+- **Speech recognition** (faster-whisper small.en on the final mix): every word matches the script (0.985 similarity; the
+  only differences are "14" and "48" written as digits). qa.py sync.transcript: 0 differences in 162 words.
+- **Loudness**: -14.1 LUFS integrated, true peak -1.6 dBTP (limit -1.5), LRA 1.5 LU. Voice against music (qa
+  mix.musicGap): music 11.8 dB under the voice while speaking. All effects CC0 (sfx-38–60) or synthesized.
+- **qa.py --stage render**: no fail is a real flaw, as follows.
+  - `sync.captions` flags "the lenses" 0.76 s late: a checker false positive. It matches the first "the" after
+    in-1.5 s, which is the "the" in "the motor"; the caption is on time.
+  - `render.flicker` flags the shutter flash at 1.43 s (deliberate, one 0.1 s flash), the whip into s02, and the s11
+    barrel highlight ramping in over 4 frames (left).
+  - Warnings left: sfx density 5.1 per 10 s (limit 5, down from 12.9 after merging note runs into single sounds);
+    two lines at the 170 wpm limit: line 10 at 169 wpm by its take and 170 by qa, and line 4 at 169.6 wpm by its take (13 words in 4.60 s) but 171 by qa's first-to-last-word measure, which leaves out the take's edge silence. That puts line 4 1 wpm over the brief's limit by the stricter measure; slowing it would shift every later cut and need s06–s23 re-rendered; cuts mid-clause at 24.7 s and 59.4 s (both on a comma pause).
 
 ## Blender lessons
 
@@ -157,4 +187,12 @@ full-size frames, s/frame from 1.0 (s02) to 6.0 (s20, glass domes). The GPU lock
   ~100 s; freeing everything (28 variables) never converged.
 - `--frames key` stills at a third of full size plus `post.py` are a cheap way to judge colour and framing; motion and
   contact still need full-size strips of consecutive frames.
+- Thin geometry under refractive glass gets doubled: the camera sees the rays once directly and again bent through
+  the bottom lens, which read as "light passing through the chip". Lower that glass's IOR for the shot (1.06 in s06).
+- Overlay objects (an arrow, a label) should have `visible_glossy` and `visible_transmission` off, or the glass below
+  shows a second copy (s11's arrow looked like a pair pointing both ways).
+- Under AgX, emission strength above about 3 turns saturated red, green and blue into pastel white; coloured beams read
+  as coloured at 2.5–3.
+- A fill scaled to almost zero height still draws its top face: hide it (scale XY to 0) until it has height.
+- Two scene probes in Python (build the scene, step frames, measure distances) cost seconds and catch what stills can't.
 - In zsh, `$G arg` with a multi-word `G` doesn't split; keep render calls in a bash script (`render.sh`, `out/look/go.sh`).
