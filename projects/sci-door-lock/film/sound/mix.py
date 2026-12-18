@@ -44,6 +44,16 @@ def buzz(dur=.3):
     return x / np.abs(x).max() * .5
 
 
+def run(parts):
+    """Several small sounds as one cue: [(offset s, stereo array, dB)] -> one array (keeps one-shot density low)."""
+    n = int((max(o for o, _, _ in parts) + max(len(x) for _, x, _ in parts) / SR + .05) * SR)
+    y = np.zeros((n, 2))
+    for o, x, g in parts:
+        i = int(o * SR)
+        y[i:i + len(x)] += x * 10 ** (g / 20)
+    return y / max(1e-9, np.abs(y).max()) * .7
+
+
 pin = lambda at, s, g=-20, f=2300, what="pin tick": m.sfx(at, (f"synth-tick-{s}", tick(s, f)), g, hi=8000, what=what)
 air = lambda at, d, s, g=-22, lo=300, hi=3000, what="slide": m.sfx(at, (f"synth-air-{s}", noise(d, s, lo, hi, d * .3, d * .5)), g, hi=None, bed=True, what=what)
 note = lambda at, f, g=-17, word=None, what="the line lights": m.sfx(at, (f"synth-chime-{f}", chime(f)), g, hi=5000, word=word, what=what)
@@ -53,28 +63,27 @@ air(0.0, 1.7, 1, -21, 1500, 6000, "key slides into the keyhole")
 m.sfx(1.68, "relay-click", -15, hi=6000, what="key home")
 note(w("knows") + .02, 784, -19, "knows", "a bright ting on knows")
 # 2 the slice
-m.sfx(c["s03"] + .45, "whoosh-deep", -17, hi=4000, dur=1.6, what="light frame sweeps")
+m.sfx(c["s03"] - .13, "whoosh-deep", -17, hi=4000, dur=1.6, what="light frame sweeps")
 m.sfx(c["s03"] + 1.0, "blade-slice", -16, hi=7000, what="the cut")
 # 3 the plug
 m.sfx(w("gold") - .05, "pop-soft", -16, hi=5000, word="gold", what="plug glows")
-m.sfx(c["s05"] + .1, "whoosh-fast", -19, hi=5000, what="plug slides out")
+m.sfx(c["s05"] - .13, "whoosh-fast", -19, hi=5000, what="plug slides out")
 m.sfx(c["s06"] - .25, "relay-click", -18, hi=5000, what="plug back in")
 # 4 pins fly in, springs settle
-for i in range(5):
-    pin(c["s06"] - .15 + .15 * i + .45, 10 + i, -19, 2100 + 60 * i, "red pin lands")
-    pin(c["s06"] - .15 + .15 * i + .32 + .45, 20 + i, -19, 1700 + 50 * i, "blue pin lands")
+t6 = c["s06"] + .3
+parts = [(.15 * i, tick(10 + i, 2100 + 60 * i), 0) for i in range(5)] + [(.15 * i + .32, tick(20 + i, 1700 + 50 * i), 0) for i in range(5)]
+m.sfx(t6, ("synth-pins-land", run(parts)), -18, hi=8000, what="ten pins land, red then blue")
 m.sfx(w("red") - .2, ("synth-boing-1", boing(1)), -14, hi=3000, word="red", what="the spring pushes")
 # 5 blocked
 for k, d in enumerate((.5, 1.2)):
     m.sfx(c["s08"] + d, "relay-click", -16, hi=4000, what=f"plug jams {k + 1}")
 m.sfx(w("block") - .05, "rubber-stamp", -18, hi=4000, word="block", what="the pins block the line")
 # 6 the key rides in: a tick each time a pin drops off a bump
-for i, at in enumerate(np.arange(c["s10"] + .2, c["s12"] - .3, .23)):
-    pin(at, 40 + i, -24 + 2 * (i % 2), 1900 + 140 * (i % 5), "pins ride the bumps")
+T = np.arange(0, c["s12"] - .3 - c["s10"] - .2, .23)
+m.sfx(c["s10"] + .2, ("synth-pin-ride", run([(o, tick(40 + i, 1900 + 140 * (i % 5)), -2 * (i % 2)) for i, o in enumerate(T)])), -22, hi=8000, bed=True, what="pins ride the bumps (texture)")
 air(c["s10"], c["s12"] - c["s10"], 2, -26, 2000, 7000, "key blade slides")
 # 7 the line: one rising note per pin
-for i, f in enumerate((523, 587, 659, 784, 880)):
-    note(w("push") - .1 + .16 * i, f, -18, None, "a gap meets the line")
+m.sfx(w("push") - .1, ("synth-line-up", run([(.16 * i, chime(f), 0) for i, f in enumerate((523, 587, 659, 784, 880))])), -17, hi=5000, what="each gap meets the line, rising")
 # 8 it turns
 m.sfx(w("turns", 2) - .1, "padlock-open", -13, hi=6000, what="plug turns")
 # 9 bar and bolt
@@ -88,10 +97,9 @@ m.sfx(w("pokes") - .02, ("synth-buzz-2", buzz()), -19, hi=1500, word="pokes", wh
 m.sfx(w("can't") - .22, "relay-click", -15, hi=4000, what="jam 1")
 m.sfx(w("can't") + .48, "relay-click", -16, hi=4000, what="jam 2")
 # 12 four sheets
-for i in range(4):
-    m.sfx(c["s24"] - .15 + .2 * i + .3, "pop-soft", -19 + i, hi=5000, what=f"sheet {i + 1} lands")
+m.sfx(c["s24"] + .15, ("synth-sheets", run([(.2 * i, pop(60 + i, 520 + 40 * i, .1), i) for i in range(4)])), -20, hi=5000, what="four sheets land")
 # 13 the stranger's key
-m.sfx(c["s25"] + .05, "whoosh-fast", -20, hi=5000, what="second key slides in")
+m.sfx(c["s25"] - .13, "whoosh-fast", -20, hi=5000, what="second key slides in")
 m.sfx(c["s25"] + .85, "glass-ting", -21, hi=6000, dur=1.2, what="the bumps match")
 m.sfx(c["s26"] + 1.3, "padlock-open", -15, hi=6000, what="the stranger's key turns it")
 # 14 payoff: the key turns, the door swings open

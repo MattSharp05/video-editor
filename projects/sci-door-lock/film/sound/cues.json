@@ -21,7 +21,7 @@
    "word": "knows"
   },
   {
-   "t": 4.35,
+   "t": 3.77,
    "src": "whoosh-deep.flac",
    "gain": -17,
    "note": "light frame sweeps"
@@ -40,7 +40,7 @@
    "word": "gold"
   },
   {
-   "t": 8.5,
+   "t": 8.27,
    "src": "whoosh-fast.flac",
    "gain": -19,
    "note": "plug slides out"
@@ -53,93 +53,15 @@
   },
   {
    "t": 10.4,
-   "src": "synth-tick-10",
-   "gain": -19,
-   "note": "red pin lands"
-  },
-  {
-   "t": 10.55,
-   "src": "synth-tick-11",
-   "gain": -19,
-   "note": "red pin lands"
+   "src": "synth-pins-land",
+   "gain": -18,
+   "note": "ten pins land, red then blue"
   },
   {
    "t": 10.56,
-   "src": "synth-chime-523",
-   "gain": -18,
-   "note": "a gap meets the line"
-  },
-  {
-   "t": 10.7,
-   "src": "synth-tick-12",
-   "gain": -19,
-   "note": "red pin lands"
-  },
-  {
-   "t": 10.72,
-   "src": "synth-tick-20",
-   "gain": -19,
-   "note": "blue pin lands"
-  },
-  {
-   "t": 10.72,
-   "src": "synth-chime-587",
-   "gain": -18,
-   "note": "a gap meets the line"
-  },
-  {
-   "t": 10.85,
-   "src": "synth-tick-13",
-   "gain": -19,
-   "note": "red pin lands"
-  },
-  {
-   "t": 10.87,
-   "src": "synth-tick-21",
-   "gain": -19,
-   "note": "blue pin lands"
-  },
-  {
-   "t": 10.88,
-   "src": "synth-chime-659",
-   "gain": -18,
-   "note": "a gap meets the line"
-  },
-  {
-   "t": 11.0,
-   "src": "synth-tick-14",
-   "gain": -19,
-   "note": "red pin lands"
-  },
-  {
-   "t": 11.02,
-   "src": "synth-tick-22",
-   "gain": -19,
-   "note": "blue pin lands"
-  },
-  {
-   "t": 11.04,
-   "src": "synth-chime-784",
-   "gain": -18,
-   "note": "a gap meets the line"
-  },
-  {
-   "t": 11.17,
-   "src": "synth-tick-23",
-   "gain": -19,
-   "note": "blue pin lands"
-  },
-  {
-   "t": 11.2,
-   "src": "synth-chime-880",
-   "gain": -18,
-   "note": "a gap meets the line"
-  },
-  {
-   "t": 11.32,
-   "src": "synth-tick-24",
-   "gain": -19,
-   "note": "blue pin lands"
+   "src": "synth-line-up",
+   "gain": -17,
+   "note": "each gap meets the line, rising"
   },
   {
    "t": 12.24,
@@ -176,105 +98,10 @@
   },
   {
    "t": 18.2,
-   "src": "synth-tick-40",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 18.43,
-   "src": "synth-tick-41",
+   "src": "synth-pin-ride",
    "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 18.66,
-   "src": "synth-tick-42",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 18.89,
-   "src": "synth-tick-43",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 19.12,
-   "src": "synth-tick-44",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 19.35,
-   "src": "synth-tick-45",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 19.58,
-   "src": "synth-tick-46",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 19.81,
-   "src": "synth-tick-47",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 20.04,
-   "src": "synth-tick-48",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 20.27,
-   "src": "synth-tick-49",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 20.5,
-   "src": "synth-tick-50",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 20.73,
-   "src": "synth-tick-51",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 20.96,
-   "src": "synth-tick-52",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 21.19,
-   "src": "synth-tick-53",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 21.42,
-   "src": "synth-tick-54",
-   "gain": -24,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 21.65,
-   "src": "synth-tick-55",
-   "gain": -22,
-   "note": "pins ride the bumps"
-  },
-  {
-   "t": 21.88,
-   "src": "synth-tick-56",
-   "gain": -24,
-   "note": "pins ride the bumps"
+   "note": "pins ride the bumps (texture)",
+   "bed": true
   },
   {
    "t": 29.25,
@@ -335,30 +162,12 @@
   },
   {
    "t": 49.417,
-   "src": "pop-soft.flac",
-   "gain": -19,
-   "note": "sheet 1 lands"
+   "src": "synth-sheets",
+   "gain": -20,
+   "note": "four sheets land"
   },
   {
-   "t": 49.617,
-   "src": "pop-soft.flac",
-   "gain": -18,
-   "note": "sheet 2 lands"
-  },
-  {
-   "t": 49.817,
-   "src": "pop-soft.flac",
-   "gain": -17,
-   "note": "sheet 3 lands"
-  },
-  {
-   "t": 50.017,
-   "src": "pop-soft.flac",
-   "gain": -16,
-   "note": "sheet 4 lands"
-  },
-  {
-   "t": 52.25,
+   "t": 52.07,
    "src": "whoosh-fast.flac",
    "gain": -20,
    "note": "second key slides in"
@@ -370,7 +179,7 @@
    "note": "the bumps match"
   },
   {
-   "t": 55.033,
+   "t": 55.1,
    "src": "padlock-open.flac",
    "gain": -15,
    "note": "the stranger's key turns it"

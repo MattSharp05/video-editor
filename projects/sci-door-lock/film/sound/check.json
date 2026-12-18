@@ -1,0 +1,11 @@
+{
+ "file": "renders/sci-door-lock_v1.mp4",
+ "asr_model": "faster-whisper tiny.en on the final mix",
+ "word_match": 1.0,
+ "differences": [],
+ "integrated_lufs": -14.1,
+ "true_peak_dbtp": -1.9,
+ "voice_minus_music_db_while_speaking": 13.2,
+ "voice_minus_fx_db_while_speaking": 23.4,
+ "music_in_pauses_vs_voice_db": -11.0
+}

@@ -55,7 +55,7 @@ class Door:
         if rose and (cut is None or back):
             rl = live
             pr = [(1.62, .0), (1.62, -.42), (1.70, -.52), (2.1, -.60), (2.55, -.52), (2.95, -.28), (3.12, -.10), (3.16, .0)]
-            r_ = lathe("Rose", pr, st, 128, "x")
+            r_ = lathe("Rose", pr + [(1.62, 0)], st, 128, "x")       # closed, so a cut through it is solid (open profile showed a dark hollow)
             if half is not None:
                 c = box("RC", -9, 19, -9, half, -9, 9, M("RoseCut", hexc("#E6ECF6"), .4, .02)); r_2 = lathe("Rose", pr + [(1.62, 0)], st, 128, "x")
                 bpy.data.objects.remove(r_); r_ = r_2; carve(r_, [c]); bpy.data.objects.remove(c)

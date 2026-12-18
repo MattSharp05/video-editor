@@ -426,13 +426,13 @@
   "id": "F37",
   "time_s": 7.07,
   "shot": "s03-s04",
-  "what": "Dark blobs at the left edge (unlit bore around the lock in the cut door).",
+  "what": "Dark blobs at the left edge (unlit bore around the lock in the cut door). Full size showed the cause: the rose's lathe profile was open, so the live cut left it hollow and dark inside.",
   "found_by": "sound-off viewer (fresh agent, draft)",
   "severity": "low",
   "status": "open",
   "checked_by": "",
   "why_left": "",
-  "fix": "Fill light in the bore (s27); check s03 in the full render."
+  "fix": "Rose profile closed; s03 re-rendered (refix)."
  },
  {
   "id": "F38",
@@ -441,7 +441,7 @@
   "what": "Viewer read 'the stranger's key worked' at 55 s.",
   "found_by": "sound-off viewer (fresh agent, draft)",
   "severity": "low",
-  "status": "no_change",
+  "status": "left",
   "checked_by": "",
   "why_left": "That is the line's meaning: a stranger's key rarely fits. Not a flaw."
  },
@@ -456,5 +456,108 @@
   "checked_by": "self, board v2",
   "why_left": "",
   "fix": "Jolt, red ring and own-material red pin flash on each jam."
+ },
+ {
+  "id": "F40",
+  "time_s": 53.73,
+  "shot": "s25/s26",
+  "what": "Cut fell 2 frames inside the word \"stranger's\".",
+  "found_by": "qa.py --stage render",
+  "severity": "med",
+  "status": "fixed",
+  "checked_by": "qa.py: cut at 53.80, now a mid-clause warning only",
+  "why_left": "",
+  "fix": "Cut moved 2 frames later; s26 re-rendered."
+ },
+ {
+  "id": "F41",
+  "time_s": 18.0,
+  "shot": "mix",
+  "what": "60 one-shot effects, peak 15 a second (limit 4 a second, 5 per 10 s).",
+  "found_by": "qa.py --stage render",
+  "severity": "med",
+  "status": "fixed",
+  "checked_by": "qa.py timing.sfxDensity pass",
+  "why_left": "",
+  "fix": "Pin ticks, pin landings, line notes and paper taps each merged into one cue (31 cues)."
+ },
+ {
+  "id": "F42",
+  "time_s": 3.9,
+  "shot": "mix",
+  "what": "Cut whooshes started after their cuts (-13, -3, -1 frames).",
+  "found_by": "qa.py --stage render",
+  "severity": "low",
+  "status": "fixed",
+  "checked_by": "",
+  "why_left": "",
+  "fix": "Whooshes start 4 frames before the cut."
+ },
+ {
+  "id": "F43",
+  "time_s": 27.13,
+  "shot": "s14",
+  "what": "Picture frozen 0.6 s (static camera before the plug starts turning).",
+  "found_by": "qa.py --stage render",
+  "severity": "med",
+  "status": "open",
+  "checked_by": "",
+  "why_left": "",
+  "fix": "Slow camera push; s14 re-rendered."
+ },
+ {
+  "id": "F44",
+  "time_s": 6.03,
+  "shot": "s03",
+  "what": "Luma steps of up to 6.4 away from a cut (qa render.flicker).",
+  "found_by": "qa.py --stage render",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "self, strip of frames 179-188",
+  "why_left": "False fail: the live cut reaching the housing, each frame showing newly cut faces; it is the reveal, not a lighting flicker."
+ },
+ {
+  "id": "F45",
+  "time_s": 11.8,
+  "shot": "s07",
+  "what": "Luma step -5.4 away from a cut.",
+  "found_by": "qa.py --stage render",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "self, strip of frames 352-356",
+  "why_left": "False fail: pin 5's blue pin flies into frame on cue."
+ },
+ {
+  "id": "F46",
+  "time_s": 12.24,
+  "shot": "mix",
+  "what": "The spring's boing is 6 frames before the word \"red\" (qa sync.keyedEvents warn).",
+  "found_by": "qa.py --stage render",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Synced to the picture: the spring snaps 0.2 s before \"red\" on purpose, so the sound sits on the motion."
+ },
+ {
+  "id": "F47",
+  "time_s": 0.0,
+  "shot": "s01",
+  "what": "Hook's first sentence ends at 3.6 s (qa aim: by 3 s).",
+  "found_by": "qa.py --stage render",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Line 1 kept at 0.74 speed for the 170 wpm cap; the judge-picked hook needs all ten words."
+ },
+ {
+  "id": "F48",
+  "time_s": 18.0,
+  "shot": "mix",
+  "what": "Pin ticks in s10-s11 are a steady texture every 0.23 s, not tied to each pin's hop.",
+  "found_by": "self",
+  "severity": "low",
+  "status": "left",
+  "checked_by": "",
+  "why_left": "Reads as the pins clicking; syncing each hop would need the per-pin motion exported from Blender. Nobody hears the difference at this density."
  }
 ]

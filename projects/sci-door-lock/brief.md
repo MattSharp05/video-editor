@@ -59,11 +59,31 @@ edge at once, so the plug can turn and pull the bolt.
 ## Direction, line by line
 
 <!--direction-->
+| # | Tone | Role | Line | Stress | Direction | Speed | Pause before / after (s) | Length (s) | wpm | Heard right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | hook | hook | Your lock has no brain, but it knows your key. | no brain, knows | Bright and quick, like a fun riddle. Hit "no brain", wait a blink at the comma, then lean in on "knows". | 0.74 | 0.0 / 0.25 | 3.69 | 163 | yes |
+| 2 | explain | rest | We cut one open to look inside. | cut one open | Playful and easy, like lifting the lid off a toy. Let it fall on "inside". | 0.72 | 0.0 / 0.3 | 2.87 | 147 | yes |
+| 3 | explain | parts | The gold part that turns is the plug. | gold part, plug | Point at it. A new word comes last, so set "plug" down clearly and leave room after it. | 0.82 | 0.0 / 0.2 | 2.84 | 169 | yes |
+| 4 | explain | parts | Springs push blue pins down onto red pins. | blue, red | Bouncy on "push", then name the two colours neatly. | 0.87 | 0.0 / 0.2 | 3.1 | 155 | yes |
+| 5 | explain | mechanism | Without a key, blue pins poke into the plug and block it. | poke into, block it | Steady, then a firm stop on "block it", like a hand going up. | 0.82 | 0.0 / 0.28 | 4.34 | 166 | yes |
+| 6 | explain | mechanism | As your key slides in, red pins ride over its bumps. | ride, bumps | Smile and let the voice roll along with the pins on "ride over its bumps". | 0.86 | 0.0 / 0.2 | 4.0 | 165 | yes |
+| 7 | explain | mechanism | The right bumps push each blue pin just out of the plug. | right bumps, just out | Slow and careful on "just out of the plug", like lining up blocks. Lean on "right bumps": the film's answer starts here. | 0.76 | 0.0 / 0.28 | 4.49 | 160 | yes |
+| 8 | explain | mechanism | Now nothing blocks the plug, so it turns. | nothing, turns | Relief. Open up on "nothing" and let "turn" ring. | 0.82 | 0.0 / 0.2 | 2.87 | 168 | yes |
+| 9 | explain | mechanism | The plug turns a bar that moves the bolt back. | bar, bolt back | Keep it moving, one thing pushing the next, and land on "back". | 0.82 | 0.0 / 0.35 | 3.62 | 166 | yes |
+| 10 | explain | rest | Your lock must stop wrong keys too. | wrong keys | Lower and a bit serious. A new problem walks in. | 0.82 | 0.0 / 0.28 | 2.7 | 156 | yes |
+| 11 | explain | mechanism | If one bump is too low, its blue pin stays in. If one is too high, its red pin pokes out. Either way, the plug can't turn. | stays in, pokes out, can't turn | Down on "stays in", up on "pokes out", like a seesaw. Then flat and firm on "can't turn". | 0.82 | 0.0 / 0.25 | 9.81 | 165 | yes |
+| 12 | explain | evidence | One bump can be about four sheets of paper taller than the next. | four sheets | Amazed and small. Pinch the words "four sheets of paper". | 0.82 | 0.0 / 0.28 | 4.87 | 160 | yes |
+| 13 | explain | limit | Rarely, a stranger's key fits your lock too. | Rarely, fits | Honest and calm, with a raised eyebrow on "fits your lock too". | 0.855 | 0.0 / 0.3 | 2.95 | 163 | yes |
+| 14 | payoff | payoff | So your lock doesn't know you. It just feels for the right bumps. | know you, right bumps | Warm and certain. A beat before it, slow, and drop down on "right bumps". | 0.74 | 0.25 / 0.3 | 5.58 | 140 | yes |
 <!--/direction-->
 
 ## Render times
 
 <!--times-->
+| Shot | Engine | Samples | Frames rendered | s/frame | Scene build (s) | Minutes |
+|---|---|---|---|---|---|---|
+| s01 | cycles | 28 | 69 | 2.17 | 0.7 | 2.5 |
+| **All** | | | 69 | 2.17 | | **3** |
 <!--/times-->
 
 ## Checks

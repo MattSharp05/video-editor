@@ -254,7 +254,7 @@ def s14(S):
     t0 = S.cue("nothing")
     L = Lock(S, Key(RIGHT), lambda t: 0, lambda t: 90 * sm(t, t0 + .1, S.dur + .9), cut=("x", 2))
     c = Vector((XP[2], 0, .7))
-    cam(S, lambda t: (c + Vector((-11, -1.8, 1.6)), c), 50)
+    cam(S, lambda t: (c + Vector((-11 + .9 * t, -1.8 - .25 * t, 1.6)), c), 50)          # a slow push: a still camera read as a frozen frame (qa render.dead)
 
 
 @shot("s15")
@@ -385,12 +385,12 @@ def s24(S):
     x = XP[1]
     for i in range(4):
         tA = -.15 + .2 * i
-        o = box(f"Sheet{i}", x - .12, x + .12, -.75, .32, 0, th * .92, M(f"Pap{i % 2}", hexc("#FFFFFF" if i % 2 == 0 else "#F1F6FF"), .6, .004))
+        o = box(f"Sheet{i}", x - .12, x + .12, -.5, .25, 0, th * .8, M(f"Pap{i % 2}", hexc("#FFFFFF" if i % 2 == 0 else "#EEF4FF"), .6, .004))   # a hairline gap keeps the four countable
         B.track(o, "location", lambda t, i=i, tA=tA: (.01 * (i % 2), 0, lo + i * th + 2.5 * (1 - out_(t, tA, tA + .3, 3))), S)
-    ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.78, -.75, hi - .008, hi + .008, glow("StepG", RED_HOT, 6))
+    ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.21, -.19, hi - .006, hi + .006, glow("StepG", RED_HOT, 6))   # flush with the key face: no parallax
     B.track(ln, "scale", lambda t: (max(.001, sm(t, S.cue("taller") - .2, S.cue("taller") + .2)), 1, 1), S)
-    c = Vector(((XP[0] + XP[1]) / 2, 0, lo + .05))
-    cam(S, lambda t: (c + Vector((-.1 + .1 * t, -4.6 + .3 * t, .06)), c), 50, .3)
+    c = Vector((XP[1] - .1, 0, lo + .08))
+    cam(S, lambda t: (c + Vector((-.1 + .08 * t, -5.2 + .35 * t, .3)), c), 50)          # no depth of field: the sheets must be sharp
 
 
 # ---------- 13: twins ----------
