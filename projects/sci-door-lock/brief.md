@@ -133,7 +133,7 @@ edge at once, so the plug can turn and pull the bolt.
   picture), the spring sound 6 frames before "red" (synced to the bounce), key words not listed.
 - Fresh viewers on the final MP4: round 1 the whole film, then the changed shots to a new viewer three times (rounds 2-4).
   Round 4's must-fix (a flying pin crossing the plug at 10.1 s) was fixed after the re-shows ran out and checked by me,
-  frame by frame. 87 flaws logged: 61 fixed, 26 left (23 low, 3 medium), none open, each with its reason.
+  frame by frame. 87 flaws logged: 63 fixed, 24 left (21 low, 3 medium), none open, each with its reason.
 - Showpieces judged at full size: s03 slice, s10 ride along the key, s12 the line, s16 the bolt from inside.
 - GPU (from `.venv/run4/gpu.jsonl`): 84 calls; run time test 10.5 min, draft 8.4, final 65.1, refix 58.7. One test call
   failed. The first full-render loop was stopped at its 2 h background limit after s19; the rest rendered in separate calls.

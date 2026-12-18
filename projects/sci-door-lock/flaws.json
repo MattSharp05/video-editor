@@ -523,9 +523,9 @@
   "what": "Luma step -5.4 away from a cut.",
   "found_by": "qa.py --stage render",
   "severity": "low",
-  "status": "left",
-  "checked_by": "self, strip of frames 352-356",
-  "why_left": "False fail: pin 5's blue pin flies into frame on cue."
+  "status": "fixed",
+  "checked_by": "qa.py render.flicker on the final v1 reports no step at 11.8 s",
+  "why_left": ""
  },
  {
   "id": "F46",
@@ -853,9 +853,9 @@
   "what": "Springs and pins still read as a jumble for about 0.3 s as they fly in.",
   "found_by": "fresh viewer round 3 (changed shots)",
   "severity": "low",
-  "status": "left",
-  "checked_by": "",
-  "why_left": "Quick (0.3 s) and motion-blurred; the parts come straight in through the open cut. Having them appear in place would lose the build that the line describes."
+  "status": "fixed",
+  "checked_by": "self, final v1 at 10.0-11.4 s: s06 no longer flies parts in (see F84)",
+  "why_left": ""
  },
  {
   "id": "F76",
