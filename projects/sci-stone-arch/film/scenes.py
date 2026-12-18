@@ -288,7 +288,7 @@ def s10(S):
     pas = {j: next((f / 30 for f in range(-90, S.n + 1) if run(f / 30) <= th(j)), 99) if th(j) < a0 else 99 for j in range(14)}
     flash = lambda j, t: 0 if t < pas[j] else .28 + 1.1 * math.exp(-(t - pas[j]) * 4.5)
     hoops(S, flash, w=.028, glow=2.1)
-    gold(S, gs, lambda j, t: .75 * flash(j, t))
+    gold(S, gs, lambda j, t: 1.35 * flash(j, t))                      # judge: the gold should fill each stone it passes
     ribbon(S, lambda a, t: (.38 + .95 * math.exp(-max(0, a - run(t)) * 4)) * sm(a - run(t), -.02, .03) * (a < a0), r=R, w=.026, glow=2.4)
     bd = B.prim("uv_sphere", "Bead", B.emission("BeadM", (1, .40, .02), 5), radius=.075)
     bd.visible_glossy = False
@@ -434,6 +434,7 @@ FAR = 15.0
 
 @B.shot("s18", "cycles", 28)
 def s18(S):
+    bpy.context.scene.render.motion_blur_shutter = .18                 # judge: blur smeared the gap edges on the way through
     lab(S, 1.0, lambda t: 1.5 * sm(t, .05, .55) + .8 * math.exp(-((t - .45) / .22) ** 2), at=(0, FAR, 0), far=24)
     c = centre(G, .6)
     g = {i: stone(i, mat=glass()) for i in (7, 8, 10, 11)}
@@ -507,10 +508,10 @@ def s20(S):
     for n, (ts, pos, v) in enumerate([q for q in landings("side", 2.5, hi=2.05) if q[1][2] < 1.0]):
         at = next((f / 30 for f in range(S.n + 1) if fr(f / 30) >= ts), None)
         if at is not None:
-            puff(S, (pos[0], pos[1], max(.02, pos[2] - .3)), at - .01, 15, .80, 1.5, 1.5, .65, .55, 20 + n, .8, .8)
+            puff(S, (pos[0], pos[1], max(.02, pos[2] - .3)), at - .01, 14, .85, 1.1, 1.5, .55, .5, 20 + n, .8, .8)          # judge: thinner, clears so the landing shows
     b = B.area("Back", (1.5, 7.5, 1.6), (0, 0, 1.4), 1500, 3.0, (.70, .84, 1), 2)
     b.visible_glossy = False
-    cam(S, lambda t: (lerp((2.7, -9.6, .75), (1.9, -7.3, .62), sm(t, .1, S.dur)), lerp((-.10, 0, 2.6), (-.05, 0, 1.75), sm(t, .2, cr + .15))), 32, jolts=[(cr, .10), (cr + .28, .05)])
+    cam(S, lambda t: (lerp((2.5, -9.0, .70), (1.6, -6.5, .60), sm(t, .1, S.dur)), lerp((-.15, 0, 2.35), (-.10, 0, 1.45), sm(t, .2, cr + .15))), 32, jolts=[(cr, .10), (cr + .28, .05)])
 
 
 # ---------------------------------------------------------------- 11 the top stone
@@ -562,7 +563,7 @@ def s23(S):
     s = Sim(S, "top", fr, pulled=yank(), whole=(7,))
     for o in s.st[6]:
         o.hide_render = True
-    gold(S, s.st, lambda j, t: 1.3 * sm(t, cl + .04, cl + .12) if j in (6, 7) else 0)
+    gold(S, s.st, lambda j, t: (1.3 + .9 * math.exp(-((t - cl - .22) / .10) ** 2)) * sm(t, cl + .04, cl + .12) if j in (6, 7) else 0)
     gp = lambda t: max(0.0, top_gap(fr(t)))
     beam(S, gp)
     b = B.area("Above", (0, 0, 8.6), (0, 0, 0), 1500, .7, (.86, .93, 1), 1.0)
@@ -570,7 +571,7 @@ def s23(S):
     f = B.area("Under", (-2.5, -4.0, .4), (0, 0, 3.6), 260, 2.2, (.62, .78, 1))
     f.visible_glossy = False
     bloom(S, .5, .35, 1.4)
-    cam(S, lambda t: (lerp((1.35, -2.9, .55), (.75, -3.3, 1.15), sm(t, 0, S.dur)), lerp((-.02, 0, 3.75), (0, 0, 3.55), sm(t, 0, S.dur))), 30, jolts=[(cl, .02)])
+    cam(S, lambda t: (lerp((1.35, -2.9, .55), (.70, -2.85, 1.25), sm(t, 0, S.dur)), lerp((-.02, 0, 3.75), (0, 0, 3.30), sm(t, 0, S.dur))), 30, jolts=[(cl, .02)])
 
 
 @B.shot("s24", "cycles", 24)

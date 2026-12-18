@@ -372,6 +372,97 @@
   }
  ],
  "numbers": [],
- "labels": [],
+ "labels": [
+  {
+   "text": "COMPUTER TEST",
+   "in": 37.817,
+   "next": 39.2
+  },
+  {
+   "text": "REWIND",
+   "in": 41.967,
+   "next": 42.97
+  },
+  {
+   "text": "SLOW MOTION",
+   "in": 43.967,
+   "next": 45.35
+  },
+  {
+   "text": "THICK",
+   "in": 49.11,
+   "next": 50.133
+  },
+  {
+   "text": "THIN",
+   "in": 49.11,
+   "next": 50.133
+  },
+  {
+   "text": "THICK",
+   "in": 50.133,
+   "next": 52.567
+  },
+  {
+   "text": "THIN",
+   "in": 50.133,
+   "next": 51.89
+  },
+  {
+   "text": "WEDGE",
+   "in": 12.033,
+   "next": 14.633
+  },
+  {
+   "text": "PUSH + PUSH BACK",
+   "in": 19.1,
+   "next": 21.667
+  },
+  {
+   "text": "GOLD = SQUEEZE",
+   "in": 21.667,
+   "next": 22.9
+  },
+  {
+   "text": "GOLD = SQUEEZE",
+   "in": 22.9,
+   "next": 24.5
+  },
+  {
+   "text": "PUSHES OUT",
+   "in": 28.54,
+   "next": 29.6
+  },
+  {
+   "text": "HEAVY BLOCKS",
+   "in": 29.6,
+   "next": 31.633
+  },
+  {
+   "text": "PULL ONE OUT?",
+   "in": 31.633,
+   "next": 33.233
+  },
+  {
+   "text": "GAP: NO SQUEEZE",
+   "in": 34.433,
+   "next": 37.067
+  },
+  {
+   "text": "SIDE STONE OUT",
+   "in": 40.5,
+   "next": 41.967
+  },
+  {
+   "text": "TOP STONE OUT",
+   "in": 43.67,
+   "next": 43.867
+  },
+  {
+   "text": "STILL STANDS!",
+   "in": 47.433,
+   "next": 48.3
+  }
+ ],
  "keyed": []
 }

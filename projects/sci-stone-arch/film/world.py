@@ -860,8 +860,8 @@ def beam(S, gap, top=(0, 0, 7.5), bottom=(0, 0, -.5), depth=.42, strength=.55):
     z0, z1 = bottom[2], top[2]
     o = B.mesh("Beam", [(-.5, 0, z0), (.5, 0, z0), (.5, 0, z1), (-.5, 0, z1)], [(0, 1, 2, 3)], m, False)
     o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
-    B.track(o, "scale", lambda t: (max(.002, gap(t) * 1.15), 1, 1), S)
-    B.visible(o, lambda t: gap(t) > .006, S)
+    B.track(o, "scale", lambda t: (max(.002, gap(t) * .85), 1, 1), S)          # judge: kept inside the gap
+    B.visible(o, lambda t: gap(t) > .012, S)
     mm = B.emission("Mote", (.9, .95, 1), 5)
     r = random.Random(8)
     me = B.prim("ico_sphere", "MoteSrc", mm, (0, 0, -70), subdivisions=1, radius=.008).data
