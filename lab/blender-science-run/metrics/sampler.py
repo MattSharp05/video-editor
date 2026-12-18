@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Log this Mac's load every 10 s until .venv/run4/STOP exists (or 36 h). Read-only apart from its log.
+"""Log this Mac's load every 10 s until .venv/run4/STOP exists (or 36 h; first argument: hours). Read-only apart from its log.
 One line: time, whole-machine watts, GPU % and GPU joules since the last line, CPU load, memory used, disk free."""
 import json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import power
 D = os.path.expanduser("~/Matt-Studio/video-editor/.venv/run4"); os.makedirs(D, exist_ok=True)
 run = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout
-chip, smc = power.Chip(), power.SMC(); t_end = time.time() + 36 * 3600; last = time.time()
+chip, smc = power.Chip(), power.SMC(); t_end = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 36) * 3600; last = time.time()
 PAGE = int(run("sysctl", "-n", "hw.pagesize"))
 open(D + "/sampler.pid", "w").write(str(os.getpid()))
 while time.time() < t_end and not os.path.exists(D + "/STOP"):
