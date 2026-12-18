@@ -132,3 +132,81 @@ Brief: `run3.md`. Made in the Physika trial session (session_01HgAyCopazxkCcy4fX
 **Listen for:** lines 4 (14.7 s) and 7 (26.8 s), which speech recognition heard differently; the thuds and "Crash!" near 41 s; music under the voice; whether the effects are too busy.
 
 **Lessons:** Physika earns its place for stack, fall and break shots: real behaviour on the first try and bakes in seconds. It doesn't make rendering faster. The film shows the cost of an honest simulation: three of four set-ups didn't show the line they were meant to, and choosing between them took longer than the bakes.
+
+# Run 4: iPhone camera, door lock, watch, game controller (2026-12-18)
+
+Brief: `run4.md`. Four sessions in parallel on one GPU from 00:00, with the stone arch film (run 3) still rendering until 03:42.
+Every figure below comes from a log: `mark.py` phases, `gpu.py` render calls, the 10-second Mac sampler, the sessions' own last
+`result` events, git. Nothing is estimated. All four are on the private page "Blender science shorts, part 2".
+
+## The films
+
+| | iPhone camera | Door lock | Watch | Game controller |
+|---|---|---|---|---|
+| Branch | `claude/sci-iphone-camera` | `claude/sci-door-lock` | `claude/sci-watch-tick` | `claude/sci-game-controller` |
+| Length | 61.30 s | 61.93 s | 60.73 s | 61.77 s |
+| Hook | "Your iPhone takes color photos. But its camera chip can't see color!" | "Your lock has no brain, but it knows your key." | "This watch hand stops five times a second. Those stops help the watch keep time." | "Your controller shakes when you crash in a game. But it never feels the crash." |
+| Flaws found / fixed / left | 106 / 59 / 47 | 87 / 63 / 24 | 48 / 30 / 18 | 66 / 43 / 23 |
+| "Must" flaws left | 3 of 24 | 0 | 2 (29.4-29.8 s, the catch) | 1 (7.65 s, milky palm for 3 frames) |
+| Outside models | rubber duck, Poly Haven, CC0 | none | none | hands, Blender Studio Human Base Meshes, CC0 |
+| Speech recognition on final mix | every word | every word | every word | 0 differences in 158 words |
+
+## Time (exact, from the logs)
+
+| | Start | Done | Total | Longest phases (min, from phase marks) |
+|---|---|---|---|---|
+| iPhone camera | 00:00:20 | 12:29:13 | 12 h 28 min | render 254, build 201, checks 177 |
+| Door lock | 00:00:25 | 13:30:56 | 13 h 30 min | render 251, build 199, fixes 130 |
+| Watch | 00:00:31 | 16:26:27 | 16 h 25 min | render 504, fixes 202, voice 158 |
+| Game controller | 00:00:37 | 16:19:43 | 16 h 19 min | render 514, fixes 215, build 181 |
+
+- **Usage-limit stop:** all four sessions went quiet at 00:41-00:43 (last session activity) and were resumed by message at 03:11-03:12, about 2 h 30 min each. That time sits inside the phase that was open (build for camera and controller, voice for the watch, build for the lock), so those phase figures include it.
+- The script steps (research to voice) took 25-42 minutes of marked time per film; building, rendering and fixing took the rest.
+
+## GPU (from `gpu.py`)
+
+| | Calls | Rendering | Waiting for the GPU | Failed calls | Peak memory |
+|---|---|---|---|---|---|
+| iPhone camera | 59 | 2 h 51 min | 6 h 11 min | 0 | 2.8 GB |
+| Door lock | 84 | 2 h 22 min | 8 h 26 min | 1 | 2.0 GB |
+| Watch | 90 | 3 h 43 min | 7 h 50 min | 5 | 1.8 GB |
+| Game controller | 85 | 3 h 28 min | 7 h 41 min | 0 | 2.8 GB |
+| **All four** | 318 | **12 h 26 min** | **30 h 08 min** | 6 | |
+
+The GPU was rendering for 76% of the 16 h 26 min window (more with the stone arch's unlogged renders until 03:42). Each film spent about
+2.5 times as long waiting for the GPU as rendering on it: **four films in parallel on one GPU roughly tripled each film's render phase.**
+Not logged: the iPhone session ran nine small test renders outside `gpu.py`, the controller six (about 20 s in all).
+
+## Tokens and cost (list price, from each session's last `result` event)
+
+| | Opus output | Opus cache read | Opus cache write | Haiku in / out | Cost |
+|---|---|---|---|---|---|
+| iPhone camera | 429,746 | 75,032,256 | 2,187,098 | 423,366 / 30,303 | $38.58 |
+| Door lock | 461,760 | 89,952,294 | 2,503,282 | 292,605 / 17,998 | $44.28 |
+| Watch | 431,836 | 91,191,277 | 2,568,071 | 355,264 / 23,167 | $44.02 |
+| Game controller | 477,005 | 109,422,251 | 2,207,361 | 437,107 / 31,186 | $46.84 |
+| **All four** | 1,800,347 | 365,598,078 | 9,465,812 | | **$173.72** |
+
+List price is not what the plan charges. Opus uncached input was 4,739-8,827 tokens a film: nearly all input is cache reads. The planning session's own cost isn't included.
+
+## The Mac mini (sampler, 00:00:20-16:26:27)
+
+- **Energy: 0.707 kWh for the whole Mac** over 16 h 26 min (mean 43.0 W, peak 113 W). The GPU's share was 0.249 kWh. This includes the stone arch film and idle time and can't be split by film. During the usage-limit stop the Mac drew 7.1 W.
+- GPU busy 76% of samples on average; load average peaked at 15.7 (15 cores); memory peaked at 57.6 of 64 GB; free disk went from 718 to 638 GB (80 GB of frames and renders).
+
+## Problems in the run
+- Usage-limit stop for about 2 h 30 min (above).
+- Two first full-render loops (door lock, watch) hit the 2-hour background limit, mostly because of time spent waiting for the GPU; both sessions resumed by shot.
+- The watch session deleted two folders of its own test stills, against the brief. Nothing outside its worktree was touched.
+- Two sessions changed shots after their last fresh viewer (door lock s06, controller last shot): checked only by the sessions themselves.
+- Three films have one line at 171-172 words a minute (limit 170), left because the fix meant re-rendering hours of shots.
+
+## Compared with earlier films
+- Cost rose: run 2 films were $20-30 each at list price; these were $38.58-46.84. The larger flaw ledgers and three fresh-viewer rounds account for the extra review work.
+- Brighter, as asked: none of the four uses a dark set, against two of three in run 2.
+- More flaws were caught and fixed (30-63 a film, logged) than in any earlier run, but every film still ships with some known flaws, each with a time and a reason.
+
+## Lessons for the next run
+1. Run films one at a time, or give each its own GPU time slot: the queue, not rendering, was the biggest single cost in wall time.
+2. Keep each locked batch short and resumable; a batch's 2-hour limit counts its waiting time too.
+3. A fix made after the last fresh viewer should go to one more viewer, even if it means a fourth round.
