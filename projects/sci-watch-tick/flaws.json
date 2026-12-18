@@ -1,0 +1,6 @@
+[
+ {"id": "W01", "time_s": 20.3, "what": "s08 first camera low under the wheel: a big blue roller and a red jewel fill the frame; the pin meeting the fork does not read", "found_by": "me, test stills", "severity": "must", "status": "fixed", "checked_by": "me, test stills (wide view of wheel, fork and violet gear)", "why_left": ""},
+ {"id": "W02", "time_s": 0.0, "what": "Orange seconds hand reads pale salmon under the bright dial light, not the spring's orange", "found_by": "me, test stills", "severity": "should", "status": "fixed", "checked_by": "me, test stills (own matte orange material)", "why_left": ""},
+ {"id": "W03", "time_s": 20.3, "what": "Escapement code flipped the fork's banking side whenever the wheel's swing passed 180 degrees (angle wrapped)", "found_by": "me, simulation printout", "severity": "must", "status": "fixed", "checked_by": "simulation: 12 degrees a beat, 5 beats a second, overlap at most 0.0002 mm", "why_left": ""},
+ {"id": "W04", "time_s": 20.3, "what": "Finger bridges cover the pallets and the fork in the slow-motion macros", "found_by": "me, test stills", "severity": "should", "status": "fixed", "checked_by": "me, test stills (bridges off in s08-s10)", "why_left": ""}
+]

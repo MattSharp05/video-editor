@@ -1,0 +1,85 @@
+# How a wind-up watch keeps time (sci-watch-tick)
+
+Status: in production (2026-12-18), not posted. Blender science run 4; read `lab/blender-science-run/run4.md` first.
+Made unsupervised: every decision is logged here with its reason; fresh judge agents stood in for Matthew.
+
+## Goal and format
+- Reel 1080×1920, 30 fps, 55–62 s, captions on. Voice Kokoro am_michael, directed line by line. Music "Floating
+  Cities" (CC BY 4.0, credit in `caption.md`).
+- A 3rd grader can follow it: complete sentences, no questions after the hook, about 10 words a sentence, 14 at most.
+- Matthew (run4.md): bright engaging colours, push Blender hard, go deep into the inner parts like the keyboard film, as few
+  flaws as possible.
+
+## The idea (one sentence)
+A watch keeps time because it keeps stopping: the wound spring pushes the gears, a tiny fork blocks the last one, and a
+swinging wheel lets exactly one small step through per swing, at a steady beat.
+
+## Showpiece shots (named 2026-12-18, before the build)
+| Shot | Time | What |
+|---|---|---|
+| s02 the dial lifts | 3.0 s | Dial, hands and plate rise away past the camera as it falls into the running movement to the violet last gear. |
+| s04 winding | 7.1 s | The crown turns, the crown wheel and ratchet turn with it, and the orange spring coils tight inside its open drum (shape keys, one strip length). |
+| s06 runaway | 13.4 s | With no fork and no swinging wheel, the spring flings open and the whole train blurs. |
+| s08–s10 one beat in slow motion | 20.3 s | The red pin meets the fork, the jewel slides off the tooth, the tooth kicks, the other jewel catches the next tooth, then back to true speed. Every angle comes from a contact simulation, never hand-set keys. |
+| s12 hairspring | 36.5 s | Over the blue wheel: the hair-thin spring opening and closing with every swing. |
+
+## Decisions (each with its reason)
+| Decision | Chosen | Why |
+|---|---|---|
+| Structure | `unexpected-fact-cause-implication` | The hook is a true fact that upsets the guess (a good watch stops five times a second). |
+| Hook | H1 × V1 (see Hooks) | Fresh hook judge, scores below. |
+| Colours | Orange = the spring, its push and the seconds hand; gold = the gears; violet = the last gear; lime with red jewels = the fork; blue = the swinging wheel and hairspring; teal = plate and dial; pearl stripes = bridges; cream strap; warm orange/yellow room | One colour per part, all film, so the eye can follow the push. Strap changed from orange-tan to cream (orange belongs to the push). |
+| Movement | A Swiss lever escapement worked out from contact (`film/escapement.py`): 15 club teeth, pallets 2.5 teeth apart, lock 3°, bank 5°, pin in the slot ±25°, 12° of last gear per beat; train 80/10, 80/10, 75/10, 80/8; 18,000 beats an hour | Real mechanisms that mesh. Gear pairs checked: every gap 0.009–0.024 mm, nothing cuts (`check_mesh.py`). Escapement overlap at most 0.0002 mm over a whole swing. |
+| Slow motion | One simulation in real seconds, played through a monotone time warp (`WARP` in scenes.py) | Keeps contact exact at any speed; the fine part is stepped every 10 µs. |
+| The push | Orange light spreading over each part in turn (per-part material copy) | Force can't be seen; the post caption says the glow is ours. |
+| Runaway train (s06, s07) | Gears faster than 38° a frame are capped | Past that motion blur makes a disc anyway, and keys further apart blur the wrong way. |
+| s14 a minute in four seconds | Hand steps 1.2° per tick, time warped; count card 0 → 300 | 300 ticks a minute = 5 a second × 60 (F24). |
+| s15 a day | 12 quick turns of the seconds hands stand for a day; the orange hand ends 5 s past a pale ghost hand | "Several seconds a day" (F37: −5 to +15 s). |
+| Not said | 21,600 and 28,800 beat rates, jewels' job, isochronism detail | Post caption; not needed for the chain. |
+| Sound | All effects synthesized (`film/sound/mix.py`), each tick on a catch from the simulation | No rights questions; sound matches the picture by construction. |
+| Glow | Lens glow pass over finished frames (keyboard film's `bloom.py`) | Same style as before. |
+
+## Hooks
+Fresh judge (2026-12-18): H1 "This watch hand stops five times a second. Those stops help the watch keep time." 9/12 as
+first written, 11 reworded (its wording applied); H2 7, sent back; H3 11 but gives the answer away. Picked H1 × V1: start
+tight on the small seconds ring, the orange hand stepping; drop through the dial on "Those stops". Technique:
+counter-intuitive fact.
+
+## Script reviews
+- Round 1 (fresh reviewer): 1 blocking ("big swings go faster" unsourced, removed), 3 major (one tick per swing; cause of
+  "faster", removed; "a few seconds" understated F37), 7 minor.
+- Round 2 (fresh reviewer): 0 blocking, 2 major: "frees one tooth" was wrong (a tooth takes two beats to pass, F19), now
+  "frees the gears" and "Each swing lets the gears move one small step"; the hairspring line now gives its effect as a
+  cause ("so the swings keep a steady beat"). 9 minor, applied where they cost no words (misconception recorded as the
+  battery myth; "the watch" in the hook; "gain or lose several seconds").
+- Third-grade reader (rule 5): round 1 and 2 found no fragments or questions, only hard words; fixed. Round 3 found
+  none, and its three clarity fixes were applied.
+- `qa.py --stage script`: no fails. Warnings kept: first sentence ends at 3.2 s (the hook judge's wording); no `parts`
+  line (each part is named with its picture as its link comes up); one stretch of 20 s without a rest line (the
+  bump-kick-catch chain is one movement; the slow motion is the rest for the eye).
+
+## Guidance read (2026-12-17 and 18)
+- Run: run4.md (in full), run2.md, README, PARALLEL, results, CLAUDE.md; the keyboard film's brief, caption, parts, world,
+  scenes, mix, bloom and full.sh.
+- Script: video-script research, hook-types (.md, .json), script-review; plan, order, ear-rules and pacing were read only
+  at the build (2026-12-18, after the script was locked) and the script checked against them then: it met them, with the
+  warnings above. A route fix for next time: the brief's page list should be read before the first line, not recalled.
+- Style and film: animated-video SKILL, motion-principles, look-pass, ai-voiceover; the 3D science shorts kit SKILL and
+  moves.
+- Voice: lab/voice-picker tones.json.
+
+## Direction, line by line
+<!--direction-->
+<!--/direction-->
+
+## Render times
+<!--times-->
+<!--/times-->
+
+## Checks
+(filled after the draft and the full render)
+
+## Blender lessons
+- A fork that wraps the swinging wheel's angle at ±180° flips its banking side whenever a real swing (250°) passes 180°:
+  the first escapement test used 60° swings and missed it. Test a mechanism at its real amplitude.
+- `--samples` through zsh `${x:+...}` arrives as one word; use `${=x:+...}`.

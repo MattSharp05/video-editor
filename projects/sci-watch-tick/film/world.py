@@ -236,9 +236,9 @@ def dial(parent, S=None, sec=None, minute=None, hour=None, glass=True, sub=True)
         H[nm] = o
     lathe("Cap", [(0, 1.3), (.42, 1.3), (.42, 2.95), (.30, 3.05), (0, 3.05)], M("goldp"), 40, parent=D, closed=False)
     s = B.empty("SecH", (0, -7.0, 0)); s.parent = D
-    flat("HsecA", [[(-.10, -1.3), (.10, -1.3), (.085, 3.7), (-.085, 3.7)]], 1.75, 1.88, M("orange"), .03, 2, parent=s)
-    flat("HsecB", [circle(.36, 32, (0, -1.35))], 1.75, 1.88, M("orange"), .03, 2, parent=s)
-    lathe("HsecC", [(0, 1.3), (.16, 1.3), (.16, 1.7), (.40, 1.72), (.40, 1.95), (0, 1.98)], M("orange"), 32, parent=s, closed=False)
+    flat("HsecA", [[(-.10, -1.3), (.10, -1.3), (.085, 3.7), (-.085, 3.7)]], 1.75, 1.88, M("orangeh"), .03, 2, parent=s)
+    flat("HsecB", [circle(.36, 32, (0, -1.35))], 1.75, 1.88, M("orangeh"), .03, 2, parent=s)
+    lathe("HsecC", [(0, 1.3), (.16, 1.3), (.16, 1.7), (.40, 1.72), (.40, 1.95), (0, 1.98)], M("orangeh"), 32, parent=s, closed=False)
     H["sec"] = s
     for k, fn in (("sec", sec), ("min", minute), ("hour", hour)):
         if fn and S:

@@ -173,6 +173,8 @@ def M(full):
             return B.mat("BlueScrew", (.03, .10, .55), .14, metal=1.0, coat=.4)
         if name == "orange":
             return ripple(B.mat("Orange", ORANGE, .26, metal=.35, coat=.6, spec=.6, emit=ORANGE, emit_strength=.12), who, 2.6)
+        if name == "orangeh":                                  # the seconds hand: same orange, less shine, so bright light can't pale it
+            return B.mat("OrangeHand", (1.0, .09, .0), .38, coat=.1, spec=.2, emit=(1.0, .10, .0), emit_strength=.08)
         if name == "ruby":
             return B.mat("Ruby", RUBY, .05, trans=.35, ior=1.6, coat=1.0, emit=(1.0, .0, .04), emit_strength=.22)
         if name == "teal":
