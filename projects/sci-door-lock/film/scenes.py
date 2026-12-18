@@ -25,10 +25,8 @@ def inside(c1="#FFE2B8", c2="#FFC58F", target=C, r=12, az=-35, k=1.0):
 
 
 # one soft world per chapter: light enough that the silver key and gold plug keep their colour (board v1 judge)
-WARM = ("#FFE2B8", "#FFC58F")       # meeting the parts
-SKY = ("#D2ECFF", "#9FD3FF")        # blocked
-AQUA = ("#BDEFFF", "#6FCFEA")       # the right key
-LILAC = ("#ECE2FF", "#CDB8FF")      # wrong keys
+# one world inside the lock for the whole film: per-chapter tints made the housing, plug and key drift (sound-off viewer, draft)
+WARM = SKY = AQUA = LILAC = ("#DDF1FF", "#A6D7FF")
 BOLT = ("#FFF1E0", "#FFD9B8")       # bar and bolt
 
 
@@ -75,7 +73,7 @@ def s01(S):
     o = lambda t: 6.2 * (1 - sm(t, -.7, 1.75))           # already moving at frame 0, gently (no ghosting)
     L = Lock(S, k, o, cut=None)
     c = lambda t: Vector((-2.2, 0, .2)).lerp(Vector((-1.2, 0, .1)), sm(t, 0, S.dur))
-    cam(S, lambda t: (c(t) + Vector((-4.2 + .8 * sm(t, 0, S.dur), -12, 2.2)), c(t)), 50, 1.4, focus=lambda t: (Key.TIP - o(t) - 2.6, 0, .2))
+    cam(S, lambda t: (c(t) + Vector((-5.2 + .8 * sm(t, 0, S.dur) - 2.5 * sm(t, 1.2, S.dur + .3), -15 - 3 * sm(t, 1.2, S.dur + .3), 2.4 + .6 * sm(t, 1.2, S.dur + .3))), c(t)), 50, 1.4, focus=lambda t: (Key.TIP - o(t) - 2.6, 0, .2))
 
 
 @shot("s02", 28)
@@ -128,18 +126,18 @@ def s05(S):
     L = Lock(S, None, pins=False, springs=False)          # the cutaway from s04, emptied so the plug can come out
     hl(L.mt["plug"], lambda t: 1, S, GOLD, .9)
     t0 = .05
-    B.track(L.turner, "location", lambda t: (-6.2 * sm(t, t0, t0 + .6) * (1 - sm(t, S.dur - .55, S.dur - .05)), 0, 0), S)
-    L.turn = lambda t: 360 * sm(t, t0 + .35, S.dur - .5)
+    B.track(L.turner, "location", lambda t: (-5.6 * sm(t, t0, t0 + .75) * (1 - sm(t, S.dur - .6, S.dur - .05)), 0, 0), S)
+    L.turn = lambda t: 180 * sm(t, t0 + .45, S.dur - .55)          # a slow half turn: a full one smeared under motion blur
     B.track(L.turner, "rotation_euler", lambda t: (math.radians(L.turn(t)), 0, 0), S)
-    c = Vector((1.0, 0, .9))
-    cam(S, lambda t: (orbit(c, 27, -22 + 5 * t, 14), c), 50, .25)
+    c = Vector((-.4, 0, 1.7))
+    cam(S, lambda t: (orbit(c, 24, -22 + 5 * t, 12), c), 50, .25)
 
 
 # ---------- 4: the pins ----------
 def fly_in(t0, gap=.17, d=.45, red_first=.0, blue_after=.32):
     """Pins slide into their holes from the open side, red first, then blue, then the springs."""
     def f(t, i, k):
-        s = t0 + i * gap + (0 if k == "red" else blue_after if k == "blue" else blue_after + .14)
+        s = t0 + i * gap + (0 if k == "red" else blue_after if k == "blue" else blue_after + .5)   # springs after their pins land
         u = 1 - out_(t, s, s + d, 3)
         return (0, -7 * u, 1.6 * u * u)
     return f
@@ -194,7 +192,7 @@ def s09(S):
     inside(*SKY)
     L = Lock(S, None)
     o, st = L.line(color=RED_HOT, k=8)
-    B.track(st, "default_value", lambda t: 8 * sm(t, S.cue("poke") - .1, S.cue("into")), S)
+    B.track(st, "default_value", lambda t: 1.5 + 6.5 * sm(t, S.cue("poke") - .1, S.cue("into")), S)
     for i, x in enumerate(XP):
         ring((x, -.34, R), RED_HOT, lambda t, i=i: out_(t, S.cue("block") - .15 + .05 * i, S.cue("block") + .2 + .05 * i, 2), S, .36, 7)
     c = Vector(C) + Vector((0, 0, -.1))
@@ -230,7 +228,7 @@ def s12(S):
     inside(*AQUA)
     L = Lock(S, Key(RIGHT), lambda t: .35 * (1 - sm(t, 0, .5)))
     o, st = L.line(color=GREEN, k=7)
-    B.track(st, "default_value", lambda t: 7 * sm(t, .45, .8), S)
+    B.track(st, "default_value", lambda t: 1.5 + 5.5 * sm(t, .45, .8), S)
     for i, x in enumerate(XP):
         ring((x, -.34, R), GREEN, lambda t, i=i: out_(t, S.cue("push") - .1 + .16 * i, S.cue("push") + .25 + .16 * i, 2), S, .36, 8)
     c = lambda t: Vector((.6, 0, R)).lerp(Vector((XP[4] + .3, 0, R)), sm(t, 0, S.dur))
@@ -373,8 +371,8 @@ def s23(S):
     """'One bump can be about': the camera glides along the key's bumps to the first two, one step apart."""
     paper_set(S)
     Key(RIGHT)
-    c = lambda t: Vector((3.2, 0, .1)).lerp(Vector((1.38, 0, .2)), sm(t, 0, S.dur + .3))
-    cam(S, lambda t: (c(t) + Vector((-.6, -9.5 + 2.5 * sm(t, 0, S.dur), .5)), c(t)), 50, .2)
+    c = lambda t: Vector((1.2, 0, -.3)).lerp(Vector((1.38, 0, .2)), sm(t, .1, S.dur + .2))
+    cam(S, lambda t: (c(t) + Vector((-.6, -17 + 10 * sm(t, .1, S.dur + .2), .8)), c(t)), 50, .4)
 
 
 @shot("s24")
@@ -387,12 +385,12 @@ def s24(S):
     x = XP[1]
     for i in range(4):
         tA = -.15 + .2 * i
-        o = box(f"Sheet{i}", x - .12, x + .12, -.75, .32, 0, th * .92, M(f"Pap{i % 2}", hexc("#FFF6C2" if i % 2 == 0 else "#FFE27A"), .7, 0))
+        o = box(f"Sheet{i}", x - .12, x + .12, -.75, .32, 0, th * .92, M(f"Pap{i % 2}", hexc("#FFFFFF" if i % 2 == 0 else "#F1F6FF"), .6, .004))
         B.track(o, "location", lambda t, i=i, tA=tA: (.01 * (i % 2), 0, lo + i * th + 2.5 * (1 - out_(t, tA, tA + .3, 3))), S)
     ln = box("StepLine", XP[0] - .35, XP[1] + .45, -.78, -.75, hi - .008, hi + .008, glow("StepG", RED_HOT, 6))
     B.track(ln, "scale", lambda t: (max(.001, sm(t, S.cue("taller") - .2, S.cue("taller") + .2)), 1, 1), S)
     c = Vector(((XP[0] + XP[1]) / 2, 0, lo + .05))
-    cam(S, lambda t: (c + Vector((-.1 + .1 * t, -4.4 + .3 * t, .06)), c), 50, .3)
+    cam(S, lambda t: (c + Vector((-.1 + .1 * t, -4.6 + .3 * t, .06)), c), 50, .3)
 
 
 # ---------- 13: twins ----------
@@ -420,7 +418,7 @@ def s26(S):
     o = lambda t: 2.5 * (1 - sm(t, -.3, .9))
     L = Lock(S, Key(RIGHT, head="twin", name="Twin"), o, lambda t: 40 * sm(t, 1.3, S.dur + .4), plugcut=False)
     ln, st = L.line(color=GREEN, k=7)
-    B.track(st, "default_value", lambda t: 7 * sm(t, .85, 1.1) * (1 - sm(t, 1.3, 1.5)), S)
+    B.track(st, "default_value", lambda t: 1.5 + 5.5 * sm(t, .85, 1.1) * (1 - sm(t, 1.3, 1.5)), S)
     c = Vector(C) + Vector((-1.3, 0, -.4))
     cam(S, lambda t: (orbit(c, 21 - 2 * sm(t, 0, S.dur), -14 + 5 * t, 10), c), 50, .25)
 
@@ -435,6 +433,7 @@ def s27(S):
     Door(S, live=sl)
     L = Lock(S, Key(RIGHT), lambda t: 0, cut=sl)
     ln, st = L.line(color=GREEN, k=5)
+    bore = B.point("Bore", (2.5, .8, -1.2), 60, .6, (1, .95, .85)); bore.visible_camera = False
     c = Vector(C) + Vector((-.6, 0, -.4))
     cam(S, lambda t: (orbit(c, 13 + 12 * sm(t, 0, S.dur + .3), -8, 8 + 6 * sm(t, 0, S.dur)), c), 50, .3)
 
@@ -446,7 +445,7 @@ def s28(S):
     t0 = S.cue("feels") - .3
     an = lambda t: 90 * sm(t, t0, t0 + .9)
     hinge = B.empty("Hinge", (0, 30, 0))
-    sw = lambda t: 72 * sm(t, t0 + .95, S.dur - .25)          # opens fully before the end: no stop mid-swing
+    sw = lambda t: 58 * sm(t, t0 + .9, S.dur - .55)           # opens and comes to rest before the last frame
     B.track(hinge, "rotation_euler", lambda t: (0, 0, math.radians(sw(t))), S)
     d = Door(S, frame=False, wall=False)
     d.root.parent = hinge
@@ -459,9 +458,9 @@ def s28(S):
     hall.visible_camera = False
     box("HallWall", 34, 36, -80, 60, -70, 50, M("HallM", hexc("#FFB86B"), .6, 0, grain=(4, .15)))    # a warm room behind the door
     box("HallFloor", 9, 36, -80, 60, -62, -60, M("HallF", hexc("#E58B4E"), .5, 0, grain=(3, .2)))
-    lk = lambda t: Vector((30 * sin(math.radians(sw(t))), 30 - 30 * cos(math.radians(sw(t))), 0))   # the lock, riding the door
-    c = lambda t: lk(t) * .55 + Vector((0, -3, -2)).lerp(Vector((0, -9, -4)), sm(t, 0, S.dur))
-    cam(S, lambda t: (c(t) + Vector((-22 - 8 * sm(t, 0, S.dur), -9 - 6 * sm(t, 0, S.dur), 5)), c(t)), 50, .6)
+    # a fixed camera outside, a little to the latch side: the key stays in view on the door's face as it swings in
+    c = lambda t: Vector((4, -2, -3)).lerp(Vector((20, -3, -6)), sm(t, .3, S.dur))
+    cam(S, lambda t: (Vector((-36, -9, 5)).lerp(Vector((-44, -10, 5)), sm(t, 0, S.dur)), c(t)), 32, 1.5)
 
 
 if __name__ == "__main__":

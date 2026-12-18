@@ -1,0 +1,349 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  2.3,
+  3.9,
+  7.067,
+  8.4,
+  10.1,
+  11.733,
+  13.4,
+  15.2,
+  18.0,
+  20.167,
+  22.2,
+  25.2,
+  26.967,
+  28.8,
+  30.033,
+  32.7,
+  34.0,
+  37.0,
+  39.1,
+  40.967,
+  44.6,
+  47.067,
+  49.267,
+  52.2,
+  53.733,
+  55.7,
+  58.667
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.18,
+   "text": "Your lock has"
+  },
+  {
+   "in": 1.18,
+   "out": 2.34,
+   "text": "no brain"
+  },
+  {
+   "in": 2.34,
+   "out": 2.98,
+   "text": "but it knows"
+  },
+  {
+   "in": 2.98,
+   "out": 3.935,
+   "text": "your key"
+  },
+  {
+   "in": 3.935,
+   "out": 5.035,
+   "text": "We cut one"
+  },
+  {
+   "in": 5.035,
+   "out": 6.035,
+   "text": "open to look"
+  },
+  {
+   "in": 6.035,
+   "out": 7.1,
+   "text": "inside"
+  },
+  {
+   "in": 7.1,
+   "out": 8.08,
+   "text": "The gold part"
+  },
+  {
+   "in": 8.08,
+   "out": 9.24,
+   "text": "that turns is"
+  },
+  {
+   "in": 9.24,
+   "out": 10.14,
+   "text": "the plug"
+  },
+  {
+   "in": 10.14,
+   "out": 11.08,
+   "text": "Springs push"
+  },
+  {
+   "in": 11.08,
+   "out": 12.16,
+   "text": "blue pins down"
+  },
+  {
+   "in": 12.16,
+   "out": 13.44,
+   "text": "onto red pins"
+  },
+  {
+   "in": 13.44,
+   "out": 15.03,
+   "text": "Without a key"
+  },
+  {
+   "in": 15.24,
+   "out": 16.16,
+   "text": "blue pins poke"
+  },
+  {
+   "in": 16.16,
+   "out": 17.02,
+   "text": "into the plug"
+  },
+  {
+   "in": 17.02,
+   "out": 18.065,
+   "text": "and block it"
+  },
+  {
+   "in": 18.065,
+   "out": 18.945,
+   "text": "As your key"
+  },
+  {
+   "in": 18.945,
+   "out": 20.205,
+   "text": "slides in"
+  },
+  {
+   "in": 20.205,
+   "out": 21.105,
+   "text": "red pins ride"
+  },
+  {
+   "in": 21.105,
+   "out": 22.26,
+   "text": "over its bumps"
+  },
+  {
+   "in": 22.26,
+   "out": 23.34,
+   "text": "The right bumps"
+  },
+  {
+   "in": 23.34,
+   "out": 24.86,
+   "text": "push each blue"
+  },
+  {
+   "in": 24.86,
+   "out": 26.0,
+   "text": "pin just out"
+  },
+  {
+   "in": 26.0,
+   "out": 27.03,
+   "text": "of the plug"
+  },
+  {
+   "in": 27.03,
+   "out": 27.81,
+   "text": "Now nothing"
+  },
+  {
+   "in": 27.81,
+   "out": 28.85,
+   "text": "blocks the plug"
+  },
+  {
+   "in": 28.85,
+   "out": 30.095,
+   "text": "so it turns"
+  },
+  {
+   "in": 30.095,
+   "out": 31.295,
+   "text": "The plug turns"
+  },
+  {
+   "in": 31.295,
+   "out": 32.395,
+   "text": "a bar that"
+  },
+  {
+   "in": 32.395,
+   "out": 33.255,
+   "text": "moves the bolt"
+  },
+  {
+   "in": 33.255,
+   "out": 34.025,
+   "text": "back"
+  },
+  {
+   "in": 34.065,
+   "out": 35.085,
+   "text": "Your lock must"
+  },
+  {
+   "in": 35.085,
+   "out": 36.225,
+   "text": "stop wrong keys"
+  },
+  {
+   "in": 36.225,
+   "out": 37.045,
+   "text": "too"
+  },
+  {
+   "in": 37.045,
+   "out": 37.805,
+   "text": "If one bump"
+  },
+  {
+   "in": 37.805,
+   "out": 39.135,
+   "text": "is too low"
+  },
+  {
+   "in": 39.165,
+   "out": 39.945,
+   "text": "its blue pin"
+  },
+  {
+   "in": 39.945,
+   "out": 41.025,
+   "text": "stays in"
+  },
+  {
+   "in": 41.025,
+   "out": 41.605,
+   "text": "If one is"
+  },
+  {
+   "in": 41.605,
+   "out": 42.685,
+   "text": "too high"
+  },
+  {
+   "in": 42.685,
+   "out": 43.545,
+   "text": "its red pin"
+  },
+  {
+   "in": 43.545,
+   "out": 44.665,
+   "text": "pokes out"
+  },
+  {
+   "in": 44.665,
+   "out": 45.445,
+   "text": "Either way"
+  },
+  {
+   "in": 45.445,
+   "out": 46.425,
+   "text": "the plug can't"
+  },
+  {
+   "in": 46.425,
+   "out": 47.11,
+   "text": "turn"
+  },
+  {
+   "in": 47.11,
+   "out": 48.17,
+   "text": "One bump can"
+  },
+  {
+   "in": 48.17,
+   "out": 49.31,
+   "text": "be about four"
+  },
+  {
+   "in": 49.31,
+   "out": 50.39,
+   "text": "sheets of paper"
+  },
+  {
+   "in": 50.39,
+   "out": 51.33,
+   "text": "taller than"
+  },
+  {
+   "in": 51.33,
+   "out": 52.26,
+   "text": "the next"
+  },
+  {
+   "in": 52.26,
+   "out": 53.12,
+   "text": "Rarely"
+  },
+  {
+   "in": 53.12,
+   "out": 53.8,
+   "text": "a stranger's"
+  },
+  {
+   "in": 53.8,
+   "out": 54.56,
+   "text": "key fits your"
+  },
+  {
+   "in": 54.56,
+   "out": 55.52,
+   "text": "lock too"
+  },
+  {
+   "in": 55.76,
+   "out": 57.02,
+   "text": "So your lock"
+  },
+  {
+   "in": 57.02,
+   "out": 57.96,
+   "text": "doesn't know"
+  },
+  {
+   "in": 57.96,
+   "out": 58.72,
+   "text": "you"
+  },
+  {
+   "in": 58.72,
+   "out": 59.7,
+   "text": "It just feels"
+  },
+  {
+   "in": 59.7,
+   "out": 60.72,
+   "text": "for the right"
+  },
+  {
+   "in": 60.72,
+   "out": 61.655,
+   "text": "bumps"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "INSIDE THE DOOR",
+   "in": 30.183,
+   "next": 32.7
+  }
+ ],
+ "keyed": []
+}

@@ -20,7 +20,7 @@ WRONG = [2, 5, 1, 3, 2]                  # pin 2 cut too deep (its top pin stays
 H = lambda d: TOP - STEP * d              # height of a cut
 LEN = [R - H(d) for d in RIGHT]           # bottom pins are made for this key
 
-TEAL, GOLD, RED, BLUE = hexc("#12A99B"), hexc("#FFB726"), hexc("#FF2E3E"), hexc("#1E63FF")
+TEAL, GOLD, RED, BLUE = hexc("#12A99B"), hexc("#FFC72C"), hexc("#FF2E3E"), hexc("#1E63FF")
 LIME, SILVER, ORANGE, VIOLET = hexc("#A8E61D"), hexc("#BCC6D6"), hexc("#FF7A1A"), hexc("#7A4DFF")
 MINT = hexc("#B9FFE9")
 
@@ -34,7 +34,7 @@ def mats():
         red=M("RedPin", RED, .22, .03, metal=.25, coat=.6), blue=M("BluePin", BLUE, .22, .03, metal=.25, coat=.6),
         spring=M("Spring", LIME, .22, 0, metal=.35, coat=.5), key=M("KeyM", SILVER, .24, .022, metal=.65, brushed=((.5, 10, 10), 7, .10)),
         keycut=M("KeyCut", hexc("#FFFFFF"), .18, .022, metal=.6), head=M("KeyHead", ORANGE, .32, .06, coat=.5, grain=(60, .05)),
-        wrong=M("WrongHead", hexc("#8E95A6"), .32, .06, coat=.5, grain=(60, .05)), twin=M("TwinHead", hexc("#2FB7E8"), .32, .06, coat=.5, grain=(60, .05)), steel=M("Steel", hexc("#C9D2E0"), .28, .03, metal=.9))
+        wrong=M("WrongHead", hexc("#6E7788"), .32, .06, coat=.5, grain=(60, .05)), twin=M("TwinHead", hexc("#2FB7E8"), .32, .06, coat=.5, grain=(60, .05)), steel=M("Steel", hexc("#C9D2E0"), .28, .03, metal=.9))
 
 
 # ---------- solids ----------
@@ -94,7 +94,7 @@ def keyway(d=0.0):
 
 class Key:
     """The key: an outline with five flat-bottomed cuts. `h(x)` is its top edge at x when fully in."""
-    TIP, STOP = 4.15 + .62, -.36
+    TIP, STOP = 5.05, -.36          # long enough that the tip ramp ends before cut 5's pin (contact check, draft)
 
     def __init__(self, cuts, head="head", name="Key", parent=None, detail=True):
         self.cuts = cuts
@@ -136,7 +136,7 @@ class Key:
         z = TOP
         for c, x0 in zip(self.cuts, XP):
             z = min(z, H(c) + max(0, abs(x - x0) - .11) * 1.0)
-        return min(z, -.62 + (self.TIP - x) * 1.0) if x <= self.TIP + .05 else -9
+        return min(z, -.62 + (self.TIP - x) * 2.0) if x <= self.TIP + .05 else -9
 
     def rest(self, i, out=0.0):
         """Height of bottom pin i's tip when the key is pulled out by `out`: the highest place its cone touches."""
@@ -315,7 +315,7 @@ class Lock:
         a = abs(self.turn(t))
         return z if a < .6 else max(z if a < 8 else 0, R)           # once the plug has turned, the top pin stands on the plug
 
-    def line(self, t0=None, color=MINT, k=6, y=-.32, w=.035, x0=.35, x1=LP - .2):
+    def line(self, t0=None, color=MINT, k=6, y=-.32, w=.06, x0=.35, x1=LP - .2):
         """The glowing line where plug meets housing."""
         m = glow("LineG", color, k)
         o = box("Line", x0, x1, y - w * .5, y + w * .5, R - w / 2, R + w / 2, m)
