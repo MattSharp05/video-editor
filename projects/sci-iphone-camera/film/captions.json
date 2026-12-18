@@ -1,3 +1,30 @@
-{"replace": [["fourteen", "14"], ["forty-eight", "48"]],
- "cards": [{"shot": "s01", "in": 0, "out": "end", "text": "THE CHIP SEES GRAY", "y": 360, "size": 96},
-           {"shot": "s02", "in": 0, "out": "end", "text": "THE CHIP SEES GRAY", "y": 360, "size": 96}]}
+{
+ "replace": [
+  [
+   "fourteen",
+   "14"
+  ],
+  [
+   "forty-eight",
+   "48"
+  ]
+ ],
+ "cards": [
+  {
+   "shot": "s01",
+   "in": 0,
+   "out": "end",
+   "text": "INSIDE A PHONE CAMERA",
+   "y": 300,
+   "size": 92
+  },
+  {
+   "shot": "s02",
+   "in": 0,
+   "out": "end",
+   "text": "THE CHIP SEES GRAY",
+   "y": 300,
+   "size": 92
+  }
+ ]
+}

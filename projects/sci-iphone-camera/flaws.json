@@ -1,6 +1,492 @@
 [
- {"id": "F01", "time_s": 5.5, "what": "s03 exploded camera sits small in the middle of the frame with empty sky above and below", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
- {"id": "F02", "time_s": 17.0, "what": "s07/s08/s12 the picture on the chip looks hazy and low in contrast (glossy coat reflects the bright sweep)", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
- {"id": "F03", "time_s": 20.2, "what": "s09 opens on a blurred extreme close-up inside the lens before the pull-back", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""},
- {"id": "F04", "time_s": 56.5, "what": "s21 the colour duck mosaic fills the frame; the camera should pull back far enough to see the whole duck", "found_by": "self (draft sheet)", "severity": "should", "status": "open", "checked_by": "", "why_left": ""}
+ {
+  "id": "F01",
+  "time_s": 5.5,
+  "what": "s03 exploded camera sits small in the middle of the frame with empty sky above and below",
+  "found_by": "self (draft sheet)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F02",
+  "time_s": 17.0,
+  "what": "s07/s08/s12 the picture on the chip looks hazy and low in contrast (glossy coat reflects the bright sweep)",
+  "found_by": "self (draft sheet)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F03",
+  "time_s": 20.2,
+  "what": "s09 opens on a blurred extreme close-up inside the lens before the pull-back",
+  "found_by": "self (draft sheet)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F04",
+  "time_s": 56.5,
+  "what": "s21 the colour duck mosaic fills the frame; the camera should pull back far enough to see the whole duck",
+  "found_by": "self (draft sheet)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F05",
+  "time_s": 0.0,
+  "what": "Whole film has a milky white haze: pale gray-blue sky, lifted blacks, desaturated grass and screen. Opposite of the bright, punchy look wanted. Fix: drop the mist/volume or the Filmic 'very high contrast'-less view; use AgX Punchy or Filmic High Contrast, raise saturation ~15%, make the sky a clear saturated blue (Nishita sky with lower air/dust, or a gradient world).",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F06",
+  "time_s": 1.9,
+  "what": "The shutter tap never happens: the finger hovers at the right frame edge and never touches the white button. Fix: animate the fingertip onto the button at ~1.6 s with a little squash and a white flash/ring on the button.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: full-size strip s01 f36-46; measured finger pad to glass -0.18 mm at f41-45 (touching), pad over the button",
+  "why_left": ""
+ },
+ {
+  "id": "F07",
+  "time_s": 0.5,
+  "what": "Title 'THE CHIP SEES GRAY' sits right across the top of the phone (covering the Dynamic Island and the top of the preview) for 4 s. Fix: move it into the empty sky above the phone (~10-12% height) or frame the phone lower.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F08",
+  "time_s": 0.0,
+  "what": "The real duck is hidden behind the phone, so the viewer sees two ducks (one peeking out) and doesn't get 'phone aimed at duck'. Fix: offset the camera so the real duck sits clearly beside/behind the phone, in focus, or open on a 1 s over-the-shoulder showing both.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F09",
+  "time_s": 6.5,
+  "what": "Exploded view holds ~4 s (4.5-8.5) with only a slow drift; parts occupy the middle third with large empty gray-blue areas, and the top part (sapphire cover + spring) reads as scattered scribbles. Fix: push in ~25% so the stack fills the height, highlight each part as it's named (lenses glow, motor coil pulses, chip lights up), and make the spring a clear silver zigzag and the cover a thicker glass disc with a rim highlight.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F10",
+  "time_s": 6.5,
+  "what": "Caption at ~78% covers the chip package and flex cable, the part named 'chip' at 7.5 s. Fix: frame the stack higher or move captions to ~85% for this shot.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F11",
+  "time_s": 9.5,
+  "what": "Ray shot: both rays seem to start at the duck's beak, the phone is cut off at the right edge and its camera bump is not visible, so the rays end in mid-air. Fix: widen slightly or swing the camera so the phone's back camera lens is in frame; start the green ray from a grass tuft, the yellow from the duck's head; end both inside the lens with a small glint.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F12",
+  "time_s": 11.5,
+  "what": "Cutaway: the 'seven lenses' are not readable; the teal stepped barrel walls dominate and the rays hardly bend (they wiggle like noodles). Fix: make the lens elements tinted/brighter glass with rim highlights, number or pulse them 1-7 as the VO says 'seven', and make the rays visibly kink at each lens surface and cross into a clear focal point.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F13",
+  "time_s": 15.0,
+  "what": "Rays land on the chip but the upside-down picture isn't clear until the cut at 16.5 s; the image under the rays is a ghostly blob behind the cable bundle. Fix: fade the rays out as the image brightens, and make the projected duck bright and obviously upside-down before the cut.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F14",
+  "time_s": 16.5,
+  "what": "Chip image shots (16.5-18.5, 27-29) are washed and low contrast: a pale picture on a pale lilac chip under gray light. Fix: make the projected image emissive/glowing (as the key says) and darken the surroundings slightly with colour (deep purple silicon), not gray.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F15",
+  "time_s": 20.0,
+  "what": "Motor section (20-24 s) is the most confusing part: fast push into an unreadable close-up of teal walls, glass and a pearl-like coil; the 'gold wire' is a cream stick; nothing visibly moves. Fix: one steady 3/4 view of the barrel with the coil (smooth copper windings, not beads), pink magnet beside it, a bright gold wire glowing as power arrives, and the whole lens stack sliding up/down a clear distance with a little arrow.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F16",
+  "time_s": 24.5,
+  "what": "'So the lens stack moves' (24.5-26.5) is a 2.5 s static close-up of rays over the chip with no visible movement; the stack never moves. Fix: show the stack moving and the ray focal point sliding onto the chip surface (blur-to-sharp in the same shot).",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F17",
+  "time_s": 31.5,
+  "what": "Light reads as white needles/grains of rice and the 'gold bits of electricity' are tiny specks, so 'light knocks loose bits' is barely visible. Fix: make photons glowing yellow-white balls with short trails, and on impact pop 2-3 bright gold spheres (emissive) that bounce and settle; push in so a few buckets fill the frame.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F18",
+  "time_s": 35.0,
+  "what": "35-38.5 s: a wide shot of a floating grid slab in a gray void with only a thin white scan line crossing; holds ~3.5 s and 'measures how full' isn't shown. Fix: use a gauge/level indicator popping up per bucket or the fill levels glowing as the scan passes; replace gray void with a coloured gradient background.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F19",
+  "time_s": 39.5,
+  "what": "Numbers float in front of the cups at mixed depths, overlap each other and get cut at both edges; they read as wallpaper rather than 'this bucket = this number'. Fix: fewer, bigger numbers sitting on the bucket rims, appearing in a wave, frame so none are cut off.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F20",
+  "time_s": 41.5,
+  "what": "'Numbers become gray tiles' is invisible: a distant wide grid with tiny gray dots, then 42-43 s holds a colourless gray bucket field (the dullest moment of the film). Fix: close-up of numbers flipping into gray tiles of matching brightness forming a gray duck image; keep the purple floor saturated.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F21",
+  "time_s": 43.5,
+  "what": "Colour windows dropping in read as red and green smoke/fog: motion blur on the falling windows turns them into clouds (f_44.5). Fix: cut motion blur for this shot or slow the drop so each glassy tile is crisp as it lands, with a small bounce.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F22",
+  "time_s": 47.5,
+  "what": "The R/G/B beam lands on a green tile (or between tiles) though the VO says a red window; green and blue 'bounce' reads as a V-shaped beam, and the beams are pale pastel. Fix: centre one clearly red tile, highlight it, make the beams saturated and thicker, and show green/blue hitting and ricocheting off with a little splash.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F23",
+  "time_s": 49.5,
+  "what": "Numbers on the colour tiles are small and the red '133' labels look like little flags/stickers; muddy layering. Fix: one big number on the hero red tile, others smaller and faded.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "s19 now shows one large hero number with dim neighbours; the neighbour numbers stay small on purpose so the eye goes to the hero."
+ },
+ {
+  "id": "F24",
+  "time_s": 51.0,
+  "what": "51-53 s: static hold on the colour grid with no change for ~2.5 s while the VO says 'the phone guesses'. Fix: start the arcs here or slow push toward the hero red bucket.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F25",
+  "time_s": 53.0,
+  "what": "Borrowing arcs: only green arcs are visible (blue missing), they spray outward like a fountain, and the red target bucket can't be found. Fix: arcs from 2 green + 2 blue neighbours converge INTO one highlighted red bucket, then it glows the mixed colour.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F26",
+  "time_s": 54.5,
+  "what": "Transition from colour tiles to glowing buckets is a messy blur of tiles lifting off; then 55 s shows the glowing buckets far away and tiny. Fix: cleaner dissolve or windows fade transparent, and hold a top-down view where the coloured buckets clearly form the duck.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F27",
+  "time_s": 55.5,
+  "what": "Duck mosaic (55.5-57.5): camera too close (only the beak), tilted plane with gray void at the bottom, pastel washed-out colours; a 10-year-old won't see a duck. Fix: top-down pull-back revealing the whole duck in saturated pixels, plane filling the frame, no gray void; end with the pixels sharpening into the photo.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F28",
+  "time_s": 58.0,
+  "what": "Ending shot (58-61, ~3.5 s) is nearly identical to the opening: same live preview, same hazy screen, phone cut off on the left at 60 s; no payoff that a photo was taken. Fix: show the captured photo snapping into the thumbnail/gallery in full colour, brighten the screen (emissive), keep the phone fully in frame, slow push to the duck.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F29",
+  "time_s": 2.5,
+  "what": "Story order: the gray-chip claim (2.5-4 s) appears with an upside-down gray chip image before the viewer knows what the chip is or that images are flipped; good hook but may confuse. Fix: keep the hook, but make it read as 'a gray picture' (right-way-up) or add a quick label 'the camera chip'.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "The voice is recorded and the script passed review; the chip is shown upside down for a second before the lens line explains it. Reordering lines would need a new take and break the hook's contradiction."
+ },
+ {
+  "id": "F30",
+  "time_s": 12.0,
+  "what": "Camera move into the cutaway (11-14.5 s) keeps pushing and tilting while rays wiggle, then cuts to an overlapping close-up; a little disorienting. Fix: hold the cutaway steady 1 s, then one smooth push.",
+  "found_by": "art judge v0 (fresh agent, draft frames)",
+  "severity": "nice",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F31",
+  "time_s": 0,
+  "what": "The top title 'THE CHIP SEES GRAY' is on screen from the very first frame, before the gray chip image appears at 2.5 s. It gives away the twist before the picture sets it up, and it vanishes at 4.5 s, so it reads like a leftover label rather than a question the video answers.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F32",
+  "time_s": 0.5,
+  "what": "For the first 2.5 s the picture is an almost still shot of a phone pointed at a duck, with slow captions ('Your iPhone' / 'takes color' / 'photos'). Nothing surprising happens until the cut at 2.5 s, and with the sound off that is a long time.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F33",
+  "time_s": 2.5,
+  "what": "The gray chip picture is already upside down here, but the video doesn't explain the upside-down part until 17 s. At first glance it looks like a mistake, and it pulls attention away from the 'gray' point the caption is making.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Same as F29: the upside-down picture is explained at 15-17 s, the order the script review approved."
+ },
+ {
+  "id": "F34",
+  "time_s": 4.5,
+  "what": "The exploded part stack (4.5-8 s): the captions say 'lenses', 'a motor', 'and a chip', but nothing on screen lights up, gets a label or moves to show which piece is which. I couldn't tell whether the motor was the pink blocks or the copper ring, or which layer was the chip.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F35",
+  "time_s": 9.5,
+  "what": "'In an iPhone' / '14 Pro' sits over a shot of light beams going from the duck to the phone, then the sentence finishes ('seven lenses') in a different shot at 11 s. On its own, '14 Pro' tells a silent viewer nothing and doesn't match the beams.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F36",
+  "time_s": 11.5,
+  "what": "'bend light from this little duck': the rays come straight down from the top of the frame and there is no duck in the shot, so it isn't clear the light is coming from the duck.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F37",
+  "time_s": 16.5,
+  "what": "The tiny picture on the chip is shown in full color (16.5-18.5 s, and again at 27-29 s), even though the opening showed the chip seeing gray. Picture and lesson contradict each other: if the chip can't see color, this image should be gray.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F38",
+  "time_s": 20.0,
+  "what": "'the motor moves the lenses' / 'A coil gets power and pushes on magnets' (20-24 s): close-ups of teal walls, a copper coil and a pink block. I couldn't tell which part was the magnet, and nothing visibly pushes or moves.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F39",
+  "time_s": 25.0,
+  "what": "'so the lens stack moves' (24.5-26.5 s): the five frames look the same, with no lens movement and no change in focus. The motion that the caption is about can't be seen.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F40",
+  "time_s": 30.0,
+  "what": "The buckets already have orange stuff in them before 'Light knocks bits of electricity loose' (31.5 s), so filling them with light doesn't read as cause and effect.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "nice",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F41",
+  "time_s": 37.5,
+  "what": "The caption 'is' stays on screen alone for about 1 s (37.5-38 s). It looks like a stuck caption.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "nice",
+  "status": "left",
+  "checked_by": "self",
+  "why_left": "Captions follow the voice's word timing; 'is' sits alone during a natural pause. Holding it with the next words would make the caption run ahead of the voice."
+ },
+ {
+  "id": "F42",
+  "time_s": 47.0,
+  "what": "'A red window lets only red light in': three beams (red, green, blue) come down, but the tile they hit looks green, not red, and it's hard to tell which beam goes in and which bounces off. This is the key moment of the video and it's ambiguous.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F43",
+  "time_s": 49.5,
+  "what": "'That bucket's number means red': numbers pop up over many tiles at once (101, 62, 140, 159...), so I couldn't tell which bucket 'that bucket' is. Only one number should appear, on the red window that was just hit.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F44",
+  "time_s": 51.0,
+  "what": "'The phone guesses' (51-52.5 s): nothing changes in the picture. The arcs from nearby buckets only start at 53 s, so the guessing and the picture are out of step.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "nice",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F45",
+  "time_s": 54.5,
+  "what": "The colored windows fly away and the buckets suddenly hold colored liquid. It's unclear why the windows left or what the colored buckets mean.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F46",
+  "time_s": 55.5,
+  "what": "'So the chip only measures light' plays over a COLOR pixel mosaic of the duck. The caption says no color while the picture shows color. A gray mosaic turning into color as the windows' information is added would make the point.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F47",
+  "time_s": 58.0,
+  "what": "'The windows tell your phone the colors': the picture just cuts back to the opening shot. Nothing shows the windows turning the gray picture into the color photo, so the last line isn't shown, it's only said.",
+  "found_by": "sound-off viewer v0 (fresh agent)",
+  "severity": "should",
+  "status": "fixed",
+  "checked_by": "self: fixes1/fixes2 key-frame tests (third size); re-checked by the fresh viewer on the final MP4",
+  "why_left": ""
+ },
+ {
+  "id": "F48",
+  "time_s": 24.7,
+  "what": "Measured: at full travel (+0.30 mm) the barrel top (z 7.30) would cut 0.05 mm into the sapphire cover (bottom z 7.25)",
+  "found_by": "self (measured contact before the full render)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: cover moved to z 7.42-7.72; barrel top max 7.30, gap 0.12 mm",
+  "why_left": ""
+ },
+ {
+  "id": "F49",
+  "time_s": 24.7,
+  "what": "Measured: the leaf spring ring (fixed, z 6.05) would cut into the moving lens carrier (top z 5.9 + 0.30)",
+  "found_by": "self (measured contact before the full render)",
+  "severity": "must",
+  "status": "fixed",
+  "checked_by": "self: spring now rides on the carrier top (z 5.90-5.97, parented to the moving stack); arms clear the magnets (5.845 > 5.6)",
+  "why_left": ""
+ }
 ]

@@ -157,7 +157,7 @@ class Module:
     LAYERS = ("flex", "chip", "ir", "base", "magnets", "coil", "barrel", "spring", "can", "cover")
 
     def __init__(self, S, half=False, parent=None, explode=None, shift=None, image=None, parts=None, cover=True, can=True, glow_coil=None, glow_part=None):
-        self.S, self.half = S, half
+        self.S, self.half, self.exploded = S, half, bool(explode)
         self.root = B.empty("Module")
         if parent:
             self.root.parent = parent
@@ -295,21 +295,16 @@ class Module:
         self.coil_glow = b.inputs["Emission Strength"]
         if glow_coil:
             B.track(self.coil_glow, "default_value", lambda t: .9 * glow_coil(t), self.S)
-        turns, layers = 22, 3
-        for L_ in range(layers):
-            r = 4.88 + L_ * .19
-            pts = []
-            a_end = 2 * pi * turns
-            for i in range(turns * 40 + 1):
-                a = a_end * i / (turns * 40)
-                if self.half and sin(a) < -0.02:
-                    if pts:
-                        w = tube("Coil", pts, .09, cm, 8, caps=True); w.parent = P; pts = []
-                    continue
-                pts.append((r * cos(a), r * sin(a), 2.4 + 3.0 * i / (turns * 40)))
-            if len(pts) > 1:
-                w = tube("Coil", pts, .09, cm, 8, caps=True)
-                w.parent = P
+        # 66 turns (22 per layer, 3 layers) packed into a band: the winding shows as fine grooves, one per turn
+        nt = cm.node_tree
+        tc, sz = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Object"], sz.inputs[0])
+        from kit import math_ as _m
+        groove = _m(nt, "ABSOLUTE", _m(nt, "SINE", _m(nt, "MULTIPLY", sz.outputs["Z"], pi * 22 / 3.0)))
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .9; bp.inputs["Distance"].default_value = .03
+        nt.links.new(groove, bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+        w = revolve("Coil", [(4.86, 2.4), (5.32, 2.4), (5.36, 2.5), (5.36, 5.3), (5.32, 5.4), (4.86, 5.4)], cm, self.half, 160, smooth=True)
+        w.parent = P
         self.coil_obj = cm
         self.hl_coil = b
 
@@ -348,9 +343,9 @@ class Module:
 
     def spring(self):
         """The flat leaf spring that holds the lens carrier: a thin ring with zigzag arms to the frame corners."""
-        P = self.L["spring"]
+        P = self.L["spring"] if self.exploded else self.moving      # it rides on the carrier's top (measured: carrier top z 5.9)
         sm = B.mat("SpringM", (.88, .90, .95), .18, metal=1.0)
-        r = revolve("SpringRing", [(4.3, 6.05), (5.0, 6.05), (5.0, 6.12), (4.3, 6.12)], sm, self.half, 96, smooth=False)
+        r = revolve("SpringRing", [(4.3, 5.90), (5.0, 5.90), (5.0, 5.97), (4.3, 5.97)], sm, self.half, 96, smooth=False)
         r.parent = P
         for q in range(4):
             a = pi / 4 + q * pi / 2
@@ -361,7 +356,7 @@ class Module:
                 u = i / 30
                 rr = 5.0 + 3.2 * u
                 aa = a + .35 * sin(u * pi * 3) * (1 - u)
-                pts.append((rr * cos(aa), rr * sin(aa), 6.085))
+                pts.append((rr * cos(aa), rr * sin(aa), 5.935))
             w = tube("SpringArm", pts, .09, sm, 6)
             w.parent = P
 
@@ -378,9 +373,9 @@ class Module:
 
     def cover(self):
         P = self.L["cover"]
-        c = revolve("Cover", [(0.001, 7.25), (4.6, 7.25), (4.6, 7.55), (0.001, 7.55)], glass("Sapphire", (.92, .98, 1.0), 1.77, .01), self.half, 128, smooth=False)
+        c = revolve("Cover", [(0.001, 7.42), (4.6, 7.42), (4.6, 7.72), (0.001, 7.72)], glass("Sapphire", (.92, .98, 1.0), 1.77, .01), self.half, 128, smooth=False)
         c.parent = P
-        ring = revolve("CoverRing", [(4.6, 7.2), (5.3, 7.2), (5.3, 7.62), (4.6, 7.62)], self.own("CoverRingM", (.55, .40, .90), .2, metal=1.0), self.half, 128, smooth=False)
+        ring = revolve("CoverRing", [(4.6, 7.37), (5.3, 7.37), (5.3, 7.79), (4.6, 7.79)], self.own("CoverRingM", (.55, .40, .90), .2, metal=1.0), self.half, 128, smooth=False)
         ring.parent = P
         self.rim("CoverRing", ring, (.70, .90, 1.0), "cover")
 
@@ -643,7 +638,7 @@ def duck(loc=(0, 0, 0), size=90.0, rot=0.0):
 
 def garden(S, center=(0, 0, 0), radius=900.0, seed=3, flowers=True, sun_az=-35.0):
     """Sunny lawn, flowers, a bright sky (mm). The duck and phone are added by the shot."""
-    B.world((.70, .86, 1.0), 1.25, (.12, .38, 1.0))
+    B.world((.55, .80, 1.0), 1.15, (.06, .30, 1.0))
     gm = B.mat("LawnM", (.07, .30, .03), .85, noise=(.03, (.20, .52, .06), .8), bump=(.6, .6))
     g = B.prim("plane", "Lawn", gm, center, size=radius * 2)
     r = random.Random(seed)

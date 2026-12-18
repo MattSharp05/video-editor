@@ -1,0 +1,549 @@
+{
+ "cues": [
+  {
+   "t": 1.37,
+   "src": "screen-tap.flac",
+   "gain": -16,
+   "note": "finger taps the shutter",
+   "word": "photos"
+  },
+  {
+   "t": 1.41,
+   "src": "dslr-shutter.flac",
+   "gain": -15,
+   "note": "the phone takes the picture"
+  },
+  {
+   "t": 2.28,
+   "src": "whoosh-fast.flac",
+   "gain": -15,
+   "note": "whip inside the phone"
+  },
+  {
+   "t": 2.7,
+   "src": "synth-glide-gray",
+   "gain": -22,
+   "note": "gray duck: no colour"
+  },
+  {
+   "t": 2.97,
+   "src": "synth-note-784",
+   "gain": -15,
+   "note": "chip lights",
+   "word": "chip"
+  },
+  {
+   "t": 4.45,
+   "src": "whoosh-deep.flac",
+   "gain": -20,
+   "note": "the camera drifts apart",
+   "bed": true
+  },
+  {
+   "t": 5.33,
+   "src": "synth-note-523",
+   "gain": -15,
+   "note": "cover lights",
+   "word": "cover"
+  },
+  {
+   "t": 5.95,
+   "src": "synth-note-587",
+   "gain": -15,
+   "note": "lenses lights",
+   "word": "lenses"
+  },
+  {
+   "t": 7.21,
+   "src": "synth-note-659",
+   "gain": -15,
+   "note": "motor lights",
+   "word": "motor"
+  },
+  {
+   "t": 8.633,
+   "src": "synth-air-1",
+   "gain": -21,
+   "note": "light streams from the duck",
+   "bed": true
+  },
+  {
+   "t": 11.04,
+   "src": "synth-note-523",
+   "gain": -21,
+   "note": "lens counts",
+   "word": "seven"
+  },
+  {
+   "t": 11.11,
+   "src": "synth-note-587",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 11.18,
+   "src": "synth-note-659",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 11.25,
+   "src": "synth-note-698",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 11.32,
+   "src": "synth-note-784",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 11.39,
+   "src": "synth-note-880",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 11.46,
+   "src": "synth-note-988",
+   "gain": -21,
+   "note": "lens counts"
+  },
+  {
+   "t": 15.75,
+   "src": "synth-note-784",
+   "gain": -15,
+   "note": "the picture glows on the chip",
+   "word": "picture"
+  },
+  {
+   "t": 17.02,
+   "src": "synth-glide-flip",
+   "gain": -18,
+   "note": "upside down",
+   "word": "upside"
+  },
+  {
+   "t": 18.267,
+   "src": "synth-glide-blur",
+   "gain": -21,
+   "note": "the picture goes blurry"
+  },
+  {
+   "t": 20.3,
+   "src": "servo-arm.flac",
+   "gain": -22,
+   "note": "motor named",
+   "word": "motor",
+   "after": 20.3
+  },
+  {
+   "t": 22.833,
+   "src": "electrical-hum.flac",
+   "gain": -27,
+   "note": "coil hums",
+   "bed": true
+  },
+  {
+   "t": 22.86,
+   "src": "electric-zap.flac",
+   "gain": -22,
+   "note": "power into the coil",
+   "word": "power"
+  },
+  {
+   "t": 24.26,
+   "src": "synth-glide-push",
+   "gain": -18,
+   "note": "the magnets push",
+   "word": "magnets"
+  },
+  {
+   "t": 25.82,
+   "src": "servo-arm.flac",
+   "gain": -20,
+   "note": "the lens stack slides",
+   "word": "moves",
+   "after": 26.02
+  },
+  {
+   "t": 28.01,
+   "src": "glass-ting.flac",
+   "gain": -15,
+   "note": "the duck snaps sharp",
+   "word": "sharp"
+  },
+  {
+   "t": 28.767,
+   "src": "whoosh-deep.flac",
+   "gain": -17,
+   "note": "dive into the chip"
+  },
+  {
+   "t": 30.725,
+   "src": "synth-note-659",
+   "gain": -17,
+   "note": "the bucket field",
+   "word": "buckets"
+  },
+  {
+   "t": 31.716,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.724,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.781,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.891,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.893,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.928,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 31.949,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.016,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.062,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.096,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.19,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.477,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.61,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.624,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 32.681,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.09,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.184,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.216,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.341,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.555,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.574,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.777,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.779,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.781,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.879,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 33.886,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.253,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.289,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.444,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.447,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.47,
+   "src": "synth-plink-2",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.665,
+   "src": "synth-plink-1",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 34.775,
+   "src": "synth-plink-0",
+   "gain": -31,
+   "note": "light knocks a bit loose"
+  },
+  {
+   "t": 35.333,
+   "src": "synth-air-scan",
+   "gain": -26,
+   "note": "the scan reads the buckets",
+   "bed": true
+  },
+  {
+   "t": 38.667,
+   "src": "tile-clicks.flac",
+   "gain": -22,
+   "note": "numbers pop up",
+   "bed": true
+  },
+  {
+   "t": 41.295,
+   "src": "synth-glide-nocolour",
+   "gain": -19,
+   "note": "numbers turn gray",
+   "word": "no"
+  },
+  {
+   "t": 43.6,
+   "src": "glass-ting.flac",
+   "gain": -21,
+   "note": "red windows land"
+  },
+  {
+   "t": 43.85,
+   "src": "synth-note-523",
+   "gain": -19,
+   "note": "red windows",
+   "word": "red"
+  },
+  {
+   "t": 44.38,
+   "src": "glass-ting.flac",
+   "gain": -21,
+   "note": "green windows land"
+  },
+  {
+   "t": 44.63,
+   "src": "synth-note-659",
+   "gain": -19,
+   "note": "green windows",
+   "word": "green"
+  },
+  {
+   "t": 45.06,
+   "src": "glass-ting.flac",
+   "gain": -21,
+   "note": "blue windows land"
+  },
+  {
+   "t": 45.31,
+   "src": "synth-note-784",
+   "gain": -19,
+   "note": "blue windows",
+   "word": "blue"
+  },
+  {
+   "t": 46.333,
+   "src": "synth-air-rgb",
+   "gain": -24,
+   "note": "light falls on the red window",
+   "bed": true
+  },
+  {
+   "t": 47.583,
+   "src": "synth-note-523",
+   "gain": -16,
+   "note": "red goes in"
+  },
+  {
+   "t": 47.683,
+   "src": "synth-note-1046",
+   "gain": -24,
+   "note": "green and blue bounce"
+  },
+  {
+   "t": 50.425,
+   "src": "pop-soft.flac",
+   "gain": -17,
+   "note": "the number glows red"
+  },
+  {
+   "t": 51.825,
+   "src": "synth-glide-lend-659",
+   "gain": -19,
+   "note": "neighbours lend green"
+  },
+  {
+   "t": 52.625,
+   "src": "synth-glide-lend-784",
+   "gain": -19,
+   "note": "neighbours lend blue"
+  },
+  {
+   "t": 53.525,
+   "src": "synth-note-523",
+   "gain": -17,
+   "note": "the red bucket takes its true colour"
+  },
+  {
+   "t": 53.625,
+   "src": "synth-note-659",
+   "gain": -17,
+   "note": "the red bucket takes its true colour"
+  },
+  {
+   "t": 53.725,
+   "src": "synth-note-784",
+   "gain": -17,
+   "note": "the red bucket takes its true colour"
+  },
+  {
+   "t": 53.825,
+   "src": "synth-note-1046",
+   "gain": -17,
+   "note": "the red bucket takes its true colour"
+  },
+  {
+   "t": 55.55,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "the windows lift away"
+  },
+  {
+   "t": 55.6,
+   "src": "synth-air-up",
+   "gain": -24,
+   "note": "rise over the colour picture",
+   "bed": true
+  },
+  {
+   "t": 58.467,
+   "src": "tile-clicks.flac",
+   "gain": -20,
+   "note": "the windows land again"
+  },
+  {
+   "t": 60.06,
+   "src": "synth-note-523",
+   "gain": -15,
+   "note": "the phone shows the colour duck",
+   "word": "colors"
+  },
+  {
+   "t": 60.16,
+   "src": "synth-note-659",
+   "gain": -15,
+   "note": "the phone shows the colour duck"
+  },
+  {
+   "t": 60.26,
+   "src": "synth-note-784",
+   "gain": -15,
+   "note": "the phone shows the colour duck"
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

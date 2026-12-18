@@ -83,11 +83,14 @@ m.sfx(c["s18"] + .2, ("synth-air-rgb", sweep(1.3, 3, 800, 5000)), -24, hi=None, 
 pl(c["s18"] + 1.45, 523, -16, None, "red goes in")
 pl(c["s18"] + 1.55, 1046, -24, None, "green and blue bounce")
 fx(w("red", 4) - .1, "pop-soft", -17, hi=5000, word=None, what="the number glows red")
-for wd, f in (("green", 659), ("blue", 784)):
-    m.sfx(w(wd, 2) - .1, (f"synth-glide-lend-{f}", glide(f * .75, f, .55)), -20, hi=3000, word=wd, what=f"neighbours lend {wd}")
+gs = w("guesses")
+for k_, (wd, f) in enumerate((("green", 659), ("blue", 784))):
+    m.sfx(gs + .15 + .8 * k_, (f"synth-glide-lend-{f}", glide(f * .75, f, .7)), -19, hi=3000, what=f"neighbours lend {wd}")
 for i, f in enumerate((523, 659, 784, 1046)):
-    pl(w("nearby") + .7 + .12 * i, f, -17, None, "the picture fills with colour")
-# s21-s22: the payoff
+    pl(gs + 1.85 + .1 * i, f, -17, None, "the red bucket takes its true colour")
+# s21-s23: the payoff
+fx(c["s21"] + .05, "whoosh-fast", -21, hi=5000, what="the windows lift away")
+fx(c["s22"] + .3, "tile-clicks", -20, hi=5000, dur=.5, what="the windows land again")
 m.sfx(c["s21"] + .1, ("synth-air-up", sweep(2.4, 4, 300, 3000)), -24, hi=None, bed=True, what="rise over the colour picture")
 for i, f in enumerate((523, 659, 784)):
     pl(w("colors") - .1 + .1 * i, f, -15, "colors" if i == 0 else None, "the phone shows the colour duck")
