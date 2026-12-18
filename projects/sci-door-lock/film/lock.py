@@ -11,10 +11,12 @@ R, LP = 1.27, 5.45                        # plug radius and length
 XP = [.98 + .80 * i for i in range(5)]    # pin places along the plug
 PR, CR = .285, .31                        # pin and chamber radius
 TOP, STEP = .55, .14                      # uncut key height, one step of cut
-FLOOR = -.42                              # where a pin rests with no key
+FLOOR = -.42                              # bottom of the pin holes in the plug
+REST = FLOOR - (.21 - .08)                # a bottom pin's tip with no key: its cone sits on the hole's edges, hanging into the slot
 CEIL, BTOP = 4.15, 4.62                   # top of the springs' holes, top of the housing
 DRV = 1.45                                # top pin length
-RIGHT = [2, 4, 1, 5, 3]
+RIGHT = [2, 3, 1, 5, 2]
+WRONG = [2, 5, 1, 3, 2]                  # pin 2 cut too deep (its top pin stays in), pin 4 not deep enough (its bottom pin pokes out)
 H = lambda d: TOP - STEP * d              # height of a cut
 LEN = [R - H(d) for d in RIGHT]           # bottom pins are made for this key
 
@@ -138,7 +140,7 @@ class Key:
 
     def rest(self, i, out=0.0):
         """Height of bottom pin i's tip when the key is pulled out by `out`: the highest place its cone touches."""
-        z = FLOOR
+        z = REST
         for k in range(-28, 29):
             u = k * .01
             z = max(z, self.h(XP[i] + out + u) - max(0, abs(u) - .08) * 1.0)
@@ -192,7 +194,7 @@ def coil(name, mat, turns=6.5, r=.205, w=.055, n=22, m=10):
 class Spring:
     """A real coil between z0(t) and a fixed top: rebuilt as a shape key pair (short, long), blended to the exact length."""
 
-    def __init__(self, S, name, mat, x, bottom, top=CEIL, parent=None):
+    def __init__(self, S, name, mat, x, bottom, top=CEIL, parent=None, off=None):
         build, *_ = coil(name, mat)
         a, b = .55, 3.0
         w = .055
@@ -211,7 +213,8 @@ class Spring:
         if S:
             k.slider_min, k.slider_max = -1, 2
             B.track(k, "value", lambda t: (b - ln(t)) / (b - a), S)
-            B.track(o1, "location", lambda t: (x, 0, bottom(t)), S)
+            off = off or (lambda t: (0, 0, 0))
+            B.track(o1, "location", lambda t: Vector((x, 0, bottom(t))) + Vector(off(t)) * Vector((1, 1, 0)), S)
         else:
             k.value = (b - ln(0)) / (b - a); o1.location = (x, 0, bottom(0))
 
@@ -231,7 +234,7 @@ class Lock:
     """cut: 'y' (side view: the near half is gone), ('x', i) (end view at pin i), None (closed), or a live cutter object.
     key(t) out distance; turn(t) degrees; gaps etc. follow. lift(t, i): overrides a pin's tip height."""
 
-    def __init__(self, S, key=None, out=None, turn=None, cut="y", lift=None, parent=None, pins=True, shell=True, springs=True, only=None, keywhole=True, plugcut=True):
+    def __init__(self, S, key=None, out=None, turn=None, cut="y", lift=None, parent=None, pins=True, shell=True, springs=True, only=None, keywhole=True, plugcut=True, fly=None, bluez=None):
         mt = self.mt = mats()
         self.S = S
         self.root = B.empty("Lock")
@@ -245,7 +248,9 @@ class Lock:
         if key:
             key.root.parent = self.turner
             key.slide(self.out, S)
-        self.tip = lift or ((lambda t, i: key.rest(i, self.out(t))) if key else (lambda t, i: FLOOR))
+        self.fly = fly or (lambda t, i, k: (0, 0, 0))
+        self.bz = bluez
+        self.tip = lift or ((lambda t, i: key.rest(i, self.out(t))) if key else (lambda t, i: REST))
         cutters = []
         xi = None
         if cut == "y":
@@ -297,13 +302,15 @@ class Lock:
                     self.red.append(None); self.blue.append(None); continue
                 r_, b_ = pin_bottom(f"Red{i}", LEN[i], mt["red"]), pin_top(f"Blue{i}", mt["blue"])
                 r_.parent, b_.parent = self.turner, self.root
-                B.track(r_, "location", lambda t, i=i, x=x: (x, 0, self.tip(t, i)), S)
-                B.track(b_, "location", lambda t, i=i, x=x: (x, 0, self.blue_z(t, i)), S)
+                B.track(r_, "location", lambda t, i=i, x=x: Vector((x, 0, self.tip(t, i))) + Vector(self.fly(t, i, 'red')), S)
+                B.track(b_, "location", lambda t, i=i, x=x: Vector((x, 0, self.blue_z(t, i))) + Vector(self.fly(t, i, 'blue')), S)
                 self.red.append(r_); self.blue.append(b_)
                 if springs:
-                    self.springs.append(Spring(S, f"Spr{i}", mt["spring"], x, lambda t, i=i: self.blue_z(t, i) + DRV, parent=self.root))
+                    self.springs.append(Spring(S, f"Spr{i}", mt["spring"], x, lambda t, i=i: self.blue_z(t, i) + self.fly(t, i, 'blue')[2] + DRV, parent=self.root, off=lambda t, i=i: self.fly(t, i, 'spring')))
 
     def blue_z(self, t, i):
+        if self.bz:
+            return self.bz(t, i)
         z = self.tip(t, i) + LEN[i]
         a = abs(self.turn(t))
         return z if a < .6 else max(z if a < 8 else 0, R)           # once the plug has turned, the top pin stands on the plug
@@ -331,3 +338,10 @@ def lights(target=(2.7, 0, 1.5), r=12, key=1.0, fill=1.0, rim=1.0, az=-35):
     f = B.area("Fill", t + d(az + 85, 18) * r, t, 3.5 * fill * q, r * .9, (.86, .93, 1))
     m = B.area("Rim", t + d(180 + az * .5, 42) * r, t, 11 * rim * q, r * .16, (1, .98, .94), size_y=r * .9)
     return k, f, m
+
+
+def hl(mat, fn, S, color=None, k=1.0):
+    """Light a part up from inside: fn(t) 0..1."""
+    b = B.bsdf(mat)
+    b.inputs["Emission Color"].default_value = (*(color or b.inputs["Base Color"].default_value[:3]), 1)
+    B.track(b.inputs["Emission Strength"], "default_value", lambda t: k * fn(t), S)

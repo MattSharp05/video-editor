@@ -18,29 +18,31 @@
     "F05",
     "F07"
    ],
-   "pauseAfterS": 0.25
+   "pauseAfterS": 0.25,
+   "speed": 0.74
   },
   {
    "id": "2",
    "role": "rest",
    "tone": "explain",
-   "text": "We cut a lock open to look inside.",
-   "caption": "We cut a lock open to look inside.",
+   "text": "We cut one open to look inside.",
+   "caption": "We cut one open to look inside.",
    "stress": [
-    "cut a lock open"
+    "cut one open"
    ],
    "direction": "Playful and easy, like lifting the lid off a toy. Let it fall on \"inside\".",
    "ideas": 0,
    "claims": [],
    "wpm": 150,
-   "pauseAfterS": 0.3
+   "pauseAfterS": 0.3,
+   "speed": 0.72
   },
   {
    "id": "3",
    "role": "parts",
    "tone": "explain",
-   "text": "The gold part that turns is called the plug.",
-   "caption": "The gold part that turns is called the plug.",
+   "text": "The gold part that turns is the plug.",
+   "caption": "The gold part that turns is the plug.",
    "stress": [
     "gold part",
     "plug"
@@ -75,8 +77,8 @@
    "id": "5",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Without a key, the blue pins poke into the plug and block it.",
-   "caption": "Without a key, the blue pins poke into the plug and block it.",
+   "text": "Without a key, blue pins poke into the plug and block it.",
+   "caption": "Without a key, blue pins poke into the plug and block it.",
    "stress": [
     "poke into",
     "block it"
@@ -93,8 +95,8 @@
    "id": "6",
    "role": "mechanism",
    "tone": "explain",
-   "text": "As your key slides in, the red pins ride over its bumps.",
-   "caption": "As your key slides in, the red pins ride over its bumps.",
+   "text": "As your key slides in, red pins ride over its bumps.",
+   "caption": "As your key slides in, red pins ride over its bumps.",
    "stress": [
     "ride",
     "bumps"
@@ -126,17 +128,18 @@
    ],
    "link": "L3",
    "wpm": 152,
-   "pauseAfterS": 0.28
+   "pauseAfterS": 0.28,
+   "speed": 0.76
   },
   {
    "id": "8",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Nothing blocks the plug now, so it can turn.",
-   "caption": "Nothing blocks the plug now, so it can turn.",
+   "text": "Now nothing blocks the plug, so it turns.",
+   "caption": "Now nothing blocks the plug, so it turns.",
    "stress": [
-    "Nothing",
-    "turn"
+    "nothing",
+    "turns"
    ],
    "direction": "Relief. Open up on \"nothing\" and let \"turn\" ring.",
    "ideas": 1,
@@ -152,8 +155,8 @@
    "id": "9",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The plug turns a bar, and the bar moves the door's bolt back.",
-   "caption": "The plug turns a bar, and the bar moves the door's bolt back.",
+   "text": "The plug turns a bar that moves the bolt back.",
+   "caption": "The plug turns a bar that moves the bolt back.",
    "stress": [
     "bar",
     "bolt back"
@@ -187,14 +190,14 @@
    "id": "11",
    "role": "mechanism",
    "tone": "explain",
-   "text": "If one bump is too low, its blue pin stays in the plug. If it is too high, its red pin pokes out of the plug. Either way, the plug can't turn.",
-   "caption": "If one bump is too low, its blue pin stays in the plug. If it is too high, its red pin pokes out of the plug. Either way, the plug can't turn.",
+   "text": "If one bump is too low, its blue pin stays in. If one is too high, its red pin pokes out. Either way, the plug can't turn.",
+   "caption": "If one bump is too low, its blue pin stays in. If one is too high, its red pin pokes out. Either way, the plug can't turn.",
    "stress": [
-    "too low",
-    "too high",
+    "stays in",
+    "pokes out",
     "can't turn"
    ],
-   "direction": "Down on \"too low\", up on \"too high\", like a seesaw. Then flat and firm on \"can't turn\".",
+   "direction": "Down on \"stays in\", up on \"pokes out\", like a seesaw. Then flat and firm on \"can't turn\".",
    "ideas": 2,
    "claims": [
     "F07",
@@ -208,8 +211,8 @@
    "id": "12",
    "role": "evidence",
    "tone": "explain",
-   "text": "One bump size can be about four sheets of paper taller than the next.",
-   "caption": "One bump size can be about four sheets of paper taller than the next.",
+   "text": "One bump can be about four sheets of paper taller than the next.",
+   "caption": "One bump can be about four sheets of paper taller than the next.",
    "stress": [
     "four sheets"
    ],
@@ -256,7 +259,8 @@
     "F07"
    ],
    "pauseBeforeS": 0.25,
-   "pauseAfterS": 0.3
+   "pauseAfterS": 0.3,
+   "speed": 0.74
   }
  ],
  "pauseScale": 0.6,

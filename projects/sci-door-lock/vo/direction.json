@@ -1,0 +1,270 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "Your lock has no brain, but it knows your key.",
+   "stress": [
+    "no brain",
+    "knows"
+   ],
+   "direction": "Bright and quick, like a fun riddle. Hit \"no brain\", wait a blink at the comma, then lean in on \"knows\".",
+   "speed": 0.74,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.25,
+   "wpm": 163,
+   "seconds": 3.69,
+   "start": 0.0,
+   "heard": "Your lock has no brain, but it knows your key.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "rest",
+   "text": "We cut one open to look inside.",
+   "stress": [
+    "cut one open"
+   ],
+   "direction": "Playful and easy, like lifting the lid off a toy. Let it fall on \"inside\".",
+   "speed": 0.72,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.3,
+   "wpm": 147,
+   "seconds": 2.87,
+   "start": 3.935,
+   "heard": "We cut one open to look inside.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "parts",
+   "text": "The gold part that turns is the plug.",
+   "stress": [
+    "gold part",
+    "plug"
+   ],
+   "direction": "Point at it. A new word comes last, so set \"plug\" down clearly and leave room after it.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.2,
+   "wpm": 169,
+   "seconds": 2.84,
+   "start": 7.1,
+   "heard": "The gold part that turns is the plug.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Springs push blue pins down onto red pins.",
+   "stress": [
+    "blue",
+    "red"
+   ],
+   "direction": "Bouncy on \"push\", then name the two colours neatly.",
+   "speed": 0.87,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.2,
+   "wpm": 155,
+   "seconds": 3.1,
+   "start": 10.14,
+   "heard": "Springs push blue pins down onto red pins.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Without a key, blue pins poke into the plug and block it.",
+   "stress": [
+    "poke into",
+    "block it"
+   ],
+   "direction": "Steady, then a firm stop on \"block it\", like a hand going up.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.28,
+   "wpm": 166,
+   "seconds": 4.34,
+   "start": 13.44,
+   "heard": "Without a key, blue pins poke into the plug and block it.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "As your key slides in, red pins ride over its bumps.",
+   "stress": [
+    "ride",
+    "bumps"
+   ],
+   "direction": "Smile and let the voice roll along with the pins on \"ride over its bumps\".",
+   "speed": 0.86,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.2,
+   "wpm": 165,
+   "seconds": 4.0,
+   "start": 18.065,
+   "heard": "As your key slides in, red pins ride over its bumps.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The right bumps push each blue pin just out of the plug.",
+   "stress": [
+    "right bumps",
+    "just out"
+   ],
+   "direction": "Slow and careful on \"just out of the plug\", like lining up blocks. Lean on \"right bumps\": the film's answer starts here.",
+   "speed": 0.76,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.28,
+   "wpm": 160,
+   "seconds": 4.49,
+   "start": 22.26,
+   "heard": "The right bumps push each blue pin just out of the plug.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Now nothing blocks the plug, so it turns.",
+   "stress": [
+    "nothing",
+    "turns"
+   ],
+   "direction": "Relief. Open up on \"nothing\" and let \"turn\" ring.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.2,
+   "wpm": 168,
+   "seconds": 2.87,
+   "start": 27.03,
+   "heard": "Now nothing blocks the plug so it turns.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The plug turns a bar that moves the bolt back.",
+   "stress": [
+    "bar",
+    "bolt back"
+   ],
+   "direction": "Keep it moving, one thing pushing the next, and land on \"back\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.35,
+   "wpm": 166,
+   "seconds": 3.62,
+   "start": 30.095,
+   "heard": "The plug turns a bar that moves the bolt back.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "rest",
+   "text": "Your lock must stop wrong keys too.",
+   "stress": [
+    "wrong keys"
+   ],
+   "direction": "Lower and a bit serious. A new problem walks in.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.28,
+   "wpm": 156,
+   "seconds": 2.7,
+   "start": 34.065,
+   "heard": "Your lock must stop wrong keys too.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "If one bump is too low, its blue pin stays in. If one is too high, its red pin pokes out. Either way, the plug can't turn.",
+   "stress": [
+    "stays in",
+    "pokes out",
+    "can't turn"
+   ],
+   "direction": "Down on \"stays in\", up on \"pokes out\", like a seesaw. Then flat and firm on \"can't turn\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.25,
+   "wpm": 165,
+   "seconds": 9.81,
+   "start": 37.045,
+   "heard": "If one bump is too low, it's blue pin stays in. If one is too high, it's red pin pokes out. Either way, the plug can't turn.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "One bump can be about four sheets of paper taller than the next.",
+   "stress": [
+    "four sheets"
+   ],
+   "direction": "Amazed and small. Pinch the words \"four sheets of paper\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.28,
+   "wpm": 160,
+   "seconds": 4.87,
+   "start": 47.11,
+   "heard": "One bump can be about four sheets of paper taller than the next.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "explain",
+   "role": "limit",
+   "text": "Rarely, a stranger's key fits your lock too.",
+   "stress": [
+    "Rarely",
+    "fits"
+   ],
+   "direction": "Honest and calm, with a raised eyebrow on \"fits your lock too\".",
+   "speed": 0.855,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.3,
+   "wpm": 163,
+   "seconds": 2.95,
+   "start": 52.26,
+   "heard": "Rarely, a stranger's key fits your lock too.",
+   "wordsOk": true
+  },
+  {
+   "id": "14",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So your lock doesn't know you. It just feels for the right bumps.",
+   "stress": [
+    "know you",
+    "right bumps"
+   ],
+   "direction": "Warm and certain. A beat before it, slow, and drop down on \"right bumps\".",
+   "speed": 0.74,
+   "pauseBeforeS": 0.25,
+   "pauseAfterS": 0.3,
+   "wpm": 140,
+   "seconds": 5.58,
+   "start": 55.76,
+   "heard": "So your lock doesn't know you. It just feels for the right bumps.",
+   "wordsOk": true
+  }
+ ]
+}

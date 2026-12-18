@@ -31,8 +31,8 @@ def e(S):
 @B.shot("slice", "cycles", 24)
 def f(S):
     look(); sky(); daylight()
-    sl = slicer(S, lambda t: -14 + 14 * t / S.dur)
+    sl = slicer(S, lambda t: -12 + 12 * t / S.dur, sheet=False)
     Door(S, live=sl); L = Lock(S, Key(RIGHT), lambda t: 0, cut=sl)
     c = (3, 0, .5)
-    cam(S, lambda t: (orbit(c, 30, -55, 18), c), 50)
+    cam(S, lambda t: (orbit(c, 36, -40 + 35 * t / S.dur, 12), c), 50)
 if __name__ == "__main__": B.main(os.path.dirname(os.path.abspath(__file__)))

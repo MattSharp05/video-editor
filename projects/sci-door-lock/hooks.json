@@ -48,7 +48,7 @@
     "For each notch on the key there is a small stack: a bottom pin, a top pin and a spring. (F02)",
     "The right key lifts every stack so the top of each bottom pin is level with the top of the plug. (F05)"
    ],
-   "promise": "As your key slides in, the red pins ride over its bumps.",
+   "promise": "As your key slides in, red pins ride over its bumps.",
    "scores": {
     "specificity": 2,
     "grounding": 2,
