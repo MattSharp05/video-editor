@@ -520,6 +520,106 @@
    "status": "left",
    "checked_by": "",
    "why_left": "It pours from frame 0 of the shot, as in the hook."
+  },
+  {
+   "id": "F53",
+   "time_s": 29.0,
+   "what": "Top-down drain still shrinks to a shiny blue dome while the caption says 'empty'",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "s11 now ends while the water still spins (flush clock 2.4-3.5); s12's section shows the last puddle; test board 4",
+   "why_left": ""
+  },
+  {
+   "id": "F54",
+   "time_s": 19.8,
+   "what": "The bent pipe was already full at the end of the rim-rain shot, then empty again at the next cut",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "s08 now ends before the water crosses the hump (clock .45-1.23); test board 4",
+   "why_left": ""
+  },
+  {
+   "id": "F55",
+   "time_s": 13.0,
+   "what": "The flap still reads pink under the tank water",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "flap glow 1.1; every shot with the flap re-rendered; test board 4",
+   "why_left": ""
+  },
+  {
+   "id": "F56",
+   "time_s": 34.5,
+   "what": "In the wide tank shot the open flap looks like a red ball hanging on the chain, hinge not visible",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "It is the flap seen face-on as it stands open on its hinge; it drops onto its seat on 'closes'."
+  },
+  {
+   "id": "F57",
+   "time_s": 40.0,
+   "what": "'LOW FLOAT = WATER ON' with no water clearly coming in; the chrome float arm draws the eye",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The short spurts at the valve's foot show the water coming in; the arm is part of the valve the line names."
+  },
+  {
+   "id": "F58",
+   "time_s": 43.5,
+   "what": "Refill arrow seemed to end on the red flap; bowl already full at 44 s",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "arrow moved beside the overflow pipe; s19 starts with the bowl low and refills it to the hump",
+   "why_left": ""
+  },
+  {
+   "id": "F59",
+   "time_s": 56.5,
+   "what": "TANK = BUCKET outline partly hidden behind the raised lid",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "fixed",
+   "checked_by": "outline drawn in front of the lid; test board 4",
+   "why_left": ""
+  },
+  {
+   "id": "F60",
+   "time_s": 5.0,
+   "what": "Empty bucket hangs still for 1.5 s; the bowl's swirl is weak on 'flushes!'",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The bowl drains through those 1.5 s; the bucket staying tipped keeps it readable as the cause."
+  },
+  {
+   "id": "F61",
+   "time_s": 7.7,
+   "what": "Fill valve and float look like they sit outside the tank below the cut wall",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The valve stands inside the tank on the tank floor; its lower post runs through the floor to the supply pipe, as a real one does."
+  },
+  {
+   "id": "F62",
+   "time_s": 16.0,
+   "what": "The doubled flap (cap and dome) looks a bit like lips",
+   "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "A real flapper has that cap-and-dome shape."
   }
  ]
 }

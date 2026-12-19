@@ -748,7 +748,7 @@ class TankParts:
         for sx in (-1, 1):
             box(f"Ear{sx}", sx * 2.6 - .5, sx * 2.6 + .5, 30.0, 32.3, 44.0, 46.6, tm, .3, .15)
         # flapper: red rubber cap with a dome under it, hinged at the ears
-        rm = M("FlapM", RED, .45, coat=.2, clip=cp, emit=RED, emit_strength=.35)      # a little glow keeps it red under the tank water
+        rm = M("FlapM", RED, .45, coat=.2, clip=cp, emit=RED, emit_strength=1.1)      # a little glow keeps it red under the tank water
         self.flap_root = B.empty("FlapHinge", (0, 31.0, 45.6))
         cap = lathe("FlapCap", [(0, -.55), (3.75, -.55), (4.0, -.2), (3.85, .45), (3.1, .8), (0, .9)], rm, 64)        # back edge stays in front of the overflow pipe
         dome = lathe("FlapDome", [(0, -2.6), (1.8, -2.4), (2.85, -1.6), (3.1, -.5), (3.0, -.3), (0, -.3)], rm, 48)

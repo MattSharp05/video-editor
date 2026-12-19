@@ -168,9 +168,9 @@
    "id": "render.flicker",
    "category": "visual",
    "status": "fail",
-   "measured": "24 luma step(s) > 3.0 over 1821 frames, 4 away from a cut",
+   "measured": "25 luma step(s) > 3.0 over 1821 frames, 4 away from a cut",
    "threshold": "mean-luma steps > 3.0 only within ± 1 frame of a cut (or inside its wipe)",
-   "note": "frame 99 (3.30s) -3.5; frame 229 (7.63s) -4.0; frame 946 (31.53s) -3.9; frame 1683 (56.10s) -3.1 (look at a strip around it: a state switching early, a flash, a camera clipping)"
+   "note": "frame 99 (3.30s) -3.5; frame 229 (7.63s) -3.9; frame 946 (31.53s) -3.9; frame 1683 (56.10s) -3.2 (look at a strip around it: a state switching early, a flash, a camera clipping)"
   },
   {
    "id": "rights.sfx",

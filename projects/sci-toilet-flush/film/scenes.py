@@ -197,7 +197,7 @@ def s07(S):
 @shot("s08", 24)
 def s08(S):
     """Showpiece 'rim rain' in section: water down the passage, round the rim, out of every hole and down the bowl."""
-    et = lambda t: .55 + t * .62
+    et = lambda t: .45 + t * .28          # ends before the water crosses the hump: s09 shows that
     build(S, et=et, cut=0.0, outflow=True, swirl=spin_of(et, .6))
     section_lights((0, -6, 34), 100)
     cam(S, lambda t: (B.lerp(orbit((0, -6, 33), 118, -70, 24), orbit((0, -8, 31), 98, -62, 30), B.smooth(t, 0, S.dur)), (0, -7, 30), 40))
@@ -240,7 +240,7 @@ def s10(S):
 @shot("s11", 24)
 def s11(S):
     """From above: the bowl's water spins and drops away."""
-    et = lambda t: 3.0 + t * .78
+    et = lambda t: 2.4 + t * .62          # ends while the water still spins; s12 shows the bowl reaching its last puddle
     build(S, et=et, swirl=spin_of(et, 1.2))
     section_lights((0, -10, 25), 90)
     cam(S, lambda t: (orbit((0, -9, 22), 80 - 6 * t, -8, 72), (0, -9.5, 20), 40))
@@ -335,13 +335,13 @@ def s18(S):
 @shot("s19", 24)
 def s19(S):
     """'A thin tube refills the bowl too': close on the teal tube at the overflow pipe's mouth, then follow the water down the pipe into the bowl, which rises back to the hump (sped up)."""
-    et = lambda t: 8.0 + t * 7.5
+    et = lambda t: 5.4 + t * 6.0          # the bowl starts low and refills to the hump in the shot
     build(S, et=et, cut=0.0, refill=True)
     section_lights((0, 6, 34), 120)
     # starts on the refill tube at the overflow pipe's mouth, follows the water down to the bowl
     k = lambda t: B.smooth(t, .35, S.dur - .2)
     tgt = lambda t: Vector((0, OVER[1] - 2, 71)).lerp(Vector((0, 6, 36)), k(t))
-    arrow("DownArrow", [Vector((-1.0, OVER[1] - 4.2, 69)), Vector((-1.0, OVER[1] - 4.2, 50))], .45, (1.0, 1.0, 1.0), S,
+    arrow("DownArrow", [Vector((2.9, OVER[1] - 1.0, 69)), Vector((2.9, OVER[1] - 1.0, 49))], .45, (1.0, 1.0, 1.0), S,
           lambda t: B.smooth(t, .25, .9) * (1 - B.smooth(t, S.dur - .5, S.dur - .2)), 4.0)
     cam(S, lambda t: (orbit(tgt(t), 50 + 100 * k(t), -40 - 32 * k(t), 46 - 38 * k(t)), tuple(tgt(t)), 40))
 
@@ -405,7 +405,7 @@ def s23(S):
     # 'tank' and 'bucket': both get the same lime outline, so the eye matches them
     lm = glow("MatchGlow", (.30, 1.0, .05), 2.2, clip=False)
     tk = S.cue("tank")
-    ctr = Vector((0, 17.0, 61.0))
+    ctr = Vector((0, 9.0, 61.0))          # in front of the raised lid, so the outline reads round the tank
     hw, hh = 24.4, 21.6
     rect = tube("TankRing", rounded([ctr + Vector(v) - ctr for v in [(-hw, 0, -hh), (hw, 0, -hh), (hw, 0, hh), (-hw, 0, hh), (-hw, 0, -hh), (hw, 0, -hh)]], 2.5, 6), .8, lm, 10)
     rect.location = ctr
