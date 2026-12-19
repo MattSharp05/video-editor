@@ -629,7 +629,7 @@
    "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
    "severity": "must",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 4: every part sits inside the cut tank; no broken slices or flicker",
    "why_left": "",
    "fix": "TankParts now gets clip_parts in every X-cut shot; the chrome arm clips too. s03 s04 s08 s09 s10 s12 s13 s19 s21 s22 s24 re-rendered."
   },
@@ -742,6 +742,56 @@
    "status": "left",
    "checked_by": "",
    "why_left": "The shots are on a slowed flush clock; round 3 is the last fix round."
+  },
+  {
+   "id": "F75",
+   "time_s": 9.5,
+   "what": "Ragged white tear in the blue water near the bottom of the bent pipe (9.5-12 s)",
+   "found_by": "fresh viewer 4 (final v1, check after round 3)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Same as viewer 3's jagged water edge: the live water level's boolean edge against the section. Fix rounds are used up (3 of 3)."
+  },
+  {
+   "id": "F76",
+   "time_s": 37.0,
+   "what": "The flap changes colour between shots: red in close-ups, pink when closed under the tank water",
+   "found_by": "fresh viewer 4 (final v1, check after round 3)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Red under blue tank water reads pink (viewer 3 too). Fix rounds are used up (3 of 3); for Matthew."
+  },
+  {
+   "id": "F77",
+   "time_s": 49.5,
+   "what": "A thin crack-like line at the top of the pipe's bend in the close-up (49-55 s)",
+   "found_by": "fresh viewer 4 (final v1, check after round 3)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "A seam where the pipe liner meets the section face; under a pixel at phone size. Fix rounds are used up."
+  },
+  {
+   "id": "F78",
+   "time_s": 8.0,
+   "what": "In straight-on wide sections the fill valve and float are sliced away, so only the flap, chain and teal pipe show (8-11, 43-45, 58-60.7 s)",
+   "found_by": "fresh viewer 4 (final v1, check after round 3)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The side effect of the round-3 fix: the valve stands in the cut-away half. Nothing floats now; the close-ups show the valve and float."
+  },
+  {
+   "id": "F79",
+   "time_s": 60.7,
+   "what": "Ends on 'pulling!' mid-flush, a little abrupt",
+   "found_by": "fresh viewer 4 (final v1, check after round 3)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Same as viewer 3; the line is the payoff, and no closing beat was added."
   }
  ]
 }

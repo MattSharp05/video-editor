@@ -1,6 +1,6 @@
 # How a toilet flushes (sci-toilet-flush)
 
-Status: in production (2026-12-18), not posted. Blender science run 5, film 2 of 10; read `lab/blender-science-run/run5.md`
+Status: delivered 2026-12-19 as `renders/sci-toilet-flush_v1.mp4` (60.70 s), not posted. Blender science run 5, film 2 of 10; read `lab/blender-science-run/run5.md`
 and `run4.md` first. Made unsupervised: every decision is logged here with its reason; fresh judge agents stand in for Matthew.
 
 ## Goal and format
@@ -116,7 +116,23 @@ stream falling into the still blue bowl water; card "A CUP WON'T FLUSH IT" from 
 - Voice: lab/voice-picker tones.json.
 
 ## Checks on the final
-(filled in at delivery)
+Measured on `renders/sci-toilet-flush_v1.mp4` after round 3 (2026-12-19 03:41):
+- Format: 1080×1920, h264, 30 fps, AAC; 60.70 s; 26.9 MB (26,942,438 bytes); 1821 frames, 23 shots, 63 caption lines.
+- Speech recognition (faster-whisper base.en) on the final mix: 155 of 155 script words heard right (one extra "and" inserted).
+- Loudness (ffmpeg ebur128): −14.1 LUFS integrated, LRA 1.5 LU, peak −2.0 dBFS; the mix render reported −2.3 dBTP.
+  Music sits 11.6 dB under the voice while speaking (qa mix.musicGap).
+- Voice speed: 154–169 wpm across the 13 lines (none over 170); qa pace.segmentWpm 156–169.
+- `qa.py --stage render`: 18 pass, 4 warn, 2 fail. Both fails checked by hand and false:
+  - sync.captions: caption in-times equal their first word's start (e.g. "a red flap" 14.275 s = "a" 14.275 s); the
+    matcher pairs a line with an earlier "a"/"the".
+  - render.flicker: the four steps away from a cut are frames 99, 946 and 1683 (the "A BUCKET WILL!", "GURGLE!" and
+    "TANK = BUCKET" cards popping in) and 229 (7.63 s, the slice crossing the outer wall; checked on a strip).
+  - Warnings: mid-clause cuts (timing.boundaries), two labels held under 1.5 s ("THE HUMP" 1.16 s, "SHOWN SPED UP"
+    1.40 s), one whoosh leading by −3 frames instead of 4, sound.keyWords had no inputs.
+- Flaws (`flaws.json`): 79 found, 48 fixed, 31 left with reasons. Four fresh viewers on the final; viewer 4 (check after
+  round 3) found no must-fix and retold the film correctly.
+- Measured vs never listened to: nobody listened to the voice, music or effects. Words were checked by speech recognition;
+  levels, speeds and the music gap were measured. Sound effects sync was checked against picture events by time only.
 
 ## Blender lessons (for the next films)
 - A water level made by intersecting a cavity with a moving box needs a tall box (here ±30 cm), or the water is a thin skin.
@@ -137,4 +153,23 @@ stream falling into the still blue bowl water; card "A CUP WON'T FLUSH IT" from 
 - Spiral bands mixed into the water's colour make a swirl read from above; a uniform blue disk reads as a "blue ball".
 
 ## For Matthew
-(filled in at delivery)
+- **Listen first** (never listened to; levels are measured): the bucket splash (s02, 2.9–6.7 s), the rush and gurgle
+  (29–34 s, synthesized blub sounds), the refill hiss and trickle (38–49 s), and whether the music at −32 dBFS under the
+  voice feels right. All effects are CC0 (sfx-29–61 family) or synthesized.
+- **The flap reads pink under the tank water** (14.5–15 s, 36.5 s, 37–40 s) and red in the close-ups; two viewers noticed.
+  A stronger glow made it look lit from inside on the draft. Fix rounds were used up (3 of 3), so it stays; say if you
+  want it redder.
+- **Ragged water edge** at the bottom of the bent pipe (9.5–12 s): the live water level's edge against the section; two
+  viewers saw it. Left for the same reason.
+- **The fill valve and float are sliced away** in the straight-on wide sections (8–11, 43–45, 58–60.7 s) since round 3,
+  so only the flap, chain and teal pipe show there; before, they floated in front of the cut wall, which was worse.
+- **The cup's "won't flush" is shown by the level staying put**, not a cartoon fail (F31). One sound-off viewer wanted it
+  clearer.
+- **s05** (the handle from outside, 11.2–13.0 s) was rendered before the arm angle changed from 40° to 22°; the arm isn't
+  seen there, but the handle swings a little further than in the tank shots.
+- **s18 was cut** after the draft (unreadable at phone size); s19 opens on the refill tube instead.
+- **Bloom was skipped**: it washed this pale bathroom out on test frames.
+- **Phase log**: I marked "review" by mistake right after the draft (22:31:03) and re-marked "draft" four seconds later.
+  The round 1 and 2 fix re-renders (00:26–02:52) were logged under "checks", not "fixes"/"render"; their GPU time is in
+  gpu.jsonl under the "refix" labels (139.6 min).
+- Nothing was posted. The caption (`caption.md`) credits the music (CC BY 4.0) and marks the voice as AI-generated.
