@@ -607,9 +607,10 @@
    "what": "Fill valve and float look like they sit outside the tank below the cut wall",
    "found_by": "fresh viewer 2 (final v1, after round 1 fixes)",
    "severity": "should",
-   "status": "left",
+   "status": "fixed",
    "checked_by": "",
-   "why_left": "The valve stands inside the tank on the tank floor; its lower post runs through the floor to the supply pipe, as a real one does."
+   "why_left": "",
+   "fix": "Fresh viewer 3 found the cause: the tank parts were not sliced by the X cut, so they stood in front of the cut wall. Parts (and the chrome arm) now clip in every X-cut shot (round 3)."
   },
   {
    "id": "F62",
@@ -620,6 +621,127 @@
    "status": "left",
    "checked_by": "",
    "why_left": "A real flapper has that cap-and-dome shape."
+  },
+  {
+   "id": "F63",
+   "time_s": 7.5,
+   "what": "In wide X-cut shots (7.5-10.5 s, 44-45 s, 58-60.7 s) the fill valve and float hang outside the cut tank with no water around them",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "must",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": "",
+   "fix": "TankParts now gets clip_parts in every X-cut shot; the chrome arm clips too. s03 s04 s08 s09 s10 s12 s13 s19 s21 s22 s24 re-rendered."
+  },
+  {
+   "id": "F64",
+   "time_s": 14.5,
+   "what": "The flap reads pink, not red, in the wide inside-the-tank shot (14.5-15 s) and when closed at 36.5 s",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "must",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Seen through the tank's blue water, red shifts toward pink; it is a strong red with a glow in the close-ups (s07, s15). Raising the glow more made it look lit from inside on the draft."
+  },
+  {
+   "id": "F65",
+   "time_s": 9.5,
+   "what": "Jagged water edge where the bowl water meets the cut face (9-10.5 s)",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "A one-pixel boolean edge of the live water level against the section; small on a phone, and round 3 is the last fix round."
+  },
+  {
+   "id": "F66",
+   "time_s": 8.5,
+   "what": "'BENT PIPE' card comes in as the s04 cut starts",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The card is tied to the spoken word 'bent', as every card is."
+  },
+  {
+   "id": "F67",
+   "time_s": 7.5,
+   "what": "The slice snaps across 7.5 to 8.0 s",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The cutaway's sweep is the reveal; it takes half a second by design."
+  },
+  {
+   "id": "F68",
+   "time_s": 34.0,
+   "what": "The open flap reads as a red ball in the s14 close-up",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "It is a flapper's cap and dome seen edge-on as it falls; the next shot shows it closed flat."
+  },
+  {
+   "id": "F69",
+   "time_s": 43.0,
+   "what": "The handle's arm crosses the refill tube at 43 s",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The arm really sits in front of the tube in the tank; it is part of the cut-open tank."
+  },
+  {
+   "id": "F70",
+   "time_s": 27.5,
+   "what": "The bowl is still full on 'pulls the bowl empty' (27.5-28.5 s)",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "should",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The words lead the picture by under a second; the bowl drains across the next shot."
+  },
+  {
+   "id": "F71",
+   "time_s": 31.5,
+   "what": "The gurgle pipe's material changes between shots",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "Round 3 is the last fix round."
+  },
+  {
+   "id": "F72",
+   "time_s": 60.0,
+   "what": "The film ends mid-flush",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The ending is the hook's payoff (tank = bucket); the viewer judged that it pays off."
+  },
+  {
+   "id": "F73",
+   "time_s": 2.0,
+   "what": "No hands pull the handle",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "On purpose: an object film with no people."
+  },
+  {
+   "id": "F74",
+   "time_s": 20.0,
+   "what": "The water level jumps across the cut at 20 s",
+   "found_by": "fresh viewer 3 (final v1, after round 2 fixes)",
+   "severity": "could",
+   "status": "left",
+   "checked_by": "",
+   "why_left": "The shots are on a slowed flush clock; round 3 is the last fix round."
   }
  ]
 }

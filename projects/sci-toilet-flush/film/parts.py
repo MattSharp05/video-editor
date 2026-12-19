@@ -760,7 +760,7 @@ class TankParts:
         tab.parent = arm.parent = self.flap_root
         B.track(self.flap_root, "rotation_euler", lambda t: (-math.radians(flap(t)), 0, 0), S)      # negative about x: the front lifts
         # handle and arm: they turn about the handle's axis (along y)
-        cm = chrome_mat()
+        cm = chrome_mat(clip=cp)
         hx, hy, hz = HANDLE
         self.h_root = B.empty("HandleAxis", (hx, hy, hz))
         esc = B.prim("cylinder", "Escutcheon", cm, (hx, hy - .35, hz), radius=2.1, depth=.7, vertices=40)

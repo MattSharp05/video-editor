@@ -23,7 +23,7 @@ Voice: Kokoro am_michael, 155 words, 60.7 s (measured from `vo/vo.wav`). Lines l
 | 29.4 | When the bowl gets low, air sneaks in and stops the pulling. | GURGLE! | s12 the level falls to the pipe's mouth. s13 air bubbles pour into the pipe; the column falls apart. |
 | 34.0 | As the tank empties, the flap closes and a yellow float sinks. | FLOAT | s14 the tank drains low, the flap drops onto its seat. s15 the float rides down its post. |
 | 38.7 | The low float switches the water on, so the tank refills. | WATER ON | s16 the cap lever tips, water spurts from the valve's foot. s17 the tank water climbs (sped up). |
-| 42.9 | A thin tube refills the bowl too. | | s18 the teal tube pours into the overflow pipe. s19 section: down the pipe to the bowl, back up to the hump. |
+| 42.9 | A thin tube refills the bowl too. | | s19 section (s18 cut after the draft): opens on the teal tube pouring into the overflow pipe, then follows the water down the pipe to the bowl, back up to the hump. |
 | 45.7 | Then the float rises and switches the water off. | WATER OFF | s20 the float climbs; on "off" the lever closes, the spurts stop. |
 | 49.4 | A cup is too small to fill the bent pipe. Its water just trickles over. | TOO SMALL | s21 section: the cup pours again; the bowl barely moves. s22 close on the hump: a thin trickle runs over, the pipe never fills. |
 | 55.4 | So your tank is the bucket, and falling water does the pulling! | TANK = BUCKET · FALLING WATER PULLS | s23 outside, the bucket on the floor beside the toilet; the handle goes down, the flush starts. s24 section, wide: the tank empties, water pulls the bowl empty, the camera pulls back. |

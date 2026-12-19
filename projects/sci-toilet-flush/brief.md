@@ -36,6 +36,10 @@ the bowl empty until air gets in; then the float refills the tank and switches i
 | Look | AgX "Punchy" look, exposure −0.35 | The first board read pale and milky (AgX Medium High Contrast); Punchy brought the colours back without clipping the white porcelain. |
 | Speed labels | "SHOWN SLOWED DOWN" (s08–s15), "SHOWN SPED UP" (s16–s20, s24) | The flush clock runs in real seconds (refill about half a minute); shots run it slower or faster and say so. |
 | Not said | siphon jets, the trap's sewer-gas seal, water per flush, dual flush, the inventor stories | Post caption (true, off the chain). |
+| Bloom | skipped | The microwave film's bloom.py was tried on test frames: in this pale bathroom it washed the whites and the coral out. |
+| Shot s18 | cut | The tube-into-pipe close-up couldn't be read at phone size (art judge); s19 now opens on the tube and follows the water down the pipe. |
+| Handle arm angle | 22° (was 40°) | At 40° the arm poked through the tank lid; s05 (outside) was rendered before the change and still swings 40°. Nobody sees the arm there. |
+| Cutaway parts | tank parts sliced in every X-cut shot (round 3) | Unsliced, the valve and float stood in front of the cut wall in wide shots (fresh viewer 3). |
 | Sources | Fact checks in the main session on Kohler and Korky pages and Mental Floss and Roto-Rooter (F31, F32); HowStuffWorks refused the fetch (excluded); the rest rest on the researcher | `research.json` → `checked` on each claim. |
 
 ## Hooks
@@ -123,6 +127,14 @@ stream falling into the still blue bowl water; card "A CUP WON'T FLUSH IT" from 
 - Flow streaks (bands moving along a tube) read as water in a pipe, but on a thick falling stream they read as a candy
   stripe; keep them faint on streams (`streak=.12`).
 - Kokoro's slowest speed (0.82) still reads 170+ wpm on short lines; give each line a wpm target so voice.py stretches it.
+- Check every rig's rotation sign with a motion strip before the full render: the flap's sign was wrong, so it swung DOWN
+  into the drain, and three rounds of "the flap looks smashed" notes were spent on that bug's symptoms.
+- A shader cut slices only materials that clip: every part inside a cut-open object must use the same clip, or in wide
+  shots the parts float in front of the cut wall. Two viewers saw it; the first explanation ("it stands on the floor")
+  was wrong.
+- An eased camera move (smoothstep) freezes for the last half-second of a shot; with a cut straight after, the move reads
+  as a hitch. Use an even move on shots that cut on motion.
+- Spiral bands mixed into the water's colour make a swirl read from above; a uniform blue disk reads as a "blue ball".
 
 ## For Matthew
 (filled in at delivery)

@@ -43,7 +43,7 @@ def build(S, et=const(REST), eb=None, cut=None, axis="X", tank_front=None, rim=T
         seat()
     tp = None
     if tank_parts:
-        tp = TankParts(S, lambda t: FL.handle(et(t)), lambda t: FL.flap(et(t)), lambda t: FL.tank(et(t)))
+        tp = TankParts(S, lambda t: FL.handle(et(t)), lambda t: FL.flap(et(t)), lambda t: FL.tank(et(t)), clip_parts=(axis == "X" and cut is not None))
     tank_water(S, lambda t: FL.tank(et(t)), y0=tank_front)
     if swirl:
         bowl_water(S, lambda t: FL.bowl(eb(t)), swirl_water_mat(S, swirl))
