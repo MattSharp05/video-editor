@@ -210,3 +210,18 @@ List price is not what the plan charges. Opus uncached input was 4,739-8,827 tok
 1. Run films one at a time, or give each its own GPU time slot: the queue, not rendering, was the biggest single cost in wall time.
 2. Keep each locked batch short and resumable; a batch's 2-hour limit counts its waiting time too.
 3. A fix made after the last fresh viewer should go to one more viewer, even if it means a fourth round.
+
+# Run 5: ten films over a weekend, one at a time (2026-12-18 onwards)
+
+Brief: `run5.md`. One film at a time with the GPU to itself. Figures from the same logs as run 4; costs from each session's usage at list price.
+Films are on the private page "Blender science shorts, part 3".
+
+| # | Film | Start | Done | Total | Rendering / waiting | Mac energy | Cost | Flaws found / fixed / left |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Microwave (`claude/sci-microwave-heat`), 61.3 s | Fri 16:31 | Fri 21:10 | 4 h 39 min | 211 / 0 min | 0.171 kWh | $31.08 | 64 / 48 / 16 (none "must") |
+| 2 | Toilet flush (`claude/sci-toilet-flush`), 60.7 s | Fri 21:38 | Sat 03:43 | 6 h 04 min | 308 / 7 min | 0.245 kWh | $33.29 | 79 / 48 / 31 (3 "must": 1.5, 9.5, 14.5 s) |
+
+- **One at a time works:** the microwave took 4 h 39 min against 12-16 h for each run 4 film, with no time waiting for the GPU.
+- **Lost time:** the planning session was paused from Fri 21:40 to Sun 16:41 (most likely the usage limit), so film 3 started 37 h after film 2 ended and the Mac sat idle in between.
+- **Permission prompt:** the microwave session asked to message the planning session after it had finished and waited on that prompt; nobody approved it. Later films end with their report instead.
+- Not listened to: microwave "opposite ways" at 41 s (speech recognition heard "waves" under the music); toilet splash, gurgle and refill sounds.
