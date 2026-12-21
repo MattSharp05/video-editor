@@ -42,6 +42,8 @@ class State:
     axis = "Y"          # the plane is axis = cut; everything with coordinate < cut is removed
     wash = None         # dict of the wave wash, or None
     cut_gain = 2.35
+    tag = ''            # added to material names, so one scene can hold two versions of a part
+    flip = False        # True: keep the near side of the cut instead (the half that is lifted away)
     cut_piston = False  # True: the piston is sliced too (only while the arm is joined to it)
 
 
@@ -73,7 +75,7 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
         geo = N(nt, "NewGeometry")
         sep = N(nt, "SeparateXYZ")
         nt.links.new(geo.outputs["Position"], sep.inputs[0])
-        gone = math_(nt, "LESS_THAN", sep.outputs[State.axis], use_value(nt, State.cut))
+        gone = math_(nt, "GREATER_THAN" if State.flip else "LESS_THAN", sep.outputs[State.axis], use_value(nt, State.cut))
         e = N(nt, "Emission")
         c = [min(1, x * .9 + .01) for x in color]                       # the cut face keeps the part's own colour
         e.inputs["Color"].default_value = (*c, 1)
@@ -104,6 +106,7 @@ def finish(m, color=(.5, .5, .5), clip=True, wash=True):
 
 
 def M(name, color, rough=.45, clip=True, wash=True, cut_color=None, **kw):
+    name += State.tag
     key = "M:" + name
     if key not in B.CACHE:
         B.CACHE[key] = finish(B.mat(name, color, rough, **kw), cut_color or color, clip, wash)

@@ -252,7 +252,7 @@ def head_block(y_half=6.4):
     cav.rotation_euler = (pi / 2, 0, 0)
     cuts.append(cav)
     for side in (-1, 1):
-        cuts.append(tube(f"Port{side}", port_path(side), 1.75, None, n=24))
+        cuts.append(tube(f"Port{side}", port_path(side), 1.75, None, n=72))
         seat, a = valve_axis(side)
         cuts.append(cyl_between(f"Guide{side}", seat + a * 1.0, seat + a * 6.0, .55))
         cuts.append(cyl_between(f"Pocket{side}", seat + a * 5.3, seat + a * 13.0, 1.8))
@@ -423,8 +423,8 @@ def spark_plug(name="Plug"):
         r = torus(name + f"Rib{z}", .66, .1, cer, (0, 0, z))
         ribs.append(r)
     term = lathe(name + "Term", [(0, 37.6), (.3, 37.6), (.3, 38.8), (.42, 39.0), (0, 39.2)], st, 24)
-    tip = lathe(name + "Tip", [(0, APEX - .9), (.16, APEX - .9), (.16, APEX - .35), (0, APEX - .35)], st, 16)
-    gnd = tube(name + "Gnd", [(.55, 0, APEX - .35), (.55, 0, APEX - 1.25), (0, 0, APEX - 1.25)], .14, st, 10)
+    tip = lathe(name + "Tip", [(0, APEX - .64), (.13, APEX - .64), (.16, APEX - .60), (.16, APEX - .35), (0, APEX - .35)], st, 16)
+    gnd = tube(name + "Gnd", [(.55, 0, APEX - .35), (.55, 0, APEX - 1.58), (-.1, 0, APEX - 1.58)], .14, st, 10)
     for o in (body, hexn, ins, term, tip, gnd, *ribs):
         o.parent = root
     return root
@@ -516,6 +516,7 @@ def view(exposure=0.0):
 def studio(bottom=(.42, .20, .85), top=(1.0, .42, .55), strength=.8):
     """Every scene starts here: clears the per-scene switches, then a bright gradient world."""
     State.cut, State.axis, State.wash, State.cut_gain, State.cut_piston = None, "Y", None, 2.35, False
+    State.tag, State.flip = "", False
     view()
     B.world(bottom, strength, top)
 

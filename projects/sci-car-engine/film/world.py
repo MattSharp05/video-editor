@@ -54,8 +54,8 @@ class Gas:
 
     def __init__(self, S, ca, n_air=120, n_fuel=44, burn=None, seed=4, r=(.25, .30), clear=None):
         rnd = random.Random(seed)
-        air = ball("AirDot", r[0], 2)
-        fuel = ball("FuelDot", r[1], 2)
+        air = ball("AirDot", r[0], 3)
+        fuel = ball("FuelDot", r[1], 3)
         am = info_mat("DotM", .3, .35)
         obs = copies("Air", air, n_air, am) + copies("Fuel", fuel, n_fuel, am)
         seat, a = valve_axis(-1)
@@ -84,13 +84,15 @@ class Gas:
 
             def loc(t):
                 v = pos(t)
-                return tuple(v) if v else (0, 60, 0)
+                return tuple(v) if v else tuple(path[0] + off)
 
             def scl(t):
                 v = pos(t)
                 k = 0.0 if v is None else 1.0
-                if v and clear:                      # keep dots out of the lens
-                    k *= ss((v - Vector(clear[0])).length, clear[1], clear[1] + 1.2)
+                if v and callable(clear):
+                    k *= clear(v)
+                elif v and clear:                    # keep dots out of the lens
+                    k *= ss((v - Vector(clear[0])).length, clear[1], clear[1] + clear[2])
                 if v and burn:
                     k *= 1 - ss(burn(t) - (v - SPARK).length, -.3, .5)
                 return (max(k, .001),) * 3
@@ -190,7 +192,7 @@ def fire_body(S, ca, burn, cool, drift=5.0):
     nt.links.new(mp.outputs[0], ns.inputs["Vector"])
     lw = N(nt, "LayerWeight")
     lw.inputs["Blend"].default_value = .4
-    heat = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", ns.outputs[0], .28), 2.1), math_(nt, "MULTIPLY", lw.outputs["Facing"], .45), clamp=True)
+    heat = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", ns.outputs[0], .20), 1.9), math_(nt, "MULTIPLY", lw.outputs["Facing"], .75), clamp=True)
     cr = N(nt, "ValToRGB")
     e = cr.color_ramp.elements
     e[0].position, e[0].color = 0.0, (.85, .03, 0, 1)
@@ -245,16 +247,17 @@ class Fire:
             def scl(t, sz=sz, sp=sp, i=i, loc=loc):
                 c = ca(t) % 720
                 d = (Vector(loc(t)) - SPARK).length
-                k = ss(burn(t) - d, -.1, .9) * (1 - cool(t)) * sz * (1 + .12 * sin(sp * 2 * t + 2 * i))
+                k = ss(burn(t) - d, -.1, .9) * sz * (1 + .12 * sin(sp * 2 * t + 2 * i))
                 r = max(self.size(c) * k, .001)
                 gap = (roof(Vector(loc(t)).x) - crown(c)) / 2
                 return (r, r, min(r, max(gap * .95, .001)))
             B.track(o, "location", loc, S)
             B.track(o, "scale", scl, S)
+            B.track(o, "color", lambda t: (1, 1, 1, 1 - cool(t)), S)
             self.obs.append(o)
         L = B.point("FireLight", (0, -1.5, APEX - 3), 0, 1.5, (1.0, .45, .12))
         L.visible_glossy = False
-        B.track(L.data, "energy", lambda t: light * 9000 * ss(burn(t), 0, 5) * (1 - cool(t)), S)
+        B.track(L.data, "energy", lambda t: light * 15000 * ss(burn(t), 0, 5) * (1 - cool(t)), S)
         B.track(L, "location", lambda t: (0, -2.0, (crown(ca(t) % 720) + APEX) / 2), S)
 
     @staticmethod
@@ -292,7 +295,7 @@ class Smoke:
                     return v.lerp(gap, k), r * (1 - .45 * k)
                 p = (c - e) / 95.0
                 if p >= 1:
-                    return Vector((0, 60, 0)), .001
+                    return path[-1].copy(), .001
                 q = p * (len(path) - 1)
                 j = min(int(q), len(path) - 2)
                 return gap.lerp(path[j].lerp(path[j + 1], q - j) + Vector((sp3, sp2 * sin(sp1 + 5 * p), sp2 * cos(sp1 + 5 * p))), ss(p, 0, .12)), sz * (.42 + .3 * p)
@@ -300,23 +303,37 @@ class Smoke:
             B.track(o, "scale", lambda t: (max(at(t)[1] * show(t), .001),) * 3, S)
 
 
+def halo_mat():
+    """Soft blue-white glow round the spark."""
+    m = bpy.data.materials.new("HaloM")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    lw = N(nt, "LayerWeight")
+    lw.inputs["Blend"].default_value = .5
+    em, tr, mx, out = N(nt, "Emission"), N(nt, "BsdfTransparent"), N(nt, "MixShader"), N(nt, "OutputMaterial")
+    em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (.08, .30, 1.0, 1), 1.8
+    nt.links.new(math_(nt, "MULTIPLY", math_(nt, "POWER", math_(nt, "SUBTRACT", 1, lw.outputs["Facing"]), 2.6), .8, clamp=True), mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    return m
+
+
 def spark_fx(S, t0, hold=.35):
     """Jagged white-blue arcs across the plug's gap, new shape every two frames, and a flash light."""
     m = glow("ArcM", (.75, .85, 1.0), 14, clip=False)
-    a, b = Vector((0, 0, APEX - .9)), Vector((0, 0, APEX - 1.18))
-    a, b = Vector((0, -.05, APEX - .88)), Vector((0, -.05, APEX - 1.14))
+    a, b = Vector((0, -.05, APEX - .62)), Vector((0, -.05, APEX - 1.46))
     n = int(hold * 15)
     rnd = random.Random(3)
     for k in range(n):
         for q in range(3):
-            pts = [a.lerp(b, j / 7) + Vector((rnd.uniform(-.14, .14), rnd.uniform(-.14, .14), 0)) * sin(pi * j / 7) * (1 + q) for j in range(8)]
-            o = tube(f"Arc{k}{q}", pts, .022, m, 6)
+            pts = [a.lerp(b, j / 7) + Vector((rnd.uniform(-.14, .14), rnd.uniform(-.14, .14), 0)) * sin(pi * j / 7) * (.9 + .55 * q) for j in range(8)]
+            o = tube(f"Arc{k}{q}", pts, .034, m, 6)
             B.visible(o, lambda t, k=k: t0 + k / 15 <= t < t0 + (k + 1) / 15, S)
-    g = B.prim("ico_sphere", "SparkGlow", fire_mat("SparkM"), tuple((a + b) / 2), radius=1, subdivisions=3)
-    B.track(g, "scale", lambda t: (max(.001, .42 * ss(t, t0, t0 + .06) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .15 * sin(90 * t))),) * 3, S)
+    g = B.prim("ico_sphere", "SparkGlow", halo_mat(), tuple((a + b) / 2), radius=1, subdivisions=3)
+    B.track(g, "scale", lambda t: (max(.001, .75 * ss(t, t0, t0 + .06) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .15 * sin(90 * t))),) * 3, S)
     L = B.point("SparkLight", (0, -.6, APEX - 1.4), 0, .3, (.8, .88, 1.0))
     L.visible_glossy = False
-    B.track(L.data, "energy", lambda t: 900 * ss(t, t0, t0 + .05) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .3 * sin(70 * t)), S)
+    B.track(L.data, "energy", lambda t: 1500 * ss(t, t0, t0 + .05) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .3 * sin(70 * t)), S)
 
 
 # ---------- arrows ----------
@@ -472,7 +489,8 @@ class Four:
     """Four cylinders in a row along the world's x. Built in engine axes under one root (turned so the engine's y runs along
     +x and its +x faces the viewer); the block is cut at the root's own mid plane, so the near half is gone."""
 
-    def __init__(self, S, ca, root, fire=False, block=True, fast=False):
+    def __init__(self, S, ca, root, fire=False, block=True, lamp=1.0):
+        self.lamp = lamp
         ys = [(k - 1.5) * PITCH for k in range(4)]
         self.ys = ys
         obs = []
@@ -541,33 +559,52 @@ class Four:
         b = lathe("Ins4", [(0, 31.6), (.8, 31.6), (.62, 34), (.62, 37), (.35, 37.4), (.35, 38.4), (0, 38.4)], ceramic_mat(), 24, loc=(0, y, 0))
         return [a, b]
 
-    def flames(self, S, c, y, i, n=26):
-        """Fire over one piston: lights at its spark (crank angle 360), swells on the way down, gone by 520."""
-        mes = [ball(f"F4{i}{k}", 1, 3, .3, k) for k in range(3)]
-        out_ = []
-        for me in mes:
-            me.materials.append(fire_mat())
-        for j in range(n):
-            o = B.link(bpy.data.objects.new(f"F4B{i}_{j}", mes[j % 3]))
-            ph, rad, w = 2.39996 * j, math.sqrt((j + .5) / n) * (BORE - 1.1), (j * .7548777) % 1.0
+    def flames(self, S, c, y, i):
+        """Fire over one piston: lights at its spark (crank angle 360), swells on the way down, then goes clear."""
+        n, rows, r = 56, 10, BORE - .06
+        vs = [(r * cos(2 * pi * j / n), r * sin(2 * pi * j / n), k / rows) for k in range(rows + 1) for j in range(n)]
+        fs = [(k * n + j, k * n + (j + 1) % n, (k + 1) * n + (j + 1) % n, (k + 1) * n + j) for k in range(rows) for j in range(n)]
+        fs += [tuple(range(n))[::-1], tuple(range(rows * n, (rows + 1) * n))]
+        o = B.mesh(f"F4{i}", vs, fs, four_fire_mat(), True)
+        o.visible_shadow = False
+        on = lambda t: ss(c(t), 356, 378) * (1 - ss(c(t), 478, 520))
+        B.track(o, "location", lambda t: (0, y, crown(c(t)) + .03), S)
+        B.track(o, "scale", lambda t: ((1, 1, max(23.55 - crown(c(t)), .01)) if on(t) > .01 else (.001,) * 3), S)
+        B.track(o, "color", lambda t: (1, 1, 1, on(t)), S)
+        L = B.point(f"F4L{i}", (3.0, y, 20), 0, 1.5, (1.0, .45, .12))
+        L.visible_glossy = False
+        B.track(L.data, "energy", lambda t: 9000 * on(t) * self.lamp, S)
+        return [o, L]
 
-            def loc(t, ph=ph, rad=rad, w=w):
-                z0 = crown(c(t))
-                h = 23.4 - z0
-                m = min(.5 * h, 1.0)
-                return (rad * cos(ph), y + rad * sin(ph), z0 + m + (h - 2 * m) * w)
 
-            def scl(t, j=j):
-                a = c(t)
-                h = 23.4 - crown(a)
-                k = ss(a, 356 + 10 * (j % 5) / 5, 384) * (1 - ss(a, 470, 505))
-                k = 0 if k < .2 and a > 450 else k
-                r = (.8 + 1.15 * B.clamp(h / 9)) * k * (1 + .1 * sin(30 * t + j))
-                return (max(r, .001), max(r, .001), max(min(r, h * .48), .001))
-            B.track(o, "location", loc, S)
-            B.track(o, "scale", scl, S)
-            out_.append(o)
-        return out_
+def four_fire_mat():
+    key = "M:FourFire"
+    if key in B.CACHE:
+        return B.CACHE[key]
+    m = bpy.data.materials.new("FourFire")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    tc, mp, ns, oi, lw = N(nt, "TexCoord"), N(nt, "Mapping"), N(nt, "TexNoise"), N(nt, "ObjectInfo"), N(nt, "LayerWeight")
+    mp.inputs["Scale"].default_value = (.34, .34, 1.3)
+    ns.inputs["Detail"].default_value, ns.inputs["Distortion"].default_value, ns.inputs["Scale"].default_value = 3, 1.1, 1.0
+    lw.inputs["Blend"].default_value = .4
+    nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], ns.inputs["Vector"])
+    heat = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", ns.outputs[0], .20), 1.9), math_(nt, "MULTIPLY", lw.outputs["Facing"], .75), clamp=True)
+    cr = N(nt, "ValToRGB")
+    e = cr.color_ramp.elements
+    e[0].position, e[0].color = 0.0, (.85, .03, 0, 1)
+    e[1].position, e[1].color = 1.0, (1.0, .86, .30, 1)
+    for p, c in ((.30, (1.0, .15, 0, 1)), (.62, (1.0, .46, .01, 1))):
+        cr.color_ramp.elements.new(p).color = c
+    nt.links.new(heat, cr.inputs[0])
+    em, tr, mx, out = N(nt, "Emission"), N(nt, "BsdfTransparent"), N(nt, "MixShader"), N(nt, "OutputMaterial")
+    em.inputs["Strength"].default_value = 1.25
+    nt.links.new(cr.outputs[0], em.inputs["Color"])
+    nt.links.new(math_(nt, "MULTIPLY", oi.outputs["Alpha"], .92), mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    B.CACHE[key] = m
+    return m
 
 
 # ---------- the car ----------
@@ -589,9 +626,9 @@ def car_mat(xray=None, S=None):
         src = out.inputs["Surface"].links[0].from_socket
         lw, v, tr, em, mx, m2 = N(nt, "LayerWeight"), N(nt, "Value"), N(nt, "BsdfTransparent"), N(nt, "Emission"), N(nt, "MixShader"), N(nt, "MixShader")
         lw.inputs["Blend"].default_value = .35
-        em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (1.0, .10, .12, 1), .9
-        tr.inputs["Color"].default_value = (1, .90, .90, 1)
-        nt.links.new(math_(nt, "ADD", .06, math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 1.6), .75), clamp=True), mx.inputs[0])
+        em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (1.0, .22, .26, 1), .9
+        tr.inputs["Color"].default_value = (1, .97, .97, 1)
+        nt.links.new(math_(nt, "ADD", .035, math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 2.2), .7), clamp=True), mx.inputs[0])
         nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
         nt.links.new(v.outputs[0], m2.inputs[0]); nt.links.new(src, m2.inputs[1]); nt.links.new(mx.outputs[0], m2.inputs[2])
         nt.links.new(m2.outputs[0], out.inputs["Surface"])
@@ -641,11 +678,11 @@ class Car:
         for ax in (AX_F, AX_R):
             for s in (-1, 1):
                 cuts.append(cyl_between("Arch", (ax, s * 60, WR), (ax, s * 19, WR), WR + 3.2, None, 64))
-        cuts.append(box("Bay", -12, 58, -30, 30, 14, 90 if open_hood else 58, None, r=4, b=1))
+        cuts.append(box("Bay", -12, 58, -30, 30, 5 if drive else 14, 90 if open_hood else 58, None, r=4, b=1))
         if open_hood:
             cuts.append(box("Side", -9, 49.5, -60, -10, 23.5, 90, None, r=3, b=1))
         if drive:
-            cuts.append(box("Tunnel", -110, 0, -14, 14, 14, 44, None, r=4, b=1))
+            cuts.append(box("Tunnel", -112, 0, -30, 30, 5, 50, None, r=4, b=1))
         for c in cuts:
             bool_cut(body, c)
         apply_mods(body)
@@ -685,7 +722,11 @@ class Car:
         er.rotation_euler, er.scale = (0, 0, -pi / 2), (ENG_S,) * 3
         self.four = Four(S, ca, er, fire=fire)
         obs.append(er)
-        obs.append(box("BayFloor", -9, 56, -26, 30, 15, 17.5, dark, r=3, b=1))
+        if not drive:
+            obs.append(box("BayFloor", -9, 56, -26, 30, 15, 17.5, dark, r=3, b=1))
+        lamp = B.point("BayLamp", (ENG_X + 6, -95, 78), 95000, 14, (1.0, .93, .84))
+        lamp.visible_glossy = False
+        obs.append(lamp)
         # wheels
         self.wheels = []
         for ax in (AX_F, AX_R):
@@ -715,28 +756,36 @@ class Car:
             ob.parent = h
             B.track(ob, "rotation_euler", lambda t: (0, spin(t), 0), S)
             out_.append(h)
-        ratio = 3.4                              # shaft turns per wheel turn (final drive)
-        g1 = gear("GB1", 14, .82, 3.0, gm, 1.5, 0)
-        g2 = gear("GB2", 26, .82, 3.0, M("Gold2M", (1.0, .50, .02), .24, metal=.35, coat=.6, clip=False), 1.5, 5)
-        along(g1, 0, ENG_Z, lambda t: math.radians(ca(t)), cx - 2)
-        along(g2, 0, ENG_Z - 16.4, lambda t: -math.radians(ca(t)) * 14 / 26 + pi / 26, cx - 2)
+        gm = M("DriveM", GOLD, .24, metal=.2, coat=.6, clip=False, emit=GOLD, emit_strength=.35)
+        g2m = M("Drive2M", (1.0, .30, .0), .24, metal=.2, coat=.6, clip=False, emit=(1.0, .30, .0), emit_strength=.4)
+        g1 = gear("GB1", 14, 1.2, 4.0, gm, 1.5, 0)
+        g2 = gear("GB2", 19, 1.2, 4.0, g2m, 1.5, 5)
+        dc, th = 1.2 * (14 + 19) / 2, math.radians(135)             # the big gear sits towards the viewer and down
+        gy, gz = -dc * sin(th), ENG_Z + dc * cos(th)
+        # angles run about the shaft's own axis (0 = up, clockwise seen from the back of the car looking forward = towards -y)
+        a1 = lambda t: math.radians(ca(t))
+        a2 = lambda t: th + pi + pi / 19 - (a1(t) - th) * 14 / 19
+        along(g1, 0, ENG_Z, a1, cx - 3)
+        along(g2, gy, gz, a2, cx - 3)
         s0 = B.empty("Shaft")
-        zs = ENG_Z - 16.4
-        L0, L1 = cx - 1, AX_R + 6
-        sh = cyl_between("ShaftC", (0, 0, 0), (0, L0 - L1, 0), 2.0, gm, 32)
+        zs = gz
+        L0, L1 = cx - 1, AX_R + 9
+        sh = cyl_between("ShaftC", (0, 0, 0), (0, L0 - L1, 0), 2.3, gm, 32)
         sh.parent = s0
-        for q in (0.12, .92):
+        for q in (0.12, .85):
             for k in range(2):
                 f = box("Flange", -3.6, 3.6, (L0 - L1) * q - .7, (L0 - L1) * q + .7, -1.6, 1.6, gm, r=.8, b=.4)
                 f.rotation_euler = (0, k * pi / 2, 0)
                 f.parent = s0
-        along(s0, 0, zs, lambda t: -math.radians(ca(t)) * 14 / 26, L1)
+        along(s0, gy, zs, a2, L1)
         # back axle with a ring gear
         ax = B.empty("Axle", (AX_R, 0, WR))
         c1 = cyl_between("AxleC", (0, -TRACK_Y, 0), (0, TRACK_Y, 0), 2.0, gm, 32)
         c1.parent = ax
-        rg = gear("Ring", 26, .8, 2.4, gm, 2.0, 5)
-        rg.location = (0, 5.0, 0)
+        rg = gear("Ring", 22, 1.2, 3.0, g2m, 2.0, 5)
+        rg.location = (0, gy + 7.6, 0)                                # its face meets the little gear on the shaft's end
+        pn = gear("Pinion", 8, 1.2, 3.0, gm, 1.6, 0)
+        pn.parent, pn.location = s0, (0, -1.6, 0)
         rg.parent = ax
         B.track(ax, "rotation_euler", lambda t: (0, a(t), 0), S)
         out_.append(ax)
@@ -834,7 +883,7 @@ def shoe(name, col=(.03, .30, 1.0)):
         lz = 7.0 + k * .95
         parts.append(tube(name + f"L{k}", [(lx, -3.0, lz - .5), (lx - .3, 0, lz + .75), (lx, 3.0, lz - .5)], .42, so, 10))
     parts.append(foot([(-7.2, 8.6, 7.2, 12.8, 3.5), (-7.2, 8.4, 7.0, 18, 3.4)], M("SockM", (1.0, .80, .10), .8, clip=False), name + "Sock"))
-    parts.append(foot([(-7.4, 11.6, 10.6, 17.2, 5.0), (-7.4, 12.2, 11.2, 18, 5.2), (-7.6, 13.4, 12.6, 40, 6.0), (-7.8, 15.0, 14.2, 62, 6.8)], M("JeanM", (.06, .10, .42), .85, clip=False), name + "Leg"))
+    parts.append(foot([(-7.4, 11.6, 10.6, 17.2, 5.0), (-7.4, 12.2, 11.2, 18, 5.2), (-7.6, 13.4, 12.6, 40, 6.0), (-7.8, 15.0, 14.2, 62, 6.8), (-8.4, 17.0, 16.4, 125, 7.8)], M("JeanM", (.06, .10, .42), .85, clip=False), name + "Leg"))
     for o in parts:
         o.parent = root
     return root
@@ -851,16 +900,16 @@ class Pedals:
         rot = B.empty("PedRot")
         ring = gear("ChainRing", 44, .62, .9, gm, 2.2, 5)
         ring.parent = rot
-        ring.location = (0, -2.2, 0)
-        bb = cyl_between("BB", (0, -6.4, 0), (0, 6.4, 0), 1.7, st, 32)
+        ring.location = (0, -3.75, 0)
+        bb = cyl_between("BB", (0, -7.0, 0), (0, 7.0, 0), 1.7, st, 32)
         bb.parent = rot
-        for s, y in ((1, -5.4), (-1, 5.4)):
+        for s, y in ((1, -6.0), (-1, 6.0)):
             arm = loft(f"Arm{s}", [[(x, z2, z) for x, z2 in rrect(w, 1.7, .6, 5)] for z, w in ((-2.4, 3.0), (-1.8, 4.2), (0, 4.6), (2.2, 3.8), (A - 2, 2.9), (A + .6, 3.0), (A + 1.8, 2.0))], gm)
             arm.rotation_euler = (0, 0 if s > 0 else pi, 0)
             arm.location = (0, y, 0)
             arm.parent = rot
         B.track(rot, "rotation_euler", lambda t: (0, math.radians(ang(t)), 0), S)
-        for k, (s, y) in enumerate(((1, -11.6), (-1, 11.6))):
+        for k, (s, y) in enumerate(((1, -12.2), (-1, 12.2))):
             pr = B.empty(f"Ped{k}")
             pd = box(f"Pedal{k}", -5, 5, -5.0, 5.0, -1.2, 1.2, M("PedM", (.42, .85, .02), .45, clip=False), r=1.2, b=.4)
             for q in range(4):
@@ -868,7 +917,7 @@ class Pedals:
                 g.parent = pr
             ax = cyl_between("PedAx", (0, -5 if s < 0 else 0, 0), (0, 0 if s < 0 else 5.5, 0), .7, st, 20)
             sh = shoe(f"Shoe{k}", (.03, .30, 1.0))
-            sh.location = (-3.0, 0, 1.5)
+            sh.location = (-7.0, 0, 1.5)
             for o in (pd, ax, sh):
                 o.parent = pr
             f = lambda t, s=s, y=y: (s * A * sin(math.radians(ang(t))), y, s * A * cos(math.radians(ang(t))))

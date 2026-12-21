@@ -1,0 +1,295 @@
+{
+ "film": "sci-car-engine",
+ "flaws": [
+  {
+   "id": "F1",
+   "time_s": 7.5,
+   "what": "Colours pale under AgX; sliced piston read as flat",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F2",
+   "time_s": 7.5,
+   "what": "Crank's throw arm missing (outline folded on itself)",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F3",
+   "time_s": 7.5,
+   "what": "Sliver hanging in the chamber: roof cutter mesh was not closed",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F4",
+   "time_s": 14.8,
+   "what": "s07 dots filled the lens and hid the doors",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F5",
+   "time_s": 24.0,
+   "what": "Fire read as popcorn",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F6",
+   "time_s": 32.0,
+   "what": "Burned gas read as a rope",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F7",
+   "time_s": 9.5,
+   "what": "s05 opened with the wrong door still open",
+   "found_by": "board (main session)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F8",
+   "time_s": 0.0,
+   "what": "Clouds and trees lumpy",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F9",
+   "time_s": 41.0,
+   "what": "s18 thick crank plates hid the bend",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F10",
+   "time_s": 17.5,
+   "what": "Up and down arrows cut off at the frame edge",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F11",
+   "time_s": 50.0,
+   "what": "Cream seats covered the drive shaft in the x-ray car",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F12",
+   "time_s": 27.0,
+   "what": "Fire balls stuck out through the tube walls",
+   "found_by": "board (main session)",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "board re-render",
+   "why_left": ""
+  },
+  {
+   "id": "F13",
+   "time_s": 50.0,
+   "what": "Card 'ENGINE → WHEELS' shows a missing-character box",
+   "found_by": "sound-off judge / art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F14",
+   "time_s": 14.8,
+   "what": "Looking up the tube: black at both ends of the shot (camera inside the piston), door hard to read",
+   "found_by": "art judge on draft 1",
+   "severity": "critical",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F15",
+   "time_s": 20.0,
+   "what": "Spark hidden behind the dots",
+   "found_by": "art judge on draft 1",
+   "severity": "critical",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F16",
+   "time_s": 49.0,
+   "what": "X-ray car: engine, shaft and back wheels not all in frame, paint too red to see through",
+   "found_by": "art judge on draft 1",
+   "severity": "critical",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F17",
+   "time_s": 51.4,
+   "what": "Four-cylinder fire looks like popcorn; first piston leaves the frame; no card says this is real speed",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F18",
+   "time_s": 37.8,
+   "what": "The arm never visibly joins the crank",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F19",
+   "time_s": 40.4,
+   "what": "Crank seen from an angle that hides its bend; piston floats with nothing round it",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F20",
+   "time_s": 33.9,
+   "what": "Up and down arrows both show on every stroke",
+   "found_by": "sound-off judge / art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F21",
+   "time_s": 9.5,
+   "what": "Title cards cover the cams in the section shots",
+   "found_by": "art judge on draft 1",
+   "severity": "minor",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F22",
+   "time_s": 28.0,
+   "what": "Flame turns to grey smoke with a jump at the cut",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F23",
+   "time_s": 7.5,
+   "what": "The slice reads as the engine dissolving, not as a half lifted away",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F24",
+   "time_s": 1.0,
+   "what": "Opening car too far away to see pistons and wheel together",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F25",
+   "time_s": 45.2,
+   "what": "Bike arrow cropped and over the shoe",
+   "found_by": "art judge on draft 1",
+   "severity": "minor",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F26",
+   "time_s": 47.0,
+   "what": "Gears all one colour, big gear cropped, nothing shows the crank driving them",
+   "found_by": "art judge on draft 1",
+   "severity": "major",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F27",
+   "time_s": 23.1,
+   "what": "'Swells' barely moves",
+   "found_by": "art judge on draft 1",
+   "severity": "minor",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F28",
+   "time_s": 5.2,
+   "what": "Hero piston only turns while the voice says it slides",
+   "found_by": "art judge on draft 1",
+   "severity": "minor",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F29",
+   "time_s": 9.5,
+   "what": "Slots between the cooling fins read as dashes in some close-ups",
+   "found_by": "art judge on draft 1",
+   "severity": "minor",
+   "status": "open",
+   "checked_by": "",
+   "why_left": ""
+  }
+ ]
+}

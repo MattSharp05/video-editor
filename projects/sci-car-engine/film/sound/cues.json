@@ -1,0 +1,207 @@
+{
+ "cues": [
+  {
+   "t": 0.0,
+   "src": "synth-road-1",
+   "gain": -31,
+   "note": "tyres on the road",
+   "bed": true
+  },
+  {
+   "t": 0.0,
+   "src": "synth-engine-1",
+   "gain": -22,
+   "note": "engine idles",
+   "bed": true
+  },
+  {
+   "t": 2.967,
+   "src": "whoosh-fast.flac",
+   "gain": -24,
+   "note": "cut down to the wheel"
+  },
+  {
+   "t": 5.333,
+   "src": "vault-clank.flac",
+   "gain": -25,
+   "note": "metal plug"
+  },
+  {
+   "t": 7.533,
+   "src": "whoosh-deep.flac",
+   "gain": -18,
+   "note": "cut sweeps through"
+  },
+  {
+   "t": 10.755,
+   "src": "relay-click.flac",
+   "gain": -17,
+   "note": "first door opens",
+   "word": "opens"
+  },
+  {
+   "t": 12.385,
+   "src": "synth-air",
+   "gain": -22,
+   "note": "air and fuel rush in",
+   "word": "falling"
+  },
+  {
+   "t": 15.615,
+   "src": "synth-thunk",
+   "gain": -15,
+   "note": "door shuts",
+   "word": "shuts"
+  },
+  {
+   "t": 17.575,
+   "src": "synth-squeeze",
+   "gain": -20,
+   "note": "squeeze",
+   "word": "squeezes"
+  },
+  {
+   "t": 19.48,
+   "src": "electric-spark-crackle.flac",
+   "gain": -17,
+   "note": "spark jumps",
+   "word": "spark"
+  },
+  {
+   "t": 21.4,
+   "src": "synth-whump",
+   "gain": -14,
+   "note": "fuel catches",
+   "word": "burns"
+  },
+  {
+   "t": 23.067,
+   "src": "synth-fire",
+   "gain": -25,
+   "note": "fire rumbles",
+   "bed": true
+  },
+  {
+   "t": 26.49,
+   "src": "impact-deep.flac",
+   "gain": -12,
+   "note": "the push",
+   "word": "shoves"
+  },
+  {
+   "t": 29.625,
+   "src": "relay-click.flac",
+   "gain": -17,
+   "note": "second door opens",
+   "word": "opens",
+   "after": 29.625
+  },
+  {
+   "t": 31.035,
+   "src": "synth-puff",
+   "gain": -22,
+   "note": "burned gas goes out"
+  },
+  {
+   "t": 35.924,
+   "src": "synth-thud-0",
+   "gain": -17,
+   "note": "arm presses the tyre (on the picture)"
+  },
+  {
+   "t": 36.638,
+   "src": "synth-thud-1",
+   "gain": -17,
+   "note": "arm presses the tyre (on the picture)"
+  },
+  {
+   "t": 37.352,
+   "src": "synth-thud-2",
+   "gain": -17,
+   "note": "arm presses the tyre (on the picture)"
+  },
+  {
+   "t": 39.645,
+   "src": "vault-clank.flac",
+   "gain": -20,
+   "note": "pin slides home (on the picture)"
+  },
+  {
+   "t": 42.565,
+   "src": "servo-arm.flac",
+   "gain": -26,
+   "note": "crank turns",
+   "word": "crank"
+  },
+  {
+   "t": 43.83,
+   "src": "whoosh-fast.flac",
+   "gain": -21,
+   "note": "push swings the crank",
+   "word": "turns"
+  },
+  {
+   "t": 47.067,
+   "src": "synth-gears",
+   "gain": -24,
+   "note": "teeth mesh",
+   "bed": true
+  },
+  {
+   "t": 49.033,
+   "src": "synth-road-2",
+   "gain": -31,
+   "note": "road",
+   "bed": true
+  },
+  {
+   "t": 49.033,
+   "src": "synth-engine-2",
+   "gain": -23,
+   "note": "engine",
+   "bed": true
+  },
+  {
+   "t": 51.4,
+   "src": "synth-engine-3",
+   "gain": -17,
+   "note": "four fires in turn",
+   "bed": true
+  },
+  {
+   "t": 54.033,
+   "src": "synth-engine-4",
+   "gain": -17,
+   "note": "ten a second",
+   "bed": true
+  },
+  {
+   "t": 56.23,
+   "src": "synth-whump-2",
+   "gain": -16,
+   "note": "fuel burns",
+   "word": "burning"
+  },
+  {
+   "t": 57.1,
+   "src": "impact-deep.flac",
+   "gain": -16,
+   "note": "push"
+  },
+  {
+   "t": 58.567,
+   "src": "synth-road-3",
+   "gain": -30,
+   "note": "road",
+   "bed": true
+  },
+  {
+   "t": 58.567,
+   "src": "synth-engine-5",
+   "gain": -21,
+   "note": "engine drives away",
+   "bed": true
+  }
+ ],
+ "music": "Floating Cities, Kevin MacLeod, CC BY 4.0"
+}

@@ -33,7 +33,7 @@
    "in": "door",
    "out": "end",
    "text": "DOOR 1 OPENS",
-   "y": 300,
+   "y": 205,
    "size": 112,
    "gold": false
   },
@@ -42,7 +42,7 @@
    "in": "pulls",
    "out": "end",
    "text": "AIR + FUEL IN",
-   "y": 300,
+   "y": 205,
    "size": 112,
    "gold": true
   },
@@ -51,7 +51,7 @@
    "in": "door",
    "out": "end",
    "text": "DOOR 1 SHUTS",
-   "y": 300,
+   "y": 205,
    "size": 112,
    "gold": false
   },
@@ -60,7 +60,7 @@
    "in": "squeezes",
    "out": "end",
    "text": "SQUEEZE",
-   "y": 300,
+   "y": 205,
    "size": 130,
    "gold": true
   },
@@ -78,7 +78,7 @@
    "in": "hot",
    "out": "end",
    "text": "HOT GAS SWELLS",
-   "y": 300,
+   "y": 205,
    "size": 104,
    "gold": true
   },
@@ -87,7 +87,7 @@
    "in": "shoves",
    "out": "end",
    "text": "PUSH!",
-   "y": 300,
+   "y": 205,
    "size": 150,
    "gold": true
   },
@@ -96,7 +96,7 @@
    "in": "second",
    "out": "end",
    "text": "DOOR 2 OPENS",
-   "y": 300,
+   "y": 205,
    "size": 112,
    "gold": false
   },
@@ -105,7 +105,7 @@
    "in": "pushes",
    "out": "end",
    "text": "BURNED GAS OUT",
-   "y": 300,
+   "y": 205,
    "size": 104,
    "gold": true
   },
@@ -114,7 +114,7 @@
    "in": "straight",
    "out": "end",
    "text": "STRAIGHT PUSH",
-   "y": 300,
+   "y": 205,
    "size": 104,
    "gold": false
   },
@@ -123,7 +123,7 @@
    "in": "spin",
    "out": "end",
    "text": "NO SPIN",
-   "y": 300,
+   "y": 205,
    "size": 130,
    "gold": true
   },
@@ -141,7 +141,7 @@
    "in": "crank",
    "out": "end",
    "text": "CRANK",
-   "y": 300,
+   "y": 205,
    "size": 130,
    "gold": true
   },
@@ -158,7 +158,7 @@
    "shot": "s22",
    "in": "wheels",
    "out": "end",
-   "text": "ENGINE \u2192 WHEELS",
+   "text": "ENGINE TO WHEELS",
    "y": 300,
    "size": 100,
    "gold": true
@@ -167,8 +167,17 @@
    "shot": "s24",
    "in": 0,
    "out": "end",
+   "text": "REAL SPEED:",
+   "y": 240,
+   "size": 80,
+   "gold": false
+  },
+  {
+   "shot": "s24",
+   "in": 0,
+   "out": "end",
    "text": "10 PUSHES A SECOND",
-   "y": 300,
+   "y": 355,
    "size": 96,
    "gold": true
   },
@@ -177,7 +186,7 @@
    "in": "fuel",
    "out": "end",
    "text": "PUSH",
-   "y": 300,
+   "y": 205,
    "size": 140,
    "gold": false
   },

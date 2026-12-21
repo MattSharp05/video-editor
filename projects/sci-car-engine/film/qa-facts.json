@@ -1,0 +1,547 @@
+{
+ "fps": 30,
+ "kind": "explainer",
+ "cuts": [
+  3.067,
+  5.233,
+  7.533,
+  9.5,
+  11.7,
+  14.8,
+  16.5,
+  19.1,
+  21.067,
+  23.067,
+  26.167,
+  28.467,
+  30.6,
+  33.867,
+  35.567,
+  37.767,
+  40.367,
+  43.167,
+  45.2,
+  47.067,
+  49.033,
+  51.4,
+  54.033,
+  55.8,
+  58.567
+ ],
+ "captions": [
+  {
+   "in": 0.0,
+   "out": 1.0,
+   "text": "An engine's"
+  },
+  {
+   "in": 1.0,
+   "out": 1.68,
+   "text": "pistons only"
+  },
+  {
+   "in": 1.68,
+   "out": 2.38,
+   "text": "go up and"
+  },
+  {
+   "in": 2.38,
+   "out": 3.1,
+   "text": "down"
+  },
+  {
+   "in": 3.1,
+   "out": 3.88,
+   "text": "But a car's"
+  },
+  {
+   "in": 3.88,
+   "out": 4.56,
+   "text": "wheels spin"
+  },
+  {
+   "in": 4.56,
+   "out": 5.28,
+   "text": "around!"
+  },
+  {
+   "in": 5.28,
+   "out": 6.04,
+   "text": "Each piston"
+  },
+  {
+   "in": 6.04,
+   "out": 7.1,
+   "text": "is a metal"
+  },
+  {
+   "in": 7.1,
+   "out": 8.5,
+   "text": "plug that slides"
+  },
+  {
+   "in": 8.5,
+   "out": 9.545,
+   "text": "in a tube"
+  },
+  {
+   "in": 9.545,
+   "out": 10.225,
+   "text": "First"
+  },
+  {
+   "in": 10.225,
+   "out": 10.805,
+   "text": "a little door"
+  },
+  {
+   "in": 10.805,
+   "out": 11.675,
+   "text": "opens"
+  },
+  {
+   "in": 11.765,
+   "out": 12.485,
+   "text": "and the falling"
+  },
+  {
+   "in": 12.485,
+   "out": 13.345,
+   "text": "piston pulls"
+  },
+  {
+   "in": 13.345,
+   "out": 14.305,
+   "text": "in air and"
+  },
+  {
+   "in": 14.305,
+   "out": 14.835,
+   "text": "fuel"
+  },
+  {
+   "in": 14.835,
+   "out": 15.655,
+   "text": "Then the door"
+  },
+  {
+   "in": 15.655,
+   "out": 16.485,
+   "text": "shuts"
+  },
+  {
+   "in": 16.535,
+   "out": 17.275,
+   "text": "and the rising"
+  },
+  {
+   "in": 17.275,
+   "out": 18.335,
+   "text": "piston squeezes"
+  },
+  {
+   "in": 18.335,
+   "out": 19.14,
+   "text": "the mix"
+  },
+  {
+   "in": 19.14,
+   "out": 20.14,
+   "text": "A spark lights"
+  },
+  {
+   "in": 20.14,
+   "out": 21.1,
+   "text": "the fuel"
+  },
+  {
+   "in": 21.1,
+   "out": 21.82,
+   "text": "and it burns"
+  },
+  {
+   "in": 21.82,
+   "out": 23.11,
+   "text": "super fast"
+  },
+  {
+   "in": 23.11,
+   "out": 24.15,
+   "text": "The fire makes"
+  },
+  {
+   "in": 24.15,
+   "out": 25.31,
+   "text": "hot gas that"
+  },
+  {
+   "in": 25.31,
+   "out": 26.51,
+   "text": "swells up and"
+  },
+  {
+   "in": 26.51,
+   "out": 27.41,
+   "text": "shoves the piston"
+  },
+  {
+   "in": 27.41,
+   "out": 28.515,
+   "text": "down hard!"
+  },
+  {
+   "in": 28.515,
+   "out": 29.355,
+   "text": "Then a second"
+  },
+  {
+   "in": 29.355,
+   "out": 30.585,
+   "text": "door opens"
+  },
+  {
+   "in": 30.635,
+   "out": 31.415,
+   "text": "and the rising"
+  },
+  {
+   "in": 31.415,
+   "out": 32.315,
+   "text": "piston pushes"
+  },
+  {
+   "in": 32.315,
+   "out": 33.455,
+   "text": "the burned gas"
+  },
+  {
+   "in": 33.455,
+   "out": 33.905,
+   "text": "out"
+  },
+  {
+   "in": 33.905,
+   "out": 34.685,
+   "text": "But pistons"
+  },
+  {
+   "in": 34.685,
+   "out": 35.605,
+   "text": "push straight"
+  },
+  {
+   "in": 35.605,
+   "out": 36.725,
+   "text": "so they can't"
+  },
+  {
+   "in": 36.725,
+   "out": 37.805,
+   "text": "spin a wheel"
+  },
+  {
+   "in": 37.805,
+   "out": 38.705,
+   "text": "So a metal"
+  },
+  {
+   "in": 38.705,
+   "out": 40.005,
+   "text": "arm joins the"
+  },
+  {
+   "in": 40.005,
+   "out": 41.245,
+   "text": "piston to a"
+  },
+  {
+   "in": 41.245,
+   "out": 42.345,
+   "text": "bent bar called"
+  },
+  {
+   "in": 42.345,
+   "out": 43.2,
+   "text": "a crank"
+  },
+  {
+   "in": 43.2,
+   "out": 44.18,
+   "text": "Each push turns"
+  },
+  {
+   "in": 44.18,
+   "out": 45.13,
+   "text": "the crank"
+  },
+  {
+   "in": 45.26,
+   "out": 46.08,
+   "text": "like feet pushing"
+  },
+  {
+   "in": 46.08,
+   "out": 47.11,
+   "text": "bike pedals"
+  },
+  {
+   "in": 47.11,
+   "out": 47.87,
+   "text": "The spinning"
+  },
+  {
+   "in": 47.87,
+   "out": 48.65,
+   "text": "crank turns"
+  },
+  {
+   "in": 48.65,
+   "out": 49.09,
+   "text": "gears"
+  },
+  {
+   "in": 49.09,
+   "out": 50.17,
+   "text": "and the gears"
+  },
+  {
+   "in": 50.17,
+   "out": 51.46,
+   "text": "turn the wheels"
+  },
+  {
+   "in": 51.46,
+   "out": 52.46,
+   "text": "A running engine"
+  },
+  {
+   "in": 52.46,
+   "out": 53.42,
+   "text": "can push each"
+  },
+  {
+   "in": 53.42,
+   "out": 54.9,
+   "text": "piston ten times"
+  },
+  {
+   "in": 54.9,
+   "out": 55.86,
+   "text": "a second!"
+  },
+  {
+   "in": 55.86,
+   "out": 57.12,
+   "text": "So burning fuel"
+  },
+  {
+   "in": 57.12,
+   "out": 58.59,
+   "text": "pushes pistons"
+  },
+  {
+   "in": 58.6,
+   "out": 59.18,
+   "text": "and the crank"
+  },
+  {
+   "in": 59.18,
+   "out": 60.2,
+   "text": "changes each"
+  },
+  {
+   "in": 60.2,
+   "out": 61.08,
+   "text": "push into a"
+  },
+  {
+   "in": 61.08,
+   "out": 61.715,
+   "text": "spin!"
+  }
+ ],
+ "numbers": [],
+ "labels": [
+  {
+   "text": "UP-DOWN PISTONS",
+   "in": 0.0,
+   "next": 3.067
+  },
+  {
+   "text": "SPINNING WHEELS",
+   "in": 3.88,
+   "next": 5.233
+  },
+  {
+   "text": "PISTON",
+   "in": 5.66,
+   "next": 7.533
+  },
+  {
+   "text": "DOOR 1 OPENS",
+   "in": 10.485,
+   "next": 11.7
+  },
+  {
+   "text": "AIR + FUEL IN",
+   "in": 12.925,
+   "next": 14.8
+  },
+  {
+   "text": "DOOR 1 SHUTS",
+   "in": 15.475,
+   "next": 16.5
+  },
+  {
+   "text": "SQUEEZE",
+   "in": 17.775,
+   "next": 19.1
+  },
+  {
+   "text": "SPARK!",
+   "in": 19.5,
+   "next": 21.067
+  },
+  {
+   "text": "HOT GAS SWELLS",
+   "in": 24.15,
+   "next": 26.167
+  },
+  {
+   "text": "PUSH!",
+   "in": 26.51,
+   "next": 28.467
+  },
+  {
+   "text": "DOOR 2 OPENS",
+   "in": 29.135,
+   "next": 30.6
+  },
+  {
+   "text": "BURNED GAS OUT",
+   "in": 31.995,
+   "next": 33.867
+  },
+  {
+   "text": "STRAIGHT PUSH",
+   "in": 35.125,
+   "next": 35.567
+  },
+  {
+   "text": "NO SPIN",
+   "in": 36.725,
+   "next": 37.767
+  },
+  {
+   "text": "ARM",
+   "in": 38.705,
+   "next": 40.367
+  },
+  {
+   "text": "CRANK",
+   "in": 42.665,
+   "next": 43.167
+  },
+  {
+   "text": "GEARS",
+   "in": 48.65,
+   "next": 49.033
+  },
+  {
+   "text": "ENGINE TO WHEELS",
+   "in": 50.83,
+   "next": 51.4
+  },
+  {
+   "text": "REAL SPEED:",
+   "in": 54.033,
+   "next": 55.8
+  },
+  {
+   "text": "10 PUSHES A SECOND",
+   "in": 54.033,
+   "next": 55.8
+  },
+  {
+   "text": "PUSH",
+   "in": 56.7,
+   "next": 58.567
+  },
+  {
+   "text": "SPIN!",
+   "in": 61.08,
+   "next": 62.0
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 9.5,
+   "next": 11.7
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 11.7,
+   "next": 14.8
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 14.8,
+   "next": 16.5
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 16.5,
+   "next": 19.1
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 19.1,
+   "next": 21.067
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 21.067,
+   "next": 23.067
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 23.067,
+   "next": 26.167
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 26.167,
+   "next": 28.467
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 28.467,
+   "next": 30.6
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 30.6,
+   "next": 33.867
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 43.167,
+   "next": 45.2
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 51.4,
+   "next": 54.033
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 54.033,
+   "next": 55.8
+  },
+  {
+   "text": "SHOWN SLOWED DOWN",
+   "in": 55.8,
+   "next": 58.567
+  }
+ ],
+ "keyed": []
+}
