@@ -280,7 +280,7 @@ class Fire:
             self.obs.append(o)
         L = B.point("FireLight", (0, -1.5, APEX - 3), 0, 1.5, (1.0, .45, .12))
         L.visible_glossy = False
-        B.track(L.data, "energy", lambda t: light * 15000 * ss(burn(t), 0, 5) * (1 - cool(t)), S)
+        B.track(L.data, "energy", lambda t: light * 15000 * ss(burn(t), 0, 5) * (1 - cool(t)) ** 4, S)
         B.track(L, "location", lambda t: (0, -2.0, (crown(ca(t) % 720) + APEX) / 2), S)
 
     @staticmethod
@@ -313,6 +313,7 @@ class Smoke:
                 c = ca(t) % 720
                 r = sz * (.6 + .55 * B.clamp((APEX - crown(c) - 2.4) / 8.6))
                 v = Gas.inside(ph + .3 * sin(sp * t + i), rad, w, c, min(r * .7, .9))
+                v.z = min(v.z, roof(v.x) - .9 * r - 1.0 * (1 - ss(c, 540, 580)))          # below the door until it opens
                 if c < e:
                     k = ss(c, e - 30, e)
                     return v.lerp(gap, k), r * (1 - .45 * k)
@@ -622,11 +623,11 @@ def four_fire_mat(scale=(.34, .34, 1.3), name="FourFire"):
         cr.color_ramp.elements.new(p).color = c
     nt.links.new(heat, cr.inputs[0])
     em, tr, mx, out = N(nt, "Emission"), N(nt, "BsdfTransparent"), N(nt, "MixShader"), N(nt, "OutputMaterial")
-    em.inputs["Strength"].default_value = 1.25
+    em.inputs["Strength"].default_value = 1.25 if name == "FourFire" else 1.7
     nt.links.new(cr.outputs[0], em.inputs["Color"])
     al = math_(nt, "MULTIPLY", oi.outputs["Alpha"], .92)
     if name != "FourFire":                           # the young flame thins out at its edges
-        al = math_(nt, "MULTIPLY", al, math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", 1.0, lw.outputs["Facing"]), math_(nt, "ADD", .75, math_(nt, "MULTIPLY", heat, 1.1))), clamp=True)
+        al = math_(nt, "MULTIPLY", al, math_(nt, "MULTIPLY", math_(nt, "POWER", math_(nt, "SUBTRACT", 1.0, lw.outputs["Facing"]), 1.7), math_(nt, "ADD", .75, math_(nt, "MULTIPLY", heat, 1.1))), clamp=True)
     nt.links.new(al, mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
     B.CACHE[key] = m

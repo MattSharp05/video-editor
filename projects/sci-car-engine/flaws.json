@@ -318,7 +318,7 @@
    "found_by": "art judge, draft 2",
    "severity": "major",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -428,7 +428,7 @@
    "found_by": "art judge, draft 2",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -438,7 +438,7 @@
    "found_by": "art judge, draft 2",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -488,7 +488,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "major",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
    "why_left": ""
   },
   {
@@ -498,7 +498,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "major",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -508,7 +508,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "major",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -518,7 +518,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
    "why_left": ""
   },
   {
@@ -528,7 +528,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -548,7 +548,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -558,7 +558,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -568,7 +568,7 @@
    "found_by": "fresh viewer 1, final frames",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -583,13 +583,13 @@
   },
   {
    "id": "F59",
-   "time_s": 28.4,
-   "what": "PUSH! seemed to hang into the next shot",
-   "found_by": "fresh viewer 1, final frames",
+   "time_s": 49.0,
+   "what": "GEARS card stayed one frame into the next shot (49.0 s); PUSH! looked like it did too",
+   "found_by": "main session, confirmed by fresh viewer 2",
    "severity": "minor",
-   "status": "left",
-   "checked_by": "main session",
-   "why_left": "False: the card ends on the cut at 28.47 s; the 28.4 s frame is still the push shot."
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
   },
   {
    "id": "F60",
@@ -598,7 +598,7 @@
    "found_by": "qa.py render.flicker",
    "severity": "major",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -608,7 +608,7 @@
    "found_by": "qa.py render.flicker",
    "severity": "minor",
    "status": "fixed",
-   "checked_by": "",
+   "checked_by": "fresh viewer 2, final frames",
    "why_left": ""
   },
   {
@@ -630,6 +630,216 @@
    "status": "fixed",
    "checked_by": "tiny.en on the final mix, standard setting; its fastest setting still says \"by\"",
    "why_left": ""
+  },
+  {
+   "id": "F64",
+   "time_s": 14.7,
+   "what": "Blue door barely seems to shut, seen from below",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F65",
+   "time_s": 40.3,
+   "what": "Crank only half reads as a bent bar; stand and crank share a colour",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F66",
+   "time_s": 20.3,
+   "what": "First flame looks like gold cloth",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F67",
+   "time_s": 21.0,
+   "what": "Dots in front hide the flame after the cut",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F68",
+   "time_s": 26.7,
+   "what": "Piston nearly still on \"down hard!\"",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F69",
+   "time_s": 26.7,
+   "what": "Push arrow tip touches the caption (also 57.7 s)",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F70",
+   "time_s": 28.2,
+   "what": "One orange puff glows alone in the grey smoke (also 44.7 s)",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F71",
+   "time_s": 28.4,
+   "what": "Smoke passes through the shut pink door",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F72",
+   "time_s": 33.7,
+   "what": "Caption crosses the spinning wheel (s15, s16)",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "The wheel fills the lower half of the frame and captions keep one fixed place through the film; the spin still reads around it."
+  },
+  {
+   "id": "F73",
+   "time_s": 55.5,
+   "what": "White blown-out strip on the engine's right edge",
+   "found_by": "fresh viewer 2, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 3, final frames (saw the shot, did not raise it again)",
+   "why_left": ""
+  },
+  {
+   "id": "F74",
+   "time_s": 10.9,
+   "what": "Caption sat on the first door as it opened",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "last fresh viewer, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F75",
+   "time_s": 28.2,
+   "what": "Full flame became grey smoke in about a quarter second",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "last fresh viewer, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F76",
+   "time_s": 60.5,
+   "what": "\"spin!\" landed on a tiny crank over a lot of empty grass",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "last fresh viewer, final frames (crank still small by 61 s; the big yellow wheels carry the word)",
+   "why_left": ""
+  },
+  {
+   "id": "F77",
+   "time_s": 26.05,
+   "what": "Cut between two nearly equal framings: the engine jumps about 8% bigger in mid-sentence",
+   "found_by": "last fresh viewer, final frames",
+   "severity": "major",
+   "status": "left",
+   "checked_by": "last fresh viewer",
+   "why_left": "All three fix rounds were used; piston and crank match across the cut, so the motion carries on."
+  },
+  {
+   "id": "F78",
+   "time_s": 28.2,
+   "what": "Smoke is a lumpy column with gaps at the walls, not a gas filling the tube",
+   "found_by": "fresh viewers 3 and 4",
+   "severity": "major",
+   "status": "left",
+   "checked_by": "last fresh viewer",
+   "why_left": "All three fix rounds were used; it needs a real volume cloud instead of puffs in five shots."
+  },
+  {
+   "id": "F79",
+   "time_s": 15.5,
+   "what": "Looking up the tube takes a moment to place; the plug's hook crosses the blue door",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "major",
+   "status": "left",
+   "checked_by": "fresh viewer 3, final frames",
+   "why_left": "All three fix rounds were used; the big pink door is the exhaust valve seen at its true size; the card says DOOR 1 SHUTS."
+  },
+  {
+   "id": "F80",
+   "time_s": 29.8,
+   "what": "Smoke and caption crowd the second door as it opens",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "fresh viewer 3, final frames",
+   "why_left": "The smoke has to pass that door; the card says DOOR 2 OPENS."
+  },
+  {
+   "id": "F81",
+   "time_s": 9.9,
+   "what": "Some dots seem to slip through the first door just before it opens wide",
+   "found_by": "last fresh viewer, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "last fresh viewer",
+   "why_left": "All three fix rounds were used; lasts under half a second."
+  },
+  {
+   "id": "F82",
+   "time_s": 41.0,
+   "what": "Crank barely turns for a second and its side plates partly hide the bend",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "fresh viewer 3, final frames",
+   "why_left": "It holds still on purpose while \"bent bar\" is said, then turns."
+  },
+  {
+   "id": "F83",
+   "time_s": 48.0,
+   "what": "Red gear drives nothing you can see",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "fresh viewer 3, final frames",
+   "why_left": "It shows the spin being passed on; the next shot shows the wheels."
+  },
+  {
+   "id": "F84",
+   "time_s": 22.0,
+   "what": "Flame looks like a clear orange block with hard edges",
+   "found_by": "fresh viewer 3, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "fresh viewer 3, final frames",
+   "why_left": "All three fix rounds were used; the edges are the tube walls it fills."
   }
  ]
 }

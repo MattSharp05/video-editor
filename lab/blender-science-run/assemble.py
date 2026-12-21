@@ -138,7 +138,7 @@ def main():
         if im.size != (W2, H2):
             im = im.resize((W2, H2), Image.LANCZOS)
         for c in cards:
-            if c["t0"] <= t < c["t1"]:
+            if c["t0"] - 1e-6 <= t < c["t1"] - 1e-6:                 # rounding once let a card run one frame past its cut
                 if "count" in c:
                     x0, x1, suf = c["count"]
                     u = min(1, (t - c["t0"]) / max(.01, c.get("countS", 1.0)))

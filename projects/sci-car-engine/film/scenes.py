@@ -145,7 +145,7 @@ def s05(S):
     section(S, ca, floor=False)
     Gas(S, lambda t: max(ca(t) - 720, .01))
     L((-4, 0, 28), 34, 1.1)
-    move(S, (34, -4, 6), (30, -16, 4), (-3.4, 0, 29.6), (-3.0, 0, 28.4), fstop=5.6)
+    move(S, (34, -4, 6), (30, -16, 4), (-3.4, 0, 28.0), (-3.0, 0, 26.6), fstop=5.6)
 
 
 @shot("s06")
@@ -164,21 +164,21 @@ def s06(S):
 def s07(S):
     """Showpiece 'under the doors': from inside the tube, looking up; the blue door shuts flush with the roof."""
     ts = S.cue("shuts")
-    ca = ramp((0, 120), (ts, 190), (ts + .3, 215), (S.dur, 222))
+    ca = ramp((0, 104), (ts - .35, 128), (ts + .12, 205), (ts + .3, 217), (S.dur, 222))
     studio()
     e = Engine(S, ca, rod=False, crank=False)
     for o in (e.piston, *e.piston.children):       # the lens stands where the piston is
         o.hide_render = True
-    eye = (3.2, -2.5, 15.5)
-    Gas(S, ca, n_air=42, n_fuel=16, r=(.18, .21), clear=(eye, 6.0, .8))
+    eye = (3.6, -1.2, 19.6)
+    Gas(S, ca, n_air=42, n_fuel=16, r=(.18, .21), clear=lambda v: min(ss((v - Vector(eye)).length, 4.6, 5.4), ss((v - valve_axis(-1)[0]).length, 2.2, 2.8)))   # out of the lens and off the door
     for x, y, en, c in ((-2.6, -3.2, 1100, (1, .88, .74)), (3.0, 2.4, 800, (.74, .84, 1)), (2.6, -3.2, 600, (1, .75, .9))):
         p = B.point("In", (x, y, 15.2), en, .8, c)
         p.visible_glossy = False
     port = port_path(-1)
-    q = B.point("PortLight", tuple(port[len(port) // 2]), 500, .4, (.55, .78, 1.0))   # daylight down the pipe: the gap glows
+    q = B.point("PortLight", tuple(port[len(port) // 3]), 1300, .4, (.75, .90, 1.0))   # daylight down the pipe: the gap glows
     q.visible_glossy = False
     f = lambda t: t / S.dur
-    cam(S, lambda t: ((eye[0] - .5 * f(t), eye[1], eye[2] + .3 * f(t)), (-1.8 + .5 * f(t), .2, 23.2), 17))
+    cam(S, lambda t: ((eye[0] - .3 * f(t), eye[1], eye[2] + .1 * f(t)), (-1.8, 0.1, 22.6), 18))
 
 
 @shot("s08")
@@ -214,7 +214,7 @@ def s10(S):
     ca = lambda t: 342 + 32 * t / S.dur
     section(S, ca, floor=False)
     burn = lambda t: 2.0 + 5.0 * ss(t, 0, S.cue("super") + .25)
-    Gas(S, ca, burn=burn)
+    Gas(S, ca, burn=burn, clear=lambda v: max(ss(abs(v.x), 1.3, 2.3), ss(v.y, -1.0, 0)))   # the young flame stays in view
     Fire(S, ca, burn, n=0)
     L((0, 0, 23), 40, .8)
     move(S, (25, -8, 10), (21, 8, 7), (0, 0, 22.6), (0, 0, 22.2))
@@ -235,13 +235,13 @@ def s12(S):
     """'Shoves the piston down hard!': the big push, arrow riding the piston, camera kicked; the fire cools to grey."""
     ts = S.cue("shoves")
     th = S.cue("hard") + .12
-    ca = ramp((0, 424), (ts, 429), (ts + .45, 496), (th, 528), (S.dur, 536))
+    ca = ramp((0, 424), (ts, 429), (ts + .6, 478), (th, 526), (S.dur, 536))
     section(S, ca)
-    cool = lambda t: ss(t, th - .1, th + .35)
+    cool = lambda t: ss(t, th - .4, th + .4)
     Fire(S, ca, lambda t: 30, cool=cool, n=80)
     Smoke(S, ca, show=cool)
     L((0, 0, 16), 60, .85)
-    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, ts - .05, ts + .15) * (1 - ss(t, th, th + .2)), loc=lambda t: (0, 0, pin_z(ca(t)) + .6))
+    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, ts - .05, ts + .15) * (1 - ss(t, th, th + .2)), loc=lambda t: (0, 0, pin_z(ca(t)) + 1.5))
     move(S, (56, -10, 7), (64, -4, 5), (0, 0, 21.5), (0, 0, 19.8), shake=lambda t: .26 * ss(t, ts, ts + .08) * (1 - ss(t, ts + .2, th + .1)))
 
 
@@ -345,8 +345,8 @@ def stand(S, ca):
     """The bent bar on two posts, with its arm and piston, out of the engine."""
     studio()
     floor_disc()
-    cr, rod, p = crankshaft(front=True), con_rod(), piston()
-    pm = M("PostM", (.24, .10, .55), .4, clip=False)
+    cr, rod, p = crankshaft(front=True, half=2.3), con_rod(), piston()          # a wide throw, so gold shows on both sides of the arm
+    pm = M("StandM", (.30, .42, .62), .4, clip=False)
     for y in (-7.6, 6.0):
         box("Post", -2.8, 2.8, y - .8, y + .8, -12.6, 25.0, pm, r=.6, b=.3)
     guide = lathe("Guide", [(BORE + .08, 7.0), (BORE + .5, 7.0), (BORE + .5, 24.5), (BORE + .08, 24.5), (BORE + .08, 7.0)], glass_mat("GuideM", (.86, .94, 1.0), .05), 72)
@@ -364,9 +364,9 @@ def stand(S, ca):
 @shot("s18")
 def s18(S):
     """The gold bent bar from the side: straight, stepped out to the arm, then straight again; it turns."""
-    stand(S, ramp((0, 175), (.9, 245), (1.7, 290), (S.dur, 425)))      # slow while the bend faces the viewer ("bent bar")
+    stand(S, ramp((0, -45), (.9, -14), (1.7, 12), (S.dur, 150)))      # slow while the bend faces the viewer ("bent bar")
     L((0, 0, 6), 55)
-    move(S, (63, -72, 7), (58, -52, 10), (0, -.6, 7), (0, -.6, 6.5))
+    move(S, (62, -87, 6), (57, -76, 9), (0, -.6, 7), (0, -.6, 6.5))
 
 
 @shot("s19")
@@ -482,8 +482,8 @@ def s25(S):
     Gas(S, ca, burn=burn)
     Fire(S, ca, burn, n=0)
     L((0, 0, 16), 60, .85)
-    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, tp - .05, tp + .15), loc=lambda t: (0, 0, pin_z(ca(t)) + .6))
-    move(S, (48, 20, 12), (62, 6, 7), (0, 0, 23), (0, 0, 20))
+    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, tp - .05, tp + .15), loc=lambda t: (0, 0, pin_z(ca(t)) + 1.5))
+    move(S, (48, 9, 10), (62, 6, 7), (0, 0, 23), (0, 0, 20))
 
 
 @shot("s26")
@@ -492,8 +492,8 @@ def s26(S):
     outdoors(S)
     x = lambda t: -200 + V * t
     Car(S, x, lambda t: 200 + 430 * t, fire=True)
-    k = lambda t: B.smooth(t, .45, S.dur - .75)
-    cam(S, lambda t: (orbit((x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 50, k(t))), B.lerp(100, 520, k(t)), B.lerp(-6, -13, k(t)), B.lerp(6, 8, k(t))), (x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 50, k(t))), 40))
+    k = lambda t: B.smooth(t, 1.0, S.dur - .4)
+    cam(S, lambda t: (orbit((x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 70, k(t))), B.lerp(100, 495, k(t)), B.lerp(-6, -13, k(t)), B.lerp(6, 8, k(t))), (x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 70, k(t))), 40))
 
 
 if __name__ == "__main__":

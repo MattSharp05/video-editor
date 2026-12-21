@@ -345,12 +345,12 @@ def con_rod(name="Rod"):
     return beam
 
 
-def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=True):
+def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=True, half=1.25):
     """Crankshaft along y. pins: (y centre, phase degrees) for each throw. Origin on the main axis."""
     m = gold_mat()
     root = B.empty(name)
     # the main shaft stops at every throw: between a pair of webs there is only the offset pin, so the arm can swing
-    edge = 1.25 + web_t / 2
+    edge = half + web_t / 2
     ends = [-y_half - 4 if front else None] + [v for yc, _ in sorted(pins) for v in (yc - edge, yc + edge)] + [y_half + 1.5]
     for k in range(0, len(ends), 2):
         if ends[k] is not None:
@@ -359,7 +359,7 @@ def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=Tru
     for k, (yc, ph) in enumerate(pins):
         a = math.radians(ph)
         px, pz = R * sin(a), R * cos(a)
-        p = cyl_between(name + f"Pin{k}", (px, yc - 1.25, pz), (px, yc + 1.25, pz), 1.58, m, 40)
+        p = cyl_between(name + f"Pin{k}", (px, yc - half, pz), (px, yc + half, pz), 1.58, m, 40)
         p.parent = root
         for s in ((-1, 1) if front else (1,)):
             # web: a rounded plate from the main axis to the pin, with a fat counterweight opposite
@@ -370,7 +370,7 @@ def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=Tru
             for i in range(25):
                 t = pi * i / 24
                 pts.append((4.3 * cos(t + pi), -.8 + 4.4 * sin(t + pi)))
-            yy = yc + s * (1.25 + web_t / 2)
+            yy = yc + s * (half + web_t / 2)
             L = [[(x * cos(-a) - z * sin(-a) * 0 + 0, 0, 0) for x, z in pts]]
             vs = []
             for dy in (-web_t / 2, web_t / 2):
