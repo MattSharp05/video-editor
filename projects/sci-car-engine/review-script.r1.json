@@ -1,0 +1,18 @@
+[
+  {"line": "6", "rule": "chain", "severity": "major",
+   "fix": "'The hot gas' appears from nowhere: line 5 says only that fuel burns, and a child may hear 'gas' as the gasoline itself. Say that burning makes the gas, e.g. 'That makes hot gas, which grows and shoves the piston down hard!' (12 words, F14)"},
+  {"line": "3", "rule": "chain", "severity": "major",
+   "fix": "L1's cause is the FALLING piston; the line never says which way it moves, so why air comes in is lost, and only line 6 gives a direction. Say 'the falling piston pulls in air and fuel' (14 words, F02)"},
+  {"line": "4", "rule": "chain", "severity": "minor",
+   "fix": "L2 is the RISING piston; say 'the rising piston squeezes the air and fuel' (13 words, F06)"},
+  {"line": "7", "rule": "chain", "severity": "minor",
+   "fix": "L4 is the RISING piston; say 'the rising piston pushes the used gas out' (14 words, F09)"},
+  {"line": "10", "rule": "chain", "severity": "minor",
+   "fix": "after line 6 the piston is down and nothing says what brings it back up for line 7. If a line is swapped or freed, say the crank keeps spinning between pushes (F33); otherwise make the turning crank and flywheel visibly lift the piston in the picture"},
+  {"line": "10", "rule": "analogy", "severity": "minor",
+   "fix": "the card maps a foot PUSHING a pedal down, but the line says feet 'turning' pedals, which hides the push-to-spin match. Say 'like feet pushing bike pedals' (same length)"},
+  {"line": "9", "rule": "ear", "severity": "minor",
+   "fix": "'shaft' is a hard word beside the new word 'crank'; say 'a bent bar called a crank' (same length, F20 says 'a bar known as a crankshaft')"},
+  {"line": "13", "rule": "promise", "severity": "minor",
+   "fix": "the line answers the hook but stops at 'spin' without the wheels the hook asked about. Either end on the wheels within 14 words, or show the spinning wheels on the word 'spin'"}
+]

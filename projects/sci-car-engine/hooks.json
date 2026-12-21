@@ -10,7 +10,7 @@
     "The piston's straight up-and-down motion becomes the crankshaft's turning (F19, F20)",
     "The crankshaft's turning goes through gears to the wheels (F30)"
    ],
-   "promise": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
+   "promise": "So burning fuel pushes pistons, and the crank changes each push into a spin!",
    "scores": {
     "specificity": 2,
     "grounding": 2,
@@ -29,7 +29,7 @@
     "Fuel burns as a fast flame spreading from the spark (F16)",
     "The hot gases push the piston down (F14)"
    ],
-   "promise": "The hot gas grows and shoves the piston down hard!",
+   "promise": "The fire makes hot gas that swells up and shoves the piston down hard!",
    "scores": {
     "specificity": 2,
     "grounding": 2,
@@ -48,7 +48,7 @@
     "The spark only starts the burning (F13)",
     "The hot gases from the burning fuel push the piston (F14)"
    ],
-   "promise": "The hot gas grows and shoves the piston down hard!",
+   "promise": "The fire makes hot gas that swells up and shoves the piston down hard!",
    "scores": {
     "specificity": 2,
     "grounding": 2,

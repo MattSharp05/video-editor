@@ -41,7 +41,8 @@ class State:
     cut = None          # value node socket of the cutting plane, or None
     axis = "Y"          # the plane is axis = cut; everything with coordinate < cut is removed
     wash = None         # dict of the wave wash, or None
-    cut_gain = 4.2      # this film: brighter cut faces (peach porcelain, light blue water)
+    cut_gain = 2.35
+    cut_piston = False  # True: the piston is sliced too (only while the arm is joined to it)
 
 
 def shared_value(name, v=0.0):

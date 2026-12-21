@@ -1,0 +1,256 @@
+{
+ "voice": "am_michael",
+ "engine": "kokoro-onnx v1.0",
+ "lines": [
+  {
+   "id": "1",
+   "tone": "hook",
+   "role": "hook",
+   "text": "An engine's pistons only go up and down. But a car's wheels spin around!",
+   "stress": [
+    "up and down",
+    "spin around"
+   ],
+   "direction": "Bright and puzzled, like spotting a magic trick. Bob your voice on \"up and down\", a tiny stop after \"down\", then open wide and roll \"spin around\" with a grin.",
+   "speed": 0.88,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.1,
+   "wpm": 164,
+   "seconds": 5.13,
+   "start": 0.0,
+   "heard": "An engine's pistons only go up and down, but a car's wheels spin around.",
+   "wordsOk": true
+  },
+  {
+   "id": "2",
+   "tone": "explain",
+   "role": "parts",
+   "text": "Each piston is a metal plug that slides in a tube.",
+   "stress": [
+    "piston",
+    "slides"
+   ],
+   "direction": "Friendly and clear, showing a toy: name \"piston\" crisply, then let \"slides in a tube\" glide smoothly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 4.12,
+   "start": 5.28,
+   "heard": "Each piston is a metal plug that slides in a tube.",
+   "wordsOk": true
+  },
+  {
+   "id": "3",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "First, a little door opens, and the falling piston pulls in air and fuel.",
+   "stress": [
+    "door opens",
+    "falling",
+    "air and fuel"
+   ],
+   "direction": "Light and curious: a small lift on \"door opens\", let your voice sink on \"falling\", then breathe in on \"pulls in\" and name \"air and fuel\" evenly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 163,
+   "seconds": 5.14,
+   "start": 9.545,
+   "heard": "First, a little door opens, and the falling piston pulls in air and fuel.",
+   "wordsOk": true
+  },
+  {
+   "id": "4",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then the door shuts, and the rising piston squeezes the mix.",
+   "stress": [
+    "shuts",
+    "rising",
+    "squeezes"
+   ],
+   "direction": "Firmer: a quick tap on \"shuts\", then tighten your voice and lean slowly into \"squeezes\".",
+   "speed": 0.852,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 159,
+   "seconds": 4.16,
+   "start": 14.835,
+   "heard": "Then the door shuts, and the rising piston squeezes the mix.",
+   "wordsOk": true
+  },
+  {
+   "id": "5",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "A spark lights the fuel, and it burns super fast.",
+   "stress": [
+    "spark",
+    "super fast"
+   ],
+   "direction": "A small snap on \"spark\", then speed up and get excited on \"burns super fast\".",
+   "speed": 0.823,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 157,
+   "seconds": 3.82,
+   "start": 19.14,
+   "heard": "A spark lights the fuel, and it burns super fast.",
+   "wordsOk": true
+  },
+  {
+   "id": "6",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The fire makes hot gas that swells up and shoves the piston down hard!",
+   "stress": [
+    "hot gas",
+    "swells up",
+    "shoves"
+   ],
+   "direction": "The big moment: swell on \"swells up\", hit \"shoves\" hard, and drop low and strong on \"down hard\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 5.25,
+   "start": 23.11,
+   "heard": "The fire makes hot gas that swells up and shoves the piston down hard.",
+   "wordsOk": true
+  },
+  {
+   "id": "7",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Then a second door opens, and the rising piston pushes the burned gas out.",
+   "stress": [
+    "second door",
+    "burned gas out"
+   ],
+   "direction": "Calmer, tidying up: easy on \"second door\", then sweep it away on \"burned gas out\".",
+   "speed": 0.841,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 5.24,
+   "start": 28.515,
+   "heard": "Then a second door opens, and the rising piston pushes the burned gas out.",
+   "wordsOk": true
+  },
+  {
+   "id": "8",
+   "tone": "explain",
+   "role": "rest",
+   "text": "But pistons push straight, so they can't spin a wheel.",
+   "stress": [
+    "straight",
+    "can't spin"
+   ],
+   "direction": "Slow down and lower your voice, like noticing a problem; draw a straight line with \"straight\", then lean on \"can't spin\" and let it hang.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 3.75,
+   "start": 33.905,
+   "heard": "But pistons push straight so they can't spin a wheel.",
+   "wordsOk": true
+  },
+  {
+   "id": "9",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "So a metal arm joins the piston to a bent bar called a crank.",
+   "stress": [
+    "metal arm",
+    "crank"
+   ],
+   "direction": "Back up to speed, like showing the answer: point at \"metal arm\", then name \"crank\" clearly and proudly.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 5.25,
+   "start": 37.805,
+   "heard": "So a metal arm joins the piston to a bent bar called a crank.",
+   "wordsOk": true
+  },
+  {
+   "id": "10",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "Each push turns the crank, like feet pushing bike pedals.",
+   "stress": [
+    "turns the crank",
+    "bike pedals"
+   ],
+   "direction": "Warm and easy, like everyone knows this: a round, rolling feel on \"turns\", and a smile on \"bike pedals\".",
+   "speed": 0.894,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 3.76,
+   "start": 43.2,
+   "heard": "Each push turns the crank, like feet pushing bike pedals.",
+   "wordsOk": true
+  },
+  {
+   "id": "11",
+   "tone": "explain",
+   "role": "mechanism",
+   "text": "The spinning crank turns gears, and the gears turn the wheels.",
+   "stress": [
+    "gears",
+    "wheels"
+   ],
+   "direction": "Moving along, one thing handing on to the next: step up on \"gears\", then land on \"wheels\".",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 157,
+   "seconds": 4.2,
+   "start": 47.11,
+   "heard": "The spinning crank turns gears and the gears turn the wheels.",
+   "wordsOk": true
+  },
+  {
+   "id": "12",
+   "tone": "explain",
+   "role": "evidence",
+   "text": "A running engine can push each piston ten times a second!",
+   "stress": [
+    "ten times a second"
+   ],
+   "direction": "Amazed and quick: hurry \"ten times a second\" a little, like it's hard to keep up.",
+   "speed": 0.82,
+   "pauseBeforeS": 0.0,
+   "pauseAfterS": 0.11,
+   "wpm": 160,
+   "seconds": 4.12,
+   "start": 51.46,
+   "heard": "A running engine can push each piston 10 times a second.",
+   "wordsOk": true
+  },
+  {
+   "id": "13",
+   "tone": "payoff",
+   "role": "payoff",
+   "text": "So burning fuel pushes pistons, and the crank changes each push into a spin!",
+   "stress": [
+    "burning fuel",
+    "changes",
+    "spin"
+   ],
+   "direction": "A beat before it. Slow, sure and happy, the whole trick in one line: press \"burning fuel\", then roll it out and land bright on \"spin\".",
+   "speed": 0.857,
+   "pauseBeforeS": 0.17,
+   "pauseAfterS": 0.15,
+   "wpm": 151,
+   "seconds": 5.54,
+   "start": 55.86,
+   "heard": "So burning fuel pushes pistons, and the crank changes each push into a spin.",
+   "wordsOk": true
+  }
+ ]
+}

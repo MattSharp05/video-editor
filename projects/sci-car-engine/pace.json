@@ -1,7 +1,10 @@
 {
  "target_s": 60,
  "structure": "mystery-explanation-payoff",
- "pauseScale": 0.6,
+ "pauseScale": 0.38,
+ "heardNumbers": {
+  "10": "ten"
+ },
  "lines": [
   {
    "id": "1",
@@ -20,19 +23,20 @@
     "F20"
    ],
    "card": "UP-DOWN PISTONS, SPINNING WHEELS",
+   "speed": 0.88,
    "wpm": 158
   },
   {
    "id": "2",
    "role": "parts",
    "tone": "explain",
-   "text": "Each piston is a metal plug that slides inside a tube.",
-   "caption": "Each piston is a metal plug that slides inside a tube.",
+   "text": "Each piston is a metal plug that slides in a tube.",
+   "caption": "Each piston is a metal plug that slides in a tube.",
    "stress": [
     "piston",
     "slides"
    ],
-   "direction": "Friendly and clear, showing a toy: name \"piston\" crisply, then let \"slides inside a tube\" glide smoothly.",
+   "direction": "Friendly and clear, showing a toy: name \"piston\" crisply, then let \"slides in a tube\" glide smoothly.",
    "ideas": 1,
    "claims": [
     "F02",
@@ -45,13 +49,14 @@
    "id": "3",
    "role": "mechanism",
    "tone": "explain",
-   "text": "First, a little door opens, and the piston pulls in air and fuel.",
-   "caption": "First, a little door opens, and the piston pulls in air and fuel.",
+   "text": "First, a little door opens, and the falling piston pulls in air and fuel.",
+   "caption": "First, a little door opens, and the falling piston pulls in air and fuel.",
    "stress": [
     "door opens",
+    "falling",
     "air and fuel"
    ],
-   "direction": "Light and curious: a small lift on \"door opens\", then breathe in on \"pulls in\" and name \"air and fuel\" evenly.",
+   "direction": "Light and curious: a small lift on \"door opens\", let your voice sink on \"falling\", then breathe in on \"pulls in\" and name \"air and fuel\" evenly.",
    "ideas": 1,
    "claims": [
     "F02",
@@ -66,10 +71,11 @@
    "id": "4",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Then the door shuts, and the piston squeezes the air and fuel.",
-   "caption": "Then the door shuts, and the piston squeezes the air and fuel.",
+   "text": "Then the door shuts, and the rising piston squeezes the mix.",
+   "caption": "Then the door shuts, and the rising piston squeezes the mix.",
    "stress": [
     "shuts",
+    "rising",
     "squeezes"
    ],
    "direction": "Firmer: a quick tap on \"shuts\", then tighten your voice and lean slowly into \"squeezes\".",
@@ -86,8 +92,8 @@
    "id": "5",
    "role": "mechanism",
    "tone": "explain",
-   "text": "A spark lights the fuel, and the fuel burns super fast.",
-   "caption": "A spark lights the fuel, and the fuel burns super fast.",
+   "text": "A spark lights the fuel, and it burns super fast.",
+   "caption": "A spark lights the fuel, and it burns super fast.",
    "stress": [
     "spark",
     "super fast"
@@ -107,14 +113,14 @@
    "id": "6",
    "role": "mechanism",
    "tone": "explain",
-   "text": "The hot gas grows and shoves the piston down hard!",
-   "caption": "The hot gas grows and shoves the piston down hard!",
+   "text": "The fire makes hot gas that swells up and shoves the piston down hard!",
+   "caption": "The fire makes hot gas that swells up and shoves the piston down hard!",
    "stress": [
-    "grows",
-    "shoves",
-    "down hard"
+    "hot gas",
+    "swells up",
+    "shoves"
    ],
-   "direction": "The big moment: swell on \"grows\", hit \"shoves\" hard, and drop low and strong on \"down hard\".",
+   "direction": "The big moment: swell on \"swells up\", hit \"shoves\" hard, and drop low and strong on \"down hard\".",
    "ideas": 1,
    "claims": [
     "F14",
@@ -128,32 +134,33 @@
    "id": "7",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Then a second door opens, and the piston pushes the used gas out.",
-   "caption": "Then a second door opens, and the piston pushes the used gas out.",
+   "text": "Then a second door opens, and the rising piston pushes the burned gas out.",
+   "caption": "Then a second door opens, and the rising piston pushes the burned gas out.",
    "stress": [
     "second door",
-    "used gas out"
+    "burned gas out"
    ],
-   "direction": "Calmer, tidying up: easy on \"second door\", then sweep it away on \"used gas out\".",
+   "direction": "Calmer, tidying up: easy on \"second door\", then sweep it away on \"burned gas out\".",
    "ideas": 1,
    "claims": [
     "F08",
     "F09"
    ],
    "link": "L4",
-   "card": "USED GAS OUT",
+   "card": "BURNED GAS OUT",
    "wpm": 155
   },
   {
    "id": "8",
    "role": "rest",
    "tone": "explain",
-   "text": "But a piston can't spin a wheel on its own.",
-   "caption": "But a piston can't spin a wheel on its own.",
+   "text": "But pistons push straight, so they can't spin a wheel.",
+   "caption": "But pistons push straight, so they can't spin a wheel.",
    "stress": [
+    "straight",
     "can't spin"
    ],
-   "direction": "Slow down and lower your voice, like noticing a problem; lean on \"can't spin\" and let it hang a little.",
+   "direction": "Slow down and lower your voice, like noticing a problem; draw a straight line with \"straight\", then lean on \"can't spin\" and let it hang.",
    "ideas": 1,
    "claims": [
     "F19"
@@ -164,8 +171,8 @@
    "id": "9",
    "role": "mechanism",
    "tone": "explain",
-   "text": "So a metal arm joins the piston to a bent shaft called a crank.",
-   "caption": "So a metal arm joins the piston to a bent shaft called a crank.",
+   "text": "So a metal arm joins the piston to a bent bar called a crank.",
+   "caption": "So a metal arm joins the piston to a bent bar called a crank.",
    "stress": [
     "metal arm",
     "crank"
@@ -184,8 +191,8 @@
    "id": "10",
    "role": "mechanism",
    "tone": "explain",
-   "text": "Each push turns the crank, like feet turning bike pedals.",
-   "caption": "Each push turns the crank, like feet turning bike pedals.",
+   "text": "Each push turns the crank, like feet pushing bike pedals.",
+   "caption": "Each push turns the crank, like feet pushing bike pedals.",
    "stress": [
     "turns the crank",
     "bike pedals"
@@ -240,11 +247,11 @@
    "id": "13",
    "role": "payoff",
    "tone": "payoff",
-   "text": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
-   "caption": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
+   "text": "So burning fuel pushes pistons, and the crank changes each push into a spin!",
+   "caption": "So burning fuel pushes pistons, and the crank changes each push into a spin!",
    "stress": [
     "burning fuel",
-    "pushes",
+    "changes",
     "spin"
    ],
    "direction": "A beat before it. Slow, sure and happy, the whole trick in one line: press \"burning fuel\", then roll it out and land bright on \"spin\".",
@@ -255,7 +262,7 @@
     "F20"
    ],
    "card": "PUSH \u2192 SPIN",
-   "wpm": 140
+   "wpm": 146
   }
  ],
  "loops": [

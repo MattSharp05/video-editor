@@ -1,0 +1,8 @@
+[
+  {"line": "13", "rule": "promise", "severity": "minor",
+   "fix": "The hook asks how up-and-down pistons make wheels spin; the payoff answers the spin but stops before the wheels (only line 11 reaches them). End on the wheels, e.g. 'So the crank changes each piston's push into the spin that turns the wheels!' (14 words), or keep the line and have the picture carry the spin to the wheels."},
+  {"line": "7", "rule": "ear", "severity": "minor",
+   "fix": "'old gas' can be heard as stale gasoline, since 'gas' also means car fuel. Say 'burned gas' (same word count) and match the card: 'BURNED GAS OUT'."},
+  {"line": "3", "rule": "chain", "severity": "minor",
+   "fix": "Nothing says what makes the piston fall here or rise in lines 4 and 7, before or between pushes; 'falling' can suggest gravity. The script is full, so show it: keep the crank and flywheel (F33) visibly turning and carrying the piston through these strokes. No new line needed."}
+]

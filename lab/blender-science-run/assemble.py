@@ -22,7 +22,9 @@ W, H = 1080, 1920
 norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower())
 
 
-def chunks(words, pace, rep, total):
+def chunks(words, pace, rep, total, breaks=None):
+    """Caption lines. breaks (captions.json "breaks"): {line id: ["phrase one", "phrase two", ...]} sets a line's
+    caption breaks by hand (the words must add up to the line); other lines are split automatically."""
     rows = []
     for ln in pace["lines"]:
         ws = [dict(w) for w in words if str(w["line"]) == str(ln["id"])]
@@ -41,6 +43,16 @@ def chunks(words, pace, rep, total):
                 if [norm(w["w"]) for w in ws[i:i + len(q)]] == q:
                     ws[i:i + len(q)] = [{**ws[i], "w": b, "e": ws[i + len(q) - 1]["e"]}]
                     break
+        hand = (breaks or {}).get(str(ln["id"]))
+        if hand and sum(len(h.split()) for h in hand) == len(ws):
+            k = 0
+            for h in hand:
+                cur = ws[k:k + len(h.split())]
+                k += len(cur)
+                rows.append({"in": cur[0]["s"], "end": cur[-1]["e"], "words": [(re.sub(r"[.,]$", "", x["w"]), x["gold"]) for x in cur]})
+            continue
+        elif hand:
+            print(f"captions.json breaks for line {ln['id']} don't add up to its {len(ws)} words: split automatically")
         cur = []
         for i, w in enumerate(ws):
             cur.append(w)
@@ -99,7 +111,7 @@ def main():
     sh = json.load(open(f"{F}/shots.json"))
     fps, total = sh["fps"], sh["total"]
     cfg = json.load(open(f"{F}/captions.json")) if os.path.exists(f"{F}/captions.json") else {}
-    caps = chunks(json.load(open(f"{a.project}/vo/words.json"))["words"], json.load(open(f"{a.project}/pace.json")), cfg.get("replace", []), total / fps)
+    caps = chunks(json.load(open(f"{a.project}/vo/words.json"))["words"], json.load(open(f"{a.project}/pace.json")), cfg.get("replace", []), total / fps, cfg.get("breaks"))
     rows = {r["id"]: r for r in sh["shots"]}
     cards = []
     for c in cfg.get("cards", []):

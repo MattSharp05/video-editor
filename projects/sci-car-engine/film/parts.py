@@ -23,18 +23,18 @@ SEAT_X = 2.2                     # valve seat centres at x = -2.2 (intake) and +
 VR = 1.7                         # valve head radius
 CAM_D = 12.0                     # seat centre to cam centre, along the valve axis
 CAM_R0 = 1.6                     # cam base circle
-LIFT = 0.95
+LIFT = 1.35
 DECK = 22.5
 
-TEAL = (.10, .62, .60)
-ORANGE = (1.0, .40, .06)
-PURPLE = (.45, .20, .85)
-GOLD = (1.0, .66, .10)
-SKY = (.22, .60, 1.0)
-GREEN = (.15, .90, .25)
-MAGENTA = (.92, .12, .58)
-LIME = (.62, .92, .18)
-CHERRY = (.90, .06, .10)
+TEAL = (.01, .36, .40)
+ORANGE = (1.0, .23, .01)
+PURPLE = (.26, .05, .72)
+GOLD = (1.0, .68, .03)
+SKY = (.03, .30, 1.0)
+GREEN = (.08, .80, .06)
+MAGENTA = (.85, .02, .32)
+LIME = (.42, .85, .02)
+CHERRY = (.80, .008, .02)
 AIR = (.62, .86, 1.0)
 GREY = (.62, .62, .66)
 FLAME = (1.0, .62, .12)
@@ -109,65 +109,97 @@ class Cam:
 
 # ---------- materials ----------
 def block_mat():
-    return M("BlockM", TEAL, .38, coat=.35, cut_color=(.42, .86, .80), bump=(25, .04))
+    return M("BlockM", TEAL, .38, coat=.35, cut_color=(.12, .80, .74), bump=(25, .04))
 
 
 def piston_mat():
-    return M("PistonM", ORANGE, .30, metal=.35, coat=.6, cut_color=(1.0, .62, .30))
+    return M("PistonM" + ("" if State.cut_piston else "W"), ORANGE, .32, metal=.15, coat=.6, cut_color=(1.0, .42, .10), clip=State.cut_piston)
 
 
 def rod_mat():
-    return M("RodM", PURPLE, .28, metal=.3, coat=.6)
+    return M("RodM", PURPLE, .28, metal=.15, coat=.6, clip=False)
 
 
 def gold_mat():
-    return M("GoldM", GOLD, .22, metal=.85, coat=.3)
+    return M("GoldM", GOLD, .24, metal=.35, coat=.6, clip=False)
 
 
 def cam_mat():
-    return M("CamM", (.86, .88, .92), .18, metal=1.0)
+    return M("CamM", GOLD, .24, metal=.35, coat=.6, clip=False)
 
 
 def spring_mat():
-    return M("SpringM", LIME, .30, metal=.2, coat=.5)
+    return M("SpringM", LIME, .30, metal=.1, coat=.5, clip=False)
 
 
 def ivalve_mat():
-    return M("IValveM", SKY, .26, metal=.3, coat=.5)
+    return M("IValveM", SKY, .26, metal=.1, coat=.5, clip=False)
 
 
 def evalve_mat():
-    return M("EValveM", MAGENTA, .26, metal=.3, coat=.5)
+    return M("EValveM", MAGENTA, .26, metal=.1, coat=.5, clip=False)
 
 
 def ceramic_mat():
-    return M("CeramicM", (.95, .95, .93), .25, coat=.6)
+    return M("CeramicM", (.92, .92, .90), .25, coat=.6, clip=False)
 
 
 def steel():
-    return M("SteelM", (.78, .80, .84), .22, metal=1.0, bump=(90, .03))
+    return M("SteelM", (.72, .75, .80), .26, metal=.85, bump=(90, .03), clip=False)
 
 
 def rubber_mat():
-    return M("RubberM", (.10, .10, .12), .75)
+    return M("RubberM", (.035, .035, .05), .6, clip=False)
 
 
 # ---------- engine solids ----------
-def chamber_cutter(z0=19.0, n=64):
+def sharp(ob, deg=32):
+    """Marks hard edges after a boolean, so flat faces shade flat."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    for e in bm.edges:
+        e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(deg))
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+def trim_bits(y_half):
+    """Outside detail: a flange with bolts round the crankcase, ribs up the sides, bolts on the cam cover."""
+    m, st = block_mat(), M("BoltM", (.72, .75, .80), .26, metal=.85)
+    fl = box("Flange", -11.4, 11.4, -y_half - 1.5, y_half + 1.5, 5.9, 7.1, m, r=2.4, b=.3)
+    inn = box("FlangeIn", -7.4, 7.4, -y_half + .2, y_half - .2, 5, 8, None, r=1.0, b=.2)
+    bool_cut(fl, inn)
+    apply_mods(fl)
+    bpy.data.objects.remove(inn)
+    sharp(fl)
+    for x in (-9.6, -4.8, 0, 4.8, 9.6):
+        for y in (-y_half - .55, y_half + .55):
+            lathe("Bolt", [(0, 0), (.62, 0), (.62, .55), (.5, .68), (0, .68)], st, 6, False, (x, y, 7.1))
+    for k in range(5):
+        z = 10.5 + 3.2 * k
+        for s in (-1, 1):
+            box("Rib", min(s * 7.3, s * 8.5), max(s * 7.3, s * 8.5), -y_half + .8, y_half - .8, z, z + .8, m, r=.4, b=.2)
+    for x in (-8.6, 8.6):
+        for y in (-y_half + 1.6, y_half - 1.6):
+            lathe("CBolt", [(0, 0), (.6, 0), (.6, .55), (.48, .68), (0, .68)], st, 6, False, (x, y, 39.5))
+
+
+def chamber_cutter(z0=2.0, n=64):
     """Bore cylinder whose top follows the pent roof (closed, outward normals)."""
     vs = [(BORE * cos(2 * pi * j / n), BORE * sin(2 * pi * j / n), z0) for j in range(n)]
     vs += [(BORE * cos(2 * pi * j / n), BORE * sin(2 * pi * j / n), roof(BORE * cos(2 * pi * j / n))) for j in range(n)]
-    vs += [(0, 0, z0), (0, -BORE * 1.2, APEX), (0, BORE * 1.2, APEX)]
+    vs += [(0, 0, z0)]
     fs = []
     for j in range(n):
         k = (j + 1) % n
         fs.append((j, k, n + k, n + j))
         fs.append((k, j, 2 * n))
-    # top: fan from the ridge line (x = 0), so each triangle lies in its roof plane
-    for j in range(n):
-        k = (j + 1) % n
-        y = vs[n + j][1] + vs[n + k][1]
-        fs.append((n + j, n + k, 2 * n + (2 if y > 0 else 1)))
+    # top: two flat half roofs meeting at the ridge (x = 0)
+    q = n // 4
+    fs.append(tuple(n + (k % n) for k in range(3 * q, 5 * q + 1)))
+    fs.append(tuple(n + k for k in range(q, 3 * q + 1)))
     ob = B.mesh("ChamberCut", vs, fs, None, False)
     return ob
 
@@ -216,11 +248,9 @@ def head_block(y_half=6.4):
     case.hide_render = case.hide_viewport = True
     apply_mods(body)
     cuts = [chamber_cutter()]
-    cuts.append(cyl_between("BoreCut", (0, 0, 2.0), (0, 0, 20.0), BORE))
     cav = B.prim("cylinder", "CaseCut", None, (0, 0, 0), vertices=64, radius=8.6, depth=2 * y_half - 1.2)
     cav.rotation_euler = (pi / 2, 0, 0)
     cuts.append(cav)
-    cuts.append(box("NeckCut", -5.6, 5.6, -y_half + .6, y_half - .6, 0, 8, None, r=.5, b=.2))
     for side in (-1, 1):
         cuts.append(tube(f"Port{side}", port_path(side), 1.75, None, n=24))
         seat, a = valve_axis(side)
@@ -234,8 +264,23 @@ def head_block(y_half=6.4):
     for c in cuts:
         bpy.data.objects.remove(c)
     bpy.data.objects.remove(case)
+    sharp(body)
     B.CACHE["head_block"] = body
+    trim_bits(y_half)
     return body
+
+
+def port_pipes():
+    """Two curved pipes that carry the air and fuel in (sky blue) and the burned gas out (magenta), cut like the block."""
+    for side, col, cc in ((-1, SKY, (.25, .60, 1.0)), (1, MAGENTA, (1.0, .25, .55))):
+        s = side
+        q = [Vector((s * x, 0, z)) for x, z in ((7.0, 27.8), (14.5, 29.2), (19.0, 30.0), (19.0, 42.0))]
+        pts = [q[0] * (1 - t) ** 3 + q[1] * 3 * t * (1 - t) ** 2 + q[2] * 3 * t * t * (1 - t) + q[3] * t ** 3 for t in [i / 26 for i in range(27)]]
+        o = tube(f"Pipe{s}", pts, 2.35, M(f"PipeM{s}", col, .3, coat=.6, cut_color=cc), 32)
+        i = tube(f"PipeIn{s}", [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]], 1.78, None, 32)
+        bool_cut(o, i)
+        apply_mods(o)
+        bpy.data.objects.remove(i)
 
 
 def cam_cover(y_half=6.4):
@@ -247,6 +292,7 @@ def cam_cover(y_half=6.4):
     hole = cyl_between("CoverPlug", (0, 0, 30), (0, 0, 41), 1.35)
     bool_cut(out, hole)
     apply_mods(out)
+    sharp(out)
     bpy.data.objects.remove(inn)
     bpy.data.objects.remove(hole)
     return out
@@ -262,15 +308,16 @@ def piston(name="Piston"):
     for g in (1.15, 1.75, 2.35):
         pts += [(BORE - .07, g), (BORE - .32, g + .05), (BORE - .32, g + .22), (BORE - .07, g + .27)]
     pts += [(BORE - .07, 2.95), (BORE - .2, PIN_CROWN - .02), (BORE - .45, PIN_CROWN), (0, PIN_CROWN)]
+    pts = [(0, 2.0), (3.0, 2.0), (3.55, 1.5), (3.6, -3.8)] + pts[1:]
     ob = lathe(name, pts, m, n=72)
     rings = []
-    rm = M("RingM", (.85, .86, .90), .2, metal=1.0)
+    rm = M("RingM", (.85, .86, .90), .2, metal=.8, clip=False)
     for i, g in enumerate((1.15, 1.75, 2.35)):
         rp = [(BORE - .34, g + .06), (BORE - .03, g + .06), (BORE - .03, g + .21), (BORE - .34, g + .21)]
         r = lathe(f"{name}Ring{i}", rp + [(BORE - .34, g + .06)], rm, n=72)
         r.parent = ob
         rings.append(r)
-    pin = cyl_between(name + "Pin", (0, -3.2, 0), (0, 3.2, 0), .95, steel())
+    pin = cyl_between(name + "Pin", (0, -4.36, 0), (0, 4.36, 0), .95, steel(), 40)
     pin.parent = ob
     return ob
 
@@ -298,26 +345,26 @@ def con_rod(name="Rod"):
     return beam
 
 
-def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9):
+def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=True):
     """Crankshaft along y. pins: (y centre, phase degrees) for each throw. Origin on the main axis."""
     m = gold_mat()
     root = B.empty(name)
-    main = cyl_between(name + "Main", (0, -y_half - 4, 0), (0, y_half + 1.5, 0), 1.9, m, 48)
+    main = cyl_between(name + "Main", (0, -y_half - 4 if front else 1.3, 0), (0, y_half + 1.5, 0), 1.9, m, 48)
     main.parent = root
     for k, (yc, ph) in enumerate(pins):
         a = math.radians(ph)
         px, pz = R * sin(a), R * cos(a)
         p = cyl_between(name + f"Pin{k}", (px, yc - 1.25, pz), (px, yc + 1.25, pz), 1.58, m, 40)
         p.parent = root
-        for s in (-1, 1):
+        for s in ((-1, 1) if front else (1,)):
             # web: a rounded plate from the main axis to the pin, with a fat counterweight opposite
             pts = []
             for i in range(25):
                 t = pi * i / 24
-                pts.append((2.3 * cos(t + pi / 2), R + 2.3 * sin(t + pi / 2)))
+                pts.append((2.3 * cos(t), R + 2.3 * sin(t)))
             for i in range(25):
                 t = pi * i / 24
-                pts.append((5.6 * cos(t + pi / 2 + pi) * 1.0, -1.0 + 4.6 * sin(t + pi / 2 + pi)))
+                pts.append((4.3 * cos(t + pi), -.8 + 4.4 * sin(t + pi)))
             yy = yc + s * (1.25 + web_t / 2)
             L = [[(x * cos(-a) - z * sin(-a) * 0 + 0, 0, 0) for x, z in pts]]
             vs = []
@@ -352,7 +399,7 @@ def valve(side, name=None):
     return ob
 
 
-def spring_coil(name, z0, z1, r=1.05, wire=.16, turns=6.5, n=10):
+def spring_coil(name, z0, z1, r=1.12, wire=.17, turns=4.6, n=10):
     """Helix in its own frame from z = 0 to 1 (scaled in z by the shot), radius r. Ends ground flat."""
     pts = []
     k = int(turns * 24)
@@ -386,14 +433,16 @@ def spark_plug(name="Plug"):
 class Engine:
     """One cylinder. ca(t) -> crank angle in degrees. Places every part per frame."""
 
-    def __init__(self, S, ca, cut=True, cover=True, plug=True, y_half=6.4):
+    def __init__(self, S, ca, cut=True, cover=True, plug=True, y_half=6.4, crank_front=False, pipes=True, rod=True, crank=True):
         self.S, self.ca = S, ca
         self.block = head_block(y_half)
         if cover:
             self.cover = cam_cover(y_half)
+        if pipes:
+            port_pipes()
         self.piston = piston()
-        self.rod = con_rod()
-        self.crank = crankshaft()
+        self.rod = con_rod() if rod else None
+        self.crank = crankshaft(front=crank_front) if crank else None
         self.cams, self.valves, self.springs = [], [], []
         for side in (-1, 1):
             cam = Cam(side)
@@ -433,7 +482,8 @@ class Engine:
     def animate(self):
         S, ca = self.S, self.ca
         B.track(self.piston, "location", lambda t: (0, 0, pin_z(ca(t))), S)
-        self.rod.rotation_mode = "XYZ"
+        if self.rod:
+            self.rod.rotation_mode = "XYZ"
 
         def rod_loc(t):
             th = math.radians(ca(t))
@@ -443,9 +493,11 @@ class Engine:
             th = math.radians(ca(t))
             x = R * sin(th)
             return (0, -math.asin(x / ROD), 0)
-        B.track(self.rod, "location", rod_loc, S)
-        B.track(self.rod, "rotation_euler", rod_rot, S)
-        B.track(self.crank, "rotation_euler", lambda t: (0, math.radians(ca(t)), 0), S)
+        if self.rod:
+            B.track(self.rod, "location", rod_loc, S)
+            B.track(self.rod, "rotation_euler", rod_rot, S)
+        if self.crank:
+            B.track(self.crank, "rotation_euler", lambda t: (0, math.radians(ca(t)), 0), S)
         for cam, lobe in self.cams:
             B.track(lobe, "rotation_euler", lambda t, cam=cam: (0, cam.rot(ca(t)), 0), S)
         for cam, v, seat, a in self.valves:
@@ -456,12 +508,18 @@ class Engine:
 
 
 # ---------- studio ----------
-def studio(bottom=(1.0, .86, .62), top=(.98, .72, .80), strength=1.0):
+def view(exposure=0.0):
+    v = bpy.context.scene.view_settings
+    v.view_transform, v.look, v.exposure = "Khronos PBR Neutral", "None", exposure      # keeps toy colours saturated (AgX washed them out)
+
+
+def studio(bottom=(.42, .20, .85), top=(1.0, .42, .55), strength=.8):
     """Every scene starts here: clears the per-scene switches, then a bright gradient world."""
-    State.cut, State.axis, State.wash = None, "Y", None
+    State.cut, State.axis, State.wash, State.cut_gain, State.cut_piston = None, "Y", None, 2.35, False
+    view()
     B.world(bottom, strength, top)
 
 
-def floor_disc(z=-12.5, r=400, color=(1.0, .82, .55)):
-    m = M("FloorM", color, .55, clip=False)
+def floor_disc(z=-12.6, r=400, color=(.50, .30, .95)):
+    m = M("FloorM", color, .45, clip=False)
     return disc("Floor", r, z - 1, z, m, n=96, b=.2)

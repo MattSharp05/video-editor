@@ -1,8 +1,8 @@
 {
  "stage": "script",
  "summary": {
-  "pass": 24,
-  "warn": 3,
+  "pass": 23,
+  "warn": 4,
   "fail": 0
  },
  "checks": [
@@ -25,21 +25,21 @@
    "id": "pace.density",
    "category": "pacing",
    "status": "pass",
-   "measured": "peak 3.0/10 s at 0.0s–10.0s, average 2.3",
+   "measured": "peak 3.0/10 s at 0.0s–10.0s, average 2.2",
    "threshold": "≤ 5 per 10 s (aim ~3)"
   },
   {
    "id": "pace.rest",
    "category": "pacing",
    "status": "pass",
-   "measured": "longest stretch without a rest 5.8s (from 56.3s)",
+   "measured": "longest stretch without a rest 6.2s (from 57.7s)",
    "threshold": "a line of ≤ 1 idea unit every 15 s after the hook"
   },
   {
    "id": "pace.loop",
    "category": "pacing",
    "status": "pass",
-   "measured": "payoff (line 13) starts at 56.3s = 91%",
+   "measured": "payoff (line 13) starts at 57.7s = 90%",
    "threshold": "after 60%, ideally the final 30%"
   },
   {
@@ -53,7 +53,7 @@
    "id": "timing.total",
    "category": "timing",
    "status": "pass",
-   "measured": "estimated length 62.1s",
+   "measured": "estimated length 63.9s",
    "threshold": "60 s ± 15%"
   },
   {
@@ -112,7 +112,7 @@
    "status": "warn",
    "measured": "longest sentence 14 spoken words",
    "threshold": "≤ 20 words (hard), ≤ 12 (soft)",
-   "note": "line 3 13 words; line 7 13 words; line 9 14 words; line 13 13 words. One idea per sentence: split it"
+   "note": "line 3 14 words; line 6 14 words; line 7 14 words; line 9 14 words; line 13 14 words. One idea per sentence: split it"
   },
   {
    "id": "ear.pronouns",
@@ -167,15 +167,16 @@
    "id": "plan.budget",
    "category": "script",
    "status": "pass",
-   "measured": "153 spoken words of 160 budgeted (96%)",
+   "measured": "158 spoken words of 160 budgeted (99%)",
    "threshold": "≤ 110% of the budget (fail over 130%)"
   },
   {
    "id": "script.readingLevel",
    "category": "script",
-   "status": "pass",
-   "measured": "grade 2.8, 153 words, 10.9 words/sentence",
-   "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)"
+   "status": "warn",
+   "measured": "grade 3.0, 158 words, 11.3 words/sentence",
+   "threshold": "Flesch-Kincaid ≤ 3 (aim ~10 words/sentence inside the 12/20 ear rules)",
+   "note": "hardest: line 7 grade 5.0; line 3 grade 5.0; line 12 grade 4.8. Shorter sentences, plainer words"
   },
   {
    "id": "script.wordBudget",

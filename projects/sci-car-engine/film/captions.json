@@ -1,0 +1,306 @@
+{
+ "replace": [],
+ "cards": [
+  {
+   "shot": "s01",
+   "in": 0,
+   "out": "end",
+   "text": "UP-DOWN PISTONS",
+   "y": 300,
+   "size": 104,
+   "gold": false
+  },
+  {
+   "shot": "s02",
+   "in": "wheels",
+   "out": "end",
+   "text": "SPINNING WHEELS",
+   "y": 300,
+   "size": 104,
+   "gold": true
+  },
+  {
+   "shot": "s03",
+   "in": "piston",
+   "out": "end",
+   "text": "PISTON",
+   "y": 300,
+   "size": 130,
+   "gold": false
+  },
+  {
+   "shot": "s05",
+   "in": "door",
+   "out": "end",
+   "text": "DOOR 1 OPENS",
+   "y": 300,
+   "size": 112,
+   "gold": false
+  },
+  {
+   "shot": "s06",
+   "in": "pulls",
+   "out": "end",
+   "text": "AIR + FUEL IN",
+   "y": 300,
+   "size": 112,
+   "gold": true
+  },
+  {
+   "shot": "s07",
+   "in": "door",
+   "out": "end",
+   "text": "DOOR 1 SHUTS",
+   "y": 300,
+   "size": 112,
+   "gold": false
+  },
+  {
+   "shot": "s08",
+   "in": "squeezes",
+   "out": "end",
+   "text": "SQUEEZE",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s09",
+   "in": "spark",
+   "out": "end",
+   "text": "SPARK!",
+   "y": 300,
+   "size": 140,
+   "gold": true
+  },
+  {
+   "shot": "s11",
+   "in": "hot",
+   "out": "end",
+   "text": "HOT GAS SWELLS",
+   "y": 300,
+   "size": 104,
+   "gold": true
+  },
+  {
+   "shot": "s12",
+   "in": "shoves",
+   "out": "end",
+   "text": "PUSH!",
+   "y": 300,
+   "size": 150,
+   "gold": true
+  },
+  {
+   "shot": "s13",
+   "in": "second",
+   "out": "end",
+   "text": "DOOR 2 OPENS",
+   "y": 300,
+   "size": 112,
+   "gold": false
+  },
+  {
+   "shot": "s14",
+   "in": "pushes",
+   "out": "end",
+   "text": "BURNED GAS OUT",
+   "y": 300,
+   "size": 104,
+   "gold": true
+  },
+  {
+   "shot": "s15",
+   "in": "straight",
+   "out": "end",
+   "text": "STRAIGHT PUSH",
+   "y": 300,
+   "size": 104,
+   "gold": false
+  },
+  {
+   "shot": "s16",
+   "in": "spin",
+   "out": "end",
+   "text": "NO SPIN",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s17",
+   "in": "arm",
+   "out": "end",
+   "text": "ARM",
+   "y": 300,
+   "size": 130,
+   "gold": false
+  },
+  {
+   "shot": "s18",
+   "in": "crank",
+   "out": "end",
+   "text": "CRANK",
+   "y": 300,
+   "size": 130,
+   "gold": true
+  },
+  {
+   "shot": "s21",
+   "in": "gears",
+   "out": "end",
+   "text": "GEARS",
+   "y": 300,
+   "size": 130,
+   "gold": false
+  },
+  {
+   "shot": "s22",
+   "in": "wheels",
+   "out": "end",
+   "text": "ENGINE \u2192 WHEELS",
+   "y": 300,
+   "size": 100,
+   "gold": true
+  },
+  {
+   "shot": "s24",
+   "in": 0,
+   "out": "end",
+   "text": "10 PUSHES A SECOND",
+   "y": 300,
+   "size": 96,
+   "gold": true
+  },
+  {
+   "shot": "s25",
+   "in": "fuel",
+   "out": "end",
+   "text": "PUSH",
+   "y": 300,
+   "size": 140,
+   "gold": false
+  },
+  {
+   "shot": "s26",
+   "in": "spin",
+   "out": "end",
+   "text": "SPIN!",
+   "y": 300,
+   "size": 150,
+   "gold": true
+  },
+  {
+   "shot": "s05",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s06",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s07",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s08",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s09",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s10",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s11",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s12",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s13",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s14",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s19",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s23",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s24",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  },
+  {
+   "shot": "s25",
+   "in": 0,
+   "out": "end",
+   "text": "SHOWN SLOWED DOWN",
+   "y": 1780,
+   "size": 56
+  }
+ ]
+}
