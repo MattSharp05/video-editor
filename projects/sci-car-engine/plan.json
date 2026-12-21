@@ -1,0 +1,262 @@
+{
+ "structure": "mystery-explanation-payoff",
+ "structure_why": "The viewer has seen the effect (a car rolls) and never the cause (fire inside a tube, and a crank). The keyboard and toilet films used unexpected-fact; this rotates the shape.",
+ "objective": "After watching, the viewer can explain that each piston pulls in air and fuel, squeezes it, gets shoved down when a spark makes it burn, and pushes the used gas out, and that a crank turns those pushes into the spin that turns the wheels.",
+ "misconception": "none",
+ "misconception_why": "The two real myths (the spark pushes; the fuel explodes) are avoided by wording, not named: naming one costs a line in a 150-word film.",
+ "chain": [
+  {
+   "id": "L1",
+   "link": "a door opens and the falling piston pulls in air mixed with fuel",
+   "claims": [
+    "F02",
+    "F03",
+    "F40"
+   ]
+  },
+  {
+   "id": "L2",
+   "link": "the door shuts and the rising piston squeezes the air and fuel",
+   "claims": [
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "id": "L3",
+   "link": "a spark lights the fuel; it burns fast and the hot gas shoves the piston down",
+   "claims": [
+    "F11",
+    "F13",
+    "F16",
+    "F14",
+    "F15"
+   ]
+  },
+  {
+   "id": "L4",
+   "link": "a second door opens and the rising piston pushes the used gas out",
+   "claims": [
+    "F08",
+    "F09"
+   ]
+  },
+  {
+   "id": "L5",
+   "link": "a rod joins the piston to the crank, which turns each push into spin",
+   "claims": [
+    "F18",
+    "F19",
+    "F20"
+   ]
+  },
+  {
+   "id": "L6",
+   "link": "the spinning crank turns gears, and the gears turn the wheels",
+   "claims": [
+    "F30",
+    "F31"
+   ]
+  }
+ ],
+ "counterfactual": [],
+ "budget": {
+  "seconds": 60,
+  "wpm": 160,
+  "words": 160
+ },
+ "facts": [
+  {
+   "claim": "F02",
+   "outcome": "SAY",
+   "reason": "L1"
+  },
+  {
+   "claim": "F03",
+   "outcome": "SAY",
+   "reason": "L1"
+  },
+  {
+   "claim": "F40",
+   "outcome": "SAY",
+   "reason": "L1: air mixed with fuel"
+  },
+  {
+   "claim": "F04",
+   "outcome": "POST CAPTION",
+   "reason": "true nuance (the air outside does the pushing); 'pulls in' passes the expert test"
+  },
+  {
+   "claim": "F05",
+   "outcome": "SAY",
+   "reason": "L2"
+  },
+  {
+   "claim": "F06",
+   "outcome": "SAY",
+   "reason": "L2"
+  },
+  {
+   "claim": "F07",
+   "outcome": "SHOW",
+   "reason": "both doors stay shut through the push"
+  },
+  {
+   "claim": "F11",
+   "outcome": "SAY",
+   "reason": "L3"
+  },
+  {
+   "claim": "F13",
+   "outcome": "SAY",
+   "reason": "L3: the spark only lights; the gas pushes"
+  },
+  {
+   "claim": "F16",
+   "outcome": "SAY",
+   "reason": "'burns super fast', not 'explodes'"
+  },
+  {
+   "claim": "F14",
+   "outcome": "SAY",
+   "reason": "L3"
+  },
+  {
+   "claim": "F15",
+   "outcome": "SAY",
+   "reason": "L3"
+  },
+  {
+   "claim": "F08",
+   "outcome": "SAY",
+   "reason": "L4"
+  },
+  {
+   "claim": "F09",
+   "outcome": "SAY",
+   "reason": "L4"
+  },
+  {
+   "claim": "F01",
+   "outcome": "SHOW",
+   "reason": "the four steps, one after another, with step cards"
+  },
+  {
+   "claim": "F18",
+   "outcome": "SAY",
+   "reason": "L5"
+  },
+  {
+   "claim": "F19",
+   "outcome": "SAY",
+   "reason": "L5 and the hook"
+  },
+  {
+   "claim": "F20",
+   "outcome": "SAY",
+   "reason": "L5 and the payoff"
+  },
+  {
+   "claim": "F21",
+   "outcome": "SHOW",
+   "reason": "the crank turns twice per round of four steps (real kinematics)"
+  },
+  {
+   "claim": "F22",
+   "outcome": "SHOW",
+   "reason": "the cams turn at half speed and open the doors"
+  },
+  {
+   "claim": "F30",
+   "outcome": "SAY",
+   "reason": "L6"
+  },
+  {
+   "claim": "F31",
+   "outcome": "SAY",
+   "reason": "L6"
+  },
+  {
+   "claim": "F32",
+   "outcome": "SHOW",
+   "reason": "the x-ray car shows gearbox, drive shaft and axle"
+  },
+  {
+   "claim": "F33",
+   "outcome": "SHOW",
+   "reason": "a gold flywheel turning on the crank"
+  },
+  {
+   "claim": "F34",
+   "outcome": "SHOW",
+   "reason": "four pistons take turns in the four-cylinder shot"
+  },
+  {
+   "claim": "F29",
+   "outcome": "SAY",
+   "reason": "the evidence line: ten pushes a second; worded 'can'"
+  },
+  {
+   "claim": "F24",
+   "outcome": "POST CAPTION",
+   "reason": "why squeeze: off the chain"
+  },
+  {
+   "claim": "F35",
+   "outcome": "POST CAPTION",
+   "reason": "true and interesting, off the chain"
+  },
+  {
+   "claim": "F38",
+   "outcome": "POST CAPTION",
+   "reason": "history, off the chain"
+  },
+  {
+   "claim": "F17",
+   "outcome": "CUT",
+   "reason": "not approved (an estimate); the film says 'hot' only"
+  }
+ ],
+ "analogies": [
+  {
+   "name": "bike pedals",
+   "card": [
+    {
+     "part": "your foot pushing a pedal down",
+     "real": "the hot gas pushing the piston down",
+     "maps": true
+    },
+    {
+     "part": "the pedal arm, set off to one side of the middle",
+     "real": "the crank's bent-out throw",
+     "maps": true
+    },
+    {
+     "part": "your leg, joining foot to pedal",
+     "real": "the rod joining piston to crank",
+     "maps": true
+    },
+    {
+     "part": "the pedals keep going round",
+     "real": "the crank keeps spinning",
+     "maps": true
+    },
+    {
+     "part": "two legs push in turn all the time",
+     "real": "one piston pushes only once in two turns; the flywheel and other pistons carry the crank",
+     "maps": false,
+     "breaks": "a single piston pushes far less often than a rider's legs"
+    }
+   ],
+   "decision": "narration",
+   "why": "every child has pushed pedals round; the picture shows a pedal crank turning beside the engine crank, so the analogy maps the real motion (push down on an off-centre arm makes a spin)"
+  }
+ ],
+ "post_caption": [
+  "F04",
+  "F24",
+  "F35",
+  "F38"
+ ],
+ "check_question": "What turns the piston's up-and-down push into the spin that turns the wheels?"
+}

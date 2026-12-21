@@ -1,0 +1,274 @@
+{
+ "target_s": 60,
+ "structure": "mystery-explanation-payoff",
+ "pauseScale": 0.6,
+ "lines": [
+  {
+   "id": "1",
+   "role": "hook",
+   "tone": "hook",
+   "text": "An engine's pistons only go up and down. But a car's wheels spin around!",
+   "caption": "An engine's pistons only go up and down. But a car's wheels spin around!",
+   "stress": [
+    "up and down",
+    "spin around"
+   ],
+   "direction": "Bright and puzzled, like spotting a magic trick. Bob your voice on \"up and down\", a tiny stop after \"down\", then open wide and roll \"spin around\" with a grin.",
+   "ideas": 2,
+   "claims": [
+    "F19",
+    "F20"
+   ],
+   "card": "UP-DOWN PISTONS, SPINNING WHEELS",
+   "wpm": 158
+  },
+  {
+   "id": "2",
+   "role": "parts",
+   "tone": "explain",
+   "text": "Each piston is a metal plug that slides inside a tube.",
+   "caption": "Each piston is a metal plug that slides inside a tube.",
+   "stress": [
+    "piston",
+    "slides"
+   ],
+   "direction": "Friendly and clear, showing a toy: name \"piston\" crisply, then let \"slides inside a tube\" glide smoothly.",
+   "ideas": 1,
+   "claims": [
+    "F02",
+    "F19"
+   ],
+   "card": "PISTON",
+   "wpm": 155
+  },
+  {
+   "id": "3",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "First, a little door opens, and the piston pulls in air and fuel.",
+   "caption": "First, a little door opens, and the piston pulls in air and fuel.",
+   "stress": [
+    "door opens",
+    "air and fuel"
+   ],
+   "direction": "Light and curious: a small lift on \"door opens\", then breathe in on \"pulls in\" and name \"air and fuel\" evenly.",
+   "ideas": 1,
+   "claims": [
+    "F02",
+    "F03",
+    "F40"
+   ],
+   "link": "L1",
+   "card": "AIR + FUEL IN",
+   "wpm": 155
+  },
+  {
+   "id": "4",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Then the door shuts, and the piston squeezes the air and fuel.",
+   "caption": "Then the door shuts, and the piston squeezes the air and fuel.",
+   "stress": [
+    "shuts",
+    "squeezes"
+   ],
+   "direction": "Firmer: a quick tap on \"shuts\", then tighten your voice and lean slowly into \"squeezes\".",
+   "ideas": 1,
+   "claims": [
+    "F05",
+    "F06"
+   ],
+   "link": "L2",
+   "card": "SQUEEZE",
+   "wpm": 155
+  },
+  {
+   "id": "5",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "A spark lights the fuel, and the fuel burns super fast.",
+   "caption": "A spark lights the fuel, and the fuel burns super fast.",
+   "stress": [
+    "spark",
+    "super fast"
+   ],
+   "direction": "A small snap on \"spark\", then speed up and get excited on \"burns super fast\".",
+   "ideas": 1,
+   "claims": [
+    "F11",
+    "F13",
+    "F16"
+   ],
+   "link": "L3",
+   "card": "SPARK!",
+   "wpm": 155
+  },
+  {
+   "id": "6",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The hot gas grows and shoves the piston down hard!",
+   "caption": "The hot gas grows and shoves the piston down hard!",
+   "stress": [
+    "grows",
+    "shoves",
+    "down hard"
+   ],
+   "direction": "The big moment: swell on \"grows\", hit \"shoves\" hard, and drop low and strong on \"down hard\".",
+   "ideas": 1,
+   "claims": [
+    "F14",
+    "F15"
+   ],
+   "link": "L3",
+   "card": "PUSH!",
+   "wpm": 155
+  },
+  {
+   "id": "7",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Then a second door opens, and the piston pushes the used gas out.",
+   "caption": "Then a second door opens, and the piston pushes the used gas out.",
+   "stress": [
+    "second door",
+    "used gas out"
+   ],
+   "direction": "Calmer, tidying up: easy on \"second door\", then sweep it away on \"used gas out\".",
+   "ideas": 1,
+   "claims": [
+    "F08",
+    "F09"
+   ],
+   "link": "L4",
+   "card": "USED GAS OUT",
+   "wpm": 155
+  },
+  {
+   "id": "8",
+   "role": "rest",
+   "tone": "explain",
+   "text": "But a piston can't spin a wheel on its own.",
+   "caption": "But a piston can't spin a wheel on its own.",
+   "stress": [
+    "can't spin"
+   ],
+   "direction": "Slow down and lower your voice, like noticing a problem; lean on \"can't spin\" and let it hang a little.",
+   "ideas": 1,
+   "claims": [
+    "F19"
+   ],
+   "wpm": 155
+  },
+  {
+   "id": "9",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "So a metal arm joins the piston to a bent shaft called a crank.",
+   "caption": "So a metal arm joins the piston to a bent shaft called a crank.",
+   "stress": [
+    "metal arm",
+    "crank"
+   ],
+   "direction": "Back up to speed, like showing the answer: point at \"metal arm\", then name \"crank\" clearly and proudly.",
+   "ideas": 1,
+   "claims": [
+    "F18",
+    "F19"
+   ],
+   "link": "L5",
+   "card": "CRANK",
+   "wpm": 155
+  },
+  {
+   "id": "10",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "Each push turns the crank, like feet turning bike pedals.",
+   "caption": "Each push turns the crank, like feet turning bike pedals.",
+   "stress": [
+    "turns the crank",
+    "bike pedals"
+   ],
+   "direction": "Warm and easy, like everyone knows this: a round, rolling feel on \"turns\", and a smile on \"bike pedals\".",
+   "ideas": 1,
+   "claims": [
+    "F18",
+    "F20"
+   ],
+   "link": "L5",
+   "wpm": 155
+  },
+  {
+   "id": "11",
+   "role": "mechanism",
+   "tone": "explain",
+   "text": "The spinning crank turns gears, and the gears turn the wheels.",
+   "caption": "The spinning crank turns gears, and the gears turn the wheels.",
+   "stress": [
+    "gears",
+    "wheels"
+   ],
+   "direction": "Moving along, one thing handing on to the next: step up on \"gears\", then land on \"wheels\".",
+   "ideas": 1,
+   "claims": [
+    "F30",
+    "F31"
+   ],
+   "link": "L6",
+   "card": "GEARS",
+   "wpm": 155
+  },
+  {
+   "id": "12",
+   "role": "evidence",
+   "tone": "explain",
+   "text": "A running engine can push each piston ten times a second!",
+   "caption": "A running engine can push each piston ten times a second!",
+   "stress": [
+    "ten times a second"
+   ],
+   "direction": "Amazed and quick: hurry \"ten times a second\" a little, like it's hard to keep up.",
+   "ideas": 1,
+   "claims": [
+    "F29"
+   ],
+   "card": "10 PUSHES A SECOND",
+   "wpm": 155
+  },
+  {
+   "id": "13",
+   "role": "payoff",
+   "tone": "payoff",
+   "text": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
+   "caption": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
+   "stress": [
+    "burning fuel",
+    "pushes",
+    "spin"
+   ],
+   "direction": "A beat before it. Slow, sure and happy, the whole trick in one line: press \"burning fuel\", then roll it out and land bright on \"spin\".",
+   "ideas": 1,
+   "claims": [
+    "F14",
+    "F19",
+    "F20"
+   ],
+   "card": "PUSH \u2192 SPIN",
+   "wpm": 140
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "13"
+  },
+  {
+   "kind": "mid",
+   "opens": "8",
+   "closes": "10",
+   "question": "A piston only goes up and down: how does it spin a wheel?"
+  }
+ ]
+}

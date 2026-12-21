@@ -1,0 +1,148 @@
+{
+ "set": "explainer",
+ "verbal": [
+  {
+   "id": "H1",
+   "technique": "contradiction",
+   "spoken": "An engine's pistons only go up and down. But a car's wheels spin around!",
+   "card": "UP-DOWN PISTONS, SPINNING WHEELS",
+   "facts": [
+    "The piston's straight up-and-down motion becomes the crankshaft's turning (F19, F20)",
+    "The crankshaft's turning goes through gears to the wheels (F30)"
+   ],
+   "promise": "So burning fuel pushes the pistons, and the crank turns pushes into spin!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 2,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H2",
+   "technique": "hidden-mechanism",
+   "spoken": "Inside a running car engine, fuel burns in tiny flames. Each flame shoves a metal piston down.",
+   "card": "TINY FLAMES INSIDE",
+   "facts": [
+    "Fuel burns as a fast flame spreading from the spark (F16)",
+    "The hot gases push the piston down (F14)"
+   ],
+   "promise": "The hot gas grows and shoves the piston down hard!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 2,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 2
+   }
+  },
+  {
+   "id": "H3",
+   "technique": "counter-intuitive",
+   "spoken": "The spark in a car engine doesn't push the car. The burning fuel does the pushing.",
+   "card": "THE SPARK DOESN'T PUSH",
+   "facts": [
+    "The spark only starts the burning (F13)",
+    "The hot gases from the burning fuel push the piston (F14)"
+   ],
+   "promise": "The hot gas grows and shoves the piston down hard!",
+   "scores": {
+    "specificity": 2,
+    "grounding": 2,
+    "promise": 1,
+    "honesty": 2,
+    "sound_off": 1,
+    "contiguity": 1
+   }
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "approach": "subject-alive",
+   "frame0": "A cherry-red toy car rolling along a sunny road, seen low from the side. Its hood is cut open: the orange pistons are already pumping up and down, and the yellow-hubbed wheels are spinning.",
+   "moves": "Pistons bob and wheels turn from frame 0; the camera tracks alongside.",
+   "card_place": "upper third, above the car"
+  },
+  {
+   "id": "V2",
+   "approach": "extreme-close-up",
+   "frame0": "Macro on one orange piston bobbing in its cut-open teal tube.",
+   "moves": "On 'wheels', a fast pull back down and out shows the spinning wheel.",
+   "card_place": "upper third"
+  },
+  {
+   "id": "V3",
+   "approach": "visual-contradiction",
+   "frame0": "One engine section: the orange piston bobbing up and down at the top of the frame, and a car wheel spinning at the bottom, joined by hidden parts.",
+   "moves": "Piston and wheel move from frame 0; the parts between are dim.",
+   "card_place": "middle, between piston and wheel"
+  }
+ ],
+ "matrix": [
+  {
+   "verbal": "H1",
+   "visual": "V1",
+   "fit": "The words name exactly the two motions frame 0 shows at once.",
+   "risk": "A busy frame: keep the road plain so the two motions lead."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V2",
+   "fit": "Up-and-down first, then the spin arrives on its word.",
+   "risk": "Macro needs context; the car only reads at 2.5 s."
+  },
+  {
+   "verbal": "H1",
+   "visual": "V3",
+   "fit": "Puts both motions in one frame as a puzzle.",
+   "risk": "Looks like a diagram, not a car; the stake is weaker."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V1",
+   "fit": "A real car, then the flames inside it.",
+   "risk": "Frame 0 shows no flame; words and picture differ for a beat."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V2",
+   "fit": "The macro can flash a flame over the piston on 'flames'.",
+   "risk": "Without the car, 'car engine' is told, not shown."
+  },
+  {
+   "verbal": "H2",
+   "visual": "V3",
+   "fit": "Weak: the flame isn't the contradiction shown.",
+   "risk": "Picture and words show different things."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V1",
+   "fit": "Car first, then the spark claim.",
+   "risk": "Frame 0 shows no spark."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V2",
+   "fit": "A macro can show the spark at the plug.",
+   "risk": "A negative claim is hard to show; sound-off viewers miss it."
+  },
+  {
+   "verbal": "H3",
+   "visual": "V3",
+   "fit": "Poor fit.",
+   "risk": "Nothing on screen says spark."
+  }
+ ],
+ "selected": {
+  "verbal": "H1",
+  "visual": "V1",
+  "why": "The line names the very puzzle frame 0 shows, up-and-down pistons and spinning wheels in one cut-open toy car, and the payoff answers it exactly (12/12; H2 8-9 and H3 7 sent back).",
+  "judge": "fresh agent, 2026-12-20",
+  "changes": "first sentence shortened to 8 words; card 'UP-DOWN PISTONS, SPINNING WHEELS' (judge's stronger option)"
+ }
+}
