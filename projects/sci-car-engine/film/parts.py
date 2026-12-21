@@ -252,7 +252,7 @@ def head_block(y_half=6.4):
     cav.rotation_euler = (pi / 2, 0, 0)
     cuts.append(cav)
     for side in (-1, 1):
-        cuts.append(tube(f"Port{side}", port_path(side), 1.75, None, n=72))
+        cuts.append(tube(f"Port{side}", port_path(side), 1.6, None, n=72))
         seat, a = valve_axis(side)
         cuts.append(cyl_between(f"Guide{side}", seat + a * 1.0, seat + a * 6.0, .55))
         cuts.append(cyl_between(f"Pocket{side}", seat + a * 5.3, seat + a * 13.0, 1.8))
@@ -311,7 +311,7 @@ def piston(name="Piston"):
     pts = [(0, 2.0), (3.0, 2.0), (3.55, 1.5), (3.6, -3.8)] + pts[1:]
     ob = lathe(name, pts, m, n=72)
     rings = []
-    rm = M("RingM", (.85, .86, .90), .2, metal=.8, clip=False)
+    rm = M("RingM" + ("C" if State.cut_piston else ""), (.85, .86, .90), .2, metal=.8, clip=State.cut_piston)
     for i, g in enumerate((1.15, 1.75, 2.35)):
         rp = [(BORE - .34, g + .06), (BORE - .03, g + .06), (BORE - .03, g + .21), (BORE - .34, g + .21)]
         r = lathe(f"{name}Ring{i}", rp + [(BORE - .34, g + .06)], rm, n=72)
@@ -349,8 +349,13 @@ def crankshaft(name="Crank", y_half=5.2, pins=((0.0, 0.0),), web_t=.9, front=Tru
     """Crankshaft along y. pins: (y centre, phase degrees) for each throw. Origin on the main axis."""
     m = gold_mat()
     root = B.empty(name)
-    main = cyl_between(name + "Main", (0, -y_half - 4 if front else 1.3, 0), (0, y_half + 1.5, 0), 1.9, m, 48)
-    main.parent = root
+    # the main shaft stops at every throw: between a pair of webs there is only the offset pin, so the arm can swing
+    edge = 1.25 + web_t / 2
+    ends = [-y_half - 4 if front else None] + [v for yc, _ in sorted(pins) for v in (yc - edge, yc + edge)] + [y_half + 1.5]
+    for k in range(0, len(ends), 2):
+        if ends[k] is not None:
+            main = cyl_between(name + f"Main{k}", (0, ends[k], 0), (0, ends[k + 1], 0), 1.9, m, 48)
+            main.parent = root
     for k, (yc, ph) in enumerate(pins):
         a = math.radians(ph)
         px, pz = R * sin(a), R * cos(a)

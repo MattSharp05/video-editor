@@ -3,14 +3,14 @@
   {
    "t": 0.0,
    "src": "synth-road-1",
-   "gain": -31,
+   "gain": -35,
    "note": "tyres on the road",
    "bed": true
   },
   {
    "t": 0.0,
    "src": "synth-engine-1",
-   "gain": -22,
+   "gain": -27,
    "note": "engine idles",
    "bed": true
   },
@@ -134,7 +134,7 @@
    "word": "crank"
   },
   {
-   "t": 43.83,
+   "t": 43.81,
    "src": "whoosh-fast.flac",
    "gain": -21,
    "note": "push swings the crank",

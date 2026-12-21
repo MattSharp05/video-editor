@@ -111,7 +111,7 @@
   },
   {
    "shot": "s15",
-   "in": "straight",
+   "in": "push",
    "out": "end",
    "text": "STRAIGHT PUSH",
    "y": 205,
@@ -132,27 +132,29 @@
    "in": "arm",
    "out": "end",
    "text": "ARM",
-   "y": 300,
-   "size": 130,
-   "gold": false
+   "y": 1130,
+   "size": 110,
+   "gold": false,
+   "x": 330
   },
   {
    "shot": "s18",
-   "in": "crank",
+   "in": "bent",
    "out": "end",
    "text": "CRANK",
-   "y": 205,
-   "size": 130,
+   "y": 160,
+   "size": 110,
    "gold": true
   },
   {
    "shot": "s21",
-   "in": "gears",
+   "in": "turns",
    "out": "end",
    "text": "GEARS",
    "y": 300,
    "size": 130,
-   "gold": false
+   "gold": false,
+   "x": 150
   },
   {
    "shot": "s22",
@@ -167,7 +169,7 @@
    "shot": "s24",
    "in": 0,
    "out": "end",
-   "text": "REAL SPEED:",
+   "text": "IN A REAL ENGINE:",
    "y": 240,
    "size": 80,
    "gold": false

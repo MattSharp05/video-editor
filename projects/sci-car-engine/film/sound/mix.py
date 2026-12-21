@@ -60,8 +60,8 @@ def road(dur, seed):
 
 
 # hook: the car on the road, engine putting (four pistons at 430 degrees a second = 2.4 firings a second in the picture)
-m.sfx(0, ("synth-road-1", road(c["s03"], 1)), -31, hi=None, bed=True, what="tyres on the road")
-m.sfx(0, ("synth-engine-1", putt(c["s03"], 9.6, 2)), -22, hi=None, bed=True, what="engine idles")
+m.sfx(0, ("synth-road-1", road(c["s03"], 1)), -35, hi=None, bed=True, what="tyres on the road")
+m.sfx(0, ("synth-engine-1", putt(c["s03"], 9.6, 2)), -27, hi=None, bed=True, what="engine idles")
 m.sfx(c["s02"] - .1, "whoosh-fast", -24, hi=3500, what="cut down to the wheel")
 # piston and slice
 m.sfx(c["s03"] + .1, "vault-clank", -25, hi=2600, dur=.5, what="metal plug")
@@ -97,4 +97,4 @@ m.sfx(w("burning") - .05, ("synth-whump-2", whump(1.3, 18)), -16, hi=None, word=
 m.sfx(w("pushes", 2) - .02, "impact-deep", -16, hi=2000, dur=1.2, what="push")
 m.sfx(c["s26"], ("synth-road-3", road(m.dur - c["s26"], 19)), -30, hi=None, bed=True, what="road")
 m.sfx(c["s26"], ("synth-engine-5", putt(m.dur - c["s26"], 9.6, 20)), -21, hi=None, bed=True, what="engine drives away")
-m.render()
+m.render(gap=13.0)      # 11 let the music mask "wheels" and "bike" for speech recognition

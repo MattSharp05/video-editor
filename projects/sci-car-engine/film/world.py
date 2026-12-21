@@ -158,7 +158,7 @@ def smoke_mat(name="SmokeM"):
     lw, oi = N(nt, "LayerWeight"), N(nt, "ObjectInfo")
     lw.inputs["Blend"].default_value = .4
     face = math_(nt, "SUBTRACT", 1, lw.outputs["Facing"])
-    nt.links.new(math_(nt, "MULTIPLY", math_(nt, "POWER", face, .7), oi.outputs["Alpha"], clamp=True), b.inputs["Alpha"])
+    nt.links.new(math_(nt, "MULTIPLY", math_(nt, "MULTIPLY", math_(nt, "POWER", face, 2.0), .62), oi.outputs["Alpha"], clamp=True), b.inputs["Alpha"])
     B.CACHE[key] = m
     return m
 
@@ -195,9 +195,9 @@ def fire_body(S, ca, burn, cool, drift=5.0):
     heat = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", ns.outputs[0], .20), 1.9), math_(nt, "MULTIPLY", lw.outputs["Facing"], .75), clamp=True)
     cr = N(nt, "ValToRGB")
     e = cr.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (.85, .03, 0, 1)
-    e[1].position, e[1].color = 1.0, (1.0, .86, .30, 1)
-    for p, c in ((.30, (1.0, .15, 0, 1)), (.62, (1.0, .46, .01, 1))):
+    e[0].position, e[0].color = 0.0, (1.0, .16, 0, 1)
+    e[1].position, e[1].color = .85, (1.0, .96, .62, 1)
+    for p, c in ((.20, (1.0, .38, 0, 1)), (.45, (1.0, .70, .03, 1))):
         q = cr.color_ramp.elements.new(p)
         q.color = c
     nt.links.new(heat, cr.inputs[0])
@@ -220,6 +220,27 @@ def fire_body(S, ca, burn, cool, drift=5.0):
     return ob
 
 
+def flame_front(S, burn):
+    """The young flame: a lumpy glowing ball that grows from the spark until it reaches the tube's wall. Built at full
+    size under the slanted roof, then shrunk towards the spark, so it can never poke through the metal."""
+    me = ball("Front", 1.0, 5, .0)
+    zc, lo = 22.35, 21.6
+    for v in me.vertices:
+        x, y, z = v.co
+        k = 1 + .22 * noise.noise(Vector((x, y, z)) * 2.3 + Vector((4, 1, 7)))
+        x, y = x * 3.95 * min(k, 1.05), y * 3.95 * min(k, 1.05)
+        top = roof(x) - .12 - zc
+        v.co = (x, y, z * k * .9 * top if z > 0 and top > 0 else (z * top if z > 0 else -z * k * .9 * (lo - zc)))
+    me.materials.append(four_fire_mat((.55, .55, .8), "FrontFire"))
+    o = B.link(bpy.data.objects.new("Front", me))
+    o.visible_shadow = False
+    r = lambda t: B.clamp((burn(t) - .15) / 4.3) if burn(t) < 8 else 0.0
+    B.track(o, "scale", lambda t: (max(r(t), .001), max(r(t), .001), max(min(1, r(t) * 2.6), .001)), S)
+    B.track(o, "location", lambda t: (0, 0, B.lerp(22.85, zc, min(1, r(t) * 2))), S)
+    o.color = (1, 1, 1, 1)
+    return o
+
+
 class Fire:
     """Fire balls that light up as the flame passes and then ride the space over the piston, so the hot gas swells as
     the piston drops. burn(t) = how far the flame has spread from the spark (cm); cool(t) 0..1 fades them out."""
@@ -227,6 +248,8 @@ class Fire:
     def __init__(self, S, ca, burn, cool=lambda t: 0.0, n=70, seed=9, light=1.0):
         rnd = random.Random(seed)
         fire_body(S, ca, burn, cool)
+        if n == 0:
+            flame_front(S, burn)
         n = n // 4
         mes = [ball(f"Fire{k}", 1, 3, .16, k) for k in range(4)]
         fm = fire_mat()
@@ -279,7 +302,7 @@ class Smoke:
         path = list(reversed(Gas.pipe_path(1)))
         for i in range(n):
             o = B.link(bpy.data.objects.new(f"SmokeB{i}", mes[i % 4]))
-            ph, rad, w = 2.39996 * i, math.sqrt((i + .5) / n) * (BORE - 1.0), (i * .7548777) % 1.0
+            ph, rad, w = 2.39996 * i, math.sqrt((i + .5) / n) * (BORE - 1.5), (i * .7548777) % 1.0
             e = 545 + 150 * rnd.random()
             sp1, sp2, sp3 = rnd.uniform(0, 2 * pi), rnd.uniform(.3, 1.2), rnd.uniform(-1, 1)
             th, sz, sp = rnd.uniform(0, 2 * pi), rnd.uniform(.8, 1.2), rnd.uniform(1, 3)
@@ -330,10 +353,10 @@ def spark_fx(S, t0, hold=.35):
             o = tube(f"Arc{k}{q}", pts, .034, m, 6)
             B.visible(o, lambda t, k=k: t0 + k / 15 <= t < t0 + (k + 1) / 15, S)
     g = B.prim("ico_sphere", "SparkGlow", halo_mat(), tuple((a + b) / 2), radius=1, subdivisions=3)
-    B.track(g, "scale", lambda t: (max(.001, .75 * ss(t, t0, t0 + .06) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .15 * sin(90 * t))),) * 3, S)
+    B.track(g, "scale", lambda t: (max(.001, .75 * ss(t, t0, t0 + .06) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .06 * sin(20 * t))),) * 3, S)
     L = B.point("SparkLight", (0, -.6, APEX - 1.4), 0, .3, (.8, .88, 1.0))
     L.visible_glossy = False
-    B.track(L.data, "energy", lambda t: 1500 * ss(t, t0, t0 + .05) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .3 * sin(70 * t)), S)
+    B.track(L.data, "energy", lambda t: 1000 * ss(t, t0, t0 + .12) * (1 - ss(t, t0 + hold, t0 + hold + .2)) * (1 + .04 * sin(20 * t)), S)
 
 
 # ---------- arrows ----------
@@ -567,7 +590,7 @@ class Four:
         fs += [tuple(range(n))[::-1], tuple(range(rows * n, (rows + 1) * n))]
         o = B.mesh(f"F4{i}", vs, fs, four_fire_mat(), True)
         o.visible_shadow = False
-        on = lambda t: ss(c(t), 356, 378) * (1 - ss(c(t), 478, 520))
+        on = lambda t: ss(c(t), 356, 378) * (1 - ss(c(t), 445, 525))
         B.track(o, "location", lambda t: (0, y, crown(c(t)) + .03), S)
         B.track(o, "scale", lambda t: ((1, 1, max(23.55 - crown(c(t)), .01)) if on(t) > .01 else (.001,) * 3), S)
         B.track(o, "color", lambda t: (1, 1, 1, on(t)), S)
@@ -577,31 +600,34 @@ class Four:
         return [o, L]
 
 
-def four_fire_mat():
-    key = "M:FourFire"
+def four_fire_mat(scale=(.34, .34, 1.3), name="FourFire"):
+    key = "M:" + name
     if key in B.CACHE:
         return B.CACHE[key]
-    m = bpy.data.materials.new("FourFire")
+    m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
     tc, mp, ns, oi, lw = N(nt, "TexCoord"), N(nt, "Mapping"), N(nt, "TexNoise"), N(nt, "ObjectInfo"), N(nt, "LayerWeight")
-    mp.inputs["Scale"].default_value = (.34, .34, 1.3)
+    mp.inputs["Scale"].default_value = scale
     ns.inputs["Detail"].default_value, ns.inputs["Distortion"].default_value, ns.inputs["Scale"].default_value = 3, 1.1, 1.0
     lw.inputs["Blend"].default_value = .4
     nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], ns.inputs["Vector"])
     heat = math_(nt, "SUBTRACT", math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", ns.outputs[0], .20), 1.9), math_(nt, "MULTIPLY", lw.outputs["Facing"], .75), clamp=True)
     cr = N(nt, "ValToRGB")
     e = cr.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (.85, .03, 0, 1)
-    e[1].position, e[1].color = 1.0, (1.0, .86, .30, 1)
-    for p, c in ((.30, (1.0, .15, 0, 1)), (.62, (1.0, .46, .01, 1))):
+    e[0].position, e[0].color = 0.0, (1.0, .16, 0, 1)
+    e[1].position, e[1].color = .85, (1.0, .96, .62, 1)
+    for p, c in ((.20, (1.0, .38, 0, 1)), (.45, (1.0, .70, .03, 1))):
         cr.color_ramp.elements.new(p).color = c
     nt.links.new(heat, cr.inputs[0])
     em, tr, mx, out = N(nt, "Emission"), N(nt, "BsdfTransparent"), N(nt, "MixShader"), N(nt, "OutputMaterial")
     em.inputs["Strength"].default_value = 1.25
     nt.links.new(cr.outputs[0], em.inputs["Color"])
-    nt.links.new(math_(nt, "MULTIPLY", oi.outputs["Alpha"], .92), mx.inputs[0])
+    al = math_(nt, "MULTIPLY", oi.outputs["Alpha"], .92)
+    if name != "FourFire":                           # the young flame thins out at its edges
+        al = math_(nt, "MULTIPLY", al, math_(nt, "MULTIPLY", math_(nt, "SUBTRACT", 1.0, lw.outputs["Facing"]), math_(nt, "ADD", .75, math_(nt, "MULTIPLY", heat, 1.1))), clamp=True)
+    nt.links.new(al, mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
     B.CACHE[key] = m
     return m
@@ -626,9 +652,9 @@ def car_mat(xray=None, S=None):
         src = out.inputs["Surface"].links[0].from_socket
         lw, v, tr, em, mx, m2 = N(nt, "LayerWeight"), N(nt, "Value"), N(nt, "BsdfTransparent"), N(nt, "Emission"), N(nt, "MixShader"), N(nt, "MixShader")
         lw.inputs["Blend"].default_value = .35
-        em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (1.0, .22, .26, 1), .9
+        em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (1.0, .22, .26, 1), .8
         tr.inputs["Color"].default_value = (1, .97, .97, 1)
-        nt.links.new(math_(nt, "ADD", .035, math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 2.2), .7), clamp=True), mx.inputs[0])
+        nt.links.new(math_(nt, "ADD", .035, math_(nt, "MULTIPLY", math_(nt, "POWER", lw.outputs["Facing"], 2.6), .5), clamp=True), mx.inputs[0])
         nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
         nt.links.new(v.outputs[0], m2.inputs[0]); nt.links.new(src, m2.inputs[1]); nt.links.new(mx.outputs[0], m2.inputs[2])
         nt.links.new(m2.outputs[0], out.inputs["Surface"])
@@ -709,14 +735,17 @@ class Car:
             tl = slab("TailL", 6, 10, 0, 3, lampr, 2, 1)
             tl.rotation_euler, tl.location = (0, -pi / 2, 0), (-117.5, s * 22, 46)
             obs += [h, g, tl]
+            tl.hide_render = bool(xray)                # it would sit in front of the axle gear
         obs.append(box("BumpF", 114, 122, -30, 30, 24, 30, chrome, r=3, b=1.4))
         obs.append(box("BumpR", -125, -117, -31, 31, 26, 32, chrome, r=3, b=1.4))
         dark = M("TrimM", (.05, .035, .08), .5, clip=False)
         if not xray:
             obs.append(box("Seat", -62, -36, -24, 24, 44, 78, M("SeatM", (.95, .62, .25), .6, clip=False), r=6, b=3))
         for s in (-1, 1):
-            obs.append(tube("DoorLine", [(px, s * 40.05, pz) for px, pz in ((-48, 64), (-48, 34), (-44, 27), (-14, 27))], .28, dark, 8))
-            obs.append(box("Handle", -44, -36, s * 40.6 - .8, s * 40.6 + .8, 53, 55, chrome, r=.7, b=.5))
+            if not xray:
+                obs.append(tube("DoorLine", [(px, s * 40.05, pz) for px, pz in ((-48, 64), (-48, 34), (-44, 27), (-14, 27))], .28, dark, 8))
+            if not xray:
+                obs.append(box("Handle", -44, -36, s * 40.6 - .8, s * 40.6 + .8, 53, 55, chrome, r=.7, b=.5))
         # engine
         self.eng = er = B.empty("EngRoot", (ENG_X, 0, ENG_Z))
         er.rotation_euler, er.scale = (0, 0, -pi / 2), (ENG_S,) * 3
@@ -923,6 +952,8 @@ class Pedals:
             f = lambda t, s=s, y=y: (s * A * sin(math.radians(ang(t))), y, s * A * cos(math.radians(ang(t))))
             B.track(pr, "location", f, S)
             B.track(pr, "rotation_euler", lambda t, s=s: (0, math.radians(8 + 7 * s * sin(math.radians(ang(t)))), 0), S)
+        for z0, z1 in ((13.7, 5.5), (-13.7, -5.5)):               # the chain runs back to the rear wheel
+            cyl_between("Chain", (0, -3.75, z0), (-75, -3.75, z1 + 4), .62, rubber_mat(), 12)
         fr = M("FrameM", (.42, .85, .02), .3, coat=.6, clip=False)
         for a, b, r in (((0, 0, 0), (-16, 0, 60), 2.1), ((0, 0, 0), (52, 0, 52), 2.5), ((0, 3.2, 0), (-60, 3.6, 4), 1.4), ((0, -0.4, 0), (-60, -0.4, 4), 1.2)):
             cyl_between("Frame", a, b, r, fr, 28)

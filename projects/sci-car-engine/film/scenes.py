@@ -66,6 +66,7 @@ def move(S, a, b, ta, tb, lens=40, fstop=None, t0=0.0, t1=None, shake=None):
     return cam(S, f, lens, fstop)
 
 
+big = lambda k: k if k > .3 else 0.0            # never leave a speck of an arrow
 V = 170.0                                       # the car's speed, cm/s
 
 
@@ -108,24 +109,30 @@ def s03(S):
 def s04(S):
     """Showpiece 'the slice': the closed engine splits, its front half slides away, and the piston slides in its tube."""
     section(S, lambda t: 30 + 250 * t, crank_front=False)
-    # the front half: the same solids again, keeping the near side of a cut that travels with them
-    half = lambda t: 34 * B.smooth(t, .12, .85)
-    side = lambda t: 62 * B.smooth(t, .45, 1.3)
+    # the front half: the same solids again, really cut at y = 0 (a shader cut slips against a moving part)
+    half = lambda t: 26 * B.smooth(t, .03, .85)
+    side = lambda t: 70 * B.smooth(t, .28, 1.2)
     old, before = State.cut, set(bpy.data.objects)
-    g, sock = shared_value("CutF", 0.0)
-    B.track(sock, "default_value", lambda t: -half(t), S)
-    State.cut, State.flip, State.tag = g, True, "F"
+    State.cut, State.tag = None, "F"
     B.CACHE.pop("head_block", None)
     head_block()
     cam_cover()
     port_pipes()
-    State.cut, State.flip, State.tag = old, False, ""
+    State.cut, State.tag = old, ""
     B.CACHE.pop("head_block", None)
     root = B.empty("FrontHalf")
     for o in set(bpy.data.objects) - before - {root}:
-        if o.parent is None:
+        if o.type == "MESH":
+            keep = box("Keep", -80, 80, -80, -.004, -80, 80, None, r=.1, b=.01)
+            keep.matrix_world = o.matrix_world.inverted() @ keep.matrix_world if o.matrix_world != Matrix() else keep.matrix_world
+            bool_cut(o, keep, "INTERSECT")
+            keep.hide_render = True
+    bpy.context.view_layer.update()
+    for o in set(bpy.data.objects) - before - {root}:
+        if o.parent is None and not o.name.startswith("Keep"):
             o.parent = root
-    B.track(root, "location", lambda t: (-side(t), -half(t), 0), S)
+    root.scale = (1.002, 1, 1.002)                 # a hair bigger: two faces in one place would ghost
+    B.track(root, "location", lambda t: (side(t), -.03 - half(t), 0), S)
     L((0, 0, 14), 70)
     move(S, (100, -30, 14), (66, -12, 8), (0, 0, 14), (0, 0, 15))
 
@@ -134,7 +141,9 @@ def s04(S):
 def s05(S):
     """Macro: the cam turns, pushes the blue valve down, and the little door opens."""
     to = S.cue("opens")
-    section(S, ramp((0, -14), (to, 38), (S.dur, 96)), floor=False)
+    ca = ramp((0, 706), (to, 758), (S.dur, 794))
+    section(S, ca, floor=False)
+    Gas(S, lambda t: max(ca(t) - 720, .01))
     L((-4, 0, 28), 34, 1.1)
     move(S, (34, -4, 6), (30, -16, 4), (-3.4, 0, 29.6), (-3.0, 0, 28.4), fstop=5.6)
 
@@ -143,7 +152,7 @@ def s05(S):
 def s06(S):
     """The piston falls; blue air and green fuel stream in round the open door."""
     tf = S.cue("falling")
-    ca = ramp((0, 40), (tf, 62), (S.dur, 168))
+    ca = ramp((0, 62), (tf, 78), (S.dur, 168))
     section(S, ca)
     Gas(S, ca)
     L((0, 0, 18), 62)
@@ -161,7 +170,7 @@ def s07(S):
     for o in (e.piston, *e.piston.children):       # the lens stands where the piston is
         o.hide_render = True
     eye = (3.2, -2.5, 15.5)
-    Gas(S, ca, n_air=70, n_fuel=26, r=(.18, .21), clear=(eye, 5.0, 1.0))
+    Gas(S, ca, n_air=42, n_fuel=16, r=(.18, .21), clear=(eye, 6.0, .8))
     for x, y, en, c in ((-2.6, -3.2, 1100, (1, .88, .74)), (3.0, 2.4, 800, (.74, .84, 1)), (2.6, -3.2, 600, (1, .75, .9))):
         p = B.point("In", (x, y, 15.2), en, .8, c)
         p.visible_glossy = False
@@ -169,7 +178,7 @@ def s07(S):
     q = B.point("PortLight", tuple(port[len(port) // 2]), 500, .4, (.55, .78, 1.0))   # daylight down the pipe: the gap glows
     q.visible_glossy = False
     f = lambda t: t / S.dur
-    cam(S, lambda t: ((eye[0] - .5 * f(t), eye[1], eye[2] + .3 * f(t)), (-2.0 + .5 * f(t), .3, 23.2), 19))
+    cam(S, lambda t: ((eye[0] - .5 * f(t), eye[1], eye[2] + .3 * f(t)), (-1.8 + .5 * f(t), .2, 23.2), 17))
 
 
 @shot("s08")
@@ -190,10 +199,11 @@ def s09(S):
     ts = S.cue("spark")
     ca = lambda t: 328 + 14 * t / S.dur
     section(S, ca, floor=False)
-    burn = lambda t: 1.5 * ss(t, S.cue("lights"), S.dur + .3)
+    tl = S.cue("lights")
+    burn = lambda t: 2.0 * ss(t, tl - .1, S.dur + .1)          # the first flame starts in the gap while the arc still burns
     Gas(S, ca, burn=burn, clear=lambda v: max(ss(abs(v.x), 1.05, 1.5), ss(v.y, .5, 1.1)))   # nothing stands in front of the gap
-    Fire(S, ca, burn, n=90, light=.25)
-    spark_fx(S, ts, .75)
+    Fire(S, ca, burn, n=0, light=.25)
+    spark_fx(S, ts, tl - ts + .45)
     L((0, 0, 23), 22, .9)
     move(S, (11, -16, 5), (7.6, -6, 3), (0, 0, 23.1), (0, 0, 22.9), fstop=8)
 
@@ -201,11 +211,11 @@ def s09(S):
 @shot("s10")
 def s10(S):
     """The flame spreads out from the spark and eats up the dots."""
-    ca = lambda t: 347 + 21 * t / S.dur
+    ca = lambda t: 342 + 32 * t / S.dur
     section(S, ca, floor=False)
-    burn = lambda t: 1.0 + 6.0 * ss(t, .1, S.cue("fast") + .1)
+    burn = lambda t: 2.0 + 5.0 * ss(t, 0, S.cue("super") + .25)
     Gas(S, ca, burn=burn)
-    Fire(S, ca, burn, n=110)
+    Fire(S, ca, burn, n=0)
     L((0, 0, 23), 40, .8)
     move(S, (25, -8, 10), (21, 8, 7), (0, 0, 22.6), (0, 0, 22.2))
 
@@ -213,25 +223,26 @@ def s10(S):
 @shot("s11")
 def s11(S):
     """The hot gas swells: fire fills the growing space over the piston."""
-    ca = ramp((0, 374), (S.cue("swells"), 392), (S.dur, 430))
+    ca = ramp((0, 375), (S.cue("hot"), 390), (S.cue("swells"), 407), (S.dur, 424))
     section(S, ca)
     Fire(S, ca, lambda t: 30, n=80)
     L((0, 0, 20), 55, .8)
-    move(S, (46, 10, 8), (54, -8, 6), (0, 0, 23), (0, 0, 21.5))
+    move(S, (57, 10, 8), (61, -8, 6), (0, 0, 23), (0, 0, 22))
 
 
 @shot("s12")
 def s12(S):
     """'Shoves the piston down hard!': the big push, arrow riding the piston, camera kicked; the fire cools to grey."""
     ts = S.cue("shoves")
-    ca = ramp((0, 428), (ts, 434), (ts + .55, 512), (S.dur, 536))
+    th = S.cue("hard") + .12
+    ca = ramp((0, 424), (ts, 429), (ts + .45, 496), (th, 528), (S.dur, 536))
     section(S, ca)
-    cool = lambda t: ss(ca(t), 500, 534)
+    cool = lambda t: ss(t, th - .1, th + .35)
     Fire(S, ca, lambda t: 30, cool=cool, n=80)
     Smoke(S, ca, show=cool)
     L((0, 0, 16), 60, .85)
-    arrow("Push", [(0, -6.4, 4.6), (0, -6.4, -4.4)], 1.0, (1, 1, 1), S, lambda t: B.out(t, ts - .05, ts + .15), loc=lambda t: (0, 0, pin_z(ca(t)) - 1.0))
-    move(S, (56, -10, 7), (64, -4, 5), (0, 0, 21.5), (0, 0, 19.8), shake=lambda t: .28 * ss(t, ts, ts + .08) * (1 - ss(t, ts + .1, ts + .7)))
+    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, ts - .05, ts + .15) * (1 - ss(t, th, th + .2)), loc=lambda t: (0, 0, pin_z(ca(t)) + .6))
+    move(S, (56, -10, 7), (64, -4, 5), (0, 0, 21.5), (0, 0, 19.8), shake=lambda t: .26 * ss(t, ts, ts + .08) * (1 - ss(t, ts + .2, th + .1)))
 
 
 @shot("s13")
@@ -240,7 +251,7 @@ def s13(S):
     to = S.cue("opens")
     ca = ramp((0, 512), (to, 556), (S.dur, 606))
     section(S, ca, floor=False)
-    Smoke(S, ca, n=85)
+    Smoke(S, ca)
     L((4, 0, 28), 34, 1.1)
     move(S, (34, 6, 6), (30, 16, 4), (3.4, 0, 29.6), (3.0, 0, 28.4), fstop=5.6)
 
@@ -249,7 +260,7 @@ def s13(S):
 def s14(S):
     """The piston rises and pushes the grey burned gas out of the pink pipe."""
     tr = S.cue("rising")
-    ca = ramp((0, 562), (tr, 580), (S.dur, 702))
+    ca = ramp((0, 604), (tr, 612), (S.dur, 706))
     section(S, ca)
     Smoke(S, ca)
     L((0, 0, 18), 62)
@@ -269,13 +280,13 @@ def straight_rig(S, press):
     top = WHZ + r
     floor_disc(WHZ - r - 5)
     sl = lathe("Sleeve", [(BORE, 11), (BORE + 2.2, 11), (BORE + 2.2, 30), (BORE, 30), (BORE, 11)], block_mat(), 72)
-    z = lambda t: top + 2.72 + 5.2 * (1 - press(t)) - .35 * press(t)
+    z = lambda t: top + 2.72 + 5.2 * (1 - press(t)) - .72 * press(t)
     p, a = piston("Pis"), con_rod("Arm")
     B.track(p, "location", lambda t: (0, 0, z(t) + ROD), S)
     B.track(a, "location", lambda t: (0, 0, z(t)), S)
     w = wheel("W", r, 7.0)
     w.location = (0, 0, WHZ)
-    B.track(w, "scale", lambda t: (1 + .008 * press(t), 1, 1 - .035 * press(t)), S)
+    B.track(w, "scale", lambda t: (1 + .02 * press(t), 1, 1 - .06 * press(t)), S)
     st = steel()
     cyl_between("Ax", (0, -6.5, WHZ), (0, 6.5, WHZ), 1.0, st)
     for y in (-6, 6):
@@ -294,8 +305,8 @@ def s15(S):
     a = S.cue("straight")
     dn = lambda t: sin(2 * pi * 1.15 * t)          # > 0 while it presses down
     on = lambda t: B.out(t, a - .5, a - .25)
-    arrow("U", [(6.9, -5, 1.5), (6.9, -5, 8.5)], .8, (1, 1, 1), S, lambda t: on(t) * ss(-dn(t), .05, .35))
-    arrow("D", [(6.9, -5, 8.5), (6.9, -5, 1.5)], .8, (1, 1, 1), S, lambda t: on(t) * ss(dn(t), .05, .35))
+    arrow("U", [(6.9, -5, 1.5), (6.9, -5, 8.5)], .8, (1, 1, 1), S, lambda t: big(on(t) * ss(-dn(t), .05, .35)))
+    arrow("D", [(6.9, -5, 8.5), (6.9, -5, 1.5)], .8, (1, 1, 1), S, lambda t: big(on(t) * ss(dn(t), .05, .35)))
     L((0, 0, 4), 66)
     move(S, (80, -16, 8), (76, -10, 6), (1.5, 0, 9), (1.5, 0, 9))
 
@@ -306,7 +317,7 @@ def s16(S):
     pr = lambda t: (.5 - .5 * cos(2 * pi * 1.4 * t)) ** .8
     straight_rig(S, pr)
     L((0, 0, -6), 60)
-    arrow("Dn", [(5.6, -3, 7), (5.6, -3, -1.5)], .9, (1, 1, 1), S, lambda t: ss(sin(2 * pi * 1.4 * t), .05, .35))
+    arrow("Dn", [(5.6, -3, 7), (5.6, -3, -1.5)], .9, (1, 1, 1), S, lambda t: big(ss(sin(2 * pi * 1.4 * t), .05, .35)))
     move(S, (80, -34, 8), (74, -42, 9), (0, 0, 8), (0, 0, 8))
 
 
@@ -353,9 +364,9 @@ def stand(S, ca):
 @shot("s18")
 def s18(S):
     """The gold bent bar from the side: straight, stepped out to the arm, then straight again; it turns."""
-    stand(S, lambda t: -45 + 34 * t)
+    stand(S, ramp((0, 175), (.9, 245), (1.7, 290), (S.dur, 425)))      # slow while the bend faces the viewer ("bent bar")
     L((0, 0, 6), 55)
-    move(S, (62, -88, 6), (53, -74, 9), (0, -.6, 9), (0, -.6, 9.5))
+    move(S, (63, -72, 7), (58, -52, 10), (0, -.6, 7), (0, -.6, 6.5))
 
 
 @shot("s19")
@@ -366,7 +377,7 @@ def s19(S):
     section(S, ca)
     cool = lambda t: ss(ca(t), 500, 540)
     Fire(S, ca, lambda t: 30, cool=cool, n=80)
-    Smoke(S, ca, show=cool, n=85)
+    Smoke(S, ca, show=cool)
     L((0, 0, 10), 62, .9)
     arrow("Turn", arc_pts((0, 0), 7.3, 20, 150, -5.0), .8, (1, 1, 1), S, lambda t: B.out(t, tt - .05, tt + .2))
     move(S, (62, 10, 6), (52, -6, 6), (0, 0, 7), (0, 0, 2.6))
@@ -390,7 +401,7 @@ def s20(S):
 def s21(S):
     """Showpiece 'the gears': the crank's gear turns two more on a teal plate, teeth meshing."""
     studio()
-    plate = box("Plate", -13, 34, 3.4, 6.4, -34, 16, block_mat(), r=4, b=.6)
+    plate = box("Plate", -19, 38, 3.4, 6.4, -44, 16, block_mat(), r=4, b=.6)
     g2 = M("Gold2M", (1.0, .42, .02), .24, metal=.35, coat=.6, clip=False)
     g3 = M("Gold3M", (.95, .06, .10), .24, metal=.3, coat=.6, clip=False)
     A, Bg, C = gear("A", 14, 1.1, 3.2, gold_mat()), gear("Bg", 28, 1.1, 3.2, g2), gear("Cg", 16, 1.1, 3.2, g3)
@@ -410,11 +421,13 @@ def s21(S):
     for q in (Vector((0, 0, 0)), pb, pc):
         cyl_between("Boss", q + Vector((0, 1.9, 0)), q + Vector((0, 5, 0)), 2.6, block_mat())
         cyl_between("Sh", q + Vector((0, -2.6, 0)), q + Vector((0, 5, 0)), 1.62, steel())
-    for x, z in ((-10, 13), (31, 13), (-10, -31), (31, -31)):
+    for x, z in ((-16, 13), (35, 13), (-16, -41), (35, -41)):
         b = cyl_between("PB", (x, 2.7, z), (x, 4, z), 1.0, steel(), 6)
     # the crank and its arm stand in front and drive the first gear
     cr, rod, hold = crankshaft(front=False), con_rod(), B.empty("CrankHold", (0, -6.0, 0))
-    for o in (cr, rod):
+    pis = piston()
+    B.track(pis, "location", lambda t: (0, 0, pin_z(math.degrees(a(t)))), S)
+    for o in (cr, rod, pis):
         o.parent = hold
     B.track(cr, "rotation_euler", lambda t: (0, a(t), 0), S)
     B.track(rod, "location", lambda t: (R * sin(a(t)), 0, R * cos(a(t))), S)
@@ -429,18 +442,18 @@ def s22(S):
     outdoors(S)
     x = lambda t: V * t
     Car(S, x, lambda t: 40 + 430 * t, fire=False, drive=True, open_hood=False, xray=lambda t: B.smooth(t, -.4, .45))
-    f = lambda t: B.smooth(t, .1, S.dur + .2)
+    f = lambda t: B.smooth(t, 0, S.dur - .5)
     tg = lambda t: (x(t) + B.lerp(-20, -36, f(t)), -6, B.lerp(34, 30, f(t)))
-    cam(S, lambda t: (orbit(tg(t), B.lerp(270, 236, f(t)), B.lerp(-38, -52, f(t)), B.lerp(18, 23, f(t))), tg(t), 40))
+    cam(S, lambda t: (orbit(tg(t), B.lerp(262, 205, f(t)), B.lerp(-40, -67, f(t)), B.lerp(18, 26, f(t))), tg(t), 40))
 
 
 # ---------- four in a row ----------
-def four_studio(S, ca, fire=True):
+def four_studio(S, ca, fire=True, lamp=1.0):
     studio()
     floor_disc(-10.6)
     root = B.empty("FourRoot")
     root.rotation_euler = (0, 0, -pi / 2)
-    return Four(S, ca, root, fire=fire)
+    return Four(S, ca, root, fire=fire, lamp=lamp)
 
 
 @shot("s23")
@@ -454,9 +467,9 @@ def s23(S):
 @shot("s24")
 def s24(S):
     """Closer and faster: the fires flick from piston to piston."""
-    four_studio(S, lambda t: 40 + 900 * t)
+    four_studio(S, lambda t: 40 + 900 * t, lamp=.45)
     L((0, 0, 14), 70, .95)
-    move(S, (90, -36, 12), (88, -10, 8), (-4, 0, 17), (0, 0, 17))
+    move(S, (90, -36, 12), (93, -10, 8), (-4, 0, 17), (1.5, 0, 17))
 
 
 @shot("s25")
@@ -467,9 +480,9 @@ def s25(S):
     section(S, ca)
     burn = lambda t: 9 * ss(t, .1, S.cue("fuel")) + 16 * ss(t, .7, 1.6)
     Gas(S, ca, burn=burn)
-    Fire(S, ca, burn, n=90)
+    Fire(S, ca, burn, n=0)
     L((0, 0, 16), 60, .85)
-    arrow("Push", [(0, -6.4, 4.6), (0, -6.4, -4.4)], 1.0, (1, 1, 1), S, lambda t: B.out(t, tp - .05, tp + .15), loc=lambda t: (0, 0, pin_z(ca(t)) - 1.0))
+    arrow("Push", [(0, -6.4, 4.4), (0, -6.4, -3.2)], .95, (1, 1, 1), S, lambda t: B.out(t, tp - .05, tp + .15), loc=lambda t: (0, 0, pin_z(ca(t)) + .6))
     move(S, (48, 20, 12), (62, 6, 7), (0, 0, 23), (0, 0, 20))
 
 
@@ -479,8 +492,8 @@ def s26(S):
     outdoors(S)
     x = lambda t: -200 + V * t
     Car(S, x, lambda t: 200 + 430 * t, fire=True)
-    k = lambda t: B.smooth(t, .5, S.dur + .5)
-    cam(S, lambda t: (orbit((x(t) + B.lerp(26, 6, k(t)), -8, B.lerp(38, 50, k(t))), B.lerp(100, 330, k(t)), B.lerp(-6, -26, k(t)), B.lerp(6, 8, k(t))), (x(t) + B.lerp(26, 6, k(t)), -8, B.lerp(38, 50, k(t))), 40))
+    k = lambda t: B.smooth(t, .45, S.dur - .75)
+    cam(S, lambda t: (orbit((x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 50, k(t))), B.lerp(100, 520, k(t)), B.lerp(-6, -13, k(t)), B.lerp(6, 8, k(t))), (x(t) + B.lerp(26, -7, k(t)), -8, B.lerp(38, 50, k(t))), 40))
 
 
 if __name__ == "__main__":

@@ -127,8 +127,8 @@
    "what": "Card 'ENGINE → WHEELS' shows a missing-character box",
    "found_by": "sound-off judge / art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -137,8 +137,8 @@
    "what": "Looking up the tube: black at both ends of the shot (camera inside the piston), door hard to read",
    "found_by": "art judge on draft 1",
    "severity": "critical",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -147,8 +147,8 @@
    "what": "Spark hidden behind the dots",
    "found_by": "art judge on draft 1",
    "severity": "critical",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -157,8 +157,8 @@
    "what": "X-ray car: engine, shaft and back wheels not all in frame, paint too red to see through",
    "found_by": "art judge on draft 1",
    "severity": "critical",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -167,8 +167,8 @@
    "what": "Four-cylinder fire looks like popcorn; first piston leaves the frame; no card says this is real speed",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -177,8 +177,8 @@
    "what": "The arm never visibly joins the crank",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -187,8 +187,8 @@
    "what": "Crank seen from an angle that hides its bend; piston floats with nothing round it",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -197,8 +197,8 @@
    "what": "Up and down arrows both show on every stroke",
    "found_by": "sound-off judge / art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -207,8 +207,8 @@
    "what": "Title cards cover the cams in the section shots",
    "found_by": "art judge on draft 1",
    "severity": "minor",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -217,8 +217,8 @@
    "what": "Flame turns to grey smoke with a jump at the cut",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -227,8 +227,8 @@
    "what": "The slice reads as the engine dissolving, not as a half lifted away",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -237,8 +237,8 @@
    "what": "Opening car too far away to see pistons and wheel together",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -247,8 +247,8 @@
    "what": "Bike arrow cropped and over the shoe",
    "found_by": "art judge on draft 1",
    "severity": "minor",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -257,8 +257,8 @@
    "what": "Gears all one colour, big gear cropped, nothing shows the crank driving them",
    "found_by": "art judge on draft 1",
    "severity": "major",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "art judge, draft 2",
    "why_left": ""
   },
   {
@@ -267,8 +267,8 @@
    "what": "'Swells' barely moves",
    "found_by": "art judge on draft 1",
    "severity": "minor",
-   "status": "open",
-   "checked_by": "",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
    "why_left": ""
   },
   {
@@ -277,9 +277,9 @@
    "what": "Hero piston only turns while the voice says it slides",
    "found_by": "art judge on draft 1",
    "severity": "minor",
-   "status": "open",
-   "checked_by": "",
-   "why_left": ""
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "The next shot shows the piston sliding in its tube on the word \"slides\"; moving it here too would repeat it."
   },
   {
    "id": "F29",
@@ -287,8 +287,348 @@
    "what": "Slots between the cooling fins read as dashes in some close-ups",
    "found_by": "art judge on draft 1",
    "severity": "minor",
-   "status": "open",
+   "status": "left",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": "They are the real gaps between the cooling fins, seen at the cut face; no later viewer raised it."
+  },
+  {
+   "id": "F30",
+   "time_s": 40.3,
+   "what": "Crank shaft ran straight through the gap between its webs, where the arm must swing (also in the four-cylinder engine)",
+   "found_by": "art judge, draft 2",
+   "severity": "critical",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F31",
+   "time_s": 7.3,
+   "what": "The lifted half of the engine ghosted and flickered as it started to move",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F32",
+   "time_s": 20.7,
+   "what": "Fireball vanished at the cut and started again",
+   "found_by": "art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
    "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F33",
+   "time_s": 21.7,
+   "what": "Fire and piston merged into one orange block",
+   "found_by": "art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F34",
+   "time_s": 27.1,
+   "what": "Piston sat at the bottom while \"down hard!\" was still being said",
+   "found_by": "art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F35",
+   "time_s": 27.2,
+   "what": "Burned gas looked like gravel and spilled over the cut face",
+   "found_by": "art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F36",
+   "time_s": 37.7,
+   "what": "The sliced piston's rings were still whole and poked into the wall",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F37",
+   "time_s": 49.0,
+   "what": "X-ray car: black seam lines and a door handle floated over the gears; no gear seen driving the axle",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F38",
+   "time_s": 61.0,
+   "what": "Last picture cropped the car at both ends",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F39",
+   "time_s": 54.0,
+   "what": "\"REAL SPEED\" and \"SHOWN SLOWED DOWN\" contradicted each other",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F40",
+   "time_s": 38.6,
+   "what": "ARM card labelled the valves, not the arm",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F41",
+   "time_s": 35.0,
+   "what": "STRAIGHT PUSH, CRANK and GEARS cards too brief to read",
+   "found_by": "sound-off judge, draft 2",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F42",
+   "time_s": 10.0,
+   "what": "No air or fuel dots until after the first door had opened",
+   "found_by": "art judge, draft 2",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F43",
+   "time_s": 30.0,
+   "what": "Smoke puffs jumped back at the cut",
+   "found_by": "art judge, draft 2",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F44",
+   "time_s": 34.3,
+   "what": "Tiny leftover arrows between strokes",
+   "found_by": "art judge, draft 2",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F45",
+   "time_s": 45.0,
+   "what": "Bike had no chain",
+   "found_by": "art judge, draft 2",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F46",
+   "time_s": 47.0,
+   "what": "Arm on the gear plate pushed by nothing; red gear hung off the plate",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": ""
+  },
+  {
+   "id": "F47",
+   "time_s": 0.5,
+   "what": "Cloud undersides look slightly green (light bouncing off the grass)",
+   "found_by": "sound-off judge, draft 2 and art judge, draft 2",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "fresh viewer 1, final frames",
+   "why_left": "Faint and at the very top edge; the first final-frame viewer did not raise it."
+  },
+  {
+   "id": "F48",
+   "time_s": 51.0,
+   "what": "X-ray car: the shaft turns a little slower than the axle gear needs (the toy car's gear ratio is not worked out)",
+   "found_by": "main session",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "Not visible at this size and speed; matching it would need the shaft to spin too fast to read."
+  },
+  {
+   "id": "F49",
+   "time_s": 41.0,
+   "what": "Crank bend hidden by its plates and the caption on \"bent bar\"",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F50",
+   "time_s": 21.3,
+   "what": "Fire stalled for about four seconds before the push",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F51",
+   "time_s": 20.4,
+   "what": "Spark went out before anything was lit",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F52",
+   "time_s": 26.3,
+   "what": "White push arrow ran behind the white caption",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F53",
+   "time_s": 20.7,
+   "what": "First flames looked like smooth orange balls",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F54",
+   "time_s": 14.7,
+   "what": "Looking up takes a moment to place; the blue door's movement is small",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "Dots thinned over the door. The door moves its true distance (a little more than real already); the card and the word carry the rest."
+  },
+  {
+   "id": "F55",
+   "time_s": 60.6,
+   "what": "Door edge hid the first cylinder in the last picture",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F56",
+   "time_s": 49.0,
+   "what": "Near wheel hid where the shaft meets the axle gear until just before the cut",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F57",
+   "time_s": 7.3,
+   "what": "\"Slides\" said over a closed box before the piston showed",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F58",
+   "time_s": 1.0,
+   "what": "Pistons small on a phone in the first second (a guess)",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "Closer would lose the wheel, and the hook is pistons against wheels in one picture."
+  },
+  {
+   "id": "F59",
+   "time_s": 28.4,
+   "what": "PUSH! seemed to hang into the next shot",
+   "found_by": "fresh viewer 1, final frames",
+   "severity": "minor",
+   "status": "left",
+   "checked_by": "main session",
+   "why_left": "False: the card ends on the cut at 28.47 s; the 28.4 s frame is still the push shot."
+  },
+  {
+   "id": "F60",
+   "time_s": 19.6,
+   "what": "Spark light wobbled hard, 15 times a second",
+   "found_by": "qa.py render.flicker",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F61",
+   "time_s": 54.0,
+   "what": "Four-cylinder light flashed about five times a second",
+   "found_by": "qa.py render.flicker",
+   "severity": "minor",
+   "status": "fixed",
+   "checked_by": "",
+   "why_left": ""
+  },
+  {
+   "id": "F62",
+   "time_s": 3.9,
+   "what": "Speech recognition heard \"wheel\" for \"wheels\" under the music",
+   "found_by": "main session (tiny.en on the mix)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "tiny.en on the final mix",
+   "why_left": ""
+  },
+  {
+   "id": "F63",
+   "time_s": 46.1,
+   "what": "Speech recognition heard \"by\" for \"bike\"",
+   "found_by": "main session (tiny.en on the mix)",
+   "severity": "major",
+   "status": "fixed",
+   "checked_by": "tiny.en on the final mix, standard setting; its fastest setting still says \"by\"",
    "why_left": ""
   }
  ]

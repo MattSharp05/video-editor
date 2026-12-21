@@ -19,7 +19,8 @@
    "seconds": 5.13,
    "start": 0.0,
    "heard": "An engine's pistons only go up and down, but a car's wheels spin around.",
-   "wordsOk": true
+   "wordsOk": true,
+   "note": "retaken at the same length so it is heard right under the music; spoken as: An engine's pistons only go up and down. But a car's wheels, spin around!"
   },
   {
    "id": "2",
@@ -186,14 +187,15 @@
     "bike pedals"
    ],
    "direction": "Warm and easy, like everyone knows this: a round, rolling feel on \"turns\", and a smile on \"bike pedals\".",
-   "speed": 0.894,
+   "speed": 0.95,
    "pauseBeforeS": 0.0,
    "pauseAfterS": 0.11,
    "wpm": 160,
    "seconds": 3.76,
    "start": 43.2,
    "heard": "Each push turns the crank, like feet pushing bike pedals.",
-   "wordsOk": true
+   "wordsOk": true,
+   "note": "retaken at the same length so it is heard right under the music; spoken as: Each push turns the crank, like feet pushing, bike pedals."
   },
   {
    "id": "11",

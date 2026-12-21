@@ -31,36 +31,36 @@
  "captions": [
   {
    "in": 0.0,
-   "out": 1.0,
+   "out": 0.96,
    "text": "An engine's"
   },
   {
-   "in": 1.0,
-   "out": 1.68,
+   "in": 0.96,
+   "out": 1.62,
    "text": "pistons only"
   },
   {
-   "in": 1.68,
-   "out": 2.38,
+   "in": 1.62,
+   "out": 2.26,
    "text": "go up and"
   },
   {
-   "in": 2.38,
-   "out": 3.1,
+   "in": 2.26,
+   "out": 3.02,
    "text": "down"
   },
   {
-   "in": 3.1,
-   "out": 3.88,
+   "in": 3.02,
+   "out": 3.82,
    "text": "But a car's"
   },
   {
-   "in": 3.88,
-   "out": 4.56,
+   "in": 3.82,
+   "out": 4.54,
    "text": "wheels spin"
   },
   {
-   "in": 4.56,
+   "in": 4.54,
    "out": 5.28,
    "text": "around!"
   },
@@ -266,16 +266,16 @@
   },
   {
    "in": 43.2,
-   "out": 44.18,
+   "out": 44.12,
    "text": "Each push turns"
   },
   {
-   "in": 44.18,
-   "out": 45.13,
+   "in": 44.12,
+   "out": 45.05,
    "text": "the crank"
   },
   {
-   "in": 45.26,
+   "in": 45.14,
    "out": 46.08,
    "text": "like feet pushing"
   },
@@ -424,7 +424,7 @@
   },
   {
    "text": "STRAIGHT PUSH",
-   "in": 35.125,
+   "in": 34.685,
    "next": 35.567
   },
   {
@@ -439,12 +439,12 @@
   },
   {
    "text": "CRANK",
-   "in": 42.665,
+   "in": 41.245,
    "next": 43.167
   },
   {
    "text": "GEARS",
-   "in": 48.65,
+   "in": 48.21,
    "next": 49.033
   },
   {
@@ -453,7 +453,7 @@
    "next": 51.4
   },
   {
-   "text": "REAL SPEED:",
+   "text": "IN A REAL ENGINE:",
    "in": 54.033,
    "next": 55.8
   },
