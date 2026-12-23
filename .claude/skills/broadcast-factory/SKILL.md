@@ -159,6 +159,7 @@ section 8, where this session goes on with `next_step`).
   up_jpg() { local r; r=$(api -X POST "$BROADCAST_URL/api/factory/$BROADCAST_VIDEO_ID/assets" -d '{"name":"'"$(basename "$1")"'","content_type":"image/jpeg"}')
     curl -sS -X PUT -H 'Content-Type: image/jpeg' --data-binary @"$1" "$(jq -r .upload_url <<<"$r")" > /dev/null; jq -r .path <<<"$r"; }
   ```
+- **A carousel instead of a video** (`video.format` is `"carousel"`): see section 4a.
 - **Never queue or post it.** No `/api/content`, no upload script: Matthew schedules it on the page.
 
 ### Deliver a version (render and revise)
@@ -183,6 +184,23 @@ UPLOAD=$(up "$OUT"); PROXY=$(up renders/proxy.mp4)
 ```
 Broadcast aims for −16…−12 LUFS integrated and a true peak ≤ −1 dBTP (its ready-to-post checks); fix
 the mix before uploading if the numbers are outside that.
+
+## 4a. An image carousel (`video.format` = `"carousel"`)
+A post people swipe through: 2 to 20 pictures, no video. The steps are the same with these differences:
+- **Script:** one line per slide, 5 to 8 slides unless the brief says otherwise. Slide 1 is the hook and has to
+  work alone in the feed; one idea per slide; the last one pays the hook off. Few words, large enough to read on a
+  phone. No voice, music, pacing, avatar or face slots, and no cover: slide 1 is the cover.
+- **Pictures:** the brief's style at `video.carousel.width` × `height` (1080 × 1350). Render them as stills of the
+  same film project (`npx remotion still`), JPEG, all the same size, each under `max_bytes`. Look at every one at
+  full size: text cut off, contrast, spelling, facts, order. The visual reviewer still scores them; `qa.py`'s
+  video checks (pacing, sync, sound) don't apply.
+- **Render checkpoint** (and `/versions` on a revise): commit and push, upload each picture with `up_jpg`, and send
+  `slides` in posting order in place of `upload`, `proxy`, `duration_s`, `fps` and the loudness fields:
+  ```json
+  {"step":"render","output":{"slides":[{"url":"storage:…","alt":"What the picture shows, for people who can't see it"}],
+   "git_sha":"…","imagery_credits":[],"visual_score":{},"revisions":{},"caption":"…","hashtags":["…"],"review":{"passed":true,"notes":[]}}}
+  ```
+  `422` names the slide that breaks a rule. `caption`, `hashtags` and `review` are for a routine's `STEP=all`.
 
 ## 5. Revise (STEP=revise, BATCH=…)
 Matthew watched a version, pinned notes to it and sent them as one batch. Answer **every** note with a
@@ -372,7 +390,8 @@ api "$BROADCAST_URL/api/routines/$BROADCAST_ROUTINE_ID/brief" > /tmp/plan-brief.
 
 The brief has `routine` (name, time frame, timezone, cadence, approval, tags, `references`, `rules`,
 `use_avatar`, `genre_mix` and `genre_targets`: how many videos of each genre), `accounts` (handle,
-description, tags), `slots` (`id`, `position`, `account`, `post_at`), `allowed` (the styles, voices
+description, tags), `slots` (`id`, `position`, `account`, `post_at`, and the slot's own rule: `post_of_day`,
+`format`, `styles`, `genre`, `note`), `allowed` (the styles, voices
 and music you may use, with what each suits, plus `hook_techniques` and `structures`), `past_videos` (every idea
 already used: made in Broadcast or planned by another routine, with `views_24h` when known) and `insights`
 (`readings`: the latest dated observations and hypotheses; `stats`: median watch %, skip rate and sends per reach at
@@ -404,6 +423,10 @@ already used: made in Broadcast or planned by another routine, with `views_24h` 
      than about a third of a plan of 4 or more. Choose each from the facts the idea has (a wrong belief → refutation,
      an everyday experience → everyday-explained or gap-question, a dated number → dated-number…).
    - `style`, `voice_key`, `music_key` from `allowed` only, matched to the idea (`suits`, mood, bpm).
+   - **A slot's own rule comes first.** Matthew can say what each post of the day is ("the second is 2D"): use one of
+     the slot's `styles`, its `genre` when it has one, and its `note`. A `format` of `carousel` is a set of pictures
+     (section 4a): plan an idea that works as slides, say what each slide shows in `idea`, and leave `voice_key` and
+     `music_key` empty. Broadcast refuses a plan that breaks a slot's rule.
    - Follow `rules`. When they ask for an experiment (rotate voices, compare hook styles, A/B a
      length), assign it evenly and on comparable slots, and say in `notes` which arm a slot is
      ("Voice test: r3-f03", "Hook style: question"). That is how the Posts tab compares them later.
