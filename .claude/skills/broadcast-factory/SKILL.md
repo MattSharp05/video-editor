@@ -93,6 +93,7 @@ Approval starts the next step in a new session; never run it yourself (except on
 section 8, where this session goes on with `next_step`).
 
 ## 4. The render
+- **Music only** (`video.voiceover` is `false`): see section 4b; skip the voice.
 - **Voice:** the brief's `voice.key` is a voice in `lab/voice-picker/library/voices.json`: render the
   lines with `lab/voice-picker/library/say.py --voice <key> --lines lines.json --out vo/`, which clones
   every line from that voice's reference clip (never design per line: it drifts). A key that isn't in
@@ -201,6 +202,20 @@ A post people swipe through: 2 to 20 pictures, no video. The steps are the same 
    "git_sha":"…","imagery_credits":[],"visual_score":{},"revisions":{},"caption":"…","hashtags":["…"],"review":{"passed":true,"notes":[]}}}
   ```
   `422` names the slide that breaks a rule. `caption`, `hashtags` and `review` are for a routine's `STEP=all`.
+
+## 4b. Music only (`video.voiceover` is `false`, `video.format` is `"video"`)
+A video with music and no one speaking (broadcast ADR 0015); `video.voice` is null. Most people read it, so the
+on-screen text is the script. The steps are the same with these differences:
+- **Script:** each line is one card the viewer reads, 8 words or fewer, 4 to 7 cards; one idea per card. The hook
+  card is up at frame 0. `text` and `caption` are the same words. The ear rules, tones and lexicon don't apply.
+- **Timing:** hold each card for at least 1 s plus 0.3 s a word, and never under 1.5 s; put changes on the music's
+  beat (`video.music.bpm`). Aim for 8 to 20 s in all.
+- **Render:** skip `say.py`, `fit_pace.py` and the burned-in captions (the cards are the text). The music plays at full
+  level, not ducked: -14 LUFS, under -1.5 dBTP, measured on the MP4. Fade it out at the end.
+- **Checks:** checks that need a voice (pace, tone, voice sync) are reported as not applicable, never as passed.
+  Everything about the picture, text, safe area, music and loudness still applies.
+- **Caption:** the music credit, and no voice credit.
+- An avatar can't be used: Broadcast refuses it.
 
 ## 5. Revise (STEP=revise, BATCH=…)
 Matthew watched a version, pinned notes to it and sent them as one batch. Answer **every** note with a
