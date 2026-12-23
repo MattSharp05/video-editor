@@ -1,8 +1,10 @@
 # Realistic 3D
 
 A photoreal or physically detailed world (a street, a field, a house, an engine room) and a
-camera that moves through it believably. It reads as real when its scale, materials, light, air
+camera that frames it like a real lens. It reads as real when its scale, materials, light, air
 and motion obey physics; adjectives in a prompt or more objects in a frame don't get there.
+
+**Every film (2026-12-13), every style:** `tokens.json` here gives the template this pack's palette, typefaces and technique; scenes join with the brand wipe and the camera only pushes 1.05→1.10 or pans slowly (see [families](../../references/families.md), [motion principles](../../references/motion-principles.md)). Camera moves described below come from films made before then; new films don't use them.
 
 The three.js route has a tested starting kit, `templates/parts/src/kit/realism/`, with a runnable
 example shot in `examples/realistic-3d/` at the repo root. The kit is a detailed procedural
@@ -70,7 +72,13 @@ Settings the example settled, with the reason:
 - **Sun from the sky's own disc.** A sun derived from the sky shader's disc radiance times its
   solid angle (`sunColor()`) gives a direct-to-sky ratio near clear-sky measurements: at a 13°
   sun, an intensity of about 25 with ACES exposure about 0.24. A sun five times weaker made the
-  sky outshine the set.
+  sky outshine the set. `sunColor()`'s intensity is physical for any elevation: use it as is and set
+  exposure (about 0.1–0.12 at a 26–73° sun in s4-seasons-tilt; a scaled-down sun at 0.3 read overcast).
+- **`leaf()` drew square cards** with three r187 (its cut-out reads `uv`, declared only with USE_UV):
+  a canvas leaf-cluster texture as `map` with `alphaTest` works (s4-seasons-tilt).
+- **Grass is the frame cost.** Dense tufts were ~95 % of a frame (s4-sinkhole, measured by switching parts
+  off); 120k tufts ran 21 s a frame on the cloud CPU, 32k larger tufts where the camera looks ~5 s with the
+  same read at phone size. Give the Scene an `off` prop (grass, trees, shadows) from the start.
 - **Haze is strong for its number.** The horizon sky is several times brighter than sunlit grass,
   so a few percent of in-scattered light lifts distant ground a lot: a visibility of 1.4 km washed
   the meadow into a beige band; 4 km read as late-afternoon air.
@@ -86,8 +94,9 @@ Settings the example settled, with the reason:
 Measured on the example (1280×720, 24 fps, 2× supersampled, about 60k near grass tufts, 150k far
 tufts, 150k leaf cards, one 4096 shadow map, an Apple-silicon laptop shared with other renders):
 60 frames in 17–24 s at concurrency 1 including browser start and scene build; re-rendered frames
-bit-identical, also between two installs. `examples/realistic-3d/check.sh` reproduces this and
-fails if a re-rendered frame differs.
+bit-identical, also between two installs. The template's `npm run determinism` (three frames rendered twice in two
+browsers, compared by framemd5) fails if a re-rendered frame differs; run it on a realistic-3D film too (the
+`examples/realistic-3d/check.sh` this line used to name is not in the repo).
 
 ### What the kit does not do
 Sub-frame motion blur, depth of field, ambient occlusion or bounce beyond the environment map,
@@ -156,9 +165,8 @@ skin, one flat skin tone, fingers bending past their limits, a pinch that never 
   after its wheels. Heavy things accelerate and stop slowly.
 - **Simulate offline, play by frame:** bake physics or cloth to keyframes or a per-frame array and
   look the frame up. Wind and ambient life come from noise driven by the frame number.
-- **A real camera:** set the lens by focal length (`PerspectiveCamera.setFocalLength(mm)`), move it
-  like a dolly, crane or drone with limited acceleration, and shake it only when a person is
-  holding it. Motion blur matches a 180° shutter (three.js needs sub-frame accumulation; Cycles has
+- **A real camera:** set the lens by focal length (`PerspectiveCamera.setFocalLength(mm)`), and move it
+  only with the film's slow 1.05→1.10 push or pan (no dolly, crane, drone or shake since 2026-12-13). Motion blur matches a 180° shutter (three.js needs sub-frame accumulation; Cycles has
   it built in).
 - **Determinism:** every random value seeded; in Blender, fix the seed and sample count and bake
   simulations.

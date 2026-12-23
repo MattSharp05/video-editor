@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voices tab mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5f4ee;--surface:#fff;--surface-2:#faf9f5;--hover:#f0efe7;--line:#e2e0d6;--line-2:#cdcabd;
+  --ink:#10292d;--ink-2:#3f5457;--ink-3:#66726f;--accent:#0f3238;--accent-soft:#e3ebe8;--accent-ink:#1d5560;
+  --on-accent:#fff;--gold:#8c7b33;--gold-soft:#f3eedb;--lilac:#dcd8f8;--lilac-ink:#1e1a44;
+  --rail:#eeede5;--rail-2:#fff;--rail-ink:#4d5f5f;--rail-ink-hi:#10292d;--rail-line:#e0ded3;--rail-good:#2f7d57;
+  --hdr:#0c2f35;--hdr-ink-2:#a9c0bc;--hdr-line:#24474d;--hdr-good:#9fe0bd;
+  --good:#2f7d57;--good-soft:#e6f2eb;--warn:#9a5b12;--warn-soft:#fbf1df;--bad:#b4382b;
+  --chart-1:#008f86;--chart-3:#7b6fe0;
+  --shadow:0 1px 2px rgba(16,41,45,.06),0 1px 3px rgba(16,41,45,.04);
+  --shadow-lg:0 24px 48px -20px rgba(16,41,45,.3),0 2px 6px rgba(16,41,45,.06);
+  --scrim:rgba(16,41,45,.32);
+  --r-xs:6px;--r-s:8px;--r:12px;--r-lg:16px;--r-pill:999px;--gutter:28px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter Tight",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* rail */
+.rail{background:var(--rail);border-right:1px solid var(--rail-line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;color:var(--rail-ink)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 20px;color:var(--rail-ink-hi);font-weight:600;font-size:16px;letter-spacing:-.02em}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0 0 16px;padding:3px;background:var(--bg);border:1px solid var(--rail-line);border-radius:999px}
+.ws span{padding:4px 8px;border-radius:999px;font-size:12.5px;font-weight:500;text-align:center}
+.ws span.on{background:#fff;color:var(--rail-ink-hi);box-shadow:var(--shadow)}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-weight:500}
+.item.on{background:var(--rail-2);color:var(--rail-ink-hi);box-shadow:var(--shadow),0 0 0 1px var(--rail-line)}
+.item .new{margin-left:auto;font-size:11px;color:var(--gold);font-weight:500}
+.railfoot{margin-top:auto;font-size:12.5px;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block;flex:none}
+.dot.warn{background:var(--warn)}.dot.mute{background:var(--line-2)}.dot.acc{background:var(--chart-1)}
+/* header */
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;min-height:72px;padding:18px var(--gutter) 14px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.stats{display:flex;color:var(--ink-2);font-size:13px}
+.stats span{padding:0 14px;border-left:1px solid var(--line)}.stats span:first-child{border:0;padding-left:0}
+.stats b{color:var(--ink);font-weight:500}
+.actions{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:500;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.soft{background:var(--lilac);border-color:var(--lilac);color:var(--lilac-ink)}
+.btn.ghost{border-color:transparent;background:none}
+.btn.sm{height:30px;padding:0 12px;font-size:13px}
+.body{padding:20px var(--gutter) 60px}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--hover)}
+.seg span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;color:var(--ink-3);font-size:13px;white-space:nowrap}
+.seg span.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.seg span i{font-style:normal;font-size:12px;color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--hover);color:var(--ink-2);font-size:12px;white-space:nowrap}
+.cand{padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:500}
+.muted{color:var(--ink-3)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2)}
+hl{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold)}
+.play{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.play.sm{width:26px;height:26px}.play.sm svg{width:12px;height:12px}
+.play.ghost{background:var(--accent-soft);color:var(--accent)}
+.wave{display:flex;align-items:center;gap:2px;height:100%}
+.wave b{display:block;width:3px;border-radius:2px;background:var(--accent);opacity:.9;flex:none}
+.wave.played b.p{background:var(--chart-1)}
+.wave b.u{background:var(--line-2)}
+/* ===== Layout A: Styles-like grid ===== */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px;list-style:none;margin:0;padding:0}
+.title{display:flex;align-items:center;gap:8px;margin:0 0 9px 2px;font-size:15px;font-weight:500}
+.vcard{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vcard.hov{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.stage{background:var(--hdr);color:#fff;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.stage .line{font-size:13px;line-height:1.4;color:#fff;min-height:36px}
+.stage .line em{font-style:normal;color:var(--hdr-ink-2)}
+.stage .row{display:flex;align-items:center;gap:10px;height:34px}
+.stage .play{background:#fff;color:var(--hdr)}
+.stage .wave b{background:#5f8a8a}.stage .wave b.p{background:var(--hdr-good)}
+.stage .time{font-size:12px;color:var(--hdr-ink-2);margin-left:auto}
+.tones{display:flex;gap:4px;padding:10px 12px 0;flex-wrap:wrap}
+.tones span{font-size:12px;height:24px;padding:0 9px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.tones span.on{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent);font-weight:500}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 14px 14px;font-size:12.5px;color:var(--ink-2)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.note{margin-top:28px;font-size:12.5px;color:var(--ink-3)}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.selectp{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:13.5px}
+.selectp .muted{font-size:12.5px}
+.group-h{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;font-size:15px;font-weight:500}
+.group-h span{font-size:12.5px;color:var(--ink-3);font-weight:400}
+/* ===== Layout B: listening bench ===== */
+.bench{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+.scriptbox{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px;display:flex;gap:16px;align-items:center}
+.scriptbox .q{font-size:15px;line-height:1.45;flex:1}
+.scriptbox .dir{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;font-size:13px}
+.tbl th{background:var(--surface-2);text-align:left;font-weight:500;color:var(--ink-3);font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.sel td{background:var(--accent-soft)}
+.vname{display:flex;flex-direction:column;min-width:200px}.vname b{font-weight:500}.vname span{font-size:12px;color:var(--ink-3)}
+.meter{display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap}
+.meter .track{width:70px;height:6px;border-radius:3px;background:var(--hover);position:relative;overflow:hidden}
+.meter .track i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.meter .track em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:13px}.stars s{color:var(--line-2);text-decoration:none}
+.ok{color:var(--good);font-size:12.5px;white-space:nowrap}.wn{color:var(--warn);font-size:12.5px}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);padding:14px 16px}
+.panel h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--gold)}
+.panel p{margin:0 0 6px;font-size:13px;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:var(--ink-3)}.kv dd{margin:0}
+/* ===== Layout C: drawer ===== */
+.scrim{position:fixed;inset:0;background:var(--scrim)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;background:var(--surface);box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.drawer .dh{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.drawer .dh h2{margin:0;font-size:17px;font-weight:500}
+.drawer .db{padding:16px 20px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.drawer .df{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.field .help{font-size:12.5px;color:var(--ink-3);margin-top:5px}
+.input{border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;font-size:13.5px;background:var(--surface)}
+.input.ta{min-height:74px;line-height:1.45}
+.drop{border:1.5px dashed var(--line-2);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;background:var(--surface-2)}
+.check{display:flex;gap:10px;font-size:13px;color:var(--ink-2);align-items:flex-start}
+.check i{width:16px;height:16px;border-radius:4px;background:var(--accent);flex:none;margin-top:2px;display:grid;place-items:center;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:12.5px;height:28px;padding:0 11px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
+.chips span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.building .stage{background:var(--surface-2);color:var(--ink)}
+.prog{height:6px;border-radius:3px;background:var(--hover);overflow:hidden}.prog i{display:block;height:100%;background:var(--chart-1)}
+/* ===== Detail ===== */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px;margin-bottom:10px}
+.summary{font-size:15px;color:var(--ink-2);max-width:820px;margin:0 0 16px}
+.jump{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 24px;padding-bottom:0}
+.jump span{padding:8px 12px;font-size:13px;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.jump span.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+section{margin-bottom:36px}
+section > h2{font-size:17px;font-weight:500;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+section > h2 span{font-size:13px;color:var(--ink-3);font-weight:400}
+.ov{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.player{background:var(--hdr);color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
+.player .q{font-size:19px;line-height:1.45;letter-spacing:-.01em}
+.player .q hl{background:rgba(232,199,102,.18);color:#fff;box-shadow:inset 0 -2px 0 #e8c766}
+.player .row{display:flex;align-items:center;gap:14px;height:46px}
+.player .play{width:46px;height:46px;background:#fff;color:var(--hdr)}
+.player .wave b{background:#4d7676}.player .wave b.p{background:var(--hdr-good)}
+.player .seg{background:rgba(255,255,255,.08);border-color:var(--hdr-line)}
+.player .seg span{color:var(--hdr-ink-2)}.player .seg span.on{background:#fff;color:var(--hdr)}
+.player .foot{display:flex;gap:0;font-size:12.5px;color:var(--hdr-ink-2);border-top:1px solid var(--hdr-line);padding-top:12px}
+.player .foot span{padding:0 14px;border-left:1px solid var(--hdr-line)}.player .foot span:first-child{padding-left:0;border:0}
+.player .foot b{color:#fff;font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts .panel.wide{grid-column:span 2}
+.tonegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tone{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.tone .th{padding:12px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.tone .th b{font-size:15px;font-weight:500}
+.tone .tb{padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.tone .desc{color:var(--ink-2)}
+.refclip{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;height:46px}
+.refclip .wave{height:24px;flex:1;min-width:0;overflow:hidden}
+.refclip small{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.set{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px}
+.set dt{color:var(--ink-3)}.set dd{margin:0;color:var(--ink)}
+.instr{font-size:12.5px;color:var(--ink-2);background:var(--gold-soft);border-radius:8px;padding:8px 10px;line-height:1.45}
+.instr b{color:var(--gold);font-weight:600;display:block;font-size:12px;margin-bottom:2px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.pipe div{padding:12px 16px;border-left:1px solid var(--line);font-size:12.5px;color:var(--ink-2);position:relative}
+.pipe div:first-child{border-left:0}
+.pipe div b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13.5px;font-weight:500;margin-bottom:3px}
+.pipe div b i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.dirtbl td{vertical-align:top}
+.dirtbl .ln{font-size:13.5px;line-height:1.45;max-width:330px}
+.dirtbl .tn{display:inline-flex;height:22px;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:500;align-items:center}
+.dirtbl .d{font-size:12.5px;color:var(--ink-2);max-width:220px}
+.dirtbl .ap{font-size:12px;color:var(--ink-2);line-height:1.5}
+.dirtbl .ap span{display:block}
+.dirtbl .ms{font-size:12px;line-height:1.55;white-space:nowrap}
+.issue{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.issue:last-child{border:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ver{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.ver:last-child{border:0}
+.ver b{font-weight:500;min-width:28px}
+.lbl{position:absolute;top:10px;right:14px;font-size:12px;color:var(--ink-3)}
+
+.vcard.sel{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-lg);border-color:var(--accent)}
+.xp{grid-column:1/-1;position:relative;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-lg);padding:20px 22px 22px;margin-top:-8px}
+.xp:before{content:"";position:absolute;top:-9px;left:calc(37.5% - 9px);width:16px;height:16px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.xp .xh{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.xp .xh h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.xp .xh p{margin:4px 0 0;color:var(--ink-2);font-size:13.5px;max-width:760px}
+.xp .xgrid{display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px;margin-bottom:18px}
+.xp .player{padding:18px 20px;gap:12px}
+.xp .player .q{font-size:18px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt .tone .th{padding:9px 12px}.mt .tone .tb{padding:10px 12px;gap:8px}
+.mt .tone .th b{font-size:14px}
+.mt .setrow{display:flex;gap:14px;font-size:12px;color:var(--ink-3);flex-wrap:wrap}.mt .setrow b{color:var(--ink);font-weight:500}
+.xp h3.sh{font-size:15px;font-weight:500;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.xp h3.sh span{font-size:12.5px;color:var(--ink-3);font-weight:400}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const I = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  chart:'<path d="M5 21V10M12 21V4M19 21v-7"/>',
+  micro:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.6 3.5 5.4"/>',
+  bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.4-4.5-8.2-10-8.2z"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  left:'<path d="m15 18-6-6 6-6"/>',
+  upload:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  radio:'<path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="2"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  wand:'<path d="m15 4 5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>',
+};
+const ic = (n, cls='i') => `<svg class="${cls}" viewBox="0 0 24 24">${I[n]}</svg>`;
+function rnd(seed){ let s = seed; return () => (s = (s*16807) % 2147483647) / 2147483647; }
+function wave(seed, n, played=0.35, h=34, unplayed=false){
+  const r = rnd(seed*97+13); let out='';
+  for(let k=0;k<n;k++){
+    const env = Math.sin(Math.PI*k/n)*0.55+0.45;
+    const gap = r()<0.07 ? 0.12 : 1;
+    const v = Math.max(0.12,(0.25+0.75*r())*env*gap);
+    const cls = k/n < played ? 'p' : (unplayed ? 'u' : '');
+    out += `<b class="${cls}" style="height:${Math.round(v*h)}px"></b>`;
+  }
+  return `<div class="wave">${out}</div>`;
+}
+function rail(active='Voices'){
+  const items=[['grid','Workflow'],['chart','Tracking'],['micro','Insights'],['users','Accounts'],['bulb','Content Factory'],['table','Posts'],['repeat','Routines'],['palette','Styles'],['mic','Voices']];
+  return `<aside class="rail"><div class="brand"><span class="logo">${ic('radio')}</span>Broadcast</div>
+  <div class="ws"><span class="on">Main</span><span>Sandbox</span></div>
+  ${items.map(([i,l])=>`<div class="item ${l===active?'on':''}">${ic(i)}${l}${l==='Voices'?'<span class="new">New</span>':''}</div>`).join('')}
+  <div class="railfoot"><span class="dot"></span>Scheduler running</div></aside>`;
+}
+const V = [
+  {id:'matthew', name:'Your voice', status:'In use', kind:'Your clone', who:'South African male, 30s', engine:'Qwen3-TTS clone', pace:'3.2', target:'3.3', used:3, line:'So I’m building an app that turns your saved TikToks into a trip.', tone:'Explain', seed:3, rating:4},
+  {id:'rim', name:'Rim', key:'design-m2', status:'In use', kind:'Designed', who:'American male, 30s, low', engine:'Qwen3-TTS clone', pace:'3.0', target:'3.3', used:4, line:'Stand on the rim and the river looks like a thin green thread.', tone:'Hook', seed:5, rating:4},
+  {id:'harbour', name:'Harbour', key:'design-f2', status:'Ready', kind:'Designed', who:'American female, 30s, calm', engine:'Qwen3-TTS clone', pace:'3.1', target:'3.2', used:0, line:'The Moon doesn’t pull the water up. It pulls the whole planet.', tone:'Explain', seed:8, rating:4},
+  {id:'puck', name:'Puck', key:'kokoro am_puck', status:'In use', kind:'Stock', who:'American male, 20s, bright', engine:'Kokoro', pace:'3.4', target:'3.4', used:1, line:'In 1843, a woman wrote the first program for a machine that didn’t exist.', tone:'Hook', seed:11, rating:3},
+  {id:'spark', name:'Spark', key:'from Rim', status:'Candidate', kind:'Remix', who:'American male, 30s, upbeat', engine:'Chatterbox, exaggeration 0.8', pace:'3.6', target:'3.6', used:0, line:'You’ve saved forty TikToks for this trip. You’ll open none of them.', tone:'Hook', seed:14, rating:0},
+  {id:'juniper', name:'Juniper', key:'chatterbox default', status:'Candidate', kind:'Stock', who:'American female, 20s', engine:'Chatterbox', pace:'3.9', target:'3.4', used:0, line:'Here’s the thing nobody tells you about jet lag.', tone:'Hook', seed:17, rating:0},
+  {id:'coral', name:'Coral', key:'design-f3', status:'Candidate', kind:'Designed', who:'American female, early 20s, bright', engine:'Qwen3-TTS clone', pace:'3.5', target:'3.5', used:0, line:'Okay wait, this app just planned my whole weekend.', tone:'Punchline', seed:21, rating:0},
+  {id:'story', name:'Storyteller', key:'from a description', status:'Building', kind:'Designed', who:'British female, 40s, warm', engine:'Qwen3-TTS design, then clone', pace:'', target:'3.0', used:0, line:'', tone:'', seed:24, rating:0, prog:0.6},
+];
+const statusDot = s => ({'In use':'', 'Ready':'acc', 'Candidate':'mute', 'Building':'warn'}[s]);
+function header(title, stats, actions){
+  return `<div class="top"><h1>${title}</h1><div class="stats">${stats.map(s=>`<span>${s}</span>`).join('')}</div><div class="actions">${actions}</div></div>`;
+}
+const toneSeg = (on, list=['Hook','Explain','Punchline','Call to action']) => list.map(t=>`<span class="${t===on?'on':''}">${t}</span>`).join('');
+const stdHeader = () => header('Voices',['<b>8</b> voices','<b>3</b> in use','<b>3</b> candidates','<b>1</b> building'],
+  `<span class="btn">${ic('search')}Search</span><span class="btn primary">${ic('plus')}Add voice</span>`);
+
+/* ---------- A: Styles-like grid ---------- */
+function cardA(v, i, hov){
+  if(v.status==='Building') return `<li><div class="title">${v.name}<span class="cand">Building</span></div>
+   <div class="vcard building"><div class="stage" style="min-height:116px;justify-content:center">
+   <div style="font-size:13px;color:var(--ink-2)">Generating the sample bank: 12 of 20 lines</div><div class="prog"><i style="width:60%"></i></div>
+   <div style="font-size:12px;color:var(--ink-3)">About 4 min left. Made from a description.</div></div>
+   <div class="tones"><span>Hook</span><span>Explain</span><span>Punchline</span><span>Call to action</span></div>
+   <div class="meta"><div>Voice<b>${v.who}</b></div><div>Engine<b>Qwen3-TTS</b></div></div></div></li>`;
+  return `<li><div class="title">${v.name}${v.status==='Candidate'?'<span class="cand">Candidate</span>':''}</div>
+  <div class="vcard ${hov?'hov':''}"><div class="stage"><div class="line"><em>${v.tone}:</em> “${v.line}”</div>
+  <div class="row"><span class="play">${ic('play')}</span>${wave(v.seed,46,i===1?0.42:0,30)}</div></div>
+  <div class="tones">${['Hook','Explain','Punchline','Call to action'].map(t=>`<span class="${t===v.tone?'on':''}">${t}</span>`).join('')}</div>
+  <div class="meta"><div>Voice<b>${v.who}</b></div><div>Pace<b>${v.pace} words/s</b></div>
+  <div>Engine<b>${v.engine.replace(', exaggeration 0.8','')}</b></div><div>Used in<b>${v.used? v.used+' video'+(v.used>1?'s':''):'No videos yet'}</b></div></div></div></li>`;
+}
+function viewA(){
+  return `<div class="shell">${rail()}<main>${stdHeader()}<div class="body">
+  <div class="bar"><div class="seg"><span class="on">All <i>8</i></span><span>In use <i>3</i></span><span>Your clones <i>1</i></span><span>Designed <i>4</i></span><span>Stock <i>2</i></span><span>Candidates <i>3</i></span></div>
+  <span style="margin-left:auto" class="muted">Every card plays the same four sample lines, one per tone</span></div>
+  <ul class="grid">${V.map((v,i)=>cardA(v,i,i===1)).join('')}</ul>
+  <p class="note">A voice is an identity plus four tones. Each tone has its own reference clip and settings, so a hook is read like a hook. The library is mirrored from video-editor (lab/voices/voices.json).</p>
+  </div></main></div>`;
+}
+
+/* ---------- B: listening bench ---------- */
+function viewB(){
+  const rows = V.filter(v=>v.status!=='Building').map((v,i)=>{
+    const p = parseFloat(v.pace), pct = Math.min(100,(p-2)/2.2*100), tgt=(3.4-2)/2.2*100;
+    const pitch=[62,58,55,48,74,70,66][i];
+    const ok = i===5 ? `<span class="wn">Said “nobody tell”</span>` : `<span class="ok">All words</span>`;
+    return `<tr class="${i===1?'sel':''}"><td><span class="play ${i===1?'':'ghost'} sm">${ic('play')}</span></td>
+    <td><div class="vname"><b>${v.name}</b><span>${v.who}</span></div></td>
+    <td style="width:200px;height:44px">${wave(v.seed+3,40,i===1?0.5:0,26, i===1)}</td>
+    <td><div class="meter"><div class="track"><i style="width:${pct}%"></i><em style="left:${tgt}%"></em></div>${v.pace}</div></td>
+    <td><div class="meter"><div class="track"><i style="width:${pitch}%;background:var(--chart-1)"></i></div>${Math.round(pitch/10)} st</div></td>
+    <td>${ok}</td>
+    <td><span class="stars">${'★'.repeat(v.rating||[0,0,0,0,4,3,4][i])}<s>${'★'.repeat(5-(v.rating||[0,0,0,0,4,3,4][i]))}</s></span></td>
+    <td><span class="status"><span class="dot ${statusDot(v.status)}"></span>${v.status}</span></td></tr>`;}).join('');
+  return `<div class="shell">${rail()}<main>${header('Voices',['<b>8</b> voices','<b>3</b> in use','<b>14</b> takes to rate'],
+   `<span class="seg"><span>Cards</span><span class="on">Compare</span></span><span class="btn primary">${ic('plus')}Add voice</span>`)}
+  <div class="body">
+  <div class="bar"><span class="selectp"><span class="muted">Sample script</span>Trip hook</span>
+   <div class="seg">${toneSeg('Hook')}</div><div class="seg"><span>Slower</span><span class="on">Natural</span><span>Faster</span></div>
+   <span class="muted" style="margin-left:auto">Matched to −16 LUFS so loudness doesn’t decide</span></div>
+  <div class="bench"><div>
+   <div class="scriptbox"><span class="play">${ic('play')}</span><div><div class="q">“You’ve saved <hl>forty</hl> TikToks for this trip. And on the trip, you’ll open <hl>none</hl> of them.”</div>
+   <div class="dir">Direction for the hook tone: lean in, quick, land hard on the stressed words, small pause before “And”.</div></div></div>
+   <table class="tbl"><thead><tr><th></th><th>Voice</th><th>Take</th><th>Pace (words/s)</th><th>Pitch range</th><th>Words</th><th>Your rating</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+   <p class="note">The gold tick on the pace bar is the tone’s target (3.4 words/s for hooks). Pitch range is measured in semitones; flat, robotic reads sit under 4.</p>
+  </div>
+  <div class="side">
+   <div class="panel"><h3>Rim, hook tone</h3><dl class="kv"><dt>Reference</dt><dd>hook-02.wav, 4.6 s</dd><dt>Engine</dt><dd>Qwen3-TTS clone</dd><dt>Instruction</dt><dd>Excited, leaning in, quick</dd><dt>Speed</dt><dd>1.08× after generation</dd><dt>Seed</dt><dd>7 (take 2 of 4)</dd></dl></div>
+   <div class="panel"><h3>Takes for this line</h3>
+    ${[1,2,3,4].map(k=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;${k<4?'border-bottom:1px solid var(--line)':''}"><span class="play ${k===2?'':'ghost'} sm">${ic('play')}</span><span style="font-size:13px">Take ${k}</span><span class="muted" style="font-size:12px;margin-left:auto">${['2.9','3.4','3.3','3.7'][k-1]} words/s</span>${k===2?'<span class="ok">Picked</span>':''}</div>`).join('')}
+    <div style="display:flex;gap:8px;margin-top:10px"><span class="btn sm">Make 4 more</span><span class="btn sm soft">Use take 2</span></div></div>
+   <div class="panel"><h3>Your note</h3><p>“Better. Still a bit slow on ‘none of them’.”</p><p class="muted" style="font-size:12px">Saved to the hook tone’s lessons</p></div>
+  </div></div></div></main></div>`;
+}
+
+/* ---------- C: grouped grid + add-voice drawer ---------- */
+function viewC(){
+  const g = (title, sub, list) => `<div class="group-h">${title}<span>${sub}</span></div><ul class="grid" style="margin-bottom:30px">${list.map((v,i)=>cardA(v,i+10,false)).join('')}</ul>`;
+  return `<div class="shell">${rail()}<main>${stdHeader()}<div class="body">
+  ${g('Your clones','Cloned from your own recordings. For your videos only.',[V[0]])}
+  ${g('Designed','Made from a written description, then cloned so they can’t drift.',[V[1],V[2],V[6],V[7]])}
+  ${g('Stock and remixes','Built-in model voices, and remixes of library voices.',[V[3],V[4],V[5]])}
+  </div></main></div>
+  <div class="scrim"></div>
+  <div class="drawer"><div class="dh"><h2>Add a voice</h2><span style="margin-left:auto" class="muted">${ic('x')}</span></div>
+  <div class="db">
+   <div class="seg" style="align-self:flex-start"><span class="on">From a recording</span><span>From a description</span><span>Remix a voice</span></div>
+   <div class="field"><label>Reference recording</label>
+    <div class="drop"><span class="play ghost">${ic('upload')}</span><div style="flex:1"><div style="font-size:13.5px">matthew-hype-take.m4a</div><div class="muted" style="font-size:12px">14.2 s, one speaker, little room noise</div></div><span class="ok">${ic('check')}</span></div>
+    <div class="help">10–20 s of clean speech. Record it in the delivery you want: the clone copies energy as well as the voice.</div></div>
+   <div class="field"><label>What it says</label><div class="input ta">Okay, so I’ve been building this thing for months, and honestly? It just planned my whole weekend in about four seconds.</div><div class="help">Filled in from a transcript. Fix any word it misheard.</div></div>
+   <div class="field"><label>Use this recording for</label><div class="chips"><span class="on">Hook</span><span>Explain</span><span class="on">Punchline</span><span>Call to action</span><span>Identity only</span></div>
+    <div class="help">Tones you don’t record are generated from it with each tone’s instruction, then you pick.</div></div>
+   <div class="field"><label>Name</label><div class="input">Your voice, hype</div></div>
+   <div class="check"><i>${ic('check')}</i><span>This is my voice, or I have the speaker’s written consent. It won’t be used to pass as a real person, and videos label it as an AI voice.</span></div>
+  </div>
+  <div class="df"><span class="muted" style="font-size:12.5px">Makes 4 candidates per tone and the 20-line sample bank. About 10 min, free (runs locally).</span><span class="btn primary" style="margin-left:auto">Build voice</span></div></div>`;
+}
+
+/* ---------- Detail ---------- */
+function toneCard(name, desc, instr, ref, sets, meas, seed){
+  return `<div class="tone"><div class="th"><b>${name}</b><span class="play sm" style="margin-left:auto">${ic('play')}</span></div><div class="tb">
+   <div class="desc">${desc}</div>
+   <div class="refclip"><span class="play ghost sm">${ic('play')}</span>${wave(seed,30,0,22)}<small>${ref}</small></div>
+   <div class="instr"><b>Instruction</b>${instr}</div>
+   <dl class="set">${sets.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+   <div style="font-size:12px;border-top:1px solid var(--line);padding-top:8px;color:var(--ink-2)">${meas}</div></div></div>`;
+}
+function viewD(part){
+  const top = `<div class="shell">${rail()}<main>${header('Rim',['<b>In use</b>','<b>4</b> videos','<b>v3</b> since 12 Dec','<b>4.1</b> your average rating'],
+   `<span class="btn">Regenerate samples</span><span class="btn">New version</span><span class="btn soft">Try a line</span><span class="btn primary">Set as brand voice</span>`)}
+  <div class="body"><div class="back">${ic('left')}Voices</div>
+  <p class="summary">A low, understated American male in his thirties. Close to the mic and confident, never an announcer. It started as a calm design and now has four tones, so hooks land with energy and explanations stay warm.</p>
+  <div class="jump">${['Overview','Tones','Direction','Samples','Made from','Versions','Open issues 2','Lessons','Scorecard'].map((s,i)=>`<span class="${i===(part===2?2:0)?'on':''}">${s}</span>`).join('')}</div>`;
+  const ov = `<section><div class="ov">
+   <div class="player"><div class="seg" style="align-self:flex-start">${toneSeg('Hook')}</div>
+    <div class="q">“You’ve saved <hl>forty</hl> TikToks for this trip. And on the trip, you’ll open <hl>none</hl> of them.”</div>
+    <div class="row"><span class="play">${ic('play')}</span>${wave(5,92,0.38,40)}<span style="font-size:12.5px;color:var(--hdr-ink-2);white-space:nowrap">0:02 / 0:05</span></div>
+    <div class="foot"><span>Pace <b>3.4</b> words/s</span><span>Pitch range <b>6</b> semitones</span><span>Loudness <b>−16</b> LUFS</span><span>Words <b>all correct</b></span></div></div>
+   <div class="facts">
+    <div class="panel"><h3>Voice</h3><dl class="kv"><dt>Accent</dt><dd>American, neutral</dd><dt>Gender, age</dt><dd>Male, 30s</dd><dt>Timbre</dt><dd>Low, soft, close mic</dd></dl></div>
+    <div class="panel"><h3>Engine</h3><dl class="kv"><dt>Model</dt><dd>Qwen3-TTS 1.7B clone</dd><dt>Fallback</dt><dd>Chatterbox</dd><dt>Licence</dt><dd>Apache 2.0</dd></dl></div>
+    <div class="panel"><h3>Suits</h3><p>Explainers, science, travel, anything that needs calm authority.</p></div>
+    <div class="panel"><h3>Avoid for</h3><p>Hype edits, comedy skits, fast trend formats.</p></div>
+    <div class="panel wide"><h3>Rights</h3><p>Designed voice, not a real person. Label as AI narration in the delivery notes.</p></div>
+   </div></div></section>
+  <section><h2>Tones <span>Every line is read in one of these. Each has its own reference clip, instruction and settings.</span></h2><div class="tonegrid">
+   ${toneCard('Hook','The first 3 seconds. Energy up, faster, hit the number.','Excited and leaning in, like telling a friend something surprising. Quick, with a hard stop on the key word.','4.6 s',[['Speed','1.08×'],['Pause after','0.20 s'],['Target pace','3.4 words/s'],['Seed','7']],'<span class="ok">3.4 words/s, 6 st range</span>',5)}
+   ${toneCard('Explain','The middle. Warm, clear, unhurried but not slow.','Warm and clear, like explaining to a curious friend. Steady pace, slight smile, stress the new idea once.','6.1 s',[['Speed','1.04×'],['Pause after','0.35 s'],['Target pace','3.1 words/s'],['Seed','7']],'<span class="ok">3.1 words/s, 5 st range</span>',9)}
+   ${toneCard('Punchline','The turn or reveal. Drier, a beat before it.','Dry and certain, a little slower, drop the pitch at the end like a reveal.','3.2 s',[['Speed','1.00×'],['Pause before','0.45 s'],['Target pace','2.8 words/s'],['Seed','11']],'<span class="wn">2.5 words/s, a bit slow</span>',13)}
+   ${toneCard('Call to action','The ending. Bright, direct, short.','Bright and direct, smiling, like a quick sign-off. Rising energy, no hard sell.','2.8 s',[['Speed','1.06×'],['Pause after','0 s (end)'],['Target pace','3.3 words/s'],['Seed','7']],'<span class="ok">3.2 words/s, 5 st range</span>',17)}
+  </div></section>`;
+  const rows = [
+   ['Hook','You’ve saved <hl>forty</hl> TikToks for this trip.','Quick, lean in, hard stress on “forty”.',['Reference hook-02','Speed 1.08×','Pause 0.15 s'],['3.5 words/s','7 st','Words ✓'],'Take 2 of 4'],
+   ['Hook','And on the trip, you’ll open <hl>none</hl> of them.','Beat before “none”, drop the pitch on “of them”.',['Reference hook-02','Speed 1.08×','Pause 0.40 s'],['3.3 words/s','6 st','Words ✓'],'Take 1 of 4'],
+   ['Explain','Copy a TikTok link, and Trip finds every <hl>place</hl> in it.','Warm, steady, smile on “every place”.',['Reference explain-01','Speed 1.04×','Pause 0.30 s'],['3.1 words/s','5 st','Words ✓'],'Take 3 of 4'],
+   ['Explain','Restaurants, viewpoints, the bar from the last ten seconds.','List rhythm: lift on each item, fall on the last.',['Reference explain-01','Speed 1.04×','Pause 0.35 s'],['3.0 words/s','6 st','Words ✓'],'Take 1 of 4'],
+   ['Punchline','It plans the trip you <hl>actually</hl> saved.','Dry, slower, half a second before it.',['Reference punch-01','Speed 1.00×','Pause before 0.45 s'],['<span class="wn">2.5 words/s</span>','4 st','Words ✓'],'<span class="wn">Needs a retake</span>'],
+   ['Call to action','Link’s in the bio. Go <hl>try</hl> it.','Bright, short, rising.',['Reference cta-01','Speed 1.06×','End'],['3.2 words/s','5 st','Words ✓'],'Take 2 of 4'],
+  ];
+  const dir = `<section><h2>Direction <span>How a script turns into a read. This is the Trip hook sample; every Factory script is marked up the same way.</span></h2>
+   <div class="pipe">
+    <div><b><i>1</i>Mark up the script</b>Each line gets a tone, a short direction and the words to stress (gold).</div>
+    <div><b><i>2</i>Generate in that tone</b>Clone from the tone’s reference clip with its instruction; Chatterbox uses exaggeration and CFG.</div>
+    <div><b><i>3</i>Shape the timing</b>Speed-up without pitch change, then pauses from the direction, not one fixed gap.</div>
+    <div><b><i>4</i>Check and pick</b>Four takes a line. Words, pace and pitch range are measured; you pick from the top two.</div></div>
+   <table class="tbl dirtbl"><thead><tr><th>#</th><th>Line</th><th>Tone</th><th>Direction</th><th>Applied as</th><th>Measured</th><th>Take</th><th></th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td class="muted">${i+1}</td><td class="ln">${r[1]}</td><td><span class="tn">${r[0]}</span></td><td class="d">${r[2]}</td>
+     <td class="ap">${r[3].map(x=>`<span>${x}</span>`).join('')}</td><td class="ms">${r[4].join('<br>')}</td><td style="font-size:12.5px;white-space:nowrap">${r[5]}</td><td><span class="play ghost sm">${ic('play')}</span></td></tr>`).join('')}
+   </tbody></table>
+   <div class="row" style="display:flex;gap:10px;margin-top:12px;align-items:center"><span class="btn sm">${ic('play')}Play the whole read</span><span class="btn sm">Retake line 5</span><span class="muted" style="font-size:12.5px;margin-left:auto">Script markup lives in the project’s script.md; the Factory fills it in at the voice step.</span></div>
+  </section>
+  <section><div class="two">
+   <div class="panel"><h3>Open issues</h3>
+    <div class="issue"><span class="dot warn" style="margin-top:7px"></span><div>Explainer lines sounded different from the hook in round 2.<div class="muted" style="font-size:12.5px">Your note, 6 Nov: “I like the hook for the last 2. The explainers sound different though.” Fixed in v2 by cloning every tone from the same voice. Check again.</div></div></div>
+    <div class="issue"><span class="dot warn" style="margin-top:7px"></span><div>Punchline tone runs slow (2.5 words/s against 2.8).<div class="muted" style="font-size:12.5px">Try speed 1.06× or a new punch reference.</div></div></div></div>
+   <div class="panel"><h3>Versions</h3>
+    <div class="ver"><b>v3</b><span>12 Dec. Four tones, each with its own reference and instruction.</span></div>
+    <div class="ver"><b>v2</b><span>20 Nov. Every line cloned from the hook clip you liked, so it can’t drift.</span></div>
+    <div class="ver"><b>v1</b><span>6 Nov. Designed from a description, voice picker round 2.</span></div></div>
+  </div></section>
+  <section><h2>Scorecard</h2><table class="tbl"><thead><tr><th>Video</th><th>Version</th><th>Tones used</th><th>Pace</th><th>Your rating</th><th>Views at 72 h</th></tr></thead><tbody>
+   <tr><td>Grand Canyon in 60 seconds</td><td>v2</td><td>One (calm)</td><td>2.8 words/s</td><td><span class="stars">★★★<s>★★</s></span></td><td>1,240</td></tr>
+   <tr><td>Why the Moon moves the sea</td><td>v2</td><td>One (calm)</td><td>2.9 words/s</td><td><span class="stars">★★★<s>★★</s></span></td><td>2,870</td></tr>
+   <tr><td>Trip hook test</td><td>v3</td><td>Four</td><td>3.2 words/s</td><td><span class="stars">★★★★<s>★</s></span></td><td class="muted">Not posted</td></tr>
+  </tbody></table></section>`;
+  return top + (part===2 ? dir : ov) + `</div></main></div>`;
+}
+
+function viewE(){
+  const rows = [
+   ['Hook','You’ve saved <hl>forty</hl> TikToks for this trip.','Quick, lean in, hard stress on “forty”.','hook-02, 1.08×, pause 0.15 s','3.5 words/s, 7 st','Take 2 of 4'],
+   ['Hook','And on the trip, you’ll open <hl>none</hl> of them.','Beat before “none”, drop the pitch on “of them”.','hook-02, 1.08×, pause 0.40 s','3.3 words/s, 6 st','Take 1 of 4'],
+   ['Explain','Copy a TikTok link, and Trip finds every <hl>place</hl> in it.','Warm, steady, smile on “every place”.','explain-01, 1.04×, pause 0.30 s','3.1 words/s, 5 st','Take 3 of 4'],
+   ['Punchline','It plans the trip you <hl>actually</hl> saved.','Dry, slower, half a second before it.','punch-01, 1.00×, 0.45 s before','<span class="wn">2.5 words/s, 4 st</span>','<span class="wn">Needs a retake</span>'],
+   ['Call to action','Link’s in the bio. Go <hl>try</hl> it.','Bright, short, rising.','cta-01, 1.06×, end','3.2 words/s, 5 st','Take 2 of 4'],
+  ];
+  const mtone = (name, instr, sets, meas, seed) => `<div class="tone"><div class="th"><b>${name}</b><span class="play sm" style="margin-left:auto">${ic('play')}</span></div><div class="tb">
+    <div class="refclip" style="height:38px"><span class="play ghost sm">${ic('play')}</span>${wave(seed,34,0,20)}<small>${sets[0]}</small></div>
+    <div class="instr"><b>Instruction</b>${instr}</div>
+    <div class="setrow"><span>Speed <b>${sets[1]}</b></span><span>Pause <b>${sets[2]}</b></span><span>Target <b>${sets[3]}</b></span></div>
+    <div style="font-size:12px">${meas}</div></div></div>`;
+  const xp = `<li class="xp"><div class="xh"><div><div style="display:flex;align-items:center;gap:12px"><h2>Rim</h2><span class="status"><span class="dot"></span>In use</span><span class="tag">American male, 30s, low</span><span class="tag">Qwen3-TTS clone</span><span class="tag">4 videos</span></div>
+    <p>A low, understated American male. Close to the mic and confident, never an announcer. Four tones, so hooks land with energy and explanations stay warm.</p></div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="btn sm soft">Try a line</span><span class="btn sm">Open full page</span><span class="btn sm primary">Set as brand voice</span><span class="muted" style="margin-left:6px">${ic('x')}</span></div></div>
+   <div class="seg" style="margin-bottom:16px"><span class="on">Tones and direction</span><span>Samples <i>20</i></span><span>Made from</span><span>Versions <i>3</i></span><span>Open issues <i>2</i></span><span>Scorecard</span></div>
+   <div class="xgrid">
+    <div class="player"><div class="seg" style="align-self:flex-start">${toneSeg('Hook')}</div>
+     <div class="q">“You’ve saved <hl>forty</hl> TikToks for this trip. And on the trip, you’ll open <hl>none</hl> of them.”</div>
+     <div style="font-size:12.5px;color:var(--hdr-ink-2)">Direction: lean in, quick, land hard on the stressed words, small pause before “And”.</div>
+     <div class="row"><span class="play">${ic('play')}</span>${wave(5,64,0.38,38)}</div>
+     <div class="foot"><span>Pace <b>3.4</b> words/s</span><span>Pitch range <b>6</b> st</span><span>Words <b>all correct</b></span></div></div>
+    <div class="mt">
+     ${mtone('Hook','Excited and leaning in, like telling a friend something surprising. Quick, hard stop on the key word.',['4.6 s','1.08×','0.20 s','3.4 w/s'],'<span class="ok">3.4 words/s, 6 st range</span>',5)}
+     ${mtone('Explain','Warm and clear, like explaining to a curious friend. Steady, slight smile, stress the new idea once.',['6.1 s','1.04×','0.35 s','3.1 w/s'],'<span class="ok">3.1 words/s, 5 st range</span>',9)}
+     ${mtone('Punchline','Dry and certain, a little slower, drop the pitch at the end like a reveal.',['3.2 s','1.00×','0.45 s before','2.8 w/s'],'<span class="wn">2.5 words/s, a bit slow</span>',13)}
+     ${mtone('Call to action','Bright and direct, smiling, like a quick sign-off. Rising energy, no hard sell.',['2.8 s','1.06×','end','3.3 w/s'],'<span class="ok">3.2 words/s, 5 st range</span>',17)}
+    </div></div>
+   <h3 class="sh">Direction, line by line <span>The Trip hook sample. Every Factory script is marked up like this before the voice is generated.</span></h3>
+   <table class="tbl dirtbl"><thead><tr><th>#</th><th>Line</th><th>Tone</th><th>Direction</th><th>Applied as</th><th>Measured</th><th>Take</th><th></th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td class="muted">${i+1}</td><td class="ln">${r[1]}</td><td><span class="tn">${r[0]}</span></td><td class="d">${r[2]}</td><td class="ap">${r[3]}</td><td class="ms">${r[4]}</td><td style="font-size:12.5px;white-space:nowrap">${r[5]}</td><td><span class="play ghost sm">${ic('play')}</span></td></tr>`).join('')}
+   </tbody></table>
+   <div style="display:flex;gap:10px;margin-top:12px;align-items:center"><span class="btn sm">${ic('play')}Play the whole read</span><span class="btn sm">Retake line 4</span><span class="btn sm ghost">Edit tones</span><span class="muted" style="font-size:12.5px;margin-left:auto">1 open issue on this script: the punchline runs slow.</span></div>
+  </li>`;
+  const cards = V.map((v,i)=>cardA(v,i,false));
+  cards[1] = cards[1].replace('class="vcard ','class="vcard sel ');
+  return `<div class="shell">${rail()}<main>${stdHeader()}<div class="body">
+  <div class="bar"><div class="seg"><span class="on">All <i>8</i></span><span>In use <i>3</i></span><span>Your clones <i>1</i></span><span>Designed <i>4</i></span><span>Stock <i>2</i></span><span>Candidates <i>3</i></span></div>
+  <span style="margin-left:auto" class="muted">Every card plays the same four sample lines, one per tone</span></div>
+  <ul class="grid">${cards.slice(0,4).join('')}${xp}${cards.slice(4).join('')}</ul></div></main></div>`;
+}
+const v = location.hash.slice(1) || 'a';
+document.getElementById('app').innerHTML = v==='a'?viewA(): v==='b'?viewB(): v==='c'?viewC(): v==='d1'?viewD(1): v==='e'?viewE():viewD(2);
+</script>
+</body>
+</html>

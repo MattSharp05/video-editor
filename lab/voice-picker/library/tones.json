@@ -1,0 +1,60 @@
+{
+  "_note": "The tones every library voice reads in. A line's tone comes from its pace.json role (video-script pacing.md), so direction is standard on every film. 'direction' is for the script and for you; 'chatterbox' is what the directed engine actually receives (exaggeration: how emotional, cfg_weight: how closely it keeps the reference's pacing; lower is freer); 'target_wpm' is what the speed step aims for after generation (pitch-keeping atempo, 0.85-1.10x); pauses are used when the lines are joined. Qwen3-TTS Base, the clone engine our films use, takes no instruction: it copies the delivery of its reference clip, so it gets only the speed and pauses.",
+  "tones": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "roles": ["hook"],
+      "when": "The first line or two. Earns the next three seconds.",
+      "direction": "Lean in, a little quicker and brighter than the rest, and land hard on the stressed words, like telling a friend something surprising.",
+      "chatterbox": {"exaggeration": 0.7, "cfg_weight": 0.3},
+      "target_wpm": 165,
+      "pause_before_s": 0,
+      "pause_after_s": 0.25
+    },
+    {
+      "id": "explain",
+      "name": "Explain",
+      "roles": ["misconception", "parts", "mechanism", "evidence", "limit"],
+      "when": "The middle: how it works, the evidence.",
+      "direction": "Warm and clear, like explaining to a curious friend. Steady pace, stress the one new idea in the line.",
+      "chatterbox": {"exaggeration": 0.5, "cfg_weight": 0.5},
+      "target_wpm": 160,
+      "pause_before_s": 0,
+      "pause_after_s": 0.3
+    },
+    {
+      "id": "question",
+      "name": "Question",
+      "roles": ["rest"],
+      "when": "A turn or a question that opens the next part. A rest for the viewer.",
+      "direction": "A real question: slower, lift at the end, then let it hang for half a second.",
+      "chatterbox": {"exaggeration": 0.55, "cfg_weight": 0.4},
+      "target_wpm": 140,
+      "pause_before_s": 0.1,
+      "pause_after_s": 0.5
+    },
+    {
+      "id": "payoff",
+      "name": "Payoff",
+      "roles": ["payoff"],
+      "when": "The answer the hook promised. One idea.",
+      "direction": "Slower and certain, a beat before it, and drop the pitch at the end like a reveal.",
+      "chatterbox": {"exaggeration": 0.6, "cfg_weight": 0.35},
+      "target_wpm": 135,
+      "pause_before_s": 0.45,
+      "pause_after_s": 0.4
+    },
+    {
+      "id": "signoff",
+      "name": "Sign-off",
+      "roles": ["signoff"],
+      "when": "The last line: a follow or a call to action.",
+      "direction": "Bright and direct, smiling, short. Rising energy, no hard sell.",
+      "chatterbox": {"exaggeration": 0.6, "cfg_weight": 0.4},
+      "target_wpm": 150,
+      "pause_before_s": 0.2,
+      "pause_after_s": 0
+    }
+  ]
+}

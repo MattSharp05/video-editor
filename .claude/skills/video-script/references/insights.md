@@ -27,11 +27,10 @@ Record the snapshot's date and time. Views keep growing, so every number needs i
 
 ## Testing
 
-To compare openings or treatments, use the platform's test format when it has one. Instagram's Trial Reels go to non-followers first.
+**No A/B testing for now** (Matthew, 2026-12-09; `lab/playbook/README.md`). This is the one place the rule lives;
+other pages link here. No trial pairs, Trial Reels, test arms or face-share tests. Learn instead from what every video
+records anyway: Broadcast tracks each video's hook technique, structure, style and routine, and compares videos at the
+same age. A pattern becomes a rule only when it repeats across videos, never on one win.
 
-- Keep automatic sharing to followers off during the comparison.
-- Use the same caption and posting window.
-- Change one thing where practical.
-- Record at fixed ages, such as 24 and 72 hours.
-
-Trial formats aren't randomized A/B tests. Audiences, timing and distribution differ between posts. Treat one win as a lead, and repeat the pattern on another video before calling it a rule.
+If testing comes back: platform trial formats (Instagram's Trial Reels) aren't randomized; keep the caption and posting
+window the same, change one thing, and read at fixed ages (24 h, 72 h).

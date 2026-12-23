@@ -1,0 +1,6 @@
+{
+ "fail": [
+  "avatar.faceLine"
+ ],
+ "planted": "FACE line 11 (slot cta) claims first-hand use (\"I tried\", fail) and runs 15 words (over 12, warn)"
+}

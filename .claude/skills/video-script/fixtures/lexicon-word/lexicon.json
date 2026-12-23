@@ -1,0 +1,10 @@
+{
+ "_note": "FIXTURE: the video's lexicon",
+ "ANC": {
+  "say": "A N C",
+  "note": "letters, not a word"
+ },
+ "Acme": {
+  "say": "AK-mee"
+ }
+}

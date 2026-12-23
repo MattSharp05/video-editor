@@ -29,6 +29,8 @@ common practice (marked "practice").
 
 ### 1. A cut (the default)
 A short `whoosh` of 0.3–0.7 s, peak at `t − 0.06`, and a `hit` at `t + 0.015` if the cut is heavy.
+In this studio's films a scene change is the brand wipe: its whoosh **starts** 4 frames before the cut (the
+film's `sound/cues.json` already has it: [studio sound](studio-sound.md)); this recipe is for other footage.
 ```json
 {"t": 2.0, "label": "cut", "pick": {"role": "whoosh", "target_dur": 0.5, "max_dur": 0.9}, "fit_dur": 0.5, "anchor": "peak"},
 {"t": 2.015, "label": "cut hit", "pick": {"role": "hit", "punchy": true, "max_dur": 1.2}, "gain_db": -3}

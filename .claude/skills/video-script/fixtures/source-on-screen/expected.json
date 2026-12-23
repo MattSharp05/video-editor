@@ -1,0 +1,8 @@
+{
+ "fail": [
+  "script.sourceOnScreen",
+  "caption.match",
+  "facts.claims"
+ ],
+ "planted": "line 9's card is a source line; line 10's caption carries a parenthetical citation (which also changes the caption's words and adds an untraced year)"
+}

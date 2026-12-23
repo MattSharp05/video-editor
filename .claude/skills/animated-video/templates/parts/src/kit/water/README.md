@@ -18,7 +18,7 @@ water first with [water](../../../../references/water.md).
 | `env.ts` | `skyDome(colors)`, `skyEnvironment(gl, colors)` (PMREM for reflections), presets SKY_DAY, SKY_LOW_SUN, SKY_FRONT |
 | `components.tsx` | `<River>`, `<Ocean>`, `<Waterfall>` (sheet + pool + mist), `<UnderwaterSet>`, `<FloodFront>`: each takes `t` and a preset |
 
-Setup: `npm i three @react-three/fiber @remotion/three`; copy this folder to `src/kit/water/`. Pass `envMap` from
+Setup: `three`, `@react-three/fiber` and `@remotion/three` come pinned in `templates/remotion-film/package.json` (`npm ci`); copy this folder to `src/kit/water/`. Pass `envMap` from
 `skyEnvironment()` to water materials only (environment light on every surface costs ~0.8 s/frame in software).
 The stone geometry used in the bench comes from the terrain kit's `look.ts` (`stoneGeometry`).
 

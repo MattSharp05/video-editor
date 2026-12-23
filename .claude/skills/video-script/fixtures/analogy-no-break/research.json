@@ -1,0 +1,121 @@
+{
+ "_note": "FIXTURE: invented test data for run_fixtures.py, not research. Sources and numbers are made up.",
+ "topic": "How noise-cancelling headphones work",
+ "researched": "fixture, 2026-12-13",
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "How do noise-cancelling headphones remove sound?",
+   "answer": [
+    "F01",
+    "F03"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "What do they cancel best, and what not?",
+   "answer": [
+    "F02"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How much quieter does the hum get?",
+   "answer": [
+    "F04"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "When did the first consumer models appear?",
+   "answer": [
+    "F05"
+   ]
+  },
+  {
+   "id": "Q5",
+   "question": "Do they damage hearing?",
+   "answer": "not found"
+  }
+ ],
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Active noise-cancelling headphones use a microphone in each ear cup to pick up outside sound and a speaker to play an inverted copy of it.",
+   "quote": "a microphone in each ear cup picks up outside sound, and the speaker plays an inverted copy of it",
+   "source": "Fixture source A, textbook chapter (invented)",
+   "source_type": "academic",
+   "accessed": "2026-12-13",
+   "confidence": "high",
+   "caveat": "describes feedforward designs; others place the microphone inside",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F02",
+   "claim": "Cancellation works best on steady, low sounds; voices change too fast, so the padding blocks them.",
+   "quote": "works best on steady, low-frequency sound; speech changes too quickly and is reduced mainly by the passive padding",
+   "source": "Fixture source A, textbook chapter (invented)",
+   "source_type": "academic",
+   "accessed": "2026-12-13",
+   "confidence": "high",
+   "caveat": "no frequency cut-off given; say none",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F03",
+   "claim": "When a peak meets a trough of the same size, the two waves cancel.",
+   "quote": "where a peak meets a trough of equal size, the waves cancel",
+   "source": "Fixture source B, physics primer (invented)",
+   "source_type": "academic",
+   "accessed": "2026-12-13",
+   "confidence": "high",
+   "caveat": "cancellation is never total in a real ear",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F04",
+   "claim": "In Acme Audio's own test, low hum dropped by 30 decibels.",
+   "quote": "In our lab test, low-frequency hum was reduced by 30 decibels",
+   "source": "Acme Audio white paper (invented)",
+   "source_type": "company-authored",
+   "org": "Acme Audio",
+   "accessed": "2026-12-13",
+   "confidence": "medium",
+   "caveat": "the maker's own test, one model; name Acme aloud",
+   "verification": "primary",
+   "approved": true
+  },
+  {
+   "id": "F05",
+   "claim": "The first consumer noise-cancelling headphones went on sale in 1989.",
+   "quote": "the first consumer model went on sale in 1989",
+   "source": "Fixture source C, magazine article (invented)",
+   "source_type": "press",
+   "accessed": "2026-12-13",
+   "confidence": "medium",
+   "caveat": "press summary",
+   "verification": "secondary",
+   "approved": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "They just block sound, like a really good earplug.",
+   "where_seen": "fixture comments",
+   "verdict": "false: they add sound"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "Noise cancelling can damage your hearing",
+   "reason": "no source found; a health claim we can't support"
+  },
+  {
+   "item": "Microphone placement and DSP details",
+   "reason": "true but off the chain; needs three new terms"
+  }
+ ]
+}
