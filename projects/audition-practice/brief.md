@@ -1,6 +1,6 @@
 # Audition Practice: marketing content
 
-**Stage now:** carousel and video 2 are approved, video 2 with track C, "Unwritten Return" (Matthew, 2026-12-29: "Use C, start video 3"). That track is the account's music and goes on video 4 too. Video 3 (`round-1/3-2d-voice-yellow-line/`) is being built: `design-f2` as the guide, `r3-m06` as Riley.
+**Stage now:** carousel and video 2 are approved, video 2 with track C, "Unwritten Return" (Matthew, 2026-12-29: "Use C, start video 3"). That track is the account's music and goes on video 4 too. Video 3 (`round-1/3-2d-voice-yellow-line/`) is a full draft waiting for his notes: `design-f2` as the guide, `r3-m06` as Riley.
 **After approval:** video 4 (3D in Blender, music).
 
 ## A round of content (Matthew, 2026-12-29)
@@ -63,4 +63,6 @@ For the scripts: picture-first, ear-rules, pacing, script-review, motion-princip
 explainer files (research.json, plan.json, hooks.json, hook judge) were not made; Matthew chose the hooks.
 For video 2: remotion-pipeline, families, direct, review (order, checks, motion), studio-sound, motion-graphics pack. Built by hand in the template's
 Remotion versions, not as a spec: spec films time from a voice, and this one has none. No picture brainstorm: the pictures were in the approved script.
+For video 3: ai-voiceover; reused video 2's setup. Every spoken word passed a speech check. One fresh sound-off review: no blocking, two majors
+(the tag "Timed video, not the app" can sound like the app exists; no "follow" line at the end). Both are approved wording, so left for Matthew.
 Not read yet, for the build steps: three.md, look-pass, ai-voiceover in full, motion-graphics and realistic-3d packs.
