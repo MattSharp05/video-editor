@@ -3,7 +3,7 @@
 Rebuild: `cd film && npm ci && npx remotion bundle src/index.ts --out-dir=out/b`, then `./render.sh NAME BPM TRACK START_S`.
 Tracks are not in git; download them from incompetech.com (Kevin MacLeod, CC BY 4.0).
 
-## Music options (Matthew picks by ear)
+## Music: Matthew picked c, Unwritten Return (2026-12-29)
 | Version | Track | BPM | Starts at |
 |---|---|---|---|
 | a | Envision | 98.95 | 0.17 s |
@@ -12,4 +12,4 @@ Tracks are not in git; download them from incompetech.com (Kevin MacLeod, CC BY 
 | d | Groove Grove | 70 | 0.01 s |
 
 ## Caption
-Read it. Then first letters. Then nothing. Could you still say it? Try it with your own sides tonight. We're building Audition Practice, for actors who want to be ready before the call. Music: "TRACK" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+Read it. Then first letters. Then nothing. Could you still say it? Try it with your own sides tonight. We're building Audition Practice, for actors who want to be ready before the call. Music: "Unwritten Return" by Kevin MacLeod (incompetech.com), CC BY 4.0.

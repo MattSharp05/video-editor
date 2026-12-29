@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** carousel approved (Matthew, 2026-12-29: "Approve, start video 2"). Video 2 (`round-1/2-2d-music-off-book/`) is a full draft in four music versions, waiting for his music pick and approval. Video 3 uses `design-f2`, with `r3-m06` as Riley.
-**After approval:** render video 2 with the chosen track, then video 3 (2D, voice). The chosen track is the account's song, so video 4 uses it too.
+**Stage now:** carousel and video 2 are approved, video 2 with track C, "Unwritten Return" (Matthew, 2026-12-29: "Use C, start video 3"). That track is the account's music and goes on video 4 too. Video 3 (`round-1/3-2d-voice-yellow-line/`) is being built: `design-f2` as the guide, `r3-m06` as Riley.
+**After approval:** video 4 (3D in Blender, music).
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)

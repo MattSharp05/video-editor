@@ -1,0 +1,27 @@
+[
+ {
+  "id": "g1",
+  "text": "You're the yellow line. Ready?",
+  "role": "hook"
+ },
+ {
+  "id": "g2",
+  "text": "You weren't finished.",
+  "role": "mechanism"
+ },
+ {
+  "id": "g3",
+  "text": "Again. Take your pause.",
+  "role": "mechanism"
+ },
+ {
+  "id": "g4",
+  "text": "Actors need a reader that waits. We're building one.",
+  "role": "payoff"
+ },
+ {
+  "id": "g5",
+  "text": "Audition Practice. An app for actors, in the making.",
+  "role": "signoff"
+ }
+]
