@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); L = os.path.abspath(f"{H}/../../
 cut, back, logo, D = T["cut"]["at"] - .04, T["again"]["at"] + .15, T["name"]["at"] - .35, T["total"]
 #        time, source (file or paper-slide length), gain dB, low-pass Hz
 cues = [(0.0, .7, -24, 2600), (.12, "relay-click", -19, 2600), (cut - .02, "rubber-stamp", -9, 2200), (cut, "impact-deep", -15, 900), (cut + .05, "wing-flutter", -20, 2600),
-        (back, .6, -24, 2400), (back + .35, "relay-click", -22, 2000), (logo, .7, -23, 2400), (logo + .75, "pop-soft", -20, 2000)]
+        (back, .6, -24, 2400), (back + .35, "relay-click", -22, 2000), (logo, .7, -23, 2400), (logo + .75, "pop-soft", -20, 2000), (T["cta"]["words"][3], "screen-tap", -14, 3000)]
 inp, fl = ["-i", f"{H}/../../vo/vo.wav"], ["[0:a]aformat=channel_layouts=stereo,highpass=f=75[v]"]
 inp += ["-f", "lavfi", "-t", str(D), "-i", "anoisesrc=color=brown:r=48000:a=0.5:seed=4"]
 fl.append(f"[1:a]aformat=channel_layouts=stereo,highpass=f=60,lowpass=f=520,volume=-27dB,afade=t=in:d=0.4,afade=t=out:st={D-.8}:d=0.8[room]")

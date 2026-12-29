@@ -1,6 +1,7 @@
 // "Get off book first": one continuous 2D scene. Every change starts on a beat of the chosen track (props.bpm).
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, Easing, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {Cta} from './Cta';
 
 export type Props = {bpm: number};
 const INK = '#10204F', BLUE = '#1F45C4', YEL = '#FFE14A', PALE = '#FFF6C2', PAPER = '#FFFFFF';
@@ -9,8 +10,8 @@ const INK = '#10204F', BLUE = '#1F45C4', YEL = '#FFE14A', PALE = '#FFF6C2', PAPE
 export const plan = (bpm: number) => {
   const b = 60 / bpm, up = (s: number) => Math.ceil(s / b - 0.15) * b;
   const line = up(2.8), letters = line + up(4.6), say = letters + up(4), got = say + up(5.2),
-    grid = got + up(1.8), logo = grid + up(3.1), end = logo + up(5.6);
-  return {b, line, letters, say, got, grid, logo, end};
+    grid = got + up(1.8), logo = grid + up(3.1), cta = logo + up(3.6), end = cta + up(4.4);
+  return {b, line, letters, say, got, grid, logo, cta, end};
 };
 
 if (typeof document !== 'undefined') {
@@ -141,7 +142,8 @@ export const Film: React.FC<Props> = ({bpm}) => {
       </>}
       {t >= T.logo && <div style={{position: 'absolute', left: 70, right: 70, top: 1160, textAlign: 'center', color: '#fff', opacity: p(t, T.logo + 0.9, 0.4), transform: `translateY(${mix(26, 0, p(t, T.logo + 0.9, 0.5, out))}px)`}}>
         <div style={{font: '800 82px/1.1 A', letterSpacing: '-0.02em'}}>Audition Practice</div>
-        <div style={{font: '600 58px/1.22 A', marginTop: 16}}>We're building an app<br />that helps actors learn lines.</div></div>}
+        <div style={{font: '600 58px/1.22 A', marginTop: 16, opacity: 1 - p(t, T.cta - 0.2, 0.2)}}>We're building an app<br />that helps actors learn lines.</div></div>}
+      <Cta t={t} at={T.cta - 0.05} tap={T.cta + 2 * T.b} />
     </AbsoluteFill>
     <Card t={t} from={0} to={T.line}>GET OFF BOOK<br />FIRST. START HERE.</Card>
     <Card t={t} from={T.line} to={T.letters}>SAY IT OUT LOUD</Card>
@@ -149,6 +151,7 @@ export const Film: React.FC<Props> = ({bpm}) => {
     <Card t={t} from={T.say} to={T.got} size={124}>NOW SAY IT.</Card>
     <Card t={t} from={T.got} to={T.grid} size={124}>GOT IT?</Card>
     <Card t={t} from={T.grid} to={T.logo} size={72}>ONE LINE DOWN. OTHERS<br />ARE STILL READING.</Card>
-    <Card t={t} from={T.logo} to={T.end + 1} size={96}>BE READY<br />BEFORE THEY CALL</Card>
+    <Card t={t} from={T.logo} to={T.cta} size={96}>BE READY<br />BEFORE THEY CALL</Card>
+    <Card t={t} from={T.cta} to={T.end + 1} size={112}>WANT THIS APP?</Card>
   </AbsoluteFill>;
 };

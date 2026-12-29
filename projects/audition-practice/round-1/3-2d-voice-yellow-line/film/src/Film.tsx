@@ -1,6 +1,7 @@
 // "You're the yellow line": one lamp-lit page. Every time comes from timeline.json (vo/assemble.py), so a new voice re-times the film.
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, Easing, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {Cta} from './Cta';
 import T from './timeline.json';
 
 const INK = '#10204F', BLUE = '#1F45C4', YEL = '#FFE14A', PALE = '#FFF3AE', RED = '#FF8A7A', SOFT = '#DBE4FF';
@@ -123,9 +124,10 @@ export const Film: React.FC<{captions: boolean}> = ({captions}) => {
         <div style={{position: 'absolute', left: 60, right: 60, top: 1150, textAlign: 'center', color: '#fff', letterSpacing: '-0.015em'}}>
           {(() => { const w = T.name.text.split(' '), on = (i: number) => p(t, T.name.words[i] - 0.05, 0.2, out);
             return <><div style={{font: '800 88px/1.1 A'}}>{w.slice(0, 2).map((x, i) => <span key={i} style={{opacity: on(0)}}>{x.replace('.', '')} </span>)}</div>
-              <div style={{font: '600 58px/1.22 A', marginTop: 16}}>{w.slice(2).map((x, i) => <span key={i} style={{opacity: on(i + 2)}}>{x} {i === 3 ? <br /> : null}</span>)}</div></>; })()}
-        </div></>}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1476, display: 'grid', placeItems: 'center', opacity: 1 - p(t, LOGO - 0.25, 0.25)}}><div style={{font: '600 34px/1 A', color: '#fff', border: '3px solid #ffffffb0', borderRadius: 40, padding: '13px 26px', background: '#10204fd0'}}>Timed video, not the app</div></div>
+              <div style={{font: '600 58px/1.22 A', marginTop: 16, opacity: 1 - p(t, T.cta.at - 0.3, 0.25)}}>{w.slice(2).map((x, i) => <span key={i} style={{opacity: on(i + 2)}}>{x} {i === 3 ? <br /> : null}</span>)}</div></>; })()}
+        </div>
+        <Cta t={t} at={T.cta.words[3] - 0.2} tap={T.cta.words[3]} /></>}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1476, display: 'grid', placeItems: 'center', opacity: 1 - p(t, LOGO - 0.25, 0.25)}}><div style={{font: '600 34px/1 A', color: '#fff', border: '3px solid #ffffffb0', borderRadius: 40, padding: '13px 26px', background: '#10204fd0'}}>Just a video. It can't hear you.</div></div>
     </AbsoluteFill>
     {captions && <>
       <Caption t={t} from={0} to={T.r1.at - 0.15} said={T.ready} card={<>READ THE YELLOW<br />WORDS ALOUD</>} size={82} />
@@ -139,6 +141,7 @@ export const Film: React.FC<{captions: boolean}> = ({captions}) => {
       <Caption t={t} from={you2.end} to={you3.at} said={T.lands} who="RILEY" />
       <Caption t={t} from={you3.at} to={you3.end + 0.1} card="YOUR TURN" size={112} />
       <Caption t={t} from={T.building.at - 0.12} to={LOGO + 0.15} said={T.building} size={68} />
+      <Caption t={t} from={T.cta.at - 0.08} to={T.total + 1} card="WANT THIS APP?" size={112} />
     </>}
   </AbsoluteFill>;
 };

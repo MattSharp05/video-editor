@@ -2,7 +2,7 @@
 Run in the voice venv after say.py: python vo/assemble.py"""
 import json, os, re, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000
-TXT = {l["id"]: l for n in ("guide", "riley") for l in json.load(open(f"{H}/lines_{n}.json"))}
+TXT = {l["id"]: l for n in ("guide", "riley", "cta") for l in json.load(open(f"{H}/lines_{n}.json"))}
 try:
     if os.environ.get("NO_ASR"): raise RuntimeError("NO_ASR")
     from faster_whisper import WhisperModel
@@ -46,7 +46,7 @@ say("cut", "r2", 0); say("unfinished", "g2", .4); say("again", "g3", .45); say("
 turn("you2", .1, a=1.35, pause=1.7, b=2.0)
 say("lands", "r2b", .2)
 turn("you3", .15, a=1.4, beat=.6, b=2.7)
-say("building", "g4", .35); say("name", "g5", .5)
+say("building", "g4", .35); say("name", "g5", .5); say("cta", "g6", .55)
 ev["total"] = round(t + 1.6, 3)
 v = np.zeros(int(ev["total"] * SR) + 1)
 for a, x in out: i = int(a * SR); v[i:i + len(x)] += x

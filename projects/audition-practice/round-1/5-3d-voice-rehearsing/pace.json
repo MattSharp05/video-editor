@@ -1,5 +1,5 @@
 {
- "target_s": 26.4,
+ "target_s": 30.0,
  "explainer": false,
  "lines": [
   {
@@ -69,7 +69,7 @@
    "start": 17.4,
    "end": 23.4,
    "ideas": 1,
-   "role": "payoff",
+   "role": "mechanism",
    "card": "REHEARSE ANY DAY"
   },
   {
@@ -79,15 +79,25 @@
    "start": 23.4,
    "end": 26.4,
    "ideas": 1,
-   "role": "signoff",
+   "role": "payoff",
    "card": "AUDITION PRACTICE"
+  },
+  {
+   "id": "9",
+   "text": "Want this app? Tap the link in my bio today.",
+   "caption": "Want this app? Tap the link in my bio today.",
+   "start": 26.4,
+   "end": 30.0,
+   "ideas": 1,
+   "role": "signoff",
+   "card": "WANT THIS APP?"
   }
  ],
  "loops": [
   {
    "kind": "big",
    "opens": "1",
-   "closes": "7"
+   "closes": "8"
   }
  ]
 }

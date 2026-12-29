@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** carousel and video 2 are approved, video 2 with track C, "Unwritten Return" (Matthew, 2026-12-29: "Use C, start video 3"). That track is the account's music and goes on video 4 too. Video 3 (`round-1/3-2d-voice-yellow-line/`) is a full draft waiting for his notes: `design-f2` as the guide, `r3-m06` as Riley.
-**After approval:** video 4 (3D in Blender, music).
+**Stage now:** the carousel and videos 2 and 3 are approved (video 2 with track C, "Unwritten Return", which goes on video 4 too; video 3 with the tag "Just a video. It can't hear you."). All three were then updated with the call to action below, and Matthew hasn't seen that version yet. Video 4 (3D in Blender, `round-1/4-3d-music-this-room/`) is at the stills stage: he approves stills before the long render.
+**After approval:** render video 4, then video 5 (3D in Blender, voice).
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)
@@ -19,6 +19,14 @@ This replaces the earlier "no voiceovers" plan. He asked for Blender by name: do
 
 Kit version 2 answers this: "Be the most prepared actor in the room". Sell the dream without promising roles; bad timing is a problem some apps
 have; ours is "being built", never "better", until tested. The brand kit in signal still has the old promise ("without a reader").
+
+## Every ad ends on a call to action (Matthew, 2026-12-29)
+> We also need these videos and carousels to have call to actions. [...] at the end of each video, we need to say like, interested in this app, or show the
+> app, click the link in my bio today, something like that, like a strong call to action at the end of each ad.
+
+Used on every piece: heading "WANT THIS APP?", button "Tap the link in my bio today", small "Coming soon". Voice videos say "Want this app? Tap the link
+in my bio today." The app isn't shown because it isn't built. The videos share `Cta.tsx`. **The bio link needs a page behind it before anything is posted;
+none exists yet.**
 
 ## His answers (2026-12-29, on kit version 2)
 > 1. no we need to use a model's voice. look at my video editor repo for that.
@@ -65,4 +73,5 @@ For video 2: remotion-pipeline, families, direct, review (order, checks, motion)
 Remotion versions, not as a spec: spec films time from a voice, and this one has none. No picture brainstorm: the pictures were in the approved script.
 For video 3: ai-voiceover; reused video 2's setup. Every spoken word passed a speech check. One fresh sound-off review: no blocking, two majors
 (the tag "Timed video, not the app" can sound like the app exists; no "follow" line at the end). Both are approved wording, so left for Matthew.
-Not read yet, for the build steps: three.md, look-pass, ai-voiceover in full, motion-graphics and realistic-3d packs.
+For video 4: look-pass, assembly, sourcing, motion-principles, the first 80 lines of the realistic-3d pack. Known departure: the approved script is one shot
+where the room itself opens, so there are no brand wipes and the camera moves forward 12 cm over the film.

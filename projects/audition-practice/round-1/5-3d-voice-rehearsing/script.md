@@ -14,10 +14,11 @@
 | 15-17.4 | You can be that actor. | THAT CAN BE YOU | Your lamp clicks on. A script on your table shows one bright yellow line. | Blender |
 | 17.4-23.4 | We're building an app that reads the other part, so you can rehearse any day. | REHEARSE ANY DAY | Days and nights pass behind YOUR lamp now. It stays on, and your own pile of scripts grows. | Blender |
 | 23.4-26.4 | Be ready before they call. | AUDITION PRACTICE | Your window is the brightest on the street. Your phone starts to buzz. | Blender |
+| 26.4-30 | Want this app? Tap the link in my bio today. | WANT THIS APP? | Your window stays lit. A button: Tap the link in my bio today. Coming soon. | Blender + 2D |
 
 **Other openings:** No audition this week? Practice one anyway. · They got the same script you did.
 
-**Post caption:** Same sides. Same deadline. One of you was already warmed up. We're building Audition Practice, an app that reads the other part so you can rehearse any day. It isn't out yet. Follow along. What are you working on this week? AI voice.
+**Post caption:** Same sides. Same deadline. One of you was already warmed up. We're building Audition Practice, an app that reads the other part so you can rehearse any day. It isn't out yet. Want this app? Tap the link in my bio today. What are you working on this week? AI voice.
 
 **Notes**
 - Untested idea, but the clearest version of your message.
