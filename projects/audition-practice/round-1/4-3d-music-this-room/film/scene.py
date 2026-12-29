@@ -226,7 +226,7 @@ def pose(t):
     me.update(); page.location = Vector((mix(REST.x, .0, up), mix(REST.y, .16, up), mix(REST_Z, 1.10, up) + up * .012 * math.sin(t * 1.7))); page.rotation_euler = (mix(R(-62), R(-10), up), R(2) * math.sin(t * 1.1) * up, mix(R(-9), 0, up) + R(5) * math.sin(t * .9) * up)
     bk = ss(t, NAME - .75, 1.2)                                                            # steps back to leave room for the name
     page.location = page.location.lerp(Vector((0, .56, 1.17)), bk)
-    gk.inputs[1].default_value = mix(.10, 1.7, gl) * (1 + .06 * math.sin(t * 5)); lineL.data.energy = 3.5 * gl; lineB.data.energy = 26 * gl; key.data.energy = 16 * up
+    gk.inputs[1].default_value = mix(.10, 1.7, gl) * (1 + .06 * math.sin(t * 5)); lineL.data.energy = 3.5 * gl; lineB.data.energy = 26 * gl; key.data.energy = 16 * ss(t, RISE - .1, .7)
     k = t / END; co.location = (0, mix(-.68, -.56, k), 1.31); co.rotation_euler = (R(80), 0, 0); cam.dof.focus_distance = max(.3, page.location.y - co.location.y)
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 dm = du.evaluated_get(dg); tops = [(dm.matrix_world @ v.co) for v in dm.data.vertices]; near = [v.z for v in tops if abs(v.x - REST.x) < .11 and abs(v.y - REST.y) < .13]

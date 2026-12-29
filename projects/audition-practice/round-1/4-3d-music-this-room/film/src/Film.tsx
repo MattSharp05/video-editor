@@ -24,7 +24,7 @@ export const Film: React.FC<{still: string; step?: number}> = ({still, step = 1}
     <AbsoluteFill style={{background: 'linear-gradient(transparent 120px, #0a173f80 260px, #0a173f80 450px, transparent 620px)'}} />
     <AbsoluteFill style={{background: 'linear-gradient(transparent 1080px, #0a173fd0 1220px, #0a173fe6)', opacity: n}} />
     <Card t={t} from={0} to={LAMP}>YOUR BIG ROLE<br />COULD START HERE</Card>
-    <Card t={t} from={LAMP} to={DARK} size={84}>ONE ROOM. ONE LAMP.<br />ONE SCENE.</Card>
+    <Card t={t} from={LAMP} to={DARK} size={78}>ONE ROOM. ONE LAMP.<br />ONE SCENE.</Card>
     <Card t={t} from={DARK} to={RISE + 0.75} size={98}>NO AUDIENCE YET.</Card>
     <Card t={t} from={RISE + 0.75} to={FALL + 0.35} size={104}>RUN THE SCENE<br />ANYWAY.</Card>
     <Card t={t} from={SET} to={CLOSE} size={84}>SAME YOU. ONE DAY,<br />A BIGGER ROOM.</Card>
