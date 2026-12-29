@@ -1,0 +1,134 @@
+{
+ "role": {
+  "at": 0.12,
+  "end": 3.227,
+  "text": "Right now, someone's getting ready to take your role.",
+  "words": [
+   0.12,
+   0.38,
+   1.14,
+   1.58,
+   1.76,
+   2.1,
+   2.36,
+   2.54,
+   2.76
+  ]
+ },
+ "nocall": {
+  "at": 3.727,
+  "end": 5.433,
+  "text": "Nobody's called them yet.",
+  "words": [
+   3.727,
+   4.167,
+   4.387,
+   4.927
+  ]
+ },
+ "running": {
+  "at": 5.883,
+  "end": 7.758,
+  "text": "They're running a scene anyway.",
+  "words": [
+   5.883,
+   6.143,
+   6.363,
+   6.583,
+   6.923
+  ]
+ },
+ "sides": {
+  "at": 8.958,
+  "end": 11.744,
+  "text": "Then you both get the same sides.",
+  "words": [
+   8.958,
+   9.978,
+   10.218,
+   10.438,
+   10.678,
+   10.858,
+   11.098
+  ]
+ },
+ "deadline": {
+  "at": 12.544,
+  "end": 15.238,
+  "text": "Same deadline. But they're already warmed up.",
+  "words": [
+   12.544,
+   12.764,
+   13.844,
+   14.024,
+   14.244,
+   14.544,
+   14.864
+  ]
+ },
+ "that": {
+  "at": 16.138,
+  "end": 17.867,
+  "text": "You can be that actor.",
+  "words": [
+   16.138,
+   16.358,
+   16.538,
+   16.838,
+   17.158
+  ]
+ },
+ "building": {
+  "at": 18.467,
+  "end": 23.644,
+  "text": "We're building an app that reads the other part, so you can rehearse any day.",
+  "words": [
+   18.467,
+   18.727,
+   18.967,
+   19.267,
+   19.547,
+   19.807,
+   20.067,
+   20.347,
+   20.567,
+   21.367,
+   21.667,
+   21.847,
+   22.007,
+   22.607,
+   23.007
+  ]
+ },
+ "ready": {
+  "at": 24.944,
+  "end": 26.727,
+  "text": "Be ready before they call.",
+  "words": [
+   24.944,
+   25.124,
+   25.424,
+   25.824,
+   26.064
+  ]
+ },
+ "cta": {
+  "at": 27.527,
+  "end": 31.253,
+  "text": "Want this app? Tap the link in my bio today.",
+  "words": [
+   27.527,
+   27.707,
+   27.927,
+   29.307,
+   29.347,
+   29.607,
+   29.807,
+   30.007,
+   30.187,
+   30.527
+  ]
+ },
+ "warm": 13.844,
+ "total": 33.253
+}

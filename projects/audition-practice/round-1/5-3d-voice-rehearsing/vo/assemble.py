@@ -27,12 +27,12 @@ def words(x, text):
     if ok and len(ws) == len(want): return [round(max(0, w.start - .2), 3) for w in ws]
     return est
 
-GAP = dict(role=.12, nocall=.45, running=.4, sides=.75, deadline=.7, that=.75, building=.5, ready=.75, cta=.7)   # silence before each line
+GAP = dict(role=.12, nocall=.5, running=.45, sides=1.2, deadline=.8, that=.9, building=.6, ready=1.3, cta=.8)   # silence before each line: room for the picture
 C = {k: clip(f"{H}/guide/{k}.wav") for k in TXT}; W = {k: words(C[k], TXT[k]["text"]) for k in C}
 t, ev, out = 0, {}, []
 for k in TXT:
     t += GAP[k]; d = len(C[k]) / SR; ev[k] = {"at": round(t, 3), "end": round(t + d, 3), "text": TXT[k]["text"], "words": [round(t + w, 3) for w in W[k]]}; out.append((t, C[k])); t += d
-ev["warm"] = ev["deadline"]["words"][2]; ev["total"] = round(t + 1.8, 3)
+ev["warm"] = ev["deadline"]["words"][2]; ev["warm"] = float(ev["warm"]); ev["total"] = round(float(t) + 2.0, 3)
 v = np.zeros(int(ev["total"] * SR) + 1)
 for a, x in out: i = int(a * SR); v[i:i + len(x)] += x
 sf.write(f"{H}/vo.wav", v, SR); json.dump(ev, open(f"{H}/../film/src/timeline.json", "w"), indent=1)

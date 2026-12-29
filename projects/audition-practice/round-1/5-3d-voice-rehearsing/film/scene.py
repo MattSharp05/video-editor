@@ -112,7 +112,7 @@ RN = 420; RP = [(random.uniform(-3.2, 3.2), -random.uniform(.35, 3.2), random.un
 # ---------- camera: level, with the lens shifted down, so the walls stay upright and the desk tops show ----------
 cam = D.cameras.new("cam"); co = D.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36; cam.lens = 50; cam.clip_start = .02; co.rotation_euler = (R(90), 0, 0)
 #        start,               x,   z,             frame height, how far above it looks from
-SHOTS = [(-9, 0, 1.29, 7.5, 3.0), (E["nocall"] - .45, .10, ROW - .20, 1.95, .75), (E["running"] - .25, 0, ROW + .12, 4.1, 1.5), (E["sides"] - .45, 0, 1.29, 7.3, 3.0), (E["that"] - .35, .06, -.20, 1.95, .75), (E["building"] - .2, 0, .12, 4.1, 1.5), (E["ready"] - .45, 0, 1.0, 7.0, 2.8), (E["cta"] - .45, 0, -.35, 5.2, 2.0)]
+SHOTS = [(-9, 0, 1.60, 7.7, 3.0), (E["nocall"] - .45, .10, ROW - .20, 1.95, .75), (E["running"] - .25, 0, ROW + .20, 4.3, 1.5), (E["sides"] - .45, 0, 1.60, 7.6, 3.0), (E["that"] - .35, .06, -.20, 1.95, .75), (E["building"] - .2, 0, .20, 4.3, 1.5), (E["ready"] - .45, 0, 1.58, 7.4, 3.0), (E["cta"] - .45, 0, -.12, 5.6, 2.1)]
 def camera(t):
     v = list(SHOTS[0][1:])
     for i, s in enumerate(SHOTS[1:]):

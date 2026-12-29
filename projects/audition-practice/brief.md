@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** the carousel and videos 2 and 3 are approved (video 2 with track C, "Unwritten Return", which goes on video 4 too; video 3 with the tag "Just a video. It can't hear you."). All three were then updated with the call to action below, and Matthew hasn't seen that version yet. Matthew approved video 4's stills and rough draft (2026-12-29: "Approve, start render"); the full render is running with `round-1/4-3d-music-this-room/film/frames.sh`, then captions and music go on.
-**Next:** video 5 (3D in Blender, voice): the scene, captions and voice script are built and small stills look right. Still to do: record the voice (never beside a render), then stills and a rough draft for his approval.
+**Stage now:** the carousel and videos 2, 3 and 4 are finished. Video 4's final (27.7 s, -14.3 LUFS, -2.1 dBTP, 27.8 MB, motion check passed) was sent to Matthew on 2026-12-29; rebuild it with `film/frames.sh` then `film/render.sh`. Video 5's voice, scene and sound are made; stills and a rough draft go to him before the long render.
+**Next:** video 5's approval, then `frames.sh` (997 frames) and `render.sh`.
 **Three posts a day until Friday 1 January** (Matthew, in the parent session, 2026-12-29). Video 4 is wanted for Wednesday 30 December, 12:00 New York. Broadcast makes kit ideas 24, 39, 7, 37, 34 and 18: don't make those here.
 
 ## A round of content (Matthew, 2026-12-29)
