@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** the five round 1 scripts are approved, with `design-f2` as the voice and `r3-m06` as Riley in video 3 (Matthew, 2026-12-29: "Approve, start carousel"). The carousel is drawn (`round-1/1-carousel-product/`) and waiting for his approval.
-**After approval:** video 2 (2D, music), starting with a few free licensed tracks for him to choose from.
+**Stage now:** carousel approved (Matthew, 2026-12-29: "Approve, start video 2"). Video 2 (`round-1/2-2d-music-off-book/`) is a full draft in four music versions, waiting for his music pick and approval. Video 3 uses `design-f2`, with `r3-m06` as Riley.
+**After approval:** render video 2 with the chosen track, then video 3 (2D, voice). The chosen track is the account's song, so video 4 uses it too.
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)
@@ -61,4 +61,6 @@ CLAUDE.md; video-script `SKILL.md`, `hook-types.md` and `.json`; broadcast-facto
 real-sfx `studio-sound.md`; all four profiles except asset-library; `lab/TASTE.md`, `lab/PRINCIPLES.md`, `lab/3d-skills-research.md`.
 For the scripts: picture-first, ear-rules, pacing, script-review, motion-principles. The scripts had two rounds of fresh review. They are ads, so the
 explainer files (research.json, plan.json, hooks.json, hook judge) were not made; Matthew chose the hooks.
+For video 2: remotion-pipeline, families, direct, review (order, checks, motion), studio-sound, motion-graphics pack. Built by hand in the template's
+Remotion versions, not as a spec: spec films time from a voice, and this one has none. No picture brainstorm: the pictures were in the approved script.
 Not read yet, for the build steps: three.md, look-pass, ai-voiceover in full, motion-graphics and realistic-3d packs.
