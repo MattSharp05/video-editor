@@ -1,0 +1,93 @@
+{
+ "target_s": 26.4,
+ "explainer": false,
+ "lines": [
+  {
+   "id": "1",
+   "text": "Right now, someone's getting ready to take your role.",
+   "caption": "Right now, someone's getting ready to take your role.",
+   "start": 0.0,
+   "end": 3.4,
+   "ideas": 1,
+   "role": "hook",
+   "card": "SOMEONE WANTS YOUR ROLE"
+  },
+  {
+   "id": "2",
+   "text": "Nobody's called them yet.",
+   "caption": "Nobody's called them yet.",
+   "start": 3.4,
+   "end": 5.4,
+   "ideas": 0,
+   "role": "rest",
+   "card": ""
+  },
+  {
+   "id": "3",
+   "text": "They're running a scene anyway.",
+   "caption": "They're running a scene anyway.",
+   "start": 5.4,
+   "end": 8.2,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": "NO CALL. STILL WORKING."
+  },
+  {
+   "id": "4",
+   "text": "Then you both get the same sides.",
+   "caption": "Then you both get the same sides.",
+   "start": 8.2,
+   "end": 11.6,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": "SAME SIDES"
+  },
+  {
+   "id": "5",
+   "text": "Same deadline. But they're already warmed up.",
+   "caption": "Same deadline. But they're already warmed up.",
+   "start": 11.6,
+   "end": 15.0,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": "THEY'RE WARMED UP"
+  },
+  {
+   "id": "6",
+   "text": "You can be that actor.",
+   "caption": "You can be that actor.",
+   "start": 15.0,
+   "end": 17.4,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": "THAT CAN BE YOU"
+  },
+  {
+   "id": "7",
+   "text": "We're building an app that reads the other part, so you can rehearse any day.",
+   "caption": "We're building an app that reads the other part, so you can rehearse any day.",
+   "start": 17.4,
+   "end": 23.4,
+   "ideas": 1,
+   "role": "payoff",
+   "card": "REHEARSE ANY DAY"
+  },
+  {
+   "id": "8",
+   "text": "Be ready before they call.",
+   "caption": "Be ready before they call.",
+   "start": 23.4,
+   "end": 26.4,
+   "ideas": 1,
+   "role": "signoff",
+   "card": "AUDITION PRACTICE"
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "7"
+  }
+ ]
+}

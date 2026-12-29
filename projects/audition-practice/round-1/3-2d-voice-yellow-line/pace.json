@@ -1,0 +1,103 @@
+{
+ "target_s": 35.0,
+ "explainer": false,
+ "lines": [
+  {
+   "id": "1",
+   "text": "You're the yellow line. Ready?",
+   "caption": "You're the yellow line. Ready?",
+   "start": 0.0,
+   "end": 2.4,
+   "ideas": 0,
+   "role": "hook",
+   "card": "READ THE YELLOW WORDS ALOUD"
+  },
+  {
+   "id": "2",
+   "text": "You said you'd be there.",
+   "caption": "You said you'd be there.",
+   "start": 2.4,
+   "end": 4.6,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": ""
+  },
+  {
+   "id": "4",
+   "text": "Why didn't you knock?",
+   "caption": "Why didn't you knock?",
+   "start": 6.8,
+   "end": 8.2,
+   "ideas": 0,
+   "role": "rest",
+   "card": ""
+  },
+  {
+   "id": "5",
+   "text": "You weren't finished.",
+   "caption": "You weren't finished.",
+   "start": 8.2,
+   "end": 10.4,
+   "ideas": 0,
+   "role": "rest",
+   "card": "THE READER CUT YOU OFF"
+  },
+  {
+   "id": "6",
+   "text": "Again. Take your pause.",
+   "caption": "Again. Take your pause.",
+   "start": 10.4,
+   "end": 12.6,
+   "ideas": 0,
+   "role": "rest",
+   "card": ""
+  },
+  {
+   "id": "7",
+   "text": "You said you'd be there.",
+   "caption": "You said you'd be there.",
+   "start": 12.6,
+   "end": 14.8,
+   "ideas": 1,
+   "role": "mechanism",
+   "card": ""
+  },
+  {
+   "id": "9",
+   "text": "Why didn't you knock?",
+   "caption": "Why didn't you knock?",
+   "start": 20.0,
+   "end": 21.8,
+   "ideas": 0,
+   "role": "rest",
+   "card": ""
+  },
+  {
+   "id": "11",
+   "text": "Actors need a reader that waits. We're building one.",
+   "caption": "Actors need a reader that waits. We're building one.",
+   "start": 26.8,
+   "end": 31.0,
+   "ideas": 1,
+   "role": "payoff",
+   "card": "WE'RE BUILDING ONE"
+  },
+  {
+   "id": "12",
+   "text": "Audition Practice. An app for actors, in the making.",
+   "caption": "Audition Practice. An app for actors, in the making.",
+   "start": 31.0,
+   "end": 35.0,
+   "ideas": 1,
+   "role": "signoff",
+   "card": "AUDITION PRACTICE"
+  }
+ ],
+ "loops": [
+  {
+   "kind": "big",
+   "opens": "1",
+   "closes": "11"
+  }
+ ]
+}

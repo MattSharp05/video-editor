@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) version 3 is waiting for Matthew's approval, with two decisions at its end.
-**After approval:** scripts for his approval, then one format at a time.
+**Stage now:** kit version 3 and the five round 1 ideas are approved, with the voice `design-f2` (Matthew, 2026-12-29: "Approve, use her voice"). The five scripts (`round-1/`) are waiting for his approval. Open: a second voice (`r3-m06` suggested) for Riley in video 3.
+**After approval:** the carousel first, then one video at a time.
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)
@@ -59,4 +59,6 @@ The test was a very simple scene (a slab, a glass ball, two lights), so real sce
 ## Guidance read for the kit
 CLAUDE.md; video-script `SKILL.md`, `hook-types.md` and `.json`; broadcast-factory 4a and 4b; animated-video `styles/README.md`;
 real-sfx `studio-sound.md`; all four profiles except asset-library; `lab/TASTE.md`, `lab/PRINCIPLES.md`, `lab/3d-skills-research.md`.
-Not read yet, for the script and build steps: picture-first, pacing, ear-rules, three.md, motion-graphics and realistic-3d packs.
+For the scripts: picture-first, ear-rules, pacing, script-review, motion-principles. The scripts had two rounds of fresh review. They are ads, so the
+explainer files (research.json, plan.json, hooks.json, hook judge) were not made; Matthew chose the hooks.
+Not read yet, for the build steps: three.md, look-pass, ai-voiceover in full, motion-graphics and realistic-3d packs.

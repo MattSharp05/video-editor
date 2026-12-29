@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Round 1 scripts</title>
+<meta name="claude:search" content="Five draft scripts for Audition Practice, an app for actors that is still being built: one carousel, two 2D videos and two 3D videos. Read each one scene by scene, with the words, the picture, the timing and the post caption, then listen to the two suggested voices. Laid out like script pages in blue, white and highlighter yellow. Also called a storyboard or shot list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;color-scheme:light;background:#fff;color:#10204f;font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header,section,nav{padding:36px max(18px,calc(50vw - 340px))}
+header{background:#1f45c4;color:#fff}section:nth-of-type(even){background:#e9edf9}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:4px 0 12px;text-wrap:balance}h3{font-size:19px;margin:24px 0 6px}
+p{margin:0 0 12px}small{font-size:15px}ol,ul{padding-left:22px;margin:0}li{margin-bottom:8px}
+nav{display:grid;gap:4px;background:#10204f;color:#fff;padding-block:18px}nav a{color:inherit;padding:9px 0;text-underline-offset:4px}
+.b{background:#fff;padding:16px;margin:10px 0;border:1px solid #aab6d8}
+.b small{display:block;margin-bottom:4px}
+.say,.txt{font:19px/1.35 "Courier Prime",monospace;margin:0 0 6px}.txt{font-weight:700}
+.you{background:#ffe14a;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.b p:last-child{margin:0}audio{display:block;width:100%;margin:4px 0 16px}
+</style></head><body>
+<header><h1>Five scripts, ready for your notes</h1>
+<p>These are words and pictures on paper. Nothing has been drawn, voiced or rendered. Once you approve them, I make the carousel first, then one video at a time.</p></header>
+<nav id="nav" aria-label="Scripts"></nav>
+<section><h2>Two things to decide</h2>
+<ol><li><b>Do you approve the five scripts?</b> Notes on any line are welcome.</li>
+<li><b>Can Riley have a second voice in video 3?</b> With one voice, the guide sounds like the reader who cuts you off. I suggest the friendly man for Riley. Your chosen voice still does the rest.</li></ol>
+<h3>Your chosen voice</h3><audio controls preload="metadata" src="data:audio/mpeg;base64,{{design-f2}}"></audio>
+<h3>Suggested for Riley</h3><audio controls preload="metadata" src="data:audio/mpeg;base64,{{r3-m06}}"></audio>
+<p><small>Both read an old test script about phones.</small></p></section>
+<main id="m"></main>
+<script>{
+const S=/*S*/[],esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+document.getElementById("nav").innerHTML=S.map((s,i)=>`<a href="#s${i+1}">${i+1}. ${esc(s.title)}</a>`).join("");
+document.getElementById("m").innerHTML=S.map((s,i)=>`<section id="s${i+1}"><small>${i+1}. ${esc(s.format)} · ${esc(s.length)}</small><h2>${esc(s.title)}</h2><p><b>Sells:</b> ${esc(s.sells)}</p><p>${esc(s.look)}</p>`+
+s.rows.map(r=>`<div class="b"><small>${s.kind=="carousel"?"Slide "+r[0]:r[0].replace("-"," to ")+" seconds"}${r[5]?" · "+(r[5]=="You"?"Your turn to speak":r[5]+" speaks"):""}</small>`+
+(r[1]?`<p class="say">"${esc(r[1])}"</p>`:"")+(r[2]?`<p class="txt"><span class="${r[5]=="You"?"you":""}">${esc(r[2])}</span></p>`:"")+`<p>${esc(r[3])}</p></div>`).join("")+
+`<h3>Post caption</h3><p>${esc(s.caption)}</p><h3>Other openings</h3><p>${s.alts.map(esc).join("<br>")}</p><h3>Good to know</h3><ul>${s.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></section>`).join("");
+}</script></body></html>
