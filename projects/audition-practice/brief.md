@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** kit version 3 and the five round 1 ideas are approved, with the voice `design-f2` (Matthew, 2026-12-29: "Approve, use her voice"). The five scripts (`round-1/`) are waiting for his approval. Open: a second voice (`r3-m06` suggested) for Riley in video 3.
-**After approval:** the carousel first, then one video at a time.
+**Stage now:** the five round 1 scripts are approved, with `design-f2` as the voice and `r3-m06` as Riley in video 3 (Matthew, 2026-12-29: "Approve, start carousel"). The carousel is drawn (`round-1/1-carousel-product/`) and waiting for his approval.
+**After approval:** video 2 (2D, music), starting with a few free licensed tracks for him to choose from.
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)
