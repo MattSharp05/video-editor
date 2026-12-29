@@ -25,8 +25,8 @@ have; ours is "being built", never "better", until tested. The brand kit in sign
 > app, click the link in my bio today, something like that, like a strong call to action at the end of each ad.
 
 Used on every piece: heading "WANT THIS APP?", button "Tap the link in my bio today", small "Coming soon". Voice videos say "Want this app? Tap the link
-in my bio today." The app isn't shown because it isn't built. The videos share `Cta.tsx`. **The bio link needs a page behind it before anything is posted;
-none exists yet.**
+in my bio today." The app isn't shown because it isn't built. The videos share `Cta.tsx`. The bio link's page is
+https://sharpstudios.app/audition-practice (made by the parent session; reported live 2026-12-29).
 
 ## His answers (2026-12-29, on kit version 2)
 > 1. no we need to use a model's voice. look at my video editor repo for that.
@@ -39,7 +39,9 @@ and every carousel is designed graphics.
 ## Rules
 - The app isn't built: say "we're building". No fake app screens, reviews, user counts or results.
 - Practice scenes are original. No rivals' names in public content. No famous film scripts.
-- Nothing is posted, uploaded or queued. The Instagram account doesn't exist yet and is Matthew's to create.
+- This session posts, uploads and queues nothing. The parent session does the scheduling, at Matthew's request. It reported on
+  2026-12-29: @audition.practice exists and is connected; on Broadcast at 12:00 New York time are the carousel (30 Dec),
+  video 2 (31 Dec) and video 3 (1 Jan). Videos 4 and 5 are not scheduled. Don't queue 1 to 3 again.
 - Paid generation: quote first, wait for his yes. Peekly and ScrapeCreators are not approved.
 - Commit and push only to `claude/audition-practice-content`. No pull request unless he asks.
 
