@@ -1,12 +1,12 @@
 # Audition Practice: marketing content
 
-**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) version 2 is waiting for Matthew's approval, with four decisions at its end.
+**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) version 3 is waiting for Matthew's approval, with two decisions at its end.
 **After approval:** scripts for his approval, then one format at a time.
 
 ## A round of content (Matthew, 2026-12-29)
-1. Carousel of photos
+1. Carousel of still graphics (ads explaining what the product is)
 2. 2D graphics, music and captions, no voiceover
-3. 2D graphics, voiceover, no music (captions suggested; he hasn't decided)
+3. 2D graphics, voiceover, no music and captions
 4. 3D in Blender, music and captions, no voiceover
 5. 3D in Blender, voiceover and captions, no music
 
@@ -19,6 +19,14 @@ This replaces the earlier "no voiceovers" plan. He asked for Blender by name: do
 
 Kit version 2 answers this: "Be the most prepared actor in the room". Sell the dream without promising roles; bad timing is a problem some apps
 have; ours is "being built", never "better", until tested. The brand kit in signal still has the old promise ("without a reader").
+
+## His answers (2026-12-29, on kit version 2)
+> 1. no we need to use a model's voice. look at my video editor repo for that.
+> 2. yes add captions.
+> 3. no the carousels are not supposed to be taken photos or stock images. they are supposed to be still graphics /ads explaining what the product is
+
+So: an AI voice from `lab/voice-picker/library/voices.json` for formats 3 and 5 (suggested `design-f2`, his choice open), captions on format 3,
+and every carousel is designed graphics.
 
 ## Rules
 - The app isn't built: say "we're building". No fake app screens, reviews, user counts or results.

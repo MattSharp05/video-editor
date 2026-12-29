@@ -1,6 +1,6 @@
 # Audition Practice: marketing kit
 
-29 December 2026, version 2: rebuilt around what actors really want, from Matthew's notes. **Waiting for Matthew's approval. Nothing has been scripted, drawn, voiced or rendered.**
+29 December 2026, version 3: product carousel, a model's voice and captions on every video, from Matthew's notes. **Waiting for Matthew's approval. Nothing has been scripted, drawn, voiced or rendered.**
 Research behind it: `../research/rivals.md`, `organic.md`, `actors.md`.
 
 ## What we learned
@@ -76,14 +76,14 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 
 | | How the brand works there |
 |---|---|
-| Carousel | 1080 x 1350, 6 to 7 slides. Real photos of real objects on the blue backdrop, short Archivo headings, one yellow mark a slide. Slide 1 works alone. |
+| Carousel | 1080 x 1350, 6 to 7 slides. **Designed still graphics, like ads, that explain the product.** No photos and no stock images. Big Archivo headings, script pages and simple drawings on brand blue, one yellow mark a slide. Slide 1 works alone. |
 | 2D | Script pages in Courier Prime, headings in Archivo, dark blue background with moving paper and light, never plain black. The highlighter stroke is the main movement. |
 | 3D (Blender) | Real-looking paper, fabric, lamps and phones in small rooms at night. Blue backdrop cloth, warm lamps. Yellow is saved for the script line. No people or faces: objects tell the story. |
 | Captions | On all four videos. White, with the viewer's line in yellow, clear of Instagram's buttons. |
 
 - **Colors:** ink `#10204F`, blue `#1F45C4`, white, yellow `#FFE14A`, light blue `#6F93FF`, problem red `#FF8A7A`.
 - **Music (2 and 4):** calm, curious and a little tense, never playful, as you've picked before. One track for the whole account, so posts feel related. I'd bring you a few free, licensed tracks to choose by ear.
-- **Voice (3 and 5):** close, quiet and dry, like a good reader. **I suggest a real voice, yours or an actor's,** because this audience is wary of AI voices. The free AI voice is the backup, clearly labeled.
+- **Voice (3 and 5):** a model's voice from the library in this repo, the same one on both so the account has its own sound. **I suggest `design-f2`, the calm, low woman:** you picked it in round 2 and no video uses it yet. Other fits: `design-m2` (low, understated man, already on three videos), `r3-m06` (friendly founder), `r3-f05` (low and mysterious). It's free. We say in the post caption that the voice is AI.
 - **No music (3 and 5):** soft room sound, paper and a lamp click, so it doesn't feel empty.
 
 **Blender works here and it's free.** A simple full-size test frame took 20 seconds, or 45 at high quality. Expect 2 to 5 hours of rendering for each 3D video, more if the scene is detailed. Quick drafts take about an hour. The computer has to stay on for that, so I'd render in short pieces.
@@ -91,11 +91,22 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 ## 5. Round 1: one idea for each format
 | Format | Idea | Outline | Why this one |
 |---|---|---|---|
-| 1. Carousel | **#24 Want the edge? Check these five things first** | One photo and one check a slide: sideways phone, eyes beside the lens, quiet room, reader away from the mic, three takes. Last slide: "What did we miss?" | **Sells the edge.** Strong: useful lists get saved, and every check has a source |
+| 1. Carousel | **#40 Be ready before they call** | Seven still graphics that explain the product, listed below. | **Sells being ready, and says what the app is.** Medium: your direction, no numbers yet |
 | 2. 2D, music | **#8 Get off book first. Start with this line** | One line on a script page shrinks to first letters, then to nothing. You say it looking up. Ends: "Now you're acting. They're still reading." | **Sells being ready.** Strong, and works with the sound off |
 | 3. 2D, voice | **#1 and #18 You're the yellow line. Ready?** | You play a short argument. The first reader cuts you off mid-line. Then the scene runs again, and this time there's room for your pause. Ends: "Actors need a reader that waits. We're building it." | **Sells something better.** Strong format, plus the top complaint about rivals. It's a timed video, not the app, and the post says so |
 | 4. 3D, music | **#35 Your big role could start in this room** | A phone on six books in a small bedroom. The walls fall away, lights come up, and it's a real film set. | **Sells the future.** Medium: a bedroom and film-set contrast did very well, but the hopeful turn is our test |
 | 5. 3D, voice | **#33 Right now, someone is rehearsing for your role** | Two windows at night. One goes dark. In the other a lamp stays on and one script line glows yellow. "Be ready before they call." | **Sells the edge over other actors.** Untested, but it's the clearest version of your message |
+
+**The carousel, slide by slide**
+1. Be ready before they call.
+2. The part goes to someone. Practice like it's yours.
+3. The problem: nobody's free to read, and some reader apps cut you off.
+4. It reads the other part, then waits for your line.
+5. No audition? Pick a practice scene.
+6. Hide your lines until you know them.
+7. We're building Audition Practice. Follow along.
+
+Slides 4 to 6 are marked "What we're building". They use script pages and drawings, never a made-up app screen. The features are the ones already planned on the landing page.
 
 **Backup for 5:** #6, "No audition this week? Practice one anyway."
 **Order after approval:** scripts for you to approve, then the carousel, 2D music, 2D voice, 3D music and 3D voice, one at a time.
@@ -103,9 +114,9 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 ## 6. For Matthew to check
 **Decide**
 1. Do you approve this version and the five round 1 ideas?
-2. **Voice for 3 and 5:** yours, an actor's, or a labeled AI voice? I'd use yours. A paid actor would need a quote first.
-3. **Captions on format 3?** You didn't mention them. I'd add them.
-4. **Carousel photos:** your own phone photos, or free stock photos? I'd use yours: a phone on books, a lamp, a bedsheet.
+2. **Which model's voice for 3 and 5?** I suggest `design-f2`. The phone page has clips to compare.
+
+Decided on 29 December: a model's voice, captions on format 3, and carousels as still graphics that explain the product.
 
 **Know**
 - **Name:** one rival already calls itself a "Self-Tape & Audition Practice App", so people searching for us may find it.

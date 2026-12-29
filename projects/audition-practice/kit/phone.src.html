@@ -30,6 +30,7 @@ button[aria-pressed=true]{background:#10204f;color:#fff}button:focus-visible,a:f
 .idea{padding:20px 0;border-bottom:1px solid #aab6d8}.idea p{margin:6px 0 0}.idea .why{font-size:16px}
 .idea small b{font-weight:800}
 .sw{display:flex;height:64px;margin:18px 0}.sw i{flex:1}
+.voices{display:grid;gap:14px;margin:18px 0 8px;max-width:560px}.voices audio{display:block;width:100%;margin-top:4px}
 </style></head><body>
 <header>
 <h1>Be the most prepared actor in the room</h1>
@@ -41,17 +42,17 @@ button[aria-pressed=true]{background:#10204f;color:#fff}button:focus-visible,a:f
 </div></header>
 <nav aria-label="Sections"><a href="#decide">Decide</a><a href="#round">Round 1</a><a href="#learned">What we learned</a><a href="#message">Message</a><a href="#ideas">Ideas</a><a href="#hooks">Hooks</a><a href="#look">Look and sound</a><a href="#check">To check</a></nav>
 
-<section id="decide"><h2>Four things for you to decide</h2>
+<section id="decide"><h2>Two things for you to decide</h2>
 <ol>
 <li><b>Approve this version and the five posts below?</b></li>
-<li><b>Whose voice for formats 3 and 5?</b> I'd use yours. Actors are wary of AI voices. A labeled AI voice is the free backup, and a paid actor would need a quote.</li>
-<li><b>Captions on format 3?</b> You didn't mention them. I'd add them.</li>
-<li><b>Whose photos for the carousel?</b> I'd use your own phone photos: a phone on books, a lamp, a bedsheet. Free stock is the backup.</li>
-</ol><p style="margin-top:18px">Reply in the chat. After that I write the scripts for you to approve, then make one post at a time.</p></section>
+<li><b>Which model's voice for formats 3 and 5?</b> I suggest the first one: you picked it in an earlier round, and no video uses it yet.</li>
+</ol><div class="voices">{{VOICES}}</div>
+<p style="font-size:15px">All four read the same old test script about phones, not lines for these videos.</p>
+<p style="margin-top:18px">Reply in the chat. After that I write the scripts for you to approve, then make one post at a time.</p></section>
 
 <section id="round" class="ink"><h2>Round 1: one idea for each format</h2>
 <div class="round">
-<article><small>1. Carousel · Strong</small><h3>Want the edge? Check these five things first</h3><p>One photo and one check a slide: sideways phone, eyes beside the lens, quiet room, reader away from the mic, three takes. <b>Sells the edge.</b></p></article>
+<article><small>1. Carousel of still graphics · Medium</small><h3>Be ready before they call</h3><p>An ad that explains the product: the problem, a reader that waits for your line, practice scenes, hiding your lines, and "We're building it. Follow along." <b>Sells being ready.</b></p></article>
 <article><small>2. 2D, music and captions · Strong</small><h3>Get off book first. Start with this line</h3><p>One line shrinks to first letters, then to nothing. "Now you're acting. They're still reading." <b>Sells being ready.</b></p></article>
 <article><small>3. 2D, voice, no music · Strong</small><h3>You're the <mark>yellow line</mark>. Ready?</h3><p>You play a short argument. The first reader cuts you off. The second time, there's room for your pause. "Actors need a reader that waits. We're building it." <b>Sells something better.</b></p></article>
 <article><small>4. 3D in Blender, music and captions · Medium</small><h3>Your big role could start in this room</h3><p>A phone on six books in a small bedroom. The walls fall away, lights come up, and it's a real film set. <b>Sells the future.</b></p></article>
@@ -103,11 +104,12 @@ button[aria-pressed=true]{background:#10204f;color:#fff}button:focus-visible,a:f
 <section id="look"><h2>Yellow always means your line</h2>
 <div class="sw" role="img" aria-label="Brand colors: dark blue, blue, light blue, yellow, soft red"><i style="background:#10204f"></i><i style="background:#1f45c4"></i><i style="background:#6f93ff"></i><i style="background:#ffe14a"></i><i style="background:#ff8a7a"></i></div>
 <ul>
-<li><b>Carousel:</b> real photos of real objects on the blue backdrop, a short heading, one yellow mark a slide.</li>
+<li><b>Carousel:</b> designed still graphics, like ads, that explain the product. No photos or stock images.</li>
 <li><b>2D:</b> script pages on dark blue. The highlighter stroke is the main movement.</li>
+<li><b>Captions:</b> on all four videos.</li>
 <li><b>3D:</b> small rooms at night, real-looking paper, cloth and lamps. No people or faces.</li>
 <li><b>Music:</b> calm, curious, a little tense, never playful. You'd choose from a few free, licensed tracks.</li>
-<li><b>Voice:</b> close, quiet and dry. With no music, soft room sounds keep it from feeling empty.</li>
+<li><b>Voice:</b> one model's voice from your library on both voice videos, with "AI voice" in the post caption. With no music, soft room sounds keep it from feeling empty.</li>
 </ul>
 <h3 style="margin-top:26px">Blender works here, and it's free</h3>
 <p>A simple full-size test frame took 20 seconds, or 45 at high quality. Expect 2 to 5 hours of rendering for each 3D video, more if the scene is detailed. Quick drafts take about an hour.</p></section>
