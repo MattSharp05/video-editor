@@ -143,8 +143,8 @@ def phone(q, t, on, off, call=None):
     f = round(t * 30); q["ph"].rotation_euler = (R(-16), R(1.5) * bz * (1 if f % 2 else -1), R(6)); q["ph"].location.x = .33 + .003 * bz * (1 if f // 2 % 2 else -1)
 def pose(t):
     camera(t); d, across, n = dawn(t); wet = 1 - ss(t, DAYS, 1.0)
-    BG.inputs[0].default_value = (*[mix(a, b, d) for a, b in zip((.04, .08, .24), (.50, .68, 1))], 1); BG.inputs[1].default_value = mix(.10, .75, d); moon.data.energy = 420 * (1 - d); street.data.energy = 60 * (1 - d)
-    sunL.energy = 5 * d; sunL.color = (1, mix(.62, .86, d), mix(.32, .66, d)); sun.rotation_euler = (R(52), 0, R(mix(-60, 60, across)))
+    BG.inputs[0].default_value = (*[mix(a, b, d) for a, b in zip((.04, .08, .24), (.50, .68, 1))], 1); BG.inputs[1].default_value = mix(.10, .55, d); moon.data.energy = 420 * (1 - d); street.data.energy = 60 * (1 - d)
+    sunL.energy = 3.4 * d; sunL.color = (1, mix(.62, .86, d), mix(.32, .66, d)); sun.rotation_euler = (R(52), 0, R(mix(-60, 60, across)))
     # them: lit from the start, brighter when they are warmed up, resting at the end
     lamp(TH, (1 + 1.1 * ss(t, E["warm"], .7) * (1 - ss(t, E["that"], 1))) * mix(1, .16, ss(t, E["ready"] - .6, .9))); turn(TH, t, .5, E["that"], 1.25)
     for i, o in enumerate(TH["pile"]): s = ss(t, RUN + .25 + (i - 3) * (SIDES - RUN - .5) / 5, .22) if i >= 3 else 1; o.scale = (max(.001, s),) * 3 if s < .02 else (1, 1, 1); o.location.z = DT + .0145 + i * .0275 + .16 * (1 - s)
