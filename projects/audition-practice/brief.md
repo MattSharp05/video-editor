@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
-**Stage now:** the carousel and videos 2 and 3 are approved (video 2 with track C, "Unwritten Return", which goes on video 4 too; video 3 with the tag "Just a video. It can't hear you."). All three were then updated with the call to action below, and Matthew hasn't seen that version yet. Video 4 (3D in Blender, `round-1/4-3d-music-this-room/`) is at the stills stage: he approves stills before the long render.
-**After approval:** render video 4, then video 5 (3D in Blender, voice).
+**Stage now:** the carousel and videos 2 and 3 are approved (video 2 with track C, "Unwritten Return", which goes on video 4 too; video 3 with the tag "Just a video. It can't hear you."). All three were then updated with the call to action below, and Matthew hasn't seen that version yet. Matthew approved video 4's stills and rough draft (2026-12-29: "Approve, start render"); the full render is running with `round-1/4-3d-music-this-room/film/frames.sh`, then captions and music go on.
+**Next:** video 5 (3D in Blender, voice).
 
 ## A round of content (Matthew, 2026-12-29)
 1. Carousel of still graphics (ads explaining what the product is)
