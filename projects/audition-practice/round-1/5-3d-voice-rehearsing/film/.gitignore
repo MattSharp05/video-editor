@@ -1,0 +1,8 @@
+node_modules/
+out/
+sound/work/
+
+# rendered pictures
+public/f/
+public/s/
+__pycache__/

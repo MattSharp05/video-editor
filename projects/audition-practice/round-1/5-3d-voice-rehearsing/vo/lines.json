@@ -1,0 +1,47 @@
+[
+ {
+  "id": "role",
+  "text": "Right now, someone's getting ready to take your role.",
+  "role": "hook"
+ },
+ {
+  "id": "nocall",
+  "text": "Nobody's called them yet.",
+  "role": "mechanism"
+ },
+ {
+  "id": "running",
+  "text": "They're running a scene anyway.",
+  "role": "mechanism"
+ },
+ {
+  "id": "sides",
+  "text": "Then you both get the same sides.",
+  "role": "mechanism"
+ },
+ {
+  "id": "deadline",
+  "text": "Same deadline. But they're already warmed up.",
+  "role": "mechanism"
+ },
+ {
+  "id": "that",
+  "text": "You can be that actor.",
+  "role": "payoff"
+ },
+ {
+  "id": "building",
+  "text": "We're building an app that reads the other part, so you can rehearse any day.",
+  "role": "payoff"
+ },
+ {
+  "id": "ready",
+  "text": "Be ready before they call.",
+  "role": "payoff"
+ },
+ {
+  "id": "cta",
+  "text": "Want this app? Tap the link in my bio today.",
+  "role": "payoff"
+ }
+]
