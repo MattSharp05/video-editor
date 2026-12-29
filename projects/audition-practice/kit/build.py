@@ -2,7 +2,8 @@
 import json, pathlib
 here = pathlib.Path(__file__).parent
 ideas = json.loads((here / "ideas.json").read_text())
-order = ["Practice any day", "Your turn", "Learn your lines", "Self-tape life", "Straight talk"]
+order = ["Get the edge", "The role you want", "A better reader", "Your turn", "Self-tape life"]
+assert all(i["theme"] in order for i in ideas)
 out = []
 for theme in order:
     out += [f"### {theme}", "", "| # | Hook | Point | Best format | Evidence | Rating |", "|---|---|---|---|---|---|"]

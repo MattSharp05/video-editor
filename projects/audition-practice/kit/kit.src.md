@@ -1,32 +1,47 @@
 # Audition Practice: marketing kit
 
-29 December 2026. **Waiting for Matthew's approval. Nothing has been scripted, drawn, voiced or rendered.**
+29 December 2026, version 2: rebuilt around what actors really want, from Matthew's notes. **Waiting for Matthew's approval. Nothing has been scripted, drawn, voiced or rendered.**
 Research behind it: `../research/rivals.md`, `organic.md`, `actors.md`.
 
 ## What we learned
 1. **"No reader needed" is used up.** All 12 rival apps we checked say it. Four use almost the same slogan.
-2. **"Practice when you have no audition" is mostly free.** Only 2 of 12 lead with it, and it fits our name. We don't know yet if actors want it.
+2. **Selling the career isn't new.** 5 of 12 rivals hint that you'll book work, mostly through user quotes. Ours has to be sharper: preparation is the part an actor controls.
 3. **Giving the viewer a part works best.** Four "you're the blue line" videos have 4.7M to 5.9M views. Our brand already highlights your line in yellow, so ours is **"you're the yellow line"**.
 4. **The biggest pain is asking for favors.** 41 of 231 rival reviews praise finally having a reader available.
-5. **The biggest complaint is bad timing.** 33 of those reviews say the app misses the cue or talks over them. We can joke about it, never claim we've fixed it.
+5. **The biggest complaint is bad timing.** 33 of those reviews say the app misses the cue or talks over them. This is our opening to offer something better.
 
 **How sure is this?** It's a guide, not proof. YouTube blocked us before we could compare videos with each creator's usual views. Nobody watched the videos; we read titles and numbers. The winners we found mostly show real people, so doing them as graphics is our test.
 
 ## 1. Message
+**We sell the result, not the app: be the most prepared actor in the room.**
+
+| Step | What the actor gets | How we say it |
+|---|---|---|
+| 1. Practice | Run a scene any day, alone | "No audition this week? Practice one anyway." |
+| 2. Ready | Lines learned, choices made | "Be ready before they call." |
+| 3. The edge | Better prepared than the next actor | "Right now, someone is rehearsing for your role." |
+| 4. The role | A real shot at the part | "Your big role could start in this room." |
+| 5. The future | The career, and the fame | "One day, that's your name on the door." |
+
+Every post sells step 2 or higher. The app is only how you get there.
+
 - **Who:** actors aged 18 and over who self-tape and learn lines at home, including people just starting. US first.
-- **Main problem:** practicing a scene takes two people, and most of the time you're alone. Asking friends feels like begging.
-- **Promise (suggested):** **Practice auditions any day, even when there's nobody to read with.**
-  The brand kit now says "Practice your audition without a reader". That's true, but it's what every rival says.
-- **Themes:** Practice any day · Your turn (you play a part) · Learn your lines · Self-tape life (humor) · Straight talk (tips, rules, how we're building it)
+- **Why they need something better:** some reader apps get the timing wrong. In 33 of 231 rival reviews, the app misses the cue or talks over the actor. A bad cue can ruin your best take.
+- **Our answer:** "Actors need a reader that waits. We're building it."
+- **Themes:** Get the edge · The role you want · A better reader · Your turn (you play a part) · Self-tape life (humor)
 
 | Use | Avoid |
 |---|---|
 | self-tape, sides, reader, run lines, off book, scene, cue | audition video, reading partner, recite, nail it, become a star |
 | learn your lines (US and UK) | memorize (US reviewers only) |
-| "for when nobody can read with you" | "replaces your reader", "AI actor", "No reader? No problem" |
-| "we're building", "coming soon" | "download now", "book more work", "#1" |
+| "be ready", "get the edge", "your shot", "for when nobody can read with you" | "replaces your reader", "AI actor", "No reader? No problem" |
+| "we're building", "coming soon" | "download now", "get the role", "guaranteed", "#1" |
 
-**We can't claim yet:** that it works, that it hears every cue, that it helps you get parts, that casting directors like it, how many people use it, or what anyone thinks of it. We also can't say we're the first with practice scenes: at least 5 of the 12 have them. No app screens until there's an app.
+**Where the line is**
+- **Sell the dream, don't promise it.** "Your big role could start here" is fine. "This gets you roles" isn't: nobody can promise that, and we have no users yet.
+- **Bad timing: yes, as a problem some apps have.** Never name a rival, and never say all apps do it.
+- **"Better": say we're building it.** We can't say ours is better, or show it working, until it's built and tested. This also means our timing has to be really good at launch.
+- **Also not yet:** user numbers, reviews, casting directors liking it, being first with practice scenes, or any app screens.
 
 **Take care with AI.** Actors connect it with lost work and copied voices. Some casting advice says not to use a machine as your reader on a tape. So we sell practice, not taping, and we say a real person is best when you have one. Before launch we need clear answers on whose voices we use, whether they agreed and were paid, and what happens to uploaded scripts.
 
@@ -40,6 +55,9 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 
 | Type | Hooks |
 |---|---|
+| The edge | Be ready before they call. · They got the same script you did. · Luck helps. Rehearse anyway. |
+| The future | Remember this room when you're famous. · Practice like the part is yours. · Your first big scene is tonight, in your kitchen. |
+| Bad timing | Let me finish. · That was a pause, not the end. · The best take of the night, until the app spoke. |
 | Give them a part | Read the yellow words out loud. · I'll start. You finish. · Your cue is "Don't go." |
 | Name the moment | It's due at nine. It's eight. · Your roommate just said "not again." · It's 2 a.m. and you're arguing with a lamp. |
 | Contradict | You know your lines. You don't know your cue. · The quiet weeks are when you get better. · Your worst reader loves you. |
@@ -49,8 +67,8 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 **Avoid:** "nobody talks about", "secret", "hack", "stop making these mistakes", and numbers we can't trace.
 
 **Call to action, one per post**
-- **Until the landing page is online:** "We're building Audition Practice. Follow to see it take shape."
-- **Once it's online:** "We're building Audition Practice. Link in bio."
+- **Until the landing page is online:** "Be ready before they call. We're building Audition Practice. Follow along."
+- **Once it's online:** "Be ready before they call. We're building Audition Practice. Link in bio."
 - Scenes: "Save this for a quiet week." Jokes: "Send this to your reader." Tips: "What did we miss?"
 
 ## 4. Look and sound
@@ -73,22 +91,21 @@ Spare openings to mix with the ideas above. Facts get checked again before any s
 ## 5. Round 1: one idea for each format
 | Format | Idea | Outline | Why this one |
 |---|---|---|---|
-| 1. Carousel | **#24 Five things to check before you press record** | One photo and one check a slide: sideways phone, eyes beside the lens, quiet room, reader away from the mic, three takes. The last slide is blank: "What did we miss?" | Strong. Useful, easy to save, and every check has a source |
-| 2. 2D, music | **#8 Can you still say it when the words disappear?** | One short line on a script page. It shrinks to first letters, then to nothing, and you say it anyway. Ends: "You just learned a line." | Strong. Works with the sound off |
-| 3. 2D, voice | **#1 You're the yellow line. Ready?** | A short original argument between two people. The voice reads one part; your lines light up yellow with a gap to answer. | Strong. The best pattern we found, and it shows what the app is for |
-| 4. 3D, music | **#14 Tonight, I'm filming in a very exclusive studio** | A glowing film set with a perfect blue backdrop. The camera pulls back: the backdrop is a bedsheet, the phone is on six books, the studio is a bedroom. | Strong. Light and depth are what Blender does best |
-| 5. 3D, voice | **#6 No audition this week? Practice one anyway** | A dark, empty rehearsal room and a silent phone. A lamp clicks on, a script lands on a chair, and one line glows yellow. | Medium. Tests the message that sets us apart |
+| 1. Carousel | **#24 Want the edge? Check these five things first** | One photo and one check a slide: sideways phone, eyes beside the lens, quiet room, reader away from the mic, three takes. Last slide: "What did we miss?" | **Sells the edge.** Strong: useful lists get saved, and every check has a source |
+| 2. 2D, music | **#8 Get off book first. Start with this line** | One line on a script page shrinks to first letters, then to nothing. You say it looking up. Ends: "Now you're acting. They're still reading." | **Sells being ready.** Strong, and works with the sound off |
+| 3. 2D, voice | **#1 and #18 You're the yellow line. Ready?** | You play a short argument. The first reader cuts you off mid-line. Then the scene runs again, and this time there's room for your pause. Ends: "Actors need a reader that waits. We're building it." | **Sells something better.** Strong format, plus the top complaint about rivals. It's a timed video, not the app, and the post says so |
+| 4. 3D, music | **#35 Your big role could start in this room** | A phone on six books in a small bedroom. The walls fall away, lights come up, and it's a real film set. | **Sells the future.** Medium: a bedroom and film-set contrast did very well, but the hopeful turn is our test |
+| 5. 3D, voice | **#33 Right now, someone is rehearsing for your role** | Two windows at night. One goes dark. In the other a lamp stays on and one script line glows yellow. "Be ready before they call." | **Sells the edge over other actors.** Untested, but it's the clearest version of your message |
 
-**Backup for 5:** #15, "Can you read with me? It'll take five minutes."
+**Backup for 5:** #6, "No audition this week? Practice one anyway."
 **Order after approval:** scripts for you to approve, then the carousel, 2D music, 2D voice, 3D music and 3D voice, one at a time.
 
 ## 6. For Matthew to check
 **Decide**
-1. Do you approve the kit and the five round 1 ideas?
-2. **Main message:** switch from "without a reader" to "practice any day"? I'd switch.
-3. **Voice for 3 and 5:** yours, an actor's, or a labeled AI voice? I'd use yours. A paid actor would need a quote first.
-4. **Captions on format 3?** You didn't mention them. I'd add them.
-5. **Carousel photos:** your own phone photos, or free stock photos? I'd use yours: a phone on books, a lamp, a bedsheet.
+1. Do you approve this version and the five round 1 ideas?
+2. **Voice for 3 and 5:** yours, an actor's, or a labeled AI voice? I'd use yours. A paid actor would need a quote first.
+3. **Captions on format 3?** You didn't mention them. I'd add them.
+4. **Carousel photos:** your own phone photos, or free stock photos? I'd use yours: a phone on books, a lamp, a bedsheet.
 
 **Know**
 - **Name:** one rival already calls itself a "Self-Tape & Audition Practice App", so people searching for us may find it.

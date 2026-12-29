@@ -1,6 +1,6 @@
 # Audition Practice: marketing content
 
-**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) is waiting for Matthew's approval, with five decisions at its end.
+**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) version 2 is waiting for Matthew's approval, with four decisions at its end.
 **After approval:** scripts for his approval, then one format at a time.
 
 ## A round of content (Matthew, 2026-12-29)
@@ -11,6 +11,14 @@
 5. 3D in Blender, voiceover and captions, no music
 
 This replaces the earlier "no voiceovers" plan. He asked for Blender by name: don't swap in three.js without asking.
+
+## What we sell (Matthew, 2026-12-29, on kit version 1)
+> This looks good so far but let's emphasize the main thing we are selling. We are selling more than just the app. We are selling being more
+> prepared for auditions. We are selling getting an edge over other actors. We are selling getting roles being famous. Working towards a future.
+> We are selling that other apps have issues like the timing is off. They need something better
+
+Kit version 2 answers this: "Be the most prepared actor in the room". Sell the dream without promising roles; bad timing is a problem some apps
+have; ours is "being built", never "better", until tested. The brand kit in signal still has the old promise ("without a reader").
 
 ## Rules
 - The app isn't built: say "we're building". No fake app screens, reviews, user counts or results.
