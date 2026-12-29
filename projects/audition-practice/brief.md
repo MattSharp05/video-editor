@@ -1,6 +1,6 @@
 # Audition Practice: marketing content
 
-**Stage now:** phase 1, the marketing kit (`kit/`). Nothing is scripted, drawn, voiced or rendered until Matthew approves it.
+**Stage now:** the kit (`kit/kit.md`, phone page `kit/phone.html`) is waiting for Matthew's approval, with five decisions at its end.
 **After approval:** scripts for his approval, then one format at a time.
 
 ## A round of content (Matthew, 2026-12-29)

@@ -1,0 +1,3680 @@
+{
+ "collected": "2026-12-29",
+ "note": "null = could not be seen. multiple is against the median of the ~25 results of one YouTube search, NOT the channel. why_guess is a guess from title, topic and views; no video was watched.",
+ "search_medians": {
+  "act": 1000,
+  "pov": 11000,
+  "cd": 1100,
+  "cold": 869,
+  "mem": 23000,
+  "noreader": 177,
+  "run": 109,
+  "bad": 160,
+  "tape": 10000
+ },
+ "tiktok_page_read": {
+  "url": "https://www.tiktok.com/@monicadanae123/video/7496208219337952558",
+  "creator": "monicadanae123",
+  "followers": 19400,
+  "date": "2025-04-22",
+  "length_s": 13,
+  "views": 1100000,
+  "likes": 120600,
+  "saves": 2952,
+  "comments": 149,
+  "shares": 115,
+  "account_likes": 824000,
+  "account_videos": 277,
+  "on_screen": "The \"glamour\" of filming auditions while on tour"
+ },
+ "table": [
+  {
+   "id": "i1Ll3jPm46g",
+   "url": "https://www.youtube.com/shorts/i1Ll3jPm46g",
+   "topic": "pov",
+   "title": "#pov the high school has auditions for their upcoming musical…",
+   "views": 97000000,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 11000,
+   "multiple_of_search_median": 8818.18,
+   "format": "school musical auditions drama",
+   "why_guess": "story for teens, not actor advice",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "sfFu-3Dxvw8",
+   "url": "https://www.youtube.com/shorts/sfFu-3Dxvw8",
+   "topic": "pov",
+   "title": "#pov In a school audition, the popular girls try to humiliate the quiet girl by going first #shorts",
+   "views": 65000000,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 11000,
+   "multiple_of_search_median": 5909.09,
+   "format": "underdog at a school audition",
+   "why_guess": "humiliation, then payoff expected",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "xkVfs6ypAwg",
+   "url": "https://www.youtube.com/shorts/xkVfs6ypAwg",
+   "topic": "act",
+   "title": "ACT WITH ME! You're the BLUE LINE! #acting #strangerthings #strangerthings4",
+   "views": 5900000,
+   "age_seen_2026_12_29": "4 years ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 5900.0,
+   "format": "viewer plays the blue line",
+   "why_guess": "gives the viewer a job at once",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "n2GODBKN2RM",
+   "url": "https://www.youtube.com/shorts/n2GODBKN2RM",
+   "topic": "act",
+   "title": "Practice acting with me! You're the blue line!",
+   "views": 5500000,
+   "age_seen_2026_12_29": "4 years ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 5500.0,
+   "format": "viewer plays the blue line",
+   "why_guess": "same device, different title",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "ZRC-hfsCHbY",
+   "url": "https://www.youtube.com/shorts/ZRC-hfsCHbY",
+   "topic": "act",
+   "title": "Practice your acting with me by reading the blue lines 😘 #acting",
+   "views": 4800000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 4800.0,
+   "format": "viewer plays the blue line",
+   "why_guess": "the instruction is the title",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "9EpT2ssNlQk",
+   "url": "https://www.youtube.com/shorts/9EpT2ssNlQk",
+   "topic": "act",
+   "title": "ACT WITH ME! You’re the BLUE LINE!#acting #actingchallenge",
+   "views": 4700000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 4700.0,
+   "format": "viewer plays the blue line",
+   "why_guess": "repeats the device",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "Qoy3hw3CiSA",
+   "url": "https://www.youtube.com/shorts/Qoy3hw3CiSA",
+   "topic": "act",
+   "title": "Practice acting with me! For Beginners! #actor #actingchallenge #acting #drama #act",
+   "views": 1200000,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 1200.0,
+   "format": "practice scene for beginners",
+   "why_guess": "names who it is for",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "Sbl5IXvabqY",
+   "url": "https://www.youtube.com/shorts/Sbl5IXvabqY",
+   "topic": "act",
+   "title": "Break Up Acting Challenge! Act with me! #actor #acting #actingchallenge #breakup #drama",
+   "views": 489000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 489.0,
+   "format": "break-up scene",
+   "why_guess": "one clear emotion",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "2P7fw4M1Vv8",
+   "url": "https://www.youtube.com/shorts/2P7fw4M1Vv8",
+   "topic": "noreader",
+   "title": "No Reader for Your Audition? This App Solves It",
+   "views": 82000,
+   "age_seen_2026_12_29": "8 months ago",
+   "search_median": 177,
+   "multiple_of_search_median": 463.28,
+   "format": "problem, then app",
+   "why_guess": "problem in five words; could be paid reach",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "XfAX6fTOtnA",
+   "url": "https://www.youtube.com/shorts/XfAX6fTOtnA",
+   "topic": "cd",
+   "title": "Patrick Stewart’s Audition Advice: They Want You to Be Great",
+   "views": 243000,
+   "age_seen_2026_12_29": "1 month ago",
+   "search_median": 1100,
+   "multiple_of_search_median": 220.91,
+   "format": "famous actor reassures",
+   "why_guess": "turns fear into \"they want you\"",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "h5GgTvCkh4A",
+   "url": "https://www.youtube.com/shorts/h5GgTvCkh4A",
+   "topic": "act",
+   "title": "Practice acting with me! Argument!! #actor #actingchallenge #acting #act #argument",
+   "views": 113000,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 113.0,
+   "format": "argument scene",
+   "why_guess": "conflict in one word",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "WWdGU6Sf9-I",
+   "url": "https://www.youtube.com/shorts/WWdGU6Sf9-I",
+   "topic": "mem",
+   "title": "How Mckenna Grace Memorized Her Lines as a Kid 🥺",
+   "views": 1700000,
+   "age_seen_2026_12_29": "1 month ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 73.91,
+   "format": "celebrity anecdote",
+   "why_guess": "childhood story, one surprising method",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "xfpWEv9KSrY",
+   "url": "https://www.youtube.com/shorts/xfpWEv9KSrY",
+   "topic": "noreader",
+   "title": "Self Taping WITHOUT A Reader | ACTORS ADVICE - Part 1",
+   "views": 10000,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 177,
+   "multiple_of_search_median": 56.5,
+   "format": "advice, part 1 of a series",
+   "why_guess": "names the exact problem",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "e8fkSJrcC2w",
+   "url": "https://www.youtube.com/shorts/e8fkSJrcC2w",
+   "topic": "tape",
+   "title": "self tapes auditions i’ve done recently 🎥 #selftapeaudition #acting #actresslife #filmactor",
+   "views": 457000,
+   "age_seen_2026_12_29": "3 weeks ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 45.7,
+   "format": "montage of recent tapes",
+   "why_guess": "rare look at real tapes",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "q07tIX4ZuAk",
+   "url": "https://www.youtube.com/shorts/q07tIX4ZuAk",
+   "topic": "cold",
+   "title": "How To ACTUALLY Do A Cold Read",
+   "views": 26000,
+   "age_seen_2026_12_29": "7 months ago",
+   "search_median": 869,
+   "multiple_of_search_median": 29.92,
+   "format": "corrective how-to",
+   "why_guess": "\"actually\" implies others are wrong",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "wxyi_T_5MUo",
+   "url": "https://www.youtube.com/shorts/wxyi_T_5MUo",
+   "topic": "tape",
+   "title": "What other self tape tips did I miss?? #audition #musicaltheatre #actor",
+   "views": 289000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 28.9,
+   "format": "tips plus a question",
+   "why_guess": "asks viewers to add their own",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "8MCP2Da9GuE",
+   "url": "https://www.youtube.com/shorts/8MCP2Da9GuE",
+   "topic": "cd",
+   "title": "Casting Director Audition Advice: Commercial Auditions💥",
+   "views": 27000,
+   "age_seen_2026_12_29": "4 years ago",
+   "search_median": 1100,
+   "multiple_of_search_median": 24.55,
+   "format": "casting director tip",
+   "why_guess": "narrow: commercial auditions",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "n5a67K67Iqg",
+   "url": "https://www.youtube.com/shorts/n5a67K67Iqg",
+   "topic": "noreader",
+   "title": "Self Tape Hack When You Have a Virtual Reader. The Trick I Used for My Marvel and ABC Bookings",
+   "views": 2800,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 177,
+   "multiple_of_search_median": 15.82,
+   "format": "hack plus credits",
+   "why_guess": "proof from bookings",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "VEoUpGOW0-c",
+   "url": "https://www.youtube.com/shorts/VEoUpGOW0-c",
+   "topic": "tape",
+   "title": "The self tape that booked a commercial! #selftape #selftapeaudition #commercial #acting #actorslife",
+   "views": 143000,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 14.3,
+   "format": "the tape that booked",
+   "why_guess": "proof",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "AD2l-iK6emU",
+   "url": "https://www.youtube.com/shorts/AD2l-iK6emU",
+   "topic": "tape",
+   "title": "Actors! Don’t do this for your self tape audition. #selftapefail #selftape #selftapetips",
+   "views": 134000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 13.4,
+   "format": "what not to do",
+   "why_guess": "warning with an open question",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "fmZPjGkdHnA",
+   "url": "https://www.youtube.com/shorts/fmZPjGkdHnA",
+   "topic": "mem",
+   "title": "Helpful tips for memorizing lines",
+   "views": 294000,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 12.78,
+   "format": "tips",
+   "why_guess": "useful, saveable topic",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "X7fJG4hhppk",
+   "url": "https://www.youtube.com/shorts/X7fJG4hhppk",
+   "topic": "cd",
+   "title": "Casting Directors want you to be Great! - Patrick Stewart",
+   "views": 13000,
+   "age_seen_2026_12_29": "9 months ago",
+   "search_median": 1100,
+   "multiple_of_search_median": 11.82,
+   "format": "same message, other wording",
+   "why_guess": "name comes last in the title",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "I96XfbLCMo0",
+   "url": "https://www.youtube.com/shorts/I96XfbLCMo0",
+   "topic": "bad",
+   "title": "Bad Reader Ruining Your Self Tape? | OffBook Studio",
+   "views": 1300,
+   "age_seen_2026_12_29": "4 months ago",
+   "search_median": 160,
+   "multiple_of_search_median": 8.12,
+   "format": "bad reader, app video",
+   "why_guess": "names the pain, small reach",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "SSQ828k46Vg",
+   "url": "https://www.youtube.com/shorts/SSQ828k46Vg",
+   "topic": "bad",
+   "title": "How NOT to light your self tape  #comedyshorts #skits #actor #lighting #badadvice",
+   "views": 1200,
+   "age_seen_2026_12_29": "3 months ago",
+   "search_median": 160,
+   "multiple_of_search_median": 7.5,
+   "format": "parody of bad advice",
+   "why_guess": "a visual joke",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "7Gaui1z2zbQ",
+   "url": "https://www.youtube.com/shorts/7Gaui1z2zbQ",
+   "topic": "mem",
+   "title": "Andy Samberg Explains Why Memorizing Lines Is So Hard",
+   "views": 133000,
+   "age_seen_2026_12_29": "8 days ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 5.78,
+   "format": "celebrity on why it is hard",
+   "why_guess": "shared pain, fast start",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "JrJA3GkqfYY",
+   "url": "https://www.youtube.com/shorts/JrJA3GkqfYY",
+   "topic": "cold",
+   "title": "Cold Reading Hacks to Get You Cast #actor #shorts",
+   "views": 5000,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 869,
+   "multiple_of_search_median": 5.75,
+   "format": "hacks",
+   "why_guess": "outcome in title",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "5MeaMjONYYw",
+   "url": "https://www.youtube.com/shorts/5MeaMjONYYw",
+   "topic": "mem",
+   "title": "Trick to memorize lines, quotes or verses",
+   "views": 129000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 5.61,
+   "format": "one trick, wider than actors",
+   "why_guess": "also fits students and speeches",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "a_aKHn3yaFo",
+   "url": "https://www.youtube.com/shorts/a_aKHn3yaFo",
+   "topic": "tape",
+   "title": "FULL self-tape set up for auditions",
+   "views": 53000,
+   "age_seen_2026_12_29": "2 years ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 5.3,
+   "format": "full set-up",
+   "why_guess": "shows the whole rig",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "Y0Wvipb6s3o",
+   "url": "https://www.youtube.com/shorts/Y0Wvipb6s3o",
+   "topic": "noreader",
+   "title": "Self Taping WITHOUT A Reader | ACTORS ADVICE - Part 3",
+   "views": 722,
+   "age_seen_2026_12_29": "3 years ago",
+   "search_median": 177,
+   "multiple_of_search_median": 4.08,
+   "format": "advice, part 3",
+   "why_guess": "later part drew less than part 1",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "RRKrI7QvPo0",
+   "url": "https://www.youtube.com/shorts/RRKrI7QvPo0",
+   "topic": "pov",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 30000,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 11000,
+   "multiple_of_search_median": 2.73,
+   "format": "skit from a real audition",
+   "why_guess": "\"actual\" makes it believable",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "QKMDBZzuk10",
+   "url": "https://www.youtube.com/shorts/QKMDBZzuk10",
+   "topic": "mem",
+   "title": "5 tips to memorize lines quickly! #musicaltheatre #theatrekid",
+   "views": 51000,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 2.22,
+   "format": "numbered list",
+   "why_guess": "clear count",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "ftsEjZN-OIM",
+   "url": "https://www.youtube.com/shorts/ftsEjZN-OIM",
+   "topic": "bad",
+   "title": "How To Deal With Bad Reader Mess-Ups In Self-Tapes 🎬 #shorts",
+   "views": 321,
+   "age_seen_2026_12_29": "1 month ago",
+   "search_median": 160,
+   "multiple_of_search_median": 2.01,
+   "format": "reader mess-ups, how-to",
+   "why_guess": "useful but narrow",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "kIb7YdtNSxs",
+   "url": "https://www.youtube.com/shorts/kIb7YdtNSxs",
+   "topic": "act",
+   "title": "POV: You’re My Scene Partner (Read the Blue!)",
+   "views": 1700,
+   "age_seen_2026_12_29": "1 year ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 1.7,
+   "format": "POV scene partner, read the blue",
+   "why_guess": "same device, weak result",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "E1GD0el0loU",
+   "url": "https://www.youtube.com/shorts/E1GD0el0loU",
+   "topic": "cd",
+   "title": "Casting Director of the Harry Potter Series Lucy Bevan Advice #castingcall #harrypotter #lucybevan",
+   "views": 830,
+   "age_seen_2026_12_29": "21 hours ago",
+   "search_median": 1100,
+   "multiple_of_search_median": 0.75,
+   "format": "casting director of a known series",
+   "why_guess": "under a day old",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "NAM2OvBhIRY",
+   "url": "https://www.youtube.com/shorts/NAM2OvBhIRY",
+   "topic": "pov",
+   "title": "POV: if actors were honest at their auditions #acting #theatre #audition #actor",
+   "views": 7000,
+   "age_seen_2026_12_29": "10 months ago",
+   "search_median": 11000,
+   "multiple_of_search_median": 0.64,
+   "format": "if actors were honest",
+   "why_guess": "says the unsaid thing",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "qcrzBu86PkM",
+   "url": "https://www.youtube.com/shorts/qcrzBu86PkM",
+   "topic": "bad",
+   "title": "When your self tape reader decides to rewrite the script 😂 #selftape  #actorlife #acting #audition",
+   "views": 74,
+   "age_seen_2026_12_29": "1 month ago",
+   "search_median": 160,
+   "multiple_of_search_median": 0.46,
+   "format": "reader rewrites the script joke",
+   "why_guess": "good joke, almost no reach",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "7USU06ZRAW8",
+   "url": "https://www.youtube.com/shorts/7USU06ZRAW8",
+   "topic": "tape",
+   "title": "Stop Making These Self-Tape Opening Mistakes",
+   "views": 2400,
+   "age_seen_2026_12_29": "2 months ago",
+   "search_median": 10000,
+   "multiple_of_search_median": 0.24,
+   "format": "stop making mistakes",
+   "why_guess": "scolding, no detail",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "UTcWAb4jCKs",
+   "url": "https://www.youtube.com/shorts/UTcWAb4jCKs",
+   "topic": "pov",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 1300,
+   "age_seen_2026_12_29": "10 months ago",
+   "search_median": 11000,
+   "multiple_of_search_median": 0.12,
+   "format": "skit, same series title",
+   "why_guess": "same title, far fewer views",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "ghgHbNV9seo",
+   "url": "https://www.youtube.com/shorts/ghgHbNV9seo",
+   "topic": "noreader",
+   "title": "Self-Tape Without a Reader: 5 Steps That Book",
+   "views": 10,
+   "age_seen_2026_12_29": "4 months ago",
+   "search_median": 177,
+   "multiple_of_search_median": 0.06,
+   "format": "numbered steps",
+   "why_guess": "generic promise",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "TzBKTG9wA4g",
+   "url": "https://www.youtube.com/shorts/TzBKTG9wA4g",
+   "topic": "cold",
+   "title": "Cold Read Audition Tips for Actors | How to Nail a Cold Read",
+   "views": 52,
+   "age_seen_2026_12_29": "3 months ago",
+   "search_median": 869,
+   "multiple_of_search_median": 0.06,
+   "format": "generic tips",
+   "why_guess": "title could be any video",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "VlFvdS5pEic",
+   "url": "https://www.youtube.com/shorts/VlFvdS5pEic",
+   "topic": "act",
+   "title": "Beginning Acting🎭 A Comedy Scene You Can Act Out | Who Ate Bella’s Last Cookie?",
+   "views": 35,
+   "age_seen_2026_12_29": "1 month ago",
+   "search_median": 1000,
+   "multiple_of_search_median": 0.04,
+   "format": "original comedy scene to act out",
+   "why_guess": "plot title, no role for the viewer",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  },
+  {
+   "id": "QkFiPbhIDOk",
+   "url": "https://www.youtube.com/shorts/QkFiPbhIDOk",
+   "topic": "mem",
+   "title": "How to Memorize Lines Faster 🎭 | Acting Tip",
+   "views": 981,
+   "age_seen_2026_12_29": "4 months ago",
+   "search_median": 23000,
+   "multiple_of_search_median": 0.04,
+   "format": "generic tip",
+   "why_guess": "no specific method in the title",
+   "creator": null,
+   "subscribers": null,
+   "likes": null,
+   "saves": null,
+   "comments": null,
+   "length": null,
+   "channel_multiple": null
+  }
+ ],
+ "all_shorts_seen": [
+  {
+   "id": "xkVfs6ypAwg",
+   "title": "ACT WITH ME! You're the BLUE LINE! #acting #strangerthings #strangerthings4",
+   "views": 5900000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bAfTGMp6-2U",
+   "title": "Scene is Your Partner!",
+   "views": 127,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h5GgTvCkh4A",
+   "title": "Practice acting with me! Argument!! #actor #actingchallenge #acting #act #argument",
+   "views": 113000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "pLp3ffva_fg",
+   "title": "What If Your Scene Partner Could See Into Your Mind",
+   "views": 19,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "kIb7YdtNSxs",
+   "title": "POV: You’re My Scene Partner (Read the Blue!)",
+   "views": 1700,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "oFSpRSjAt7E",
+   "title": "ACTING CHALLENGE go from “LOVE” to “HATE”without moving your face #acting #actingchallenge",
+   "views": 1300,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "D-ZMrI_tgSg",
+   "title": "Unexpected Improvisation | Kids Acting Class Day 3 | Bathinda",
+   "views": 180,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "ZRC-hfsCHbY",
+   "title": "Practice your acting with me by reading the blue lines 😘 #acting",
+   "views": 4800000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     8
+    ],
+    [
+     "running_lines_alone",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "X3Gfmzl0IUc",
+   "title": "My Scene Partner Called Me CRAZY...",
+   "views": 1000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "R87Qn-Z4j4c",
+   "title": "￼#pov acting this scene using an animated style vs a realistic style of acting.. #arcane",
+   "views": 14000000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "Qoy3hw3CiSA",
+   "title": "Practice acting with me! For Beginners! #actor #actingchallenge #acting #drama #act",
+   "views": 1200000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "xEtGjBqliFI",
+   "title": "Scene Work Snippets | Beau Knapp Acting Workshop 🎬 #acting #scenework #pastlives",
+   "views": 800,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "9EpT2ssNlQk",
+   "title": "ACT WITH ME! You’re the BLUE LINE!#acting #actingchallenge",
+   "views": 4700000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "Cec1vgo7bXk",
+   "title": "ACTING MOVEMENT For Truth! 🎭#actingskills #theatre",
+   "views": 682,
+   "age": "3 weeks ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "2Zm9cIxj8fk",
+   "title": "1:30 means warmed up, not walking in 😬",
+   "views": 2,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "Sbl5IXvabqY",
+   "title": "Break Up Acting Challenge! Act with me! #actor #acting #actingchallenge #breakup #drama",
+   "views": 489000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "Qcx8ZVYQis8",
+   "title": "Acting Isn't Always Glamorous 🎬 Fight Scene Behind The Scenes",
+   "views": 1000,
+   "age": "10 hours ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "Vr9q-mZ-fuM",
+   "title": "the seniors roasting each other on day one 😂 #rhythmisadancer #Partner",
+   "views": 3,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "qTifssFR-2g",
+   "title": "senior dance class goes harder than you think 😂 #rhythmisadancer #Partner",
+   "views": 20,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "VlFvdS5pEic",
+   "title": "Beginning Acting🎭 A Comedy Scene You Can Act Out | Who Ate Bella’s Last Cookie?",
+   "views": 35,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "kTLbuKRTC4Y",
+   "title": "Act like you met your idol! 🤩",
+   "views": 2400,
+   "age": "20 hours ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "A68LWC1h_OE",
+   "title": "🎭 No Partner? No Problem! How to Be Your Own Scene Partner 🌟 #ActingTips #FYP",
+   "views": 495,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "fUq6cSvOSGo",
+   "title": "Viola Davis: Never Tell Your Partner How to Act | Acting Advice",
+   "views": 9,
+   "age": "10 days ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "p3EQa0HW-U4",
+   "title": "Actors‼️ What Do You Really Want? | Jade Maia Lambert Coaches C. Campbell",
+   "views": 72,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "n2GODBKN2RM",
+   "title": "Practice acting with me! You're the blue line!",
+   "views": 5500000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "act_with_me_scene_partner",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "56twd8sYx3w",
+   "title": "#pov during audition, the mean tries to expose the popular, but it backfries (duet @miukapovs)",
+   "views": 1900000,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "i1Ll3jPm46g",
+   "title": "#pov the high school has auditions for their upcoming musical…",
+   "views": 97000000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "Z3BqUfQR99M",
+   "title": "POV your agent calls #actor #funny #explore #skit #agent #audition #whatwouldyoudo #lol",
+   "views": 1700,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "5zPAnKUrP00",
+   "title": "POV The Audition Panel #acting #shakespeare #actor #audition #theatre #skit #comedy #feedback",
+   "views": 693,
+   "age": "5 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "NAM2OvBhIRY",
+   "title": "POV: if actors were honest at their auditions #acting #theatre #audition #actor",
+   "views": 7000,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "sqja_Hz8-gg",
+   "title": "2026 AUDITIONS WRAPPED🎬 #actress #acting #audition #selftape #casting",
+   "views": 43000,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     6
+    ],
+    [
+     "self_tape_tips_actor",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "sfFu-3Dxvw8",
+   "title": "#pov In a school audition, the popular girls try to humiliate the quiet girl by going first #shorts",
+   "views": 65000000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "1SngaTm995c",
+   "title": "#pov the four sisters audition for the main lead",
+   "views": 1100,
+   "age": "18 hours ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "ssg1GVelHRA",
+   "title": "POV ur an actor #actor #skit #comedy #explore #reels #funny #acting #audition # #viralreels",
+   "views": 3700,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "gX3ZT-23KSQ",
+   "title": "POV: you’re directing bros audition tape #pov #skit #lipsync",
+   "views": 1100,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "7E7Wew5Z498",
+   "title": "POV: My Audition for the New Hunger Games Film 🔥",
+   "views": 203000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "LBtGREEtgbU",
+   "title": "#POV: An audition takes an interesting turn #latina #sofiavergara #acting #audition",
+   "views": 38000,
+   "age": "6 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P6wV9OLw3fg",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 27000,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "TROflUvVoAo",
+   "title": "POV: The Audition 🎬😂 #Shorts",
+   "views": 137,
+   "age": "10 days ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "RRKrI7QvPo0",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 30000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "LQ6ekbCmErs",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 11000,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "9tt7GgvnXQ0",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 1400,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "nuPxoZaNYr0",
+   "title": "My Audition for the Harry Potter Series",
+   "views": 129000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "h_QWU-5fDf4",
+   "title": "\"#castingdirector #audition #pov #skit #acting\"",
+   "views": 1100,
+   "age": "2 weeks ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "EQmG6NgKYRA",
+   "title": "NO HATE!! based on experience 😀 #theaterkid #audition #theater #auditionhelp #auditionprep #theatre",
+   "views": 1100,
+   "age": "16 hours ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "Ocpwq8U3FPk",
+   "title": "Based on an actual audition #comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 22000,
+   "age": "11 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "3n1zNTpEstY",
+   "title": "POV: they audition for the school musical (part 1) #musical #shorts",
+   "views": 804000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "UTcWAb4jCKs",
+   "title": "Based on an actual audition#comedy #comedian #funny #skit #audition #imauditioning #acting #actor",
+   "views": 1300,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "84Dv1F1-KIA",
+   "title": "new actors have it the hardest #acting #audition #auditions #casting #comedyshorts #comedy #hulu",
+   "views": 3500,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "lwE70f6ZkA8",
+   "title": "#pov Talent show but it’s all Katseye",
+   "views": 5300000,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "audition_POV_actor_skit",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "FpTKShwPPlk",
+   "title": "Audition Tips from a Casting Director",
+   "views": 7200,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "Md1DlFLp_4M",
+   "title": "Casting Directors Advice To Actors | Marci Liroff | Acting Advice",
+   "views": 906,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "E1GD0el0loU",
+   "title": "Casting Director of the Harry Potter Series Lucy Bevan Advice #castingcall #harrypotter #lucybevan",
+   "views": 830,
+   "age": "21 hours ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "YOGddInfs9E",
+   "title": "Casting directors shared this advice for you to take to your next small parts audition. #shorts",
+   "views": 9000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "X7fJG4hhppk",
+   "title": "Casting Directors want you to be Great! - Patrick Stewart",
+   "views": 13000,
+   "age": "9 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "CxSXQLXL5I4",
+   "title": "Actor headshots: Tips from a Casting  Director",
+   "views": 622,
+   "age": "5 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "fQSaJa9bigQ",
+   "title": "What Casting Directors Really Want | Secrets from a Pro actor",
+   "views": 1400,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "wkinL1cSUZQ",
+   "title": "advice for actors - know your casting directors",
+   "views": 447,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "mZDZ9rbaoJk",
+   "title": "Casting Directors Advice To Actors | MARCI LIROFF | Best Acting Advice",
+   "views": 2200,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "AdpWsOoke30",
+   "title": "Audition advice: casting director Nina Gold on a second take #auditiontips #actingtips #actorslife",
+   "views": 1100,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "muMVDCVpDUY",
+   "title": "CAllBACK! Casting Directors Tells How To Get.",
+   "views": 43000,
+   "age": "5 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "8MCP2Da9GuE",
+   "title": "Casting Director Audition Advice: Commercial Auditions💥",
+   "views": 27000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "iExHp0me5zI",
+   "title": "Casting director shares advice for actors looking to get credits. #shorts",
+   "views": 2600,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "tbTdQjwq5qw",
+   "title": "What Are Casting directors Looking For From Actors? #actingtips #actingcoach #auditiontips",
+   "views": 609,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "4YqmUuoabnc",
+   "title": "How do Actors Slate? Advice From a Casting Director",
+   "views": 6500,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "wMJjsurlF_U",
+   "title": "How To Impress Casting Directors With Your Actor Headshots - 2023 #shorts",
+   "views": 10000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "Bui46gX1bOo",
+   "title": "When should I email casting directors?",
+   "views": 12,
+   "age": "22 hours ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "ac_gmS-xK38",
+   "title": "What Do Casting Directors REALLY Do? | Stories, Self-Tapes & The Secrets of the Audition Room – Lucy",
+   "views": 427,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "Hfl6-YEkDZg",
+   "title": "The Surprising Thing Casting Directors Look for in Actors",
+   "views": 843,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "emtLL3Fbkzk",
+   "title": "Actors Headshot Tips Straight From A Casting Director!",
+   "views": 6200,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "92xMaOxRo4s",
+   "title": "\"Who Cares What You Think?\" — Cheryl Louden-Kubin on Talking Yourself Out of an Audition",
+   "views": 8,
+   "age": "15 hours ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "KwzOS-JJGlE",
+   "title": "Can't Pick Your Best Headshot? Try This Tonight",
+   "views": 36,
+   "age": "15 hours ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "44DrF_PHY8g",
+   "title": "Learn From a Hollywood Producer & Casting Director | Kids Acting Workshop #actingadvice #acting",
+   "views": 148,
+   "age": "13 hours ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "XfAX6fTOtnA",
+   "title": "Patrick Stewart’s Audition Advice: They Want You to Be Great",
+   "views": 243000,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "9RRgfV7o8tc",
+   "title": "Kate Ringsell Talks Casting",
+   "views": 885,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "casting_director_advice_actors",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "UF2QL5up1Vs",
+   "title": "How to cold read for an audition: look up — Erica Arvold #coldreading #auditiontips #actingtips",
+   "views": 1500,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "8Goqn3S-Ncw",
+   "title": "\"Mastering Acting: The CARE Method for Cold Readings",
+   "views": 4800,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "JrJA3GkqfYY",
+   "title": "Cold Reading Hacks to Get You Cast #actor #shorts",
+   "views": 5000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "yE1iKVxyST8",
+   "title": "Cold READING AUDITIONS",
+   "views": 1100,
+   "age": "6 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "Y2Zx39z3Ekg",
+   "title": "COLD READING TIPS:w/ Winnie Hiller #actingcoach #actor #audition #acting #actress #selftape #act",
+   "views": 2200,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "TzBKTG9wA4g",
+   "title": "Cold Read Audition Tips for Actors | How to Nail a Cold Read",
+   "views": 52,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "76y2U9uhkzA",
+   "title": "How do you stand out in a convention cold read?",
+   "views": 47,
+   "age": "2 weeks ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "dtXIFS8HYqA",
+   "title": "#acting tips #audition #education new actors cold reading",
+   "views": 18,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "pLwE_-2XyuY",
+   "title": "Got 30 secs to learn a scene? Don’t panic! Follow our cold read techniques 📝 #audition #actortips",
+   "views": 52,
+   "age": "5 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "tAuGoxfYONc",
+   "title": "coldreadapp tutorial - how I use the ColdRead app to memorize lines for auditions #tutorial #actor",
+   "views": 472,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     10
+    ],
+    [
+     "how_to_memorize_lines_actor",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "T3WSLlow65s",
+   "title": "3 Steps to Cold Read like a Pro!",
+   "views": 869,
+   "age": "8 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "q07tIX4ZuAk",
+   "title": "How To ACTUALLY Do A Cold Read",
+   "views": 26000,
+   "age": "7 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "Sep3dH3biiM",
+   "title": "Mastering the Art of Cold Reading for Auditions! #exclusiveinterview #interview #risingstars",
+   "views": 3300,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "x0_M8Y7GLAc",
+   "title": "How Natasha Landed a Callback with Gil Junger’s Cold Reading Technique (No Script!)",
+   "views": 548,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "0TmBhUY8iQI",
+   "title": "Auditions: Cold Reads vs. Memorization for Acting Roles #shorts",
+   "views": 512,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "_o-aTRgVE-4",
+   "title": "Cold Reading Shakespeare, and why iambic pentameter MATTERS! #shakespeare #actingcoach #auditiontips",
+   "views": 18000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "ZPGZRVCQEdM",
+   "title": "Nail Your Audition Without a Reader: Cold Read Tips #coldread #memorizationtips",
+   "views": 72,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "1hdgEBOzsdA",
+   "title": "Actors! Don’t be weird when you’re cold reading! #auditions #auditionprep #acting",
+   "views": 2200,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "xj1UR28pbLE",
+   "title": "The Art Of The Cold Reading! #actorlife #actingcoach #actingtips",
+   "views": 878,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "OTUKfVMsSzA",
+   "title": "Cold reading: Several ways to actually train this outside the audition room (SEE FULL VIDEO)",
+   "views": 686,
+   "age": "8 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "JiiYOysCwKk",
+   "title": "Three Ways to Nail a Cold Read!",
+   "views": 541,
+   "age": "9 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "WYkEuN0uuvI",
+   "title": "How the Pros Handle Cold Reads (And How You Can Too)",
+   "views": 1100,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "aASZftuJRgM",
+   "title": "Cold Read Survival: How to Ace Sides You Just Got",
+   "views": 79,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "whDY4mBeGLg",
+   "title": "Master the Art of Cold Reading Today",
+   "views": 624,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "2io3EfI9-2I",
+   "title": "How to do a cold read for voice acting",
+   "views": 1400,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "cold_reading_audition_tips",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "fmZPjGkdHnA",
+   "title": "Helpful tips for memorizing lines",
+   "views": 294000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     1
+    ],
+    [
+     "learning_lines_trick",
+     1
+    ],
+    [
+     "running_lines_alone",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "Yjdp1d0pKO0",
+   "title": "How Actors Memorize Lines FAST🎬",
+   "views": 23000,
+   "age": "6 months ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "yUbXUsjqiyg",
+   "title": "How To Memorize Lines | How To Memorize Lines For Acting | How To Become An Actor #actor #shorts",
+   "views": 162000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     3
+    ],
+    [
+     "learning_lines_trick",
+     4
+    ],
+    [
+     "running_lines_alone",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "degPnDxPk2w",
+   "title": "🎬 Secret Actor's Hack: Memorize 1000 Words in Minutes! 🤯",
+   "views": 32000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     4
+    ],
+    [
+     "learning_lines_trick",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "hBSWdgiDYtg",
+   "title": "How To Memorize Your Script As An Actor! #acting #nyc",
+   "views": 1500,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "Ki4MEOQMZFg",
+   "title": "How to memorize your acting lines #shorts",
+   "views": 792,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     6
+    ],
+    [
+     "learning_lines_trick",
+     25
+    ],
+    [
+     "running_lines_alone",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "QkFiPbhIDOk",
+   "title": "How to Memorize Lines Faster 🎭 | Acting Tip",
+   "views": 981,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "7Gaui1z2zbQ",
+   "title": "Andy Samberg Explains Why Memorizing Lines Is So Hard",
+   "views": 133000,
+   "age": "8 days ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "bAXZkEwcdO8",
+   "title": "How I memorize my lines. #actor #actingadvice",
+   "views": 740,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "dmcXCvlaltI",
+   "title": "How to Memorize Lines",
+   "views": 33000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     11
+    ],
+    [
+     "learning_lines_trick",
+     2
+    ],
+    [
+     "running_lines_alone",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "QKMDBZzuk10",
+   "title": "5 tips to memorize lines quickly! #musicaltheatre #theatrekid",
+   "views": 51000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     12
+    ],
+    [
+     "learning_lines_trick",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "iSkPKynSA4c",
+   "title": "Insane Actor Reveals Surprising Secret to Memorizing Lines...",
+   "views": 46000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "U77hPYldSLo",
+   "title": "How to Remember Your Lines as an Actor",
+   "views": 86000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     14
+    ],
+    [
+     "learning_lines_trick",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "07YYRDrCaRg",
+   "title": "Mike's Acting Lessons: Script Memorization & Character Development",
+   "views": 16000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     15
+    ],
+    [
+     "learning_lines_trick",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "9B7SP5iUsgE",
+   "title": "Stop Memorizing—Start Embodying | Matthew McConaughey on Line Learning",
+   "views": 2800,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "dc2X4yqsBcs",
+   "title": "Acting Tips: Memorize Lines Like a Pro",
+   "views": 6000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "czeqzbtFiQM",
+   "title": "How I learn lines, as an actor! #actorslife #audition 🎥🎭",
+   "views": 29000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "951Jnu-nLuQ",
+   "title": "Jenna Ortega Explains Her Method Acting",
+   "views": 2500000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "WWdGU6Sf9-I",
+   "title": "How Mckenna Grace Memorized Her Lines as a Kid 🥺",
+   "views": 1700000,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "k68kbcvmbzo",
+   "title": "Memorize Lines Faster with These Actor Hacks 🎭",
+   "views": 973,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "h1Ch3wrcVZ0",
+   "title": "What it’s like memorizing difficult lines as an actor",
+   "views": 10000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "_AOPvagAsb4",
+   "title": "How does an actor learn their lines? This is how I do it.",
+   "views": 279,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "5MeaMjONYYw",
+   "title": "Trick to memorize lines, quotes or verses",
+   "views": 129000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     24
+    ],
+    [
+     "learning_lines_trick",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "Eopt-xldZUk",
+   "title": "Memorize Lines Like an Actor #shorts",
+   "views": 177,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "how_to_memorize_lines_actor",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "xuBDiCyO8Aw",
+   "title": "🧠 6 Memorization Tricks Every Student NEEDS! 📚",
+   "views": 2800000,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "3n26shM6UL0",
+   "title": "Amazing Plumb Line Tricks! 🤯",
+   "views": 12000,
+   "age": "3 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "N-quyMOt2c0",
+   "title": "WOW… Brilliant Plumb Line Trick!!",
+   "views": 1200000,
+   "age": "2 days ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "Jx1rKQ4Vq0o",
+   "title": "EPISODE 7: JAPANESE SECRET LINE MULTIPLICATION TRICK 😲🥶🔥 #shorts",
+   "views": 921000,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "fX89JlBZbN4",
+   "title": "Multiply 2-Digit Numbers Without Tables! 😱 | Japanese Line Multiplication Trick | Magic Maths",
+   "views": 2700,
+   "age": "22 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "5qZfkA50SNY",
+   "title": "Reese Witherspoon’s Line Memorization Trick",
+   "views": 7500,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "BCJIEwxWIDM",
+   "title": "Uta Hagen Technique: Bring Your Truth to the Script 🎭",
+   "views": 529,
+   "age": "12 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "WGNK3Mv5eG4",
+   "title": "Perfectly Dotted Line Hack!",
+   "views": 62000000,
+   "age": "7 months ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "CpWsQmehE-0",
+   "title": "😍 Easy Line Multiplication Trick | Maths Shorts #shorts #maths #mathematics #education #easymaths",
+   "views": 1400,
+   "age": "17 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "-EVtewuo8NA",
+   "title": "Multiplication using lines || Trick to Multiply Easily #maths #tricks #viral #shorts #shortsfeed",
+   "views": 74000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "G6-QFrRtmUA",
+   "title": "​Divide Using Only Lines! Smart Visual Math Hack  #shorts #mathshorts #linemethod #division #reel",
+   "views": 1800,
+   "age": "21 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "lZnhQEaEUvk",
+   "title": "The One-Line Trick to Start Studying",
+   "views": 81,
+   "age": "8 days ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "JLQEXTdHPG8",
+   "title": "How to Draw Straighter Lines",
+   "views": 739000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "qLKwQb1_m0M",
+   "title": "Secret ancient japanese line multiplication trick #shorts #learn #education #multiplication #tricks",
+   "views": 1200,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "lWYJF4EG3SI",
+   "title": "Parallel Lines? Use the Z Trick",
+   "views": 283,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "Duywy2DwH-o",
+   "title": "Multiply By Just Drawing Lines! 😱 21 × 32 = 672 | Japanese Math Trick #trending #edit #math",
+   "views": 845,
+   "age": "4 hours ago",
+   "searches": [
+    [
+     "learning_lines_trick",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "xfpWEv9KSrY",
+   "title": "Self Taping WITHOUT A Reader | ACTORS ADVICE - Part 1",
+   "views": 10000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     1
+    ],
+    [
+     "self_tape_reader_bad",
+     3
+    ],
+    [
+     "self_tape_tips_actor",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "NW7exVZEH0I",
+   "title": "How to self-tape, without a reader #actingtips #auditiontips #selftapeaudition",
+   "views": 3300,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "pJK2hiXYB5U",
+   "title": "No Reader for Your Self Tape? Do This Instead #actingcoach #actingclass #acting #actingteacher",
+   "views": 762,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "MjZ_7-nVKFk",
+   "title": "Self-Taping Alone | No Reader in the Room",
+   "views": 76,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "Y0Wvipb6s3o",
+   "title": "Self Taping WITHOUT A Reader | ACTORS ADVICE - Part 3",
+   "views": 722,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "ghgHbNV9seo",
+   "title": "Self-Tape Without a Reader: 5 Steps That Book",
+   "views": 10,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "C6q6bofw87M",
+   "title": "Self-tape tip: don't read both parts — Samuel L. Jackson #selftape #auditiontips #actingtips",
+   "views": 2100,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     7
+    ],
+    [
+     "self_tape_tips_actor",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "8gVtxkrVGzA",
+   "title": "How to Self-Tape Without a Reader & Still Book the Job",
+   "views": 35,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "GnDRuZkeCzY",
+   "title": "No Reader? This DIY Self-Tape Booked A TV Role 🎬 #selftapes",
+   "views": 106,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "9Go2nPZND7E",
+   "title": "Nail Your Acting Self-Tape, Even With No Reader",
+   "views": 29,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "0qbGv0nHyHc",
+   "title": "HOW TO SELF TAPE WITHOUT A READER ! 🥹✅ #selftapeaudition #selftapetips #actingtips #behindthescenes",
+   "views": 1700,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "tLzg4gFWv4k",
+   "title": "Stop Reading. Start Performing. — The Midnight Self-Tape Crisis Every Actor Knows | GotAuditions.com",
+   "views": 159,
+   "age": "6 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "w0O6qh0iw0I",
+   "title": "How Actors Rehearse & Film Self Tapes Alone | Rafy App Demo (No Reader Needed)",
+   "views": 1500,
+   "age": "8 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "hdgtTZAfVdY",
+   "title": "Self Taping WITHOUT A Reader For Auditions",
+   "views": 646,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "wYSRKsOm3BA",
+   "title": "Will Roberts Had No Reader at His Oppenheimer Audition. Here Is the System He Used.",
+   "views": 112,
+   "age": "6 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "n5a67K67Iqg",
+   "title": "Self Tape Hack When You Have a Virtual Reader. The Trick I Used for My Marvel and ABC Bookings",
+   "views": 2800,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "9Kk8PCzaksk",
+   "title": "Your self-tape reader shouldn't sound like a robot. 🤖❌",
+   "views": 7,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "RQy-Y8CQQKY",
+   "title": "POV: It’s self-tape crunch time, and you have no reader…😰 WeAudition to the rescue!",
+   "views": 137,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "hIhgzvxuEdw",
+   "title": "WeAudition.com is a great resource for self tape readers. #actor #audition #selftape #weaudition",
+   "views": 613,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "r54oDZIdQe8",
+   "title": "How to Self-Tape with NO Equipment - New Actor Tips 🎞️🤩",
+   "views": 55,
+   "age": "7 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "2P7fw4M1Vv8",
+   "title": "No Reader for Your Audition? This App Solves It",
+   "views": 82000,
+   "age": "8 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "cvLgZQlXfHg",
+   "title": "A self tape reader that reads the other lines back to you, on cue",
+   "views": 177,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "IOEW4LyyJhM",
+   "title": "No reader for your self tape? #shorts",
+   "views": 37,
+   "age": "9 days ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "yN3Mgjpvz_o",
+   "title": "Casting Director Audition Advice: Self Tape Virtual Reader💯",
+   "views": 4600,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "RuIVEvWv3iI",
+   "title": "Self-Tape Audition Tools that Book!",
+   "views": 45,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "no_reader_self_tape",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "GfPIqll-cn4",
+   "title": "How to Run Lines Alone for an Audition",
+   "views": 109,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "xTFz6ppApi4",
+   "title": "How to run lines alone: let your phone read the other parts #selftape #learninglines #actingtips",
+   "views": 14,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "q2cH_0l0SU8",
+   "title": "You Were Running the Whole Time.",
+   "views": 519,
+   "age": "3 hours ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "yfr9tylw1Mk",
+   "title": "Running lines alone: Andrew Scott ended up playing 9 characters #actingtips #actorslife #vanya",
+   "views": 1400,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "ykBIsaDnBnE",
+   "title": "Run lines alone on your iPhone: qbuddy is on the App Store",
+   "views": 70,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "1RbzZLlxxQc",
+   "title": "No one to run lines with? How to rehearse lines alone with qbuddy",
+   "views": 95,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "owqwq_QHhRw",
+   "title": "Rehearse Lines Alone & Record Self-Tapes | blablabla App Demo",
+   "views": 65,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "lttAedeURkU",
+   "title": "Audition due tomorrow? Can't find a reader? Use this instead!",
+   "views": 3,
+   "age": "2 days ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "wIHJgYwh_3c",
+   "title": "Everyone was running. He stopped.",
+   "views": 1100,
+   "age": "17 hours ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "64On7VhcOUE",
+   "title": "#motivation #avadh ojha sir #alone workout #running lines",
+   "views": 21,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "_WunQSQD1xM",
+   "title": "Meisner Acting: Finding Meaning & Throwing Lines Away",
+   "views": 4,
+   "age": "14 hours ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "m3eTE9w5bPc",
+   "title": "Under the ghost light — the quiet work #Shorts",
+   "views": 228,
+   "age": "7 hours ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "CDAt6txdjc8",
+   "title": "he run alone 😂mama lines 💤💤😂",
+   "views": 12,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "NkGZ0ykKTbM",
+   "title": "Can't Find What Your Scene Is About? Try This Tonight",
+   "views": 175,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "mBXZ_BVyM7U",
+   "title": "Alone.....#alone #trend #virel #lines #view #running #runner #like4like #youtubevirel #lovelife",
+   "views": 103,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "mk3bzQ9D-Kw",
+   "title": "Being Alone Is POWER! 🦁🔥 #shorts #motivation #discipline #inspiration #quotes #viral",
+   "views": 103000,
+   "age": "5 days ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "PrxitvLjpRo",
+   "title": "Claude Code ran 7 HOURS alone for Karpathy: 45,000 lines 🤯",
+   "views": 96,
+   "age": "4 weeks ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "PASCyrn_w-E",
+   "title": "Same Actor. Same Lines. One Secret Card. #Shorts",
+   "views": 29,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "99QitW8tPD8",
+   "title": "Motivational lines in hindi❤️ stay alone be happy🙌 #shorts",
+   "views": 167,
+   "age": "10 months ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "POUP_M7lnPQ",
+   "title": "Audition Tip for Actors: Fallow Time 2026",
+   "views": 8,
+   "age": "4 hours ago",
+   "searches": [
+    [
+     "running_lines_alone",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "I96XfbLCMo0",
+   "title": "Bad Reader Ruining Your Self Tape? | OffBook Studio",
+   "views": 1300,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "ftsEjZN-OIM",
+   "title": "How To Deal With Bad Reader Mess-Ups In Self-Tapes 🎬 #shorts",
+   "views": 321,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "WuYe9o-Qr5U",
+   "title": "Self-Tape Struggles? Fix These 3 Mistakes NOW!",
+   "views": 1000,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "yrC7sTsRbTU",
+   "title": "Fix the Hidden Self-Tape Mistake Costing You Auditions",
+   "views": 5,
+   "age": "5 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "SRV88VZjKy8",
+   "title": "will she get the gig??? #selftape #audition #blooper",
+   "views": 908,
+   "age": "16 hours ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "Sz1CwJbZqaM",
+   "title": "Why Casting Directors HATE Your Self-Tape ❌ #acting",
+   "views": 1100,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "IuAU_2jDlUw",
+   "title": "Ever send a great tape, only to lose out because your reader sounded terrible?",
+   "views": 13,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "Y08m0T9kvBE",
+   "title": "Self-Tape Gone Wrong",
+   "views": 173,
+   "age": "5 years ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "2gK4O_nIGZ8",
+   "title": "Where to Look in a Musical Theater Self-Tape",
+   "views": 49,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "qcrzBu86PkM",
+   "title": "When your self tape reader decides to rewrite the script 😂 #selftape  #actorlife #acting #audition",
+   "views": 74,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "zOra9SHRHF0",
+   "title": "Getting Used to Self Tapes",
+   "views": 312,
+   "age": "12 hours ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "BGoUmZW52PY",
+   "title": "my husband is my #1 self Tape reader",
+   "views": 60,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "SSQ828k46Vg",
+   "title": "How NOT to light your self tape  #comedyshorts #skits #actor #lighting #badadvice",
+   "views": 1200,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "-Q0tO_fVpIs",
+   "title": "Self-Tape Secrets: Avoid These 3 Mistakes & Nail Your Audition!",
+   "views": 45,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "mwFMhTDCmtI",
+   "title": "2026 in Self Tapes",
+   "views": 46,
+   "age": "11 hours ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "LA97nzYUXOA",
+   "title": "The Self-Tape Problem Nobody Talks About #auditions #acting #selftape",
+   "views": 142,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "QjrZA9qrKmc",
+   "title": "100+ self-tapes this year. Which one would you cast?",
+   "views": 168,
+   "age": "16 minutes ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "BDYT43bwB_c",
+   "title": "Stop Wrestling with Tech! Self-Tape Teleprompter and Scene Reader in One App",
+   "views": 35,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "T358Q0mG55s",
+   "title": "The secret to a professional self tape setup #acting #actorslife #selftape",
+   "views": 267,
+   "age": "3 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "jPeUVwQEH94",
+   "title": "These audition clips highlight work actors put into self-tapes 🎥 | Jimmy C. Jules Sizzle reel",
+   "views": 33,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "w8yD8EWlYzU",
+   "title": "Self Tape Reader That Actually Keeps Up With You | OffBook Studio",
+   "views": 105,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "TGc0Qhwn2FI",
+   "title": "Melany's Self-Tape Before and After One Class",
+   "views": 1500,
+   "age": "1 day ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "IhshmMB2GEc",
+   "title": "Self Tapes January 2024 🎥#selftapes #atlanta #actor #atlantaactors #audition",
+   "views": 160,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "EmHOtI3xcLw",
+   "title": "What a Real Self-Tape Actually Looks Like",
+   "views": 92,
+   "age": "16 hours ago",
+   "searches": [
+    [
+     "self_tape_reader_bad",
+     25
+    ]
+   ]
+  },
+  {
+   "id": "9cVhvOLdMYk",
+   "title": "How to Film Audition (self-tape)",
+   "views": 163000,
+   "age": "5 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "7USU06ZRAW8",
+   "title": "Stop Making These Self-Tape Opening Mistakes",
+   "views": 2400,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "d1gay04VIQw",
+   "title": "8 Self-Tape Tips to Nail Your Next Audition",
+   "views": 39000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "e8fkSJrcC2w",
+   "title": "self tapes auditions i’ve done recently 🎥 #selftapeaudition #acting #actresslife #filmactor",
+   "views": 457000,
+   "age": "3 weeks ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "wxyi_T_5MUo",
+   "title": "What other self tape tips did I miss?? #audition #musicaltheatre #actor",
+   "views": 289000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "kcDEtq2sJBM",
+   "title": "self-tape backdrop tips! 🎬💙 #selftapeaudition #auditiontips #selftapetips #actor #auditions",
+   "views": 624,
+   "age": "1 month ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "YNHaiVm_xGI",
+   "title": "Try this acting tip on your next self tape! #acting #actingtips #actingadvice #actoradvice #actor",
+   "views": 5700,
+   "age": "4 months ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "HHA8BXu0GJA",
+   "title": "Margot Robbie Talks Audition Tapes | Acting Insights & Self Tape Tips  Own The Dialogue",
+   "views": 23000,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "XCy51T0RgIo",
+   "title": "My Top 5 Self Tape Tips! #theatrekid #audition #theatre #selftape",
+   "views": 33000,
+   "age": "4 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "TfTkWQXsUQg",
+   "title": "Actor selftape audition tips - how to create a setup #actingtips #audition #actors #auditiontips",
+   "views": 21000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "VEoUpGOW0-c",
+   "title": "The self tape that booked a commercial! #selftape #selftapeaudition #commercial #acting #actorslife",
+   "views": 143000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "AD2l-iK6emU",
+   "title": "Actors! Don’t do this for your self tape audition. #selftapefail #selftape #selftapetips",
+   "views": 134000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "AS6LsE9gKvk",
+   "title": "Self-tape advice: Pedro Pascal on the tape no one would see #selftape #actingtips #pedropascal",
+   "views": 2000,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "10J88m7cIdY",
+   "title": "how i self-tape my auditions",
+   "views": 2400,
+   "age": "2 months ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     17
+    ]
+   ]
+  },
+  {
+   "id": "xhE0jRy6vjc",
+   "title": "Self Tape Audition Tips from a Casting Director",
+   "views": 1100,
+   "age": "7 months ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     18
+    ]
+   ]
+  },
+  {
+   "id": "a_aKHn3yaFo",
+   "title": "FULL self-tape set up for auditions",
+   "views": 53000,
+   "age": "2 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     19
+    ]
+   ]
+  },
+  {
+   "id": "B0pFMezF-oY",
+   "title": "ACTORS: Self-Tape Tips To Capture Casting Directors Attention!  #actingcareer #audition #selftape",
+   "views": 6900,
+   "age": "3 years ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "E9ZAJQn6-kU",
+   "title": "My tips for self tapes #modeling #acting #selftape #castings",
+   "views": 1600,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     21
+    ]
+   ]
+  },
+  {
+   "id": "6-zLTfSIcbs",
+   "title": "How Jackson Kelly Approaches Every Self-Tape",
+   "views": 19,
+   "age": "19 hours ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     22
+    ]
+   ]
+  },
+  {
+   "id": "iY0z35Q7da4",
+   "title": "How To Full Body Slate for Auditions #actor #actorslife #casting #selftape",
+   "views": 4200,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     23
+    ]
+   ]
+  },
+  {
+   "id": "q2sTch2-tsY",
+   "title": "Actors: Your Self Tape Lighting Sucks (Lesson 1)",
+   "views": 10000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     24
+    ]
+   ]
+  },
+  {
+   "id": "54V-KnhpnoY",
+   "title": "Self Tape Auditions Dos and Donts: Part 1! 🤯",
+   "views": 10000,
+   "age": "1 year ago",
+   "searches": [
+    [
+     "self_tape_tips_actor",
+     25
+    ]
+   ]
+  }
+ ]
+}
