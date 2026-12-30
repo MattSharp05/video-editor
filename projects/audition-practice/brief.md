@@ -1,7 +1,7 @@
 # Audition Practice: marketing content
 
 **Stage now:** the carousel and videos 2, 3 and 4 are finished. Video 4's final (27.7 s, -14.3 LUFS, -2.1 dBTP, 27.8 MB, motion check passed) was sent to Matthew on 2026-12-29; rebuild it with `film/frames.sh` then `film/render.sh`. Video 5's voice, scene and sound are made; its stills and rough draft were sent to him for approval (2026-12-29).
-**Next:** video 5's approval, then `frames.sh` (997 frames) and `render.sh`.
+**Next:** Matthew approved video 5 (2026-12-30: "Approve, start render"); `frames.sh` is running (997 frames), then `render.sh`, checks and send.
 **Three posts a day until Friday 1 January** (Matthew, in the parent session, 2026-12-29). Video 4 is wanted for Wednesday 30 December, 12:00 New York. Broadcast makes kit ideas 24, 39, 7, 37, 34 and 18: don't make those here.
 
 ## A round of content (Matthew, 2026-12-29)
